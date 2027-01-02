@@ -17,7 +17,7 @@ typedef char ChoiceResultOffset[(u32)&((struct CandidateChoice*)0)->search_resul
 typedef char CoordinateSize[sizeof(struct CoordinatePair)==8?1:-1];
 extern s32 SearchCandidate(struct CandidateChoice *,struct Actor *,s32,s32,struct Actor **,struct CoordinatePair *,u32);
 extern u32 HasUnitStatus15(const void *);
-extern u32 NextRandom15(void);
+extern u32 NextRandom(void);
 
 
 u32 AdvanceBattleCandidateSelection(struct CandidateChoice *choice,s32 search_limit);
@@ -57,7 +57,7 @@ choose_between:
                 (u8)HasUnitStatus15(choice->candidates.entries[0]->unit)) goto selection_done;
             if ((u8)HasUnitStatus15(choice->current->unit)==
                 (u8)HasUnitStatus15(choice->candidates.entries[1]->unit)) goto select_second;
-            selected=(s16)NextRandom15()%2;
+            selected=(s16)NextRandom()%2;
         }
 selection_done:
         choice->selected=selected;

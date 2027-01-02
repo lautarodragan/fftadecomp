@@ -4,10 +4,6 @@
 .thumb_set ActorPhaseCallbackASymbol, 0x08115b6d
 .global ActorPhaseCallbackBSymbol
 .thumb_set ActorPhaseCallbackBSymbol, 0x08115ce5
-.global RetailCall_08005B58
-.thumb_set RetailCall_08005B58, 0x08005b59
-.global RetailCall_08005B6C
-.thumb_set RetailCall_08005B6C, 0x08005b6d
 .global RetailCall_080D38B4
 .thumb_set RetailCall_080D38B4, 0x080d38b5
 .global RetailCall_080D3B54
@@ -72,5 +68,3 @@
 .set gInitialPositionedSequence, 0x083a3dc0
 .global gMiddleOverlay
 .set gMiddleOverlay, 0x083a3df4
-.global gScenePalette
-.set gScenePalette, 0x03003860

@@ -5,7 +5,7 @@ void SelectProgressContinuation(u8 *flow_state)
 {
     struct ProgressChoiceRoot *root;
     struct ProgressChoiceSelection *selection;
-    PlayProgressChoiceCue(100);
+    PlaySound(100);
     root = gProgressChoiceRoot;
     selection = &root->selection;
     switch (selection->mode) {

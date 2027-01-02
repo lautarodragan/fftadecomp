@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
-extern void CopyTiles(const void *,void *,unsigned);
+extern void CpuSet(const void *,void *,unsigned);
 extern void DrawRecordIndicators(void *,unsigned,unsigned,unsigned);
 void RefreshThreeRowRecordIndicators(u8 *panel,const u8 *records,unsigned style)
 {
@@ -12,7 +12,7 @@ void RefreshThreeRowRecordIndicators(u8 *panel,const u8 *records,unsigned style)
  unsigned clear_value=0;
  panel[23]=4;
  zero=clear_value;
- CopyTiles(&zero,*(void **)(panel+12),0x01000000|2*((unsigned)panel[21]*panel[22]));
+ CpuSet(&zero,*(void **)(panel+12),0x01000000|2*((unsigned)panel[21]*panel[22]));
  ordinal=0;
  index=*(u16 *)(panel+26);
  while(ordinal<(*(s16 *)(panel+24)<3 ? *(s16 *)(panel+24):3)){

@@ -2,61 +2,69 @@
 #define FFTA_DMA_QUEUE_H
 
 #include "ffta/unsigned_types.h"
+#include "engine/routines.h"
 #include "graphics/dma_channel_state.h"
 
-/* Layout is verified by instruction offsets; some field roles are inferred. */
+/* A transfer for the next V-blank. The request belongs to the caller and must stay in
+ * memory until then; nothing is copied when it is queued. */
+enum DmaRequestKind { DMA_SINGLE = 0, DMA_ROWS = 1 };
+enum DmaRequestFlag {
+    DMA_WAIT_FOR_MAIN = 1,      /* not while the main loop is late */
+    DMA_FILL = 2,               /* source is a value, not an address */
+    DMA_DONE = 0x80
+};
+
 struct DmaRequest {
-    u8 state;
+    u8 kind;
     u8 flags;
     u16 unused02;
     u32 source;
     u32 destination;
     u32 control;
-    u16 remaining;
+    u16 rows;
     u16 source_stride;
     u16 destination_stride;
     u16 unused16;
     struct DmaRequest *next;
 };
 
-extern struct DmaRequest *gDmaQueueHead;
-extern u16 gDmaProcessMode;
-extern u32 gDmaFixedSourceValue;
+extern struct DmaRequest *gDmaQueue;
+extern u32 gDmaFillValue;
 
 
-void StopCompletedDmaChannels(void);
-void InitializeDmaChannels(void);
+void StopHBlankDmasForVBlank(void);
+void InitializeDma(void);
 void ProcessDmaChannelShadows(void);
-void ProcessDmaQueue(void);
-void WaitForDmaChannelIdle(u32 channel);
-void DisableDmaChannel(u32 channel);
-void StageDmaChannelTransfer(u32 channel, u32 source, u32 destination,
+void RunDmaQueue(void);
+void WaitForDma(u32 channel);
+void StopDma(u32 channel);
+void StartHBlankDma(u32 channel, u32 source, u32 destination,
                              u32 control);
-int TryStageDmaTransfer(u32 source, u32 destination, u32 control);
-void CancelDmaChannel(u32 channel);
-int TryStartDmaFill32(u32 value, u32 destination, u32 count);
-int TryStartDmaFill16(u16 value, u32 destination, u32 count);
-int TryStartDmaCopy32(u32 source, u32 destination, u16 count);
-int TryStartDmaCopy16(u32 source, u32 destination, u16 count);
+int StartHBlankDmaOnFreeChannel(u32 source, u32 destination, u32 control);
+void StopHBlankDma(u32 channel);
+int DmaFill32(u32 value, u32 destination, u32 count);
+int DmaFill16(u16 value, u32 destination, u32 count);
+int DmaCopy32(u32 source, u32 destination, u16 count);
+int DmaCopy16(u32 source, u32 destination, u16 count);
 
 void QueueDmaCopy16(struct DmaRequest *request, u32 source, u32 destination,
                     u16 count);
 void QueueDmaCopy32(struct DmaRequest *request, u32 source, u32 destination,
                     u16 count);
-void QueueDmaFixedSource16(struct DmaRequest *request, u16 source,
+void QueueDmaFill16(struct DmaRequest *request, u16 source,
                            u32 destination, u16 count);
-void QueueDmaFixedSource32(struct DmaRequest *request, u32 source,
+void QueueDmaFill32(struct DmaRequest *request, u32 source,
                            u32 destination, u16 count);
-void QueueDmaSequence16(struct DmaRequest *request, u32 source, u32 destination,
+void QueueDmaCopyRows16(struct DmaRequest *request, u32 source, u32 destination,
                         u16 count, u16 remaining, u16 source_stride,
                         u16 destination_stride);
-void QueueDmaSequence32(struct DmaRequest *request, u32 source, u32 destination,
+void QueueDmaCopyRows32(struct DmaRequest *request, u32 source, u32 destination,
                         u16 count, u16 remaining, u16 source_stride,
                         u16 destination_stride);
-void QueueDmaFixedSequence16(struct DmaRequest *request, u16 source,
+void QueueDmaFillRows16(struct DmaRequest *request, u16 source,
                              u32 destination, u16 count, u16 remaining,
                              u16 destination_stride);
-void QueueDmaFixedSequence32(struct DmaRequest *request, u32 source,
+void QueueDmaFillRows32(struct DmaRequest *request, u32 source,
                              u32 destination, u16 count, u16 remaining,
                              u16 destination_stride);
 

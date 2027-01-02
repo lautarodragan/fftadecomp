@@ -5,7 +5,7 @@ u8 CollectAvailableMissionItems(struct MissionInventoryRecord **output)
     struct MissionInventoryRecord *record;
     u32 count;
     s32 remaining;
-    gMissionInventoryClear((u8 *)output, 264);
+    gClearBytes((u8 *)output, 264);
     record = gMissionInventory;
     count = 0;
     remaining = 63;

@@ -13,7 +13,7 @@ typedef struct {
 
 extern ValueRow *func_0800C614(void *object);
 extern void func_0800C64C(void *object);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 void func_0800D9E0(void *object, u8 mode, u8 row, u8 index, u8 count,
                    const void *source)
@@ -33,7 +33,7 @@ void func_0800D9E0(void *object, u8 mode, u8 row, u8 index, u8 count,
     }
     /* CpuCopy16-style control word: (byte size >> 1) & 0x1FFFFF, as in
      * src/0800DA88.c, the copy for the same object's halfword buffer. */
-    func_0814186C(source, &values->values[index],
+    CpuSet(source, &values->values[index],
                   ((count * sizeof(u16)) >> 1) & 0x1FFFFF);
     func_0800C64C(object);
 }

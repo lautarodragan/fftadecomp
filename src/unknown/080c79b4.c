@@ -1,7 +1,7 @@
 struct ListNode { unsigned int word; struct ListNode *previous; struct ListNode *next; };
 struct ListOwner { void *pool; struct ListNode *head; };
 extern void FreeRemainingListNodes(void *pool, struct ListNode *node);
-extern void ReleaseHeadAllocation(void *pool, void *allocation);
+extern void FreeMemory(void *pool, void *allocation);
 void ClearContainerList(struct ListOwner *owner)
 {
     void *pool = owner->pool;
@@ -10,7 +10,7 @@ void ClearContainerList(struct ListOwner *owner)
         struct ListNode *next = head->next;
         if (next != 0)
             FreeRemainingListNodes(pool, next);
-        ReleaseHeadAllocation(pool, head);
+        FreeMemory(pool, head);
     }
     owner->head = 0;
 }

@@ -126,23 +126,23 @@ extern State08076560 *data_03002818;
 extern Game08076560 g_state_02000000;
 extern Unit08076560 g_state_02000080[];
 extern Window08076560 data_030009E0[];
-extern Input08076560 data_03000000;
+extern Input08076560 gKeys;
 extern Display08076560 data_03000E30;
 extern Table data_03002730;
-extern Layer08076560 data_030008B0;
-extern Layer08076560 data_03000990;
-extern Layer08076560 data_03000E80;
+extern Layer08076560 gBackground2;
+extern Layer08076560 gBackground3;
+extern Layer08076560 gBackground1;
 extern const MenuEntry08076560 data_08393B5C[];
 extern u8 data_02003CB0[];
 extern u8 data_06014300[];
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 /* 0x0200F228..0x0200F22B are named by this function's literal pools. */
 extern u8 data_0200F228;
 extern u8 data_0200F229;
 extern u8 data_0200F22A;
 extern u8 data_0200F22B;
 
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 extern void func_08079690(u32 mode);
 extern void func_080895D0(void);
 extern void func_080753C8(void);
@@ -186,7 +186,7 @@ extern const u8 *func_080CB808(Unit08076560 *unit);
 extern u8 *func_080CB868(u8 *buffer, Unit08076560 *unit);
 extern void func_080CB8D4(void *object, u8 index);
 extern const u8 *func_080CB928(Unit08076560 *unit);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_080775A8(void *unused, u8 *state);
 extern void func_08078818(void *unused, u8 *state);
 extern void func_08085AA8(void *unused, u8 *state);
@@ -210,7 +210,7 @@ void func_08076560(void *unused, u8 *state)
 
     switch (*state) {
     case 0:
-        func_08141540(0x65);
+        PlaySound(0x65);
         data_03002818->field_44d = 1;
         clear_entries(0);
         data_03002818->unit =
@@ -259,7 +259,7 @@ void func_08076560(void *unused, u8 *state)
         data_03002818->saved_mode = data_03002818->mode;
         data_03002818->counter = 0;
         data_03002818->mode = 3;
-        OpenHelpDialog(data_02003CB0, value, &data_03000990, &data_03000E80);
+        OpenHelpDialog(data_02003CB0, value, &gBackground3, &gBackground1);
         *state = 0x1B;
         break;
     }
@@ -272,8 +272,8 @@ void func_08076560(void *unused, u8 *state)
         *state = 0x1C;
         break;
     case 0x1C:
-        data_03000000.held = 0;
-        data_03000000.pressed = 0;
+        gKeys.held = 0;
+        gKeys.pressed = 0;
         if (data_03002818->timer) {
             data_03002818->timer--;
         } else {
@@ -300,18 +300,18 @@ void func_08076560(void *unused, u8 *state)
             data_03002818->counter--;
             break;
         }
-        if (data_03000000.pressed == 4) {
+        if (gKeys.pressed == 4) {
             *state = 0x1A;
-        } else if (data_03000000.pressed & 1) {
+        } else if (gKeys.pressed & 1) {
             choice = func_08089D64(&data_03002818->menu);
-            func_08141540(0x64);
+            PlaySound(0x64);
             if (choice == 0) {
                 data_0200F228 = 0xD;
             } else if (choice == 1) {
                 data_0200F228 = 0xF;
             } else if (choice == 2) {
                 if (data_03002818->unit->unknown_06 > 5) {
-                    func_08141540(0x6A);
+                    PlaySound(0x6A);
                     break;
                 }
                 data_0200F228 = 0x11;
@@ -324,7 +324,7 @@ void func_08076560(void *unused, u8 *state)
                          || func_080C8194(data_03002818->unit, 4)
                          || func_080C8194(data_03002818->unit, 12)
                          || func_080C8194(data_03002818->unit, 6))) {
-                    func_08141540(0x6A);
+                    PlaySound(0x6A);
                     break;
                 }
                 data_0200F228 = 0x13;
@@ -337,11 +337,11 @@ void func_08076560(void *unused, u8 *state)
             data_030009E0[data_0200F229].unknown_05 = 3;
             func_0808A604(4, 0xC);
             *state = 0x22;
-        } else if (data_03000000.pressed & 2) {
+        } else if (gKeys.pressed & 2) {
             if (!(data_03002818->control & 2)) {
                 data_03002818->submode = 0;
                 func_08089CAC(&data_03002818->menu);
-                func_08141540(0x69);
+                PlaySound(0x69);
                 data_0200F229 = 4;
                 data_0200F228 = 5;
                 data_030009E0[data_0200F229].unknown_05 = 3;
@@ -349,28 +349,28 @@ void func_08076560(void *unused, u8 *state)
                 *state = 0x22;
                 break;
             }
-        } else if (data_03000000.pressed & 0x20) {
+        } else if (gKeys.pressed & 0x20) {
             if (data_03002818->item_count == 1)
                 break;
             if (!(data_03002818->control & 2)) {
                 clear_entries(0);
-                func_08141540(0x74);
+                PlaySound(0x74);
                 func_08072C78(0x2000, 1);
                 data_03002818->counter = 0;
                 *state = 0x17;
             }
-        } else if (data_03000000.pressed & 0x10) {
+        } else if (gKeys.pressed & 0x10) {
             if (data_03002818->item_count == 1)
                 break;
             if (!(data_03002818->control & 2)) {
                 clear_entries(0);
-                func_08141540(0x74);
+                PlaySound(0x74);
                 data_03002818->counter = 0;
                 func_08072C78(0x1000, 1);
                 *state = 0x17;
             }
         }
-        if (func_08088FEC(&data_03002818->menu, data_03000000.repeated)) {
+        if (func_08088FEC(&data_03002818->menu, gKeys.repeated)) {
             func_0808B890(4, func_0808B8E4(4, 1, 1,
                           data_03002818->menu.selection * 2 + 2),
                           10, 0xC000);
@@ -381,7 +381,7 @@ void func_08076560(void *unused, u8 *state)
         break;
     }
     case 3:
-        func_08141540(0x65);
+        PlaySound(0x65);
         func_08074DC4();
         func_08074FA4(data_03002818->unit);
         func_080750D8(data_03002818->unit);
@@ -414,52 +414,52 @@ void func_08076560(void *unused, u8 *state)
             u16 zero;
             u16 *p = &zero;
             *p = 0;
-            func_0814186C(p, func_0808B8E4(0, 1, 6, 9), 0x01000001);
+            CpuSet(p, func_0808B8E4(0, 1, 6, 9), 0x01000001);
         }
         {
             u16 zero;
             u16 *p = &zero;
             *p = 0;
-            func_0814186C(p, func_0808B8E4(0, 1, 6, 10), 0x01000001);
+            CpuSet(p, func_0808B8E4(0, 1, 6, 10), 0x01000001);
         }
         {
             u16 zero;
             u16 *p = &zero;
             *p = 0;
-            func_0814186C(p, func_0808B8E4(0, 1, 11, 14), 0x01000003);
+            CpuSet(p, func_0808B8E4(0, 1, 11, 14), 0x01000003);
         }
         {
             u16 zero;
             u16 *p = &zero;
             *p = 0;
-            func_0814186C(p, func_0808B8E4(0, 1, 11, 15), 0x01000003);
+            CpuSet(p, func_0808B8E4(0, 1, 11, 15), 0x01000003);
         }
         {
             u16 zero;
             u16 *p = &zero;
             *p = 0;
-            func_0814186C(p, func_0808B8E4(0, 1, 11, 17), 0x01000003);
+            CpuSet(p, func_0808B8E4(0, 1, 11, 17), 0x01000003);
         }
         {
             u16 zero;
             u16 *p = &zero;
             *p = 0;
-            func_0814186C(p, func_0808B8E4(0, 1, 11, 18), 0x01000003);
+            CpuSet(p, func_0808B8E4(0, 1, 11, 18), 0x01000003);
         }
         {
             u16 zero;
             u16 *p = &zero;
             *p = 0;
-            func_0814186C(p, data_030008B0.map,
-                          (data_030008B0.width * data_030008B0.height) |
+            CpuSet(p, gBackground2.map,
+                          (gBackground2.width * gBackground2.height) |
                               0x01000000);
         }
         {
             u16 zero;
             u16 *p = &zero;
             *p = 0;
-            func_0814186C(p, data_03000990.map,
-                          (data_03000990.width * data_03000990.height) |
+            CpuSet(p, gBackground3.map,
+                          (gBackground3.width * gBackground3.height) |
                               0x01000000);
         }
         data_03002818->counter = 0;
@@ -468,7 +468,7 @@ void func_08076560(void *unused, u8 *state)
         *state = 0x16;
         break;
     case 0xD:
-        func_08006ADC(&data_03002730, 2, (u32)func_080775A8);
+        SetRoutine(&data_03002730, 2, (u32)func_080775A8);
         *state = 0xE;
         break;
     case 0xE:
@@ -478,7 +478,7 @@ void func_08076560(void *unused, u8 *state)
         *state = 3;
         break;
     case 0xF:
-        func_08006ADC(&data_03002730, 2, (u32)func_08078818);
+        SetRoutine(&data_03002730, 2, (u32)func_08078818);
         *state = 0x10;
         break;
     case 0x10:
@@ -488,7 +488,7 @@ void func_08076560(void *unused, u8 *state)
         *state = 3;
         break;
     case 0x11:
-        func_08006ADC(&data_03002730, 2, (u32)func_08085AA8);
+        SetRoutine(&data_03002730, 2, (u32)func_08085AA8);
         *state = 0x12;
         break;
     case 0x12:
@@ -498,7 +498,7 @@ void func_08076560(void *unused, u8 *state)
         *state = 3;
         break;
     case 0x13:
-        func_08006ADC(&data_03002730, 2, (u32)func_080868D4);
+        SetRoutine(&data_03002730, 2, (u32)func_080868D4);
         *state = 0x14;
         break;
     case 0x14:
@@ -565,8 +565,8 @@ void func_08076560(void *unused, u8 *state)
                 u16 zero;
                 u16 *p = &zero;
                 *p = 0;
-                func_0814186C(p, data_03000E80.map,
-                              (data_03000E80.width * data_03000E80.height) |
+                CpuSet(p, gBackground1.map,
+                              (gBackground1.width * gBackground1.height) |
                                   0x01000000);
             }
             *state = data_0200F228;
@@ -597,15 +597,15 @@ void func_08076560(void *unused, u8 *state)
             func_0804C788(data_03000E30.entries, 0x19, x, y);
             resource = func_080CB808(data_03002818->unit);
             func_080CB868(buffer, data_03002818->unit);
-            func_0814186C(buffer, data_06014300, ((u32)resource << 10) >> 11);
+            CpuSet(buffer, data_06014300, ((u32)resource << 10) >> 11);
             object = (u8 *)data_03002818 + 0x2E8;
             func_080CB8D4(object, func_080CB7C0(data_03002818->unit, 1));
             data_03002818->field_454 = func_080CB928(data_03002818->unit);
             data_03002818->changed = 3;
-            func_0814186C((u8 *)data_03002818 + 0x28,
-                          data_03003860, 0x04000080);
-            func_0814186C((u8 *)data_03002818 + 0x228,
-                          data_03003860 + 0x100, 0x04000080);
+            CpuSet((u8 *)data_03002818 + 0x28,
+                          gPaletteBuffer, 0x04000080);
+            CpuSet((u8 *)data_03002818 + 0x228,
+                          gPaletteBuffer + 0x100, 0x04000080);
             *state = 1;
         }
         break;

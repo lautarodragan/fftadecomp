@@ -23,7 +23,7 @@ typedef char ParametersSize[sizeof(struct DefinitionTransitionParameters) == 28 
 typedef char EventSize[sizeof(struct DefinitionTransitionEvent) == 28 ? 1 : -1];
 
 extern u32 AdvanceDefinitionTransition(TaskNode *, u16 *, void *);
-extern TaskNode *CreateDefinitionTask(TaskCallback, u16, const void *, TaskNode *);
+extern TaskNode *CreateTask(TaskCallback, u16, const void *, TaskNode *);
 
 TaskNode *CreateDefinitionTransition(void *object, const u16 *first_point,
     const u16 *second_point, u32 mode, u32 count, void *first_values,
@@ -42,6 +42,6 @@ TaskNode *CreateDefinitionTransition(void *object, const u16 *first_point,
     parameters.third_values = third_values;
     event.flags = flags;
     event.parameters = &parameters;
-    return CreateDefinitionTask((TaskCallback)AdvanceDefinitionTransition,
+    return CreateTask((TaskCallback)AdvanceDefinitionTransition,
                                 84, &event, parent);
 }

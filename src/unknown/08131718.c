@@ -7,8 +7,8 @@ u32 ReadEffectRandomTargetByte10(struct EffectRandomContext *context)
         return context->target->value;
     if (context->target->value == 0)
         return 0;
-    random_value = (s16)EffectNextRandom();
+    random_value = (s16)NextRandom();
     /* RNG is opaque at this boundary: reload the target and its bound. */
     bound = context->target->value;
-    return (u32)EffectSignedRemainder(random_value, bound) + 1u;
+    return (u32)__modsi3(random_value, bound) + 1u;
 }

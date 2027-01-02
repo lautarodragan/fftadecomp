@@ -39,8 +39,8 @@ typedef struct {
 extern LinkState *g_state_03002810;
 extern const u8 data_08391CA4[];
 extern u8 func_080363C0(u8 identifier, const u8 *map);
-extern void func_0814186C(const void *source, void *destination, u32 control);
-extern u32 func_08002804(void);
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern u32 NextRandom(void);
 extern u8 func_0803A7EC(u8 *index, const u8 *values);
 extern u8 func_0803A838(u8 *index, const u8 *values);
 extern u8 func_0803A8C0(u8 *index, const u8 *values);
@@ -60,9 +60,9 @@ u8 func_0803A958(u32 entry, s32 depth)
     u8 index;
 
     /* The neighbours are collected as func_0803AD08 (src/0803AD08.c) does. */
-    func_0814186C(&clear_indices, indices, 0x01000002);
+    CpuSet(&clear_indices, indices, 0x01000002);
     clear_values = 0;
-    func_0814186C(&clear_values, values, 0x01000002);
+    CpuSet(&clear_values, values, 0x01000002);
     record = g_state_03002810->map->entries[entry].record - 1;
 
     value = g_state_03002810->records[record].second0;
@@ -130,7 +130,7 @@ u8 func_0803A958(u32 entry, s32 depth)
                         } else {
                             value = 1;
                             g_state_03002810->map->entries[entry].unknown_08 =
-                                (s16)func_08002804() % 21 - 127;
+                                (s16)NextRandom() % 21 - 127;
                         }
                     }
                 }
@@ -154,7 +154,7 @@ u8 func_0803A958(u32 entry, s32 depth)
                     } else {
                         value = 1;
                         g_state_03002810->map->entries[entry].unknown_09 =
-                            (s16)func_08002804() % 21 - 127;
+                            (s16)NextRandom() % 21 - 127;
                     }
                 }
             }
@@ -176,7 +176,7 @@ u8 func_0803A958(u32 entry, s32 depth)
                     } else {
                         value = 1;
                         g_state_03002810->map->entries[entry].unknown_0A =
-                            (s16)func_08002804() % 21 - 127;
+                            (s16)NextRandom() % 21 - 127;
                     }
                 }
             }

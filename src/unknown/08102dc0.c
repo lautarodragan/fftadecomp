@@ -45,7 +45,7 @@ extern const u8 data_0839F0C4[];
 extern const u8 data_0894848C[];
 extern const u8 data_0839F0DC[];
 extern const u8 data_0839F0F4[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *object, const void *descriptor, u32 mode,
                          u32 priority, u32 flags, void *parent);
@@ -74,7 +74,7 @@ extern void *func_080DFD8C(const void *descriptor, u32 mode, u32 priority,
                          u32 flags, void *parent);
 extern u8 func_080DE1F0(void *movement);
 extern void *func_080D3F08(void *animation);
-extern u32 func_080035A8(u32 index);
+extern u32 GetBackgroundDisplayBit(u32 index);
 extern void *func_080D4774(void *overlay);
 extern void *func_080D6134(void *effect);
 extern void *func_080DBA5C(void *attachment);
@@ -170,8 +170,8 @@ u32 func_08102DC0(void *task, EffectCommand *command, EffectState *state)
         if (state->animation) {
             break;
         }
-        mask = func_080035A8(2);
-        control_flags = &g_control_flags_03000940;
+        mask = GetBackgroundDisplayBit(2);
+        control_flags = &gDisplayRegisters;
         flags = *control_flags;
         *control_flags = flags & ~mask;
         state->overlay = func_080D4774(state->overlay);

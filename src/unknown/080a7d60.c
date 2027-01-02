@@ -9,7 +9,7 @@ struct OwnerCommandSequence {
 typedef char CurrentOffset[(u32)&((struct OwnerCommandSequence *)0)->progress.current==8?1:-1];
 typedef char CountOffset[(u32)&((struct OwnerCommandSequence *)0)->progress.count==10?1:-1];
 typedef char HistoryOffset[(u32)&((struct OwnerCommandSequence *)0)->progress.history==12?1:-1];
-extern void (*const ClearOwnerCommandMemory)(void *destination, u32 bytes);
+extern void (*const gClearBytes)(void *destination, u32 bytes);
 
 static inline void PushOwnerCommandState(struct OwnerCommandSequence *sequence, u16 state)
 {
@@ -19,7 +19,7 @@ void InitializeOwnerCommandSequence(struct OwnerCommandSequence *sequence,
                                    struct OwnerRecord *owner)
 {
     u16 final_state;
-    ClearOwnerCommandMemory(sequence, 80);
+    gClearBytes(sequence, 80);
     sequence->owner = owner;
     final_state = 0;
     sequence->progress.current = 8;

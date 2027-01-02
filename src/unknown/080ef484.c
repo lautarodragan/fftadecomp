@@ -7,7 +7,7 @@ struct Work {s16 x,y;u16 counter,unused6;struct Interpolator interpolation;void 
 typedef char WorkSize[sizeof(struct Work)==36?1:-1];
 extern void ConfigureResource(u8,u8,u16,s16,s16);
 extern void *CreateResource(u8,const void*,u16,u8);
-extern u32 GetLayerMask(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern struct Task *CreateAuxiliary(const void*,struct Task*);
 extern void BeginInterpolation(struct Interpolator*,s16,s16,u16);
 extern struct Task *CreateStage(const void*,u8,u16,u16,struct Task*);
@@ -21,7 +21,7 @@ extern u16 *GetScanlineBuffer(struct Task*);
 extern void SetScanlineFlagFour(struct Task*,u8);
 extern struct Task *PollScanline(struct Task*);
 extern void *PollResource(void*,u8);
-extern u16 gDisplayControl;
+extern u16 gDisplayRegisters;
 extern const u8 gResource[],gAuxiliary[],gStageSequence[];
 u32 AdvanceTargetLayerEffect(struct Task*,struct Event*,struct Work*) __asm__("RemainingBand43_000EF484");
 u32 AdvanceTargetLayerEffect(struct Task *task,struct Event *event,struct Work *work)
@@ -34,10 +34,10 @@ u32 AdvanceTargetLayerEffect(struct Task *task,struct Event *event,struct Work *
         work->y=event->y;
         ConfigureResource(1,3,0,work->x,work->y);
         work->resource=CreateResource(1,gResource,930,6);
-        mask=GetLayerMask(3);
-        control=gDisplayControl;
+        mask=GetBackgroundDisplayBit(3);
+        control=gDisplayRegisters;
         control|=mask;
-        gDisplayControl=control;
+        gDisplayRegisters=control;
         work->auxiliary=CreateAuxiliary(gAuxiliary,task);
         BeginInterpolation(&work->interpolation,work->y,(s16)(work->y-24),60);
         work->sequence=CreateStage(gStageSequence,1,4,0,task);
@@ -75,8 +75,8 @@ u32 AdvanceTargetLayerEffect(struct Task *task,struct Event *event,struct Work *
         for(index=0;index<work->counter;index++)buffer[index]+=2;
         work->counter+=2;
         if(work->counter>72) {
-            u32 mask=GetLayerMask(3);
-            gDisplayControl&=~mask;
+            u32 mask=GetBackgroundDisplayBit(3);
+            gDisplayRegisters&=~mask;
             event->state++;
         }
         break;

@@ -45,7 +45,7 @@ typedef struct {
     u8  *flags;
 } Table;
 
-void func_08006ADC(Table *t, u8 index, u32 value);
+void SetRoutine(Table *t, u8 index, u32 value);
 
 /* 0x0801CD4C - 26 bytes + literal pool - MATCH.
  * NB: keep the 0x02007F10 address in a variable in the function body - as a

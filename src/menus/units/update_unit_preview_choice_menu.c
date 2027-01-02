@@ -26,7 +26,7 @@ status->status=1;}
    F_CopyUnitGraphic(graphic_buffer,graphic_unit);
    {void *destination=(void*)0x06014300;
 graphic_size<<=10;graphic_size>>=11;
-    F_CpuSet(graphic_buffer,destination,graphic_size);}}
+    CpuSet(graphic_buffer,destination,graphic_size);}}
   if(F_Restricted(UNIT(gContext)))F_SetLabel(LABEL_BUFFER(gContext),(u8)F_LabelId(UNIT(gContext),0));
   else F_SetLabel(LABEL_BUFFER(gContext),(u8)F_LabelId(UNIT(gContext),1));
   {void *result=F_GetDisplay(UNIT(gContext));
@@ -40,7 +40,7 @@ DISPLAY_HANDLE(gContext)=result;EFFECT_FLAGS(gContext)=3;}
   {struct Context *preview=gContext;SAVED_PREVIEW(preview)=PREVIEW(preview);}PREVIEW(gContext)=0;
   {struct Context *cursor=gContext;SAVED_CURSOR(cursor)=CATEGORY_CURSOR(cursor);}
   COUNTER(gContext)=0;CATEGORY_CURSOR(gContext)=3;
-  OpenHelpDialog(gTextScratch,message_id,&gSurfaceB,&gSurfaceD);*state=27;break;
+  OpenHelpDialog(gTextScratch,message_id,&gBackground3,&gBackground1);*state=27;break;
  }
  case 27:
   if(!UpdateDialog())break;
@@ -55,13 +55,13 @@ DISPLAY_HANDLE(gContext)=result;EFFECT_FLAGS(gContext)=3;}
  case 2:
   if(gKeys.pressed==4) {*state=26;goto poll_selector;}
   if(gKeys.pressed&1) {
-   selected=F_SelectorIndex(SELECTOR(gContext));F_SetSound(100);
+   selected=F_SelectorIndex(SELECTOR(gContext));PlaySound(100);
    if(selected==0)gResume=13;
    else if(selected==1)gResume=15;
-   else {if(!gChoicesAvailable){F_SetSound(106);break;}gResume=17;}
+   else {if(!gChoicesAvailable){PlaySound(106);break;}gResume=17;}
    F_HideSelector(SELECTOR(gContext));gWaitWindow=4;{struct Window *active_window=gWindows;active_window+=4;active_window->flags=3;}F_SetWindow(4,12);*state=34;
   } else if(gKeys.pressed&2) {
-   PREVIEW(gContext)=0;F_HideSelector(SELECTOR(gContext));F_SetSound(105);
+   PREVIEW(gContext)=0;F_HideSelector(SELECTOR(gContext));PlaySound(105);
    gWaitWindow=4;{struct Window *active_window=gWindows;active_window+=4;active_window->flags=3;}F_SetWindow(4,12);gAlternate=5;gResume=25;*state=34;break;
   }
 poll_selector:
@@ -72,7 +72,7 @@ poll_selector:
   }
   break;
  case 3:
-  F_SetSound(101);
+  PlaySound(101);
   {u8 *availability=&gChoicesAvailable;*availability=F_HasChoices(UNIT(gContext));}
   F_InitSelector(SELECTOR(gContext),gSelectorData,3,28,0,1,0,1,0,0,CATEGORY(gContext));
   F_PollSelector(SELECTOR(gContext),0);
@@ -82,21 +82,21 @@ poll_selector:
  case 4:break;
  case 5:
   fill0=0;
-  F_CpuSet((const void *)&fill0,F_GetText(0,1,6,9),0x01000001);
-  fill1=0;F_CpuSet((const void *)&fill1,F_GetText(0,1,6,10),0x01000001);
-  fill2=0;F_CpuSet((const void *)&fill2,F_GetText(0,1,11,14),0x01000003);
-  fill3=0;F_CpuSet((const void *)&fill3,F_GetText(0,1,11,15),0x01000003);
-  fill4=0;F_CpuSet((const void *)&fill4,F_GetText(0,1,11,17),0x01000003);
-  fill5=0;F_CpuSet((const void *)&fill5,F_GetText(0,1,11,18),0x01000003);
-  fill6=0;F_CpuSet((const void *)&fill6,gSurfaceA.data,(gSurfaceA.width*gSurfaceA.height)|0x01000000);
-  fill7=0;F_CpuSet((const void *)&fill7,gSurfaceB.data,(gSurfaceB.width*gSurfaceB.height)|0x01000000);
+  CpuSet((const void *)&fill0,F_GetText(0,1,6,9),0x01000001);
+  fill1=0;CpuSet((const void *)&fill1,F_GetText(0,1,6,10),0x01000001);
+  fill2=0;CpuSet((const void *)&fill2,F_GetText(0,1,11,14),0x01000003);
+  fill3=0;CpuSet((const void *)&fill3,F_GetText(0,1,11,15),0x01000003);
+  fill4=0;CpuSet((const void *)&fill4,F_GetText(0,1,11,17),0x01000003);
+  fill5=0;CpuSet((const void *)&fill5,F_GetText(0,1,11,18),0x01000003);
+  fill6=0;CpuSet((const void *)&fill6,gBackground2.data,(gBackground2.width*gBackground2.height)|0x01000000);
+  fill7=0;CpuSet((const void *)&fill7,gBackground3.data,(gBackground3.width*gBackground3.height)|0x01000000);
   {struct Context *completed=gContext;COUNTER(completed)=0; EFFECT_DELAY(completed)=8;}
   gResume=254;*state=22;break;
- case 13:F_Register(&gTasks,2,EquipmentCallback);*state=14;break;
+ case 13:SetRoutine(&gTasks,2,EquipmentCallback);*state=14;break;
  case 14:if(gTasks.states[2]==255){CATEGORY(gContext)=0;*state=3;}break;
- case 15:F_Register(&gTasks,2,AbilityAssignmentCallback);*state=16;break;
+ case 15:SetRoutine(&gTasks,2,AbilityAssignmentCallback);*state=16;break;
  case 16:if(gTasks.states[2]==255){CATEGORY(gContext)=1;*state=3;}break;
- case 17:F_Register(&gTasks,2,JobChangeCallback);*state=18;break;
+ case 17:SetRoutine(&gTasks,2,JobChangeCallback);*state=18;break;
  case 18:if(gTasks.states[2]==255){CATEGORY(gContext)=2;*state=3;}break;
  case 21:
   if(COUNTER(gContext)++<=14) {
@@ -119,7 +119,7 @@ scroll=gContext;*scroll_x=SCROLL_SOURCE_X(scroll)/8;gScrollY=SCROLL_SOURCE_Y(scr
     }}
    SCROLL_SOURCE_Y(gContext)-=64;
   } else {
-   F_RemoveGraphic(gGraphics.resource,26);fill8=0;F_CpuSet((const void *)&fill8,gSurfaceD.data,(gSurfaceD.width*gSurfaceD.height)|0x01000000);*state=gResume;
+   F_RemoveGraphic(gGraphics.resource,26);fill8=0;CpuSet((const void *)&fill8,gBackground1.data,(gBackground1.width*gBackground1.height)|0x01000000);*state=gResume;
   }
   break;
  case 23:
@@ -133,9 +133,9 @@ scroll=gContext;*scroll_x=SCROLL_SOURCE_X(scroll)/8;gScrollY=SCROLL_SOURCE_Y(scr
     F_CopyUnitGraphic(graphic_buffer,graphic_unit);
     {void *destination=(void*)0x06014300;
 graphic_size<<=10;graphic_size>>=11;
-    F_CpuSet(graphic_buffer,destination,graphic_size);}}
+    CpuSet(graphic_buffer,destination,graphic_size);}}
    F_SetLabel(LABEL_BUFFER(gContext),(u8)F_LabelId(UNIT(gContext),1));display_result=F_GetDisplay(UNIT(gContext));DISPLAY_HANDLE(gContext)=display_result;EFFECT_FLAGS(gContext)=3;
-   F_CpuSet((u8*)gContext+40,gScratch,0x04000080);F_CpuSet((u8*)gContext+552,gScratch+512,0x04000080);*state=1;
+   CpuSet((u8*)gContext+40,gPaletteBuffer,0x04000080);CpuSet((u8*)gContext+552,gPaletteBuffer+512,0x04000080);*state=1;
   }
   break;
  case 34:
@@ -144,7 +144,7 @@ graphic_size<<=10;graphic_size>>=11;
  case 24:
   Y(gContext)+=8;F_MoveGraphic(gGraphics.resource,25,(u8)X(gContext),(u8)Y(gContext));GRAPHIC_OFFSET(gContext)+=8;
   ++gWindows[2].timer;F_SetWindow(2,3);TICK(gContext)=(TICK(gContext)+1)%240;
-  if(ROW(gContext)==4)F_SetSound(142);
+  if(ROW(gContext)==4)PlaySound(142);
   if(--ROW(gContext)==0){*state=gResume;gResume=gAlternate;}
   F_SetRow(8,(u8)ROW(gContext));break;
  case 25:

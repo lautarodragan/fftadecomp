@@ -58,8 +58,8 @@ extern const u8 data_08950000[];
 extern const u8 data_08950F4C[];
 extern void func_0803687C(u32 mode);
 extern void func_08036B18(u32 mode);
-extern void func_08141520(u16 value);
-extern u32 func_08002804(void);
+extern void PlaySoundOnOwnPlayer(u16 value);
+extern u32 NextRandom(void);
 extern void func_0804C4D4(Entry *, u16, u16, u8, u8, u8, u8,
                          const u8 *, const u8 *, u16);
 
@@ -121,7 +121,7 @@ void func_0803701C(u32 animate)
                 /* Stored again here: 0x0803715C. */
                 delay = 0;
                 if (g_state_03002810->timer == 28)
-                    func_08141520(222);
+                    PlaySoundOnOwnPlayer(222);
                 if (g_state_03002810->timer < 48)
                     py += data_08391878[g_state_03002810->timer++];
                 break;
@@ -136,8 +136,8 @@ void func_0803701C(u32 animate)
                 break;
             case 2:
                 delay = 2;
-                px += (s16)func_08002804() % 6 - 3;
-                py += (s16)func_08002804() % 6 - 3;
+                px += (s16)NextRandom() % 6 - 3;
+                py += (s16)NextRandom() % 6 - 3;
                 break;
             case 3: {
                 s32 step;

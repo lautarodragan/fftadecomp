@@ -12,5 +12,3 @@
 .set gSceneContentDefinitions, 0x08563a70
 .global gSceneContentSave
 .set gSceneContentSave, 0x02000000
-.global gSceneTransitionControl
-.set gSceneTransitionControl, 0x0200f390

@@ -43,7 +43,7 @@ typedef struct {
     GrantedAbilityGroup entries[3];
 } ItemGrantedAbilityGroups;
 
-extern BufferInitializer const gGrantedAbilityGroupClearCallbacks[] __asm__("g_callbacks_0836D4B8");
+extern BufferInitializer const gClearBytes[];
 extern const ItemAbilitySourceSet gItemAbilitySourceSets[] __asm__("g_table_08520080");
 extern const GrantedAbilityJobView gGrantedAbilityJobDefinitions[] __asm__("g_table_08521A14");
 extern s32 GetItemProperty(u16 entry, u8 selector) __asm__("func_080CA7A4");
@@ -59,7 +59,7 @@ u8 BuildItemGrantedAbilityGroups(u16 item, ItemGrantedAbilityGroups *out)
     s32 n;
     s32 k;
 
-    gGrantedAbilityGroupClearCallbacks[0](out, 0x1C);
+    gClearBytes[0](out, 0x1C);
     table = &gItemAbilitySourceSets[GetItemProperty(item, ITEM_PROPERTY_ABILITY_SET_ID)];
     if (table->count == 0)
         return 0;

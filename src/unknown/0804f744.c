@@ -33,9 +33,9 @@ typedef struct {
     u8 cooldown;
 } MenuState;
 
-extern InputState data_03000000;
-extern void func_08141570(u32 channel, u32 sound);
-extern void func_08141540(u32 sound);
+extern InputState gKeys;
+extern void PlaySoundOn(u32 channel, u32 sound);
+extern void PlaySound(u32 sound);
 extern u16 func_080502EC(MenuState *state);
 extern u8 func_0805033C(MenuState *state, u16 buttons);
 extern u8 func_08050394(MenuState *state, u16 buttons);
@@ -53,9 +53,9 @@ u8 func_0804F744(MenuState *state)
         state->cooldown--;
         return 0;
     }
-    buttons = data_03000000.pressed;
+    buttons = gKeys.pressed;
     if (buttons & 2) {
-        func_08141570(1, 0x69);
+        PlaySoundOn(1, 0x69);
         state->active = 0;
         state->selection = -1;
         return 1;
@@ -64,10 +64,10 @@ u8 func_0804F744(MenuState *state)
         selection = func_080502EC(state);
 
         if (state->available[selection - 1] == 0) {
-            func_08141570(1, 0x6B);
+            PlaySoundOn(1, 0x6B);
             return 0;
         }
-        func_08141540(0x64);
+        PlaySound(0x64);
         state->active = 0;
         state->selection = selection;
         return 1;
@@ -86,12 +86,12 @@ u8 func_0804F744(MenuState *state)
             state->data->group--;
     }
     if (changed) {
-        func_08141540(0x74);
+        PlaySound(0x74);
         state->selection = -3;
         return 1;
     }
     moved = 0;
-    buttons = data_03000000.repeated & 0xF0;
+    buttons = gKeys.repeated & 0xF0;
     if (buttons & 0x30) {
         u8 column = func_0805033C(state, buttons);
 
@@ -110,7 +110,7 @@ u8 func_0804F744(MenuState *state)
     }
     if (moved) {
         state->cooldown = 1;
-        func_08141540(0x6D);
+        PlaySound(0x6D);
         func_080500B0(state);
     }
     return 0;

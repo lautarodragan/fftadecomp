@@ -5,9 +5,9 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-extern void func_08005B58(void);
+extern void DestroyTask(void);
 
 void func_080D4768(void)
 {
-    func_08005B58();
+    DestroyTask();
 }

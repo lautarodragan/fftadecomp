@@ -22,8 +22,8 @@ typedef struct {
 typedef void (*ClearBuffer081257D0)(void *destination, u32 size);
 typedef void (*CopyBuffer081257D0)(void *destination, const void *source, u32 size);
 
-extern ClearBuffer081257D0 const g_callbacks_0836D4B8[];
-extern CopyBuffer081257D0 const data_0836D4BC[];
+extern ClearBuffer081257D0 const gClearBytes[];
+extern CopyBuffer081257D0 const gCopyBytes[];
 extern void *func_08121B64(u32 size);
 extern void func_08121B78(void *object);
 extern CoordinateList081257D0 *func_08121C58(u8 selector);
@@ -36,13 +36,13 @@ void func_081257D0(u8 first_selector, u8 second_selector, u8 destination_selecto
     CoordinateList081257D0 *second;
     u16 first_size;
 
-    g_callbacks_0836D4B8[0](temporary, sizeof(*temporary));
+    gClearBytes[0](temporary, sizeof(*temporary));
     first = func_08121C58(first_selector);
     second = func_08121C58(second_selector);
     temporary->count = first->count + second->count - 1;
     first_size = (first->count - 1) * sizeof(first->entries[0]);
     {
-        CopyBuffer081257D0 const *copy = data_0836D4BC;
+        CopyBuffer081257D0 const *copy = gCopyBytes;
 
         copy[0](temporary, first, first_size);
         copy[0]((u8 *)temporary + first_size, second,

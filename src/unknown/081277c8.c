@@ -40,8 +40,8 @@ extern void func_0809A570(void *, u32, u32);
 extern void func_0809A530(void *, u32);
 extern u8 *func_08121B64(u32);
 extern void func_08121B78(u8 *);
-extern void func_08008480(u32, s64 *, s64 *, void *, void *);
-extern s64 func_080086D0(s64, u32, s64 *, s64 *, void *);
+extern void SolveFixedSpline(u32, s64 *, s64 *, void *, void *);
+extern s64 EvaluateFixedSpline(s64, u32, s64 *, s64 *, void *);
 extern u32 func_08127C94(State081277C8 *);
 
 /* Complete [0x081277C8, 0x08127990): 456 bytes, 205 instructions. */
@@ -85,12 +85,12 @@ void func_081277C8(State081277C8 *state, s32 height)
     }
     state->points[2] = (s64)(height + 8) << 16;
     scratch = func_08121B64(0x40);
-    func_08008480(3, state->controls, state->points, state->coefficients, scratch);
+    SolveFixedSpline(3, state->controls, state->points, state->coefficients, scratch);
     state->position = 0;
     state->limit = 0x200000;
     index = 0;
     for (;;) {
-        state->frames[index] = func_080086D0(state->position, 3, state->controls,
+        state->frames[index] = EvaluateFixedSpline(state->position, 3, state->controls,
                                state->points, state->coefficients) >> 16;
         index++;
         state->position += state->step;

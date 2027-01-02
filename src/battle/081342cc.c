@@ -1,7 +1,7 @@
 #include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/081342CC.c; SHA256 9998a58b4271907c52e8ca12f3dd65d878460530caa9d0b6e57546e344635e78; upstream contributors; original notices retained; no additional license grant inferred. */
 
 /* Target: complete [0x081342CC, 0x081343C8), 252 bytes, 112 instructions,
- * including the gCopiedStatusEffectState and gCopiedStatusGlobalView literals.
+ * including the gCopiedStatusEffectState and gTitleResult literals.
  * The two eight-byte bit sets are copied and cleared as two words and tested
  * a byte at a time. */
 typedef union {
@@ -30,7 +30,7 @@ typedef struct {
 } CopiedStatusGlobalView;
 
 extern CopiedStatusEffectState gCopiedStatusEffectState __asm__("data_0200F3F0");
-extern CopiedStatusGlobalView gCopiedStatusGlobalView __asm__("g_state_0200F390");
+extern CopiedStatusGlobalView gTitleResult;
 extern void InitializeGlobalBattleActionState(u16 action, u16 equipment, u8 kind) __asm__("func_0812F2A4");
 extern void SelectBattleActionEffectSlot(u8 index) __asm__("func_0812F328");
 extern u8 TestCurrentBattleEffectPredicate(void) __asm__("func_08130FBC");
@@ -72,18 +72,18 @@ u8 EvaluateCopiedUnitStatus(const void *source, const CopiedStatusUnitView *targ
             SetBattleEffectSubject(target);
             MarkBattleRowPass(index);
             if (!EvaluateBattleEffectValue() && !ClassifyCurrentBattleAction()) {
-                gCopiedStatusGlobalView.action.bits.words[0] = 0;
-                gCopiedStatusGlobalView.action.bits.words[1] = 0;
+                gTitleResult.action.bits.words[0] = 0;
+                gTitleResult.action.bits.words[1] = 0;
                 if (!require_set) {
-                    state = &gCopiedStatusGlobalView.action;
+                    state = &gTitleResult.action;
                     state->value_18 = 0;
                     ApplyBattleEffectDescriptor();
                     if (TestCopiedUnitStatusBit(gCopiedStatusEffectState.bits.bytes, bit))
                         return 1;
                 } else {
-                    gCopiedStatusGlobalView.action.bits.words[0] = target->bits.words[0];
-                    gCopiedStatusGlobalView.action.bits.words[1] = target->bits.words[1];
-                    state = &gCopiedStatusGlobalView.action;
+                    gTitleResult.action.bits.words[0] = target->bits.words[0];
+                    gTitleResult.action.bits.words[1] = target->bits.words[1];
+                    state = &gTitleResult.action;
                     state->value_18 = 0;
                     ApplyBattleEffectDescriptor();
                     if (!TestCopiedUnitStatusBit(gCopiedStatusEffectState.bits.bytes, bit))

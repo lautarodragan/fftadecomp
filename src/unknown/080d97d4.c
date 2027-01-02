@@ -19,12 +19,12 @@ typedef struct {
     ByteFields entries[0];
 } ObjectState;
 
-extern ObjectState *func_08005BFC(void *object);
+extern ObjectState *GetTaskData(void *object);
 
 void func_080D97D4(void *object, u8 index, u16 first, u16 second,
                   u16 third, u16 fourth)
 {
-    ObjectState *state = func_08005BFC(object);
+    ObjectState *state = GetTaskData(object);
 
     if ((s16)first != -1)
         state->entries[index].first = first;

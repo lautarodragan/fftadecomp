@@ -6,7 +6,7 @@ struct DisplayShadow {u16 control;u8 unknown02[72];volatile u8 byte74;u8 unknown
 typedef char WorkSize[sizeof(struct SequenceWork)==28?1:-1];
 extern const u8 gOpeningDescriptor[],gPositionRecord[],gPaletteSequence[],gAuxiliarySequence[],gObjectSequence[];
 extern u8 gPaletteShadow[];
-extern struct DisplayShadow gDisplayShadow;
+extern struct DisplayShadow gDisplayRegisters;
 extern TaskNode *CreateManagedTaskChild(const void *,u8,TaskNode *);
 extern void CpuSet(const void *,void *,u32);
 extern void RestoreSceneStage(void);
@@ -17,7 +17,7 @@ extern TaskNode *CreateAuxiliaryTask(const void *,TaskNode *);
 extern TaskNode *CreateDefinitionObject(u32,u32,u32,u32,const void *,TaskNode *);
 extern TaskNode *PollAuxiliary(TaskNode *);
 extern TaskNode *PollPalette(TaskNode *);
-extern u32 ReadDisplayMaskWord(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void SetSceneMode(u16);
 extern TaskNode *PollDefinitionObject(TaskNode *);
 
@@ -44,9 +44,9 @@ s32 AdvanceAuthoredPaletteObjectSequence(TaskNode *parent,u16 *event,struct Sequ
   u32 mask;
   work->auxiliary=PollAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
   work->palette=PollPalette(work->palette);if(work->palette!=0)break;
-  mask=ReadDisplayMaskWord(2);gDisplayShadow.control&=~mask;
-  gDisplayShadow.byte74=191;
-  gDisplayShadow.byte78=16;
+  mask=GetBackgroundDisplayBit(2);gDisplayRegisters.control&=~mask;
+  gDisplayRegisters.byte74=191;
+  gDisplayRegisters.byte78=16;
   SetSceneMode(0);++*event;break;
  }
  case 258:

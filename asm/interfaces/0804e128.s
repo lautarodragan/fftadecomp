@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global create
-.thumb_set create, 0x08005955
 .global mode10
 .thumb_set mode10, 0x0804e6ed
 .global mode11

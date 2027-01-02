@@ -5,8 +5,8 @@ typedef signed int s32;
 struct UnitActionCandidateView { u8 unknown00[261]; u8 primary; u8 unknown106; u8 fallback; };
 extern u32 CollectBattleAbilityEquipmentItems(const struct UnitActionCandidateView *,void *) __asm__("RetailCall_0812f0cc");
 extern u32 ReadAbilitySlotBValue(const struct UnitActionCandidateView *) __asm__("RetailCall_080cd50c");
-extern u32 NextRandom15(void) __asm__("RetailCall_08002804");
-extern s32 SignedRemainder(s32,s32) __asm__("RetailCall_08142950");
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32,s32);
 
 
 u32 SelectUnitPrimaryOrFallbackCandidateCode(const struct UnitActionCandidateView *incoming_unit) __asm__("CoreConsumer_000C13C8");
@@ -24,7 +24,7 @@ u32 SelectUnitPrimaryOrFallbackCandidateCode(const struct UnitActionCandidateVie
     if ((slot_b_value==8 && count==2) || count==1)
         return 0;
     primary=&unit->primary;
-    if (*primary && (s16)SignedRemainder((s16)NextRandom15(),101)<=30)
+    if (*primary && (s16)__modsi3((s16)NextRandom(),101)<=30)
         return *primary;
     fallback=&unit->fallback;
     if (*fallback)

@@ -34,9 +34,9 @@ typedef struct {
 } Motion;
 
 extern s32 abs(s32 value);
-extern u16 func_08141860(s16 horizontal, s16 vertical);
-extern s16 func_08007A60(u8 angle);
-extern s32 func_08007A4C(u8 angle);
+extern u16 ArcTan2(s16 horizontal, s16 vertical);
+extern s16 Cos(u8 angle);
+extern s32 Sin(u8 angle);
 
 void func_080A09BC(Motion *motion, s32 speed)
 {
@@ -53,7 +53,7 @@ void func_080A09BC(Motion *motion, s32 speed)
     distance = abs_z;
     if (abs_x >= abs_z)
         distance = abs_x;
-    angle = func_08141860(dx, dz) >> 8;
+    angle = ArcTan2(dx, dz) >> 8;
 
     for (i = 0; i < motion->count; i++) {
         s32 top = motion->heights[i];
@@ -74,14 +74,14 @@ void func_080A09BC(Motion *motion, s32 speed)
 
         if (span > distance) {
             if (abs_x >= abs_z)
-                speed = (func_08007A60(func_08141860(abs_x, rise) >> 8) * speed) >> 8;
+                speed = (Cos(ArcTan2(abs_x, rise) >> 8) * speed) >> 8;
             else
-                speed = (func_08007A60(func_08141860(abs_z, rise) >> 8) * speed) >> 8;
-            motion->velocity_x[i] = (func_08007A60(angle) * speed) >> 8;
-            motion->velocity_z[i] = ((s16)func_08007A4C(angle) * speed) >> 8;
+                speed = (Cos(ArcTan2(abs_z, rise) >> 8) * speed) >> 8;
+            motion->velocity_x[i] = (Cos(angle) * speed) >> 8;
+            motion->velocity_z[i] = ((s16)Sin(angle) * speed) >> 8;
         } else {
-            motion->velocity_x[i] = (func_08007A60(angle) * speed) >> 8;
-            motion->velocity_z[i] = ((s16)func_08007A4C(angle) * speed) >> 8;
+            motion->velocity_x[i] = (Cos(angle) * speed) >> 8;
+            motion->velocity_z[i] = ((s16)Sin(angle) * speed) >> 8;
         }
 
         motion->curves[i].times[0] = 0;

@@ -84,9 +84,9 @@ extern ItemListState g_state_02000000;
 extern Item data_03002850;
 extern const ItemMetadata g_table_0855AE4C[];
 extern const CounterDefinition g_table_085653F0[];
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
-extern void (*data_0836D4BC)(void *destination, const void *source, u32 size);
-extern u32 func_08002804(void);
+extern void (*gClearBytes[])(void *, u32);
+extern void (*gCopyBytes)(void *destination, const void *source, u32 size);
+extern u32 NextRandom(void);
 extern u8 func_080C95A8(u16 index);
 extern ItemNode *func_080CEF78(u8 mode, u16 status);
 
@@ -163,7 +163,7 @@ static inline void remove_item(Item *item)
             next->previous = previous;
         g_state_02000000.head = next;
     }
-    g_callbacks_0836D4B8[0](node->item, sizeof(*node->item));
+    gClearBytes[0](node->item, sizeof(*node->item));
     node->item = 0;
 }
 
@@ -172,7 +172,7 @@ static inline void append_item(Item *free_item, const Item *source)
     ItemNode *free_node;
     ItemNode *node;
 
-    data_0836D4BC(free_item, source, sizeof(*free_item));
+    gCopyBytes(free_item, source, sizeof(*free_item));
     free_node = find_node(0);
     node = g_state_02000000.head;
     if (node != 0) {
@@ -264,12 +264,12 @@ u8 func_080D1218(Item **output, u32 capacity, u32 category)
         Item *free_item;
         ItemNode *node;
 
-        g_callbacks_0836D4B8[0](created, sizeof(*created));
+        gClearBytes[0](created, sizeof(*created));
         created->id = definition->item_id;
         created->countdown = 0;
         created->status = 0;
         created->unknown_03 = func_080C95A8(category + 0x14);
-        created->field_06 = (s16)func_08002804() % 310;
+        created->field_06 = (s16)NextRandom() % 310;
         node = find_excluded_node();
         /* No item is placed yet.  On the empty-list path the ROM still sets
          * the search result to null (movs r0, #0 at 0x080D1424) before it

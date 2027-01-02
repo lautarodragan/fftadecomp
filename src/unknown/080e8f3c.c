@@ -48,7 +48,7 @@ extern void func_080D73AC(const void *record, u8 bank, u8 layer,
 extern void func_080D6E30(const void *record, u8 layer,
                          s16 coordinate_x, s16 coordinate_y,
                          s16 scale_x, s16 scale_y, u16 angle);
-extern u16 func_080035A8(u8 layer);
+extern u16 GetBackgroundDisplayBit(u8 layer);
 extern void *func_080D3E9C(const void *record, void *parent);
 extern void *func_080DCFE4(void *wrapper, const void *record, u8 count,
                           u16 delay, u16 flags, void *parent, s16 value);
@@ -92,7 +92,7 @@ u32 func_080E8F3C(void *task, Descriptor080E8F3C *descriptor,
         payload->curve_index++;
         if (payload->mode == 1)
             payload->angle += 0x800;
-        *(u16 *)0x03000940 |= func_080035A8(2);
+        *(u16 *)0x03000940 |= GetBackgroundDisplayBit(2);
         payload->sequence_task = func_080D3E9C(data_0894D730, task);
         if (payload->flags & 1)
             flags = 4;
@@ -156,7 +156,7 @@ u32 func_080E8F3C(void *task, Descriptor080E8F3C *descriptor,
         if (payload->sequence_task != 0)
             break;
         if (had_sequence) {
-            *(u16 *)0x03000940 &= ~func_080035A8(2);
+            *(u16 *)0x03000940 &= ~GetBackgroundDisplayBit(2);
         }
         payload->coordinate_task = func_080D6134(payload->coordinate_task);
         if (payload->coordinate_task != 0)

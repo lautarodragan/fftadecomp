@@ -42,7 +42,7 @@ typedef struct {
     u8  *flags;
 } Table;
 
-void func_08006ADC(Table *t, u8 index, u32 value);
+void SetRoutine(Table *t, u8 index, u32 value);
 
 /* 0x0801CD4C - 26 bytes + literal pool - MATCH.
  * NB: keep the 0x02007F10 address in a variable in the function body - as a
@@ -177,8 +177,8 @@ typedef struct {
 
 typedef struct AudioState AudioState;
 
-extern u8 func_08141500(void);
-extern void func_08145388(AudioState *state, u16 interval);
+extern u8 AreSoundEffectsEnabled(void);
+extern void m4aMPlayFadeIn(AudioState *state, u16 interval);
 
 /* 0x080DFE74 - 68 bytes, including middle and trailing RAM-state literals.
  */
@@ -188,13 +188,13 @@ void func_080DFE74(u8 channel, u16 duration)
 
     if (duration == 0)
         return;
-    if (!func_08141500())
+    if (!AreSoundEffectsEnabled())
         return;
     interval = duration >> 4;
     if (interval == 0)
         interval = 1;
     if (channel == 1)
-        func_08145388((AudioState *)ADDRESS_0200F2E0, interval);
+        m4aMPlayFadeIn((AudioState *)ADDRESS_0200F2E0, interval);
     else if (channel == 2)
-        func_08145388((AudioState *)ADDRESS_0200F320, interval);
+        m4aMPlayFadeIn((AudioState *)ADDRESS_0200F320, interval);
 }

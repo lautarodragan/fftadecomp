@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 struct UnitRecord { u8 prefix[4]; u8 active; u8 rest[259]; };
 extern struct UnitRecord gUnitPoolB[];
-extern const u32 gClearMemory;
+extern const u32 gClearBytes;
 extern u8 UnitPredicate_000C8364(struct UnitRecord *unit);
 extern u8 UnitField01Equals(struct UnitRecord *unit, u8 value);
 extern void SetGameFlag(u32 index, u8 value);
@@ -21,7 +21,7 @@ void ClearFlaggedSceneUnits(void)
             if (UnitField01Equals(unit, 8))
                 SetGameFlag(52, 1);
             UnitMutation_000CB4C0(unit);
-            CallR2Trampoline(unit, 264, gClearMemory);
+            CallR2Trampoline(unit, 264, gClearBytes);
             *flags |= 8;
         }
     }

@@ -6,10 +6,10 @@ void UpdateMissionSelectionController(void *unused, u8 *state)
     switch (initial_state) {
     case 0:
         gMissionSelection = AllocateMissionContext(sizeof(*gMissionSelection));
-        gMissionClear(gMissionSelection, sizeof(*gMissionSelection));
+        gClearBytes(gMissionSelection, sizeof(*gMissionSelection));
         gMissionSave.active_mission = initial_state;
         gMissionSelection->message = 62;
-        ConfigureMissionRuntime(gRuntimeInterface, 0, 0, 20, 17, 1);
+        ConfigureMissionRuntime(gBackground2, 0, 0, 20, 17, 1);
         SetCursorSprite(&gMissionSelection->title, gMissionTitle, 216, 14);
         SetCursorSprite(&gMissionSelection->subtitle, gMissionSubtitle, 24, 14);
         *state = 1;
@@ -22,12 +22,12 @@ void UpdateMissionSelectionController(void *unused, u8 *state)
         break;
     case 8:
         if (gMissionSelection->continuation != 0)
-            DispatchMissionContinuation(gMissionSelection->continuation);
-        CommitMissionContinuation();
+            QueueStoryScene(gMissionSelection->continuation);
+        StartQueuedStoryScene();
         *state = 255;
         break;
     case 1:
-        if (gSceneActive == 0) {
+        if (gTitleResult == 0) {
             SetupMissionContext(gMissionSelection);
             *state = 2;
         }

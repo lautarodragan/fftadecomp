@@ -51,8 +51,8 @@ typedef struct {
     Actor *match;
 } TileSearch;
 
-u32 func_08149384(PathGrid *grid, u8 x, u8 y);
-u8 func_081493AC(PathGrid *grid, u8 x, u8 y);
+u32 IsSquareReachable(PathGrid *grid, u8 x, u8 y);
+u8 GetPathCost(PathGrid *grid, u8 x, u8 y);
 s32 func_08097504(Actor *actor, s8 x, s8 y, u8 range);
 u32 func_0809ABB0(ListNode *node, void *payload);
 s32 func_08099FB0(Actor *actor, s32 x, s32 y);

@@ -4,10 +4,10 @@ typedef unsigned char u8;typedef unsigned short u16;
 
 struct GlyphSheet {u8 unknown_000[576];u8 digits[10][64];};
 extern struct GlyphSheet scratch_object;
-extern void decode(void*,void*,unsigned,unsigned);extern void copy(void*,void*,unsigned);extern unsigned divide(unsigned,unsigned);extern unsigned modulo(unsigned,unsigned);
+extern void DecodeDictionaryEntries(void*,void*,unsigned,unsigned);extern void CpuSet(void*,void*,unsigned);extern unsigned divide(unsigned,unsigned);extern unsigned modulo(unsigned,unsigned);
 static inline void CopyDigit(struct GlyphSheet *sheet, u8 digit, u8 *dest)
 {
-    copy(sheet->digits[digit], dest, 32);
+    CpuSet(sheet->digits[digit], dest, 32);
 }
 
 void CoreRegion_0004F28C(u8 *p)
@@ -20,7 +20,7 @@ void CoreRegion_0004F28C(u8 *p)
     u16 zero;
 
     if (p[8] == 4 || p[8] == 5) {
-        decode((void *)ADDRESS_083A9CA4, scratch, 0, 0);
+        DecodeDictionaryEntries((void *)ADDRESS_083A9CA4, scratch, 0, 0);
         maximum = p[8] == 4 ? 64 : 20;
         dest = (u8 *)0x06012780;
         current = (*(u8 **)p)[4];
@@ -29,12 +29,12 @@ void CoreRegion_0004F28C(u8 *p)
             CopyDigit(scratch, tens, dest);
         } else {
             zero = 0;
-            copy(&zero, dest, 0x01000020);
+            CpuSet(&zero, dest, 0x01000020);
         }
         dest += 64;
         CopyDigit(scratch, (u8)modulo(current, 10), dest);
         dest += 64;
-        copy((u8 *)scratch + 2016, dest, 16);
+        CpuSet((u8 *)scratch + 2016, dest, 16);
         dest += 32;
         CopyDigit(scratch, (u8)divide(maximum, 10), dest);
         dest += 64;

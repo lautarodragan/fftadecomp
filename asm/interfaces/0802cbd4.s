@@ -10,10 +10,6 @@
 .thumb_set ClearData, 0x0814224d
 .global CopyData
 .thumb_set CopyData, 0x08142251
-.global CopyPanelMap
-.thumb_set CopyPanelMap, 0x08000bad
-.global CopyToVram
-.thumb_set CopyToVram, 0x08000add
 .global DecodeUnitGraphics
 .thumb_set DecodeUnitGraphics, 0x080cb869
 .global DecodeUnitPalette
@@ -52,12 +48,6 @@
 .set data_083BD78C, 0x083bd78c
 .global data_083BD948
 .set data_083BD948, 0x083bd948
-.global gClearMethod
-.set gClearMethod, 0x0836d4b8
-.global gCopyMethod
-.set gCopyMethod, 0x0836d4bc
-.global gPanelAssets
-.set gPanelAssets, 0x030008b0
 .global gPanelPalette
 .set gPanelPalette, 0x030039a0
 .global gPanelStorage

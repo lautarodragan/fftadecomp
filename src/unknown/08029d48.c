@@ -1,13 +1,13 @@
 #include "ffta/unsigned_types.h"
 struct Surface { u8 unknown00[20]; u16 *buffer20; };
-extern struct Surface gSurface;
+extern struct Surface gBackground2;
 extern void RenderNumber(struct Surface*,u8,u8,u8,u32,u8);
 
 
 void ShowOptionalQuantity(u8 x,u8 y,u8 value,u8 palette) __asm__("CoreGlobal36_00029D48");
 void ShowOptionalQuantity(u8 x,u8 y,u8 value,u8 palette)
 {
-    u16 *buffer=gSurface.buffer20;
+    u16 *buffer=gBackground2.buffer20;
     u16 *cell;
     u16 *first;
     u32 byte_offset;
@@ -21,7 +21,7 @@ void ShowOptionalQuantity(u8 x,u8 y,u8 value,u8 palette)
     *first=0x73|bank;
     cell[162]=0x74|bank;
     if (value!=0) {
-        RenderNumber(&gSurface,(u8)(x+2),(u8)(y+5),2,value,palette);
+        RenderNumber(&gBackground2,(u8)(x+2),(u8)(y+5),2,value,palette);
     } else {
         cell[163]=0x75|bank;
         cell[164]=0x75|bank;

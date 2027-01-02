@@ -26,11 +26,11 @@ typedef struct {
     void *effect;
 } State0811CD4C;
 
-extern u8 data_03003A60[];
+extern u8 gSpritePalette[];
 extern u8 func_080DBC58(void *object, u32 value);
 extern u8 func_080DBC18(void *object, u32 value);
-extern void *func_08147D2C(u16 value, u32 duration, u32 mode, void *data);
-extern void *func_081484CC(void *effect);
+extern void *FadePaletteToColors(u16 value, u32 duration, u32 mode, void *data);
+extern void *FreeFinishedPaletteEffect(void *effect);
 
 u32 func_0811CD4C(void *context, Command0811CD4C *command, State0811CD4C *state)
 {
@@ -44,12 +44,12 @@ u32 func_0811CD4C(void *context, Command0811CD4C *command, State0811CD4C *state)
     case 1:
         break;
     case 0x100:
-        state->effect = func_08147D2C((u16)(0x100 + (state->value << 4)),
-                                    16, 12, &data_03003A60[state->index * 32]);
+        state->effect = FadePaletteToColors((u16)(0x100 + (state->value << 4)),
+                                    16, 12, &gSpritePalette[state->index * 32]);
         command->state++;
         break;
     case 0x101:
-        state->effect = func_081484CC(state->effect);
+        state->effect = FreeFinishedPaletteEffect(state->effect);
         if (state->effect == 0) {
             func_080DBC18(state->object, state->index);
             command->state = 2;

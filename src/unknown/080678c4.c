@@ -32,11 +32,11 @@ typedef struct {
 } Category080678C4;
 
 extern const Category080678C4 g_table_08521214[];
-extern void *func_08005B28(u32 size);
-extern void func_08005B40(void *buffer);
+extern void *AllocateTaskMemory(u32 size);
+extern void FreeTaskMemory(void *buffer);
 extern void func_080CB9B0(void *buffer, u32 category);
 extern void func_080CB980(void *buffer, u32 id);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* Complete target [0x080678C4, 0x08067994), 208 bytes.
  */
@@ -47,17 +47,17 @@ u8 *func_080678C4(State080678C4 *state, void *output, u16 index)
 
     switch (state->mode) {
     case 3:
-        buffer = func_08005B28(0x80);
+        buffer = AllocateTaskMemory(0x80);
         func_080CB9B0(buffer, 0x12);
-        func_0814186C(buffer, destination, 0x40);
-        func_08005B40(buffer);
+        CpuSet(buffer, destination, 0x40);
+        FreeTaskMemory(buffer);
         destination += 0x80;
         break;
     case 4:
-        buffer = func_08005B28(0x80);
+        buffer = AllocateTaskMemory(0x80);
         func_080CB980(buffer, *state->table->entries.halfwords[index]);
-        func_0814186C(buffer, destination, 0x40);
-        func_08005B40(buffer);
+        CpuSet(buffer, destination, 0x40);
+        FreeTaskMemory(buffer);
         destination += 0x80;
         break;
     case 5:
@@ -65,20 +65,20 @@ u8 *func_080678C4(State080678C4 *state, void *output, u16 index)
             const Category080678C4 *entry;
             u16 id;
 
-            buffer = func_08005B28(0x80);
+            buffer = AllocateTaskMemory(0x80);
             entry = &g_table_08521214[state->table->entries.bytes[index][0]];
             id = entry->category ? 0x18A + entry->category : 0;
             func_080CB980(buffer, id);
-            func_0814186C(buffer, destination, 0x40);
-            func_08005B40(buffer);
+            CpuSet(buffer, destination, 0x40);
+            FreeTaskMemory(buffer);
             destination += 0x80;
         }
         break;
     case 6:
-        buffer = func_08005B28(0x80);
+        buffer = AllocateTaskMemory(0x80);
         func_080CB980(buffer, state->table->entries.values[index][0] > 0x55 ? 0x18A : 0x189);
-        func_0814186C(buffer, destination, 0x40);
-        func_08005B40(buffer);
+        CpuSet(buffer, destination, 0x40);
+        FreeTaskMemory(buffer);
         destination += 0x80;
         break;
     }

@@ -15,7 +15,7 @@ struct DefinitionTransitionEvent {
 typedef char ParametersSize[sizeof(struct DefinitionTransitionParameters)==28?1:-1];
 typedef char EventSize[sizeof(struct DefinitionTransitionEvent)==28?1:-1];
 extern u32 AdvanceDefinitionPointTransition(struct TaskNode *,u16 *,void *);
-extern struct TaskNode *CreateDefinitionTask(TaskCallback,u16,const void *,struct TaskNode *);
+extern struct TaskNode *CreateTask(TaskCallback,u16,const void *,struct TaskNode *);
 struct TaskNode *CreateDefinitionPointTransition(void *object,const u16 *first_point,const u16 *second_point,u32 mode,void *first_values,void *second_values,void *third_values,u16 flags,struct TaskNode *parent) __asm__("RemainingBand43_000D6284");
 struct TaskNode *CreateDefinitionPointTransition(void *object,const u16 *first_point,const u16 *second_point,u32 mode,void *first_values,void *second_values,void *third_values,u16 flags,struct TaskNode *parent)
 {
@@ -30,5 +30,5 @@ struct TaskNode *CreateDefinitionPointTransition(void *object,const u16 *first_p
     parameters.third_values=third_values;
     event.flags=flags;
     event.parameters=&parameters;
-    return CreateDefinitionTask(AdvanceDefinitionPointTransition,76,&event,parent);
+    return CreateTask(AdvanceDefinitionPointTransition,76,&event,parent);
 }

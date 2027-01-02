@@ -22,7 +22,7 @@ typedef struct {
 
 extern Group0800C224 g_records_02009000[];
 extern void *data_02008FF8;
-extern void func_08007170(void *owner, u8 *object);
+extern void FreeMemory(void *owner, u8 *object);
 
 #define UNLINK_NODE(node)                                               \
     do {                                                                \
@@ -42,6 +42,6 @@ void func_0800C224(Node0800C224 *node)
 {
     if (node != 0) {
         UNLINK_NODE(node);
-        func_08007170(data_02008FF8, (u8 *)node);
+        FreeMemory(data_02008FF8, (u8 *)node);
     }
 }

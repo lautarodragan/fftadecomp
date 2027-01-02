@@ -43,7 +43,7 @@ typedef struct {
 } State0806E170;
 
 extern State0806E170 *data_0200F428;
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_0806E528(void);
 extern void func_0806E66C(MenuList0806E170 *list, u16 item, u8 flags,
                           u8 unknown_02, u32 mode, u32 row, u32 option);
@@ -69,7 +69,7 @@ void func_0806E170(u16 top, u8 row, u8 mode)
     // Clear the list's tile buffer: CpuSet fill of width * height tiles,
     // counted in halfwords (bytes / 2).
     zero = 0;
-    func_0814186C(&zero, list->tiles,
+    CpuSet(&zero, list->tiles,
                   0x01000000 | ((u32)(list->width * (list->height << 1)) >> 1));
     func_0806E528();
 

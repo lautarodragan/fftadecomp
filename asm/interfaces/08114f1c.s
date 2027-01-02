@@ -8,8 +8,6 @@
 .set data_083A3978, 0x083a3978
 .global data_0894DC38
 .set data_0894DC38, 0x0894dc38
-.global func_080035D0
-.thumb_set func_080035D0, 0x080035d1
 .global func_080DAB84
 .thumb_set func_080DAB84, 0x080dab85
 .global func_080DADFC

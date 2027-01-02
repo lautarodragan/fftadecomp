@@ -13,8 +13,8 @@ struct CoordinateCurve {
 };
 extern u8 *RetailCall_0800c614(void *object);
 extern void RetailCall_0800c64c(void *object);
-extern void RetailCall_080075cc(struct CoordinateCurve *, int, int, int, int);
-extern void RetailCall_080076a0(struct CoordinateCurve *);
+extern void InitializeLine(struct CoordinateCurve *, int, int, int, int);
+extern void StepLine(struct CoordinateCurve *);
 void CoreDependency29_0000DB0C(void *object, s16 first_index, u8 count,
     u8 first_low, u8 first_high, u8 final_low, u8 final_high)
 {
@@ -38,11 +38,11 @@ void CoreDependency29_0000DB0C(void *object, s16 first_index, u8 count,
             }
         }
         ++index;
-        RetailCall_080075cc(&low_curve, first_low, 0, final_low, count - 1);
-        RetailCall_080075cc(&high_curve, first_high, 0, final_high, count - 1);
+        InitializeLine(&low_curve, first_low, 0, final_low, count - 1);
+        InitializeLine(&high_curve, first_high, 0, final_high, count - 1);
         for (sample = 1; sample < count && index <= 159; ++sample, ++index) {
-            RetailCall_080076a0(&low_curve);
-            RetailCall_080076a0(&high_curve);
+            StepLine(&low_curve);
+            StepLine(&high_curve);
             if (index >= 0) {
                 int byte_offset = index * 2;
                 int low_output;

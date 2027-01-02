@@ -16,9 +16,9 @@ struct BattleCoordinateProgress {
 };
 extern struct BattleCoordinateProgress BattleCoordinateProgress;
 extern void WorldToMap(s32,s32,s32,u16 *,u16 *,u16 *);
-extern u32 GetBattleCoordinateAngle(s16,s16);
+extern u32 ArcTan2(s16,s16);
 extern s32 DivideBattleCoordinate(s32,s32);
-extern void AdvanceBattleCoordinateInterpolation(struct CoordinateStep *);
+extern void StepHoming(struct CoordinateStep *);
 extern void SetCamera(s32,s16);
 #define ABS(value) ((value)<0 ? -(value) : (value))
 
@@ -55,7 +55,7 @@ u32 AdvanceProjectedBattleCoordinate(void)
         return 0;
     }
     if(!(BattleCoordinateProgress.flags&1)) {
-        BattleCoordinateProgress.interpolation.angle=(u16)GetBattleCoordinateAngle(delta_x>>8,delta_y>>8)>>8;
+        BattleCoordinateProgress.interpolation.angle=(u16)ArcTan2(delta_x>>8,delta_y>>8)>>8;
         BattleCoordinateProgress.interpolation.current_x=BattleCoordinateProgress.x<<8;
         BattleCoordinateProgress.interpolation.current_y=BattleCoordinateProgress.y<<8;
         BattleCoordinateProgress.flags|=1;
@@ -74,7 +74,7 @@ u32 AdvanceProjectedBattleCoordinate(void)
         struct BattleCoordinateProgress *state=&BattleCoordinateProgress;
         s16 x,y;
 
-        AdvanceBattleCoordinateInterpolation(&state->interpolation);
+        StepHoming(&state->interpolation);
         x=state->interpolation.current_x>>8;
         y=state->interpolation.current_y>>8;
         SetCamera(x,y);

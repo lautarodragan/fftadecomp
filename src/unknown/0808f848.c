@@ -15,7 +15,7 @@ struct RestoredBattleState {
     u8 unknown_0022[52];
     volatile u8 byte_first, byte_second, byte_third, byte_fourth;
 };
-extern struct RestoredBattleState gRestoredBattleState;
+extern struct RestoredBattleState gDisplayRegisters;
 extern void FreeBattleAllocation(void *allocation);
 extern void ReleaseOwnedPayload(void *allocation);
 
@@ -24,12 +24,12 @@ void ReleaseBattlePhaseSnapshot(struct BattlePhaseSnapshot *snapshot)
     if (snapshot->owned_allocation != 0)
         FreeBattleAllocation(snapshot->owned_allocation);
     ReleaseOwnedPayload(snapshot->owned_payload);
-    gRestoredBattleState.byte_first = snapshot->saved_byte_first;
-    gRestoredBattleState.byte_second = snapshot->saved_byte_second;
-    gRestoredBattleState.byte_third = snapshot->saved_byte_third;
-    gRestoredBattleState.byte_fourth = snapshot->saved_byte_fourth;
-    gRestoredBattleState.first = snapshot->saved_first;
-    gRestoredBattleState.second = snapshot->saved_second;
-    gRestoredBattleState.flags |= 1024;
+    gDisplayRegisters.byte_first = snapshot->saved_byte_first;
+    gDisplayRegisters.byte_second = snapshot->saved_byte_second;
+    gDisplayRegisters.byte_third = snapshot->saved_byte_third;
+    gDisplayRegisters.byte_fourth = snapshot->saved_byte_fourth;
+    gDisplayRegisters.first = snapshot->saved_first;
+    gDisplayRegisters.second = snapshot->saved_second;
+    gDisplayRegisters.flags |= 1024;
     FreeBattleAllocation(snapshot);
 }

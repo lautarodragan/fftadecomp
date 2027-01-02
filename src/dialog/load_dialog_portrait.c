@@ -40,12 +40,12 @@ extern Context08012014 *gDialog;
 extern u8 data_02003CB0[];
 extern u8 data_03003B20[];
 extern u8 data_06010000[];
-extern BufferCopier08012014 const data_0836D4BC[];
+extern BufferCopier08012014 const gCopyBytes[];
 extern u8 func_080CB78C(void *unit);
 extern u8 func_080C8240(void *unit);
 extern u8 func_080CB7C0(void *unit, u8 selector);
 extern u32 func_080CB8B4(void *destination, u8 index);
-extern void func_08000ADC(Transfer08012014 *record, const void *source,
+extern void QueueDmaCopy32(Transfer08012014 *record, const void *source,
                           void *destination, u16 words);
 extern void func_080CB8D4(void *object, u8 index);
 
@@ -69,11 +69,11 @@ void LoadDialogPortrait(void)
     }
     size = func_080CB8B4(data_02003CB0, graphic);
     half = size >> 1;
-    func_08000ADC(&gDialog->first_transfer, data_02003CB0,
+    QueueDmaCopy32(&gDialog->first_transfer, data_02003CB0,
                   data_06010000 + gDialog->tile_offset, half >> 2);
-    func_08000ADC(&gDialog->second_transfer, data_02003CB0 + half,
+    QueueDmaCopy32(&gDialog->second_transfer, data_02003CB0 + half,
                   data_06010000 + gDialog->tile_offset + half,
                   half >> 2);
     func_080CB8D4(data_02003CB0 + size, palette);
-    data_0836D4BC[0](data_03003B20, data_02003CB0 + size, 0x60);
+    gCopyBytes[0](data_03003B20, data_02003CB0 + size, 0x60);
 }

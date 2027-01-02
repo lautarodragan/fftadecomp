@@ -8,7 +8,7 @@ extern TaskNode * PollDefinitionEffectTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern u32 PollDefinitionTaskArray(TaskNode **,u16);
 extern void * GetDefinitionTargetRecord(void *,u32);
-extern TaskNode * CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode * CreateTask(const void *,u16,const void *,TaskNode *);
 extern const u8 gOpeningSequence[],gChildEntry[];
 
 typedef char WorkSize[sizeof(struct SequenceWork)==20?1:-1];
@@ -56,7 +56,7 @@ s32 AdvanceAuthoredPairedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   slot=IsTaskActive(work->children[0]);
   child.ordinal=work->ordinal;
   child.record=GetDefinitionTargetRecord(work->owner,work->ordinal);
-  work->children[slot]=CreateDefinitionTask(gChildEntry,44,&child,parent);
+  work->children[slot]=CreateTask(gChildEntry,44,&child,parent);
   work->delay=40;
   work->ordinal++;
   if(work->ordinal==work->count) ++event->phase;

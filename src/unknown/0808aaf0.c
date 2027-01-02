@@ -22,8 +22,8 @@ typedef char SavedAt68[((u32)&((struct Window *)0)->saved == 68) ? 1 : -1];
 typedef char CurrentAt48[((u32)&((struct Window *)0)->current == 48) ? 1 : -1];
 typedef char FirstBufferAt32[((u32)&((struct Window *)0)->first_buffer == 32) ? 1 : -1];
 extern struct Window gWindows8AAF0[];
-extern void RetailCall_08000f48(const void *, void *, u16 count);
-extern void RetailCall_0814186c(const void *, void *, u32 control);
+extern void DmaCopy16(const void *, void *, u16 count);
+extern void CpuSet(const void *, void *, u32 control);
 /* Restores the window's saved tile rectangle from its two buffers, or clears the
  * current rectangle of both tilemaps when nothing was saved. */
 void CoreRegion_0008AAF0(u32 index)
@@ -48,10 +48,10 @@ void CoreRegion_0008AAF0(u32 index)
   width = gWindows8AAF0[index].saved.right - x;
   height = gWindows8AAF0[index].saved.bottom - y;
   for (; height != 0; --height) {
-   RetailCall_08000f48(first_buffer, first, width);
+   DmaCopy16(first_buffer, first, width);
    first += 32;
    first_buffer += width;
-   RetailCall_08000f48(second_buffer, second, width);
+   DmaCopy16(second_buffer, second, width);
    second += 32;
    second_buffer += width;
   }
@@ -70,10 +70,10 @@ void CoreRegion_0008AAF0(u32 index)
    volatile u16 second_zero;
 
    first_zero = 0;
-   RetailCall_0814186c((void *)&first_zero, first, 0x01000000 | (width & 0x1fffff));
+   CpuSet((void *)&first_zero, first, 0x01000000 | (width & 0x1fffff));
    first += 32;
    second_zero = 0;
-   RetailCall_0814186c((void *)&second_zero, second, 0x01000000 | (width & 0x1fffff));
+   CpuSet((void *)&second_zero, second, 0x01000000 | (width & 0x1fffff));
    second += 32;
   }
  }

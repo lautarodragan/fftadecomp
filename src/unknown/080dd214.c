@@ -26,7 +26,7 @@ typedef struct ActorCommandEvent {
 typedef char seed_size_12[(sizeof(ActorCommandSeed)==12)?1:-1];
 typedef char event_size_28[(sizeof(ActorCommandEvent)==28)?1:-1];
 typedef char event_options_20[(OFFSET_OF(ActorCommandEvent,options)==20)?1:-1];
-extern void *CreateBattleTask(void *,u32,const ActorCommandEvent *,void *);
+extern void *CreateTask(void *,u32,const ActorCommandEvent *,void *);
 #endif
 
 /* Complete DD214..DD248: bind command21 and postwait30 to the existing
@@ -51,5 +51,5 @@ void *CreateActorCommand21(void *actor,u32 options,u32 remaining,void *parent)
  seed_fields->remaining=remaining;
  event.options=options;
  event.seed=seed_fields;
- return CreateBattleTask((void *)ADDRESS_080DCAD5,12,&event,parent);
+ return CreateTask((void *)ADDRESS_080DCAD5,12,&event,parent);
 }

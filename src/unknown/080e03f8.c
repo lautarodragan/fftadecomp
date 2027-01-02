@@ -70,7 +70,7 @@ TaskNode *CreateDefinitionEffectTask(void *record, const void *sequence,
     }
     /* The creator sets state 0; its immediate callback reads only word 1. */
     event[1] = (u32)&startup;
-    return CreateTaskNode_08005954(gDefinitionEffectTaskGroup,
+    return CreateTaskIn(gDefinitionEffectTaskGroup,
                                   AdvanceDefinitionEffectChild, 12,
                                   event, parent);
 }

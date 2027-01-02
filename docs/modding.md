@@ -56,7 +56,8 @@ work. They are in the history: `git show 84cc9198:mods/hello-world/README.md`.
 - Call an added function from the original code by declaring it `extern` there and
   using its name. Added code can call any function that has a name in `src/`.
 - No new global or static variables that change: there is no memory reserved for
-  them. Constant data is fine.
+  them. Constant data is fine. A few bits can live in the
+  [game flags](engine.md#game-flags), and anything bigger on a heap of the screen.
 - Code that runs from IWRAM and the start-up code cannot grow. The build says so.
 - If the original source changes later in the lines a mod edits, the build stops
   and names the file. Open the mod again from an older commit, or edit the patch.

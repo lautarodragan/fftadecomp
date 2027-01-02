@@ -8,10 +8,6 @@
 .thumb_set CurveDone, 0x080e0691
 .global InitCurve
 .thumb_set InitCurve, 0x080e0609
-.global LayerMask
-.thumb_set LayerMask, 0x080035a9
-.global SetLayerY
-.thumb_set SetLayerY, 0x08003559
 .global SetPosition
 .thumb_set SetPosition, 0x080107d5
 .global SetupLayer

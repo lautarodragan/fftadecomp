@@ -47,11 +47,11 @@ typedef struct {
 
 typedef void (*MenuCallback)(void *);
 extern MenuState *data_0200F428;
-extern GraphicsState data_030008B0;
+extern GraphicsState gBackground2;
 extern u8 data_0600B400[];
 extern u16 gLawCards[];
 extern u32 CountLawCards(void);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern void InitializeMenuListForWindow(void *, const void *, u16, u16);
 extern void func_08053E4C(MenuList *, void *, u16, u8, u8);
 extern void func_08053DE8(MenuList *, const u16 *);
@@ -77,14 +77,14 @@ void func_08053348(u16 position, u16 row)
 
     source = &fill;
     *source = 0;
-    func_0814186C(source, list->source,
+    CpuSet(source, list->source,
                   0x01000000 | (list->rows * list->columns * 2));
     data_0200F428->count = CountLawCards();
     state = data_0200F428;
     window = state->window;
     resource = (u8 *)state + 0xD64;
     InitializeMenuListForWindow(window, resource,
-                  (s32)((u32)data_0600B400 - (u32)data_030008B0.tiles) / 32,
+                  (s32)((u32)data_0600B400 - (u32)gBackground2.tiles) / 32,
                   state->count);
     list->position = position;
     count = (u8)CountLawCards() <= 4 ? (u8)CountLawCards() : 4;

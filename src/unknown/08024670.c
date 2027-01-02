@@ -22,16 +22,16 @@ typedef struct InputState {
 } InputState;
 
 extern TableSlot data_03002710;
-extern TableSlot data_030027E0;
-extern TableSlot data_03000880;
+extern TableSlot gVBlankRoutine2;
+extern TableSlot gVBlankRoutines;
 extern u8 *data_03002778;
-extern InputState data_03000000;
-extern u16 g_control_flags_03000940;
-extern void func_08006B8C(TableSlot *table, u8 index);
-extern void func_08006C24(TableSlot *table, u8 index);
+extern InputState gKeys;
+extern u16 gDisplayRegisters;
+extern void RemoveRoutine(TableSlot *table, u8 index);
+extern void ResumeRoutine(TableSlot *table, u8 index);
 extern void func_08022854(u8 *object);
-extern void func_0800363C(void);
-extern void func_08003398(void);
+extern void BlackenScreen(void);
+extern void WaitForVBlank(void);
 extern void func_08022874(void);
 extern void func_0802292C(u32 value);
 extern void func_08022A04(u32 value);
@@ -45,38 +45,38 @@ void func_08024670(u8 reset)
     TableSlot *table;
     u16 display;
 
-    func_08006B8C(&data_03002710, 8);
+    RemoveRoutine(&data_03002710, 8);
     func_08022854(data_03002778);
     data_03002778 = 0;
-    func_08006B8C(&data_03000880, 0);
-    func_08006B8C(&data_03000880, 1);
+    RemoveRoutine(&gVBlankRoutines, 0);
+    RemoveRoutine(&gVBlankRoutines, 1);
 
     if (reset) {
-        func_0800363C();
-        func_08003398();
+        BlackenScreen();
+        WaitForVBlank();
         func_08022874();
         func_0802292C(5);
     } else {
         func_08022A04(1);
     }
 
-    data_030027E0.index = 0;
-    func_08006C24(&data_030027E0, 0);
+    gVBlankRoutine2.index = 0;
+    ResumeRoutine(&gVBlankRoutine2, 0);
     func_08022C44(6);
-    data_03000000.flags |= 1;
+    gKeys.flags |= 1;
     table = &data_03002710;
     table->index = 0;
-    func_08006C24(table, 0);
-    func_08006C24(table, 4);
-    func_08006C24(table, 2);
-    func_08006C24(table, 5);
-    func_08006C24(table, 6);
-    func_08006C24(table, 7);
-    func_08006C24(table, 3);
+    ResumeRoutine(table, 0);
+    ResumeRoutine(table, 4);
+    ResumeRoutine(table, 2);
+    ResumeRoutine(table, 5);
+    ResumeRoutine(table, 6);
+    ResumeRoutine(table, 7);
+    ResumeRoutine(table, 3);
 
-    display = g_control_flags_03000940 | 0xF00;
+    display = gDisplayRegisters | 0xF00;
     display |= 0x1040;
-    g_control_flags_03000940 = display;
+    gDisplayRegisters = display;
     ShowMapLayers();
     RequestMapRedraw();
 }

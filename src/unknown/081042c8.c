@@ -11,8 +11,8 @@ typedef signed int s32;
 
 struct InterpolationState;
 
-extern s16 func_08007A60(u8 angle);
-extern s32 func_08007A4C(u8 angle);
+extern s16 Cos(u8 angle);
+extern s32 Sin(u8 angle);
 extern void func_080107D4(void *handle, s16 x, s16 y, u8 flags);
 extern void func_080E064C(struct InterpolationState *state);
 extern u8 func_080E0690(struct InterpolationState *state);
@@ -29,8 +29,8 @@ u8 func_081042C8(void **handles, struct InterpolationState *state,
 
     for (lane = 0; lane < 3; lane++, angle += 85) {
         if (handles[lane] != 0) {
-            s16 offset_x = func_08007A60(angle) >> 3;
-            s16 offset_y = (s16)func_08007A4C(angle) >> 4;
+            s16 offset_x = Cos(angle) >> 3;
+            s16 offset_y = (s16)Sin(angle) >> 4;
 
             func_080107D4(handles[lane], (s16)(x + offset_x),
                           (s16)(y + offset_y - 40), 0);

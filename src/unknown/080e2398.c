@@ -42,7 +42,7 @@ extern void CleanupDefinitionEffectInputs(void);
 extern TaskNode *PollAndReleaseEffectStageTask(TaskNode *);
 extern TaskNode *CreateManagedTaskChild(void *, u8, TaskNode *);
 extern TaskNode *PollAndReleaseEffectFollowup(TaskNode *);
-extern TaskNode *CreateTaskInCurrentGroup(TaskCallback, u16,
+extern TaskNode *CreateTask(TaskCallback, u16,
                                           const u32 *, TaskNode *);
 extern TaskNode *PollAndReleaseDefinitionChild(TaskNode *);
 extern const u8 gInitialDefinitionsDefault[];
@@ -238,7 +238,7 @@ u32 AdvanceDefinitionEffectStages(TaskNode *task,
             ((u16 *)next_event)[12] = 0;
             next_event[1] = (u32)payload->object;
             next_event[2] = (u32)payload->source_record;
-            payload->final_task = CreateTaskInCurrentGroup(
+            payload->final_task = CreateTask(
                 gDefinitionFinalCallbacks[payload->final_stage],
                 gDefinitionFinalPayloadSizes[payload->final_stage], next_event, task);
             context->state++;

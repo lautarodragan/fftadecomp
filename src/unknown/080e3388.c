@@ -8,7 +8,7 @@ typedef char EventSize[sizeof(struct LayerEvent)==28?1:-1];
 typedef char WorkSize[sizeof(struct LayerWork)==36?1:-1];
 extern const u8 gOpeningDescriptor[],gFirstAuxiliary[],gSecondAuxiliary[],gStage[];
 extern const void *gPositionedSequences[];
-extern u16 gDisplayControl;
+extern u16 gDisplayRegisters;
 extern void RefreshRecordDirection(void *);
 extern void CleanupDefinitionInputs(void);
 extern u32 ReadRecordPhaseStatus(void *);
@@ -16,14 +16,14 @@ extern TaskNode *CreateManagedTaskChild(const void *,u8,TaskNode *);
 extern TaskNode *PollManagedTaskChild(TaskNode *);
 extern TaskNode *StartRecordLayerTask(void *,u32,u32,u32,void *,void *,TaskNode *);
 extern TaskNode *PollRecordLayer(TaskNode *);
-extern u32 ExtractFirstControlBits(u32);
-extern u32 ExtractSecondControlBits(u32);
-extern void SetDisplayGroupA(u32,u8);
-extern u32 ReadDisplayMaskWord(u8);
+extern u32 GetMapBaseBits(u32);
+extern u32 GetTileBaseBits(u32);
+extern void SetBackgroundControl(u32,u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void ProjectRecordPosition(const void *,s16 *,s16 *);
 extern void ComputeRecordCenter(void *,s32,s32,s16 *,s16 *);
-extern void SetDisplayGroupB(s32,u8);
-extern void SetDisplayGroupC(s32,u8);
+extern void SetBackgroundScrollX(s32,u8);
+extern void SetBackgroundScrollY(s32,u8);
 extern TaskNode *CreateAuxiliaryTask(const void *,TaskNode *);
 extern TaskNode *CreatePositionedTask(s32,s32,s32,u8,u32,void *,const void *,TaskNode *);
 extern TaskNode *CreateSequenceStage(const void *,u8,u16,u16,TaskNode *);
@@ -54,14 +54,14 @@ s32 AdvanceAuthoredRecordLayerTransition(TaskNode *parent,struct LayerEvent *eve
  case 258: {
   u32 control;
   work->layer=PollRecordLayer(work->layer);if(work->layer!=0)break;
-  control=ExtractFirstControlBits(0x06005000);
-  control|=ExtractSecondControlBits(0x06008000);
-  SetDisplayGroupA((u16)control,3);
-  { u32 mask=ReadDisplayMaskWord(3);u16 value=gDisplayControl;value|=mask;gDisplayControl=value; }
+  control=GetMapBaseBits(0x06005000);
+  control|=GetTileBaseBits(0x06008000);
+  SetBackgroundControl((u16)control,3);
+  { u32 mask=GetBackgroundDisplayBit(3);u16 value=gDisplayRegisters;value|=mask;gDisplayRegisters=value; }
   ProjectRecordPosition(work->record,&work->x,&work->y);
   ComputeRecordCenter(work->record,work->x,work->y,&center_x,&center_y);
-  SetDisplayGroupB(center_x,3);
-  SetDisplayGroupC(center_y,3);
+  SetBackgroundScrollX(center_x,3);
+  SetBackgroundScrollY(center_y,3);
   work->auxiliary=CreateAuxiliaryTask(gFirstAuxiliary,parent);
   if(work->variant==1)
    work->positioned=CreatePositionedTask(work->x,work->y,0,1,1,&work->positioned_out,gPositionedSequences[work->variant],parent);
@@ -79,7 +79,7 @@ s32 AdvanceAuthoredRecordLayerTransition(TaskNode *parent,struct LayerEvent *eve
  case 260:
   work->positioned=PollPositioned(work->positioned);if(work->positioned!=0)break;
   work->auxiliary=PollAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
-  { u32 mask=ReadDisplayMaskWord(3);gDisplayControl&=~mask; }
+  { u32 mask=GetBackgroundDisplayBit(3);gDisplayRegisters&=~mask; }
   event->phase=2;break;
  }
  return 0;

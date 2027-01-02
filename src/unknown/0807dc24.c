@@ -40,7 +40,7 @@ extern u8 gAbilityMenuTitleWork[];
 extern u16 *ResolveAbilityMenuTilemap(u32 index, u32 plane, s32 x, s32 y);
 extern void FillAbilityMenuRow(u32 index, u16 *cell, u32 value, u32 count);
 extern void ConfigureAbilityMenuGroup(u32,u32,void *,void *,void *,void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
-extern void CpuSetAbilityMenu(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void BuildAbilityMenuContents(u32,void *,u32,u32,u32,u32);
 extern void DrawWindowBorder(u16 *destination, u8 width, u8 height,
     u16 flags, u8 stride, u16 tile, u8 palette);
@@ -67,7 +67,7 @@ void CoreScene34_0007DC24(u32 mode)
     if (mode == 0) {
         u16 zero = 0;
 
-        CpuSetAbilityMenu(&zero, (void *)0x0600C520, 0x01000900);
+        CpuSet(&zero, (void *)0x0600C520, 0x01000900);
     }
     gAbilityMenuDisplay[5].first_tile = 0x229;
     gAbilityMenuDisplay[5].unknown_01 = 0;

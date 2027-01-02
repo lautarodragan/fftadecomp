@@ -2,7 +2,7 @@
 void SelectItemAffordabilityContinuation(u8 *request_state) __asm__("CoreRegion_0006E0F0");
 void SelectItemAffordabilityContinuation(u8 *request_state)
 {
-    PlayChoiceFeedbackSound(100);
+    PlaySound(100);
     *request_state = 60;
     {
         const struct ItemPriceDefinition *definitions = gChoicePriceDefinitions;

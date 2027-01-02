@@ -9,10 +9,10 @@ struct CoordinateMotion {
 };
 typedef char CurveSize[sizeof(struct Curve)==44?1:-1];
 extern struct CoordinateMotion gMapView;
-extern u32 BiosSquareRoot(u32);
-extern int BiosDivide(int,int);
-extern int BiosRemainder(int,int);
-extern void InitializeCurve(struct Curve *,int,int,int,int);
+extern u32 Sqrt(u32);
+extern int Div(int,int);
+extern int Mod(int,int);
+extern void InitializeLine(struct Curve *,int,int,int,int);
 u32 MoveCamera(u16 target_x,u16 target_y)
 {
     s16 dx,dy;
@@ -27,15 +27,15 @@ u32 MoveCamera(u16 target_x,u16 target_y)
     current_y=gMapView.y;
     y=(s16)target_y;
     dy=(s16)(y-current_y);
-    distance=(u16)BiosSquareRoot(((u32)(dx*dx)+(u32)(dy*dy))<<8);
+    distance=(u16)Sqrt(((u32)(dx*dx)+(u32)(dy*dy))<<8);
     distance>>=4;
-    duration=BiosDivide(distance,gMapView.speed);
-    if(BiosRemainder(distance,gMapView.speed))duration++;
+    duration=Div(distance,gMapView.speed);
+    if(Mod(distance,gMapView.speed))duration++;
     gMapView.target_x=target_x;
     gMapView.target_y=target_y;
-    InitializeCurve(&gMapView.x_curve,(s16)gMapView.x,0,
+    InitializeLine(&gMapView.x_curve,(s16)gMapView.x,0,
                     x,duration-1);
-    InitializeCurve(&gMapView.y_curve,(s16)gMapView.y,0,
+    InitializeLine(&gMapView.y_curve,(s16)gMapView.y,0,
                     y,duration-1);
     gMapView.moving=1;
     gMapView.done=0;

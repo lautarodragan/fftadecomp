@@ -50,8 +50,8 @@ typedef struct {
     void *resource_task;
 } Payload080F5208;
 
-extern u16 g_control_flags_03000940;
-extern u32 func_080035A8(u8 index);
+extern u16 gDisplayRegisters;
+extern u32 GetBackgroundDisplayBit(u8 index);
 extern void func_080D38B4(void);
 extern u8 func_080D3B54(u32 input);
 extern void *func_080D3E9C(const void *resource, void *parent);
@@ -169,8 +169,8 @@ u32 func_080F5208(void *task, Descriptor080F5208 *descriptor,
         if (payload->first_timeline_task)
             break;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         payload->second_timeline_task = func_080D4774(payload->second_timeline_task);
         if (payload->second_timeline_task)

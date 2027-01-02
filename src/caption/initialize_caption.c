@@ -16,7 +16,7 @@ struct NativeDialogWindow {
 };
 typedef char NativeDialogWindowSize[(sizeof(struct NativeDialogWindow)==984)?1:-1];
 extern struct NativeDialogWindow *gCaption;
-extern u32 gNativeClearRoutine;
+extern u32 gClearBytes;
 extern void DispatchNativeClear(void*,u32,u32);
 
 void InitializeCaption(struct NativeDialogWindow*,const u8*,struct NativeDialogResource*,u32,u16);
@@ -28,7 +28,7 @@ void InitializeCaption(struct NativeDialogWindow *context,const u8 *text_bank,
     gCaption=context;
     /* Actual pointer-cell address is defined before the size constant;
      * its loaded callback is consumed inR2 by the retained dispatch veneer. */
-    clear_routine_cell=&gNativeClearRoutine;
+    clear_routine_cell=&gClearBytes;
     DispatchNativeClear(context,984,*clear_routine_cell);
     /* The actual clear callback may replace the published current context. */
     current=gCaption;

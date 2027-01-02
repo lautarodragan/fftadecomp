@@ -27,7 +27,7 @@ typedef s32 (*Compare)(const void *first, const void *second);
 extern Entry08061C9C data_02002948[16];
 extern void *func_08022840(u32 size);
 extern void func_08022854(void *object);
-extern void func_080028C8(void *workspace, void *base, s32 count, s32 size,
+extern void SortArray(void *workspace, void *base, s32 count, s32 size,
                           Compare compare);
 extern s32 func_08061C24(const void *left, const void *right);
 
@@ -39,7 +39,7 @@ void func_08061C30(void)
 
     for (i = 0; i < 16; i++)
         order[i] = &data_02002948[i];
-    func_080028C8(workspace, order, 16, sizeof(*order), func_08061C24);
+    SortArray(workspace, order, 16, sizeof(*order), func_08061C24);
     for (i = 0; i < 16; i++) {
         if (order[i]->age != 0)
             order[i]->age = i + 1;

@@ -2,8 +2,6 @@
 .thumb
 .global ChildActorSequenceSymbol
 .thumb_set ChildActorSequenceSymbol, 0x0811d219
-.global RetailCall_08005B6C
-.thumb_set RetailCall_08005B6C, 0x08005b6d
 .global RetailCall_0809A530
 .thumb_set RetailCall_0809A530, 0x0809a531
 .global RetailCall_0809A570
@@ -30,8 +28,6 @@
 .thumb_set RetailCall_080E051C, 0x080e051d
 .global RetailCall_080E5694
 .thumb_set RetailCall_080E5694, 0x080e5695
-.global RetailCall_0814186C
-.thumb_set RetailCall_0814186C, 0x0814186d
 .global gActorPrelude
 .set gActorPrelude, 0x083a6dc4
 .global gScenePalette

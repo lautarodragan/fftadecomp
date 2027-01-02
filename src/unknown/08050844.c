@@ -1,6 +1,6 @@
 #include "ffta/unsigned_types.h"
-extern u8 gInputState[];
-extern void ResetInputState(void *);
+extern u8 gKeys[];
+extern void CancelKeyRepeat(void *);
 extern void PageMenu(void *,u32);
 extern void ClearSelection(void *,u32);
 extern void PlaySound(u32);
@@ -15,7 +15,7 @@ void HandleWrappedMenuInput(u8 *menu,u16 direction,u16 modifier)
  u32 update=0;
 
  if(direction&128){
-  ResetInputState(gInputState);
+  CancelKeyRepeat(gKeys);
   if(modifier&512){PageMenu(menu,128);return;}
   selected=cursor[17];
   ClearSelection(menu,(u8)selected);
@@ -25,7 +25,7 @@ void HandleWrappedMenuInput(u8 *menu,u16 direction,u16 modifier)
   SetListCursorRow(cursor,(u8)selected);
   update=1;
  }else if(direction&64){
-  ResetInputState(gInputState);
+  CancelKeyRepeat(gKeys);
   if((modifier&512) && menu[8]!=1){PageMenu(menu,64);return;}
   selected=cursor[17];
   ClearSelection(menu,(u8)selected);

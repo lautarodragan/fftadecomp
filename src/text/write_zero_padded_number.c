@@ -1,8 +1,8 @@
 #include "ffta/types.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/080142DC.c; SHA256 6e39f22cce8199dadb9995f13602c0c40c4ccbe2af6f126b90332800a475b8cc; original notices retained. */
 #include "text/number_text.h"
 
-extern void FormatUnsignedDecimalAscii6(s16 value, u8 *text) __asm__("func_08002FB8");
-extern u32 ReadNulTerminatedByteLength(const void *text) __asm__("func_081444B8");
+extern void FormatUnsignedDecimal(s16 value, u8 *text);
+extern u32 strlen(const void *text);
 
 enum {
     NUMBER_ZERO_GLYPH_HIGH = 0x81,
@@ -29,9 +29,9 @@ u16 WriteZeroPaddedNumber(void *destination, u32 number, u32 field_width)
 
     if (width == 0)
         width = 1;
-    FormatUnsignedDecimalAscii6(value, text);
+    FormatUnsignedDecimal(value, text);
     digits = text;
-    length = ReadNulTerminatedByteLength(text);
+    length = strlen(text);
     remaining = 0;
     for (i = 0; i < length; i++, digits++) {
         if (*digits != ' ') {

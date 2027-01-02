@@ -94,7 +94,7 @@ typedef struct {
 extern Root08081FB0 *data_03002818;
 extern Resource08081FB0 data_030009E0[];
 extern u8 data_0600C520[];
-extern void func_08141868(const void *source, void *destination, u32 control);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
 extern void InitializeWindow(State08017424 *state, u32 value_00, u32 value_04,
                          u8 value_10, u8 value_11, u8 value_12, u8 value_13,
                          u16 value_14, u8 value_16, u16 value_18,
@@ -109,12 +109,12 @@ extern u8 UpdateWindow(State08017424 *window);
 extern void func_080812E8(u32 context, void *control, s32 enabled);
 
 /* The SDK's CpuFastFill (pret include/gba/macro.h), as src/0801A15C.c
- * writes it: func_08141868 is CpuFastSet and 0x01000000 is
+ * writes it: CpuFastSet is CpuFastSet and 0x01000000 is
  * CPU_FAST_SET_SRC_FIXED. */
 #define CpuFastFill(value, dest, size)                                    \
 {                                                                         \
     volatile u32 tmp = (volatile u32)(value);                             \
-    func_08141868((void *)&tmp, (dest),                                   \
+    CpuFastSet((void *)&tmp, (dest),                                   \
         0x01000000 | ((size) / (32 / 8) & 0x1FFFFF));                     \
 }
 

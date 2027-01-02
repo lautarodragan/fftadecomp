@@ -27,20 +27,20 @@ typedef struct { u8 unknown_00[0x10]; u8 *tiles; } Graphics;
 extern Root *data_0200F454;
 extern u8 data_02003CB0[], data_03003980[], data_06010000[];
 extern const u8 data_083B4214[], data_083A9CA4[], data_0894ECFC[];
-extern Graphics data_030008B0;
-extern void (*const data_0836D4BC)(void *, const void *, u32);
+extern Graphics gBackground2;
+extern void (*const gCopyBytes)(void *, const void *, u32);
 extern void func_0806617C(Context *);
-extern u8 *func_0800543C(void *, const void *);
-extern void func_0814186C(const void *, void *, u32);
-extern void func_08005318(const void *, void *, u32, u32);
+extern u8 *DecompressLz(void *, const void *);
+extern void CpuSet(const void *, void *, u32);
+extern void DecodeDictionaryEntries(const void *, void *, u32, u32);
 extern void func_080CB9B0(void *, u8);
 extern u8 func_080664E0(Context *), func_08068810(Context *), func_08066694(Context *), func_080667E4(Context *), func_08066570(Context *);
 extern void func_08061390(void), func_0806149C(u8);
-extern Root *func_08005BFC(void *);
-extern void func_08005BA8(void *, u16);
-extern u16 func_08005BAC(void *);
-extern u32 func_08005BB0(void *);
-extern void func_08005B58(void *);
+extern Root *GetTaskData(void *);
+extern void SetTaskState(void *, u16);
+extern u16 GetTaskState(void *);
+extern u32 IsTaskDone(void *);
+extern void DestroyTask(void *);
 extern void func_080665B0(Context *), func_08068820(Context *), func_08068848(Context *), func_080664C4(Context *), func_080687D8(Context *), func_08068864(Context *);
 extern void func_080651C8(void *);
 
@@ -65,14 +65,14 @@ s32 func_08065608(void *owner, Command *command, Context *context)
     case 0x101: {
         u8 *scratch = data_02003CB0;
         s32 i;
-        func_0800543C(scratch, data_083B4214);
-        func_0814186C(scratch + 0xd40, data_030008B0.tiles + 0x6000, 0x4e0);
-        func_08005318(data_083A9CA4, scratch, 0, 0);
-        func_0814186C(scratch + 0x240, data_06010000 + 0x2800, 0x140);
+        DecompressLz(scratch, data_083B4214);
+        CpuSet(scratch + 0xd40, gBackground2.tiles + 0x6000, 0x4e0);
+        DecodeDictionaryEntries(data_083A9CA4, scratch, 0, 0);
+        CpuSet(scratch + 0x240, data_06010000 + 0x2800, 0x140);
         for (i = 31; i <= 36; scratch += 0x80, i++)
             func_080CB9B0(scratch, i);
-        func_0814186C(data_02003CB0, data_030008B0.tiles + 0x1400, 0x180);
-        data_0836D4BC(data_03003980, data_0894ECFC, 32);
+        CpuSet(data_02003CB0, gBackground2.tiles + 0x1400, 0x180);
+        gCopyBytes(data_03003980, data_0894ECFC, 32);
         command->state = 0x102;
         break;
     }
@@ -98,16 +98,16 @@ s32 func_08065608(void *owner, Command *command, Context *context)
                 command->state = 0x108;
                 break;
             case -4: {
-                Root *child = func_08005BFC(context->child);
+                Root *child = GetTaskData(context->child);
                 Window *window = &context->window;
                 context->selection = 0;
                 command->state = 0x10d;
                 if (child->flags & 1) {
-                    func_08005BA8(context->child, state);
+                    SetTaskState(context->child, state);
                     window->appearance = window->saved_appearance;
                 } else {
                     func_0806149C(1);
-                    func_08005BA8(context->child, 0x102);
+                    SetTaskState(context->child, 0x102);
                     window->appearance = 13;
                 }
                 break;
@@ -120,9 +120,9 @@ s32 func_08065608(void *owner, Command *command, Context *context)
             default:
                 command->state = 0x106;
                 if (context->selection != -1 && context->child && context->mode == 4 &&
-                    (func_08005BFC(context->child)->flags & 4)) {
+                    (GetTaskData(context->child)->flags & 4)) {
                     Window *window = &context->window;
-                    func_08005BA8(context->child, 0x104);
+                    SetTaskState(context->child, 0x104);
                     window->appearance = window->saved_appearance;
                     command->state = 0x112;
                 }
@@ -166,14 +166,14 @@ s32 func_08065608(void *owner, Command *command, Context *context)
         break;
     case 0x10b:
     case 0x10d:
-        if (func_08005BAC(context->child) == 0x101) command->state = 0x104;
+        if (GetTaskState(context->child) == 0x101) command->state = 0x104;
         break;
     case 0x112:
-        if (func_08005BAC(context->child) == 0x101) command->state = idle;
+        if (GetTaskState(context->child) == 0x101) command->state = idle;
         break;
     case 0x10c:
-        if (func_08005BB0(context->child)) {
-            func_08005B58(context->child);
+        if (IsTaskDone(context->child)) {
+            DestroyTask(context->child);
             context->child = 0;
             context->flags &= ~0x40;
             func_080687D8(context);

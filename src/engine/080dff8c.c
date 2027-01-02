@@ -36,9 +36,9 @@ typedef struct {
     signed long long coordinates[3];
 } CurvePayload;
 
-extern u16 func_08141860(s16 horizontal, s16 vertical);
-extern s16 func_08007A60(u8 angle);
-extern s32 func_08007A4C(u8 angle);
+extern u16 ArcTan2(s16 horizontal, s16 vertical);
+extern s16 Cos(u8 angle);
+extern s32 Sin(u8 angle);
 void func_080E06A4(u16 knots, const signed long long *coordinates,
                   const signed long long *values, s16 *output, u16 samples);
 
@@ -64,7 +64,7 @@ u32 func_080DFF8C(void *task, CurveDescriptor *descriptor, CurvePayload *payload
         s16 start_y = payload->start_y;
         s16 end_x = payload->end_x;
         s16 end_y = payload->end_y;
-        /* x and y hold the perpendicular direction given to func_08141860,
+        /* x and y hold the perpendicular direction given to ArcTan2,
          * then the chord midpoint: sl/sb carry both (0x080E00DA-0x080E00E4,
          * 0x080E0102, 0x080E0118). */
         u16 x;
@@ -119,15 +119,15 @@ u32 func_080DFF8C(void *task, CurveDescriptor *descriptor, CurvePayload *payload
                 x = -dy;
             }
         }
-        angle = func_08141860(x, y);
+        angle = ArcTan2(x, y);
         x = start_x + ((end_x - start_x) >> 1);
         y = start_y + ((end_y - start_y) >> 1);
         /* Built in steps, like 080E0240's midpoint; one expression puts the magnitude in r1, not r2 (0x080E0126, 0x080E014E). */
-        offset_x = func_08007A60(angle >> 8);
+        offset_x = Cos(angle >> 8);
         offset_x *= payload->magnitude;
         offset_x >>= 8;
         payload->x_values[1] = (signed long long)(offset_x + (s16)x) << 16;
-        offset_y = (s16)func_08007A4C(angle >> 8);
+        offset_y = (s16)Sin(angle >> 8);
         offset_y *= payload->magnitude;
         offset_y >>= 8;
         payload->y_values[1] = (signed long long)(offset_y + (s16)y) << 16;

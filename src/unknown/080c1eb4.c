@@ -28,8 +28,8 @@ typedef char AbilityCountOffsetC1EB4[(u32)&((OutputC1EB4 *)0)->ability_count==0x
 typedef char SecondCountOffsetC1EB4[(u32)&((OutputC1EB4 *)0)->second.count==0x5270?1:-1];
 typedef char CandidateCountOffsetC1EB4[(u32)&((OutputC1EB4 *)0)->candidate_count==0x5275?1:-1];
 extern const EffectC1EB4 data_08553E70[];
-extern CopyC1EB4 data_0836D4BC;
-extern u32 RetailCall_08002804(void);
+extern CopyC1EB4 gCopyBytes;
+extern u32 NextRandom(void);
 extern u32 RetailCall_08099d08(ContextC1EB4 *,OwnerC1EB4 **);
 extern u32 RetailCall_08099d34(ContextC1EB4 *,OwnerC1EB4 **);
 extern u32 RetailCall_0809a740(ContextC1EB4 *);
@@ -47,7 +47,7 @@ extern u32 RetailCall_08133970(u8);
 extern u32 RetailCall_08134094(u16 *,const UnitC1EB4 *);
 extern u32 RetailCall_0813413c(const UnitC1EB4 *,u16);
 extern void RetailCall_08142250(void *,const void *,u32,CopyC1EB4);
-extern s32 RetailCall_08142950(s32,s32);
+extern s32 __modsi3(s32,s32);
 void CoreRegion30_000C1EB4(OutputC1EB4 *,OwnerC1EB4 *);
 
 static inline s32 RemoveOwner(OwnerC1EB4 **owners, s32 count, OwnerC1EB4 *excluded)
@@ -57,7 +57,7 @@ static inline s32 RemoveOwner(OwnerC1EB4 **owners, s32 count, OwnerC1EB4 *exclud
         if (owners[i] == excluded) {
             s32 last = count - 1;
             if (i < last) {
-                CopyC1EB4 *copy = &data_0836D4BC;
+                CopyC1EB4 *copy = &gCopyBytes;
                 RetailCall_08142250(&owners[i], &owners[i + 1], (last - i) * 4, *copy);
             }
             return last;
@@ -75,7 +75,7 @@ void CoreRegion30_000C1EB4(OutputC1EB4 *output, OwnerC1EB4 *owner)
     output->owner = owner;
     side = RetailCall_080c8240(owner->unit);
     if ((u8)RetailCall_080cdb54(owner->unit))
-        side = (s16)RetailCall_08002804() % 2;
+        side = (s16)NextRandom() % 2;
     if ((u8)RetailCall_080cdb6c(owner->unit))
         side ^= 1;
     if ((u8)RetailCall_080c8298(owner->unit)) {
@@ -132,7 +132,7 @@ void CoreRegion30_000C1EB4(OutputC1EB4 *output, OwnerC1EB4 *owner)
         if (output->abilities[ability] == 0) {
             /* As in the original: tests count - 1 > 0, not the entries left. */
             if (output->ability_count - 1 > 0) {
-                CopyC1EB4 *copy = &data_0836D4BC;
+                CopyC1EB4 *copy = &gCopyBytes;
                 s32 next = ability + 1;
                 RetailCall_08142250(&output->abilities[ability], &output->abilities[ability + 1],
                                     (output->ability_count - next) * 2, *copy);
@@ -142,8 +142,8 @@ void CoreRegion30_000C1EB4(OutputC1EB4 *output, OwnerC1EB4 *owner)
         }
     }
     for (pass = 0; pass < output->ability_count; pass++) {
-        s32 a = (s16)RetailCall_08002804() % output->ability_count;
-        s32 b = (s16)RetailCall_08002804() % output->ability_count;
+        s32 a = (s16)NextRandom() % output->ability_count;
+        s32 b = (s16)NextRandom() % output->ability_count;
         if (a != b) {
             u16 swap = output->abilities[a];
             output->abilities[a] = output->abilities[b];
@@ -155,7 +155,7 @@ void CoreRegion30_000C1EB4(OutputC1EB4 *output, OwnerC1EB4 *owner)
         s32 a, b;
         output->abilities[output->ability_count] = 0;
         output->ability_count++;
-        a = (s16)RetailCall_08002804() % output->ability_count;
+        a = (s16)NextRandom() % output->ability_count;
         b = output->ability_count - 1;
         if (a != b) {
             u16 swap = output->abilities[a];

@@ -13,11 +13,11 @@ typedef struct {
     u8 flags;
 } ObjectState;
 
-extern ObjectState *func_08005BFC(int index);
+extern ObjectState *GetTaskData(int index);
 
 void func_080D61E4(int index, u8 enabled)
 {
-    ObjectState *state = func_08005BFC(index);
+    ObjectState *state = GetTaskData(index);
 
     if (enabled)
         state->flags |= 8;

@@ -22,7 +22,7 @@
  *   to Emit: cse1 keeps the reads and cse2 folds effect_b to a fresh 0 with no
  *   known-zero register left (frame 120 as in the original).
  * - State 3 increments the countdown with a plain u16 member store: its
- *   and/ior mask is the zero that the first Draw's arguments reuse, left
+ *   and/ior mask is the zero that the first DrawScaledSprite's arguments reuse, left
  *   without a register and rematerialized by reload.
  * - In the spawn loop each arm of the world x test is two statements (one
  *   insn per arm would let jump.c set the else value first), the z else arm
@@ -52,14 +52,14 @@ struct Action {
     s16 effect_x,effect_height,effect_z;u8 pad250[2],effect_a,effect_b,pad254[2];
     u16 feedback_x,feedback_y,feedback_z;u8 feedback_mode,pad263[43];s8 dx,dz;u8 pad308[2];s16 target_x,target_z;u8 pad314[2];u16 state;
 };
-extern void AdvanceStep(struct Particle*);
-extern u32 Random(void);
-extern s32 SignedRemainder(s32,s32);
-extern void Draw(const void*,s32,s32,u8,u8,u8,u32,u8,u32,s16,s16,u16,u8);
+extern void StepHoming(struct Particle*);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32,s32);
+extern void DrawScaledSprite(const void*,s32,s32,u8,u8,u8,u32,u8,u32,s16,s16,u16,u8);
 extern const u8 data_08394560[];
 extern void WorldToScreen(s16,s16,s16,s16*,s16*);
 extern void Emit(void*,s16,s16,s16,u8,u8);
-extern void Cue(u16);
+extern void PlaySoundOnOwnPlayer(u16);
 extern const s8 data_08394579[];
 extern void Animate(struct Actor*,u16,s8,u16);
 extern void ChangeFlags(struct Actor*,u32,u32);
@@ -77,7 +77,7 @@ extern s32 CellPolicy(struct Actor*,s8,s8);
 extern void CompareDirections(s8,s8,s8*,s8*);
 extern void ItemReaction(u16);
 extern void ClearSecondaryHandles(struct Actor*);
-#define RANDOM_MOD(n) SignedRemainder((s16)Random(),(n))
+#define RANDOM_MOD(n) __modsi3((s16)NextRandom(),(n))
 #define CLEAR_CALLBACK (*(void**)0x0836D4B8)
 int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,void *sink)
 {
@@ -92,7 +92,7 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
             else if(particle->sprite!=0) {
                 int x,y,target_x,target_y,dx,dy;
                 int alpha;
-                AdvanceStep(particle);
+                StepHoming(particle);
                 x=particle->x>>8;y=particle->y>>8;
                 target_x=particle->target_x>>8;target_y=particle->target_y>>8;
                 if(target_x<0 || target_y<0 || target_x>239 || target_y>159) {
@@ -111,7 +111,7 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
                 {
                     x=particle->x>>8;y=particle->y>>8;
                     alpha=particle->angle;alpha=-alpha;if(alpha>255)alpha-=255;
-                    Draw(particle->sprite,x,y,particle->flags,0,0,particle->attribute,2,particle->mode,(s16)particle->scale_x,(s16)particle->scale_y,((u32)alpha<<24)>>16,1);
+                    DrawScaledSprite(particle->sprite,x,y,particle->flags,0,0,particle->attribute,2,particle->mode,(s16)particle->scale_x,(s16)particle->scale_y,((u32)alpha<<24)>>16,1);
                 }
             }
         next_particle:
@@ -131,7 +131,7 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
             action->effect_z=other->z+RANDOM_MOD(17);
             action->effect_a=(u8)pending;action->effect_b=(u8)pending;
             Emit(sink,action->effect_x,action->effect_height,action->effect_z,action->effect_a,pending);
-            action->cooldown=8;Cue(action->hit_sound);action->flags|=16;
+            action->cooldown=8;PlaySoundOnOwnPlayer(action->hit_sound);action->flags|=16;
             Animate(other,5,other->direction,0);ChangeFlags(other,0,32768);
             goto pool_done;
         scan_particles:
@@ -281,7 +281,7 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
             action->effect_x=action->actor->x;action->effect_height=action->actor->height+40;action->effect_z=action->actor->z;
             action->effect_a=7;action->effect_b=0;
             Emit(sink,action->effect_x,action->effect_height,action->effect_z,action->effect_a,falling);
-            Cue(203);action->state=3;
+            PlaySoundOnOwnPlayer(203);action->state=3;
         }
         break;
     }
@@ -295,7 +295,7 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
             if(timer>15) {
                 s16 x,y;
                 WorldToScreen(action->actor->x,action->actor->height+64,action->actor->z,&x,&y);
-                Draw(data_08394560,x,y,0,0,0,0,2,0,RANDOM_MOD(257)+128,RANDOM_MOD(257)+128,0,1);
+                DrawScaledSprite(data_08394560,x,y,0,0,0,0,2,0,RANDOM_MOD(257)+128,RANDOM_MOD(257)+128,0,1);
             }
         } else if(timer==32)Animate(action->actor,4,action->actor->direction,0);
         else {
@@ -342,7 +342,7 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
                     particle=AdmitParticle(pool_input,capacity_input,world_x,world_y,world_z);
                     particle->flags=0;particle->scale_x=128;particle->scale_y=384;particle->threshold=2048;
                     particle->target_x=particle->x;particle->target_y=particle->y-32768;
-                    AdvanceStep(particle);particle->remaining=1;
+                    StepHoming(particle);particle->remaining=1;
                     particle->target_x=x<<8;particle->target_y=y<<8;
                     {
                         s32 effect_delta=action->dz*step;
@@ -368,15 +368,15 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
                     Emit(sink,action->effect_x,action->effect_height,action->effect_z,action->effect_a,action->effect_b);
                     i++;
                 }while(i<=1);
-                action->hit_sound=282;Cue(123);
+                action->hit_sound=282;PlaySoundOnOwnPlayer(123);
                 action->flags|=16;
             }
             WorldToScreen(action->actor->x+action->dz*step,action->actor->height-(s32)(s16)(step-32),
                     action->actor->z+action->dx*step,&x,&y);
-            Draw(data_08394560,x,y,0,0,0,0,2,0,RANDOM_MOD(257)+128,RANDOM_MOD(257)+128,0,1);
+            DrawScaledSprite(data_08394560,x,y,0,0,0,0,2,0,RANDOM_MOD(257)+128,RANDOM_MOD(257)+128,0,1);
             WorldToScreen(action->actor->x-action->dz*step,action->actor->height-(s32)(s16)(step-32),
                     action->actor->z-action->dx*step,&x,&y);
-            Draw(data_08394560,x,y,0,0,0,0,2,0,RANDOM_MOD(257)+128,RANDOM_MOD(257)+128,0,1);
+            DrawScaledSprite(data_08394560,x,y,0,0,0,0,2,0,RANDOM_MOD(257)+128,RANDOM_MOD(257)+128,0,1);
         }
         break;
     }
@@ -406,7 +406,7 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
                     index=shifted_index>>16;
                 }
             }while((s16)index<action->capacity);
-            Cue(123);
+            PlaySoundOnOwnPlayer(123);
             action->flags|=16;
             action->state=5;
         }
@@ -455,7 +455,7 @@ int CoreRegion_000AF230(struct Action *action,struct Actor *other,void *task,voi
         if(limit>=vertical->current && velocity<=0){vertical->current=limit;falling=0;}else falling=1;
         other->height=action->height>>8;
         if(falling==0) {
-            Cue(137);
+            PlaySoundOnOwnPlayer(137);
             {
                 struct Actor *direction_actor=other;
                 s32 effect_direction;

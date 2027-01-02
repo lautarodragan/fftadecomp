@@ -26,8 +26,8 @@ typedef struct {
 typedef void (*BufferInitializer)(void *destination, u32 size);
 extern void *gSpriteHeap;
 extern SlotState gSpritePool;
-extern BufferInitializer const g_callbacks_0836D4B8[];
-extern void *func_08007138(void *owner, u32 bytes);
+extern BufferInitializer const gClearBytes[];
+extern void *AllocateMemory(void *owner, u32 bytes);
 
 void InitializeSprites(void *allocator)
 {
@@ -36,8 +36,8 @@ void InitializeSprites(void *allocator)
     gSpriteHeap = allocator;
     state = &gSpritePool;
     state->count = 40;
-    state->slots = func_08007138(allocator, state->count * sizeof(Slot));
-    g_callbacks_0836D4B8[0](state->slots, state->count * sizeof(Slot));
+    state->slots = AllocateMemory(allocator, state->count * sizeof(Slot));
+    gClearBytes[0](state->slots, state->count * sizeof(Slot));
     state->unknown_04 = 0;
     state->unknown_08 = 0;
     state->unknown_0C = 0;

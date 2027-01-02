@@ -2,7 +2,7 @@
 
 /* Complete [0x08123714, 0x08123770), 92 bytes. */
 u8 func_08121D9C(void);
-void func_08141728(u16 value);
+void ContinueMusic(u16 value);
 void func_0812800C(void *context, u32 target, u16 duration, u8 channels);
 
 u32 func_08123714(void *context, const u8 *script)
@@ -20,7 +20,7 @@ u32 func_08123714(void *context, const u8 *script)
     }
 
     if ((channels & 1) && target != 0)
-        func_08141728(func_08121D9C());
+        ContinueMusic(func_08121D9C());
     func_0812800C(context, target, duration, channels);
     return 0x115;
 }

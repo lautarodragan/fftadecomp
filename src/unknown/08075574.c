@@ -19,7 +19,7 @@ typedef struct {
 } Entry08075574;
 
 extern void *func_08096D7C(void);
-extern u16 func_0800A018(void);
+extern u16 GetCurrentMission(void);
 extern u32 func_08099D08(void *owner, Entry08075574 **out);
 extern u16 *func_0808B8E4(u32 window, u32 plane, s32 x, s32 y);
 extern void func_08035A68(u16 *dst, u16 count, u32 value, u16 base);
@@ -28,7 +28,7 @@ void func_08075574(void)
 {
     Entry08075574 *entries[13];
     void *owner = func_08096D7C();
-    const ScriptRecord *record = &g_table_0854CD54[func_0800A018()];
+    const ScriptRecord *record = &g_table_0854CD54[GetCurrentMission()];
     s16 count = func_08099D08(owner, entries);
     s32 active = 0;
     s32 i;

@@ -28,8 +28,8 @@ extern void QueryCounts(void *, void *, u16 *, u16 *);
 extern void Indicators(void *);
 extern void TemplateCopy(u32, u32);
 extern void *NextRequest(void);
-extern void QueueCopy32(void *, const void *, void *, u16);
-extern void QueueFill32(void *, u32, void *, u16);
+extern void QueueDmaCopy32(void *, const void *, void *, u16);
+extern void QueueDmaFill32(void *, u32, void *, u16);
 
 void TaskConstructor45_0002C270(struct StatusView *view)
 {
@@ -50,12 +50,12 @@ void TaskConstructor45_0002C270(struct StatusView *view)
     if (gTextContext.alternate_layout == 0) {
         u32 tile;
 
-        QueueCopy32(NextRequest(), gResources + 0xBDC, (void *)0x060139C0, 16);
+        QueueDmaCopy32(NextRequest(), gResources + 0xBDC, (void *)0x060139C0, 16);
         tile = 1024;
         Decimal((u8 *)view + 1064, view->unit->level, tile);
-        QueueFill32(NextRequest(), 0, (void *)0x060139A0, 8);
-        QueueFill32(NextRequest(), 0, (void *)0x06013AA0, 24);
-        QueueFill32(NextRequest(), 0, (void *)0x06013D40, 8);
+        QueueDmaFill32(NextRequest(), 0, (void *)0x060139A0, 8);
+        QueueDmaFill32(NextRequest(), 0, (void *)0x06013AA0, 24);
+        QueueDmaFill32(NextRequest(), 0, (void *)0x06013D40, 8);
     } else {
         TemplateCopy(992, 160);
         TemplateCopy(992, 416);

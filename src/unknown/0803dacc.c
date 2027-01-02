@@ -3,7 +3,7 @@ extern u8 *gSceneContext;
 extern u8 gTextScratch[],gPopupResources[];
 extern void *gDisplayControl[];
 extern void ConfigurePopup(u32,u32,void *,void *,void *,void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
-extern void CopyTiles(const void *,void *,u32);
+extern void CpuSet(const void *,void *,u32);
 extern void DrawWindowBorder(const void *,u32,u32,u32,u32,u32,u32);
 extern void FillWindow(const void *,u32,u32,u32,u32,u32,u32);
 extern void *GetPanelBuffer(u32,u32,u32,u32);
@@ -38,7 +38,7 @@ void ConfigureTextPopup(u32 rows)
  ConfigurePopup(4,12,panel,header,buffer,buffer+364,0,0,2,y,26,(u8)(2*rows+3),2,y,26,(u8)(2*rows+3),26,(u8)(2*rows+3));
  height=(u8)(2*rows+3);
  zero=0;
- CopyTiles(&zero,(void *)0x06009960,0x01000c00);
+ CpuSet(&zero,(void *)0x06009960,0x01000c00);
  resources=gPopupResources;
  DrawWindowBorder(*(void **)(resources+332),resources[344],resources[345],192,resources[344],5,12);
  FillWindow(*(void **)(resources+328),26,height,192,26,1,12);

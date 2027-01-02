@@ -9,7 +9,7 @@ typedef struct __attribute__((packed)) {
 extern void func_080D9F60(s16 x, s16 y, u16 radius, void *buffer, u8 value);
 extern void func_080DA074(s32 x, s32 y, u32 size, u32 x_scale, u32 y_scale,
                           void *buffer, u8 value);
-extern s32 func_08141870(s32 numerator, s32 denominator);
+extern s32 Div(s32 numerator, s32 denominator);
 
 static inline void draw_ellipse(s16 x, s16 y, u16 width, u16 height,
                                 void *buffer, u8 value)
@@ -22,11 +22,11 @@ static inline void draw_ellipse(s16 x, s16 y, u16 width, u16 height,
         if (width > height) {
             size = width << 4;
             x_scale = 0x100;
-            y_scale = func_08141870((width * width) << 8, height * height);
+            y_scale = Div((width * width) << 8, height * height);
             func_080DA074(x, y, size, x_scale, y_scale, buffer, value);
         } else if (width < height) {
             size = height << 4;
-            x_scale = func_08141870((height * height) << 8, width * width);
+            x_scale = Div((height * height) << 8, width * width);
             y_scale = 0x100;
             func_080DA074(x, y, size, x_scale, y_scale, buffer, value);
         } else {

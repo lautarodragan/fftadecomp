@@ -51,10 +51,10 @@ typedef struct {
 
 extern Record02009000 g_records_02009000[];
 
-extern void func_08141864(BgAffineSource *src, BgAffineDest *dest, s32 count);
-extern void func_080032F8(const BgAffineDest *transform, u8 layer);
-extern void func_08003508(s16 offset, u8 layer);
-extern void func_08003558(s16 offset, u8 layer);
+extern void BgAffineSet(BgAffineSource *src, BgAffineDest *dest, s32 count);
+extern void SetBackgroundMatrix(const BgAffineDest *transform, u8 layer);
+extern void SetBackgroundScrollX(s16 offset, u8 layer);
+extern void SetBackgroundScrollY(s16 offset, u8 layer);
 
 void func_0800B0AC(u8 index)
 {
@@ -82,10 +82,10 @@ void func_0800B0AC(u8 index)
         src.sx = 0x100;
         src.sy = 0x100;
         src.alpha = 0;
-        func_08141864(&src, &dest, 1);
-        func_080032F8(&dest, layer);
+        BgAffineSet(&src, &dest, 1);
+        SetBackgroundMatrix(&dest, layer);
     } else {
-        func_08003508(dx, layer);
-        func_08003558(dy, layer);
+        SetBackgroundScrollX(dx, layer);
+        SetBackgroundScrollY(dy, layer);
     }
 }

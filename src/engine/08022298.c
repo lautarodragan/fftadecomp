@@ -13,7 +13,7 @@ extern u32 RunResourceLiteralCopyCallback(ResourceTokenDecoder *decoder)
 
 /* These are source-local callback views; selected handler bodies retain their
  * narrower context views. The initialize callback targets RAM; its fill value
- * is unconfirmed. This stream differs from DecompressResourceByteStream. */
+ * is unconfirmed. This stream differs from DecompressLz. */
 enum {
     RESOURCE_TOKEN_SHORT_BACKREF = 0x80,
     RESOURCE_TOKEN_LITERAL_RUN = 0x40,

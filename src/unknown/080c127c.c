@@ -24,7 +24,7 @@ typedef struct {
 } Context;
 
 extern s32 func_08099F58(Context *context, s8 x, s8 y, u8 flags);
-extern s32 func_081493AC(void *map, u8 x, u8 y);
+extern s32 GetPathCost(void *map, u8 x, u8 y);
 extern s32 func_0809D6BC(s8 x, s8 y);
 
 void func_080C127C(u32 unused, Context *context, SearchEntry *entry,
@@ -47,8 +47,8 @@ void func_080C127C(u32 unused, Context *context, SearchEntry *entry,
         --x;
         for (;;) {
             if (func_08099F58(context, x, y, 255)) {
-                if ((u8)func_081493AC(context->map, (u8)x, (u8)y) < best) {
-                    best = (u8)func_081493AC(context->map, (u8)x, (u8)y);
+                if ((u8)GetPathCost(context->map, (u8)x, (u8)y) < best) {
+                    best = (u8)GetPathCost(context->map, (u8)x, (u8)y);
                     found = 1;
                     *output_x = x;
                     *output_y = y;

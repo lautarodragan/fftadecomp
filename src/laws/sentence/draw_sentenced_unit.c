@@ -35,7 +35,7 @@ typedef struct {
     u8 *destination;
 } Destination08128968;
 
-extern Destination08128968 data_030008B0;
+extern Destination08128968 gBackground2;
 extern const u8 *const g_table_08526680[];
 extern void PlaceTextTiles(u16 *tilemap, u8 column, u8 row, u8 width,
     u8 height, u8 stride, u16 tile, u8 palette);
@@ -65,15 +65,15 @@ void DrawSentencedUnit(State08128968 *state)
 
     cell = tilemap;
     PlaceTextTiles(cell, 4, 2, 12, 1, 19, 0x180, 11);
-    DrawTextLine(state->text, data_030008B0.destination + 0x3000,
+    DrawTextLine(state->text, gBackground2.destination + 0x3000,
         g_table_08526680[state->key->job + 0x271], 0, 1);
     PlaceTextTiles(cell, 4, 5, 12, 1, 19, 0x198, 10);
     PlaceTextTiles(cell, 4, 7, 14, 1, 19, 0x1B0, 12);
     PlaceTextTiles(cell, 2, 11, 12, 1, 19, 0x1CC, 12);
-    DrawTextCentered(state->text, data_030008B0.destination + 0x3980,
+    DrawTextCentered(state->text, gBackground2.destination + 0x3980,
         (const void *)func_080C7EA4(unit, 0), 0, 12);
     PlaceTextTiles(cell, 2, 13, 12, 1, 19, 0x1E4, 12);
-    DrawTextCentered(state->text, data_030008B0.destination + 0x3C80,
+    DrawTextCentered(state->text, gBackground2.destination + 0x3C80,
         g_table_08526680[func_080C92F0(unit, 0)], 0, 12);
 
     cell = tilemap + 0x12B;

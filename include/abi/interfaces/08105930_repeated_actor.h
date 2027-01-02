@@ -32,7 +32,7 @@ typedef char WorkSize80[sizeof(RepeatedActorWork)==80?1:-1];
 typedef char DescriptorAt72[(u32)&((RepeatedActorWork *)0)->descriptor==72?1:-1];
 typedef void (*DescriptorInitializer)(void *,u32);
 typedef u32 (*SequenceCallback)(TaskNode *,ActorEvent *,void *);
-extern void CopyBytes(void *,const void *,u32);
+extern void memcpy(void *,const void *,u32);
 extern TaskNode *CreateInitialSequence(void *,const void *,u32,u32,u32,TaskNode *);
 extern void CopyCountedPaletteGroupsToShadow(const u8 *,u32,u32,u32,u32);
 extern void AdvanceCurrentSequenceState(void);
@@ -52,7 +52,7 @@ extern void *CreateSpriteDefinition(const void *,u32,s32,s32,u32,u32,u32,u32);
 extern void *RemoveSpriteIfFinished(void *);
 extern void SetDefinitionMode(u32,u32);
 extern u32 QueryDefinitionReadiness(void);
-extern TaskNode *CreateOppositePhaseTask(SequenceCallback,u32,ActorEvent *,TaskNode *);
+extern TaskNode *CreateTask(SequenceCallback,u32,ActorEvent *,TaskNode *);
 extern void ReleaseReadyTransition(void *);
 extern u32 CheckSourceStage(void *,u32);
 extern u32 PollAndReleaseSequenceArray(TaskNode **,u32);
@@ -64,7 +64,7 @@ extern const u8 DefaultObjectPalette[],SpecialObjectPalette[],PaletteSelectors[]
 extern const u8 PositionedData[],SecondaryData[],OptionalSecondaryData[];
 extern const u8 SpriteResource[];
 extern const u16 DescriptorSelectors[];
-extern DescriptorInitializer const InitializeDescriptor;
+extern DescriptorInitializer const gClearBytes;
 extern u32 LeadingActorCallback(TaskNode *,ActorEvent *,void *);
 extern u32 RepeatedActorCallback(TaskNode *,ActorEvent *,void *);
 #endif

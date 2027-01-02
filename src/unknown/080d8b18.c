@@ -13,11 +13,11 @@ typedef struct {
     u32 value;
 } HandleValueState;
 
-extern HandleValueState *func_08005BFC(u32 handle);
+extern HandleValueState *GetTaskData(u32 handle);
 
 void func_080D8B18(u32 handle, u32 value)
 {
-    HandleValueState *state = func_08005BFC(handle);
+    HandleValueState *state = GetTaskData(handle);
 
     state->value = value;
 }

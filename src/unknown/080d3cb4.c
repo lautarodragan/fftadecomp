@@ -78,8 +78,8 @@ u32 func_080D3CB4(void *task, void *descriptor, void *payload)
     case 0x100:
         state->delay--;
         if (state->delay == 0) {
-            g_control_flags_03000940.bldcnt_lo = (state->mode << 6) | state->control;
-            g_control_flags_03000940.bldcnt_hi = state->control_high;
+            gDisplayRegisters.bldcnt_lo = (state->mode << 6) | state->control;
+            gDisplayRegisters.bldcnt_hi = state->control_high;
             func_080D3BD0(state);
             desc->phase++;
         }
@@ -99,9 +99,9 @@ u32 func_080D3CB4(void *task, void *descriptor, void *payload)
             } else {
                 func_080E064C(&state->first_transition);
                 if (state->mode == 1)
-                    g_control_flags_03000940.bldalpha_lo = state->first_transition.current;
+                    gDisplayRegisters.bldalpha_lo = state->first_transition.current;
                 else
-                    g_control_flags_03000940.bldy_lo = state->first_transition.current;
+                    gDisplayRegisters.bldy_lo = state->first_transition.current;
                 if (func_080E0690(&state->first_transition))
                     first_done = 1;
                 first = state->first_transition.current;
@@ -113,7 +113,7 @@ u32 func_080D3CB4(void *task, void *descriptor, void *payload)
                     second_done = 1;
             } else {
                 func_080E064C(&state->second_transition);
-                g_control_flags_03000940.bldalpha_hi = state->second_transition.current;
+                gDisplayRegisters.bldalpha_hi = state->second_transition.current;
                 if (func_080E0690(&state->second_transition))
                     second_done = 1;
                 second = state->second_transition.current;
@@ -132,7 +132,7 @@ u32 func_080D3CB4(void *task, void *descriptor, void *payload)
                 if (desc->phase != 2)
                     func_080D3BD0(state);
                 else if (state->flags & 2)
-                    g_control_flags_03000940.bldcnt_lo = 0;
+                    gDisplayRegisters.bldcnt_lo = 0;
             }
         }
         break;

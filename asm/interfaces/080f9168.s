@@ -20,18 +20,12 @@
 .thumb_set CreateMotionGateSequence, 0x080d4705
 .global CreateMotionGateStage
 .thumb_set CreateMotionGateStage, 0x080dfd8d
-.global CreateMotionGateTask
-.thumb_set CreateMotionGateTask, 0x08005b6d
 .global CreateMotionGateTimedSequence
 .thumb_set CreateMotionGateTimedSequence, 0x080d4725
 .global GetMotionGateTarget
 .thumb_set GetMotionGateTarget, 0x080dd4a5
 .global IsMotionGateActorFinished
 .thumb_set IsMotionGateActorFinished, 0x080de1f1
-.global MotionGateControlMask
-.thumb_set MotionGateControlMask, 0x080035a9
-.global MotionGateDisplayFlags
-.set MotionGateDisplayFlags, 0x03000940
 .global MotionGateTargetChild
 .thumb_set MotionGateTargetChild, 0x080f9095
 .global PollMotionGateChildren

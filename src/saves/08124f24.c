@@ -3,7 +3,7 @@ typedef signed int s32;
 struct SceneRuntimeView { u8 unknown_00[148]; u16 flags; };
 struct SaveProgressionView { u8 unknown_00[0x1f6c]; u16 counter; };
 extern u8 SceneProgressionUnitBytes[] __asm__("g_state_02000080");
-extern struct SceneRuntimeView gSceneRuntime __asm__("gSceneRuntimeBase");
+extern struct SceneRuntimeView gTitleResult;
 extern struct SaveProgressionView gSaveProgression __asm__("gSaveData");
 typedef char CounterOffset[((u32)&((struct SaveProgressionView*)0)->counter==0x1f6c)?1:-1];
 extern void WriteSaveByte(u16,u8);
@@ -20,7 +20,7 @@ void ApplySceneModeFourProgression(void) __asm__("CoreMutationDependency_00124F2
 void ApplySceneModeFourProgression(void)
 {
     WriteSaveByte(6, 1);
-    if (!(gSceneRuntime.flags & 128)) {
+    if (!(gTitleResult.flags & 128)) {
         u8 *unit;
         s32 index;
 

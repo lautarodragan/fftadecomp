@@ -1,10 +1,10 @@
 #include "ffta/unsigned_types.h"
-extern u8 *GetMenuTaskPayload(void *);
+extern u8 *GetTaskData(void *);
 extern void EnablePrimaryMenuCursor(void *);
 extern void RefreshModeOneSelection(void *);
 void ResetMenuTransitionAndCursor(void *task)
 {
- u8 *menu=GetMenuTaskPayload(task);
+ u8 *menu=GetTaskData(task);
  u32 flags;
  u32 request_mask;
  *(u16 *)(menu+6)=0;

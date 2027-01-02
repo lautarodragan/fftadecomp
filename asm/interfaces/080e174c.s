@@ -2,10 +2,6 @@
 .thumb
 .global ApplyDefinitionRecordCurrentValue
 .thumb_set ApplyDefinitionRecordCurrentValue, 0x080de10d
-.global CopyOrFillFastWords
-.thumb_set CopyOrFillFastWords, 0x08141869
-.global CopyOrFillHalfwords
-.thumb_set CopyOrFillHalfwords, 0x0814186d
 .global CreateDefinitionRawResource
 .thumb_set CreateDefinitionRawResource, 0x080d5cc1
 .global CreateDefinitionRecordMotion

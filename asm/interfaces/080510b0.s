@@ -10,18 +10,8 @@
 .thumb_set UpdateCardTradeStart_Maybe, 0x08051db5
 .global Game
 .set Game, 0x02000000
-.global Gfx
-.set Gfx, 0x030008b0
-.global Input
-.set Input, 0x03000000
 .global Messages
 .set Messages, 0x0852a13e
-.global RenderState
-.set RenderState, 0x03000990
-.global RetailCall_08006adc
-.thumb_set RetailCall_08006adc, 0x08006add
-.global RetailCall_08006b5c
-.thumb_set RetailCall_08006b5c, 0x08006b5d
 .global RetailCall_08029f7c
 .thumb_set RetailCall_08029f7c, 0x08029f7d
 .global RetailCall_0802a1fc

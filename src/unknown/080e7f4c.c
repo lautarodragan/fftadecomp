@@ -19,7 +19,7 @@ extern u32 QueryDefinitionReadiness(void);
 extern u32 CountDefinitionTargets(void *,u16);
 extern u32 PollDefinitionTaskArray(TaskNode **,u16);
 extern void *GetDefinitionTargetRecord(void *,u8);
-extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode *CreateTask(const void *,u16,const void *,TaskNode *);
 extern u32 PollDefinitionRecordHandles(void *);
 extern const u8 gOpeningCounts[],gChildDelays[],gRecordPhaseSequence[],gChildEntry[];
 extern const void *const gOpeningSequences[];
@@ -118,7 +118,7 @@ s32 AdvanceAuthoredRecordTransitionTargetSequence(TaskNode *parent,struct Sequen
   child.definition=work->kind;
   child.ordinal=work->ordinal;
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
-  created=CreateDefinitionTask(gChildEntry,52,&child,parent);
+  created=CreateTask(gChildEntry,52,&child,parent);
   offset=slot<<2;
   *(TaskNode **)((u8 *)children+offset)=created;
   work->delay=gChildDelays[work->kind];

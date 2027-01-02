@@ -66,7 +66,7 @@ extern ResourceState g_state_02000000;
 extern const u8 data_0841B060[][32];
 extern const u8 data_0841BB40[][32];
 extern const u8 data_0841A560[][32];
-extern BufferCopier const data_0836D4BC[];
+extern BufferCopier const gCopyBytes[];
 extern u8 data_03003B20[];
 extern u8 data_02003CB0[];
 extern u8 data_06013C00[];
@@ -74,8 +74,8 @@ extern const u8 data_083C5C6C[];
 extern u8 data_08422ADC[];
 extern u8 data_0841CEEC[];
 
-extern u32 func_0800543C(void *destination, const void *source);
-extern void func_08000ADC(TransferRecord *entry, const void *source,
+extern u32 DecompressLz(void *destination, const void *source);
+extern void QueueDmaCopy32(TransferRecord *entry, const void *source,
                           void *destination, u16 words);
 extern void func_0802B3A8(AnimationState *state, void *first, u8 *source,
                           u16 index, u8 value);
@@ -83,7 +83,7 @@ extern void *func_0802B3D4(AnimationState *state);
 extern void WorldToMap(s16 first, s16 height, s16 second,
                           s16 *x, s16 *y, s16 *depth);
 extern void MapToScreen(s16 x, s16 y, s16 *first, s16 *second);
-extern void func_08002050(const void *source, s32 x, s32 y, u8 obj_mode,
+extern void DrawBackSprite(const void *source, s32 x, s32 y, u8 obj_mode,
                           u8 mosaic, u8 color_256, u8 flip_x, u8 flip_y,
                           u32 attributes, u8 priority, u32 layer);
 
@@ -109,13 +109,13 @@ u32 func_0812B5F8(void *task, Descriptor0812B5F8 *descriptor,
                 palette = data_0841A560[22];
                 break;
             }
-            data_0836D4BC[0](data_03003B20, palette, 0x20);
+            gCopyBytes[0](data_03003B20, palette, 0x20);
         }
         break;
     case 1:
         break;
     case 0x100:
-        func_0800543C(data_02003CB0, data_083C5C6C);
+        DecompressLz(data_02003CB0, data_083C5C6C);
         descriptor->event = 0x101;
         break;
     case 0x101:
@@ -124,16 +124,16 @@ u32 func_0812B5F8(void *task, Descriptor0812B5F8 *descriptor,
             u8 *source = data_02003CB0;
             u8 *destination = data_06013C00;
 
-            func_08000ADC(&payload->transfers[0], source, destination, size / sizeof(u32));
+            QueueDmaCopy32(&payload->transfers[0], source, destination, size / sizeof(u32));
             source += size;
             destination += size;
-            func_08000ADC(&payload->transfers[1], source, destination, size / sizeof(u32));
+            QueueDmaCopy32(&payload->transfers[1], source, destination, size / sizeof(u32));
             source += size;
             destination += size;
-            func_08000ADC(&payload->transfers[2], source, destination, size / sizeof(u32));
+            QueueDmaCopy32(&payload->transfers[2], source, destination, size / sizeof(u32));
             source += size;
             destination += size;
-            func_08000ADC(&payload->transfers[3], source, destination, size / sizeof(u32));
+            QueueDmaCopy32(&payload->transfers[3], source, destination, size / sizeof(u32));
             descriptor->event = 0x102;
         }
         break;
@@ -150,7 +150,7 @@ u32 func_0812B5F8(void *task, Descriptor0812B5F8 *descriptor,
 
             WorldToMap(0xC0, 0xF0, 0x40, &x, &y, &depth);
             MapToScreen(x, y, &x, &y);
-            func_08002050(func_0802B3D4(animation), x, y,
+            DrawBackSprite(func_0802B3D4(animation), x, y,
                           0, 0, 0, 0, 0, 0x1E0, 3, 6);
             if (animation->field_14 == animation->count - 1
                 && --payload->repeat == 0)

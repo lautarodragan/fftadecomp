@@ -40,7 +40,7 @@ typedef struct {
 
 extern const SceneDefinition g_table_0854CD54[];
 extern UnitRecord g_state_02002FC4[];
-u32 func_08002804(void);
+u32 NextRandom(void);
 void func_080C9644(void *destination, void *source, u8 levelOverride);
 u8 func_08124ACC(u8 x, u8 y, u8 originX, u8 originY);
 u8 func_080C95A8(u16 selector);
@@ -54,7 +54,7 @@ static inline u8 chooseUnusedPosition(u16 *usedPositions, u8 count)
     u16 previousPositions = *usedPositions;
 
     do {
-        position = (s16)func_08002804() % count;
+        position = (s16)NextRandom() % count;
     } while ((previousPositions >> position) & 1);
     *usedPositions |= 1 << position;
     return position;

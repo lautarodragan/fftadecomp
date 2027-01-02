@@ -74,8 +74,8 @@ extern void SetSpriteScale(void *, s16, s16, u16);
 extern void *func_080D4704(const void *, void *);
 extern void *func_080D4774(void *);
 extern void func_080D5F74(void **, u16);
-extern u16 func_080035D0(u8);
-extern u16 func_080035A8(u8);
+extern u16 GetFirstBlendTargetBit(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void *func_080DAB84(u8, u8, u8, void *);
 extern void func_080D9BA8(void *, u8);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
@@ -152,13 +152,13 @@ u32 func_0811166C(void *task, struct Descriptor *descriptor, struct Payload *pay
         if (payload->task == 0) {
             func_080D5F74(payload->pieces, 10);
             func_080D5F74(payload->shards, 16);
-            g_control_flags_03000940.winin_lo = 0x3f & ~func_080035D0(3);
-            g_control_flags_03000940.winout_lo = 0x3f;
-            g_control_flags_03000940.win0h_hi = 0;
-            g_control_flags_03000940.win0h_lo = 0;
-            g_control_flags_03000940.win0v_hi = 0;
-            g_control_flags_03000940.win0v_lo = 0xff;
-            g_control_flags_03000940.display |= 0x2000;
+            gDisplayRegisters.winin_lo = 0x3f & ~GetFirstBlendTargetBit(3);
+            gDisplayRegisters.winout_lo = 0x3f;
+            gDisplayRegisters.win0h_hi = 0;
+            gDisplayRegisters.win0h_lo = 0;
+            gDisplayRegisters.win0v_hi = 0;
+            gDisplayRegisters.win0v_lo = 0xff;
+            gDisplayRegisters.display |= 0x2000;
             func_080E0608(&payload->window_size, 0, 150, 16);
             payload->window = func_080DAB84(0, 0, 0, task);
             func_080D9BA8(payload->window, 1);
@@ -178,8 +178,8 @@ u32 func_0811166C(void *task, struct Descriptor *descriptor, struct Payload *pay
             func_080E064C(&payload->window_size);
             func_080DAC40(payload->window, 120, 80, payload->window_size.current);
             if (func_080E0690(&payload->window_size)) {
-                g_control_flags_03000940.display &= ~func_080035A8(3);
-                g_control_flags_03000940.display &= ~0x2000;
+                gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
+                gDisplayRegisters.display &= ~0x2000;
             }
         } else if (!(payload->window = func_080D9B64(payload->window)) &&
                    !(payload->task = func_080D4774(payload->task))) {

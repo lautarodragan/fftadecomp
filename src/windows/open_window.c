@@ -24,7 +24,7 @@ typedef struct {
     s16 height_step;
 } State08016C90;
 
-extern void func_08141540(u32 sound);
+extern void PlaySound(u32 sound);
 
 /* Complete target [0x08016C90, 0x08016D62): 210 bytes. */
 void OpenWindow(State08016C90 *state, u8 mode)
@@ -32,7 +32,7 @@ void OpenWindow(State08016C90 *state, u8 mode)
     u8 frames;
 
     if (!(state->status & 1))
-        func_08141540(0x65);
+        PlaySound(0x65);
     state->status |= 4;
     if (mode == 0x10) {
         state->current_width = state->width;

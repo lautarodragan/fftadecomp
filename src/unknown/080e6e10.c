@@ -14,7 +14,7 @@ extern TaskNode *PollDefinitionChild(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern void *GetDefinitionTargetRecord(void *,u8);
 extern u32 TestRecordFlag7(const void *);
-extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode *CreateTask(const void *,u16,const void *,TaskNode *);
 extern TaskNode *CreateDefinitionStageTask(const void *,u8,u16,u16,TaskNode *);
 extern const u8 gOpeningSequence[],gFirstChildEntry[],gSecondChildEntry[],gThirdChildEntry[],gStageSequence[];
 
@@ -48,9 +48,9 @@ s32 AdvanceAuthoredPairedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   pair_event.first=GetDefinitionTargetRecord(work->actor,0);
   pair_event.second=GetDefinitionTargetRecord(work->actor,1);
   enabled=TestRecordFlag7(pair_event.first);
-  work->first=CreateDefinitionTask(gFirstChildEntry,44,&pair_event,parent);
+  work->first=CreateTask(gFirstChildEntry,44,&pair_event,parent);
   if(enabled!=0) {
-   work->second=CreateDefinitionTask(gSecondChildEntry,280,&pair_event,parent);
+   work->second=CreateTask(gSecondChildEntry,280,&pair_event,parent);
    work->stage=CreateDefinitionStageTask(gStageSequence,2,4,0,parent);
    work->delay=120;
    ++event->phase;
@@ -61,7 +61,7 @@ s32 AdvanceAuthoredPairedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   if(work->delay!=0) {
    if(--work->delay==0) {
     delayed_event.first=GetDefinitionTargetRecord(work->actor,1);
-    work->third=CreateDefinitionTask(gThirdChildEntry,36,&delayed_event,parent);
+    work->third=CreateTask(gThirdChildEntry,36,&delayed_event,parent);
    }
   }
   work->first=PollDefinitionChild(work->first);

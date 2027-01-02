@@ -57,7 +57,7 @@ typedef struct {
 extern MenuState *data_03002818;
 extern MenuEntry data_030009E0[];
 extern u16 GetListIndex(MenuList *list, u32 index);
-extern void func_08141868(const void *source, void *destination, u32 control);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
 extern void DrawTextLine(void *state, void *tiles, const void *text,
                           u32 style, u32 spacing);
 
@@ -88,7 +88,7 @@ void func_080819F0(u32 index, u16 row)
              + list->unknown_1C;
     destination = data_03002818->records[index].unknown_10 + (offset << 5);
     zero = 0;
-    func_08141868(&zero, destination, 0x1000000 | (width << 4));
+    CpuFastSet(&zero, destination, 0x1000000 | (width << 4));
 
     entry = GetListIndex(&data_03002818->records[index].list, (s8)row);
     if (layout->unknown_18[entry].unknown_02 == 0)

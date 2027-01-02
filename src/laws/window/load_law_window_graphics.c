@@ -17,20 +17,20 @@ typedef struct {
     u8 *destination;
 } PairedGraphicsSurfaceView;
 
-extern PairedGraphicsCopyCallbackView PairedGraphicsCopyCallbacks[] __asm__("data_0836D4BC");
-extern PairedGraphicsInitializerView PairedGraphicsInitializers[] __asm__("g_callbacks_0836D4B8");
+extern PairedGraphicsCopyCallbackView gCopyBytes[];
+extern PairedGraphicsInitializerView gClearBytes[];
 extern u8 PairedGraphicsPaletteBuffer[] __asm__("data_03003940");
 extern u8 PairedGraphicsDecompressionScratch[] __asm__("data_02003CB0");
 extern const u8 PairedGraphicsFirstCompressedResource[] __asm__("data_083C4888");
 extern const u8 PairedGraphicsSecondCompressedResource[] __asm__("data_083C4C14");
-extern PairedGraphicsSurfaceView PairedGraphicsSurface __asm__("data_030008B0");
+extern PairedGraphicsSurfaceView gBackground2;
 extern u8 PairedGraphicsDestinationA[] __asm__("data_06015800");
 extern u8 PairedGraphicsDestinationB[] __asm__("data_06016C00");
 extern u8 *gLawWindow;
 extern const u8 *GetPairedGraphicsPaletteWideIndexView(u32 index) __asm__("func_080CBABC");
-extern void DecompressGraphicsResourceVoidView(void *, const void *) __asm__("func_0800543C");
+extern void DecompressLz(void *, const void *);
 extern PairedGraphicsTransferRecordView *NextLawWindowTransfer(void);
-extern void QueuePairedGraphicsCopy32PointerView(PairedGraphicsTransferRecordView *, const void *, void *, u16) __asm__("func_08000ADC");
+extern void QueueDmaCopy32(PairedGraphicsTransferRecordView *, const void *, void *, u16);
 
 /* Palette slots are deliberately copied in order 0, 2, 1. The two
  * decompressed blocks occupy separate scratch regions until DMA consumes them. */
@@ -52,7 +52,7 @@ enum {
 
 void LoadLawWindowGraphics(u8 alternate)
 {
-    PairedGraphicsCopyCallbackView *copy = PairedGraphicsCopyCallbacks;
+    PairedGraphicsCopyCallbackView *copy = gCopyBytes;
     u8 *palette = PairedGraphicsPaletteBuffer;
     u8 *buffer;
 
@@ -60,12 +60,12 @@ void LoadLawWindowGraphics(u8 alternate)
     copy[0](palette + PAIRED_PALETTE_THIRD_SLOT_OFFSET, GetPairedGraphicsPaletteWideIndexView(PAIRED_PALETTE_SLOT2_RESOURCE), PAIRED_PALETTE_SLOT_BYTES);
     copy[0](palette + PAIRED_PALETTE_SECOND_SLOT_OFFSET, GetPairedGraphicsPaletteWideIndexView(PAIRED_PALETTE_SLOT1_RESOURCE), PAIRED_PALETTE_SLOT_BYTES);
     buffer = PairedGraphicsDecompressionScratch;
-    DecompressGraphicsResourceVoidView(buffer, PairedGraphicsFirstCompressedResource);
-    QueuePairedGraphicsCopy32PointerView(NextLawWindowTransfer(), buffer,
-                 PairedGraphicsSurface.destination + PAIRED_FIRST_DESTINATION_OFFSET, PAIRED_FIRST_GRAPHICS_WORDS);
+    DecompressLz(buffer, PairedGraphicsFirstCompressedResource);
+    QueueDmaCopy32(NextLawWindowTransfer(), buffer,
+                 gBackground2.destination + PAIRED_FIRST_DESTINATION_OFFSET, PAIRED_FIRST_GRAPHICS_WORDS);
     buffer = PairedGraphicsDecompressionScratch + PAIRED_SECOND_SCRATCH_OFFSET;
-    DecompressGraphicsResourceVoidView(buffer, PairedGraphicsSecondCompressedResource);
-    QueuePairedGraphicsCopy32PointerView(NextLawWindowTransfer(), buffer,
+    DecompressLz(buffer, PairedGraphicsSecondCompressedResource);
+    QueueDmaCopy32(NextLawWindowTransfer(), buffer,
                  alternate ? PairedGraphicsDestinationB : PairedGraphicsDestinationA, PAIRED_SECOND_GRAPHICS_WORDS);
-    PairedGraphicsInitializers[0](gLawWindow + PAIRED_GRAPHICS_OWNER_STATE_OFFSET, PAIRED_GRAPHICS_OWNER_STATE_BYTES);
+    gClearBytes[0](gLawWindow + PAIRED_GRAPHICS_OWNER_STATE_OFFSET, PAIRED_GRAPHICS_OWNER_STATE_BYTES);
 }

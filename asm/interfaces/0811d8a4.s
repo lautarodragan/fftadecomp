@@ -12,8 +12,6 @@
 .thumb_set CreateBackground, 0x080d3e9d
 .global Extra
 .thumb_set Extra, 0x080dfd8d
-.global LayerMask
-.thumb_set LayerMask, 0x080035a9
 .global Poll
 .thumb_set Poll, 0x080dba5d
 .global PollBackground

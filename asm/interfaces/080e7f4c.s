@@ -4,8 +4,6 @@
 .thumb_set CountDefinitionTargets, 0x080d8859
 .global CreateDefinitionEffectTaskWordMode
 .thumb_set CreateDefinitionEffectTaskWordMode, 0x080e03f9
-.global CreateDefinitionTask
-.thumb_set CreateDefinitionTask, 0x08005b6d
 .global CreateRecordPhaseTask
 .thumb_set CreateRecordPhaseTask, 0x080ddf69
 .global FinishDefinitionSequence

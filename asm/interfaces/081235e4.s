@@ -2,10 +2,6 @@
 .thumb
 .global CompactSavedUnitRoster
 .thumb_set CompactSavedUnitRoster, 0x080891bd
-.global CpuFastSetSceneRestore
-.thumb_set CpuFastSetSceneRestore, 0x08141869
-.global DecodeSceneRestoreResource
-.thumb_set DecodeSceneRestoreResource, 0x0800543d
 .global DestroySceneRestoreChild
 .thumb_set DestroySceneRestoreChild, 0x080247fd
 .global EnsureSceneRestoreActor

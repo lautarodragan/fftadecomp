@@ -63,13 +63,13 @@ u32 StepPairedDefinitionObjectHorizontalSlide(void *task, struct Descriptor *des
         SetSpriteOrder(*payload->second, -1);
         InitializeDefinitionRamp(&payload->first_x_motion, 360, 240, 40);
         InitializeDefinitionRamp(&payload->second_x_motion, 352, 240, 40);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 120;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 160;
-        g_control_flags_03000940.winin_lo = 47;
-        g_control_flags_03000940.winout_lo = 63;
-        g_control_flags_03000940.display |= 0x2000;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 120;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 160;
+        gDisplayRegisters.winin_lo = 47;
+        gDisplayRegisters.winout_lo = 63;
+        gDisplayRegisters.display |= 0x2000;
         descriptor->phase++;
         break;
     case PAIRED_OBJECT_SLIDE_UPDATE:
@@ -78,7 +78,7 @@ u32 StepPairedDefinitionObjectHorizontalSlide(void *task, struct Descriptor *des
         SetDefinitionResourceCoordinates(*payload->first, payload->first_x_motion.current, 160, 0);
         SetDefinitionResourceCoordinates(*payload->second, payload->second_x_motion.current, 160, 0);
         if (IsDefinitionRampComplete(&payload->first_x_motion)) {
-            g_control_flags_03000940.display &= 0xdfff;
+            gDisplayRegisters.display &= 0xdfff;
             descriptor->phase++;
         }
         break;

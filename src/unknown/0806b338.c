@@ -51,7 +51,7 @@ typedef struct {
 } State0806D300;
 
 extern State0806D300 *data_0200F428;
-extern InputState0806D300 data_03000000;
+extern InputState0806D300 gKeys;
 extern void func_08017FBC(void *cursor, u32 direction);
 extern u16 GetListIndex(MenuList0806D300 *list, s8 row);
 extern void func_0802B07C(MenuList0806D300 *list, u16 direction);
@@ -65,7 +65,7 @@ void f_target(void)
 {
     MenuControls0806D300 *controls = &data_0200F428->controls;
     u8 row = controls->row;
-    u16 up = data_03000000.held & 0x00000040;
+    u16 up = gKeys.held & 0x00000040;
     u8 selected;
 
     if (up) {
@@ -79,7 +79,7 @@ void f_target(void)
                       data_0200F428->items[selected].quantity, 1, 0, 0);
         func_0806E528();
         UpdateScrollArrowFlags(data_0200F428->cursor);
-    } else if (data_03000000.held & 0x00000080) {
+    } else if (gKeys.held & 0x00000080) {
         row++;
         func_08017FBC(data_0200F428->cursor, 0x00000080);
         selected = GetListIndex(&data_0200F428->list, (s8)row);

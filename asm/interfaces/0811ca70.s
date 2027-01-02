@@ -1,13 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_08000B68
-.thumb_set RetailCall_08000B68, 0x08000b69
-.global RetailCall_080032F8
-.thumb_set RetailCall_080032F8, 0x080032f9
-.global RetailCall_080035A8
-.thumb_set RetailCall_080035A8, 0x080035a9
-.global RetailCall_08003620
-.thumb_set RetailCall_08003620, 0x08003621
 .global RetailCall_0800BC90
 .thumb_set RetailCall_0800BC90, 0x0800bc91
 .global RetailCall_080D35D8
@@ -46,16 +38,10 @@
 .thumb_set RetailCall_080E064C, 0x080e064d
 .global RetailCall_080E0690
 .thumb_set RetailCall_080E0690, 0x080e0691
-.global RetailCall_08141864
-.thumb_set RetailCall_08141864, 0x08141865
-.global RetailCall_081443FC
-.thumb_set RetailCall_081443FC, 0x081443fd
 .global gSceneAffineScales
 .set gSceneAffineScales, 0x083a6d1c
 .global gSceneCoordinateResource
 .set gSceneCoordinateResource, 0x088f104c
-.global gSceneDisplay
-.set gSceneDisplay, 0x03000940
 .global gSceneInitialXOffsets
 .set gSceneInitialXOffsets, 0x08149fa4
 .global gSceneMotionOverlay

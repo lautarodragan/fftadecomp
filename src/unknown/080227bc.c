@@ -16,12 +16,12 @@ typedef struct {
     u32 size;
 } CopyContext;
 
-extern BufferCopier const data_0836D4BC[];
+extern BufferCopier const gCopyBytes[];
 
 /* 080227BC..080227E8: 44 bytes. */
 u32 func_080227BC(CopyContext *context)
 {
-    data_0836D4BC[0](context->destination, context->source, context->size);
+    gCopyBytes[0](context->destination, context->source, context->size);
     context->destination += context->size;
     context->source += context->size;
     return 0;

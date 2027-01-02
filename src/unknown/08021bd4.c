@@ -4,7 +4,7 @@ struct RecordManager { void *pool; void *unaccessed_at4; struct ListOwner *recor
 struct RecordGroup { void *unaccessed_at0; struct ListOwner *records; struct RecordManager *manager; };
 extern struct ListNode *FindRecordNode(struct ListOwner *, unsigned int);
 extern void UnlinkRecordNode(struct ListOwner *, struct ListNode *);
-extern void ReleaseRecord(void *, void *);
+extern void FreeMemory(void *, void *);
 void RemoveRecordMemberships(struct RecordGroup *group, void *record)
 {
     struct RecordManager *manager = group->manager;
@@ -12,5 +12,5 @@ void RemoveRecordMemberships(struct RecordGroup *group, void *record)
     UnlinkRecordNode(group->records, node);
     node = FindRecordNode(manager->records, (unsigned int)record);
     UnlinkRecordNode(manager->records, node);
-    ReleaseRecord(manager->pool, record);
+    FreeMemory(manager->pool, record);
 }

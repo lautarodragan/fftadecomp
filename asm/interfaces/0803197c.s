@@ -24,8 +24,6 @@
 .set data_0895030C, 0x0895030c
 .global data_089511F8
 .set data_089511F8, 0x089511f8
-.global func_08009920
-.thumb_set func_08009920, 0x08009921
 .global func_08031658
 .thumb_set func_08031658, 0x08031659
 .global func_08031674
@@ -84,9 +82,3 @@
 .thumb_set func_080D1E70, 0x080d1e71
 .global func_080D2E6C
 .thumb_set func_080D2E6C, 0x080d2e6d
-.global func_08141748
-.thumb_set func_08141748, 0x08141749
-.global func_081417E8
-.thumb_set func_081417E8, 0x081417e9
-.global memcpy
-.thumb_set memcpy, 0x081443fd

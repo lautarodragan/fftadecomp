@@ -65,7 +65,7 @@ extern u8 func_080D8924(void *, u8, u8, void *);
 extern u8 func_080E0570(void **, u8);
 extern void *func_080DD4A4(void *, u8);
 extern u32 func_080F6C48(void *, Descriptor *, void *);
-extern void *func_08005B6C(void *callback, int size, Descriptor *descriptor,
+extern void *CreateTask(void *callback, int size, Descriptor *descriptor,
                            void *owner);
 extern void *func_080DBA5C(void *);
 extern u8 func_080DE244(void *);
@@ -160,7 +160,7 @@ u32 OriginalActionCallback_000F6E74(void *task, Descriptor *descriptor, Payload 
         entry.value = payload->counter;
         entry.mode = payload->mode;
         entry.data = func_080DD4A4(payload->data, payload->counter);
-        payload->items[slot] = func_08005B6C(func_080F6C48, 0x28, &entry, task);
+        payload->items[slot] = CreateTask(func_080F6C48, 0x28, &entry, task);
         payload->delay = 40;
         payload->counter++;
         if (payload->counter == payload->count)

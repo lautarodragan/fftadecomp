@@ -30,7 +30,7 @@ typedef struct ParameterHeader0801D980 {
 extern ParameterState0801D980 gMapBackdrop;
 extern const u16 gBackdrops[];
 extern u16 gBackdropColors[];
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* Complete target 0801D980..0801DA10, 144 bytes. */
 u16 LoadBackdrop(u16 index, u8 mode)
@@ -53,7 +53,7 @@ u16 LoadBackdrop(u16 index, u8 mode)
         u16 *buffer = gBackdropColors;
         u16 first;
 
-        func_0814186C(payload, buffer, 0xA1);
+        CpuSet(payload, buffer, 0xA1);
         first = *buffer;
         buffer += 160;
         *buffer = first;

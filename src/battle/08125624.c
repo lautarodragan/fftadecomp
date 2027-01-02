@@ -5,7 +5,7 @@ struct Unit {u8 gap[40];u16 flags;u8 tail[222];};
 struct Reference {u32 unknown;struct Unit *unit;};
 extern struct Unit gUnits[];
 extern struct Unit gSecondary[];
-extern void (*gClearRoutine)(void *,u32);
+extern void (*gClearBytes)(void *,u32);
 extern void *GetContentContext(void);
 extern void *FindRecord(void *,void *);
 extern void *RemoveRecord(void *);
@@ -41,5 +41,5 @@ selected:
         reference = GetSceneReference(selector);
         if (reference->unit == unit) reference->unit = 0;
     }
-    if ((u32)unit >= (u32)gSecondary) gClearRoutine(unit,264);
+    if ((u32)unit >= (u32)gSecondary) gClearBytes(unit,264);
 }

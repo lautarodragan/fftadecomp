@@ -33,18 +33,18 @@ u32 StepWindowedDefinitionTransition(void *task, Command *command, Payload *payl
     case WINDOW_TRANSITION_INITIALIZE:
         payload->auxiliary_task = CreateDefinitionAuxiliaryTask(gWindowTransitionAuxiliarySequence, task);
         payload->window_task = CreateAuthoredWindowChild(120, 80, 0, task);
-        g_control_flags_03000940.winin_lo = 63;
-        g_control_flags_03000940.winin_hi = 63;
-        g_control_flags_03000940.winout_lo = 31;
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 255;
-        g_control_flags_03000940.win1h_hi = 0;
-        g_control_flags_03000940.win1h_lo = 0;
-        g_control_flags_03000940.win1v_hi = 0;
-        g_control_flags_03000940.win1v_lo = 255;
-        g_control_flags_03000940.display |= 0x6000;
+        gDisplayRegisters.winin_lo = 63;
+        gDisplayRegisters.winin_hi = 63;
+        gDisplayRegisters.winout_lo = 31;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 255;
+        gDisplayRegisters.win1h_hi = 0;
+        gDisplayRegisters.win1h_lo = 0;
+        gDisplayRegisters.win1v_hi = 0;
+        gDisplayRegisters.win1v_lo = 255;
+        gDisplayRegisters.display |= 0x6000;
         payload->stage_task = CreateDefinitionStageTask(gWindowTransitionStageSequence, 1, 4, 0, task);
         payload->palette_task = CreateDefinitionPaletteTask(gWindowTransitionPaletteSequence, task);
         break;
@@ -57,8 +57,8 @@ u32 StepWindowedDefinitionTransition(void *task, Command *command, Payload *payl
         if (payload->palette_task) break;
         payload->window_task = PollAndReleaseAuthoredWindowChild(payload->window_task);
         if (payload->window_task) break;
-        g_control_flags_03000940.display &= 0x9fff;
-        g_control_flags_03000940.bldcnt_lo = 0;
+        gDisplayRegisters.display &= 0x9fff;
+        gDisplayRegisters.bldcnt_lo = 0;
         command->phase = WINDOW_TRANSITION_COMPLETE;
         break;
     }

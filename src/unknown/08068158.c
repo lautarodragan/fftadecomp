@@ -21,11 +21,11 @@ typedef struct {
     u16 *tiles;
 } GraphicsState;
 
-extern GraphicsState data_030008B0;
+extern GraphicsState gBackground2;
 
 void func_08068158(MenuState *state)
 {
-    u16 (*rows)[32] = (u16 (*)[32])(data_030008B0.tiles + 3);
+    u16 (*rows)[32] = (u16 (*)[32])(gBackground2.tiles + 3);
     s32 i = 0;
 
     if (i < state->count) {

@@ -16,7 +16,7 @@ void ClearSceneHandles_08121F80(void)
             (volatile struct SceneHandleState *)STATE_POINTER;
         void *handle = (void *)state->handles[index];
         if (handle) {
-            SceneHelper_080058A4((void *)state->root_handle, handle);
+            DestroyTaskIn((void *)state->root_handle, handle);
             /* The callback may replace the state that owns this slot. */
             ((volatile struct SceneHandleState *)STATE_POINTER)->handles[index] = 0;
         }

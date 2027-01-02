@@ -14,9 +14,9 @@ extern struct NativeShopSaveLanguage gNativeShopSaveLanguage;
 extern u8 data_02003CB0[];
 extern u8 data_03003980[];
 extern const struct NativeShopLanguageRow data_08393E78[];
-extern u32 DecodeNativeShopBytes(void *,const void *);
-extern u32 DecodeNativeShopA7(const void *,void *,u16,u16);
-extern void CopyNativeShopScreen(const void *,void *,u32);
+extern u32 DecompressLz(void *,const void *);
+extern u32 DecodeDictionaryEntries(const void *,void *,u16,u16);
+extern void CpuSet(const void *,void *,u32);
 extern u32 LoadWindowLabelTiles(void *,u16,u32);
 extern void TransformNativeShopPalette(const u16 *,u16 *,u8,u8);
 
@@ -26,27 +26,27 @@ void LoadNativeShopScreenResources(void) __asm__("SceneTaskDependency_0006E960")
 
 void LoadNativeShopScreenResources(void)
 {
-    DecodeNativeShopBytes(SCRATCH,(const void *)ADDRESS_083B4214);
-    CopyNativeShopScreen(SCRATCH + 0xD40,(void *)0x06009800,1248);
-    CopyNativeShopScreen(SCRATCH + 0xA40,(void *)0x0600A1C0,384);
-    CopyNativeShopScreen(SCRATCH + 0x1880,(void *)0x0600A4C0,128);
-    CopyNativeShopScreen(SCRATCH + 0x1980,(void *)0x0600A5C0,112);
-    CopyNativeShopScreen(SCRATCH + 0x1A60,(void *)0x0600A6A0,128);
-    CopyNativeShopScreen(SCRATCH + 0x1B60,(void *)0x0600A7A0,128);
-    CopyNativeShopScreen(SCRATCH + 0x1700,(void *)0x0600A8E0,32);
-    DecodeNativeShopA7((const void *)ADDRESS_083A9CA4,SCRATCH,0,0);
-    CopyNativeShopScreen(SCRATCH + 0x800,(void *)0x0600A8A0,32);
-    CopyNativeShopScreen(SCRATCH + 0x240,(void *)0x06015800,320);
-    DecodeNativeShopA7((const void *)ADDRESS_083D3D64,SCRATCH,0,0);
-    CopyNativeShopScreen(SCRATCH + 0x1280,(void *)0x0600A920,64);
-    DecodeNativeShopBytes(SCRATCH,(const void *)ADDRESS_083AEEA4);
-    CopyNativeShopScreen(SCRATCH + 0x220,(void *)0x06015A80,96);
+    DecompressLz(SCRATCH,(const void *)ADDRESS_083B4214);
+    CpuSet(SCRATCH + 0xD40,(void *)0x06009800,1248);
+    CpuSet(SCRATCH + 0xA40,(void *)0x0600A1C0,384);
+    CpuSet(SCRATCH + 0x1880,(void *)0x0600A4C0,128);
+    CpuSet(SCRATCH + 0x1980,(void *)0x0600A5C0,112);
+    CpuSet(SCRATCH + 0x1A60,(void *)0x0600A6A0,128);
+    CpuSet(SCRATCH + 0x1B60,(void *)0x0600A7A0,128);
+    CpuSet(SCRATCH + 0x1700,(void *)0x0600A8E0,32);
+    DecodeDictionaryEntries((const void *)ADDRESS_083A9CA4,SCRATCH,0,0);
+    CpuSet(SCRATCH + 0x800,(void *)0x0600A8A0,32);
+    CpuSet(SCRATCH + 0x240,(void *)0x06015800,320);
+    DecodeDictionaryEntries((const void *)ADDRESS_083D3D64,SCRATCH,0,0);
+    CpuSet(SCRATCH + 0x1280,(void *)0x0600A920,64);
+    DecompressLz(SCRATCH,(const void *)ADDRESS_083AEEA4);
+    CpuSet(SCRATCH + 0x220,(void *)0x06015A80,96);
     LoadWindowLabelTiles(SCRATCH,832,5);
     LoadWindowLabelTiles(SCRATCH,838,6);
     LoadWindowLabelTiles(SCRATCH,844,2);
-    DecodeNativeShopBytes(SCRATCH,(const void *)ADDRESS_083AEEA4);
-    CopyNativeShopScreen(SCRATCH + 0x9A0,(void *)0x0600E680,32);
-    CopyNativeShopScreen(data_08393E78[gNativeShopSaveLanguage.language].graphics + 288,PALETTE,16);
+    DecompressLz(SCRATCH,(const void *)ADDRESS_083AEEA4);
+    CpuSet(SCRATCH + 0x9A0,(void *)0x0600E680,32);
+    CpuSet(data_08393E78[gNativeShopSaveLanguage.language].graphics + 288,PALETTE,16);
     TransformNativeShopPalette((const u16 *)(PALETTE + 128),(u16 *)(PALETTE - 64),64,40);
     TransformNativeShopPalette((const u16 *)(PALETTE + 160),(u16 *)(PALETTE - 32),64,40);
 }

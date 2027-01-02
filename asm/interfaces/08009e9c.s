@@ -1,17 +1,9 @@
 .syntax unified
 .thumb
-.global ActivateContentCode
-.thumb_set ActivateContentCode, 0x08009afd
 .global CanUseCurrentContent
 .thumb_set CanUseCurrentContent, 0x080ced5d
 .global GetContentConsumerContext
 .thumb_set GetContentConsumerContext, 0x08096d7d
-.global Query_08009C94
-.thumb_set Query_08009C94, 0x08009c95
-.global Query_08009CE0
-.thumb_set Query_08009CE0, 0x08009ce1
-.global Query_08009DD0
-.thumb_set Query_08009DD0, 0x08009dd1
 .global Query_0809A77C
 .thumb_set Query_0809A77C, 0x0809a77d
 .global Query_0809A7B8

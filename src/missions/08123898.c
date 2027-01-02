@@ -16,7 +16,7 @@ typedef struct {
 
 extern ScriptFlagState g_state_02000000;
 
-void func_08009C04(u16 value, u16 mode);
+void SetCurrentMission(u16 value, u16 mode);
 void func_0802292C(u32 value);
 
 u32 func_08123898(void *context, const u8 *script)
@@ -30,7 +30,7 @@ u32 func_08123898(void *context, const u8 *script)
     do {
         if (entries[index].identifier == identifier) {
             *selected = index;
-            func_08009C04(entries[index].value, 0);
+            SetCurrentMission(entries[index].value, 0);
             break;
         }
         index--;

@@ -49,7 +49,7 @@ void ApplyFrontCellPatch(const void *data, u32 index);
 void *WriteTilemapRuns(void *resource, u32 configuration, u8 mode,
                    u32 x, u32 y, u32 flags, u32 unknown, u32 buffer_size);
 void WriteFrontCellRuns(void);
-void func_08141890(const void *source, void *destination);
+void LZ77UnCompWram(const void *source, void *destination);
 void WriteTerrainRuns(const void *source, const void *boundary);
 
 static inline u8 resource_finished(void)
@@ -83,7 +83,7 @@ static inline void apply_layer(const u32 *layers, u16 layer_index)
     if (layers[layer_index] != 0) {
         source = (const u8 *)layers + layers[layer_index];
         if (*source != 0) {
-            func_08141890(source, data_02003CB0);
+            LZ77UnCompWram(source, data_02003CB0);
             source = data_02003CB0;
         } else {
             source += 4;

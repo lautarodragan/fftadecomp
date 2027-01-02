@@ -6,8 +6,6 @@
 .thumb_set EquipmentCallback, 0x080775a9
 .global F_CopyUnitGraphic
 .thumb_set F_CopyUnitGraphic, 0x080cb869
-.global F_CpuSet
-.thumb_set F_CpuSet, 0x0814186d
 .global F_FillText
 .thumb_set F_FillText, 0x0808b891
 .global F_GetDisplay
@@ -30,8 +28,6 @@
 .thumb_set F_MoveGraphic, 0x0804c789
 .global F_PollSelector
 .thumb_set F_PollSelector, 0x08088fed
-.global F_Register
-.thumb_set F_Register, 0x08006add
 .global F_Release
 .thumb_set F_Release, 0x08021ad1
 .global F_RemoveGraphic
@@ -52,8 +48,6 @@
 .thumb_set F_SetPreview, 0x08079691
 .global F_SetRow
 .thumb_set F_SetRow, 0x08087555
-.global F_SetSound
-.thumb_set F_SetSound, 0x08141541
 .global F_SetWindow
 .thumb_set F_SetWindow, 0x0808a605
 .global F_UnitGraphicSize
@@ -68,28 +62,18 @@
 .set gContext, 0x03002818
 .global gGraphics
 .set gGraphics, 0x03000e30
-.global gKeys
-.set gKeys, 0x03000000
 .global gPalette
 .set gPalette, 0x0894eb80
 .global gPending
 .set gPending, 0x030027f4
 .global gResume
 .set gResume, 0x0200f23c
-.global gScratch
-.set gScratch, 0x03003860
 .global gScrollX
 .set gScrollX, 0x0200f23f
 .global gScrollY
 .set gScrollY, 0x0200f240
 .global gSelectorData
 .set gSelectorData, 0x08393b7c
-.global gSurfaceA
-.set gSurfaceA, 0x030008b0
-.global gSurfaceB
-.set gSurfaceB, 0x03000990
-.global gSurfaceD
-.set gSurfaceD, 0x03000e80
 .global gTasks
 .set gTasks, 0x03002730
 .global gTextScratch

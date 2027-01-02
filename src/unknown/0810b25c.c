@@ -55,13 +55,13 @@ extern const u8 data_083A1F1C[];
 extern const u8 data_083A1F24[];
 extern const Resource0810B25C data_088F1D9C;
 extern const u8 data_0894D69C[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 /* Conditional local call views follow the saved complete entries' incoming
  * consumption and this owner's transport; they assert no helper effects. */
 /* 035A8 returns the zero-extended table halfword in the full R0 word;
  * published callers consume it as a word-sized control mask. */
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void func_080D38B4(void);
 extern u8 func_080D3B54(Object0810B25C *);
 extern Task0810B25C *func_080D3E9C(const void *, Task0810B25C *);
@@ -129,10 +129,10 @@ u32 func_0810B25C(Task0810B25C *parent, Request0810B25C *request, State0810B25C 
         func_080D49FC(0, 2, 0, x, y);
         state->graphics = func_080D4B64(0, &data_088F1D9C, 0x3CC, 6);
         {
-            u32 mask = func_080035A8(2);
-            u16 control = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 control = gDisplayRegisters;
             control |= mask;
-            g_control_flags_03000940 = control;
+            gDisplayRegisters = control;
         }
         state->scene = func_080D3E9C(data_0894D69C, parent);
         state->effect = func_080DFD8C(data_083A1F1C, 1, 4, 0, parent);
@@ -164,10 +164,10 @@ u32 func_0810B25C(Task0810B25C *parent, Request0810B25C *request, State0810B25C 
         if (state->graphics)
             break;
         {
-            u32 mask = func_080035A8(2);
-            u16 control = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 control = gDisplayRegisters;
             control &= ~mask;
-            g_control_flags_03000940 = control;
+            gDisplayRegisters = control;
         }
         state->scene = func_080D3F08(state->scene);
         if (state->scene)

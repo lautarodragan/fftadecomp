@@ -4,8 +4,6 @@
 .thumb_set CleanupDirectionInputs, 0x080d38b5
 .global CompareProjectedDirection
 .thumb_set CompareProjectedDirection, 0x080dbcd5
-.global CopyDirectionTable
-.thumb_set CopyDirectionTable, 0x081443fd
 .global CreateDirectionBridge
 .thumb_set CreateDirectionBridge, 0x08102b49
 .global CreateDirectionFollowup

@@ -8,7 +8,7 @@ struct DefinitionRecordStartup {
 };
 typedef char DefinitionRecordStartupSize[
     sizeof(struct DefinitionRecordStartup)==12?1:-1];
-extern TaskNode *CreateTaskInCurrentGroup(TaskCallback,u16,const u32 *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const u32 *,TaskNode *);
 extern void DefinitionRecordCallback(TaskNode *,u16 *,void *);
 TaskNode *CreateDefinitionRecordTask(u8 selector, u32 parameter, void *record,
                                     u16 flags, u32 delay, TaskNode *parent)
@@ -22,5 +22,5 @@ TaskNode *CreateDefinitionRecordTask(u8 selector, u32 parameter, void *record,
     /* The callback consumes these fields; other event bytes stay unspecified. */
     ((u16 *)event)[10]=delay;
     event[1]=(u32)&startup;
-    return CreateTaskInCurrentGroup(DefinitionRecordCallback,28,event,parent);
+    return CreateTask(DefinitionRecordCallback,28,event,parent);
 }

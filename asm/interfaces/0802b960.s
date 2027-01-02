@@ -10,8 +10,6 @@
 .thumb_set GetBattleRegistryContextAt8, 0x08099c31
 .global GetContentConsumerContext
 .thumb_set GetContentConsumerContext, 0x08096d7d
-.global InitializePool
-.thumb_set InitializePool, 0x080070c9
 .global PrepareUnitTaskTransfer
 .thumb_set PrepareUnitTaskTransfer, 0x0802c72d
 .global gUnitTaskContext

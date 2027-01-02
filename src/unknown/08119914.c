@@ -15,7 +15,7 @@ typedef char EventSize[sizeof(struct DirectionSequenceEvent)==28?1:-1];
 extern const u8 gOpening[],gRecordSequence[],gCoordinateResource[],gAuxiliaryA[],gPaletteA[],gPaletteB[];
 extern const u8 gStageA[],gRecordFollowup[],gStageB[],gResource[],gAuxiliaryB[],gPositionedSequence[],gLatePalette[],gStageC[],gTargetMotion[];
 extern const struct DirectionOffsets gDirectionOffsets;
-extern struct DirectionDisplayShadow gDisplayShadow;
+extern struct DirectionDisplayShadow gDisplayRegisters;
 extern TaskNode *CreateDefinitionEffectTask(void *,const void *,u8,u8,const s16 *,TaskNode *);
 extern void CleanupDefinitionInputs(void);
 extern TaskNode *PollDefinitionEffect(TaskNode *);
@@ -29,7 +29,7 @@ extern TaskNode *CreatePaletteSequence(const void *,TaskNode *);
 extern TaskNode *CreateSequenceStage(const void *,u8,u16,u16,TaskNode *);
 extern u32 PollPaletteArray(TaskNode **,u32);
 extern TaskNode *PollAuxiliary(TaskNode *);
-extern u32 ReadDisplayMask(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void SelectRecordFlag(void *,u8);
 extern void RemoveTaskBranch(TaskNode *);
 extern TaskNode *CreateFollowupSequence(void *,u8,u8 *,const void *,u32,u32,TaskNode *);
@@ -84,8 +84,8 @@ s32 AdvanceAuthoredDirectionResourceSequence(TaskNode *parent,struct DirectionSe
   TaskNode *remaining;u32 mask,control;
   if((u8)PollPaletteArray(work->palettes,2)==0) break;
   remaining=PollAuxiliary(work->auxiliary);work->auxiliary=remaining;if(remaining!=0) break;
-  gDisplayShadow.byte74=(u32)remaining;
-  mask=ReadDisplayMask(2);control=gDisplayShadow.control;control&=~mask;gDisplayShadow.control=control;
+  gDisplayRegisters.byte74=(u32)remaining;
+  mask=GetBackgroundDisplayBit(2);control=gDisplayRegisters.control;control&=~mask;gDisplayRegisters.control=control;
   SelectRecordFlag(work->record,0);RemoveTaskBranch(work->record_child);
   work->record_child=CreateFollowupSequence(work->record,1,&work->completion,gRecordFollowup,(u32)remaining,(u32)remaining,parent);
   work->target=GetDefinitionTarget(work->actor,0);
@@ -97,7 +97,7 @@ s32 AdvanceAuthoredDirectionResourceSequence(TaskNode *parent,struct DirectionSe
   if(work->completion==0) break;
   ConfigureResourceCoordinates(1,3,0,work->x,work->y);
   work->resource=CreateResource(1,gResource,796,7);
-  mask=ReadDisplayMask(3);control=gDisplayShadow.control;control|=mask;gDisplayShadow.control=control;
+  mask=GetBackgroundDisplayBit(3);control=gDisplayRegisters.control;control|=mask;gDisplayRegisters.control=control;
   work->auxiliary=CreateAuxiliary(gAuxiliaryB,parent);SetAuxiliaryTiming(work->auxiliary,8,255);
   work->positioned=CreatePositionedTask(work->x,work->y,0,1,2,&work->positioned_out,gPositionedSequence,parent);
   work->late_palette=CreateLatePalette(gLatePalette,parent,20);
@@ -106,7 +106,7 @@ s32 AdvanceAuthoredDirectionResourceSequence(TaskNode *parent,struct DirectionSe
  case 260: {
   u32 mask,control;
   work->resource=PollResource(work->resource,1);if(work->resource!=0) break;
-  mask=ReadDisplayMask(3);control=gDisplayShadow.control;control&=~mask;gDisplayShadow.control=control;
+  mask=GetBackgroundDisplayBit(3);control=gDisplayRegisters.control;control&=~mask;gDisplayRegisters.control=control;
   work->auxiliary=PollAuxiliary(work->auxiliary);if(work->auxiliary!=0) break;
   work->late_palette=PollPaletteSequence(work->late_palette);if(work->late_palette!=0) break;
   work->positioned=PollPositionedTask(work->positioned);if(work->positioned!=0) break;

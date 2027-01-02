@@ -42,20 +42,19 @@ typedef struct {
 } MapSelection;
 
 extern MapSelection gMapGrid;
-extern u16 MapPaletteShadow[] __asm__("data_03003860");
+extern u16 gPaletteBuffer[];
 extern const MapRecord gMapResources[];
-extern void (*const ResourceCopyBytesCallback)(void *destination, const void *source, u32 length)
-    __asm__("data_0836D4BC");
+extern void (*const gCopyBytes)(void *destination, const void *source, u32 length);
 
 extern void GetMapVram(u32 *first, u32 *second, u32 *third);
 extern u16 GetEmptyMapTile(void);
 extern void GetMapPaletteRange(u8 *first, u8 *second);
 extern void LoadMapPalette(void);
-extern void BiosCpuFastSet(const void *source, void *destination, u32 control) __asm__("func_08141868");
-extern void BiosLz77UnCompVram(const void *source, void *destination) __asm__("func_0814188C");
-extern void BiosLz77UnCompWram(const void *source, void *destination) __asm__("func_08141890");
+extern void CpuFastSet(const void *source, void *destination, u32 control);
+extern void LZ77UnCompVram(const void *source, void *destination);
+extern void LZ77UnCompWram(const void *source, void *destination);
 
-/* The SDK's CpuFastFill (pret include/gba/macro.h): func_08141868 is
+/* The SDK's CpuFastFill (pret include/gba/macro.h): CpuFastSet is
  * CpuFastSet and 0x01000000 is CPU_FAST_SET_SRC_FIXED.  Each fill stores its
  * zero to its own word and passes that word's address (str r0, [sp] and
  * mov r0, sp at 0x0801A178; str r0, [sp, #4] and add r0, sp, #4 at
@@ -66,19 +65,19 @@ extern void BiosLz77UnCompWram(const void *source, void *destination) __asm__("f
 #define CpuFastFill(value, dest, size)                                    \
 {                                                                         \
     volatile u32 tmp = (volatile u32)(value);                             \
-    BiosCpuFastSet((void *)&tmp, (dest),                                   \
+    CpuFastSet((void *)&tmp, (dest),                                   \
         0x01000000 | ((size) / (32 / 8) & 0x1FFFFF));                     \
 }
 
 /* The SDK's CpuFastCopy (pret include/gba/macro.h): its count is the byte
  * size divided by 4 as a signed int, then masked. */
 #define CpuFastCopy(src, dest, size)                                      \
-    BiosCpuFastSet((src), (dest), ((size) / (32 / 8) & 0x1FFFFF))
+    CpuFastSet((src), (dest), ((size) / (32 / 8) & 0x1FFFFF))
 
 /* The map loader in one call: UpdateMap does this work one step per
  * call.  No BL and no word in the ROM reach this function, and it decodes
  * tile types 0x12, 2 and 0x10 only: every record of gMapResources has type
- * 0x20 or 0x22, which UpdateMap unpacks with func_0800543C.  The tile
+ * 0x20 or 0x22, which UpdateMap unpacks with DecompressLz.  The tile
  * and palette resources share one header and one payload pointer (r4 and
  * r5 in both, 0x0801A1B4 and 0x0801A268). */
 void LoadMapTilesNow(void);
@@ -100,7 +99,7 @@ void LoadMapTilesNow(void)
      * where the second fill below clears the 32 bytes at first. */
     GetEmptyMapTile();
     if (gMapGrid.index == MAP_SELECTION_NONE) {
-        /* The 0x13F8 words UpdateMap clears with func_08000B68. */
+        /* The 0x13F8 words UpdateMap clears with QueueDmaFill32. */
         CpuFastFill(0, (void *)tile_target, MAP_EMPTY_TILE_FILL_BYTES);
         LoadMapPalette();
     } else {
@@ -112,32 +111,32 @@ void LoadMapTilesNow(void)
         tile_destination_byte_offset = header->byte_count_or_offset;
         type = header->type;
         if (type == MAP_RESOURCE_OFFSET_LZ77)
-            BiosLz77UnCompVram(payload, (void *)(tile_target + tile_destination_byte_offset));
+            LZ77UnCompVram(payload, (void *)(tile_target + tile_destination_byte_offset));
         else if (type == MAP_RESOURCE_OFFSET_RAW)
             CpuFastCopy(payload + 1, (void *)(tile_target + tile_destination_byte_offset), payload->byte_count_or_offset);
         else if (type == MAP_RESOURCE_LZ77)
-            BiosLz77UnCompVram(header, (void *)tile_target);
+            LZ77UnCompVram(header, (void *)tile_target);
         else
             CpuFastCopy(payload, (void *)tile_target, tile_byte_count);
         CpuFastFill(0, (void *)tile_target, MAP_TILE_BYTES);
 
         {
-            u16 saved = MapPaletteShadow[0];
+            u16 saved = gPaletteBuffer[0];
             u8 first_palette_bank;
             u8 palette_bank_count;
             u8 *destination;
 
             GetMapPaletteRange(&first_palette_bank, &palette_bank_count);
-            destination = (u8 *)MapPaletteShadow + first_palette_bank * MAP_PALETTE_BANK_BYTES;
+            destination = (u8 *)gPaletteBuffer + first_palette_bank * MAP_PALETTE_BANK_BYTES;
             header = (const PackedMapResourceHeader *)
                 ((const u8 *)gMapResources
                  + gMapResources[gMapGrid.index].palette_offset);
             payload = header + 1;
             if (header->type == MAP_RESOURCE_LZ77)
-                BiosLz77UnCompWram(header, destination);
+                LZ77UnCompWram(header, destination);
             else
-                ResourceCopyBytesCallback(destination, payload, header->byte_count_or_offset);
-            MapPaletteShadow[0] = saved;
+                gCopyBytes(destination, payload, header->byte_count_or_offset);
+            gPaletteBuffer[0] = saved;
         }
 
         if (gMapResources[gMapGrid.index].animation_offset != 0) {

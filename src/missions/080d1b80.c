@@ -12,8 +12,8 @@ typedef void (*ClearRuleOutput)(void *, u32);
 extern u8 GetGameFlag(u16 flag);
 extern u8 ReadSaveByte(u16 index);
 extern const struct ContentRule ContentRules[127] __asm__("Import_080D1B80_ContentRules");
-extern ClearRuleOutput ClearRuleOutputTarget __asm__("gDmaRamInitRoutineAddress");
-#define CLEAR_RULE_OUTPUT (ClearRuleOutputTarget)
+extern ClearRuleOutput gClearBytes;
+#define CLEAR_RULE_OUTPUT (gClearBytes)
 
 
 /* Required and excluded flag tests are deliberately asymmetric. */

@@ -23,14 +23,14 @@ typedef struct {
     u8 field_1F;
 } State0805C340;
 
-extern s32 func_08142950(s32, s32);
+extern s32 __modsi3(s32, s32);
 extern void func_0802AB64(State0805C340 *, u16, u16, u8, u8, u16, u8);
 
 void func_0805C340(State0805C340 *state, u8 index, u8 selection, u8 tag)
 {
     u8 width = state->field_15;
     u16 first = width * index * 2;
-    u32 remainder = (u32)func_08142950(selection, state->field_16 + 1);
+    u32 remainder = (u32)__modsi3(selection, state->field_16 + 1);
     u16 value = width * remainder * 2 + state->field_1C;
 
     func_0802AB64(state, first, value, width, 2, tag, 0);

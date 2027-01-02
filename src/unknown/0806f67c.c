@@ -9,7 +9,7 @@ struct NativeShopGridBuffer {
     u16 unknown24;
     u16 cleared26;
 };
-extern void FillNativeShopHalfwords(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 
 void ResetNativeShopGridBuffer(struct NativeShopGridBuffer *grid)
     __asm__("SceneTaskDependency_0006F67C");
@@ -19,6 +19,6 @@ void ResetNativeShopGridBuffer(struct NativeShopGridBuffer *grid)
     grid->dimension_b_plus_one = grid->dimension_b + 1;
     grid->cleared26 = 0;
     zero = 0;
-    FillNativeShopHalfwords(&zero, grid->buffer,
+    CpuSet(&zero, grid->buffer,
         ((grid->dimension_a * grid->dimension_b) << 1) | 0x01000000);
 }

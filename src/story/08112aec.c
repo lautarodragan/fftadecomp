@@ -40,7 +40,7 @@ extern const u8 data_083A3798[];
 extern const u8 data_088F5F08[];
 extern const u8 data_0894DBF4[];
 extern u8 data_0600CC00[], data_06007000[], data_06007800[];
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 extern void GetCamera(u16 *, u16 *);
 extern u16 MoveCameraAtSpeed(s16, s16, u16);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
@@ -48,7 +48,7 @@ extern u8 IsCameraMoving(void);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void *func_080D3E9C(const void *, void *);
 extern void GetMapBackgrounds(u8 *, u8 *);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void func_080DBED4(u8, u8, void *, void *);
 extern void GetMapPixelBounds(s16 *);
 extern void *func_080D89D0(u8, u8, u8, u8, u16, u16, void *, void *, u16,
@@ -58,7 +58,7 @@ extern void *func_080D3F08(void *);
 extern void *func_080D8AEC(void *);
 extern void func_08115A1C(u32, u16, u16, s16 *, s16 *);
 extern void *func_080D3AF8(void);
-extern void func_08000B20(void *, u16, u32, u16);
+extern void QueueDmaFill16(void *, u16, u32, u16);
 extern void StopBackdrop(void);
 
 static inline void get_map_bounds(MapBounds *bounds)
@@ -93,8 +93,8 @@ u32 func_08112AEC(void *task, Descriptor *descriptor, Payload *payload)
         func_080D7220(data_088F5F08, 0, 2, 0, 0, 0);
         payload->script = func_080D3E9C(data_0894DBF4, task);
         GetMapBackgrounds(&first_layer, &second_layer);
-        g_control_flags_03000940.display &= ~func_080035A8(first_layer);
-        g_control_flags_03000940.display &= ~func_080035A8(second_layer);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(first_layer);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(second_layer);
         func_080DBED4(0, 0, 0, 0);
         {
             MapBounds bounds;
@@ -115,13 +115,13 @@ u32 func_08112AEC(void *task, Descriptor *descriptor, Payload *payload)
         if (payload->map_task)
             break;
         func_08115A1C(120, 112, payload->rows, payload->x_out, payload->y_out);
-        func_08000B20(func_080D3AF8(), 0x3FF, (u32)data_06007800, 0x400);
+        QueueDmaFill16(func_080D3AF8(), 0x3FF, (u32)data_06007800, 0x400);
         StopBackdrop();
         descriptor->phase++;
         break;
     case 0x103:
-        data_03003860[0] = 0x65C9;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gPaletteBuffer[0] = 0x65C9;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         descriptor->phase = 2;
         break;
     }

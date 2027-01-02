@@ -8,7 +8,7 @@ struct ActorPhaseSequence {
     void *positioned_output,*positioned,*resource,*movement,*overlay;
 };
 struct SceneEvent {u32 unknown00;void *record;u8 *phase;u8 unknown12[16];};
-extern u16 gScenePalette[];
+extern u16 gPaletteBuffer[];
 extern const u8 gActorPrelude[],gActorResource[],gActorTransition[],gInitialPositionedSequence[],gInitialOverlay[],gMiddleOverlay[],gFinalPositionedSequence[],gFinalResource[];
 extern void ActorPhaseCallbackA(void) asm("ActorPhaseCallbackASymbol");
 extern void ActorPhaseCallbackB(void) asm("ActorPhaseCallbackBSymbol");
@@ -30,10 +30,10 @@ extern void *PollPositionedSequence(void*) asm("RetailCall_080D6134");
 extern void SetRecordSceneState(void*,u32) asm("RetailCall_080DBFFC");
 extern u8 IsSceneStageBusy(void) asm("RetailCall_080D8B4C");
 extern u8 IsRecordPhaseAvailable(void*,u32) asm("RetailCall_080D8858");
-extern void *CreateSceneTask(void(*)(void),u32,const struct SceneEvent*,void*) asm("RetailCall_08005B6C");
+extern void *CreateTask(void(*)(void),u32,const struct SceneEvent*,void*);
 extern void *ResolveRecordActorPhase(void*,u32) asm("RetailCall_080DD4A4");
 extern void *ReadActorPhaseCoordinates(void*,s16*,s16*,u32) asm("RetailCall_080DD748");
-extern void DeleteSceneTask(void*) asm("RetailCall_08005B58");
+extern void DestroyTask(void*);
 extern void *StartActorPhaseResource(void*,const void*,u32,u32,u32,void*,u32) asm("RetailCall_080DCFE4");
 extern void *PollSceneTask(void*) asm("RetailCall_080E051C");
 extern u8 IsActorSequenceFinished(void*) asm("RetailCall_080DE1F0");
@@ -67,7 +67,7 @@ u32 AdvanceActorPhaseSequence(void *owner,struct SceneContext *context,struct Ac
         mode=5;
         if(work->selector) mode=0;
         work->prelude=StartActorPrelude(work->record,gActorPrelude,mode,initial_mode,0,owner);
-        gScenePalette[113]=0x39CE;
+        gPaletteBuffer[113]=0x39CE;
         break;
     }
     case 1:
@@ -123,7 +123,7 @@ u32 AdvanceActorPhaseSequence(void *owner,struct SceneContext *context,struct Ac
         if(!IsRecordPhaseAvailable(work->record,0)) {context->state=2;break;}
         first_event.record=work->record;
         first_event.phase=&work->phase;
-        work->child_a=CreateSceneTask(ActorPhaseCallbackA,32,&first_event,owner);
+        work->child_a=CreateTask(ActorPhaseCallbackA,32,&first_event,owner);
         work->actor_record=ResolveRecordActorPhase(work->record,0);
         work->coordinate_state=ReadActorPhaseCoordinates(work->actor_record,&work->x,&work->y,0);
         work->overlay=StartSceneOverlay(gMiddleOverlay,2,4,0,owner);
@@ -133,12 +133,12 @@ u32 AdvanceActorPhaseSequence(void *owner,struct SceneContext *context,struct Ac
         if(!work->phase) break;
         second_event.record=work->record;
         second_event.phase=&work->phase;
-        work->child_b=CreateSceneTask(ActorPhaseCallbackB,20,&second_event,owner);
+        work->child_b=CreateTask(ActorPhaseCallbackB,20,&second_event,owner);
         context->state++;
         break;
     case 261:
         if(!work->phase) break;
-        DeleteSceneTask(work->child_a);
+        DestroyTask(work->child_a);
         work->child_a=0;
         work->positioned=StartPositionedSequence(work->x,work->y,0,1,1,&work->positioned_output,gFinalPositionedSequence,owner);
         context->state++;

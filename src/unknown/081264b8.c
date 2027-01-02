@@ -32,10 +32,10 @@ typedef struct {
 
 extern u16 data_0200F3D4[];
 extern void func_08126430(State081264B8 *state);
-extern void func_08007620(u16 *transition, u16 first, u16 second,
+extern void InitializeLine16(u16 *transition, u16 first, u16 second,
                           u16 target_first, u16 target_second);
-extern u32 func_08007894(const void *state);
-extern void func_080076F4(u16 *transition);
+extern u32 IsLineDone16(const void *state);
+extern void StepLine16(u16 *transition);
 extern void func_08121E30(u8 level);
 
 // Complete [0x081264B8, 0x081265B8): 256 bytes, 107 instructions.
@@ -59,23 +59,23 @@ u32 func_081264B8(void *unused, Request081264B8 *request, State081264B8 *state)
         }
         brightness = state->brightness;
         target = ((100 - state->level) * 16) / 100;
-        func_08007620(data_0200F3D4, brightness, 0, target, state->count);
+        InitializeLine16(data_0200F3D4, brightness, 0, target, state->count);
         request->command = 0x101;
         break;
     case 0x101:
-        if (func_08007894(data_0200F3D4)) {
+        if (IsLineDone16(data_0200F3D4)) {
             if (state->direction <= 0) {
-                g_control_flags_03000940.bldy_lo =
+                gDisplayRegisters.bldy_lo =
                     ((100 - state->level) * 16) / 100;
                 if (state->level == 100)
-                    g_control_flags_03000940.bldcnt_lo = 0;
+                    gDisplayRegisters.bldcnt_lo = 0;
             }
             func_08121E30(state->level);
             request->command = 0x102;
             break;
         }
-        func_080076F4(data_0200F3D4);
-        g_control_flags_03000940.bldy_lo = data_0200F3D4[0];
+        StepLine16(data_0200F3D4);
+        gDisplayRegisters.bldy_lo = data_0200F3D4[0];
         break;
     case 0x102:
         state->owner->complete = 1;

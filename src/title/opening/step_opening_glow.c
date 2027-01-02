@@ -1,0 +1,51 @@
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 43f7f78cfe893ab4d99d2004e0740459589bfb5c (PR #20)
+ * Original file: src/0813EAD4.c
+ * Original SHA-256: 77310c40d0e01364a53b2d7c9c9eb6b71be54e1dcff28d99f0a47f1dee63b67a
+ * Authorship: upstream contributors; existing notices retained.
+ * No additional license grant is inferred. Validation: data/upstream-imports-20261030.json.
+ */
+#include "ffta/unsigned_types.h"
+
+typedef struct PaletteTransition PaletteTransition;
+
+typedef struct {
+    PaletteTransition *transition;
+    u8 active;
+    u8 palette;
+    u8 direction;
+    u8 unknown_07;
+    u16 elapsed;
+    u16 duration;
+    u16 first[16];
+    u16 second[16];
+} PaletteState;
+
+extern u32 IsPaletteEffect(const PaletteTransition *transition);
+extern void StopPaletteEffect(PaletteTransition *transition);
+extern PaletteTransition *FadePaletteToColors(u16 first, u16 count, u16 duration,
+                                       const u16 *colors);
+extern void SetPaletteFadeHalfSpeed(PaletteTransition *transition, u8 enabled, u8 flag40);
+
+void StepOpeningGlow(PaletteState *state)
+{
+    if (state->active && IsPaletteEffect(state->transition)) {
+        if (state->elapsed > state->duration) {
+            StopPaletteEffect(state->transition);
+            state->direction = state->direction != 1;
+            if (state->direction) {
+                state->transition = FadePaletteToColors(
+                    (u16)(0x101 + state->palette * 16), 10,
+                    state->duration / 2, &state->second[1]);
+            } else {
+                state->transition = FadePaletteToColors(
+                    (u16)(0x101 + state->palette * 16), 10,
+                    state->duration / 2, &state->first[1]);
+            }
+            SetPaletteFadeHalfSpeed(state->transition, 1, 0);
+            SetPaletteFadeHalfSpeed(state->transition, 1, 1);
+            state->elapsed = 0;
+        }
+        state->elapsed++;
+    }
+}

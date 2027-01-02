@@ -39,7 +39,7 @@ typedef struct {
 
 extern MenuContext *data_0200F428;
 extern SelectionState g_state_02000000;
-extern void func_08141540(u32 sound);
+extern void PlaySound(u32 sound);
 extern s16 GetListIndex(MenuList *list, s8 row);
 extern void SetListCursorFlags(MenuControls *controls, u8 flags);
 
@@ -48,7 +48,7 @@ void func_0805AB34(u8 *state)
 {
     u8 selected;
 
-    func_08141540(100);
+    PlaySound(100);
     {
         MenuControls *controls = &data_0200F428->controls;
 

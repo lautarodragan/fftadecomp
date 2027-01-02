@@ -27,7 +27,7 @@ extern u32 PollAll(void**,int) __asm__("PollAll");
 extern void *PollBlend(void*) __asm__("PollBlend");
 extern void *PollScript(void*) __asm__("PollScript");
 extern void Cleanup(void**,int) __asm__("Cleanup");
-extern u32 Mask(u32) __asm__("Mask");
+extern u32 GetBackgroundDisplayBit(u32);
 extern const Spawn SpawnTable[] __asm__("SpawnTable");
 u32 RemainingBand43_000F2680(void *parent,Event *event,Work *work)
 {
@@ -55,7 +55,7 @@ u32 RemainingBand43_000F2680(void *parent,Event *event,Work *work)
  work->blend=PollBlend(work->blend);if(work->blend)break;
  work->scripts[0]=PollScript(work->scripts[0]);if(work->scripts[0])break;
  Cleanup(&work->scripts[1],4);
- {u32 mask=Mask(3);*(u16*)ADDRESS_03000940&=~mask;}
+ {u32 mask=GetBackgroundDisplayBit(3);*(u16*)ADDRESS_03000940&=~mask;}
  event->phase=2;
  }break;
  }

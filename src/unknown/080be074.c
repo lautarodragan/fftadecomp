@@ -38,7 +38,7 @@ typedef struct {
     u8 flags;
 } PositionSearch;
 
-extern u8 func_081493AC(void *map, u8 x, u8 y);
+extern u8 GetPathCost(void *map, u8 x, u8 y);
 
 /* tile_at, tile_is_open and tile_is_candidate are the helpers of
  * src/080BF5A4.c, character for character. */
@@ -88,8 +88,8 @@ u32 func_080BE074(PositionSearch *search, s8 x, s8 y, s8 end_x, s8 end_y)
         return 1;
     if (tile_is_marked(search->map, x, y)) {
         if (search->has_candidate &&
-            func_081493AC(search->actor->map, x, y) >=
-                func_081493AC(search->actor->map, search->candidate_x,
+            GetPathCost(search->actor->map, x, y) >=
+                GetPathCost(search->actor->map, search->candidate_x,
                               search->candidate_y))
             return 0;
         search->has_candidate = 1;

@@ -18,7 +18,7 @@ struct Point080DA77C {
 
 extern u8 func_080DA2D4(const struct Point080DA77C *points, u16 count,
                         u16 *minimum_index);
-extern u32 func_08141874(u32 dividend, u32 divisor);
+extern u32 Mod(u32 dividend, u32 divisor);
 extern void func_080DA3B8(s16 first_x, s16 first_y, s16 second_x,
                           s16 second_y, void *context);
 extern void func_080DA598(s16 first_x, s16 first_y, s16 second_x,
@@ -42,7 +42,7 @@ void func_080DA77C(const struct Point080DA77C *points, u16 count,
     previous_y = first_y;
 
     for (index = 1; index < count; index++) {
-        u16 vertex = func_08141874((u16)(start + index), count);
+        u16 vertex = Mod((u16)(start + index), count);
         s16 x = points[vertex].x;
         s16 y = points[vertex].y;
 

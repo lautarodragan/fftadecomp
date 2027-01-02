@@ -19,7 +19,7 @@ u16 SelectRandomMissionRewardItem(void)
     if (!eligible_count)
         return 0;
     {
-        s32 ordinal = RewardSignedRemainder((s16)NextRandom15(), eligible_count);
+        s32 ordinal = __modsi3((s16)NextRandom(), eligible_count);
         for (item_id = 1; item_id <= 375; item_id++) {
             if (gRewardItemDefinitions[item_id].reward_flags & mask) {
                 if (!ordinal)

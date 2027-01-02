@@ -13,6 +13,6 @@ extern u8 data_030027A4;
 void func_08031674(void)
 {
     data_030027A4 = 0xFD;
-    g_control_flags_03000940.bldcnt_lo = 0x42;
-    g_control_flags_03000940.bldcnt_hi = 1;
+    gDisplayRegisters.bldcnt_lo = 0x42;
+    gDisplayRegisters.bldcnt_hi = 1;
 }

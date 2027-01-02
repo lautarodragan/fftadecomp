@@ -8,8 +8,8 @@ struct MissionMenuView {
 };
 struct MissionKeys { u16 held, pressed; };
 extern struct MissionMenuView *gMissionMenu;
-extern struct MissionKeys gMissionKeys;
-extern u8 gMissionRuntime[];
+extern struct MissionKeys gKeys;
+extern u8 gBackground2[];
 extern void ResetMissionMenuInput(void);
 extern void ConfigureMissionMenuRuntime(void *,u32,u32,u32,u32,u32);
 extern void InitializeMissionMenu(struct MissionMenuView *,u32);

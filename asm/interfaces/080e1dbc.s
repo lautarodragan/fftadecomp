@@ -4,10 +4,6 @@
 .thumb_set ApplyDefinitionRecordCurrentValue, 0x080de10d
 .global ApplyDefinitionRecordTransition
 .thumb_set ApplyDefinitionRecordTransition, 0x080de151
-.global CopyOrFillFastWords
-.thumb_set CopyOrFillFastWords, 0x08141869
-.global CopyOrFillHalfwords
-.thumb_set CopyOrFillHalfwords, 0x0814186d
 .global CreateDefinitionStageTask
 .thumb_set CreateDefinitionStageTask, 0x080dfd8d
 .global PollAndReleaseDefinitionMotion

@@ -31,7 +31,7 @@ typedef struct
     u16 saved_value;
 } ResourceEntry;
 
-extern u16 data_03000000;
+extern u16 gKeys;
 extern u8 func_080DD494(void *resource);
 extern ResourceEntry *func_080DD4A4(void *resource, u8 index);
 extern void *func_080A880C(void *resource);
@@ -40,15 +40,15 @@ extern u32 func_080D3888(u32 handle);
 
 static inline void select_input(CommandState *state)
 {
-    if (data_03000000 & 0x40)
+    if (gKeys & 0x40)
         state->selection = 0x134;
-    else if (data_03000000 & 0x20)
+    else if (gKeys & 0x20)
         state->selection = 0x133;
-    else if (data_03000000 & 0x10)
+    else if (gKeys & 0x10)
         state->selection = 0x135;
-    else if (data_03000000 & 0x80)
+    else if (gKeys & 0x80)
         state->selection = 0x136;
-    else if (data_03000000 & 2)
+    else if (gKeys & 2)
         state->selection = 0x137;
 }
 

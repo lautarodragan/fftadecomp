@@ -6,8 +6,6 @@
 .thumb_set CheckUnitNeighborhood, 0x080bd35d
 .global FindNearbyPosition
 .thumb_set FindNearbyPosition, 0x080bd7d5
-.global IsObjectReady
-.thumb_set IsObjectReady, 0x08149369
 .global PrepareNodeObject
 .thumb_set PrepareNodeObject, 0x08099ea1
 .global ReadScaledEquipmentValue

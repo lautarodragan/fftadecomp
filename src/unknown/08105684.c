@@ -35,7 +35,7 @@ extern const void *const data_0839FD8C[];
 extern const void *const data_0839FDAC[];
 extern const u8 data_0839FDCC[];
 extern const u8 data_0839FDE0[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080D4704(const void *, void *);
@@ -43,9 +43,9 @@ extern void func_080D7220(const void *, u8, u8, u16, u16, u16);
 extern void *func_080D979C(u8, u8, u8, const void *, void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void func_080D987C(void *, u8, s32);
-extern void func_08003558(s32, u8);
+extern void SetBackgroundScrollY(s32, u8);
 extern void *func_080D3F08(void *);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D4774(void *);
 extern void *func_080D9B64(void *);
 
@@ -73,12 +73,12 @@ u32 func_08105684(void *task, Descriptor08105684 *descriptor,
         payload->counter_04 -= 2;
         payload->counter_06--;
         func_080D987C(payload->coordinate_task, 0, payload->counter_04 >> 1);
-        func_08003558(payload->counter_06 >> 1, 2);
+        SetBackgroundScrollY(payload->counter_06 >> 1, 2);
         payload->initial_task = func_080D3F08(payload->initial_task);
         if (payload->initial_task != 0)
             break;
-        mask = func_080035A8(2);
-        g_control_flags_03000940 &= ~mask;
+        mask = GetBackgroundDisplayBit(2);
+        gDisplayRegisters &= ~mask;
         payload->object_task = func_080D4774(payload->object_task);
         if (payload->object_task != 0)
             break;

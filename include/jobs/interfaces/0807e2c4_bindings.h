@@ -27,5 +27,5 @@ extern u8 gAbilityWaitWindowIndex, gAbilityWaitContinuation;
 extern u32 PrepareAbilityCategory(u32 category, u8 unit_kind, struct AbilityCandidateList *list);
 extern void ResetAbilitySelectionDisplay(void);
 extern u32 BeginAbilityWindowOperation(u32 index, unsigned short operation);
-extern void AttachAbilityChoiceCallback(struct TaskGroup*, u8, TaskCallback);
+extern void SetRoutine(struct TaskGroup*, u8, TaskCallback);
 extern void StepAbilityCategoryChoices(u8 slot, u8 *state);

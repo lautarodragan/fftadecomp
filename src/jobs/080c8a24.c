@@ -20,7 +20,7 @@ typedef struct {
     u8 required_points;
 } Ability080C8A24;
 
-extern void (*g_callbacks_0836D4B8[])(void *destination, u32 size);
+extern void (*gClearBytes[])(void *destination, u32 size);
 extern const u8 data_085231A4[][2][2];
 extern s32 func_080C7EA4(const void *unit, u32 selector);
 extern u32 func_080C8570(u8 first, u8 second, u8 selector);
@@ -38,7 +38,7 @@ u8 func_080C8A24(Unit080C8A24 *unit, u8 *output)
     s32 count = 0;
     s32 flag;
 
-    g_callbacks_0836D4B8[0](output, 12);
+    gClearBytes[0](output, 12);
     switch ((u32)func_080C7EA4(unit, 1)) {
     case 12:
         func_080C9574(0x26, 1);

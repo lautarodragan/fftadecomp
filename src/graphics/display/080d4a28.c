@@ -19,16 +19,16 @@ extern const BackgroundConfigWordPair BackgroundRecordField14Values __asm__("dat
 extern const u16 BackgroundFormatFlags[] __asm__("data_08149AA0");
 extern const BackgroundPriorityTableView BackgroundPriorityValues __asm__("data_08149AA4");
 
-extern void *CopyBytesForward(void *destination, const void *source, u32 bytes) __asm__("func_081443FC");
+extern void *memcpy(void *destination, const void *source, u32 bytes);
 extern void InitializeBackgroundMapRecordNarrowArgsView(u32 screen_address, u16 format_index, u32 size_bits, u8 record_index, u32 record_field14) __asm__("func_0800AFAC");
 extern void AssignBackgroundRecordLayerWideEnableView(u8 record_index, u32 enable, u8 background_layer) __asm__("func_0800BC90");
 extern void SetBackgroundRecordFlag8WideEnableView(u8 record_index, u32 enable) __asm__("func_0800BCE0");
 extern void SetBackgroundRecordFlag20WideEnableView(u8 record_index, u32 enable) __asm__("func_0800BD24");
-extern void SetBackgroundControlShadow(u16 control, u8 background_layer) __asm__("func_080034B8");
-extern void SetBackgroundHorizontalOffsetSignedView(s16 offset, u8 background_layer) __asm__("func_08003508");
-extern void SetBackgroundVerticalOffsetSignedView(s16 offset, u8 background_layer) __asm__("func_08003558");
-extern u32 EncodeBackgroundScreenBaseWideResult(u32 packed) __asm__("func_08003A74");
-extern u32 EncodeBackgroundCharacterBase(u32 packed) __asm__("func_08003A80");
+extern void SetBackgroundControl(u16 control, u8 background_layer);
+extern void SetBackgroundScrollX(s16 offset, u8 background_layer);
+extern void SetBackgroundScrollY(s16 offset, u8 background_layer);
+extern u32 GetMapBaseBits(u32 packed);
+extern u32 GetTileBaseBits(u32 packed);
 
 extern void SetBackgroundRecordPosition(u8 record_index, s16 x, s16 y) __asm__("func_0800BC08");
 
@@ -48,7 +48,7 @@ void ConfigureBackgroundRecordAndLayer(u8 record_index, u8 background_layer, u16
     display_screen_addresses = BackgroundScreenAddresses;
     character_addresses = BackgroundCharacterAddresses;
     record_field14_values = BackgroundRecordField14Values;
-    CopyBytesForward(format_flags, BackgroundFormatFlags, sizeof(format_flags));
+    memcpy(format_flags, BackgroundFormatFlags, sizeof(format_flags));
     priority_values = BackgroundPriorityValues;
 
     InitializeBackgroundMapRecordNarrowArgsView(record_screen_addresses.values[record_index], format_index, 0, record_index, record_field14_values.values[format_index]);
@@ -56,9 +56,9 @@ void ConfigureBackgroundRecordAndLayer(u8 record_index, u8 background_layer, u16
     SetBackgroundRecordPosition(record_index, (s16)x, (s16)y);
     SetBackgroundRecordFlag8WideEnableView(record_index, 1);
     SetBackgroundRecordFlag20WideEnableView(record_index, 1);
-    SetBackgroundControlShadow(EncodeBackgroundScreenBaseWideResult(display_screen_addresses.values[record_index]) |
-                  EncodeBackgroundCharacterBase(character_addresses.values[format_index]) |
+    SetBackgroundControl(GetMapBaseBits(display_screen_addresses.values[record_index]) |
+                  GetTileBaseBits(character_addresses.values[format_index]) |
                   format_flags[format_index] | priority_values.values[priority_index], background_layer);
-    SetBackgroundHorizontalOffsetSignedView(0, background_layer);
-    SetBackgroundVerticalOffsetSignedView(0, background_layer);
+    SetBackgroundScrollX(0, background_layer);
+    SetBackgroundScrollY(0, background_layer);
 }

@@ -82,14 +82,14 @@ typedef struct {
 } MovementSlots;
 
 extern void *func_08022840(u32 size);
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
-extern void (*data_0836D4BC[])(void *, const void *, u32);
+extern void (*gClearBytes[])(void *, u32);
+extern void (*gCopyBytes[])(void *, const void *, u32);
 u32 func_0809A53C(SceneObject *object);
 void func_0809836C(SceneObject *object, u16 action, s8 value, u16 option);
 void func_0809A570(void *object, u32 clear, u32 set);
 s32 func_0809B014(SceneObject *object, RoutePoint *route, s32 count,
                   s8 destination_x, s8 destination_z);
-s32 func_08148A98(RoutePoint *route, s32 count);
+s32 SplitLongPathSteps(RoutePoint *route, s32 count);
 SceneObject *func_08099644(void *owner, s8 x, s8 z);
 
 /* An inlined copy of func_0809D620 (src/0809D620.c). */
@@ -113,7 +113,7 @@ static inline MovementState *alloc_movement(void)
     MovementState *movement = func_08022840(sizeof(*movement));
     Status *status;
 
-    g_callbacks_0836D4B8[0](movement, sizeof(*movement));
+    gClearBytes[0](movement, sizeof(*movement));
     status = &movement->status;
     status->phase = 0;
     return movement;
@@ -169,7 +169,7 @@ static inline void start_movement(MovementState *state, SceneObject *object,
     }
     if (found) {
         state->status.counter = 1;
-        length = func_08148A98(route, count);
+        length = SplitLongPathSteps(route, count);
         point = route;
         state->length = length;
         last = count - 1;
@@ -212,9 +212,9 @@ void func_0809D128(void *work, SceneObject *object, RoutePoint *route,
     if (slot->movement == 0)
         slot->movement = alloc_movement();
     slots->flags |= 1;
-    data_0836D4BC[0](slot->route, route, count * sizeof(RoutePoint));
+    gCopyBytes[0](slot->route, route, count * sizeof(RoutePoint));
     slot->count = count;
-    g_callbacks_0836D4B8[0](&slot->active, 0x48);
+    gClearBytes[0](&slot->active, 0x48);
     start_movement(slot->movement, slot->object, slot->route, slot->count);
     slot->active = 1;
 }

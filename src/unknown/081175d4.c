@@ -50,18 +50,18 @@ u32 func_081175D4(void *task, Descriptor081175D4 *descriptor,
     case 1:
         break;
     case 0x100:
-        g_control_flags_03000940.winin_lo = 31;
-        g_control_flags_03000940.winin_hi = 63;
-        g_control_flags_03000940.winout_lo = 31;
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 0xFF;
-        g_control_flags_03000940.win1h_hi = 0;
-        g_control_flags_03000940.win1h_lo = 0;
-        g_control_flags_03000940.win1v_hi = 0;
-        g_control_flags_03000940.win1v_lo = 0xFF;
-        g_control_flags_03000940.display |= 0x6000;
+        gDisplayRegisters.winin_lo = 31;
+        gDisplayRegisters.winin_hi = 63;
+        gDisplayRegisters.winout_lo = 31;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 0xFF;
+        gDisplayRegisters.win1h_hi = 0;
+        gDisplayRegisters.win1h_lo = 0;
+        gDisplayRegisters.win1v_hi = 0;
+        gDisplayRegisters.win1v_lo = 0xFF;
+        gDisplayRegisters.display |= 0x6000;
         func_080E0608(&payload->first_motion, 0, 160, 36);
         func_080E0608(&payload->second_motion, 0, 160, 30);
         payload->delay = 6;
@@ -85,8 +85,8 @@ u32 func_081175D4(void *task, Descriptor081175D4 *descriptor,
                      payload->second_motion.current);
         if (func_080E0690(&payload->first_motion) &&
             func_080E0690(&payload->second_motion)) {
-            g_control_flags_03000940.bldcnt_lo = 0;
-            g_control_flags_03000940.display &= 0x9fff;
+            gDisplayRegisters.bldcnt_lo = 0;
+            gDisplayRegisters.display &= 0x9fff;
             descriptor->phase++;
         }
         break;

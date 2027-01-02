@@ -32,9 +32,9 @@ typedef struct {
     u8 unknown_06[6];
 } TransitionCommand;
 
-extern TransitionControl g_state_0200F390;
+extern TransitionControl gTitleResult;
 extern TransitionData *data_0200F450;
-extern u8 data_03000ED0[];
+extern u8 gSystem[];
 typedef struct {
     u8 unknown_00[0x219E];
     u16 selected;
@@ -55,10 +55,10 @@ extern void func_08022B24(void);
 extern void func_08066168(u32 value);
 extern u32 func_0800A5EC(void);
 extern void func_080C9574(u16 index, u16 enabled);
-extern void func_08009AFC(u16 event);
-extern void func_08009FD0(void);
+extern void QueueStoryScene(u16 event);
+extern void StartQueuedStoryScene(void);
 extern void func_080C95C0(u16 index, u32 value);
-extern void func_08009C18(const TransitionCommand *command, u8 index);
+extern void StartSceneOfMission(const TransitionCommand *command, u8 index);
 extern void func_08096DB4(void);
 
 void func_080615E0(void *context, u8 *state)
@@ -86,23 +86,23 @@ void func_080615E0(void *context, u8 *state)
         }
         break;
     case 4:
-        if (g_state_0200F390.busy == 0) {
+        if (gTitleResult.busy == 0) {
             func_08022874();
             func_08022B24();
             func_08066168((u32)data_0200F450->payload);
             data_0200F450->state = 0;
-            if (g_state_0200F390.flags & 0x100)
+            if (gTitleResult.flags & 0x100)
                 *state = 2;
             else
                 *state = 1;
         }
         break;
     case 3:
-        data_03000ED0[5] = 1;
+        gSystem[5] = 1;
         if (func_0800A5EC() == 0) {
             func_080C9574(0x40, 0);
-            func_08009AFC(0xA7);
-            func_08009FD0();
+            QueueStoryScene(0xA7);
+            StartQueuedStoryScene();
             g_state_02000000.pending = 0;
         } else {
             u16 selected = g_state_02000000.selected;
@@ -111,8 +111,8 @@ void func_080615E0(void *context, u8 *state)
             g_state_02000000.selected_copy = selected;
             g_state_02000000.command_copy = entry->command;
             func_080C95C0(8, 0);
-            func_08009C18(command, command->index);
-            func_08009FD0();
+            StartSceneOfMission(command, command->index);
+            StartQueuedStoryScene();
             g_state_02000000.pending = 0;
             func_08096DB4();
         }

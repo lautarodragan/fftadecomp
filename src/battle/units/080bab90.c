@@ -51,7 +51,7 @@ typedef struct {
 
 typedef void (*BufferInitializer)(void *destination, u32 size);
 
-extern const BufferInitializer gBattleGroupStateClearCallbacks[] __asm__("g_callbacks_0836D4B8");
+extern const BufferInitializer gClearBytes[];
 extern BattleActorGroupDefinition gBattleActorGroupDefinitions[] __asm__("data_0854CD54");
 extern BattleGroupUnitView gBattleGroupUnitSlots[] __asm__("data_02002FC4");
 extern BattleActorGroupDefinition gBattleGroupSourceDefinition __asm__("data_0854D1DC");
@@ -71,7 +71,7 @@ void InitializeBattleGroupActorSelectionState(BattleGroupActorSelectionState *st
     s32 count;
     s32 i;
 
-    gBattleGroupStateClearCallbacks[0](state, sizeof(*state));
+    gClearBytes[0](state, sizeof(*state));
     state->context = context;
     state->id = id;
     state->group = &gBattleActorGroupDefinitions[id];

@@ -20,8 +20,6 @@
 .thumb_set CreateTwoStageSequence, 0x080d3e9d
 .global CreateTwoStageStage
 .thumb_set CreateTwoStageStage, 0x080dfd8d
-.global CreateTwoStageTask
-.thumb_set CreateTwoStageTask, 0x08005b6d
 .global CreateTwoStageTimedSequence
 .thumb_set CreateTwoStageTimedSequence, 0x080d4725
 .global GetTwoStageActor
@@ -56,9 +54,5 @@
 .thumb_set SetTwoStageProjectedOption, 0x080d6195
 .global SetTwoStageSequenceOption
 .thumb_set SetTwoStageSequenceOption, 0x080d3f85
-.global TwoStageDisplayFlagMask
-.thumb_set TwoStageDisplayFlagMask, 0x080035a9
-.global TwoStageDisplayFlags
-.set TwoStageDisplayFlags, 0x03000940
 .global TwoStageTargetChild
 .thumb_set TwoStageTargetChild, 0x080f5f7d

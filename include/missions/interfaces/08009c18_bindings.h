@@ -19,6 +19,6 @@ typedef char SceneContinuationQueueOffset[((u32)&((struct SceneContinuationRam *
 typedef char SceneContinuationIndexOffset[((u32)&((struct SceneContinuationRam *)0)->queue_index == 0x219c) ? 1 : -1];
 extern const struct SceneContinuationRecord gSceneContinuationRecords[];
 extern struct SceneContinuationRam gSceneContinuationRam;
-extern void WriteContinuationParameters(u16 first, u16 second);
-extern const u8 *FindSceneDefinition(u16 continuation);
-extern void ActivateSceneContinuation(u16 continuation);
+extern void SetCurrentMission(u16 first, u16 second);
+extern const u8 *GetStorySceneInfo(u16 continuation);
+extern void QueueStoryScene(u16 continuation);

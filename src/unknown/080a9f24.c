@@ -49,12 +49,12 @@ extern void func_0809836C(Object *object, u16 animation, s8 direction, u16 comma
 extern s32 func_08099C34(Object *object);
 extern u32 func_08099C64(const Object *object);
 extern void func_080A92E4(u16 mode, s16 x, s16 y, s16 z, u32 effect);
-extern void func_08141570(s32 player, u16 song);
+extern void PlaySoundOn(s32 player, u16 song);
 extern void func_080A7EC4(u16 command);
 extern void func_0809A570(Object *object, u32 clear, u32 set);
 extern void func_080A8390(s8 first, s8 second, s8 *left, s8 *right);
-extern u32 func_08002804(void);
-extern s32 func_08142950(s32 dividend, s32 divisor);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32 dividend, s32 divisor);
 extern void func_080E2C00(void *effect, s16 x, s16 y, s16 z, u8 argument, u8 status);
 extern u8 func_080A9E6C(Movement *movement, s32 distance);
 
@@ -87,7 +87,7 @@ u32 func_080A9F24(Movement *movement, Object *other, u32 unused, void *effect)
             if (busy == 0) {
                 if (movement->mode == 0) {
                     func_080A92E4(0, other->x, other->y, other->z, 0x15);
-                    func_08141570(2, 0x8d);
+                    PlaySoundOn(2, 0x8d);
                 } else {
                     s8 left, right;
                     s32 height_offset;
@@ -100,7 +100,7 @@ u32 func_080A9F24(Movement *movement, Object *other, u32 unused, void *effect)
                     if (right != 0)
                         func_0809A570(other, 0, 0x400);
                     movement->x = other->x - movement->dx * 16;
-                    height_offset = func_08142950((s16)func_08002804(), 9) + 8;
+                    height_offset = __modsi3((s16)NextRandom(), 9) + 8;
                     movement->y = other->y + height_offset;
                     movement->z = other->z - movement->dz * 16;
                     movement->effect_arg = 0;

@@ -3,7 +3,7 @@
 #include "ffta/unsigned_types.h"
 struct BattleUnitFieldView;
 typedef void (*UnitClearFunction)(void *,u32);
-extern UnitClearFunction const gUnitClearFunction;
+extern UnitClearFunction const gClearBytes;
 extern u32 ReadUnitField(const struct BattleUnitFieldView *,u8 selector);
 
 #endif
@@ -31,7 +31,7 @@ void ResetSingleUnitBattleFields(struct BattleUnitFieldView *unit)
     halfword_cursor += 2;
     *halfword_cursor = zero_phase;
     {
-        UnitClearFunction const *clear_cell = &gUnitClearFunction;
+        UnitClearFunction const *clear_cell = &gClearBytes;
         halfword_cursor += 10;
         (*clear_cell)(halfword_cursor,8);
         unit_phase += 216;

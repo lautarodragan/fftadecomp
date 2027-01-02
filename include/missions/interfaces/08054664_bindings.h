@@ -2,7 +2,7 @@ typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; 
 struct Surface { u8 reserved[16]; u32 tiles; u8 *data; };
 struct Keys { u16 held, pressed; };
 extern u8 *gRoot;
-extern struct Surface gSurfaceA,gSurfaceB;
+extern struct Surface gBackground2,gBackground3;
 extern struct Keys gKeys;
 extern const void *gTextTable[];
 extern const u16 gMessageMap[];
@@ -40,11 +40,11 @@ extern void SetCurrentDialog(void*);
 extern void SaveFullRowsBehindDialog(void);
 extern void NAdvanceChoice(void*,int,int,int,void*,int);
 extern void UpdateMenuCursors(void*);
-extern void NRegisterTask(void*,int,void*);
+extern void SetRoutine(void*,int,void*);
 extern u16 UpdateDialog(void);
 extern void NCloseMenu(void);
 extern void NClearRegion(int,int,int,int);
-extern void NResetTasks(void*);
+extern void DisposeRoutines(void*);
 #define AT(o) (gRoot + (o))
 #define BYTE(o) (*(u8*)AT(o))
 #define HALF(o) (*(u16*)AT(o))

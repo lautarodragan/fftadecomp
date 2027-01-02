@@ -14,8 +14,8 @@ extern Node *CreateScript(const void *,void *);
 extern Node *CreateDefinition(void *,const void *,u8,u16,u16,void *,u16);
 extern Node *CreateContinuation(const void *,unsigned,unsigned,unsigned,void *);
 extern Node *PollScript(Node *);
-extern unsigned LayerMask(u8);
-extern u16 DisplayShadow;
+extern unsigned GetBackgroundDisplayBit(u8);
+extern u16 gDisplayRegisters;
 extern Node *CreateEffect(int,int,unsigned,unsigned,unsigned,void *,const void *,void *);
 extern Node *PollEffect(Node *);
 extern Node *PollDefinition(Node *);
@@ -50,8 +50,8 @@ unsigned ProcessVariantEffectSequence(void *parent,Event *event,Work *work)
     case 257:
         work->script_a=PollScript(work->script_a);
         if(work->script_a==0) {
-            unsigned mask=LayerMask(2);
-            DisplayShadow&=~mask;
+            unsigned mask=GetBackgroundDisplayBit(2);
+            gDisplayRegisters&=~mask;
             work->effect=CreateEffect(work->x,work->y,0,1,1,&work->parameters,EffectSequence,parent);
             work->script_b=CreateScript(ScriptB,parent);
             event->state++;

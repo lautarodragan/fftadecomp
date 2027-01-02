@@ -85,7 +85,7 @@ u32 OriginalRegisteredActionQuestion_000FE2E8(TaskNode *parent, EventRecord *eve
             (phase_work <<= 24, phase_work = (s32)phase_work >> 24);
         child_event.from = from;
         child_event.to = to;
-        work->driver = CreateOppositePhaseTask(DriverSequenceCallback, 536,
+        work->driver = CreateTask(DriverSequenceCallback, 536,
                                                &child_event, parent);
         event->state++;
         break;
@@ -93,13 +93,13 @@ u32 OriginalRegisteredActionQuestion_000FE2E8(TaskNode *parent, EventRecord *eve
     case 257: {
         TargetRecord *target;
         TilePosition3 current;
-        if ((ReadTaskState(work->driver) << 16) != (259u << 16))
+        if ((GetTaskState(work->driver) << 16) != (259u << 16))
             break;
         target = ReadSequenceTarget(work->source, 0);
         if (target->kind == 6)
             work->special = 1;
         if (work->special != 0) {
-            DriverWork *driver = ReadDriverWork(work->driver);
+            DriverWork *driver = GetTaskData(work->driver);
             u16 adjusted_parameter = driver->parameter20 + 18;
             ReadModelPhysicalPosition(work->model, &current[0], &current[1],
                                         &current[2]);
@@ -116,7 +116,7 @@ u32 OriginalRegisteredActionQuestion_000FE2E8(TaskNode *parent, EventRecord *eve
         if (work->ready != 0) {
             DriverWork *driver;
             SetTaskState(work->driver, 260);
-            driver = ReadDriverWork(work->driver);
+            driver = GetTaskData(work->driver);
             StopDriverChannel(driver->channel);
             SetSpriteVisible(driver->actor, 1);
             ApplySourceTargetStage(work->source, work->target);
@@ -134,7 +134,7 @@ u32 OriginalRegisteredActionQuestion_000FE2E8(TaskNode *parent, EventRecord *eve
         child_event.source = ReadSequenceTarget(work->source, 0);
         if (work->target != 0) {
             if (work->special == 0)
-                work->followup = CreateOppositePhaseTask(TargetFollowupCallback,
+                work->followup = CreateTask(TargetFollowupCallback,
                                                           36, &child_event, parent);
         } else {
             ApplySourceStage(work->source, 0);

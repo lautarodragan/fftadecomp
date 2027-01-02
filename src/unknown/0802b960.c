@@ -18,7 +18,7 @@ extern struct UnitTaskContext *gUnitTaskContext;
 extern void PrepareUnitTaskTransfer(void *, u16, u8);
 extern u32 ComputeBattleRecordPoolBytes(u32);
 extern void *AllocateGlobalPoolBytes(u32);
-extern void *InitializePool(void *, u32);
+extern void *InitializeHeap(void *, u32);
 extern struct BattleRegistry *GetContentConsumerContext(void);
 extern struct RecordOwner *GetBattleRegistryContextAt8(struct BattleRegistry *);
 extern struct RecordGroup *CreateBattleRecordGroup(struct RecordOwner *);
@@ -33,7 +33,7 @@ void InitializeUnitTaskRecordState(void)
     state = &gUnitTaskContext->records;
     bytes = ComputeBattleRecordPoolBytes(1);
     state->backing = AllocateGlobalPoolBytes(bytes);
-    state->pool = InitializePool(state->backing, bytes);
+    state->pool = InitializeHeap(state->backing, bytes);
     owner = GetBattleRegistryContextAt8(GetContentConsumerContext());
     state->owner = owner;
     state->group = CreateBattleRecordGroup(owner);

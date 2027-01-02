@@ -41,7 +41,7 @@ extern void RestoreActorMotionPresentation(void *);
 extern TaskNode *CreateDefinitionRecordTask(void *,u8 *,u8,s8,u8,u8,u16,TaskNode *);
 extern TaskNode *CreateDefinitionStageTask(const void *,u8,u16,u16,TaskNode *);
 extern int ReadActorSignedDirection(const void *);
-extern void *CopyDefinitionBytes(void *,const void *,u32);
+extern void *memcpy(void *,const void *,u32);
 extern void CopyDefinitionRecordCoordinates(const void *,u16 *,u16 *,u16 *);
 extern void ProjectDefinitionRecordPosition(const void *,s16 *,s16 *);
 /* The native entry consumes low halves; this caller passes signed coordinates. */
@@ -53,8 +53,8 @@ extern TaskNode *CreatePositionedDefinitionTaskAtPoint(s16,s16,int,u8,u32,
                                                       void *,const void *,TaskNode *);
 extern void *RemoveSpriteIfFinished(void *);
 extern TaskNode *PollAndReleasePositionedDefinitionTask(TaskNode *);
-extern void CopyOrFillHalfwords(const void *,void *,u32);
-extern void CopyOrFillFastWords(const void *,void *,u32);
+extern void CpuSet(const void *,void *,u32);
+extern void CpuFastSet(const void *,void *,u32);
 extern const s8 gDefinitionDirectionOrder[4];
 extern const u8 gDefinitionDirectionOptions[4];
 extern const struct PointOffsets gDefinitionPointOffsets;
@@ -74,7 +74,7 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *,struct DefinitionEvent *,
 
 static inline void CopyOrFillHalves(const void *source,void *destination,u32 control)
 {
-    CopyOrFillHalfwords(source,destination,control);
+    CpuSet(source,destination,control);
 }
 
 /* The fill words reuse the two direction tables' stack slots. */
@@ -88,7 +88,7 @@ static inline void CopyOrFillHalves(const void *source,void *destination,u32 con
         *second_fill = 0; \
         CopyOrFillHalves(second_fill,gDefinitionShadows + 512,0x01000070); \
         *(u32 *)direction_options = 0; \
-        CopyOrFillFastWords(direction_options,gDefinitionTileTail,0x01000010); \
+        CpuFastSet(direction_options,gDefinitionTileTail,0x01000010); \
     } while (0)
 
 u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *event,
@@ -142,8 +142,8 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
             s16 type_seven_x;
             s16 type_seven_y;
             s16 type_seven_z;
-            CopyDefinitionBytes(direction_order,gDefinitionDirectionOrder,4);
-            CopyDefinitionBytes(direction_options,gDefinitionDirectionOptions,4);
+            memcpy(direction_order,gDefinitionDirectionOrder,4);
+            memcpy(direction_options,gDefinitionDirectionOptions,4);
             CopyDefinitionRecordCoordinates(payload->record,(u16 *)&type_seven_x,
                                               (u16 *)&type_seven_y,(u16 *)&type_seven_z);
             payload->output.resource = CreatePositionedDefinitionResource(
@@ -177,8 +177,8 @@ u32 AdvanceDirectionalDefinitionStage(TaskNode *task,struct DefinitionEvent *eve
             u16 type_seventeen_x;
             u16 type_seventeen_y;
             u16 type_seventeen_z;
-            CopyDefinitionBytes(direction_order,gDefinitionDirectionOrder,4);
-            CopyDefinitionBytes(direction_options,gDefinitionDirectionOptions,4);
+            memcpy(direction_order,gDefinitionDirectionOrder,4);
+            memcpy(direction_options,gDefinitionDirectionOptions,4);
             resource_offsets = gDefinitionResourceOffsets;
             CopyDefinitionRecordCoordinates(payload->record,&type_seventeen_x,
                                               &type_seventeen_y,&type_seventeen_z);

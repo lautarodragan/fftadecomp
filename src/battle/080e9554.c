@@ -46,14 +46,14 @@ extern const u8 gPreservedEffectFirstPaletteDefinition[] __asm__("data_08949374"
 extern const u8 gPreservedEffectSecondPaletteDefinition[] __asm__("data_08949F18");
 extern const u8 gPreservedEffectAuxiliaryDefinition[] __asm__("data_0894D69C");
 
-extern void BiosCpuSet(const void *source, void *destination, u32 control) __asm__("func_0814186C");
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void CopyDefinitionPaletteRows(const void *resource, u8 first, u8 second,
                           u8 third, u8 fourth) __asm__("func_080D45D0");
 extern void *AllocateCurrentSceneResource(u32 size) __asm__("func_0800A654");
 extern void ReleaseCurrentSceneResource(void *pointer) __asm__("func_0800A668");
 extern void *NextManagedTaskTransferRequest(void) __asm__("func_080D3AF8");
 extern void QueueDmaCopy16(void *record, const void *source,
-                          void *destination, u16 count) __asm__("func_08000A98");
+                          void *destination, u16 count);
 extern void QueryRecordPositionBoundary(void *definition_record) __asm__("func_080D8CD4");
 extern void ClearManagedEffectDisplayLayers(void) __asm__("func_080D38B4");
 extern u8 IsCameraMoving(void);
@@ -64,7 +64,7 @@ extern void ConfigureDefinitionResourceCoordinates(u8 index, u8 type, u16 flags,
 extern void SetDefinitionResourceRecordFlag0001(u32 index, u32 value) __asm__("func_0800BC4C");
 extern void *CreateDefinitionResource(u8 index, const void *resource, u16 size, u8 type) __asm__("func_080D4B64");
 extern void SetDefinitionResourceFlag0100(void *definition_resource, u8 enabled) __asm__("func_0800BDA4");
-extern u16 GetDisplayShadowHighBitMask(u8 index) __asm__("func_080035A8");
+extern u16 GetBackgroundDisplayBit(u8 index);
 extern void *CreatePositionedDefinitionTask(s16 x, s16 y, s16 z, u8 mode, u16 count,
                            void *positioned_output_storage, const void *resource, void *parent) __asm__("func_080D6098");
 extern void *CreateDefinitionPaletteTask(const void *resource, void *parent) __asm__("func_080D4704");
@@ -112,12 +112,12 @@ u32 StepPaletteAndTilePreservingEffect(void *task, PreservedEffectEvent *descrip
             payload->definition_record = descriptor->owner_object;
         else
             payload->actor = descriptor->owner_object;
-        BiosCpuSet(gPreservedEffectPaletteRow, payload->saved_palette_row, 16);
-        BiosCpuSet(gPreservedEffectPaletteRow + 0x100, payload->saved_secondary_palette_row, 16);
+        CpuSet(gPreservedEffectPaletteRow, payload->saved_palette_row, 16);
+        CpuSet(gPreservedEffectPaletteRow + 0x100, payload->saved_secondary_palette_row, 16);
         /* Keep the original local u16 fill source and fixed-source CpuSet control. */
         fill_source = &fill;
         *fill_source = 0;
-        BiosCpuSet(fill_source, gPreservedEffectPaletteRow, 0x01000010);
+        CpuSet(fill_source, gPreservedEffectPaletteRow, 0x01000010);
         CopyDefinitionPaletteRows(gPreservedEffectPaletteDefinition, 9, 1, 0, 1);
         payload->saved_tiles = AllocateCurrentSceneResource(0x800);
         QueueDmaCopy16(NextManagedTaskTransferRequest(), gPreservedEffectTileRegion, payload->saved_tiles, 0x400);
@@ -146,7 +146,7 @@ u32 StepPaletteAndTilePreservingEffect(void *task, PreservedEffectEvent *descrip
         SetDefinitionResourceRecordFlag0001(0, 1);
         payload->definition_resource = CreateDefinitionResource(0, gPreservedEffectResourceDefinition, 0x240, 9);
         SetDefinitionResourceFlag0100(payload->definition_resource, 1);
-        g_control_flags_03000940.display |= GetDisplayShadowHighBitMask(2);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
         payload->positioned_task = CreatePositionedDefinitionTask(payload->x, payload->y, 0, 1,
             1, payload->positioned_output_storage, gPreservedEffectPositionedDefinition, task);
         payload->first_palette_task = CreateDefinitionPaletteTask(gPreservedEffectFirstPaletteDefinition, task);
@@ -167,7 +167,7 @@ u32 StepPaletteAndTilePreservingEffect(void *task, PreservedEffectEvent *descrip
         payload->second_palette_task = PollAndReleaseDefinitionPaletteTask(payload->second_palette_task);
         if (payload->second_palette_task != 0)
             break;
-        g_control_flags_03000940.display &= ~GetDisplayShadowHighBitMask(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         payload->positioned_task = PollAndReleaseProjectedEffect(payload->positioned_task);
         if (payload->positioned_task != 0)
             break;
@@ -177,8 +177,8 @@ u32 StepPaletteAndTilePreservingEffect(void *task, PreservedEffectEvent *descrip
         descriptor->phase++;
         break;
     case PRESERVED_EFFECT_RESTORE_PALETTES:
-        BiosCpuSet(payload->saved_palette_row, gPreservedEffectPaletteRow, 16);
-        BiosCpuSet(payload->saved_secondary_palette_row, gPreservedEffectPaletteRow + 0x100, 16);
+        CpuSet(payload->saved_palette_row, gPreservedEffectPaletteRow, 16);
+        CpuSet(payload->saved_secondary_palette_row, gPreservedEffectPaletteRow + 0x100, 16);
         ReleaseCurrentSceneResource(payload->saved_tiles);
         payload->saved_tiles = 0;
         descriptor->phase = PRESERVED_EFFECT_COMPLETE;

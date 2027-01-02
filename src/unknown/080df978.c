@@ -8,7 +8,7 @@ struct RecordDefinitionStartup {
 };
 typedef char RecordDefinitionStartupMustBe12Bytes[
     sizeof(struct RecordDefinitionStartup) == 12 ? 1 : -1];
-extern TaskNode *CreateTaskInCurrentGroup(TaskCallback, u16, const u32 *, TaskNode *);
+extern TaskNode *CreateTask(TaskCallback, u16, const u32 *, TaskNode *);
 extern void RecordDefinitionCallback(TaskNode *, u16 *, void *);
 
 TaskNode *RemainingBand43_000DF978(void *parameter, u16 flags, u16 event_parameter,
@@ -21,5 +21,5 @@ TaskNode *RemainingBand43_000DF978(void *parameter, u16 flags, u16 event_paramet
     startup.flags = flags;
     ((u16 *)event)[10] = event_parameter;
     event[1] = (u32)&startup;
-    return CreateTaskInCurrentGroup(RecordDefinitionCallback, 28, event, parent);
+    return CreateTask(RecordDefinitionCallback, 28, event, parent);
 }

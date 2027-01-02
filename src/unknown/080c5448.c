@@ -40,7 +40,7 @@ extern const MarkerOffset data_0839470C[];
 extern const u8 data_0839474C[];
 extern const u8 data_08394754[];
 extern u8 func_080C72E4(void);
-extern void func_08001F34(const void *image, s32 x, s32 y, u32 mode,
+extern void DrawSprite(const void *image, s32 x, s32 y, u32 mode,
                          u32 a4, u32 a5, u32 a6, u32 a7, u32 a8,
                          u32 a9, u32 a10);
 
@@ -55,7 +55,7 @@ void func_080C5448(const Marker *marker)
     switch (marker->mode) {
     case 2: {
         u8 index = marker->index;
-        func_08001F34(data_0839474C,
+        DrawSprite(data_0839474C,
                      marker->x + marker->offset_x,
                      marker->y + marker->offset_y, 0, 0, 0,
                      data_0839465C[index].second,
@@ -65,7 +65,7 @@ void func_080C5448(const Marker *marker)
     }
     case 3: {
         u8 index = marker->index;
-        func_08001F34(data_0839474C,
+        DrawSprite(data_0839474C,
                      marker->x + marker->offset_x,
                      marker->y + marker->offset_y, 0, 0, 0, 0, 0,
                      data_0839469C[index], 0, 0);
@@ -75,12 +75,12 @@ void func_080C5448(const Marker *marker)
         u8 index = marker->index;
         u8 variant = func_080C72E4();
         if (variant) {
-            func_08001F34(data_08394754,
+            DrawSprite(data_08394754,
                          marker->x + marker->offset_x + data_083946A0[index].x,
                          marker->y + marker->offset_y + data_083946A0[index].y,
                          0, 0, 0, 0, 0, 0, 0, 0);
         } else {
-            func_08001F34(data_08394754,
+            DrawSprite(data_08394754,
                          marker->x + marker->offset_x + data_083946C0[index].x,
                          marker->y + marker->offset_y + data_083946C0[index].y,
                          0, 0, 0, 0, 0, 0, 0, 0);
@@ -89,7 +89,7 @@ void func_080C5448(const Marker *marker)
     }
     default: {
         u8 index = marker->index;
-        func_08001F34(data_08394754,
+        DrawSprite(data_08394754,
                      marker->x + marker->offset_x + data_0839470C[index].x,
                      marker->y + marker->offset_y + data_0839470C[index].y,
                      0, 0, 0, 0, 0, 0, 0, 0);

@@ -6,8 +6,6 @@
 .thumb_set CreateNotifiedActorSequence, 0x080ddf69
 .global CreateNotifiedInitial
 .thumb_set CreateNotifiedInitial, 0x080e03f9
-.global CreateNotifiedTask
-.thumb_set CreateNotifiedTask, 0x08005b6d
 .global Definition84VariantChild
 .thumb_set Definition84VariantChild, 0x080e9e29
 .global IsNotifiedRecordBlocked

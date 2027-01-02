@@ -6,8 +6,8 @@
 .thumb_set AdvanceSaveNameCommit, 0x0812a5bd
 .global Allocate
 .thumb_set Allocate, 0x08022841
-.global BiosCpuSet
-.thumb_set BiosCpuSet, 0x0814186d
+.global CpuSet
+.thumb_set CpuSet, 0x0814186d
 .global SetUpBackground
 .thumb_set SetUpBackground, 0x0801e459
 .global PlaceTextTiles
@@ -22,10 +22,10 @@
 .thumb_set CreateWindow, 0x08121b65
 .global DestroyWindow
 .thumb_set DestroyWindow, 0x08121b79
-.global DisplayA
-.set DisplayA, 0x030008b0
-.global DisplayB
-.set DisplayB, 0x03000990
+.global gBackground2
+.set gBackground2, 0x030008b0
+.global gBackground3
+.set gBackground3, 0x03000990
 .global DrawEditor
 .thumb_set DrawEditor, 0x0812a441
 .global DrawEditorConfirmation
@@ -38,12 +38,12 @@
 .thumb_set GetEditorResource, 0x080cb929
 .global InitializeEditor
 .thumb_set InitializeEditor, 0x0812b341
-.global InputState
-.set InputState, 0x03000000
+.global gKeys
+.set gKeys, 0x03000000
 .global LoadEditorPage
 .thumb_set LoadEditorPage, 0x0812b469
-.global NameByteLength
-.thumb_set NameByteLength, 0x081444b9
+.global strlen
+.thumb_set strlen, 0x081444b9
 .global PadEditedSaveName
 .thumb_set PadEditedSaveName, 0x0812b59d
 .global PollEditorClose

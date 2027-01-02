@@ -42,7 +42,7 @@ extern void WriteSceneWorkOwnedHalfwords(void *work, u32 key, u16 first, u16 sec
 extern void WriteSceneWorkOwnedByte(void *work, u32 key, u8 value);
 extern u32 ContainsSceneWorkKey(const void *work, u32 key);
 extern void FillScenePathWords(u8 *destination, u8 path_selector, u8 repetitions, u8 tail);
-extern void (*const gIWRAMClear)(void *destination, u32 size);
+extern void (*const gClearBytes)(void *destination, u32 size);
 
 u32 ProcessSceneCoordinateCommand(void *unused_context, struct SceneCoordinateCommand *command, struct ScenePathState *state)
 {
@@ -62,7 +62,7 @@ u32 ProcessSceneCoordinateCommand(void *unused_context, struct SceneCoordinateCo
             state->repeat.bytes.tail = command->tail;
             state->count = LoadSceneCoordinatePath(command->coordinate_path, 15);
             state->path = AllocateSceneTaskBytes((u32)state->count * 4);
-            gIWRAMClear(state->path, (u32)state->count * 4);
+            gClearBytes(state->path, (u32)state->count * 4);
             FillScenePathWords(state->path, 15, 1, state->repeat.bytes.tail);
             state->delay = command->delay;
         }

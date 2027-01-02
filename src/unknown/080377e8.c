@@ -25,7 +25,7 @@ extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern u8 *func_0808B92C(u32 index, u8 *tiles, u32 column, u32 row);
 extern u32 func_080CB9CC(u16 category);
 extern void func_080CB9B0(void *object, u32 value);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void DrawTextLine(void *context, void *tiles, const void *text,
                           u32 mode, u32 spacing);
 
@@ -47,7 +47,7 @@ void func_080377E8(u32 index, u8 *tiles, s32 x, s32 y,
 
     func_080CB9B0(buffer, (u8)graphic);
     destination = func_0808B92C(index, tiles, x, y);
-    func_0814186C(buffer, destination, 0x40);
+    CpuSet(buffer, destination, 0x40);
     destination += 0x80;
     DrawTextLine(g_state_03002810->text_state, destination,
                   text, 0, 1);

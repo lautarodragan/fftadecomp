@@ -2,8 +2,8 @@
 typedef signed short s16;
 typedef signed int s32;
 extern void WorldToScreen(s32,s32,s32,s16*,s16*);
-extern void SubmitRecord(void*,s32,s32,u32,u32,u32,u32,u32,u32,u32,u32) __asm__("SubmitRecord");
-extern void SubmitAffineRecord(void*,s32,s32,u32,u32,u32,s32,u32,s32,u32,u32,u32,u32) __asm__("SubmitAffineRecord");
+extern void DrawSprite(void*,s32,s32,u32,u32,u32,u32,u32,u32,u32,u32);
+extern void DrawScaledSprite(void*,s32,s32,u32,u32,u32,s32,u32,s32,u32,u32,u32,u32);
 extern void UpdateRecord(void*) __asm__("UpdateRecord");
 extern void ContinueRecord(void*) __asm__("ContinueRecord");
 struct RecordObject { void *object; u8 unknown_04[40]; u16 flags; s16 x, height, y; s16 screen_x, screen_y; u16 palette; s16 scale_x, scale_y; u8 unknown_3e[26]; };
@@ -21,9 +21,9 @@ void UpdateBattleRecordViews(struct RecordRoot *root)
                 if ((record->flags & 4) && record->objects[view].object != 0) {
                     WorldToScreen(record->objects[view].x, record->objects[view].height, record->objects[view].y, &record->objects[view].screen_x, &record->objects[view].screen_y);
                     if (!(record->objects[view].flags & 1))
-                        SubmitRecord(record->objects[view].object, record->objects[view].screen_x, record->objects[view].screen_y, 0, 0, 0, 0, 0, 0, 0, 0);
+                        DrawSprite(record->objects[view].object, record->objects[view].screen_x, record->objects[view].screen_y, 0, 0, 0, 0, 0, 0, 0, 0);
                     else
-                        SubmitAffineRecord(record->objects[view].object, record->objects[view].screen_x, record->objects[view].screen_y, 0, 0, 0,
+                        DrawScaledSprite(record->objects[view].object, record->objects[view].screen_x, record->objects[view].screen_y, 0, 0, 0,
                                            record->objects[view].scale_x, 0, record->objects[view].scale_y, 256, 256, record->objects[view].palette, 1);
                 }
             }

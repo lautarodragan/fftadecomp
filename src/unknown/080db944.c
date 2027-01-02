@@ -6,7 +6,7 @@ extern void *AllocateCurrentGamePool(u32 bytes);
 extern void FreeCurrentGamePool(void *allocation);
 extern u32 CollectSceneGroupObjects(u8 selector, struct ScenePositionRecord **objects, void *context);
 extern void WorldToMap(s16 x, s16 height, s16 y, u16 *, u16 *, u16 *);
-extern s32 SignedDivide(s32 numerator, s32 denominator);
+extern s32 Div(s32 numerator, s32 denominator);
 extern u32 RequestFixedPositionTransition(s32 x, s32 y);
 
 static inline void AverageProjectedSceneGroup(u8 selector, void *context,
@@ -35,9 +35,9 @@ static inline void AverageProjectedSceneGroup(u8 selector, void *context,
         sum_depth += *depth;
     }
     FreeCurrentGamePool(objects);
-    sum_x = SignedDivide(sum_x, count);
-    sum_y = SignedDivide(sum_y, count);
-    sum_depth = SignedDivide(sum_depth, count);
+    sum_x = Div(sum_x, count);
+    sum_y = Div(sum_y, count);
+    sum_depth = Div(sum_depth, count);
     *average_x = sum_x;
     *average_y = sum_y;
     *average_depth = sum_depth;

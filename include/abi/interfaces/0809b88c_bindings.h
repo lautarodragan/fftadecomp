@@ -29,7 +29,7 @@ extern void *g_RecordWorkspace_0200F738;
 typedef void (*RecordClearFunction)(void *, record_u32);
 
 /* Callees: unprototyped, so the arguments are passed as the draft casts them. */
-extern record_u32 RetailCall_08007c84();
+extern record_u32 StepPathSmoothing();
 extern void *RetailCall_08022840();
 extern record_u32 RetailCall_08022854();
 extern record_u32 RetailCall_08096f3c();
@@ -55,7 +55,7 @@ extern record_u32 RetailCall_080d37f8();
 extern record_u32 RetailCall_080d3864();
 extern record_u32 RetailCall_080d3878();
 extern record_u32 RetailCall_080d39b0();
-extern record_u32 RetailCall_08141520();
+extern record_u32 PlaySoundOnOwnPlayer();
 extern record_s32 RetailCall_081426b8();
-extern record_s32 RetailCall_081438bc();
+extern record_s32 __fixdfsi();
 #endif

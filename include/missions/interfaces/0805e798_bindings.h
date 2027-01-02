@@ -17,7 +17,7 @@ struct MissionOperationView {
 struct SaveSceneView { u8 unknown0[0x1f69]; u8 selector; };
 extern struct MissionOperationView *gMissionOperation;
 extern struct SaveSceneView gMissionSave;
-extern u8 gMissionRuntime[];
+extern u8 gBackground2[];
 extern void ResetSelectedMission(void);
 extern u32 ResolveCurrentSceneSelector(u32 selector);
 extern u32 EnumerateMissionOperations(void **output,u32 capacity,u32 slot);

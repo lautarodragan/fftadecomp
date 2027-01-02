@@ -50,8 +50,8 @@ void *func_0808A268(s32 index, u8 kind, void *first, void *second,
                     u32 x2, u32 y2, u32 width2, u32 height2,
                     u8 row_width, u8 row_height);
 void func_08035578(const u16 *source, u16 *destination, u32 count, u16 offset);
-void func_0814186C(const void *source, void *destination, u32 control);
-void func_0814188C(const void *source, void *destination);
+void CpuSet(const void *source, void *destination, u32 control);
+void LZ77UnCompVram(const void *source, void *destination);
 void func_08038B00(void);
 void func_08038B2C(void);
 
@@ -79,13 +79,13 @@ void func_08038324(void)
                     19, 18, 11, 2, 19, 18, 11, 2, 11, 2);
     func_08035578(data_0895527C, data_030009E0[2].second_plane, 30, 132);
     func_08035578(data_08955250, data_030009E0[3].second_plane, 22, 149);
-    func_0814188C(data_08951588, (void *)0x06000000);
+    LZ77UnCompVram(data_08951588, (void *)0x06000000);
     zero_second = 0;
-    func_0814186C(&zero_second, g_state_03002810->field_8C, 0x01000400);
-    func_0814188C(data_089542A0, g_state_03002810->field_8C);
+    CpuSet(&zero_second, g_state_03002810->field_8C, 0x01000400);
+    LZ77UnCompVram(data_089542A0, g_state_03002810->field_8C);
     zero_first = 0;
-    func_0814186C(&zero_first, g_state_03002810->field_88, 0x01000400);
-    func_0814188C(data_08954B4C, g_state_03002810->field_88);
+    CpuSet(&zero_first, g_state_03002810->field_88, 0x01000400);
+    LZ77UnCompVram(data_08954B4C, g_state_03002810->field_88);
     state = (SceneState *)g_state_02000000;
     if (state->flags & 1)
         func_08038B00();

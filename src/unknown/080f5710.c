@@ -5,7 +5,7 @@ typedef struct Node Node;
 typedef struct Event {u16 state,unknown2;void *record,*coordinates;unsigned unknown12[2];u16 mode,delay;} Event;
 typedef struct Work {u8 mode,direction;u16 delay;s16 x,y;void *actor,*record;Node *effect,*pending;void *coordinates;} Work;
 extern void *ResolveRecord(void *,s16 *,s16 *,s16 *);
-extern void *CopyBytes(void *,const void *,unsigned);
+extern void *memcpy(void *,const void *,unsigned);
 extern void ReadCoordinates(void *,s16 *,s16 *);
 extern void ProjectActor(void *,s16 *,s16 *,s16 *);
 extern Node *CreateEffect(const void *,unsigned,int,int,unsigned,unsigned,unsigned,unsigned);
@@ -28,8 +28,8 @@ unsigned ProcessPendingDirectionEffect(void *parent,Event *event,Work *work)
         {
             u8 modes[4],frames[4];
             s16 x,y,px,py,pz;
-            CopyBytes(modes,DirectionModes,4);
-            CopyBytes(frames,DirectionFrames,4);
+            memcpy(modes,DirectionModes,4);
+            memcpy(frames,DirectionFrames,4);
             work->delay--;
             if(work->delay!=0) break;
             ReadCoordinates(work->coordinates,&x,&y);

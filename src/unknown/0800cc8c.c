@@ -38,7 +38,7 @@ typedef struct {
 extern const Callbacks0800CC8C data_081497E8;
 extern const u16 data_08149800[3];
 extern const u16 data_08149806[3];
-extern void *func_081443FC(void *destination, const void *source, u32 size);
+extern void *memcpy(void *destination, const void *source, u32 size);
 extern void *func_0800C3CC(LineCallback callback, u16 payload_bytes,
                            u16 element_size, u16 *destination);
 extern Line0800CC8C *func_0800C614(void *object);
@@ -70,8 +70,8 @@ void *func_0800CC8C(u8 mode, u8 a, u8 b, u8 c, u16 value, u8 d,
     u8 kind;
     s32 i;
 
-    func_081443FC(payload_bytes, data_08149800, sizeof(payload_bytes));
-    func_081443FC(element_sizes, data_08149806, sizeof(element_sizes));
+    memcpy(payload_bytes, data_08149800, sizeof(payload_bytes));
+    memcpy(element_sizes, data_08149806, sizeof(element_sizes));
     bank = mode >> 7;
     kind = mode & 0x7F;
     object = func_0800C3CC(callbacks.callbacks[bank][kind],

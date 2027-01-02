@@ -26,10 +26,6 @@
 .thumb_set ProjectRecord, 0x080dbdc9
 .global RampComplete
 .thumb_set RampComplete, 0x080e0691
-.global ReadHighMask
-.thumb_set ReadHighMask, 0x080035a9
-.global ReadLowMask
-.thumb_set ReadLowMask, 0x080035d1
 .global RefreshChild
 .thumb_set RefreshChild, 0x080dadfd
 .global SetChildFlag

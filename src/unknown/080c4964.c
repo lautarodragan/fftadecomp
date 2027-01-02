@@ -4,7 +4,7 @@
 u32 ChooseBattleDirection(struct BattleChoiceContext *choice, u8 x, u8 y)
 {
     u16 minimum_distance = 256;
-    u8 direction = (s16)ReadRandomValue() % 4;
+    u8 direction = (s16)NextRandom() % 4;
     s32 index;
     for (index = 0; index < choice->count_12; index++) {
         struct ChoiceOwner *actor = choice->group_0c[index];
@@ -19,7 +19,7 @@ u32 ChooseBattleDirection(struct BattleChoiceContext *choice, u8 x, u8 y)
             distance = horizontal + vertical;
             if ((s16)distance > (s16)minimum_distance) continue;
             if ((s16)distance == (s16)minimum_distance &&
-                ((u16)ReadRandomValue() % 2)) continue;
+                ((u16)NextRandom() % 2)) continue;
             minimum_distance = distance;
             {
                 struct ChoiceUnit *selected_unit = actor->unit;

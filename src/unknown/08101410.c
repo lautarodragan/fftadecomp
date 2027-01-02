@@ -28,7 +28,7 @@ extern TaskNode *PollRequestInitial(TaskNode *);
 extern u32 ShouldSkipRequestSequence(void *);
 extern struct RequestTarget *GetRequestTarget(void *,u8);
 extern u32 RequestMotionChild(TaskNode *,struct RequestEvent *,void *);
-extern TaskNode *CreateRequestChild(u32 (*)(TaskNode *,struct RequestEvent *,void *),u32,struct RequestEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct RequestEvent *,void *),u32,struct RequestEvent *,TaskNode *);
 extern void *GetRequestActor(void *);
 extern void SetRequestActorMode(void *,u32);
 extern void RestoreRequestActorMotion(void *);
@@ -77,7 +77,7 @@ u32 AdvanceCoordinatedActorRequestSequence(TaskNode *task,struct RequestEvent *e
         child_event.definition=work->special;
         child_event.record=work->record;
         child_event.shared=&work->ready;
-        work->child=CreateRequestChild(RequestMotionChild,144,&child_event,task);
+        work->child=CreateTask(RequestMotionChild,144,&child_event,task);
         event->phase++;
         break;
     }

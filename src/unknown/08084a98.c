@@ -57,8 +57,8 @@ typedef struct {
 
 extern State08084A98 *data_03002818;
 extern Layer08084A98 data_030009E0[];
-extern s32 func_08142950(s32 value, s32 divisor);
-extern void func_08141868(const void *source, void *destination, u32 control);
+extern s32 __modsi3(s32 value, s32 divisor);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
 extern u16 GetListIndex(Menu08084A98 *menu, u32 row);
 extern void DrawTextLine(void *context, void *destination, const u8 *text, u32 mode, u32 reset);
 
@@ -87,12 +87,12 @@ void func_08084A98(s32 index, u16 row)
 
     /* Called by name: written as %, agbcc keeps &data_03002818 in a callee-saved
        register across the call, where the ROM reloads it afterwards. */
-    frame = func_08142950((u16)line, menu->unknown_17);
+    frame = __modsi3((u16)line, menu->unknown_17);
     size = width * 2;
     tile = frame * size + menu->unknown_1C;
     destination = data_03002818->slots[index].unknown_10 + tile * 32;
     zero = 0;
-    func_08141868(&zero, destination, ((u32)size << 3) | 0x01000000);
+    CpuFastSet(&zero, destination, ((u32)size << 3) | 0x01000000);
 
     selected = GetListIndex(&data_03002818->slots[index].menu, (s8)row);
     text = object->unknown_18[selected].unknown_08;

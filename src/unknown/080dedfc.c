@@ -56,7 +56,7 @@ extern void func_080E0608(InterpolationState *state, s16 start, s16 end,
                          s16 duration);
 extern void func_080E064C(InterpolationState *state);
 extern u8 func_080E0690(InterpolationState *state);
-extern s32 func_08007A4C(u8 index);
+extern s32 Sin(u8 index);
 
 u32 func_080DEDFC(void *task, Descriptor *descriptor, Payload *payload)
 {
@@ -130,7 +130,7 @@ u32 func_080DEDFC(void *task, Descriptor *descriptor, Payload *payload)
                 break;
             }
         }
-        first = ((s16)func_08007A4C(payload->interpolation.current) *
+        first = ((s16)Sin(payload->interpolation.current) *
                  payload->component_06) >> 8;
         if (payload->selector == 4)
             second = -first;

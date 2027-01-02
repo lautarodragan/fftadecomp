@@ -55,8 +55,8 @@ extern const u8 data_0894ACE0[];
 extern const u8 data_0894D69C[];
 extern const u8 data_0839BED4[];
 extern const u8 data_0839BEBC[];
-extern u16 g_control_flags_03000940;
-extern void *func_081443FC(void *destination, const void *source, u32 bytes);
+extern u16 gDisplayRegisters;
+extern void *memcpy(void *destination, const void *source, u32 bytes);
 extern void *func_080DD47C(void *);
 extern s8 func_080DBC88(void *);
 extern void *func_080E03F8(void *, const void *, u8, u8, const s16 *, void *);
@@ -68,7 +68,7 @@ extern void func_080DBDC8(void *, s16 *, s16 *);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
 extern void func_0800BE10(void *, u8);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D4704(const void *, void *);
 extern void *func_080D4724(const void *, void *, u16);
 extern void *func_080D3E9C(const void *, void *);
@@ -76,7 +76,7 @@ extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern u8 func_080D8924(void *, u8, u16, void *);
 extern void *func_080DD4A4(void *, u8);
 extern u32 func_080F7EC0(void *, Descriptor080F7F70 *, void *);
-extern void *func_08005B6C(void *callback, int size, Descriptor080F7F70 *descriptor, void *owner);
+extern void *CreateTask(void *callback, int size, Descriptor080F7F70 *descriptor, void *owner);
 extern void *func_080D4D2C(void *, u8);
 extern void *func_080D3F08(void *);
 extern void *func_080D4774(void *);
@@ -130,7 +130,7 @@ u32 func_080F7F70(void *task, Descriptor080F7F70 *descriptor,
         }
         break;
     case 0x101:
-        func_081443FC(delays, data_08149D5C, sizeof(delays));
+        memcpy(delays, data_08149D5C, sizeof(delays));
         if (!payload->ready)
             break;
         func_080DBDC8(payload->output, &payload->x, &payload->y);
@@ -140,10 +140,10 @@ u32 func_080F7F70(void *task, Descriptor080F7F70 *descriptor,
         if (payload->kind > 1)
             func_0800BE10(payload->effect_object, 1);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         payload->first_child = func_080D4704(data_0894A370, task);
         payload->second_child = func_080D4724(data_0894ACE0, task, 16);
@@ -155,7 +155,7 @@ u32 func_080F7F70(void *task, Descriptor080F7F70 *descriptor,
             child.selector = i;
             child.flag = delay;
             child.object = func_080DD4A4(payload->object, i);
-            payload->tasks[i] = func_08005B6C(func_080F7EC0, 0x20, &child, task);
+            payload->tasks[i] = CreateTask(func_080F7EC0, 0x20, &child, task);
             delay += 10;
         }
         descriptor->phase++;
@@ -165,10 +165,10 @@ u32 func_080F7F70(void *task, Descriptor080F7F70 *descriptor,
         if (payload->effect_object)
             break;
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags &= ~mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         payload->script_child = func_080D3F08(payload->script_child);
         if (payload->script_child)

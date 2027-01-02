@@ -52,11 +52,11 @@ extern void SaveWindowBackground(struct Object08011EBC *, void *);
 extern u8 IsNoticeDialog(u8);
 extern void SetWindowLabels(struct Object08011EBC *, u8, u8);
 extern void LoadWindowLabel(struct Object08011EBC *, const void *, u8);
-extern void func_08141540(u16);
+extern void PlaySound(u16);
 extern void OpenWindow(struct Object08011EBC *, u8);
 extern void LoadDialogPortrait(void);
 extern void UpdateDialogWindow(void);
-extern u8 func_080098F4(void (*)(void), u8);
+extern u8 StartVBlankJob(void (*)(void), u8);
 
 /* Target: [0x08011EBC, 0x08012014), 344 bytes, 154 instructions. */
 void OpenDialogWindow(void)
@@ -92,9 +92,9 @@ void OpenDialogWindow(void)
         LoadWindowLabel(object, data_02004EB0, 1);
     }
     if (IsNoticeDialog(gDialog->kind))
-        func_08141540(0x70);
+        PlaySound(0x70);
     OpenWindow(object, gDialog->variant);
     if (gDialog->extra != 0)
         LoadDialogPortrait();
-    gDialog->handle = func_080098F4(UpdateDialogWindow, 0);
+    gDialog->handle = StartVBlankJob(UpdateDialogWindow, 0);
 }

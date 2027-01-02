@@ -12,7 +12,5 @@
 .set data_089987C0, 0x089987c0
 .global data_089992D8
 .set data_089992D8, 0x089992d8
-.global func_0813FBB0
-.thumb_set func_0813FBB0, 0x0813fbb1
 .global func_08142250
 .thumb_set func_08142250, 0x08142251

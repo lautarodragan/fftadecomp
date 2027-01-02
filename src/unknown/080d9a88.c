@@ -23,14 +23,14 @@ typedef struct {
     void *object;
 } ObjectState;
 
-extern ObjectState *func_08005BFC(void *task);
+extern ObjectState *GetTaskData(void *task);
 extern void func_0800DB0C(void *object, u8 first, u8 second, u8 third,
                          u8 fourth, u8 fifth, u8 sixth);
 
 /* 0x080D9A88: 82 bytes. Apply configuration records to the task's object. */
 void func_080D9A88(void *task, const ObjectEntry *entries, u16 count)
 {
-    ObjectState *state = func_08005BFC(task);
+    ObjectState *state = GetTaskData(task);
     u16 i;
 
     for (i = 0; i < count; i++) {

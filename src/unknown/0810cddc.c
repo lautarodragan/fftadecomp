@@ -66,7 +66,7 @@ extern const u8 data_0894848C[];
 
 typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 extern u32 func_080EFAB0(void *task, void *descriptor, void *payload);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                            void *descriptor, void *parent);
 extern void *func_080E03F8(void *object, const void *data, u8 mode, u8 kind,
                            u32 argument, void *context);
@@ -82,7 +82,7 @@ extern void func_080D49FC(u8 first, u8 second, u16 third, s16 fourth,
 extern void *func_080D4B64(u8 group, const void *descriptor, u16 value,
                            u8 mode);
 extern void *func_080D4D2C(void *object, u8 mode);
-extern u16 func_080035A8(u8 layer);
+extern u16 GetBackgroundDisplayBit(u8 layer);
 extern void *func_080D3E9C(const void *data, void *context);
 extern void *func_080D3F08(void *scene);
 extern void *func_080D4704(const void *data, void *context);
@@ -137,7 +137,7 @@ u32 func_0810CDDC(void *context, Command0810CDDC *command, State0810CDDC *state)
         }
         func_080D49FC(0, 2, 0, 0x78, 0x40);
         state->layer = func_080D4B64(0, data_088F2D18, 0x3DF, 7);
-        g_control_flags_03000940.display |= func_080035A8(2);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
         state->scene = func_080D3E9C(data_0894D7E4, context);
         state->text = func_080D4704(data_0894CCAC, context);
         state->panel = func_080D5CC0(data_085086D4, 0, 0x78, 0x60, 0x3BF, 6,
@@ -159,7 +159,7 @@ u32 func_0810CDDC(void *context, Command0810CDDC *command, State0810CDDC *state)
         state->layer = func_080D4D2C(state->layer, 0);
         if (state->layer != 0)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         state->panel = RemoveSpriteIfFinished(state->panel);
         if (state->panel != 0)
             break;
@@ -259,7 +259,7 @@ u32 func_0810CDDC(void *context, Command0810CDDC *command, State0810CDDC *state)
         func_080D45D0(data_088EB938, 7, 0, 0, 1);
         func_080D49FC(0, 2, 0, 0x78, 0x40);
         state->layer = func_080D4B64(0, data_088F2D18, 0x3DF, 7);
-        g_control_flags_03000940.display |= func_080035A8(2);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
         state->scene = func_080D3E9C(data_0894D7E4, context);
         state->text = func_080D4704(data_0894CCAC, context);
         state->panel = func_080D5CC0(data_085086D4, 2, 0x78, 0x60, 0x3BF, 6,
@@ -279,7 +279,7 @@ u32 func_0810CDDC(void *context, Command0810CDDC *command, State0810CDDC *state)
         state->layer = func_080D4D2C(state->layer, 0);
         if (state->layer != 0)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         state->panel = RemoveSpriteIfFinished(state->panel);
         if (state->panel != 0)
             break;
@@ -288,7 +288,7 @@ u32 func_0810CDDC(void *context, Command0810CDDC *command, State0810CDDC *state)
         descriptor.argument = 0;
         descriptor.object = state->object;
         descriptor.index = 0;
-        state->task = func_08005B6C(func_080EFAB0, 0x2C, &descriptor, context);
+        state->task = CreateTask(func_080EFAB0, 0x2C, &descriptor, context);
         command->state++;
         break;
     }

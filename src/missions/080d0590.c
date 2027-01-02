@@ -64,7 +64,7 @@ typedef struct {
 
 extern MissionRecordListState gMissionRecordList __asm__("g_state_02000000");
 extern const MissionDefinitionRuleView gMissionDefinitionRules[] __asm__("g_table_0855AE4C");
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
+extern void (*gClearBytes[])(void *, u32);
 extern u8 func_080C9540(u16 bitIndex);
 extern u8 func_08036330(u8 selector);
 
@@ -116,7 +116,7 @@ u32 SelectMissionRecordsForListing(MissionRecordView **output, u32 capacity, u32
     u8 flag;
     s32 i;
 
-    g_callbacks_0836D4B8[0](output, capacity * sizeof(*output));
+    gClearBytes[0](output, capacity * sizeof(*output));
     if (gMissionRecordList.head == 0)
         return 0;
     unused = 0;

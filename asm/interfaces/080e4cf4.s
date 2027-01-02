@@ -8,8 +8,6 @@
 .thumb_set CreateDefinitionAuxiliaryTask, 0x080d3e9d
 .global CreateDefinitionEffectTask
 .thumb_set CreateDefinitionEffectTask, 0x080e03f9
-.global CreateDefinitionTask
-.thumb_set CreateDefinitionTask, 0x08005b6d
 .global FinishDefinitionSequence
 .thumb_set FinishDefinitionSequence, 0x080d38b5
 .global GetDefinitionTargetRecord
@@ -22,10 +20,6 @@
 .thumb_set PollDefinitionEffectTask, 0x080e05dd
 .global PollDefinitionTaskArray
 .thumb_set PollDefinitionTaskArray, 0x080e0571
-.global ReadDisplayHighMaskWord
-.thumb_set ReadDisplayHighMaskWord, 0x080035a9
-.global ReadDisplayLowMaskWord
-.thumb_set ReadDisplayLowMaskWord, 0x080035d1
 .global gAuxiliarySequence
 .set gAuxiliarySequence, 0x0894d69c
 .global gChildEntry

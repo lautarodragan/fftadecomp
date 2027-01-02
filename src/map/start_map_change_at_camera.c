@@ -38,7 +38,7 @@ extern u32 GetMapTileVram(void);
 extern void SetUpBackground(u8 layer, u8 format, u8 mode, s16 x, s16 y,
                           void *source, void *destination);
 extern u8 HasFrontMapLayer(void);
-extern u16 GetDisplayShadowHighBitMask(u8 layer) __asm__("func_080035A8");
+extern u16 GetBackgroundDisplayBit(u8 layer);
 
 /* The two readiness predicates also occur at 0x08020490 and 0x080204B0. */
 static inline u8 transfer_idle(void)
@@ -91,9 +91,9 @@ u8 StartMapChangeAtCamera(const u32 *table, const u32 *resources, u16 fade_frame
     request->last = last;
     request->fade_frames = fade_frames;
     request->phase = 0;
-    g_control_flags_03000940.display &= ~GetDisplayShadowHighBitMask(3);
+    gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
     if (HasFrontMapLayer()) {
-        g_control_flags_03000940.display &= ~GetDisplayShadowHighBitMask(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
     }
     UpdateMapChange();
     return 1;

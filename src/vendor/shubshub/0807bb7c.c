@@ -48,13 +48,13 @@ extern void DrawWindowBorder(u16 *, u8, u8, u16, u8, u16, u8);
 extern void FillWindow(u16 *, u8, u8, u16, u8, u16, u8);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_0808B7C0(s32 index, u16 *, u16 tile, u16 count, u16 flags);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* The 16-bit fill of 0x2C0 halfwords at 0x0600C560 (0x0807BBDA-0x0807BBE4),
  * the same text as clear_tiles in src/0807C144.c. */
 static inline void clear_tiles(u16 value)
 {
-    func_0814186C(&value, data_0600C560, 0x010002C0);
+    CpuSet(&value, data_0600C560, 0x010002C0);
 }
 
 void func_0807BB7C(int x)

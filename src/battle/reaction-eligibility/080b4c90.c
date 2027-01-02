@@ -18,7 +18,7 @@ typedef struct {
 } BattleActionSelectionGlobals;
 
 extern const BattleEffectPredicateView gBattleEffectPredicateRecords[] __asm__("data_08553E70");
-extern BattleActionSelectionGlobals gBattleActionSelectionGlobals __asm__("g_state_0200F390");
+extern BattleActionSelectionGlobals gTitleResult;
 extern u32 GetAbilityProperty(u16 index, u8 selector) __asm__("func_080CCD50");
 extern u8 UnitField27HasBit12(const void *object) __asm__("func_080C8298");
 extern u8 BattleUnitPassesTurnStateGate(const void *unit) __asm__("func_0812E470");
@@ -58,10 +58,10 @@ u8 TestBattleActionTargetEligibility(void *context, void *object, u16 identifier
         s8 i;
 
         InitializeGlobalBattleActionState(identifier, value, 0);
-        gBattleActionSelectionGlobals.selection.flags = UnitField27HasBit15(object) ? 0x80 : 0;
+        gTitleResult.selection.flags = UnitField27HasBit15(object) ? 0x80 : 0;
         found = 0;
         for (i = 0; i < 3; i++) {
-            BattleActionSelectionContext *state = &gBattleActionSelectionGlobals.selection;
+            BattleActionSelectionContext *state = &gTitleResult.selection;
 
             state->context = context;
             state->object = object;

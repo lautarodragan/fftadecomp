@@ -27,8 +27,8 @@ typedef void (*BufferInitializer080115D8)(void *, u32);
 
 extern void *gSpriteHeap;
 extern SlotState080115D8 gSpritePool;
-extern BufferInitializer080115D8 const g_callbacks_0836D4B8[];
-extern void *func_08007138(void *, u32);
+extern BufferInitializer080115D8 const gClearBytes[];
+extern void *AllocateMemory(void *, u32);
 
 void InitializeSpritesWithCount(void *allocator, u16 count)
 {
@@ -37,8 +37,8 @@ void InitializeSpritesWithCount(void *allocator, u16 count)
     gSpriteHeap = allocator;
     state = &gSpritePool;
     state->count = count;
-    state->slots = func_08007138(allocator, state->count * sizeof(Slot080115D8));
-    g_callbacks_0836D4B8[0](state->slots, state->count * sizeof(Slot080115D8));
+    state->slots = AllocateMemory(allocator, state->count * sizeof(Slot080115D8));
+    gClearBytes[0](state->slots, state->count * sizeof(Slot080115D8));
     state->unknown_04 = 0;
     state->unknown_08 = 0;
     state->unknown_0c = 0;

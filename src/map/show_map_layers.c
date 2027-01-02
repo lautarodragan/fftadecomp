@@ -41,12 +41,12 @@ typedef struct { Layer *v[4]; } Layers;
 extern const Layers data_08149924;
 extern const u16 data_0836DA94[];
 extern const u16 data_0836DA9C[];
-extern void *func_081443FC(void *destination, const void *source, u32 bytes);
-extern void func_080034B8(u16 control, u8 layer);
-extern void func_08003508(s16 offset, u8 layer);
-extern void func_08003558(s16 offset, u8 layer);
-extern u32 func_08003A74(u32 packed);
-extern u32 func_08003A80(u32 packed);
+extern void *memcpy(void *destination, const void *source, u32 bytes);
+extern void SetBackgroundControl(u16 control, u8 layer);
+extern void SetBackgroundScrollX(s16 offset, u8 layer);
+extern void SetBackgroundScrollY(s16 offset, u8 layer);
+extern u32 GetMapBaseBits(u32 packed);
+extern u32 GetTileBaseBits(u32 packed);
 
 static inline void place(u8 layer, u8 index, u8 offset, s16 x, s16 y, u32 a, u32 b)
 {
@@ -55,20 +55,20 @@ static inline void place(u8 layer, u8 index, u8 offset, s16 x, s16 y, u32 a, u32
     Layers layers;
     Layer *l;
 
-    func_081443FC(sizes, data_08149914, sizeof(sizes));
-    func_081443FC(modes, data_0814991C, sizeof(modes));
+    memcpy(sizes, data_08149914, sizeof(sizes));
+    memcpy(modes, data_0814991C, sizeof(modes));
     layers = data_08149924;
     {
-    u32 p = func_08003A74(b);
-    u32 q = func_08003A80(a);
+    u32 p = GetMapBaseBits(b);
+    u32 q = GetTileBaseBits(a);
     u32 c = sizes[index];
     c |= p;
     c |= q;
     c |= modes[offset];
-    func_080034B8(c, layer);
+    SetBackgroundControl(c, layer);
     }
-    func_08003508(x, layer);
-    func_08003558(y, layer);
+    SetBackgroundScrollX(x, layer);
+    SetBackgroundScrollY(y, layer);
     l = layers.v[layer];
     l->tile_x = data_0836DA94[index] >> 3;
     l->tile_y = data_0836DA9C[index] >> 3;

@@ -50,7 +50,7 @@ typedef struct {
     s16 line_scale_x[160];
 } AffineWave;
 
-void func_08141864(const struct BgAffineSrc *src, struct BgAffineDst *dst, s32 count);
+void BgAffineSet(const struct BgAffineSrc *src, struct BgAffineDst *dst, s32 count);
 
 /* Each row holds BGxPA through BGxY in the order consumed by HBlank DMA. */
 void func_0800D3BC(void *state, u16 *destination)
@@ -84,7 +84,7 @@ void func_0800D3BC(void *state, u16 *destination)
     wave->src.texX = x;
     wave->src.texY = y;
     wave->src.scrY = wave->screen_y;
-    func_08141864(&wave->src, &base, 1);
+    BgAffineSet(&wave->src, &base, 1);
     src.texX = x;
     src.texY = y;
     src.scrX = wave->line_screen_x;
@@ -113,7 +113,7 @@ void func_0800D3BC(void *state, u16 *destination)
             out->y_high = dy >> 16;
         } else {
             src.sx = wave->line_scale_x[i];
-            func_08141864(&src, &row, 1);
+            BgAffineSet(&src, &row, 1);
             dy = wave->line_offset_y[i] + wave->offset_y + i;
             dy *= 256;
             row.dy += dy;

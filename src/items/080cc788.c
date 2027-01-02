@@ -11,7 +11,7 @@ void RefreshConstrainedMissionItemChoices(void)
         u16 *destination = (u16 *)(choice_byte_offset + (u32)choices);
         u16 item_id;
         do {
-            item_id = MissionItemSignedRemainder((s16)NextRandom15(), 376);
+            item_id = __modsi3((s16)NextRandom(), 376);
         } while (!definitions[item_id].enabled);
         *destination = item_id;
         slot = next_slot;

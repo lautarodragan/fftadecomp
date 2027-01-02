@@ -74,7 +74,7 @@ u32 BattleRuntimeCallback_000AA894(MotionAction *action, MotionActor *unit,
         action->effect_parameter = 3;
         AdmitProjectedEffect(effect_owner,action->effect_x,action->effect_height,
                              action->effect_y,action->effect_kind,3);
-        PlayActionSound(145);
+        PlaySoundOnOwnPlayer(145);
         action->delay = 1;
         action->state = 2;
         break;
@@ -102,7 +102,7 @@ u32 BattleRuntimeCallback_000AA894(MotionAction *action, MotionActor *unit,
         if (query == 0) {
             if (action->special_mode == 0) {
                 EmitCoordinateEffect(0,(s16)unit->x,(s16)unit->height,(s16)unit->y,21);
-                PlayActionCue(2,141);
+                PlaySoundOn(2,141);
             } else {
                 SelectActionFrame(action->animation_frames[action->frame_index]);
                 SetActionAnimation(unit,5,unit->direction,0);
@@ -116,11 +116,11 @@ u32 BattleRuntimeCallback_000AA894(MotionAction *action, MotionActor *unit,
                 /* Each modulo return dies at this actual coordinate store;
                  * there is no shared random-offset variable across the calls. */
                 action->effect_x = (u16)(unit->x - action->step_x *
-                    SignedRemainder((s16)ActionRandom(),17));
-                action->effect_height = (u16)(SignedRemainder((s16)ActionRandom(),17)
+                    __modsi3((s16)NextRandom(),17));
+                action->effect_height = (u16)(__modsi3((s16)NextRandom(),17)
                     + 8 + unit->height);
                 action->effect_y = (u16)(unit->y - action->step_y *
-                    SignedRemainder((s16)ActionRandom(),17));
+                    __modsi3((s16)NextRandom(),17));
                 action->effect_kind = 1;
                 action->effect_parameter = 0;
                 AdmitProjectedEffect(effect_owner,action->effect_x,action->effect_height,

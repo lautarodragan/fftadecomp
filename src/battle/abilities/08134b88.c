@@ -43,7 +43,7 @@ struct TargetRow { struct UnitNode *node; u8 unknown4[8]; u16 flags; u8 unknown1
 struct Candidate { u8 priority, rule_index; u16 unknown2; struct TargetRow *row; Unit *actor; u16 amount, unknown14; };
 struct EffectState { Unit *actor, *target; u8 unknown8[30]; u16 flags; u8 unknown40[8]; const u8 *effect; };
 extern struct EffectState gEffectState;
-extern void (*const ClearRuleCandidate)(void *,u32);
+extern void (*const gClearBytes)(void *,u32);
 extern u32 CountActions(void *);
 extern struct Action *GetAction(void *,u32);
 extern struct Action *GetActionHeader(struct Action *);
@@ -132,7 +132,7 @@ u8 JudgeAction(void *actions, u8 ask_only, u8 force_ability33)
     int applicable;
     int sum;
 
-    ClearRuleCandidate(&best, 16);
+    gClearBytes(&best, 16);
     action_count = (u8)CountActions(actions);
     amount = 0;
     {

@@ -68,13 +68,13 @@ void WriteDirectionStep(s8 direction,s8 *x,s8 *y) __asm__("RetailCall_0809d66c")
 void SetActionAnimation(MotionActor *actor,u16 action,s8 direction,u16 item) __asm__("RetailCall_0809836c");
 s32 AdvanceMotionXY(MotionAction *action,s32 step) __asm__("RetailCall_080a9e6c");
 void AdmitProjectedEffect(void *owner,s16 x,s16 height,s16 y,u8 kind,u8 parameter) __asm__("RetailCall_080e2c00");
-void PlayActionSound(u32 sound) __asm__("RetailCall_08141520");
+void PlaySoundOnOwnPlayer(u32 sound);
 void EmitCoordinateEffect(u32 kind,s16 x,s16 height,s16 y,u32 effect) __asm__("RetailCall_080a92e4");
-void PlayActionCue(u32 first,u32 second) __asm__("RetailCall_08141570");
+void PlaySoundOn(u32 first,u32 second);
 void SelectActionFrame(u16 frame) __asm__("RetailCall_080a7ec4");
 void SetActorDisplayFlags(MotionActor *actor,u32 clear,u32 set) __asm__("RetailCall_0809a570");
 void CompareActorDirections(s32 first,s32 second,s8 *first_output,s8 *second_output) __asm__("RetailCall_080a8390");
-u32 ActionRandom(void) __asm__("RetailCall_08002804");
-s32 SignedRemainder(s32 value,s32 divisor) __asm__("RetailCall_08142950");
+u32 NextRandom(void);
+s32 __modsi3(s32 value,s32 divisor);
 s32 QueryActionFrame(MotionActor *actor) __asm__("RetailCall_08099c34");
 u32 ActionAnimationFinished(MotionActor *actor) __asm__("RetailCall_08099c64");

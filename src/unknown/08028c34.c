@@ -1,5 +1,5 @@
 #include "ffta/unsigned_types.h"
-extern u8 DisplayShadow[];
+extern u8 gDisplayRegisters[];
 extern void Call_0802A2C0(u32,u32,u32,u32);
 extern void Call_0802A370(u32,u32,u32,u32);
 
@@ -7,7 +7,7 @@ void IsolatedCore57_00028C34(void)
 {
  u8 *shadow;
  volatile u8 *field;
- shadow=DisplayShadow;
+ shadow=gDisplayRegisters;
  field=shadow+67;
  (void)*field;
  *field=19;

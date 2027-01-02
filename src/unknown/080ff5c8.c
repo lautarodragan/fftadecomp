@@ -23,7 +23,7 @@ extern u32 IsDelayedQueueBusy(void);
 extern u32 CountDelayedTargets(void *,u8);
 extern void *GetDelayedTarget(void *,u8);
 extern u32 DelayedVariantChild(TaskNode *,struct DelayedEvent *,void *);
-extern TaskNode *CreateDelayedChild(u32 (*)(TaskNode *,struct DelayedEvent *,void *),u32,struct DelayedEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct DelayedEvent *,void *),u32,struct DelayedEvent *,TaskNode *);
 extern TaskNode *CreateDelayedSecondary(void *,const void *,u32,u32,u32,TaskNode *,u32);
 extern TaskNode *PollDelayedChild(TaskNode *);
 extern u32 IsDelayedActorFinished(void *);
@@ -94,7 +94,7 @@ u32 AdvanceVariantDelayedTargetChild(TaskNode *task,struct DelayedEvent *event,s
         target=GetDelayedTarget(work->record,0);
         child_event.definition=work->index;
         child_event.record=target;
-        work->child=CreateDelayedChild(DelayedVariantChild,64,&child_event,task);
+        work->child=CreateTask(DelayedVariantChild,64,&child_event,task);
         work->secondary=CreateDelayedSecondary(target,DelayedSecondaryResource,12,184,4,task,184);
         event->phase++;
         break;

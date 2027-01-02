@@ -12,7 +12,7 @@ void UpdateCurrentUnitAbilityCategory(u8 slot, u8 *state)
         ResetAbilitySelectionDisplay();
         BeginAbilityWindowOperation(3, 5);
         gAbilitySelection->category = 1;
-        AttachAbilityChoiceCallback(&gAbilityChoiceTasks, 7, StepAbilityCategoryChoices);
+        SetRoutine(&gAbilityChoiceTasks, 7, StepAbilityCategoryChoices);
         *state = 16;
         break;
     case 16:

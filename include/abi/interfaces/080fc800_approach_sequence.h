@@ -56,7 +56,7 @@ extern void SetSpriteFlipX(void *, u32);
 extern void InitializeDefinitionRamp(DefinitionRamp *, s32, s32, u32);
 extern void *CreateTargetSequence(void *, const void *, u32, u32, u32, TaskNode *, u32);
 extern TaskNode *CreateSecondarySequence(const void *, u32, u32, u32, TaskNode *);
-extern void CopyBytes(void *, const void *, u32);
+extern void memcpy(void *, const void *, u32);
 extern void AdvanceDefinitionRamp(DefinitionRamp *);
 extern void SetResourceCoordinates(void *, s32, s32, u32);
 extern void HideSpriteWhenFinished(void *);

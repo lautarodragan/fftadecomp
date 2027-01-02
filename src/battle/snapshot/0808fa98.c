@@ -105,11 +105,11 @@ extern u8 GetCellHeight(u8 x, u8 y);
 extern void func_08096F3C(s16 x, s16 y, s16 z);
 extern u32 func_08096F7C(void);
 extern void func_0809209C(void *context);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern void func_080920BC(void *context);
-extern void func_08000D90(u32 channel);
+extern void StopHBlankDma(u32 channel);
 extern void func_08092210(void);
-extern void func_08001F34(const void *graphic, s32 x, s32 y, u32 a4,
+extern void DrawSprite(const void *graphic, s32 x, s32 y, u32 a4,
                           u32 a5, u32 a6, u32 a7, u32 a8, u32 a9,
                           u32 a10, u32 a11);
 
@@ -199,7 +199,7 @@ u8 func_0808FA98(void *object, u16 first, u16 second)
         state->visible = 1;
         state->x = 0xF0;
         state->y = 0x60;
-        func_08141520(0x98);
+        PlaySoundOnOwnPlayer(0x98);
         state->phase.current = 2;
         break;
     case 2:
@@ -292,7 +292,7 @@ u8 func_0808FA98(void *object, u16 first, u16 second)
         InitOrder(state->order, 32);
         state->count = 0;
         state->flags |= 1;
-        func_08141520(0x9A);
+        PlaySoundOnOwnPlayer(0x9A);
         state->leaving = 1;
         state->phase.current = 5;
         PushState(&state->phase);
@@ -300,7 +300,7 @@ u8 func_0808FA98(void *object, u16 first, u16 second)
         break;
     case 5:
         func_080920BC(state->context);
-        func_08000D90(3);
+        StopHBlankDma(3);
         state->phase.current = 6;
         break;
     case 6:
@@ -316,13 +316,13 @@ u8 func_0808FA98(void *object, u16 first, u16 second)
             state->trails[i].timer--;
     }
     if (state->visible)
-        func_08001F34(state->window, state->x, state->y, 0, 0, 0, 0, 0, 0, 0,
+        DrawSprite(state->window, state->x, state->y, 0, 0, 0, 0, 0, 0, 0,
                       6);
     state->blink ^= 1;
     if (state->blink) {
         for (j = 0; j < 32; j++) {
             if (state->trails[j].timer)
-                func_08001F34(state->window, state->trails[j].x,
+                DrawSprite(state->window, state->trails[j].x,
                               state->trails[j].y, 0, 0, 0, 0, 0, 0, 0, 6);
         }
     }

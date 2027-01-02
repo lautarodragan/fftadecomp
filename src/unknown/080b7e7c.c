@@ -1,13 +1,13 @@
 typedef unsigned int u32;
 typedef void (*MemoryRoutine)(void *destination, u32 byte_count);
-extern MemoryRoutine const gClearBytesRoutine;
+extern MemoryRoutine const gClearBytes;
 extern void CallMemoryRoutine(void *destination, u32 byte_count, MemoryRoutine routine);
 extern void ReleaseGlobalPoolAllocation(void *allocation);
 
 
 void ClearAndReleaseBattleRecord(void *record)
 {
-    MemoryRoutine const *routine_cell = &gClearBytesRoutine;
+    MemoryRoutine const *routine_cell = &gClearBytes;
     CallMemoryRoutine(record, 4448, *routine_cell);
     ReleaseGlobalPoolAllocation(record);
 }

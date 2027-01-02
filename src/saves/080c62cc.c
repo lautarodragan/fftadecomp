@@ -4,10 +4,10 @@ struct State {u32 values[24];u8 mode;u8 unknown;u8 count;u8 gap[3];u16 saved_dis
 struct PolicyState {u8 unknown;u8 flags;u8 active;u8 pending;u16 width;u16 height;u8 rest[64];u16 initialized;u8 tail[70];};
 struct DisplayShadow {u16 control;u8 gap[72];volatile u8 mode;};
 extern struct PolicyState gPolicyState;
-extern struct DisplayShadow gDisplay;
-extern u8 gPaletteShadow[];
-extern void (*gClearRoutine)(void *,u32);
-extern void (*gCopyRoutine)(void *,const void *,u32);
+extern struct DisplayShadow gDisplayRegisters;
+extern u8 gSpritePalette[];
+extern void (*gClearBytes)(void *,u32);
+extern void (*gCopyBytes)(void *,const void *,u32);
 extern const void *ReadPalette(u8);
 extern u8 ReadSaveByte(u16);
 
@@ -29,7 +29,7 @@ static inline void RequestPolicyMode(u16 value)
             policy->pending = mode;
         }
     } else {
-        gClearRoutine(policy,144);
+        gClearBytes(policy,144);
         policy->active = mode;
         policy->width = 216;
         policy->height = 152;
@@ -42,7 +42,7 @@ void InitializeSaveGatedSelectionState(struct State *state,const u32 *values,int
     const u32 *source;
     int remaining;
     u8 display_mode;
-    gClearRoutine(state,180);
+    gClearBytes(state,180);
     state->count = count;
     if (count > 0) {
         source = values;
@@ -74,11 +74,11 @@ void InitializeSaveGatedSelectionState(struct State *state,const u32 *values,int
     state->state = 7;
     PushCurrentState(state);
     state->state = 14;
-    gCopyRoutine(gPaletteShadow,ReadPalette(0),32);
+    gCopyBytes(gSpritePalette,ReadPalette(0),32);
     RequestPolicyMode(1);
-    state->saved_display_control = gDisplay.control;
-    state->saved_display_mode = gDisplay.mode;
-    gDisplay.control |= 0x1000;
-    display_mode = gDisplay.mode & 0xef;
-    gDisplay.mode = display_mode;
+    state->saved_display_control = gDisplayRegisters.control;
+    state->saved_display_mode = gDisplayRegisters.mode;
+    gDisplayRegisters.control |= 0x1000;
+    display_mode = gDisplayRegisters.mode & 0xef;
+    gDisplayRegisters.mode = display_mode;
 }

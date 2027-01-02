@@ -2,7 +2,7 @@
 
 /* Complete [0x08054E14, 0x08055C38): 3620 bytes, 910 instructions,
  * including the 256-entry jump table at 0x08054E38 and the literal pools.
- * A task callback (registered through func_08006ADC at 0x08054CCC) that runs
+ * A task callback (registered through SetRoutine at 0x08054CCC) that runs
  * the unit list menu: pick a unit, quote its cost (GetBailPrice), confirm,
  * pay from the money word at 0x02001F64 and apply ReleaseFromPrison.  The case
  * bodies reach the shared `*state = r0` store (0x08055C0E) and the exit
@@ -111,17 +111,17 @@ typedef struct {
 } Graphics;
 
 extern MenuContext *data_0200F428;
-extern Input data_03000000;
-extern u8 data_030008B0[];
-extern Graphics data_03000990;
+extern Input gKeys;
+extern u8 gBackground2[];
+extern Graphics gBackground3;
 extern void *data_030027F4;
 extern GameState g_state_02000000;
-extern u8 g_state_0200F390;
+extern u8 gTitleResult;
 /* include/control_flags.h declares this block as a structure with volatile
  * register members.  Here only its address is used, for the two 0x50-byte
- * copies through func_081443FC (0x08055AE0, 0x08055BCE); the merged 0806094C,
+ * copies through memcpy (0x08055AE0, 0x08055BCE); the merged 0806094C,
  * 08070414, 080651FC and 080312A8 declare it this way for the same copies. */
-extern u8 g_control_flags_03000940[];
+extern u8 gDisplayRegisters[];
 
 extern void func_08029D20(void *control, u8 mode);
 extern u8 func_08029D2C(void *control);
@@ -147,7 +147,7 @@ extern void func_0802B2E8(void *tilemap, u8 x, u8 y, u8 width, u8 height);
 extern void func_08055EC0(u8 *state);
 extern void func_0805872C(Controls *controls, u8 value);
 extern u8 func_0805871C(List *list, u8 value);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 extern void func_080573E8(void);
 extern void func_08057500(u8 selected);
 extern void func_08057454(u8 selected, u8 x, u8 y);
@@ -159,10 +159,10 @@ extern u32 GetBailPrice(Unit *unit);
 extern void ReleaseFromPrison(Unit *unit);
 extern s8 GetDialogChoice(void);
 extern void func_08029F18(u32 offset, void *window, u16 *buffer, u16 x, u16 y);
-extern void *func_081443FC(void *destination, const void *source, u32 size);
+extern void *memcpy(void *destination, const void *source, u32 size);
 extern void *func_08022840(u32 size);
 extern void func_08022854(void *allocation);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_08022E90(u16 duration, u8 mode);
 
 /* The cursor's row is read through the cursor's address, beside its setter
@@ -204,7 +204,7 @@ void UpdateBailScreen(u8 index, u8 *state)
         break;
     case 2:
         if (func_0802B548(data_0200F428->message) == 5
-            && (data_03000000.pressed & 1))
+            && (gKeys.pressed & 1))
             *state = 255;
         break;
     case 20:
@@ -222,24 +222,24 @@ void UpdateBailScreen(u8 index, u8 *state)
             data_0200F428->actions[0].argument = &data_0200F428->update;
             data_0200F428->update.destination = state;
             data_0200F428->update.value = 40;
-            func_0802B460(data_030008B0, 0x1A, 2);
+            func_0802B460(gBackground2, 0x1A, 2);
             *state = 160;
             data_0200F428->next = 22;
         }
         break;
     case 22:
-        if (data_03000000.pressed & 1) {
+        if (gKeys.pressed & 1) {
             func_08055EC0(state);
-        } else if (data_03000000.pressed & 0x100) {
+        } else if (gKeys.pressed & 0x100) {
             *state = 220;
             data_0200F428->next = 22;
-        } else if ((data_03000000.held & 0x200)
-                   && (data_03000000.repeated & 0x40)) {
+        } else if ((gKeys.held & 0x200)
+                   && (gKeys.repeated & 0x40)) {
             moved = 0;
             if (data_0200F428->window.list.position == 0) {
                 if (CURSOR_ROW(&data_0200F428->window.cursor) != 0) {
                     func_0805872C(&data_0200F428->window.cursor, 0);
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                     moved = 1;
                 }
             } else {
@@ -251,7 +251,7 @@ void UpdateBailScreen(u8 index, u8 *state)
                     data_0200F428->window.list.position -= 3;
                 func_08055C38(data_0200F428->window.list.position,
                               CURSOR_ROW(&data_0200F428->window.cursor));
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 moved = 1;
             }
             /* 0x080554A6: the row is loaded before the list address is
@@ -264,21 +264,21 @@ void UpdateBailScreen(u8 index, u8 *state)
                 func_08057500(selected);
                 data_0200F428->selected = selected;
             }
-        } else if ((data_03000000.held & 0x200)
-                   && (data_03000000.repeated & 0x80)) {
+        } else if ((gKeys.held & 0x200)
+                   && (gKeys.repeated & 0x80)) {
             moved = 0;
             if (data_0200F428->count <= 3
                 && CURSOR_ROW(&data_0200F428->window.cursor)
                        != data_0200F428->count - 1) {
                 func_0805872C(&data_0200F428->window.cursor,
                               data_0200F428->count - 1);
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 moved = 1;
             } else if (data_0200F428->window.list.position
                        == data_0200F428->count - 3) {
                 if (CURSOR_ROW(&data_0200F428->window.cursor) != 2) {
                     func_0805872C(&data_0200F428->window.cursor, 2);
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                     moved = 1;
                 }
             } else if (data_0200F428->count > 3) {
@@ -291,7 +291,7 @@ void UpdateBailScreen(u8 index, u8 *state)
                     data_0200F428->window.list.position += 3;
                 func_08055C38(data_0200F428->window.list.position,
                               CURSOR_ROW(&data_0200F428->window.cursor));
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 moved = 1;
             }
             if (moved) {
@@ -327,7 +327,7 @@ void UpdateBailScreen(u8 index, u8 *state)
             *state = 255;
         break;
     case 255:
-        func_08006ADC(&data_0200F428->tasks, 0, (u32)UpdatePrisonMenu);
+        SetRoutine(&data_0200F428->tasks, 0, (u32)UpdatePrisonMenu);
         data_0200F428->task_state = 20;
         break;
     case 100:
@@ -337,7 +337,7 @@ void UpdateBailScreen(u8 index, u8 *state)
     case 101:
         func_0802B53C(data_0200F428->message, 1);
         func_0802B554(data_0200F428->message, 0x5E);
-        func_0802B2E8(data_030008B0, 0x1A, 2, 3, 2);
+        func_0802B2E8(gBackground2, 0x1A, 2, 3, 2);
         data_0200F428->cost = GetBailPrice(
             &g_state_02000000.units[data_0200F428->entries[data_0200F428->selected]]);
         SELECTION->cost = data_0200F428->cost;
@@ -354,7 +354,7 @@ void UpdateBailScreen(u8 index, u8 *state)
                 break;
             }
             g_state_02000000.money -= data_0200F428->cost;
-            func_08029F18(0, data_030008B0, 0, 0x14, 0x11);
+            func_08029F18(0, gBackground2, 0, 0x14, 0x11);
             func_08029CD8(data_0200F428->control, 0x18, 1);
             ReleaseFromPrison(
                 &g_state_02000000.units[data_0200F428->entries[data_0200F428->selected]]);
@@ -381,7 +381,7 @@ void UpdateBailScreen(u8 index, u8 *state)
         break;
     case 105:
         if (func_0802B548(data_0200F428->message) == 5
-            && (data_03000000.pressed & 1)) {
+            && (gKeys.pressed & 1)) {
             if (data_0200F428->count == 0) {
                 *state = 1;
             } else {
@@ -397,7 +397,7 @@ void UpdateBailScreen(u8 index, u8 *state)
     case 121:
         func_0802B53C(data_0200F428->message, 1);
         func_0802B554(data_0200F428->message, 0x5D);
-        func_0802B2E8(data_030008B0, 0x1A, 2, 3, 2);
+        func_0802B2E8(gBackground2, 0x1A, 2, 3, 2);
         *state = 122;
         break;
     case 122:
@@ -441,29 +441,29 @@ void UpdateBailScreen(u8 index, u8 *state)
             *state = data_0200F428->next;
         break;
     case 220:
-        func_081443FC(data_0200F428->control_flags, g_control_flags_03000940, 0x50);
+        memcpy(data_0200F428->control_flags, gDisplayRegisters, 0x50);
         data_030027F4 =
             &g_state_02000000.units[data_0200F428->entries[data_0200F428->selected]];
         data_0200F428->backup_first = func_08022840(0x6C00);
         data_0200F428->backup_second = func_08022840(0x1000);
-        func_0814186C(data_03000990.first, data_0200F428->backup_first, 0x3600);
-        func_0814186C(data_03000990.second, data_0200F428->backup_second, 0x800);
+        CpuSet(gBackground3.first, data_0200F428->backup_first, 0x3600);
+        CpuSet(gBackground3.second, data_0200F428->backup_second, 0x800);
         func_08022E90(4, 16);
-        g_state_0200F390 = 0x1B;
+        gTitleResult = 0x1B;
         *state = 221;
         break;
     case 221:
-        if (g_state_0200F390 == 0x20) {
-            func_0814186C(data_0200F428->backup_first, data_03000990.first, 0x3600);
-            func_0814186C(data_0200F428->backup_second, data_03000990.second, 0x800);
+        if (gTitleResult == 0x20) {
+            CpuSet(data_0200F428->backup_first, gBackground3.first, 0x3600);
+            CpuSet(data_0200F428->backup_second, gBackground3.second, 0x800);
             func_08022854(data_0200F428->backup_first);
             func_08022854(data_0200F428->backup_second);
-            func_081443FC(g_control_flags_03000940, data_0200F428->control_flags, 0x50);
+            memcpy(gDisplayRegisters, data_0200F428->control_flags, 0x50);
             *state = 222;
         }
         break;
     case 222:
-        if (g_state_0200F390 == 0)
+        if (gTitleResult == 0)
             *state = data_0200F428->next;
         break;
     }

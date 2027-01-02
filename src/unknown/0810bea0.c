@@ -86,7 +86,7 @@ extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *)
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080DD4A4(void *, u8);
 extern void *func_080DD4C4(void *);
-extern void *func_08005B6C(u32 (*)(), u32, void *, void *);
+extern void *CreateTask(u32 (*)(), u32, void *, void *);
 extern void func_080DE3BC(void *, u8);
 extern void func_080DBA50(void *);
 extern void *func_080DE4F4(void *, u8, u8 *, const void *, u16, u16, void *);
@@ -163,7 +163,7 @@ u32 func_0810BEA0(void *task, Descriptor *descriptor, Payload *payload)
             child.status = &payload->status[i];
             child.index = i;
             child.delay = delays[i];
-            payload->children[i] = func_08005B6C(func_0810BB70, 0xcc, &child,
+            payload->children[i] = CreateTask(func_0810BB70, 0xcc, &child,
                 task);
             payload->countdown = 10;
         }

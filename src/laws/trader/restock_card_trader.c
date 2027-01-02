@@ -16,13 +16,13 @@ extern u8 gEwram[] __asm__("g_state_02000000");
 #define TRADER ((TraderState *)(gEwram + 0x1F6A))
 
 extern u8 gCardTraderPool[][58];
-extern u32 NextRandom15(void) __asm__("func_08002804");
+extern u32 NextRandom(void);
 
 /* Draws from columns [base, base + range) of the row until there is a card. */
 #define DRAW_CARD(place, range, base)                                   \
     do {                                                                \
         *(place) = gCardTraderPool[TRADER->law_set]                     \
-            [(s16)((s16)NextRandom15() % (range)) + (base)];            \
+            [(s16)((s16)NextRandom() % (range)) + (base)];            \
     } while (*(place) == 0)
 
 /* 10 to 20 new cards: 65 % common, 25 % and 5 % rarer, and 5 % the rarest. */
@@ -33,10 +33,10 @@ void RestockCardTrader(void)
     u8 roll;
     const Law *law;
 
-    count = (s16)NextRandom15() % 11 + 10;
+    count = (s16)NextRandom() % 11 + 10;
     for (i = 0; i < 20; i++) {
         if (i < count) {
-            roll = (s16)NextRandom15() % 100;
+            roll = (s16)NextRandom() % 100;
             if (roll <= 64)
                 DRAW_CARD(&TRADER->stock[i], 20, 0);
             else if (roll <= 89)
@@ -51,7 +51,7 @@ void RestockCardTrader(void)
             if (TRADER->stock[i] <= LAW_LAST) {
                 if ((law->card_sources & (LAW_CARD_EXISTS | ANTILAW_CARD_EXISTS))
                         == (LAW_CARD_EXISTS | ANTILAW_CARD_EXISTS)) {
-                    if ((s16)((s16)NextRandom15() % 2) == 1)
+                    if ((s16)((s16)NextRandom() % 2) == 1)
                         TRADER->stock[i] += ANTILAW_OF_LAW;
                 } else if (!(law->card_sources & LAW_CARD_EXISTS)) {
                     TRADER->stock[i] += ANTILAW_OF_LAW;

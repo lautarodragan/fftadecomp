@@ -6,8 +6,6 @@
 .thumb_set CollectCategory, 0x080ccfb9
 .global CollectPrimary
 .thumb_set CollectPrimary, 0x080c8ebd
-.global CopySnapshot
-.thumb_set CopySnapshot, 0x081443fd
 .global gAbilityBanks
 .set gAbilityBanks, 0x0851ba84
 .global gContext

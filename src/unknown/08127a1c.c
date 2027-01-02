@@ -20,17 +20,17 @@ u32 ProcessSceneActorHeightTransition(TaskNode *unused_task,
         if (state->mode == 0) {
             distance = end_height - start_height;
             if (start_height > end_height) distance = start_height - end_height;
-            duration = DivideSignedWord((u16)SquareRootWord((u32)distance * distance),state->duration);
+            duration = DivideSignedWord((u16)Sqrt((u32)distance * distance),state->duration);
         } else {
             duration = state->duration;
         }
-        InitializeSceneStep(&state->x_step,start_height,0,(s16)end_height,(s16)duration);
+        InitializeLine16(&state->x_step,start_height,0,(s16)end_height,(s16)duration);
         event->phase = 0x101;
         break;
     case 0x101:
-        AdvanceSceneStep(&state->x_step);
+        StepLine16(&state->x_step);
         state->actor->height = state->x_step.current;
-        if (IsSceneStepComplete(&state->x_step) != 0) {
+        if (IsLineDone16(&state->x_step) != 0) {
             state->owner->complete = 1;
             event->phase = 3;
         }

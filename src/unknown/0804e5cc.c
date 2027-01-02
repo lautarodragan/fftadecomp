@@ -45,8 +45,8 @@ typedef struct {
 
 extern MenuData *data_0201F548;
 extern ChoiceState gTextContext;
-extern void *func_08005B28(u32 size);
-extern void func_08005B40(void *allocation);
+extern void *AllocateTaskMemory(u32 size);
+extern void FreeTaskMemory(void *allocation);
 extern void func_08050E94(MenuState *state);
 extern u16 UpdateDialog(void);
 extern u8 func_0804F3B4(MenuState *state);
@@ -58,7 +58,7 @@ u32 func_0804E5CC(void *context, MenuEvent *event, MenuState *state)
     switch (event->code) {
     case 1:
         if (state->window) {
-            func_08005B40(state->window);
+            FreeTaskMemory(state->window);
             state->window = 0;
         }
         break;
@@ -77,7 +77,7 @@ u32 func_0804E5CC(void *context, MenuEvent *event, MenuState *state)
         }
         break;
     case 0x100:
-        state->window = func_08005B28(0x794);
+        state->window = AllocateTaskMemory(0x794);
         func_08050E94(state);
         event->code = 0x103;
         break;
@@ -103,7 +103,7 @@ u32 func_0804E5CC(void *context, MenuEvent *event, MenuState *state)
             event->code = 0x103;
         break;
     case 0x102:
-        func_08005B40(state->window);
+        FreeTaskMemory(state->window);
         state->window = 0;
         state->selection = -2;
         event->code = 0x105;

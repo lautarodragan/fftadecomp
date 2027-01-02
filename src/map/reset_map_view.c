@@ -52,7 +52,7 @@ typedef struct {
 typedef void (*ClearBuffer0801A060)(void *destination, u32 size);
 
 extern MapState0801A060 gMapView;
-extern ClearBuffer0801A060 const g_callbacks_0836D4B8[];
+extern ClearBuffer0801A060 const gClearBytes[];
 extern SelectionState0801A060 gMapGrid;
 extern u8 data_02009198;
 extern void SetUpMapLayers(void);
@@ -67,7 +67,7 @@ void ResetMapView(void)
     u16 value_20 = state->value_20;
     u16 value_22 = state->value_22;
 
-    g_callbacks_0836D4B8[0](state, sizeof(*state));
+    gClearBytes[0](state, sizeof(*state));
     state->value_24 = value_24;
     state->value_26 = value_26;
     state->value_20 = value_20;

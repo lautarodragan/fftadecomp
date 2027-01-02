@@ -36,6 +36,14 @@ exactly one part.
 
 Part 0 is done: laws, `0802D700`-`08030200`.
 
+Part 12 is done except for 23 functions: nine small ones that run from RAM and set
+fields of a map object (`08A396F8`-`08A398B8`; they need the names of part 11), four
+empty ones without a caller, and ten of the libraries that the tool refuses, because a
+name is taken by the compiler (`__divsi3` is bound to the unsigned division in one
+module), used twice, or bound to an odd address. What is left there is mostly shared types: the link state
+(`gLink`), the save screens, the opening and the title have names but still views of
+their own. [Engine](engine.md) and [Saves](saves.md) describe the rest.
+
 ## Order
 
 1. **Part 1 first, alone or with part 2.** The getters give the fields of `Unit`, and
@@ -92,3 +100,5 @@ Left for the owner of the part, because the right name needs its context.
 | `0802D824` | `UpdateRosterProgressFlags` | Clears the red and yellow card marks of all units at the start of a battle, and sets a story flag when certain characters are in prison |
 | `0802D934` | `ClearFlaggedRosterStatuses` | If flag 64 is set: takes back the cards of the battle, prison included |
 | `080C832C`, `080C8348`, `080C82D8` | `UnitField27HasBit6`, `5`, `3` | Yellow card, red card, in prison (`enum UnitFlag`) |
+| `08135890`, `08135984`-`08136028` | various | Title screen (`MODE_TITLE`), like part 12's `src/title/screen/` |
+| `08030200`, `08023F00`, `08070414`, `08070604`, `0804C888`, `08070C94` | various | Routines of the game modes 1, 2, 3, 4, 8 and 10 ([engine](engine.md#game-modes)) |

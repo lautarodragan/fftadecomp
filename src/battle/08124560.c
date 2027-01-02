@@ -57,7 +57,7 @@ SceneRecord *func_08121CB4(u8 selector);
 SceneRecord *func_080C83CC(u8 category);
 void *func_08096D7C(void);
 SceneObject *func_08099560(void *context, SceneRecord *record);
-u16 func_0800A018(void);
+u16 GetCurrentMission(void);
 SceneObject *func_08124238(void);
 u8 func_08124ACC(u8 start_x, u8 start_y, u8 end_x, u8 end_y);
 SceneObject *func_08092440(void *context, SceneRecord *record);
@@ -92,7 +92,7 @@ void func_08124560(u8 selector, u8 position)
     }
     object = func_08099560(func_08096D7C(), record);
     if (object == 0) {
-        const SceneDefinition *definition = &g_table_0854CD54[func_0800A018()];
+        const SceneDefinition *definition = &g_table_0854CD54[GetCurrentMission()];
         const Position *selected = definition->origin;
         SceneObject *reference;
 

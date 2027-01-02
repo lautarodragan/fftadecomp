@@ -8,7 +8,7 @@ extern u32 RemoveSecondaryMembership(struct ListNode *, void *);
 extern u32 ReleaseNodeAllocation(struct ListNode *, void *);
 extern void DestroyRecordNodes(struct ListOwner *);
 extern struct ListNode *FindGroupNode(struct ListOwner *, u32);
-extern void ReleaseGroup(void *, void *);
+extern void FreeMemory(void *, void *);
 extern void UnlinkGroupNode(struct ListOwner *, struct ListNode *);
 void DestroyRecordGroup(struct RecordGroup *group)
 {
@@ -21,6 +21,6 @@ void DestroyRecordGroup(struct RecordGroup *group)
     }
     DestroyRecordNodes(group->records);
     membership = FindGroupNode(manager->groups, (u32)group);
-    ReleaseGroup(manager->pool, group);
+    FreeMemory(manager->pool, group);
     UnlinkGroupNode(manager->groups, membership);
 }

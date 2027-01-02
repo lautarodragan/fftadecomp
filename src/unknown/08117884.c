@@ -29,7 +29,7 @@ extern u32 QuerySequenceReadiness(void);
 extern void SetNestedRecordCurrentValue(void *,u16);
 extern TaskNode *CreateNestedRecordTask(void *,u8 *,u8,s8,u8,u8,u16,TaskNode *);
 extern TaskNode *CreateSequenceStage(const void *,u8,u16,u16,TaskNode *);
-extern TaskNode *CreateOppositePhaseChild(TaskCallback,u16,const u32 *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const u32 *,TaskNode *);
 extern TaskNode *PollAndReleaseChild(TaskNode *);
 extern u32 PollNestedRecordHandles(void *);
 extern s32 RunAuthoredDualWaveChild(TaskNode *,u16 *,void *);
@@ -73,9 +73,9 @@ s32 AdvanceAuthoredDualWaveSequence(TaskNode *parent,struct AuthoredWaveEvent *e
      * Preserve its opaque bytes; no zero initialization is introduced. */
     u32 child_event[7];
         if(work->complete==0) break;
-        work->first=CreateOppositePhaseChild((TaskCallback)RunAuthoredDualWaveChild,
+        work->first=CreateTask((TaskCallback)RunAuthoredDualWaveChild,
                                               48,child_event,parent);
-        work->second=CreateOppositePhaseChild((TaskCallback)RunAuthoredFadeChild,
+        work->second=CreateTask((TaskCallback)RunAuthoredFadeChild,
                                                36,child_event,parent);
         work->sequence=CreateSequenceStage(gAuthoredWaveChildStage,1,4,0,parent);
         ++event->phase;

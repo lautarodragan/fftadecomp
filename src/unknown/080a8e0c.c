@@ -51,7 +51,7 @@ extern void func_080C7B78(const Pair *source, AnimationState **second,
                           u32 *first);
 extern void func_080A8DB8(AnimationState *state);
 extern void MapToScreen(s16 x, s16 y, s16 *first, s16 *second);
-extern void func_08001F34(const void *, s32, s32, u8, u8, u8, u8, u8,
+extern void DrawSprite(const void *, s32, s32, u8, u8, u8, u8, u8,
                           u32, u8, u32);
 
 u32 func_080A8E0C(const Pair *source, Owner *owner)
@@ -75,7 +75,7 @@ u32 func_080A8E0C(const Pair *source, Owner *owner)
             return 1;
         }
         if (state->current != 0)
-            func_08001F34(state->current, x, y, 0, 0, 0, 0, 0,
+            DrawSprite(state->current, x, y, 0, 0, 0, 0, 0,
                           owner->base + 10 + state->number * 9, 0,
                           state->unknown_1c);
     } else {

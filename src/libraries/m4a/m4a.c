@@ -1,3 +1,60 @@
+/* 0x081450FC UnusedFunc */
+/* 0x08145100 MPlayContinue */
+/* 0x0814511C MPlayFadeOut */
+/* 0x0814513C m4aSoundInit */
+/* 0x081451B4 m4aSoundMain */
+/* 0x081451C0 m4aSongNumStart */
+/* 0x081451EC m4aSongNumStartOrChange */
+/* 0x08145238 m4aSongNumStartOrContinue */
+/* 0x0814528C m4aSongNumStop */
+/* 0x081452C0 m4aSongNumContinue */
+/* 0x081452F4 m4aMPlayAllStop */
+/* 0x08145320 m4aMPlayContinue */
+/* 0x0814532C m4aMPlayAllContinue */
+/* 0x08145358 m4aMPlayFadeOut */
+/* 0x08145368 m4aMPlayFadeOutTemporarily */
+/* 0x08145388 m4aMPlayFadeIn */
+/* 0x081453B0 m4aMPlayImmInit */
+/* 0x081453F8 MPlayExtender */
+/* 0x08145510 MusicPlayerJumpTableCopy */
+/* 0x08145514 ClearChain */
+/* 0x08145528 Clear64byte */
+/* 0x0814553C SoundInit */
+/* 0x08145608 SampleFreqSet */
+/* 0x081456AC m4aSoundMode */
+/* 0x08145744 SoundClear */
+/* 0x08145798 m4aSoundVSyncOff */
+/* 0x081457FC m4aSoundVSyncOn */
+/* 0x08145834 MPlayOpen */
+/* 0x081458AC MPlayStart */
+/* 0x08145990 MPlayStop */
+/* 0x081459D0 FadeOutBody */
+/* 0x08145A98 TrkVolPitSet */
+/* 0x08145B4C MidiKeyToCgbFreq */
+/* 0x08145BF4 CgbOscOff */
+/* 0x08145C44 CgbModVol */
+/* 0x08145CAC CgbSound */
+/* 0x081460F8 m4aMPlayTempoControl */
+/* 0x08146120 m4aMPlayVolumeControl */
+/* 0x08146188 m4aMPlayPitchControl */
+/* 0x081461FC m4aMPlayPanpotControl */
+/* 0x08146264 ClearModM */
+/* 0x08146284 m4aMPlayModDepthSet */
+/* 0x081462F8 m4aMPlayLFOSpeedSet */
+/* 0x0814636C MP2K_event_memacc */
+/* 0x081464C4 MP2K_event_xcmd */
+/* 0x081464E4 MP2K_event_xxx */
+/* 0x081464F8 MP2K_event_xwave */
+/* 0x08146540 MP2K_event_xtype */
+/* 0x08146554 MP2K_event_xatta */
+/* 0x08146568 MP2K_event_xdeca */
+/* 0x0814657C MP2K_event_xsust */
+/* 0x08146590 MP2K_event_xrele */
+/* 0x081465A4 MP2K_event_xiecv */
+/* 0x081465B0 MP2K_event_xiecl */
+/* 0x081465BC MP2K_event_xleng */
+/* 0x081465D0 MP2K_event_xswee */
+/* 0x081465E4 MP2K_event_null */
 /* m4a.o of the MusicPlayer2000 (m4a) sound driver, [0x08145098, 0x081465E6):
  * MidiKeyToFreq .. MP2K_event_null, in source order.
  *
@@ -89,7 +146,7 @@ void m4aSoundMain(void) { SoundMain(); }
 void m4aSongNumStart(u16 n)
 {
     const struct MusicPlayer *mplayTable = gMPlayTable;
-    const struct Song *songTable = gSongTable;
+    const struct Song *songTable = gSongs;
     const struct Song *song = &songTable[n];
     const struct MusicPlayer *mplay = &mplayTable[song->ms];
 
@@ -99,7 +156,7 @@ void m4aSongNumStart(u16 n)
 void m4aSongNumStartOrChange(u16 n)
 {
     const struct MusicPlayer *mplayTable = gMPlayTable;
-    const struct Song *songTable = gSongTable;
+    const struct Song *songTable = gSongs;
     const struct Song *song = &songTable[n];
     const struct MusicPlayer *mplay = &mplayTable[song->ms];
 
@@ -115,7 +172,7 @@ void m4aSongNumStartOrChange(u16 n)
 void m4aSongNumStartOrContinue(u16 n)
 {
     const struct MusicPlayer *mplayTable = gMPlayTable;
-    const struct Song *songTable = gSongTable;
+    const struct Song *songTable = gSongs;
     const struct Song *song = &songTable[n];
     const struct MusicPlayer *mplay = &mplayTable[song->ms];
 
@@ -130,7 +187,7 @@ void m4aSongNumStartOrContinue(u16 n)
 void m4aSongNumStop(u16 n)
 {
     const struct MusicPlayer *mplayTable = gMPlayTable;
-    const struct Song *songTable = gSongTable;
+    const struct Song *songTable = gSongs;
     const struct Song *song = &songTable[n];
     const struct MusicPlayer *mplay = &mplayTable[song->ms];
 
@@ -141,7 +198,7 @@ void m4aSongNumStop(u16 n)
 void m4aSongNumContinue(u16 n)
 {
     const struct MusicPlayer *mplayTable = gMPlayTable;
-    const struct Song *songTable = gSongTable;
+    const struct Song *songTable = gSongs;
     const struct Song *song = &songTable[n];
     const struct MusicPlayer *mplay = &mplayTable[song->ms];
 
@@ -230,7 +287,6 @@ void MPlayExtender(struct MixerSource *cgbChans)
     REG_NR30 = 0;
     REG_NR50 = 0x77;
 
-
     soundInfo = SOUND_INFO_PTR;
 
     lockStatus = soundInfo->lockStatus;
@@ -303,7 +359,7 @@ void SoundInit(struct SoundMixerState *soundInfo)
 
     soundInfo->numChans = 8;
     soundInfo->masterVol = 15;
-    soundInfo->plynote = MP2K_event_nxx;
+    soundInfo->plynote = ply_note;
     soundInfo->CgbSound = MP2K_event_null;
     soundInfo->CgbOscOff = (CgbOscOffFunc)MP2K_event_null;
     soundInfo->MidiKeyToCgbFreq = (MidiKeyToCgbFreqFunc)MP2K_event_null;
@@ -498,7 +554,7 @@ void MPlayOpen(struct MP2KPlayerState *mplayInfo, struct MP2KTrack *tracks, u8 t
         tracks++;
     }
 
-    // append music player and MP2KPlayerMain to linked list
+    // append music player and MPlayMain to linked list
 
     if (soundInfo->MPlayMainHead != NULL) {
         mplayInfo->nextPlayerFunc = soundInfo->MPlayMainHead;
@@ -508,7 +564,7 @@ void MPlayOpen(struct MP2KPlayerState *mplayInfo, struct MP2KTrack *tracks, u8 t
     }
 
     soundInfo->musicPlayerHead = mplayInfo;
-    soundInfo->MPlayMainHead = MP2KPlayerMain;
+    soundInfo->MPlayMainHead = MPlayMain;
 
     soundInfo->lockStatus = ID_NUMBER;
     mplayInfo->lockStatus = ID_NUMBER;

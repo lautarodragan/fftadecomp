@@ -18,10 +18,6 @@
 .thumb_set CreateIndexedStage, 0x080dfd8d
 .global GetIndexedTarget
 .thumb_set GetIndexedTarget, 0x080dd4a5
-.global IndexedDisplayFlags
-.set IndexedDisplayFlags, 0x03000940
-.global IndexedDisplayMask
-.thumb_set IndexedDisplayMask, 0x080035a9
 .global IndexedInitialCounts
 .set IndexedInitialCounts, 0x0839da9c
 .global IndexedInitialResources
@@ -40,8 +36,6 @@
 .set IndexedSecondarySequences, 0x0839dbfc
 .global IndexedSequences
 .set IndexedSequences, 0x0839dc2c
-.global IndexedStageInitializer
-.set IndexedStageInitializer, 0x0836d4b8
 .global IndexedStageParameters
 .set IndexedStageParameters, 0x0839dc40
 .global PollIndexedInitial

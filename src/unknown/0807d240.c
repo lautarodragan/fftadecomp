@@ -65,7 +65,7 @@ extern struct ChoiceRuntime data_030009E0;
 extern struct ChoiceRuntimeRecord gUnitChoiceRuntimeRecords[] __asm__("data_030009E0");
 extern u8 data_0200F235;
 extern u8 data_0200F236;
-extern void func_081443FC(void *destination, const void *source, u32 bytes);
+extern void memcpy(void *destination, const void *source, u32 bytes);
 extern void func_0807BA3C(void);
 extern void func_0807C00C(u32 delay);
 extern u8 func_08089D64(void *field);
@@ -78,7 +78,7 @@ extern void func_0807B858(void);
 extern u32 func_080C8EBC(struct ChoiceUnit *unit, u8 *output);
 extern u32 func_0807C28C(void *display, int *selected_index);
 extern u32 func_08083FB0(u32 mode);
-extern void func_08141540(u32 sound);
+extern void PlaySound(u32 sound);
 extern void func_0808A604(u32 layer, u32 state);
 
 /* A plain block, not do { } while (0): the extra loop level would double the
@@ -119,7 +119,7 @@ void CoreScene34_0007D240(void *unused, u8 *state)
 
     switch (*state) {
     case 3:
-        func_081443FC(&data_03002818->unit_snapshot, data_03002818->unit, 264);
+        memcpy(&data_03002818->unit_snapshot, data_03002818->unit, 264);
         data_03002818->choice_visible = 0;
         data_03002818->fieldc1f = func_08089D64(data_03002818->field45c);
         func_0807BA3C();
@@ -137,7 +137,7 @@ void CoreScene34_0007D240(void *unused, u8 *state)
     case 1:
         data_03002818->choice_index = 1;
         data_03002818->choice_visible = 0;
-        func_081443FC(&data_03002818->unit_snapshot, data_03002818->unit, 264);
+        memcpy(&data_03002818->unit_snapshot, data_03002818->unit, 264);
         data_03002818->fieldc1f = data_03002818->source_index;
         func_0807BA3C();
         func_0807C00C(30);
@@ -161,7 +161,7 @@ void CoreScene34_0007D240(void *unused, u8 *state)
         break;
     case 2:
         data_03002818->choice_index = data_03002818->cycling_enabled;
-        func_081443FC(&data_03002818->unit_snapshot, data_03002818->unit, 264);
+        memcpy(&data_03002818->unit_snapshot, data_03002818->unit, 264);
         data_03002818->choice_visible = 0;
         func_0807BA3C();
         func_0807C00C(30);
@@ -201,14 +201,14 @@ void CoreScene34_0007D240(void *unused, u8 *state)
         {
             u16 pressed = data_03002818->pressed;
             if (pressed == 1) {
-                func_08141540(100);
+                PlaySound(100);
                 func_0808A604(7, 5);
                 data_03002818->choice_active = 0;
                 *state = 18;
                 break;
             }
             if (pressed == 2) {
-                func_08141540(104);
+                PlaySound(104);
                 func_0808A604(7, 5);
                 data_03002818->choice_active = 0;
                 *state = 18;

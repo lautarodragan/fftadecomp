@@ -1,5 +1,5 @@
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 
 typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *actor;u8 unknown08[14];u16 variant;u8 unknown18[4];};
@@ -27,7 +27,7 @@ extern TaskNode *CreateDefinitionSequence(const void *,u8,u16,u16,TaskNode *);
 extern u32 TestDefinitionRecord(void *);
 extern TaskNode *CreatePositionedDefinitionTask(s32,s32,s32,u8,u32,void *,const void *,TaskNode *);
 extern TaskNode *PollDefinitionAuxiliary(TaskNode *);
-extern u32 ReadDisplayHighMaskWord(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern TaskNode *PollDefinitionStage(TaskNode *);
 extern void ReleaseDefinitionPalette(TaskNode *);
 extern TaskNode *PollPositionedDefinitionTask(TaskNode *);
@@ -81,7 +81,7 @@ s32 AdvanceAuthoredRecordCoordinateSequence(TaskNode *parent,struct SequenceEven
  case 258:
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);
   if(work->auxiliary!=0) break;
-  SHADOW.display&=~ReadDisplayHighMaskWord(2);
+  SHADOW.display&=~GetBackgroundDisplayBit(2);
   work->stage=PollDefinitionStage(work->stage);
   if(work->stage!=0) break;
   if(work->palette!=0) {

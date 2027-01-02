@@ -14,7 +14,3 @@
 .set SceneOverlayB, 0x083a82ba
 .global SceneOverlayC
 .set SceneOverlayC, 0x083a82c8
-.global SpriteActive
-.thumb_set SpriteActive, 0x08001f35
-.global SpriteBank
-.thumb_set SpriteBank, 0x08001cf1

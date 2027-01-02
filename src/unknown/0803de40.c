@@ -44,13 +44,13 @@ extern Transfer data_030009E0[];
 extern u8 data_02003CB0[];
 extern u8 data_0201F48F;
 extern u8 data_0201F490;
-extern u16 data_03000000[];
+extern u16 gKeys[];
 extern u8 data_06009960[];
 extern u8 data_0600A160[];
 extern const u8 data_083917FA[];
 extern const u8 *data_085668B0[];
 extern const u8 *const g_table_08526680[];
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 extern void func_08038D10(u8 *destination, const u8 *first,
                          const u8 *second, const u8 *third);
 extern u16 GetTextWidthInTiles(const u8 *text);
@@ -79,7 +79,7 @@ void func_0803DE40(u32 index)
             break;
         if (data_030009E0[3].flags & 7)
             break;
-        func_08141540(0x65);
+        PlaySound(0x65);
         resource_id = (g_state_03002810->window->entries[g_state_03002810->selected] & 0x7F) + 0x2CD;
         resource = g_table_08526680[resource_id];
         description = data_083917FA;
@@ -108,7 +108,7 @@ void func_0803DE40(u32 index)
         break;
     }
     case 1:
-        if (data_03000000[1] & 1) {
+        if (gKeys[1] & 1) {
             Transfer *transfer;
             data_0201F490 = 4;
             transfer = data_030009E0;

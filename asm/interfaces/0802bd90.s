@@ -8,7 +8,5 @@
 .thumb_set NextRequest, 0x0802ba09
 .global Overlay
 .thumb_set Overlay, 0x0802bd45
-.global QueueCopy32
-.thumb_set QueueCopy32, 0x08000add
 .global Remainder
 .thumb_set Remainder, 0x08142b29

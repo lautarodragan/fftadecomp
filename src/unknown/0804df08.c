@@ -64,8 +64,8 @@ u8 CoreRegion_0004DF08(void)
 
     if (current + Zero(index) != 0) {
         if (next == 0) {
-            g_control_flags_03000940.bldalpha_lo = current->first;
-            g_control_flags_03000940.bldalpha_hi = current->second + Zero(following);
+            gDisplayRegisters.bldalpha_lo = current->first;
+            gDisplayRegisters.bldalpha_hi = current->second + Zero(following);
         } else {
             s16 elapsed = blend->cursor - current->time;
             s16 duration = next->time - current->time;
@@ -73,9 +73,9 @@ u8 CoreRegion_0004DF08(void)
             u8 current_first = current->first;
             s16 second_delta = next->second - current->second;
 
-            g_control_flags_03000940.bldalpha_lo =
+            gDisplayRegisters.bldalpha_lo =
                 current_first + (next_first - current_first) * elapsed / duration;
-            g_control_flags_03000940.bldalpha_hi =
+            gDisplayRegisters.bldalpha_hi =
                 current->second + second_delta * elapsed / duration;
         }
     }

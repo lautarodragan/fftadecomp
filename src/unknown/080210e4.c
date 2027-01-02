@@ -72,7 +72,7 @@ typedef struct {
 extern const u8 *func_08021044(void);
 extern const u8 *func_0802104C(void);
 extern s32 func_08021064(const u8 *list);
-extern void func_08000ADC(Transfer080210E4 *record, const void *source, void *destination, u16 words);
+extern void QueueDmaCopy32(Transfer080210E4 *record, const void *source, void *destination, u16 words);
 extern u8 data_06010000[];
 
 /* Complete target [0x080210E4, 0x08021290), 428 bytes. */
@@ -107,7 +107,7 @@ void func_080210E4(Animation080210E4 *animation, Context080210E4 *context)
                         animation->pending_list = animation->list;
                         record = &context->records[context->current][context->count];
                         source = func_08021044() + animation->source_offset;
-                        func_08000ADC(record, source, data_06010000 + animation->tile * 32,
+                        QueueDmaCopy32(record, source, data_06010000 + animation->tile * 32,
                                       (u16)(animation->tile_count << 3));
                         context->count++;
                     }

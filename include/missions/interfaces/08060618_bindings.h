@@ -22,4 +22,4 @@ typedef char object_config_offset[(OFFSET(struct Object,config)==132)?1:-1];
 
 struct Keys {u16 held,pressed;};extern struct Keys gKeys;
 extern u32 P_Detail(struct Object*,s16);extern s16 P_Accept(struct Object*,s16,u8*),P_Toggle(struct Object*,s16);
-extern void P_ChannelSound(u8,u16),P_Sound(u16),P_Stop(struct Object*);extern u8 P_Preview(struct Object*),P_Navigate(struct Object*);
+extern void PlaySoundOn(u8,u16),PlaySound(u16),P_Stop(struct Object*);extern u8 P_Preview(struct Object*),P_Navigate(struct Object*);

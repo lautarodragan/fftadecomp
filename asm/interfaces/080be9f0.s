@@ -6,5 +6,3 @@
 .thumb_set ExcludedUnitStateA, 0x080c8281
 .global ExcludedUnitStateB
 .thumb_set ExcludedUnitStateB, 0x080cd92d
-.global NextRandom
-.thumb_set NextRandom, 0x08002805

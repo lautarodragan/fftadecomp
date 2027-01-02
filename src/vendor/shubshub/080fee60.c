@@ -83,7 +83,7 @@ extern void *func_080DFD8C(const void *script, u8 mode, u16 flags,
                            u16 value, void *parent);
 extern void *func_080D6098(s16 x, s16 y, s16 z, u8 mode, s16 count,
                            void *outputs, const void *script, void *parent);
-extern void *func_08005B6C(Callback080FEE60 callback, u16 size,
+extern void *CreateTask(Callback080FEE60 callback, u16 size,
                            void *descriptor, void *parent);
 extern u32 func_080FEBDC(void *task, void *descriptor, void *payload);
 extern void *func_080DCFE4(void *object, const void *script, u8 mode,
@@ -183,7 +183,7 @@ u32 func_080FEE60(void *parent, Command080FEE60 *command, Work080FEE60 *work)
                 if (work->flag == 1)
                     descriptor.value_0C = func_080DD4A4(work->actor, 1);
                 descriptor.flag = work->flag;
-                work->task = func_08005B6C(func_080FEBDC,
+                work->task = CreateTask(func_080FEBDC,
                                            0x12C, &descriptor, parent);
                 work->effect_5c = func_080DFD8C(data_0839E1D4, 2, 4, 0, parent);
             }

@@ -10,6 +10,6 @@ TaskNode *CreateManagedTaskChild(void *owner, u8 mode, TaskNode *parent)
     u32 event[7];
     ((u16 *)event)[10] = mode;
     event[1] = (u32)owner;
-    return CreateTaskNode_08005954(*(TaskGroup **)ADDRESS_0200F430, ManagedChildTask,
+    return CreateTaskIn(*(TaskGroup **)ADDRESS_0200F430, ManagedChildTask,
                                   40, event, parent);
 }

@@ -32,8 +32,8 @@ typedef struct ScriptedBattleEffectDescriptor {
 typedef u32 (*ScriptedBattleEffectCallback)(void *task, void *descriptor, void *payload);
 
 u32 StepScriptedBattleEffectTask(void *task, void *descriptor, void *payload) __asm__("func_080DC55C");
-void *CreateTaskInCurrentGroup(ScriptedBattleEffectCallback callback, u16 payload_size,
-                  void *descriptor, void *parent) __asm__("func_08005B6C");
+void *CreateTask(ScriptedBattleEffectCallback callback, u16 payload_size,
+                  void *descriptor, void *parent);
 
 static inline void *StartScriptedBattleEffectTask(const ScriptedBattleEffectParameters *parameters,
                                u16 delay, u16 flags, void *parent)
@@ -43,7 +43,7 @@ static inline void *StartScriptedBattleEffectTask(const ScriptedBattleEffectPara
     descriptor.delay = delay;
     descriptor.flags = flags;
     descriptor.parameters = parameters;
-    return CreateTaskInCurrentGroup(StepScriptedBattleEffectTask, 0x38, &descriptor, parent);
+    return CreateTask(StepScriptedBattleEffectTask, 0x38, &descriptor, parent);
 }
 
 void *CreateScriptedBattleEffectTask(void *effect_owner, void *effect_script, u8 kind,

@@ -51,7 +51,7 @@ typedef struct {
     u8 *tiles;
 } TileState08025B54;
 
-extern TileState08025B54 data_030008B0;
+extern TileState08025B54 gBackground2;
 extern MenuState08025B54 *data_0200F438;
 
 u16 GetListRowTile(RowList08025B54 *list, u32 index);
@@ -63,7 +63,7 @@ void DrawTextLine(void *state, void *tiles, void *text, u32 style, u32 spacing);
 void DrawTextCentered(void *state, void *tiles, void *text, u32 style, u32 count);
 u8 func_080C8240(void *object);
 void func_080CB980(void *resource, u32 id);
-void func_0814186C(void *source, void *destination, u32 count);
+void CpuSet(void *source, void *destination, u32 count);
 void func_080258F8(RowState08025B54 *state, void *text_state, void *tiles, u16 index);
 void func_08025A28(RowState08025B54 *state, void *text_state, void *tiles, u16 index);
 
@@ -76,7 +76,7 @@ void func_08025B54(RowState08025B54 *state, s8 row)
     u16 index;
     void *text;
 
-    tiles = data_030008B0.tiles + GetListRowTile(list, row) * 32;
+    tiles = gBackground2.tiles + GetListRowTile(list, row) * 32;
     ClearTextTiles(tiles, list->height << 1);
     index = GetListIndex(list, row);
     text = func_08025758(state, (s16)index);
@@ -92,13 +92,13 @@ void func_08025B54(RowState08025B54 *state, s8 row)
         break;
     case 3:
         func_080CB980(state->resource, state->entries[index].value > 0x55 ? 0x18a : 0x189);
-        func_0814186C(state->resource, tiles, 0x40);
+        CpuSet(state->resource, tiles, 0x40);
         tiles += 0x80;
         break;
     case 13:
     case 14:
         func_080CB980(state->resource, state->entries[index].id);
-        func_0814186C(state->resource, tiles, 0x40);
+        CpuSet(state->resource, tiles, 0x40);
         tiles += 0x80;
         break;
     }

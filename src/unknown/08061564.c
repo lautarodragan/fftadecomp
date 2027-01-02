@@ -7,8 +7,8 @@
  */
 #include "abi/interfaces/08001fec_bindings.h"
 
-extern u8 data_030008B0[];
-extern u8 data_03000990[];
+extern u8 gBackground2[];
+extern u8 gBackground3[];
 extern void StartDialog(void *, u32, u8, void *, void *, u32, u32,
                           u32, u32, u32);
 extern void SetDialogConfirmKeys(u32);
@@ -19,7 +19,7 @@ extern void SetDialogCallbacks(void (*)(void), void (*)(void));
 /* Complete [0x08061564, 0x080615B0): 76 bytes, 27 instructions. */
 void func_08061564(void *context, u8 index)
 {
-    StartDialog(context, 1, index, data_030008B0, data_03000990,
+    StartDialog(context, 1, index, gBackground2, gBackground3,
                   2, 2, 0x18, 4, 0x3a0);
     SetDialogConfirmKeys(2);
     SetDialogCallbacks(func_08061188, func_0806119C);

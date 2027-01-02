@@ -81,7 +81,7 @@ extern const u8 data_0894BF00[];
 extern const u8 data_0894D69C[];
 extern const u8 data_0894DA50[];
 extern const u8 data_0894DD18[];
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 extern u8 data_06005000[];
 extern u8 data_06005800[];
 extern u8 data_0600F940[];
@@ -100,7 +100,7 @@ extern void *func_080D4704(const void *, void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern u8 func_080D48DC(void **, u16);
 extern void *func_080D3F08(void *);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void func_080DE3BC(void *, u8);
 extern void func_080DBA50(void *);
 extern void *func_080DE4F4(void *, u8, u8 *, const void *, u16, u16, void *);
@@ -108,11 +108,11 @@ extern void *func_080DD4A4(void *, u8);
 extern void *func_080DD748(void *, s16 *, s16 *, s16 *);
 extern void func_080DE10C(void *, u16);
 extern void *func_080D3AF8(void);
-extern void func_08000B20(void *, u16, void *, u16);
+extern void QueueDmaFill16(void *, u16, void *, u16);
 extern s8 func_080DE4A0(void *);
 extern void *func_080DC268(void *, const void *, const void *, u8, void *);
 extern void func_080D72C8(const void *, u8, u8, s16, s16, u16, u8);
-extern u16 func_080035D0(u8);
+extern u16 GetFirstBlendTargetBit(u8);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
 extern void func_080E064C(InterpolationState *);
 extern u8 func_080E0690(InterpolationState *);
@@ -178,8 +178,8 @@ u32 func_08119068(void *task, Descriptor08119068 *descriptor,
         state->script = func_080D3F08(state->script);
         if (state->script)
             break;
-        g_control_flags_03000940.bldcnt_lo = 0;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.bldcnt_lo = 0;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         func_080DE3BC(state->output, 0);
         func_080DBA50(state->output_child);
         state->output_child = func_080DE4F4(state->output, 1, &state->ready,
@@ -200,7 +200,7 @@ u32 func_08119068(void *task, Descriptor08119068 *descriptor,
         if (--state->counter)
             break;
         func_080DE10C(state->source, 8);
-        func_08000B20(func_080D3AF8(), 0x63FA, data_06005800, 0x400);
+        QueueDmaFill16(func_080D3AF8(), 0x63FA, data_06005800, 0x400);
         descriptor->phase++;
         break;
     case 0x105:
@@ -210,14 +210,14 @@ u32 func_08119068(void *task, Descriptor08119068 *descriptor,
         state->transfer_child = func_080DC268(state->source, data_0600F940,
                                               data_06005000, 0, task);
         func_080D72C8(data_088F46CC, 0, 2, 0, 0, 0, 1);
-        data_03003860[0x61] = 0x65C9;
-        g_control_flags_03000940.winin_lo = 0x3F;
-        g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(2);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 0xFF;
-        g_control_flags_03000940.display |= 0x2000;
+        gPaletteBuffer[0x61] = 0x65C9;
+        gDisplayRegisters.winin_lo = 0x3F;
+        gDisplayRegisters.winout_lo = 0x3F & ~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 0xFF;
+        gDisplayRegisters.display |= 0x2000;
         func_080E0608(&state->window, 0, 20, 25);
         state->window_task = func_080DAB84(0, 0, 0, task);
         func_080D9BA8(state->window_task, 1);
@@ -255,7 +255,7 @@ u32 func_08119068(void *task, Descriptor08119068 *descriptor,
     }
     case 0x107: {
         /* The initialiser is the two bytes 28 2C at 0x08149F74, copied to
-         * sp+0x14 by func_081443FC at 0x08119476. */
+         * sp+0x14 by memcpy at 0x08119476. */
         InitWidths_08149F74 widths = data_08149F74;
         u16 *buffer;
         s16 line;
@@ -283,7 +283,7 @@ u32 func_08119068(void *task, Descriptor08119068 *descriptor,
         state->script = func_080D3F08(state->script);
         if (state->script)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(3);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
         state->scanline_task = func_080D9B64(state->scanline_task);
         if (state->scanline_task)
             break;
@@ -296,9 +296,9 @@ u32 func_08119068(void *task, Descriptor08119068 *descriptor,
         state->script = func_080D3F08(state->script);
         if (state->script)
             break;
-        g_control_flags_03000940.display &= 0xDFFF;
-        g_control_flags_03000940.bldcnt_lo = 0;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= 0xDFFF;
+        gDisplayRegisters.bldcnt_lo = 0;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         state->window_task = func_080D9B64(state->window_task);
         if (state->window_task)
             break;

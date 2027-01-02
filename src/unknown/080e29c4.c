@@ -34,8 +34,8 @@ typedef struct {
 extern const PaletteEntry080E29C4 data_08395E64[];
 extern const PieceGroup080E29C4 data_08395CC4[];
 
-extern PieceState080E29C4 *func_08005BFC(void *task);
-extern void func_08005BA8(void *task, u16 state);
+extern PieceState080E29C4 *GetTaskData(void *task);
+extern void SetTaskState(void *task, u16 state);
 extern void func_080D45D0(const void *palette, u8 slot, u8 bank, u8 first, u8 count);
 extern s16 func_080D5FA4(void *const *entries, u16 count);
 extern void *func_080D5CC0(const void *resource, u16 kind, s16 x, s16 y,
@@ -53,7 +53,7 @@ void func_080E29C4(void *task, s16 x, s16 y, u8 group, u8 palette)
     u8 i;
     u8 j;
 
-    state = func_08005BFC(task);
+    state = GetTaskData(task);
     state->palette++;
     if (state->palette > 12)
         state->palette = 6;
@@ -103,5 +103,5 @@ void func_080E29C4(void *task, s16 x, s16 y, u8 group, u8 palette)
             SetSpriteBackwards(object, 1);
         state->ages[slot] = age;
     }
-    func_08005BA8(task, 0x102);
+    SetTaskState(task, 0x102);
 }

@@ -31,7 +31,7 @@ typedef char ResultEntries[OFFSET(ProgressResult,entries)==60?1:-1];
 typedef char ResultProcessed[OFFSET(ProgressResult,processed_count)==65?1:-1];
 extern void *Allocate(u32);
 extern void Release(void *);
-extern void (*ClearMemory)(void *,u32);
+extern void (*gClearBytes)(void *,u32);
 extern void GatherProgress(ProgressResult *, void *, ProgressEntry *);
 extern u32 ReadUnitField(const void *,u8);
 extern u32 AdvanceUnitGrowth(ProgressUnit *);
@@ -67,9 +67,9 @@ ProgressResult *BuildUnitProgressResults(void *first, void *second)
     int index;
     s16 progress;
 
-    ClearMemory(result, 140);
+    gClearBytes(result, 140);
     entries = Allocate(104);
-    ClearMemory(entries, 104);
+    gClearBytes(entries, 104);
     GatherProgress(result, first, entries);
     if (second != 0)
         GatherProgress(result, second, entries);

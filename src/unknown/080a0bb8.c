@@ -38,7 +38,7 @@ extern void RetailCall_080a0854(Motion *motion,
     s16 endX, s16 endY, s16 endZ,
     s16 limit, int keepEndHeight, int reversed);
 extern void RetailCall_080a09bc(Motion *motion, int speed);
-extern void RetailCall_08008480(int count, const s64 *times,
+extern void SolveFixedSpline(int count, const s64 *times,
     const s64 *heights, s64 *coefficients, s64 *workspace);
 
 typedef char MotionHasOriginalSize[sizeof(Motion) == 384 ? 1 : -1];
@@ -78,7 +78,7 @@ void CoreFrontier_000A0BB8(Motion *motion,
     RetailCall_080a09bc(motion, (s16)speed);
     for (i = 0; i < motion->count; i++) {
         MotionCurve *curve = &motion->curves[i];
-        RetailCall_08008480(3, curve->times, curve->heights,
+        SolveFixedSpline(3, curve->times, curve->heights,
             (s64 *)curve->coefficients, workspace);
     }
 }

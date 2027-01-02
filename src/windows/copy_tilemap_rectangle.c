@@ -15,7 +15,7 @@ typedef struct Rectangle {
 } Rectangle;
 
 extern u16 GetTilemapIndex(u8 x, u8 y, u8 stride);
-extern void func_0814186C(const void *source, void *destination, u32 count);
+extern void CpuSet(const void *source, void *destination, u32 count);
 
 /* 08016AEC..08016B4E: 98 bytes, 47 instructions. */
 void CopyTilemapRectangle(u16 *destination, u8 destination_stride,
@@ -28,7 +28,7 @@ void CopyTilemapRectangle(u16 *destination, u8 destination_stride,
     cursor = source + GetTilemapIndex(area.left, area.top, source_stride);
     remaining = area.height;
     while (remaining != 0) {
-        func_0814186C(cursor, output, area.width);
+        CpuSet(cursor, output, area.width);
         cursor += source_stride;
         output += destination_stride;
         remaining--;

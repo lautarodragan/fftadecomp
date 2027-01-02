@@ -5,7 +5,7 @@
 typedef int s32;
 typedef void (*ClearFunction)(void *, u32);
 
-extern ClearFunction const gMovementContextClear;
+extern ClearFunction const gClearBytes;
 extern void ClearRecordThroughCallback(u32 destination, u32 byte_count,
                                        u32 callback_address);
 extern void GetCamera(u16 *output_word_0,
@@ -54,7 +54,7 @@ void InitializeBattleMovementContext(void *unit_pointer, u32 mode_word,
 
     x_offset_low16 = (u16)x_offset;
     y_offset_low16 = (u16)y_offset;
-    clear_callback_cell = &gMovementContextClear;
+    clear_callback_cell = &gClearBytes;
     context = &data_0200F740;
     clear_callback = *clear_callback_cell;
 

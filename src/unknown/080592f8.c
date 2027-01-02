@@ -5,7 +5,7 @@ void SelectCollectionContinuation(u8 *flow_state)
 {
     struct CollectionFlowRoot *root;
     struct CollectionSelection *selection;
-    PlayCollectionCue(100);
+    PlaySound(100);
     root = gCollectionFlowRoot;
     selection = &root->selection;
     switch (selection->mode) {

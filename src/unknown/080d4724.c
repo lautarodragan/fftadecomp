@@ -9,7 +9,7 @@ struct DefinitionPaletteEvent {
 };
 typedef char EventSize[sizeof(struct DefinitionPaletteEvent) == 28 ? 1 : -1];
 extern void AdvanceDefinitionPaletteTask(TaskNode *,u16 *,void *);
-extern TaskNode *CreateTaskInCurrentGroup(TaskCallback,u16,const u32 *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const u32 *,TaskNode *);
 extern void SetDefinitionPaletteParameter(TaskNode *,u16);
 
 TaskNode *CreateDefinitionPaletteTask(const void *sequence,TaskNode *parent,
@@ -19,7 +19,7 @@ TaskNode *CreateDefinitionPaletteTask(const void *sequence,TaskNode *parent,
     TaskNode *created;
     event.parameter = 0;
     event.sequence = sequence;
-    created = CreateTaskInCurrentGroup(AdvanceDefinitionPaletteTask,24,
+    created = CreateTask(AdvanceDefinitionPaletteTask,24,
                                        (const u32 *)&event,parent);
     SetDefinitionPaletteParameter(created,parameter);
     return created;

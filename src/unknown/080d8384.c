@@ -38,7 +38,7 @@ extern void GetMapBackgrounds(u8 *first, u8 *second);
 extern void DrawMapTilemapAt(int x, int y, int layer,
                           u16 *first, u16 *second);
 extern int func_080D3AF8(void);
-extern void func_08000A98(int channel, const void *source,
+extern void QueueDmaCopy16(int channel, const void *source,
                           void *destination, u32 count);
 
 static inline void apply_palette(TilemapWork *work)
@@ -73,7 +73,7 @@ int func_080D8384(void *unused, TilemapEvent *event, TilemapWork *work)
                        0, &work->tiles[0][0], 0);
         if (work->mode == 1)
             apply_palette(work);
-        func_08000A98(func_080D3AF8(), work->tiles,
+        QueueDmaCopy16(func_080D3AF8(), work->tiles,
                        work->first_destination, 0x400);
         event->state++;
         break;
@@ -82,7 +82,7 @@ int func_080D8384(void *unused, TilemapEvent *event, TilemapWork *work)
                        0, 0, &work->tiles[0][0]);
         if (work->mode == 1)
             apply_palette(work);
-        func_08000A98(func_080D3AF8(), work->tiles,
+        QueueDmaCopy16(func_080D3AF8(), work->tiles,
                        work->second_destination, 0x400);
         event->state++;
         break;

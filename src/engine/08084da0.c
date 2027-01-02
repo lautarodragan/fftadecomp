@@ -126,10 +126,10 @@ typedef struct {
 
 extern State08084DA0 *data_03002818;
 extern Resource08084DA0 data_030009E0[];
-extern InputState data_03000000;
+extern InputState gKeys;
 extern u8 data_02003CB0[];
-extern u8 data_03000990[];
-extern u8 data_03000E80[];
+extern u8 gBackground3[];
+extern u8 gBackground1[];
 
 extern u8 func_080846B0(u32 index, u16 mask);
 /* The ROM tests the whole return register (cmp r0, #0 at 0x080850A8 and
@@ -141,7 +141,7 @@ extern void InitializeWindow(State08017424 *state, u32 value_00, u32 value_04,
                          u16 value_14, u8 value_16, u16 value_18,
                          u16 value_1A, u8 value_17);
 extern void OpenWindow(State08017424 *state, u8 mode);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u16 GetListIndex(List08084DA0 *list, u32 row);
 extern u16 CountVisibleListRows(List08084DA0 *list);
 extern void SetListRowPalette(List08084DA0 *list, s8 row, u8 mode);
@@ -177,7 +177,7 @@ static inline void inlined_080430CC(List08084DA0 *state)
         u16 fill;
         u16 *source = &fill;
         *source = 0;
-        func_0814186C(source, destination, 0x01000000 | (size >> 1));
+        CpuSet(source, destination, 0x01000000 | (size >> 1));
         destination += state->destination_stride;
     }
 }
@@ -290,7 +290,7 @@ int func_08084DA0(u32 index, u16 mask)
         data_03002818->unknown_0C0C = 0;
         data_03002818->unknown_043A = 3;
         OpenHelpDialog(data_02003CB0, data_03002818->records[index].value,
-                      data_03000990, data_03000E80);
+                      gBackground3, gBackground1);
         data_03002818->records[index].state = 11;
         break;
     case 11:
@@ -300,8 +300,8 @@ int func_08084DA0(u32 index, u16 mask)
             data_03002818->unknown_1D04 = data_03002818->unknown_042A;
             data_03002818->records[index].state = 6;
         }
-        data_03000000.held = 0;
-        data_03000000.pressed = 0;
+        gKeys.held = 0;
+        gKeys.pressed = 0;
         return 11;
     /* The closed state case 9 stores (0x0808523E).  A twelfth case is what
        makes the dispatch a compare tree (0x08084DC8-0x08084E22) rather than

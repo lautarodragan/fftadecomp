@@ -21,11 +21,11 @@ extern u32 IP03_ApplyProgressionThreshold(); /* 0x08046854 */
 extern u32 IP03_ApplyRecordOutcome(); /* 0x08045DF4 */
 extern u32 IP03_BuildAlternateList(); /* 0x08045D90 */
 extern u32 IP03_BuildCandidateList(); /* 0x08045CF8 */
-extern u32 IP03_ClearBuffer(); /* 0x08144460 */
+extern u32 memset(); /* 0x08144460 */
 extern u32 IP03_ClearCollectionFlag(); /* 0x080362DC */
 extern u32 IP03_ConfigureProgressionPanel(); /* 0x0804A15C */
 extern u32 IP03_CountUnitSlots(); /* 0x0803600C */
-extern u32 IP03_DrawIndicator(); /* 0x08001F34 */
+extern u32 DrawSprite(); /* 0x08001F34 */
 extern u32 IP03_FindRecordPosition(); /* 0x08049ED0 */
 extern u32 IP03_FormatFourStrings(); /* 0x08038D40 */
 extern u32 IP03_FormatThreeStrings(); /* 0x08038D10 */
@@ -33,7 +33,7 @@ extern u32 IP03_FormatTwoStrings(); /* 0x08038CF0 */
 extern const u8 *IP03_GetUnitName(); /* 0x080C7EA4 */
 extern u32 StartDialog(); /* 0x0801174C */
 extern u32 IP03_PrepareSelectionDisplay(); /* 0x080454A8 */
-extern u32 IP03_RandomWord(); /* 0x08002804 */
+extern u32 NextRandom(); /* 0x08002804 */
 extern u32 IP03_ReadProgressionField(); /* 0x080C95A8 */
 extern u32 IP03_ReadRecordProperty(); /* 0x08045484 */
 extern u32 IP03_ReadStageAmount(); /* 0x080D2EE8 */
@@ -56,7 +56,7 @@ extern u32 IP03_ShowProgressionRecord(); /* 0x080461D4 */
 extern u32 IP03_ShowThresholdIncrease(); /* 0x08045B04 */
 extern u32 IP03_ShowThresholdReward(); /* 0x080458A4 */
 extern u32 IP03_SignedDivide(); /* 0x081426B8 */
-extern u32 IP03_StopSound(); /* 0x08141520 */
+extern u32 PlaySoundOnOwnPlayer(); /* 0x08141520 */
 extern u32 IP03_TestCollectionFlag(); /* 0x08036330 */
 extern u32 IP03_TestMissionProgressRoute(); /* 0x080D2FB8 */
 extern u32 IP03_TestUnitCondition(); /* 0x080C8194 */
@@ -65,19 +65,19 @@ extern u32 IT01_ChangePanel(); /* 0x0808A604 */
 extern u32 IT01_ClearPendingRows(); /* 0x08038820 */
 extern u32 ContinueDialog(); /* 0x08013364 */
 extern u32 IT01_CommitPending(); /* 0x0803890C */
-extern u32 IT01_PlaySound(); /* 0x08141540 */
+extern u32 PlaySound(); /* 0x08141540 */
 extern u32 UpdateDialog(); /* 0x08011860 */
 extern u32 DrawTextLine(); /* 0x08015110 */
 extern u32 DrawDialogPortrait(); /* 0x08011C60 */
 extern u32 IT01_SetSlotMode(); /* 0x080359E4 */
-extern u32 IT01_WaitForVBlank(); /* 0x08003398 */
-extern u32 IT02_CpuSet(); /* 0x0814186C */
-extern u32 IT02_SelectionSound(); /* 0x081416DC */
+extern u32 WaitForVBlank(); /* 0x08003398 */
+extern u32 CpuSet(); /* 0x0814186C */
+extern u32 PlayMusic(); /* 0x081416DC */
 extern u32 IT03_EmitInterfaceEvent(); /* 0x08031708 */
 extern u32 IT03_RefreshCurrency(); /* 0x08035C48 */
-extern u32 IT03_SetAudioParameter(); /* 0x08141570 */
+extern u32 PlaySoundOn(); /* 0x08141570 */
 extern u32 IT03_SetInterfaceParameter(); /* 0x080354AC */
-extern u32 IT03_SignedRemainder(); /* 0x08142950 */
+extern u32 __modsi3(); /* 0x08142950 */
 extern u32 SceneHelper_080C9574(); /* 0x080C9574 */
 
 #endif

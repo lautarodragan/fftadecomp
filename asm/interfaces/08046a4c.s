@@ -30,8 +30,6 @@
 .set gProgressionIndicatorPhase_0201F4F8, 0x201f4f8
 .global gProgressionItems_0851D180
 .set gProgressionItems_0851D180, 0x851d180
-.global gProgressionKeys_03000000
-.set gProgressionKeys_03000000, 0x3000000
 .global gProgressionMissionRecords_08564670
 .set gProgressionMissionRecords_08564670, 0x8564670
 .global gProgressionNextState_0201F4F0

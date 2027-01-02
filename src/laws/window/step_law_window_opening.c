@@ -26,16 +26,16 @@ typedef struct {
 } MapState0802E3E0;
 
 extern TransferState0802E3E0 *gLawWindow;
-extern MapState0802E3E0 data_030008B0;
-extern MapState0802E3E0 data_03000990;
+extern MapState0802E3E0 gBackground2;
+extern MapState0802E3E0 gBackground3;
 extern u16 data_083C4B44[];
 extern u16 data_083C4B10[];
 
 u16 GetTilemapIndex(u8 x, u8 y, u8 stride);
 void *NextLawWindowTransfer(void);
-void func_08000BAC(void *request, u32 source, u32 destination,
+void QueueDmaCopyRows16(void *request, u32 source, u32 destination,
                    u16 count, u16 rows, u16 source_stride, u16 destination_stride);
-void func_08000A98(void *request, const void *source, void *destination, u16 count);
+void QueueDmaCopy16(void *request, const void *source, void *destination, u16 count);
 void SetLawRowIcon(u32 row, u8 value);
 
 u8 StepLawWindowOpening(void)
@@ -44,25 +44,25 @@ u8 StepLawWindowOpening(void)
     u32 source = (u32)data_083C4B44;
     u32 destination;
 
-    destination = data_03000990.map +
+    destination = gBackground3.map +
         GetTilemapIndex(gLawWindow->x,
                        (u8)(gLawWindow->cursor * 2 + base_y), 0x20) * 2;
-    func_08000BAC(NextLawWindowTransfer(), source, destination, 0x1a, 2, 0x34, 0x40);
+    QueueDmaCopyRows16(NextLawWindowTransfer(), source, destination, 0x1a, 2, 0x34, 0x40);
 
     source = (u32)gLawWindow->rows[gLawWindow->cursor];
-    destination = data_030008B0.map +
+    destination = gBackground2.map +
         GetTilemapIndex((u8)(gLawWindow->x + 1),
                        (u8)(gLawWindow->cursor * 2 + base_y), 0x20) * 2;
-    func_08000BAC(NextLawWindowTransfer(), source, destination, 0x1a, 2, 0x34, 0x40);
+    QueueDmaCopyRows16(NextLawWindowTransfer(), source, destination, 0x1a, 2, 0x34, 0x40);
 
     if (gLawWindow->cursor < gLawWindow->count)
         SetLawRowIcon(gLawWindow->cursor, 1);
     if (++gLawWindow->cursor == gLawWindow->total) {
         source = (u32)data_083C4B10;
-        destination = data_03000990.map +
+        destination = gBackground3.map +
             GetTilemapIndex(gLawWindow->x,
                            (u8)(gLawWindow->final_row * 2 + base_y), 0x20) * 2;
-        func_08000A98(NextLawWindowTransfer(), (const void *)source, (void *)destination, 0x1a);
+        QueueDmaCopy16(NextLawWindowTransfer(), (const void *)source, (void *)destination, 0x1a);
         return 1;
     }
     return 0;

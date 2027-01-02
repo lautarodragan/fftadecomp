@@ -16,8 +16,6 @@
 .thumb_set GetGameFlag, 0x080c9541
 .global SetGameFlag
 .thumb_set SetGameFlag, 0x080c9575
-.global TriggerEvent
-.thumb_set TriggerEvent, 0x08009afd
 .global gGame
 .set gGame, 0x02000000
 .global gUnits

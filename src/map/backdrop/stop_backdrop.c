@@ -16,14 +16,14 @@ typedef struct {
 } State0801DB78;
 
 extern State0801DB78 gMapGrid;
-extern void func_08000D90(u32 channel);
+extern void StopHBlankDma(u32 channel);
 
 /* Complete target: [0x0801DB78, 0x0801DB98), 32 bytes.
  */
 void StopBackdrop(void)
 {
     if (gMapGrid.field_12 != 0xFF) {
-        func_08000D90(2);
+        StopHBlankDma(2);
         gMapGrid.field_10 = 0;
     }
 }

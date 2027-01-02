@@ -8,18 +8,18 @@ struct NativeMenuStorage {
     u8 *allocation;
 };
 extern struct NativeMenuStorage *NativeMenuRoot;
-extern NativeClearBytes NativeMenuClear;
+extern NativeClearBytes gClearBytes;
 extern u8 *AllocateNativeMenuStorage(u32 bytes);
-extern void *CreateNativeTaskGroupStorage(u8 *storage, u32 bytes);
+extern void *CreateTaskList(u8 *storage, u32 bytes);
 
 void InitializeNativeMenuStorage(u32 bytes)
 {
     u8 *allocation = AllocateNativeMenuStorage(bytes);
     void *group;
     NativeMenuRoot = (struct NativeMenuStorage *)allocation;
-    NativeMenuClear(allocation, 0x1108);
+    gClearBytes(allocation, 0x1108);
     NativeMenuRoot->allocation = allocation;
-    group = CreateNativeTaskGroupStorage(allocation + 0x1108, bytes - 0x1108);
+    group = CreateTaskList(allocation + 0x1108, bytes - 0x1108);
     NativeMenuRoot->task_group = group;
 }
 

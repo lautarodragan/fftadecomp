@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global CopyItemPreview
-.thumb_set CopyItemPreview, 0x0814186d
 .global DecodeItemPreview
 .thumb_set DecodeItemPreview, 0x080cb981
 .global DrawPreviewName

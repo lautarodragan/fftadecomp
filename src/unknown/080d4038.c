@@ -31,18 +31,18 @@ typedef struct CommandState {
 
 #define READ16(p) (((const PackedHalfword *)(p))->value)
 
-extern u32 func_08147D2C(u16, u16, u16, const u16 *);
-extern u32 func_08147B28(u16, u16, u16);
-extern u32 func_08147BA4(u16, u16, u16);
-extern u32 func_08147C2C(u16, u16, u16, u16, u16, u16);
-extern u32 func_08147CC0(u16, u16, u16, u16, u16, u16);
-extern u32 func_0814731C(u16, u16, u16, u16);
-extern u32 func_081473E4(u16, u16, u16, u16, u16, u16);
-extern u32 func_08147D94(u16, u16, u16, u16, u8, u8);
-extern u32 func_08147EC8(u16, u16, u16, u8);
-extern u32 func_08147F50(u16, u16, u16, u8);
-extern u32 func_08147FD8(u16, u16, u16, u16, u16);
-extern u32 func_08148034(u16, u16, u16, u16, u16, const u8 *);
+extern u32 FadePaletteToColors(u16, u16, u16, const u16 *);
+extern u32 FadePaletteToGray(u16, u16, u16);
+extern u32 FadePaletteToSepia(u16, u16, u16);
+extern u32 FadePaletteToTint(u16, u16, u16, u16, u16, u16);
+extern u32 FadePaletteToColor(u16, u16, u16, u16, u16, u16);
+extern u32 FadePaletteByScale(u16, u16, u16, u16);
+extern u32 FadePaletteByScales(u16, u16, u16, u16, u16, u16);
+extern u32 FadePaletteToMix(u16, u16, u16, u16, u8, u8);
+extern u32 FadePaletteLighter(u16, u16, u16, u8);
+extern u32 FadePaletteDarker(u16, u16, u16, u8);
+extern u32 StartPaletteRotation(u16, u16, u16, u16, u16);
+extern u32 StartPaletteScroll(u16, u16, u16, u16, u16, const u8 *);
 
 void func_080D4038(CommandState *state)
 {
@@ -53,56 +53,56 @@ void func_080D4038(CommandState *state)
 
     switch (command->operation) {
     case 0:
-        state->result = func_08147D2C(first, state->count,
+        state->result = FadePaletteToColors(first, state->count,
             command->length, (const u16 *)parameters);
         break;
     case 1:
-        state->result = func_08147B28(first, state->count,
+        state->result = FadePaletteToGray(first, state->count,
             command->length);
         break;
     case 2:
-        state->result = func_08147BA4(first, state->count,
+        state->result = FadePaletteToSepia(first, state->count,
             command->length);
         break;
     case 3:
-        state->result = func_08147C2C(first, state->count,
+        state->result = FadePaletteToTint(first, state->count,
             command->length, READ16(parameters),
             READ16(parameters + 2), READ16(parameters + 4));
         break;
     case 4:
-        state->result = func_08147CC0(first, state->count,
+        state->result = FadePaletteToColor(first, state->count,
             command->length, READ16(parameters) & 0x1F,
             (READ16(parameters) & 0x3E0) >> 5,
             (READ16(parameters) & 0x7C00) >> 10);
         break;
     case 5:
-        state->result = func_0814731C(first, state->count,
+        state->result = FadePaletteByScale(first, state->count,
             command->length, READ16(parameters));
         break;
     case 6:
-        state->result = func_081473E4(first, state->count,
+        state->result = FadePaletteByScales(first, state->count,
             command->length, READ16(parameters),
             READ16(parameters + 2), READ16(parameters + 4));
         break;
     case 7:
-        state->result = func_08147D94(first, state->count,
+        state->result = FadePaletteToMix(first, state->count,
             command->length, READ16(parameters),
             parameters[2], parameters[3]);
         break;
     case 8:
-        state->result = func_08147EC8(first, state->count,
+        state->result = FadePaletteLighter(first, state->count,
             command->length, parameters[0]);
         break;
     case 9:
-        state->result = func_08147F50(first, state->count,
+        state->result = FadePaletteDarker(first, state->count,
             command->length, parameters[0]);
         break;
     case 10:
-        state->result = func_08147FD8(first, state->count, parameters[0],
+        state->result = StartPaletteRotation(first, state->count, parameters[0],
             command->length, parameters[1] != 0);
         break;
     case 11:
-        state->result = func_08148034(first, state->count, parameters[0],
+        state->result = StartPaletteScroll(first, state->count, parameters[0],
             command->length, parameters[1] != 0, parameters + 2);
         break;
     }

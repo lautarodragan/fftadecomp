@@ -54,7 +54,7 @@ extern u32 CreateScanlineHandle(u8,u32,TaskNode *);
 extern TaskNode *CreateScanlineSequence(const void *,TaskNode *);
 extern void InitializeScanlineRamp(struct ScanlineRamp *,u16,u16,u16);
 extern u32 IsScanlineRampComplete(const struct ScanlineRamp *);
-extern void *CopyScanlineBytes(void *,const void *,u32);
+extern void *memcpy(void *,const void *,u32);
 extern void AdvanceScanlineRamp(struct ScanlineRamp *);
 extern u16 *GetScanlineBuffer(u32);
 extern void PublishScanlineBuffer(u32);
@@ -145,8 +145,8 @@ u32 OriginalActionCallback_000FCF68(TaskNode *task,struct ScanlineEvent *event,s
             u16 *buffer;
             u8 cursor,row;
             s16 base_x,base_y;
-            CopyScanlineBytes(breaks,ScanlineBreaks,3);
-            CopyScanlineBytes(polarities,ScanlinePolarities,3);
+            memcpy(breaks,ScanlineBreaks,3);
+            memcpy(polarities,ScanlinePolarities,3);
             /* The one-trip loop only weights this use of ramp (loop depth), which
              * ranks it before base_y in global allocation; no code comes from it. */
             do { AdvanceScanlineRamp(ramp); } while(0);

@@ -30,7 +30,7 @@ extern const Table12_3D094 data_08563A70[];
 extern const Table27_3D094 data_08564670[];
 extern const u8 *const data_08565F14[];
 extern void RetailCall_080d1218(u32 *,u32,u8);
-extern void RetailCall_0814186c(const void *,void *,u32);
+extern void CpuSet(const void *,void *,u32);
 extern void RetailCall_0803cdac(u32 *,u32,Entry3D094 *);
 extern u32 RetailCall_0803cef8(u32 *,u32,Entry3D094 *,u32);
 u32 CoreRegion_0003D094(List3D094 *list,u8 *changed)
@@ -52,7 +52,7 @@ u32 CoreRegion_0003D094(List3D094 *list,u8 *changed)
     RetailCall_080d1218(node->flags,16,node->selector);
     list_template=data_083918C4;
     initial_zero=0;
-    RetailCall_0814186c(list_template,list,14);
+    CpuSet(list_template,list,14);
     entries=list->storage;
     list->entries=entries;
     count=initial_zero;

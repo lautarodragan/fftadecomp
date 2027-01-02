@@ -1,9 +1,5 @@
 .syntax unified
 .thumb
-.global CopyPortraitCpuSet
-.thumb_set CopyPortraitCpuSet, 0x0814186d
-.global DecodePortraitResource
-.thumb_set DecodePortraitResource, 0x08005319
 .global JobMenuOwner
 .set JobMenuOwner, 0x03002818
 .global PortraitResource

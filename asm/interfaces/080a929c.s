@@ -10,8 +10,6 @@
 .thumb_set FreeWorkspaceRecordTree, 0x080c79e1
 .global NotifyWorkspaceOwner
 .thumb_set NotifyWorkspaceOwner, 0x0802d715
-.global ReleaseWorkspaceAllocation
-.thumb_set ReleaseWorkspaceAllocation, 0x08007171
 .global RemoveWorkspaceListEntry
 .thumb_set RemoveWorkspaceListEntry, 0x08021bd5
 .global gBattleActionWorkspace

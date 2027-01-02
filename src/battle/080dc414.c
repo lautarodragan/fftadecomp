@@ -4,7 +4,7 @@
 
 struct ActorResourceOwnerView;
 
-extern u16 gDefinitionPaletteRows[][16] __asm__("data_03003A60");
+extern u16 gSpritePalette[][16];
 
 extern void *DefinitionRecordIdentity(void *object) __asm__("func_080DD350");
 extern u32 ReadActorResourceFlags(const struct ActorResourceOwnerView *owner, u8 *first, u8 *second) __asm__("func_08099C04");
@@ -14,7 +14,7 @@ extern void SetSpriteFlipX(void *object, u8 value);
 extern void SetSpriteFlipY(void *object, u8 value);
 extern void SetSpriteTile(void *object, s16 value);
 extern u8 ReadActorPaletteIndex(const void *object) __asm__("func_08099C10");
-extern void BiosCpuSet(const void *source, void *destination, u32 control) __asm__("func_0814186C");
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void SetSpritePalette(void *object, s8 value);
 
 enum DefinitionPaletteSelection { DEFINITION_PALETTE_KEEP_SOURCE = 0xFF };
@@ -44,7 +44,7 @@ void CopyActorResourceToDefinitionObject(void *source, void *destination, u8 pal
     SetSpriteTile(destination, ReadDefinitionActorHandleValue16(source));
     current = ReadActorPaletteIndex(source);
     if (palette != DEFINITION_PALETTE_KEEP_SOURCE) {
-        BiosCpuSet(gDefinitionPaletteRows[current], gDefinitionPaletteRows[palette], 16);
+        CpuSet(gSpritePalette[current], gSpritePalette[palette], 16);
         current = palette;
     }
     SetSpritePalette(destination, current);

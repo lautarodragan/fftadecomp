@@ -24,7 +24,7 @@ typedef struct {
 
 typedef void (*Initialize08068660)(void *destination, u32 size);
 
-extern Initialize08068660 g_callbacks_0836D4B8[];
+extern Initialize08068660 gClearBytes[];
 extern u8 data_08393ACA[];
 extern u32 func_08067F14(InventoryRecord08068660 **output, u8 key);
 
@@ -34,9 +34,9 @@ void func_08068660(Object08068660 *object)
 {
     s32 index;
 
-    g_callbacks_0836D4B8[0](object->field_B4, 8);
+    gClearBytes[0](object->field_B4, 8);
     object->field_0C = 0;
-    g_callbacks_0836D4B8[0](object->field_00 + 0xA04, 32);
+    gClearBytes[0](object->field_00 + 0xA04, 32);
     for (index = 0; index < 6; index++) {
         if (func_08067F14(0, data_08393ACA[index])) {
             object->field_B4[object->field_0C] = data_08393ACA[index];

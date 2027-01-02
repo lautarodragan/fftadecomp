@@ -10,7 +10,7 @@ typedef void (*ClearWorkBufferBytes)(void *, u32);
 void *CreateManagedTaskWorkBuffer(void) __asm__("CoreConsumer_0008F79C");
 void *CreateManagedTaskWorkBuffer(void)
 {
-    void *buffer = Allocate_08007138(*(void **)ADDRESS_0200F458, 364);
+    void *buffer = AllocateMemory(*(void **)ADDRESS_0200F458, 364);
     (*(ClearWorkBufferBytes *)ADDRESS_0836D4B8)(buffer, 364);
     return buffer;
 }

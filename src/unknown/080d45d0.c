@@ -13,9 +13,9 @@ typedef struct PaletteRows080D45D0 {
     u16 values[1];
 } PaletteRows080D45D0;
 
-extern u16 data_03003860[];
-extern u16 data_03003A60[];
-extern void (*data_0836D4BC)(void *destination, const void *source, u32 size);
+extern u16 gPaletteBuffer[];
+extern u16 gSpritePalette[];
+extern void (*gCopyBytes)(void *destination, const void *source, u32 size);
 
 /* Complete [0x080D45D0, 0x080D465C): 140 bytes, 62 instructions. */
 void func_080D45D0(const PaletteRows080D45D0 *rows, u8 index, u8 bank,
@@ -26,15 +26,15 @@ void func_080D45D0(const PaletteRows080D45D0 *rows, u8 index, u8 bank,
     u8 row;
 
     if (bank == 0)
-        destination = data_03003860 + index * 16;
+        destination = gPaletteBuffer + index * 16;
     else
-        destination = data_03003A60 + index * 16;
+        destination = gSpritePalette + index * 16;
     destination++;
     source = rows->values;
     for (row = 0; row < first_row; row++)
         source += rows->columns;
     for (row = 0; row < count; row++) {
-        data_0836D4BC(destination, source, rows->columns * sizeof(u16));
+        gCopyBytes(destination, source, rows->columns * sizeof(u16));
         destination += 16;
         source += rows->columns;
     }

@@ -4,8 +4,6 @@
 .thumb_set CreateSequenceDefinition, 0x080d3e9d
 .global CreateSequenceTimer
 .thumb_set CreateSequenceTimer, 0x080dfd69
-.global GetDisplayMask
-.thumb_set GetDisplayMask, 0x080035a9
 .global GetRecordViewData
 .thumb_set GetRecordViewData, 0x080d3905
 .global PollSequenceDefinition

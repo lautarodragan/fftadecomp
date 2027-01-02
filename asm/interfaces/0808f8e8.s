@@ -8,18 +8,8 @@
 .thumb_set CallCopy, 0x08142251
 .global GetPaletteBank
 .thumb_set GetPaletteBank, 0x080cbabd
-.global LoadSnapshotContent
-.thumb_set LoadSnapshotContent, 0x08005319
-.global StageDmaChannelTransfer
-.thumb_set StageDmaChannelTransfer, 0x08000d49
-.global gBattleState
-.set gBattleState, 0x03000940
 .global gCategoryFivePhaseTable
 .set gCategoryFivePhaseTable, 0x08394096
-.global gClearRoutine
-.set gClearRoutine, 0x0836d4b8
-.global gCopyRoutine
-.set gCopyRoutine, 0x0836d4bc
 .global gDefaultPhaseTable
 .set gDefaultPhaseTable, 0x08394088
 .global gPaletteDestination
@@ -30,5 +20,3 @@
 .set gSequenceSources, 0x08394058
 .global gSnapshotContentBank
 .set gSnapshotContentBank, 0x083c1834
-.global gTransferState
-.set gTransferState, 0x030008b0

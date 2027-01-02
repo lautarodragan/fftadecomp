@@ -57,7 +57,7 @@ typedef struct {
 typedef u32 (*Callback08115560)(void *, void *, void *);
 
 extern const u8 data_083A3848[];
-extern void *func_08005B6C(Callback08115560, u16, Request08115560 *, void *);
+extern void *CreateTask(Callback08115560, u16, Request08115560 *, void *);
 extern void *func_080DFED8(void *);
 extern void *func_080E051C(void *);
 extern void *func_080E05DC(void *);
@@ -67,7 +67,7 @@ extern void GetCamera(s16 *, s16 *);
 extern void func_080D38B4(void);
 extern void ShowMapLayers(void);
 extern void GetMapBackgrounds(u8 *, u8 *);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void SetCamera(s16, s16);
 extern void RequestMapRedraw(void);
 extern void func_08115ACC(void *);
@@ -88,8 +88,8 @@ static inline void enable_layers(void)
     u8 second;
 
     GetMapBackgrounds(&first, &second);
-    g_control_flags_03000940.display |= func_080035A8(first);
-    g_control_flags_03000940.display |= func_080035A8(second);
+    gDisplayRegisters.display |= GetBackgroundDisplayBit(first);
+    gDisplayRegisters.display |= GetBackgroundDisplayBit(second);
 }
 
 u32 func_08115560(void *task, Event08115560 *event, Payload08115560 *payload)
@@ -132,7 +132,7 @@ u32 func_08115560(void *task, Event08115560 *event, Payload08115560 *payload)
             break;
         request.first = &payload->first_value;
         request.second = &payload->second_value;
-        payload->child0 = func_08005B6C(func_08113FEC, 0x160, &request, task);
+        payload->child0 = CreateTask(func_08113FEC, 0x160, &request, task);
         event->phase++;
         break;
     }
@@ -143,7 +143,7 @@ u32 func_08115560(void *task, Event08115560 *event, Payload08115560 *payload)
             break;
         request.first = payload->unknown_10;
         request.second = payload->unknown_14;
-        payload->child1 = func_08005B6C(func_081141EC, 0x2C, &request, task);
+        payload->child1 = CreateTask(func_081141EC, 0x2C, &request, task);
         event->phase++;
         break;
     }
@@ -154,7 +154,7 @@ u32 func_08115560(void *task, Event08115560 *event, Payload08115560 *payload)
             break;
         request.first = payload->unknown_10;
         request.second = payload->unknown_14;
-        payload->child2 = func_08005B6C(func_08114438, 0x80, &request, task);
+        payload->child2 = CreateTask(func_08114438, 0x80, &request, task);
         event->phase++;
         break;
     }
@@ -165,7 +165,7 @@ u32 func_08115560(void *task, Event08115560 *event, Payload08115560 *payload)
             break;
         request.first = payload->unknown_10;
         request.second = payload->unknown_14;
-        payload->child3 = func_08005B6C(func_08114910, 0x1A0, &request, task);
+        payload->child3 = CreateTask(func_08114910, 0x1A0, &request, task);
         event->phase++;
         break;
     }
@@ -176,7 +176,7 @@ u32 func_08115560(void *task, Event08115560 *event, Payload08115560 *payload)
             break;
         request.first_value = payload->first_value;
         request.second_value = payload->second_value;
-        payload->child4 = func_08005B6C(func_08114DBC, 0x24, &request, task);
+        payload->child4 = CreateTask(func_08114DBC, 0x24, &request, task);
         event->phase++;
         break;
     }
@@ -186,7 +186,7 @@ u32 func_08115560(void *task, Event08115560 *event, Payload08115560 *payload)
         if (payload->child4 != 0)
             break;
         /* The ROM passes this request without initialising it. */
-        payload->child5 = func_08005B6C(func_08114F1C, 0x24, &request, task);
+        payload->child5 = CreateTask(func_08114F1C, 0x24, &request, task);
         event->phase++;
         break;
     }
@@ -196,7 +196,7 @@ u32 func_08115560(void *task, Event08115560 *event, Payload08115560 *payload)
         if (payload->child5 != 0)
             break;
         /* The ROM passes this request without initialising it. */
-        payload->child6 = func_08005B6C(func_081151A0, 0x30, &request, task);
+        payload->child6 = CreateTask(func_081151A0, 0x30, &request, task);
         event->phase++;
         break;
     }
@@ -206,7 +206,7 @@ u32 func_08115560(void *task, Event08115560 *event, Payload08115560 *payload)
         if (payload->child6 != 0)
             break;
         /* The ROM passes this request without initialising it. */
-        payload->child7 = func_08005B6C(func_081154D8, 0x10, &request, task);
+        payload->child7 = CreateTask(func_081154D8, 0x10, &request, task);
         event->phase++;
         break;
     }

@@ -24,7 +24,7 @@ typedef struct {
 
 extern void DrawGlyph(void *text, s32 character);
 extern void MoveTextPen(void *text, s16 amount);
-extern void func_08141570(s32 player_id, u16 song_id);
+extern void PlaySoundOn(s32 player_id, u16 song_id);
 
 u32 StepSentenceTitle(State08128B4C *state)
 {
@@ -45,7 +45,7 @@ u32 StepSentenceTitle(State08128B4C *state)
     if (c & 0x80) {
         DrawGlyph(state->text, (u16)((c << 8) | p[1]) & 0x7FFF);
         state->script += 2;
-        func_08141570(1, state->sound++ + 0x1DD);
+        PlaySoundOn(1, state->sound++ + 0x1DD);
         if (state->sound > 2)
             state->sound = 0;
     } else if (c == 0x40) {

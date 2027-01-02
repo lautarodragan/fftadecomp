@@ -22,9 +22,9 @@
 .thumb_set ContinueDialog, 0x08013365
 .global DrawDialogPortrait
 .thumb_set DrawDialogPortrait, 0x08011c61
-.global gFontA
-.set gFontA, 0x030008b0
-.global gFontB
-.set gFontB, 0x03000990
+.global gBackground2
+.set gBackground2, 0x030008b0
+.global gBackground3
+.set gBackground3, 0x03000990
 .global gStyle
 .set gStyle, 0x083916c0

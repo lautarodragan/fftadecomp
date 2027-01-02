@@ -31,8 +31,8 @@ extern Record02009000 g_records_02009000[];
 extern void *data_02008FF8;
 
 void func_0800C1C8(u8 index);
-void func_08007170(void *owner, u8 *object);
-void *func_08007138(void *owner, u32 bytes);
+void FreeMemory(void *owner, u8 *object);
+void *AllocateMemory(void *owner, u32 bytes);
 
 /* Complete target: [0x0800AFAC, 0x0800B0AC), 256 bytes. */
 u32 func_0800AFAC(u32 source_arg, u32 format_arg, u32 size_arg, u32 index_arg,
@@ -92,9 +92,9 @@ u32 func_0800AFAC(u32 source_arg, u32 format_arg, u32 size_arg, u32 index_arg,
     record->field_14 = field_14;
     record->source = source;
     if (record->buffer != 0) {
-        func_08007170(data_02008FF8, record->buffer);
+        FreeMemory(data_02008FF8, record->buffer);
     }
-    record->buffer = func_08007138(data_02008FF8, record->byte_count);
+    record->buffer = AllocateMemory(data_02008FF8, record->byte_count);
     record->field_10 = 0;
     record->x = 0;
     record->y = 0;

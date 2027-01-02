@@ -6,7 +6,7 @@ typedef struct {u8 count,unknown1[3];u8 *coordinates;}Route;
 extern Wandering *CurrentWandering asm("CurrentWandering");
 extern Route Routes[2] asm("Routes");
 extern s8 Directions[4][2] asm("Directions");
-extern s32 RandomWord(void) asm("RandomWord"),SignedRemainder(s32,s32) asm("SignedRemainder");
+extern s32 NextRandom(void),__modsi3(s32,s32);
 extern void *ReplaceActor(void*,void*,u32,u32,u32,u32,u32) asm("ReplaceActor");
 extern u32 ActorComplete(void*) asm("ActorComplete"),GetActorProperty(void*) asm("GetActorProperty");
 extern void SetParentState(void*,u32,u32) asm("SetParentState"),SetActorProperty(void*,u32) asm("SetActorProperty");
@@ -19,7 +19,7 @@ void UpdateAuthoredRouteWandering(u8 slot)
  s16 initial_x,initial_y,target_x,target_y;
  switch(CurrentWandering->state[slot]){
  case 0:{
-  u32 random=(u16)SignedRemainder((s16)RandomWord(),255);
+  u32 random=(u16)__modsi3((s16)NextRandom(),255);
   u8 direction,match_count;
   u32 property;
   if(random>99){
@@ -51,7 +51,7 @@ void UpdateAuthoredRouteWandering(u8 slot)
    direction++;
   }while(direction<=3);
   if(match_count==0)break;
-  random=(u16)SignedRemainder((s16)RandomWord(),match_count);
+  random=(u16)__modsi3((s16)NextRandom(),match_count);
   CurrentWandering->destination_x[slot]=Routes[slot].coordinates[candidate_indices[random]];
   CurrentWandering->destination_y[slot]=Routes[slot].coordinates[candidate_indices[random]+1];
   CurrentWandering->direction[slot]=candidate_directions[random];

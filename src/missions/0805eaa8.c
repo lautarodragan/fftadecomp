@@ -21,8 +21,8 @@ typedef struct {u16 held, pressed;} KeyState;
 extern MissionRoot *mission_root;
 extern MissionContext gTextContext;
 extern MissionSave mission_save;
-extern KeyState keys;
-extern u8 mission_display[];
+extern KeyState gKeys;
+extern u8 gBackground2[];
 typedef char root_size_check[sizeof(MissionRoot)==0x1458 ? 1 : -1];
 extern u16 UpdateDialog(void);
 extern void ContinueDialog(void);
@@ -180,7 +180,7 @@ u32 AdvanceMissionSelectionPanel(void)
             mission_root->second_continuation = 16;
             mission_root->state = 18;
         }
-        DrawMissionPane(mission_display,0,0,20,17,1);
+        DrawMissionPane(gBackground2,0,0,20,17,1);
         break;
     }
     case 16:
@@ -194,7 +194,7 @@ u32 AdvanceMissionSelectionPanel(void)
         mission_root->state = 2;
         break;
     case 17:
-        if (keys.pressed & 1) {
+        if (gKeys.pressed & 1) {
             Mission *mission;
             mission_root->field11a1 = 0;
             SetPanelRequest(3,0);

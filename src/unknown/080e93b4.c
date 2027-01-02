@@ -48,7 +48,7 @@ typedef struct {
     u8  *flags;
 } Table;
 
-void func_08006ADC(Table *t, u8 index, u32 value);
+void SetRoutine(Table *t, u8 index, u32 value);
 
 /* 0x0801CD4C - 26 bytes + literal pool - MATCH.
  * NB: keep the 0x02007F10 address in a variable in the function body - as a
@@ -210,7 +210,7 @@ typedef struct StagedState {
     void *record_child;
 } StagedState;
 
-extern u32 func_080035A8(u8 index);
+extern u32 GetBackgroundDisplayBit(u8 index);
 extern void func_080D38B4(void);
 extern void *func_080D3E9C(const void *data, void *parent);
 extern void *func_080D3F08(void *object);
@@ -289,7 +289,7 @@ u32 func_080E93B4(void *task, void *descriptor, void *payload)
         state->second_child = func_080D4774(state->second_child);
         if (state->second_child != 0)
             break;
-        mask = func_080035A8(2);
+        mask = GetBackgroundDisplayBit(2);
         *(u16 *)ADDRESS_03000940 &= ~mask;
         state->coordinate_child = func_080D6134(state->coordinate_child);
         if (state->coordinate_child != 0)

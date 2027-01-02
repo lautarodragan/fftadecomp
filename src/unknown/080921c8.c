@@ -25,14 +25,14 @@ typedef struct {
 
 extern RequestNode data_0200F460[2];
 extern u8 data_0600C800[];
-extern TransferState data_030008B0;
-extern void func_08000B68(RequestNode *entry, u32 first, u32 second, u16 count);
-extern void func_08000B20(RequestNode *entry, u16 first, u32 second, u16 count);
+extern TransferState gBackground2;
+extern void QueueDmaFill32(RequestNode *entry, u32 first, u32 second, u16 count);
+extern void QueueDmaFill16(RequestNode *entry, u16 first, u32 second, u16 count);
 
 /* 0x080921C8..0x08092210: 72 bytes, 26 instructions. */
 void func_080921C8(u32 palette)
 {
-    func_08000B68(&data_0200F460[0], 0x77777777, (u32)data_0600C800, 8);
-    func_08000B20(&data_0200F460[1], (palette << 12) | 0x640,
-                  data_030008B0.destination, 0x400);
+    QueueDmaFill32(&data_0200F460[0], 0x77777777, (u32)data_0600C800, 8);
+    QueueDmaFill16(&data_0200F460[1], (palette << 12) | 0x640,
+                  gBackground2.destination, 0x400);
 }

@@ -12,8 +12,6 @@
 .thumb_set CreateDefinitionResource, 0x080d4b65
 .global CreateDefinitionSequence
 .thumb_set CreateDefinitionSequence, 0x080dfd8d
-.global CreateDefinitionTask
-.thumb_set CreateDefinitionTask, 0x08005b6d
 .global FinishDefinitionSequence
 .thumb_set FinishDefinitionSequence, 0x080d38b5
 .global GetDefinitionTargetRecord
@@ -32,8 +30,6 @@
 .thumb_set PollDefinitionTaskArray, 0x080e0571
 .global QueryDefinitionTargets
 .thumb_set QueryDefinitionTargets, 0x080d8925
-.global ReadDisplayHighMaskWord
-.thumb_set ReadDisplayHighMaskWord, 0x080035a9
 .global gAuxiliarySequence
 .set gAuxiliarySequence, 0x0894d7e4
 .global gChildEntry

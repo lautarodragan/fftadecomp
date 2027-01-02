@@ -29,7 +29,7 @@ typedef u32 (*TaskCallback08025688)(void *, TaskDescriptor08025688 *, void *);
 extern MenuState08025688 *data_0200F438;
 extern TextArguments08025688 gTextContext;
 extern u32 func_08029188(void *, TaskDescriptor08025688 *, void *);
-extern void *func_08005954(void *, TaskCallback08025688, u16,
+extern void *CreateTaskIn(void *, TaskCallback08025688, u16,
                          TaskDescriptor08025688 *, void *);
 
 void func_08025688(u16 identifier, u16 value, const void *argument)
@@ -39,7 +39,7 @@ void func_08025688(u16 identifier, u16 value, const void *argument)
     data_0200F438->enabled = 0;
     data_0200F438->mode = 12;
     data_0200F438->status = 0;
-    g_control_flags_03000940.display |= 0xC00;
+    gDisplayRegisters.display |= 0xC00;
     if (identifier == 0)
         data_0200F438->identifier = value;
     else if (!(identifier & 0x4000))
@@ -49,5 +49,5 @@ void func_08025688(u16 identifier, u16 value, const void *argument)
     gTextContext.value = value;
     gTextContext.argument = argument;
     descriptor.delay = 11;
-    func_08005954(data_0200F438->manager, func_08029188, 0xA4, &descriptor, 0);
+    CreateTaskIn(data_0200F438->manager, func_08029188, 0xA4, &descriptor, 0);
 }

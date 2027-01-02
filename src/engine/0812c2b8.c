@@ -30,12 +30,12 @@ struct GameState0812C2B8 {
 };
 
 extern struct GameState0812C2B8 g_state_02000000;
-extern u8 data_030008B0[];
-extern u8 data_03000990[];
+extern u8 gBackground2[];
+extern u8 gBackground3[];
 extern u8 data_02003CB0[];
 
 extern void func_08121B78(u8 *object);
-extern void *func_081443FC(void *destination, const void *source, u32 size);
+extern void *memcpy(void *destination, const void *source, u32 size);
 extern void *func_08121B64(u32 size);
 extern void StopBackdrop(void);
 extern void StartDialog(void *resource, u32 first, u32 second,
@@ -43,14 +43,14 @@ extern void StartDialog(void *resource, u32 first, u32 second,
                           u32 count, u32 mode, u32 value);
 extern void SetDialogConfirmKeys(u16 value);
 extern u16 UpdateDialog(void);
-extern void func_08145798(void);
-extern void func_081452F4(void);
-extern void func_080033C8(u16 count);
-extern u32 func_0813B480(u8 mode, void *data);
+extern void m4aSoundVSyncOff(void);
+extern void m4aMPlayAllStop(void);
+extern void WaitForVBlanks(u16 count);
+extern u32 LoadGame(u8 mode, void *data);
 extern void func_0812C170(void);
-extern u32 func_0813B0D4(u8 mode, void *data);
-extern void func_081457FC(void);
-extern void func_08141540(u16 song_id);
+extern u32 SaveGame(u8 mode, void *data);
+extern void m4aSoundVSyncOn(void);
+extern void PlaySound(u16 song_id);
 extern void ContinueDialog(void);
 extern void ChangeDialogText(u8 kind, u16 entry);
 extern void func_080231C0(void);
@@ -67,12 +67,12 @@ u32 func_0812C2B8(void *context, struct Command0812C2B8 *command,
         }
         break;
     case 0: {
-        __typeof__(g_control_flags_03000940) *control;
+        __typeof__(gDisplayRegisters) *control;
 
         runtime->owner = command->owner;
         runtime->counter = 0;
-        control = &g_control_flags_03000940;
-        func_081443FC(runtime->saved_display, control, 0x50);
+        control = &gDisplayRegisters;
+        memcpy(runtime->saved_display, control, 0x50);
         runtime->resource = func_08121B64(0xA04);
         control->display |= 0xC00;
         control->bldcnt_lo &= 0xE3;
@@ -85,8 +85,8 @@ u32 func_0812C2B8(void *context, struct Command0812C2B8 *command,
             command->state = 0x106;
             break;
         }
-        StartDialog(runtime->resource, 1, 31, data_030008B0,
-                      data_03000990, 2, 2, 24, 4, 0x3A0);
+        StartDialog(runtime->resource, 1, 31, gBackground2,
+                      gBackground3, 2, 2, 24, 4, 0x3A0);
         SetDialogConfirmKeys(2);
         command->state = 0x101;
         break;
@@ -103,12 +103,12 @@ u32 func_0812C2B8(void *context, struct Command0812C2B8 *command,
         }
         break;
     case 0x104:
-        func_08145798();
-        func_081452F4();
-        func_080033C8(2);
+        m4aSoundVSyncOff();
+        m4aMPlayAllStop();
+        WaitForVBlanks(2);
         /* Both results are tested as bytes (lsls #24 at 0x0812C424 and
          * 0x0812C454); merged 08139C70 tests the whole word. */
-        if (!(u8)func_0813B480(runtime->index, data_02003CB0)) {
+        if (!(u8)LoadGame(runtime->index, data_02003CB0)) {
             if (runtime->counter > 1) {
                 runtime->message = 28;
                 command->state = 0x103;
@@ -122,7 +122,7 @@ u32 func_0812C2B8(void *context, struct Command0812C2B8 *command,
         }
         break;
     case 0x105:
-        if (!(u8)func_0813B0D4(runtime->index, data_02003CB0)) {
+        if (!(u8)SaveGame(runtime->index, data_02003CB0)) {
             if (runtime->counter <= 1) {
                 runtime->counter++;
             } else {
@@ -135,8 +135,8 @@ u32 func_0812C2B8(void *context, struct Command0812C2B8 *command,
         }
         break;
     case 0x103:
-        func_081457FC();
-        func_08141540(0x70);
+        m4aSoundVSyncOn();
+        PlaySound(0x70);
         ContinueDialog();
         ChangeDialogText(1, runtime->message);
         command->state = 0x102;

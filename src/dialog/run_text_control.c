@@ -42,7 +42,7 @@ struct RuntimeDialogFields {
 extern struct RuntimeDialogFields gRuntimeDialogFields;
 extern u8 gTextContext[];
 extern const s8 gSpeechLineOffsets[];
-extern void (* const gDialogBufferInitializer)(void *,u32);
+extern void (* const gClearBytes)(void *,u32);
 #define CURRENT (*current_dialog_cell)
 #define LIVE_DIALOG (*(struct DialogCommandContext **)ADDRESS_0200918C)
 #define TEXT (CURRENT->text_object)
@@ -65,7 +65,7 @@ extern u32 IsMissionDialog(u8);
 extern u32 IsSpeechOrNoticeDialog(u8);
 extern u32 IsNoticeDialog(u8);
 extern u32 WriteTextVariable(void *,u32);
-extern void PlayDialogCue(u32);
+extern void PlaySound(u32);
 
 u32 RunTextControl(void);
 u32 RunTextControl(void)
@@ -259,7 +259,7 @@ u32 RunTextControl(void)
         u8 *old_cursor;
         u32 biased_cursor;
         struct DialogCommandContext *context;
-        gDialogBufferInitializer(CURRENT->buffer,64);
+        gClearBytes(CURRENT->buffer,64);
         count=(u8)WriteTextVariable(CURRENT->buffer,CURRENT->cursor[2]);
         context=CURRENT;
         old_cursor=context->cursor;
@@ -294,7 +294,7 @@ u32 RunTextControl(void)
         u8 *old_cursor;
         u32 biased_cursor;
         struct DialogCommandContext *context;
-        gDialogBufferInitializer(CURRENT->buffer,64);
+        gClearBytes(CURRENT->buffer,64);
         WriteCharacterName(CURRENT->buffer,CURRENT->cursor[2]);
         context=CURRENT;
         old_cursor=context->cursor;
@@ -317,7 +317,7 @@ u32 RunTextControl(void)
     }
     case 33-33: {
         u8 *cue_cursor=CURRENT->cursor;
-        if (cue_cursor[2]) PlayDialogCue((cue_cursor[2])+147);
+        if (cue_cursor[2]) PlaySound((cue_cursor[2])+147);
         CURRENT->control28=1;
         CURRENT->cursor+=3;
         break;

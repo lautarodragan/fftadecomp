@@ -2,14 +2,8 @@
 .thumb
 .global ApplyDefinitionRecordCurrentValue
 .thumb_set ApplyDefinitionRecordCurrentValue, 0x080de10d
-.global CopyDefinitionBytes
-.thumb_set CopyDefinitionBytes, 0x081443fd
 .global CopyDefinitionRecordCoordinates
 .thumb_set CopyDefinitionRecordCoordinates, 0x080dbd5d
-.global CopyOrFillFastWords
-.thumb_set CopyOrFillFastWords, 0x08141869
-.global CopyOrFillHalfwords
-.thumb_set CopyOrFillHalfwords, 0x0814186d
 .global CreateDefinitionRecordTask
 .thumb_set CreateDefinitionRecordTask, 0x080de4b1
 .global CreateDefinitionStageTask

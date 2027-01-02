@@ -9,19 +9,19 @@ struct ContentRecord {u8 unknown00[33]; u8 template_id; u8 unknown22[6];};
 struct UnitTemplate {u8 bytes[48];};
 struct DisplayShadow {u8 unknown00[74]; volatile u8 control_low,control_high,blend_a,blend_b;};
 extern u8 content_bank[];
-extern struct DisplayShadow display_shadow;
+extern struct DisplayShadow gDisplayRegisters;
 extern void (*const update_object)(void *,u32,u32,u32,u32,u32);
 extern void *GetContentConsumerContext(void);
 extern s32 CollectContextListPayloadsAt10(void *,struct Actor **);
 extern int ReadUnitStatusBit12(const struct Unit *);
-extern u16 ReadCurrentContentIndex(void);
+extern u16 GetCurrentMission(void);
 extern struct Unit *FindUnitPoolSlot(u32 reserved);
 extern void InitializeUnitFromTemplate(struct Unit *,const struct UnitTemplate *,u8);
 extern u8 ReadContentValue0(void);
 extern u8 ReadContentValue1(void);
 extern struct Actor *FindOrCreateActor(void *,struct Unit *);
 extern void SetActorState(struct Actor *,u16,s8,u16);
-extern void PlayEnabledSound(u16);
+extern void PlaySoundOnOwnPlayer(u16);
 #define OFF(T,F) ((u32)&(((T*)0)->F))
 typedef char UnitLayout[sizeof(struct Unit)==264?1:-1];
 typedef char EntranceLayout[sizeof(struct Entrance)==68?1:-1];
@@ -74,7 +74,7 @@ s32 AdvanceContentActorEntrance(u32 unused, struct Task *task, struct Entrance *
         if (entrance->selected) {
             task->phase = 257;
         } else {
-            u16 index = ReadCurrentContentIndex();
+            u16 index = GetCurrentMission();
             const struct ContentRecord *record = (const struct ContentRecord *)content_bank + index;
             const struct TemplateBankLink *link = (const struct TemplateBankLink *)(content_bank + 1160);
             s32 template_offset = record->template_id * 48 - 48;
@@ -91,17 +91,17 @@ s32 AdvanceContentActorEntrance(u32 unused, struct Task *task, struct Entrance *
         }
         break;
     case 257:
-        display_shadow.control_low = 64;
-        display_shadow.control_high = 63;
-        display_shadow.blend_a = 0;
-        display_shadow.blend_b = 16;
+        gDisplayRegisters.control_low = 64;
+        gDisplayRegisters.control_high = 63;
+        gDisplayRegisters.blend_a = 0;
+        gDisplayRegisters.blend_b = 16;
         entrance->timer = 0;
         SetActorState(entrance->selected, 3, 0, 0);
         entrance->selected->flags &= ~5;
         entrance->saved_height = entrance->selected->height;
         entrance->selected->height += 80;
         update_object(entrance->selected->object, 1, 0, 0, 0, 0);
-        PlayEnabledSound(200);
+        PlaySoundOnOwnPlayer(200);
         task->phase = 258;
         break;
     case 258: {
@@ -109,15 +109,15 @@ s32 AdvanceContentActorEntrance(u32 unused, struct Task *task, struct Entrance *
         s32 delta, step;
         if (++entrance->timer > 1) {
             entrance->timer = 0;
-            if (display_shadow.blend_a <= 15) {
-                s32 value = display_shadow.blend_a + 1;
-                display_shadow.blend_a = value;
-            } else if (display_shadow.blend_b != 0) {
-                s32 value = display_shadow.blend_b - 1;
-                display_shadow.blend_b = value;
+            if (gDisplayRegisters.blend_a <= 15) {
+                s32 value = gDisplayRegisters.blend_a + 1;
+                gDisplayRegisters.blend_a = value;
+            } else if (gDisplayRegisters.blend_b != 0) {
+                s32 value = gDisplayRegisters.blend_b - 1;
+                gDisplayRegisters.blend_b = value;
             } else {
                 update_object(entrance->selected->object, 0, 0, 0, 0, 0);
-                display_shadow.control_low = 0;
+                gDisplayRegisters.control_low = 0;
                 fade_complete = 1;
             }
         }

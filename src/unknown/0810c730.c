@@ -36,12 +36,12 @@ typedef struct {
 
 extern const u8 data_088F46CC[], data_0894C6A8[], data_0894D69C[];
 extern const u8 data_083A25E0[], data_083A25F8[], data_083A2618[];
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 
 extern void *func_080DD748(void *, s16 *, s16 *, s16 *);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
-extern u32 func_080035D0(u8);
-extern u32 func_080035A8(u8);
+extern u32 GetFirstBlendTargetBit(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D4704(const void *, void *);
 extern void *func_080D3E9C(const void *, void *);
 extern void func_080D3F84(void *, u8, u8);
@@ -62,15 +62,15 @@ s32 func_0810C730(void *context, Event0810C730 *event, State0810C730 *state)
         state->flags = event->flags;
         state->source = event->source;
         state->position = func_080DD748(state->source, &state->x, &state->y, 0);
-        data_03003860[0x61] = 0x7FFF;
+        gPaletteBuffer[0x61] = 0x7FFF;
         break;
     case 1:
         break;
     case 0x100:
         func_080D7220(data_088F46CC, 1, 3, 0, 0, 0);
-        g_control_flags_03000940.winout_lo = 63 & ~func_080035D0(3);
-        g_control_flags_03000940.winout_hi = 63;
-        g_control_flags_03000940.display |= 0x8000;
+        gDisplayRegisters.winout_lo = 63 & ~GetFirstBlendTargetBit(3);
+        gDisplayRegisters.winout_hi = 63;
+        gDisplayRegisters.display |= 0x8000;
         state->task1C = func_080D4704(data_0894C6A8, context);
         state->task18 = func_080D3E9C(data_0894D69C, context);
         func_080D3F84(state->task18, 8, 255);
@@ -94,8 +94,8 @@ s32 func_0810C730(void *context, Event0810C730 *event, State0810C730 *state)
         if (state->countdown != 0) {
             state->countdown--;
             if (state->countdown == 0) {
-                g_control_flags_03000940.display &= ~func_080035A8(3);
-                g_control_flags_03000940.display &= 0x7FFF;
+                gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
+                gDisplayRegisters.display &= 0x7FFF;
             }
         }
         state->task14 = func_080D6134(state->task14);

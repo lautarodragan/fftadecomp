@@ -19,13 +19,13 @@ typedef struct {
     u8 *tiles;
 } GraphicsState;
 
-extern GraphicsState data_030008B0;
+extern GraphicsState gBackground2;
 extern const u8 *const g_table_08526680[];
 
 extern void func_080CB980(void *buffer, u32 graphic);
 extern u8 func_080543CC(TileRun *run, u8 row);
 extern void ClearTextTiles(void *tiles, u16 count);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u16 DrawTextLine(void *text, void *tiles, const u8 *name, u8 style, u8 mode);
 
 void CoreClosure31_00053E4C(TileRun *run, void *text, u16 entry, u8 row, u8 style)
@@ -42,9 +42,9 @@ void CoreClosure31_00053E4C(TileRun *run, void *text, u16 entry, u8 row, u8 styl
     offset = func_080543CC(run, row);
     offset %= 5u;
     offset *= (u16)(run->width * 2);
-    tiles = data_030008B0.tiles + (run->tile + offset) * 32;
+    tiles = gBackground2.tiles + (run->tile + offset) * 32;
     ClearTextTiles(tiles + 128, (run->width - 2) * 2);
-    func_0814186C(icon, tiles, 64);
+    CpuSet(icon, tiles, 64);
     name = entry > 85 ? entry - 85 : entry;
     DrawTextLine(text, tiles + 128, g_table_08526680[name + 625], style, 1);
 }

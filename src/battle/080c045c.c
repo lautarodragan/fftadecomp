@@ -159,8 +159,8 @@ typedef struct {
 typedef void (*BufferInitializer080C045C)(void *destination, u32 size);
 typedef void (*BufferCopier080C045C)(void *destination, const void *source, u32 size);
 
-extern BufferInitializer080C045C const g_callbacks_0836D4B8[];
-extern BufferCopier080C045C const data_0836D4BC[];
+extern BufferInitializer080C045C const gClearBytes[];
+extern BufferCopier080C045C const gCopyBytes[];
 
 extern void *func_08022840(u32 size);
 extern void func_08022854(void *object);
@@ -256,14 +256,14 @@ u8 func_080C045C(State080C045C *state)
         state->unknown_54B1 = state->unknown_54D3_hi;
         state->unknown_54C2 = state->field_54DC;
         state->unknown_54C4 = state->field_54DE;
-        data_0836D4BC[0](state->commands, state->values, 4);
+        gCopyBytes[0](state->commands, state->values, 4);
         state->command_count = state->next;
         state->commands[state->command_count++] = 0;
         state->phase.state = 13;
         break;
     case 9:
         state->map = func_08022840(0x100);
-        g_callbacks_0836D4B8[0](state->map, 0x100);
+        gClearBytes[0](state->map, 0x100);
         state->scan_x = 0;
         state->scan_y = 0;
         state->phase.state = 10;
@@ -322,21 +322,21 @@ u8 func_080C045C(State080C045C *state)
                               &state->sides[state->side].candidates[state->candidate]
                                    .choices[state->choice],
                               (state->flags >> 3) & 1)) {
-            g_callbacks_0836D4B8[0](&state->search, sizeof(state->search));
+            gClearBytes[0](&state->search, sizeof(state->search));
             state->phase.state = 5;
             break;
         }
         if (state->side == 0) {
             if (state->sides[state->side].candidates[state->candidate]
                     .choices[state->choice].score >= 0) {
-                g_callbacks_0836D4B8[0](&state->search, sizeof(state->search));
+                gClearBytes[0](&state->search, sizeof(state->search));
                 state->phase.state = 5;
                 break;
             }
         } else {
             if (state->sides[state->side].candidates[state->candidate]
                     .choices[state->choice].score <= 0) {
-                g_callbacks_0836D4B8[0](&state->search, sizeof(state->search));
+                gClearBytes[0](&state->search, sizeof(state->search));
                 state->phase.state = 5;
                 break;
             }

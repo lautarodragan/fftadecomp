@@ -13,7 +13,7 @@ struct DefinitionStageStartup {
 };
 typedef char DefinitionStageStartupMustBe12Bytes[
     sizeof(struct DefinitionStageStartup) == 12 ? 1 : -1];
-extern TaskNode *CreateTaskInCurrentGroup(TaskCallback,u16,const u32 *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const u32 *,TaskNode *);
 extern void DefinitionStageCallback(TaskNode *,u16 *,void *);
 TaskNode *CreateDefinitionStageTask(const void *sequence, u8 count, u16 flags,
                                    u16 delay, TaskNode *parent)
@@ -30,5 +30,5 @@ TaskNode *CreateDefinitionStageTask(const void *sequence, u8 count, u16 flags,
     else if (flags & 16)
         startup.position_mode = 2;
     event[1] = (u32)&startup;
-    return CreateTaskInCurrentGroup(DefinitionStageCallback,16,event,parent);
+    return CreateTask(DefinitionStageCallback,16,event,parent);
 }

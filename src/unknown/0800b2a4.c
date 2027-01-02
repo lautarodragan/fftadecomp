@@ -54,13 +54,13 @@ typedef struct {
 
 extern void *data_02008FF8;
 extern Record0800B2A4 g_records_02009000[];
-extern void *func_08007138(void *, u32);
+extern void *AllocateMemory(void *, u32);
 extern u32 func_0800AF8C(Node0800B2A4 *);
 
 Node0800B2A4 *func_0800B2A4(u8 index, u32 value_14, u32 value_18,
                            u8 width, u8 height)
 {
-    Node0800B2A4 *node = func_08007138(data_02008FF8, sizeof(*node));
+    Node0800B2A4 *node = AllocateMemory(data_02008FF8, sizeof(*node));
     Node0800B2A4 **head;
     Node0800B2A4 **heads;
     Record0800B2A4 *records;

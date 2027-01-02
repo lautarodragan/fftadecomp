@@ -59,20 +59,20 @@ int func_080F4A70(void *owner, Event *event, State *s)
         s->y -= 8;
         break;
     case 0x100:
-        g_control_flags_03000940.bldcnt_lo = 0xbf;
-        g_control_flags_03000940.bldy_lo = 12;
-        g_control_flags_03000940.winin_lo = 0x1f;
-        g_control_flags_03000940.winin_hi = 0x3f;
-        g_control_flags_03000940.winout_lo = 0x1f;
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 0xff;
-        g_control_flags_03000940.win1h_hi = 0;
-        g_control_flags_03000940.win1h_lo = 0;
-        g_control_flags_03000940.win1v_hi = 0;
-        g_control_flags_03000940.win1v_lo = -1;
-        g_control_flags_03000940.display |= 0x6000;
+        gDisplayRegisters.bldcnt_lo = 0xbf;
+        gDisplayRegisters.bldy_lo = 12;
+        gDisplayRegisters.winin_lo = 0x1f;
+        gDisplayRegisters.winin_hi = 0x3f;
+        gDisplayRegisters.winout_lo = 0x1f;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 0xff;
+        gDisplayRegisters.win1h_hi = 0;
+        gDisplayRegisters.win1h_lo = 0;
+        gDisplayRegisters.win1v_hi = 0;
+        gDisplayRegisters.win1v_lo = -1;
+        gDisplayRegisters.display |= 0x6000;
         func_080E0608(&s->first, 4, 64, 26);
         func_080E0608(&s->second, 4, 64, 20);
         s->timer = 8;
@@ -95,8 +95,8 @@ int func_080F4A70(void *owner, Event *event, State *s)
         func_080DAC80(s->bottom, s->x, s->y, s->second.value,
                       (u16)(s->second.value >> 1));
         if (func_080E0690(&s->first) && func_080E0690(&s->second)) {
-            g_control_flags_03000940.bldcnt_lo = 0;
-            g_control_flags_03000940.display &= 0x9fff;
+            gDisplayRegisters.bldcnt_lo = 0;
+            gDisplayRegisters.display &= 0x9fff;
             event->state++;
         }
         break;

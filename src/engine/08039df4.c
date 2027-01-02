@@ -54,7 +54,7 @@ extern void FillWindow(u16 *, u8, u8, u16, u8, u16, u8);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern u16 GetTextWidthInTiles(const u8 *text);
 extern void DrawTextLine(void *context, void *destination, const u8 *text,
     u8 mode, u8 reset);
@@ -92,7 +92,7 @@ void func_08039DF4(u16 id)
      * reloads the pool word 0x0600AFE0 (0x08039F00, 0x08039F94) instead of
      * reusing r4 from 0x08039EBA. */
     clear = 0;
-    func_0814186C(&clear, (u8 *)0x0600AFE0, 0x01000280);
+    CpuSet(&clear, (u8 *)0x0600AFE0, 0x01000280);
     text = data_085668B0[0x51];
     width = GetTextWidthInTiles(text);
     DrawTextLine(g_state_03002810->text_state, (u8 *)0x0600AFE0, text, 0, 1);
@@ -106,7 +106,7 @@ void func_08039DF4(u16 id)
          * 0x08039F9A. */
         p = (u8 *)0x0600AFE0 + width * 64;
         func_080CB980(buffer, id);
-        func_0814186C(buffer, p, 0x40);
+        CpuSet(buffer, p, 0x40);
         p = g_table_08526680[text_index];
         palette = (func_080CB99C(id) + 13) << 12;
     } else {
@@ -114,7 +114,7 @@ void func_08039DF4(u16 id)
         icon = ability->icon ? ability->icon + 0x18A : 0;
         func_080CB980(buffer, icon);
         p = (u8 *)0x0600AFE0 + width * 64;
-        func_0814186C(buffer, p, 0x40);
+        CpuSet(buffer, p, 0x40);
         palette = (func_080CB99C(icon) + 13) << 12;
         p = g_table_08526680[id + 0x7B];
     }

@@ -33,7 +33,7 @@ extern TaskNode *CreateTripleObject(const void *,u8,int,int,u16,u8,u32,u32);
 extern void InitializeTripleRamp(struct TripleRamp *,u16,u16,u16);
 extern u8 UpdateTripleResources(TaskNode **,struct TripleRamp *,s16,s16);
 extern u32 TripleFollowupChild(TaskNode *,struct TripleEvent *,void *);
-extern TaskNode *CreateTripleChild(u32 (*)(TaskNode *,struct TripleEvent *,void *),u32,struct TripleEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct TripleEvent *,void *),u32,struct TripleEvent *,TaskNode *);
 extern TaskNode *PollTripleChild(TaskNode *);
 
 u32 AdvanceTimedTripleResourceEffectSequence(TaskNode *,struct TripleEvent *,struct TripleWork *)
@@ -107,7 +107,7 @@ u32 AdvanceTimedTripleResourceEffectSequence(TaskNode *task,struct TripleEvent *
         child_event.record=work->record;
         child_event.word8=0;
         child_event.word12=1;
-        work->child=CreateTripleChild(TripleFollowupChild,48,&child_event,task);
+        work->child=CreateTask(TripleFollowupChild,48,&child_event,task);
         UpdateTripleResources(work->resources,&work->ramp,work->x,work->y);
         event->phase++;
         break;

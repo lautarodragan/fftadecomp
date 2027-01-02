@@ -80,7 +80,7 @@ extern void *func_080E05DC(void *);
 extern u8 func_080D3B54(void *);
 extern void *func_080DDF68(void *, void **, u16, u8, u8 *, const void *,
                           u16, u16, void *);
-extern void *func_081443FC(void *destination, const void *source, u32 bytes);
+extern void *memcpy(void *destination, const void *source, u32 bytes);
 extern u8 func_080D8858(void *, u16);
 extern void *func_080DD4A4(void *, u8);
 extern void *func_080DD4C4(void *);
@@ -92,7 +92,7 @@ extern void *func_080DCFE4(void *, const void *, u8, u16, u16, void *, u16);
 extern u8 func_080DD580(void *);
 extern void func_080DBDA0(void *, s16 *, s16 *, s16 *);
 extern u32 func_0810D728(void *task, void *request, void *payload);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                            void *descriptor, void *parent);
 extern u16 MoveCameraInFrames(s16, s16, u16);
 extern void *func_080D6134(void *);
@@ -151,7 +151,7 @@ u32 func_0810DA58(void *task, Descriptor0810DA58 *descriptor,
         descriptor->phase++;
         break;
     case 0x101:
-        func_081443FC(kinds, data_08149F30, sizeof(kinds));
+        memcpy(kinds, data_08149F30, sizeof(kinds));
         if (payload->ready == 0)
             break;
         if (func_080D8858(payload->actor, 0) == 0) {
@@ -183,7 +183,7 @@ u32 func_0810DA58(void *task, Descriptor0810DA58 *descriptor,
             child.state = &payload->states[i];
             child.index = i;
             child.kind = kinds[i];
-            payload->children[i] = func_08005B6C(func_0810D728, 0xCC, &child,
+            payload->children[i] = CreateTask(func_0810D728, 0xCC, &child,
                 task);
         }
         payload->timer = 20;

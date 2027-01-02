@@ -32,7 +32,7 @@ struct Payload {
 
 extern const u8 data_083A34D8[];
 extern const u8 data_08504D8C[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 extern void *func_080D9914(u16, u16, void *);
 extern u16 func_080D499C(u16, u16);
 extern u16 *func_080D996C(void *);
@@ -46,7 +46,7 @@ extern u32 func_080D3904(void);
 extern void SetBackdropColors(u32);
 extern void func_080107D4(void *, s16, s16, u8);
 extern void RemoveSprite(void *);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D9B64(void *);
 extern void *func_080D3F08(void *);
 
@@ -122,8 +122,8 @@ u32 func_08112360(void *task, struct Descriptor *descriptor, struct Payload *pay
             }
         }
         if (func_080E0690(&payload->scanline)) {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
             descriptor->phase++;
         }
         break;

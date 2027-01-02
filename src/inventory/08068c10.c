@@ -107,9 +107,9 @@ typedef struct {
 } MenuContext;
 
 extern MenuContext *data_0200F428;
-extern MenuInput data_03000000;
-extern GraphicsState data_030008B0;
-extern GraphicsState data_03000990;
+extern MenuInput gKeys;
+extern GraphicsState gBackground2;
+extern GraphicsState gBackground3;
 extern GameState g_state_02000000;
 extern u8 data_0600B000[];
 extern u8 data_0600C800[];
@@ -162,7 +162,7 @@ extern void SaveFullRowsBehindDialog(void);
 extern void CloseMenu(Window *window, u8 appearance);
 extern u16 UpdateDialog(void);
 extern void func_0802A534(void);
-extern void func_08006B5C(Table *runner);
+extern void DisposeRoutines(Table *runner);
 extern void func_0802A2C0(u8 x, u8 y, u8 width, u8 height);
 extern void func_08069548(void *argument);
 extern void func_08069574(void *argument);
@@ -198,7 +198,7 @@ void func_08068C10(u8 index, u8 *state)
         func_0802B048(data_0200F428->message,
                       func_0802B548(data_0200F428->message), 4,
                       data_0200F428->message_base, data_0200F428->style,
-                      (data_0600B000 - data_030008B0.tiles) / 32);
+                      (data_0600B000 - gBackground2.tiles) / 32);
         func_0802B59C(data_0200F428->message, 0);
         func_0802B590(data_0200F428->message, 1);
         func_0806F028(data_0200F428->tiles_4AF4);
@@ -264,7 +264,7 @@ void func_08068C10(u8 index, u8 *state)
         break;
     case 61:
         if (func_0802B548(data_0200F428->message) == 5
-            && (data_03000000.pressed & 1)) {
+            && (gKeys.pressed & 1)) {
             data_0200F428->queue_index++;
             if (data_0200F428->queue[data_0200F428->queue_index] == 0xFFFF)
                 *state = 3;
@@ -293,7 +293,7 @@ void func_08068C10(u8 index, u8 *state)
     case 4:
         if (UpdateWindow(&data_0200F428->window)) {
             InitializeMenuListForWindow(&data_0200F428->window, data_0200F428->content,
-                          (data_0600C800 - data_030008B0.tiles) / 32,
+                          (data_0600C800 - gBackground2.tiles) / 32,
                           func_080C9540(0x31A) ? 11 : 9);
             if (func_080C9540(0x31A)) {
                 func_0806E60C(g_table_085567F0[33], &data_0200F428->window.list, 0, 0);
@@ -327,14 +327,14 @@ void func_08068C10(u8 index, u8 *state)
         func_08029F7C(&data_0200F428->window, 0x80, 0, 0,
                       data_0200F428->actions, 2);
         UpdateMenuCursors(&data_0200F428->window);
-        if (data_03000000.pressed & 4) {
+        if (gKeys.pressed & 4) {
             /* Each arm forms the table and the controls' address itself
              * (0x0806935E, 0x08069388); they share the tail at 0x08069394. */
             if (func_080C9540(0x31A))
                 help = data_0852A13E[data_08393B36[CURSOR_ROW(&data_0200F428->window.controls)]];
             else
                 help = data_0852A13E[data_08393B30[CURSOR_ROW(&data_0200F428->window.controls)]];
-            OpenHelpDialogAtRow(data_0200F428, help, &data_030008B0, &data_03000990, 2);
+            OpenHelpDialogAtRow(data_0200F428, help, &gBackground2, &gBackground3, 2);
             SetCurrentDialog(data_0200F428);
             SaveFullRowsBehindDialog();
             *state = 200;
@@ -350,13 +350,13 @@ void func_08068C10(u8 index, u8 *state)
             *state = data_0200F428->selection;
         break;
     case 22:
-        func_08006ADC(&data_0200F428->runner, 0, (u32)func_08069658);
+        SetRoutine(&data_0200F428->runner, 0, (u32)func_08069658);
         break;
     case 23:
-        func_08006ADC(&data_0200F428->runner, 0, (u32)func_0806B6D0);
+        SetRoutine(&data_0200F428->runner, 0, (u32)func_0806B6D0);
         break;
     case 24:
-        func_08006ADC(&data_0200F428->runner, 0, (u32)func_0806D664);
+        SetRoutine(&data_0200F428->runner, 0, (u32)func_0806D664);
         break;
     case 40:
         func_0802B53C(data_0200F428->message, 4);
@@ -375,7 +375,7 @@ void func_08068C10(u8 index, u8 *state)
         break;
     case 255:
         func_0802A534();
-        func_08006B5C(&data_0200F428->runner);
+        DisposeRoutines(&data_0200F428->runner);
         data_0200F428->state = 0xFE;
         func_0802A2C0(0, 0, 0, 0);
         break;

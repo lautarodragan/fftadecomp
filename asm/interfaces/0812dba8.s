@@ -42,5 +42,3 @@
 .thumb_set RetailCall_08133a58, 0x08133a59
 .global gRuleSaveStorage
 .set gRuleSaveStorage, 0x02000000
-.global gRuleWorkspace
-.set gRuleWorkspace, 0x0200f390

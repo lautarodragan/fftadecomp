@@ -16,8 +16,6 @@
 .thumb_set Destination, 0x80d8b7d
 .global DestroyChildren
 .thumb_set DestroyChildren, 0x80d5f75
-.global Divide
-.thumb_set Divide, 0x8141871
 .global Done
 .thumb_set Done, 0x80e0691
 .global InitTween
@@ -44,8 +42,6 @@
 .thumb_set RecordPart, 0x80dd4b5
 .global ReturnBindings
 .set ReturnBindings, 0x839efc8
-.global Root
-.thumb_set Root, 0x8141899
 .global Source
 .thumb_set Source, 0x80dbd5d
 .global Started

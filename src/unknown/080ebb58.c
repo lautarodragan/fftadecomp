@@ -43,16 +43,16 @@ typedef char PayloadMustBe28[sizeof(ChildPayload) == 28 ? 1 : -1];
  * halfword per row, both unaligned (read a byte at a time). */
 typedef struct __attribute__((packed)) { u16 count; u16 attribute[160]; } ScanTable;
 
-extern u32 LayerMask(u32);
-extern u32 WindowMask(u32);
-extern void SetMosaic(u32);
+extern u32 GetBackgroundDisplayBit(u32);
+extern u32 GetFirstBlendTargetBit(u32);
+extern void SetDisplayMode(u32);
 extern void DestroyTask(void *);
 typedef struct Descriptor080EBAA0 Descriptor080EBAA0;
 typedef struct Payload080EBAA0 Payload080EBAA0;
 extern u32 func_080EBAA0(void *, Descriptor080EBAA0 *, Payload080EBAA0 *);
 extern void *CreateTask(u32 (*)(void *, Descriptor080EBAA0 *, Payload080EBAA0 *),
                         u16, ChildPayload *, void *);
-extern u32 TaskFinished(void *);
+extern u32 IsTaskDone(void *);
 extern void SetCoordinates(void *, s32, s32, u32);
 extern void MoveCameraInFrames(s32, s32, u32);
 extern void GetCamera(u16 *, u16 *);
@@ -89,7 +89,7 @@ extern const u8 data_08399074[];
 extern const u8 data_08399044[];
 extern const u8 data_08399014[];
 
-#define DISPLAY (&g_control_flags_03000940)
+#define DISPLAY (&gDisplayRegisters)
 #define SCAN_TABLE (&data_0894E6C0)
 
 static inline void initialize_scanline_renderer(void *parent, Work *w)
@@ -109,7 +109,7 @@ static inline void initialize_scanline_renderer(void *parent, Work *w)
     for (; row <= 159; row++)
         rows[row].attribute = last;
     EnableRenderer(renderer, 1);
-    SetMosaic(1);
+    SetDisplayMode(1);
     w->renderer = renderer;
 }
 
@@ -243,9 +243,9 @@ u32 GraphicsObjectCallback48RetailAsm(void *parent, Event *event, Work *w)
                 LoadGraphic(data_088F4D70, 0, 2, 0, 0, 1);
                 w->sequence = CreateSequence(data_08399074, parent);
                 initialize_scanline_renderer(parent, w);
-                DISPLAY->winin_lo = 63 & ~WindowMask(2);
+                DISPLAY->winin_lo = 63 & ~GetFirstBlendTargetBit(2);
                 DISPLAY->winout_lo = 63;
-                DISPLAY->winout_hi = 63 & ~WindowMask(2);
+                DISPLAY->winout_hi = 63 & ~GetFirstBlendTargetBit(2);
                 DISPLAY->win0h_hi = 148;
                 DISPLAY->win0h_lo = 92;
                 DISPLAY->win0v_hi = 0;
@@ -293,7 +293,7 @@ u32 GraphicsObjectCallback48RetailAsm(void *parent, Event *event, Work *w)
     case 261:
         update_scanlines(w, &upper, &lower);
         w->phase += 512;
-        if (w->phase > 419 && TaskFinished(w->child) != 0) {
+        if (w->phase > 419 && IsTaskDone(w->child) != 0) {
             DestroyTask(w->child);
             w->child = 0;
             DestroyRenderer(w->renderer);
@@ -304,11 +304,11 @@ u32 GraphicsObjectCallback48RetailAsm(void *parent, Event *event, Work *w)
     case 262: {
         u16 control;
 
-        DISPLAY->display &= ~LayerMask(2);
+        DISPLAY->display &= ~GetBackgroundDisplayBit(2);
         DisableRenderer(w->renderer);
         control = DISPLAY->display & 0xDFFF;
         DISPLAY->display = control & 0x7FFF;
-        SetMosaic(0);
+        SetDisplayMode(0);
         if ((u8)RecordAllowsFinal(w->record, 0))
             event->phase++;
         else

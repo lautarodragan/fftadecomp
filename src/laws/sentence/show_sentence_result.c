@@ -26,20 +26,20 @@ typedef struct {
     u16 *tilemap;
 } Graphics0812949C;
 
-extern Graphics0812949C data_030008B0;
+extern Graphics0812949C gBackground2;
 extern u16 CarryOutSentence(State0812949C *state);
 extern void ClearTextTiles(void *destination, u16 count);
 extern void *func_08121B64(u32 size);
 extern void func_080CB980(void *object, u32 value);
 extern u8 func_080CB99C(u16 index);
 extern u16 GetTilemapIndex(u8 x, u8 y, u8 width);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_08121B78(u8 *object);
 extern u16 DrawTextLine(void *state, void *buffer, const u8 *text,
                          u8 style, u8 mode);
 extern u16 DrawTextCentered(void *state, void *buffer, const u8 *text,
                          u8 style, u8 width);
-extern void func_08141570(s32 player_id, u16 song_id);
+extern void PlaySoundOn(s32 player_id, u16 song_id);
 
 /* Complete [0x0812949C, 0x081295C8): 300 bytes, 127 instructions.
  * Once the delay has run out, asks CarryOutSentence for the next line and draws
@@ -58,7 +58,7 @@ u32 ShowSentenceResult(State0812949C *state)
         return 0;
     }
     code = CarryOutSentence(state);
-    tiles = data_030008B0.tiles + 0x3600;
+    tiles = gBackground2.tiles + 0x3600;
     ClearTextTiles(tiles, 28);
     if (code) {
         icon = func_08121B64(0x80);
@@ -73,18 +73,18 @@ u32 ShowSentenceResult(State0812949C *state)
             palette = func_080CB99C(code & 0x0fff) + 13;
             break;
         }
-        tilemap = data_030008B0.tilemap + GetTilemapIndex(10, 9, 32);
+        tilemap = gBackground2.tilemap + GetTilemapIndex(10, 9, 32);
         tilemap[0] = 0x1b0 | (palette << 12);
         tilemap[1] = 0x1b1 | (palette << 12);
         tilemap[32] = 0x1b2 | (palette << 12);
         tilemap[33] = 0x1b3 | (palette << 12);
-        func_0814186C(icon, tiles, 0x40);
+        CpuSet(icon, tiles, 0x40);
         tiles += 0x80;
         func_08121B78(icon);
         DrawTextLine(state->text, tiles, state->line, 0, 1);
     } else {
         DrawTextCentered(state->text, tiles, state->line, 0, 14);
     }
-    func_08141570(1, 123);
+    PlaySoundOn(1, 123);
     return 1;
 }

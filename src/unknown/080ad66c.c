@@ -91,19 +91,19 @@ void RetailCall_080a7ec4(u16);
 void RetailCall_0809836c(struct Actor *, u16, s8, u16);
 void RetailCall_0809a570(struct Actor *, u16, u16);
 void RetailCall_080a8390(int, int, s8 *, s8 *);
-u16 RetailCall_08002804(void);
-int RetailCall_08142950(int, int);
+u16 NextRandom(void);
+int __modsi3(int, int);
 void RetailCall_080e2c00(void *, s16, s16, s16, u8, u8);
 void RetailCall_0809d66c(s8, s8 *, s8 *);
 typedef void (*CopyCallback)(void *, const void *, u32);
 typedef void (*ClearCallback)(void *, u32);
-extern CopyCallback data_0836D4BC;
-extern ClearCallback data_0836D4B8;
+extern CopyCallback gCopyBytes;
+extern ClearCallback gClearBytes;
 extern u8 data_08394568[8], data_08394560[8];
 void RetailCall_08142250(void *, const void *, u32, CopyCallback);
 void RetailCall_0814224c(void *, u32, ClearCallback);
 int RetailCall_08099c34(struct Actor *);
-void RetailCall_08141520(u32);
+void PlaySoundOnOwnPlayer(u32);
 void RetailCall_0809a09c(struct Actor *);
 int RetailCall_080a9e6c(struct Motion *, int);
 u32 RetailCall_08099c64(struct Actor *);
@@ -113,12 +113,12 @@ void RetailCall_08022854(void *);
 struct Particle *RetailCall_080a97ec(struct Particle *, int, int, int, int, int);
 struct Particle *RetailCall_080a96b0(struct Particle *, int, int, int, int);
 void WorldToScreen(s16, s16, s16, s16 *, s16 *);
-void RetailCall_080018a0(void *, s32, s32, u8, int, int, int, int, int, s16, s16, u16, int);
-void RetailCall_08007ad0(struct Particle *);
+void DrawScaledSprite(void *, s32, s32, u8, int, int, int, int, int, s16, s16, u16, int);
+void StepHoming(struct Particle *);
 int RetailCall_08099c1c(struct Actor *, int, int);
 
-#define Random() RetailCall_08002804()
-#define RandomMod(n) RetailCall_08142950((s16)Random(), (n))
+#define Random() NextRandom()
+#define RandomMod(n) __modsi3((s16)Random(), (n))
 
 /* Places the shared effect at (x, height, z) and starts it. */
 #define SPAWN_EFFECT(motion, owner, ex, eheight, ez, ea, eb) { \
@@ -146,7 +146,7 @@ static inline void UpdateParticles(struct Motion *motion)
             } else if (particle->sprite != 0) {
                 int x, y, target_x, target_y;
 
-                RetailCall_08007ad0(particle);
+                StepHoming(particle);
                 x = particle->x >> 8;
                 y = particle->y >> 8;
                 target_x = particle->target_x >> 8;
@@ -179,7 +179,7 @@ static inline void UpdateParticles(struct Motion *motion)
                     alpha = -alpha;
                     if (alpha > 255)
                         alpha -= 255;
-                    RetailCall_080018a0(particle->sprite, x, y, particle->flags,
+                    DrawScaledSprite(particle->sprite, x, y, particle->flags,
                         0, 0, particle->parameter, 2, particle->mode,
                         particle->scale_x, particle->scale_y, (u16)(alpha << 8), 1);
                 }
@@ -326,13 +326,13 @@ int CoreRegion_000AD66C(struct Motion *motion, struct Actor *other, void *task, 
         motion->actor->height = height >> 8;
         RetailCall_0809836c(motion->actor, 7, motion->direction, motion->item);
         {
-            CopyCallback *copy = &data_0836D4BC;
+            CopyCallback *copy = &gCopyBytes;
 
             RetailCall_08142250(motion->descriptor0, data_08394568, 8, *copy);
             RetailCall_08142250(motion->descriptor1, data_08394568, 8, *copy);
         }
         {
-            ClearCallback *clear = &data_0836D4B8;
+            ClearCallback *clear = &gClearBytes;
 
             RetailCall_0814224c(motion->trails, sizeof(motion->trails), *clear);
         }
@@ -350,7 +350,7 @@ int CoreRegion_000AD66C(struct Motion *motion, struct Actor *other, void *task, 
             s32 *distance;
             int d;
 
-            RetailCall_08141520(127);
+            PlaySoundOnOwnPlayer(127);
             motion->flags |= 0xC;
             motion->trails[motion->subphase].x = motion->actor->x;
             motion->trails[motion->subphase].height = motion->actor->height + 24;
@@ -360,7 +360,7 @@ int CoreRegion_000AD66C(struct Motion *motion, struct Actor *other, void *task, 
                 u16 random = Random();
                 s32 *velocity = TRAIL_WORD(motion, axis.velocity, motion->subphase);
 
-                *velocity = ((s16)RetailCall_08142950((s16)random, 7) << 8) + 0x600;
+                *velocity = ((s16)__modsi3((s16)random, 7) << 8) + 0x600;
             } else {
                 motion->trails[1].descriptor = motion->descriptor1;
                 SetDescriptorFrame(motion, motion->descriptor1);
@@ -440,7 +440,7 @@ int CoreRegion_000AD66C(struct Motion *motion, struct Actor *other, void *task, 
                 s8 direction;
                 int lift;
 
-                RetailCall_08141520(123);
+                PlaySoundOnOwnPlayer(123);
                 motion->effect_x = other->x - motion->dx * 16;
                 lift = RandomMod(9) + 8;
                 motion->effect_height = lift + other->height;
@@ -502,10 +502,10 @@ int CoreRegion_000AD66C(struct Motion *motion, struct Actor *other, void *task, 
                 motion->state = 2;
             } else {
                 motion->pool = RetailCall_08022840(0xA00);
-                RetailCall_0814224c(motion->pool, 0xA00, data_0836D4B8);
+                RetailCall_0814224c(motion->pool, 0xA00, gClearBytes);
                 motion->capacity = 64;
                 motion->flags &= ~6;
-                RetailCall_0814224c(motion->cleared, sizeof(motion->cleared), data_0836D4B8);
+                RetailCall_0814224c(motion->cleared, sizeof(motion->cleared), gClearBytes);
                 RetailCall_0809836c(motion->actor, 7, motion->direction, motion->item);
                 motion->state = 5;
             }
@@ -518,7 +518,7 @@ int CoreRegion_000AD66C(struct Motion *motion, struct Actor *other, void *task, 
 
         if (pending == 0) {
             RetailCall_0809a570(motion->actor, 0, 0x100);
-            RetailCall_08141520(158);
+            PlaySoundOnOwnPlayer(158);
             motion->subphase = pending;
             motion->state = 4;
         }
@@ -543,7 +543,7 @@ int CoreRegion_000AD66C(struct Motion *motion, struct Actor *other, void *task, 
             motion->actor->z - (motion->dz << 5), &source_x, &source_y);
         {
             int scale_x = (s16)(RandomMod(257) + 128);
-            RetailCall_080018a0(data_08394560, source_x, source_y, 0, 0, 0, 0, 2, 0,
+            DrawScaledSprite(data_08394560, source_x, source_y, 0, 0, 0, 0, 2, 0,
                 scale_x, (s16)(RandomMod(257) + 128), 0, 1);
         }
         UpdateParticles(motion);
@@ -569,7 +569,7 @@ int CoreRegion_000AD66C(struct Motion *motion, struct Actor *other, void *task, 
                 particle->speed = 0x600;
                 particle->target_x = target_x << 8;
                 particle->target_y = target_y << 8;
-                RetailCall_08141520(224);
+                PlaySoundOnOwnPlayer(224);
                 RetailCall_0809a570(motion->actor, 0x100, 0);
                 motion->actor->x += motion->dx * 24;
                 motion->actor->z += motion->dz * 24;
@@ -660,7 +660,7 @@ int CoreRegion_000AD66C(struct Motion *motion, struct Actor *other, void *task, 
 
         other->height = motion->vertical.position >> 8;
         if (falling == 0) {
-            RetailCall_08141520(137);
+            PlaySoundOnOwnPlayer(137);
             RetailCall_0809836c(other, 5, other->direction, 0);
             SPAWN_EFFECT(motion, effect_owner, other->x, other->height, other->z, 2, 0);
             motion->flags = 0;

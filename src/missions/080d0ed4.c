@@ -15,7 +15,7 @@ void RetainOrRemoveMissionRecord(struct MissionRecord *record)
     } else {
         s32 index = 0;
         struct MissionNode *cursor = gRetentionMissionNodes;
-        void (*const *clear_callback)(void*,u32) = &gRetentionMissionClear;
+        void (*const *clear_callback)(void*,u32) = &gClearBytes;
         struct MissionNode *removed, *previous, *next;
         for (; index <= 63; index++, cursor++) {
             if (cursor->record == record) {

@@ -1,3 +1,17 @@
+/* 0x081418C0 ReadFlashId */
+/* 0x0814195C FlashTimerIntr */
+/* 0x08141984 SetFlashTimerIntr */
+/* 0x081419C0 StartFlashTimer */
+/* 0x08141A68 StopFlashTimer */
+/* 0x08141AAC ReadFlash1 */
+/* 0x08141AB0 SetReadFlash1 */
+/* 0x08141AF0 ReadFlash_Core */
+/* 0x08141B14 ReadFlash */
+/* 0x08141BB0 VerifyFlashSector_Core */
+/* 0x08141BE0 VerifyFlashSector */
+/* 0x08141C78 VerifyFlashSectorNBytes */
+/* 0x08141D10 ProgramFlashSectorAndVerify */
+/* 0x08141D54 ProgramFlashSectorAndVerifyNBytes */
 /* agb_flash.o of the AGB flash library, [0x0814189C, 0x08141D9C).
  * Bodies follow SAT-R/sa2 393357f src/lib/agb_flash/agb_flash.c (the
  * non-V126 branch); see include/libraries/flash/agb_flash.h for provenance.

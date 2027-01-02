@@ -58,9 +58,9 @@ typedef struct {
     u8 *tiles;
 } Graphics;
 extern State *data_0200F428;
-extern Graphics data_030008B0;
+extern Graphics gBackground2;
 extern u8 data_0600C000[];
-extern void func_0814186C(const void *source, void *dest, u32 control);
+extern void CpuSet(const void *source, void *dest, u32 control);
 extern u8 ListPardonCandidates(void);
 extern void InitializeMenuListForWindow(void *window, const void *content, u16 first, u16 second);
 extern void func_08057CDC(List *list, void *text, u8 entry, u8 row, u8 mode);
@@ -92,10 +92,10 @@ void SceneTaskDependency_000570D8(u8 position, u8 direction)
     data_0200F428->count = ListPardonCandidates();
     list = &data_0200F428->window.list;
     fill = 0;
-    func_0814186C(&fill, list->source,
+    CpuSet(&fill, list->source,
                  ListFillControl(list->width, list->columns));
     InitializeMenuListForWindow(&data_0200F428->window, data_0200F428->content,
-                 (data_0600C000 - data_030008B0.tiles) / 32,
+                 (data_0600C000 - gBackground2.tiles) / 32,
                  data_0200F428->count);
     list->position = position;
     for (row = 0, entry = list->position;

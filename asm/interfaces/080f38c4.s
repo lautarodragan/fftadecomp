@@ -14,10 +14,6 @@
 .thumb_set CreateVariantSequence, 0x080d4705
 .global CreateVariantStage
 .thumb_set CreateVariantStage, 0x080dfd8d
-.global CreateVariantTask
-.thumb_set CreateVariantTask, 0x08005b6d
-.global GetVariantDisplayMask
-.thumb_set GetVariantDisplayMask, 0x080035a9
 .global GetVariantFirstActor
 .thumb_set GetVariantFirstActor, 0x080dd47d
 .global GetVariantTargetCell

@@ -6,8 +6,6 @@
 .thumb_set ActorEffect, 0x080df8e9
 .global Coordinates
 .thumb_set Coordinates, 0x080d6099
-.global Copy
-.thumb_set Copy, 0x081443fd
 .global Extra
 .thumb_set Extra, 0x080dfd8d
 .global Marked
@@ -30,5 +28,3 @@
 .set data_08399B04, 0x08399b04
 .global data_08399B34
 .set data_08399B34, 0x08399b34
-.global memcpy
-.thumb_set memcpy, 0x081443fd

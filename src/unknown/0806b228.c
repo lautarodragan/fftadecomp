@@ -7,9 +7,9 @@ void SelectInventoryOperationContinuation(u8 *flow_state)
         u8 previous_state = *flow_state;
         root->resume_state = previous_state;
         *flow_state = 62;
-        PlayInventoryOperationCue(104);
+        PlaySound(104);
     } else {
         *flow_state = 80;
-        PlayInventoryOperationCue(105);
+        PlaySound(105);
     }
 }

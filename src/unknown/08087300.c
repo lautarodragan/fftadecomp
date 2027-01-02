@@ -29,10 +29,10 @@ typedef struct {
 
 extern State08087300 *data_03002818;
 extern u8 data_02003CB0[];
-extern Layer08087300 data_03000E60;
-extern Layer08087300 data_03000E80;
-extern Layer08087300 data_030008B0;
-extern Layer08087300 data_03000990;
+extern Layer08087300 gBackground0;
+extern Layer08087300 gBackground1;
+extern Layer08087300 gBackground2;
+extern Layer08087300 gBackground3;
 extern const u8 data_083A94CC[];
 extern const u8 data_083A9CA4[];
 extern const u8 data_083A93AC[];
@@ -48,9 +48,9 @@ extern u8 data_06012400[];
 extern u8 data_06012500[];
 extern u8 data_06013600[];
 
-extern void func_0814186C(const void *source, void *destination, u32 control);
-extern s32 func_08005318(const void *data, u8 *output, u16 start, u16 count);
-extern void func_0800543C(void *destination, const void *source);
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern s32 DecodeDictionaryEntries(const void *data, u8 *output, u16 start, u16 count);
+extern void DecompressLz(void *destination, const void *source);
 extern void func_08089660(void);
 
 void func_08087300(void)
@@ -67,40 +67,40 @@ void func_08087300(void)
 
     source_e60 = &fill_e60;
     *source_e60 = 0;
-    func_0814186C(source_e60, data_03000E60.map,
-                  (data_03000E60.width * data_03000E60.height) | 0x01000000);
+    CpuSet(source_e60, gBackground0.map,
+                  (gBackground0.width * gBackground0.height) | 0x01000000);
     source_e80 = &fill_e80;
     *source_e80 = 0;
-    func_0814186C(source_e80, data_03000E80.map,
-                  (data_03000E80.width * data_03000E80.height) | 0x01000000);
+    CpuSet(source_e80, gBackground1.map,
+                  (gBackground1.width * gBackground1.height) | 0x01000000);
     source_8b0 = &fill_8b0;
     *source_8b0 = 0;
-    func_0814186C(source_8b0, data_030008B0.map,
-                  (data_030008B0.width * data_030008B0.height) | 0x01000000);
+    CpuSet(source_8b0, gBackground2.map,
+                  (gBackground2.width * gBackground2.height) | 0x01000000);
     source_990 = &fill_990;
     *source_990 = 0;
-    func_0814186C(source_990, data_03000990.map,
-                  (data_03000990.width * data_03000990.height) | 0x01000000);
+    CpuSet(source_990, gBackground3.map,
+                  (gBackground3.width * gBackground3.height) | 0x01000000);
 
-    func_08005318(data_083A94CC, buffer, 0, 0);
-    func_0814186C(buffer, data_06008000, 0x520);
-    func_08005318(data_083A9CA4, buffer, 0, 0);
-    func_0814186C(buffer, data_06008A40, 0x420);
-    func_0800543C(buffer, data_083B4214);
-    func_0814186C(buffer, data_06009280, 0xE30);
-    func_0800543C(buffer, data_083BB7F0);
-    func_0814186C(buffer, data_0600AB60, 0x1C0);
-    func_08005318(data_083A93AC, buffer, 0, 0);
-    func_0814186C(buffer, data_06012400, 0x80);
-    func_0800543C(buffer, data_083BBC7C);
-    func_0814186C(buffer, data_06012500, 0x880);
-    func_0800543C(buffer, data_083B53A4);
-    func_0814186C(buffer, data_06013600, 0x440);
+    DecodeDictionaryEntries(data_083A94CC, buffer, 0, 0);
+    CpuSet(buffer, data_06008000, 0x520);
+    DecodeDictionaryEntries(data_083A9CA4, buffer, 0, 0);
+    CpuSet(buffer, data_06008A40, 0x420);
+    DecompressLz(buffer, data_083B4214);
+    CpuSet(buffer, data_06009280, 0xE30);
+    DecompressLz(buffer, data_083BB7F0);
+    CpuSet(buffer, data_0600AB60, 0x1C0);
+    DecodeDictionaryEntries(data_083A93AC, buffer, 0, 0);
+    CpuSet(buffer, data_06012400, 0x80);
+    DecompressLz(buffer, data_083BBC7C);
+    CpuSet(buffer, data_06012500, 0x880);
+    DecompressLz(buffer, data_083B53A4);
+    CpuSet(buffer, data_06013600, 0x440);
     func_08089660();
 
     data_03002818->field_28 = 0;
-    data_03002818->map_0C = data_03000E80.map;
-    data_03002818->map_10 = data_03000E60.map;
-    data_03002818->map_14 = data_03000990.map;
-    data_03002818->map_18 = data_030008B0.map;
+    data_03002818->map_0C = gBackground1.map;
+    data_03002818->map_10 = gBackground0.map;
+    data_03002818->map_14 = gBackground3.map;
+    data_03002818->map_18 = gBackground2.map;
 }

@@ -12,8 +12,8 @@ extern struct Task *CreateStage(const void*,u8,u16,u16,struct Task*);
 extern struct Task *PollPositioned(struct Task*);
 extern struct Task *PollAuxiliary(struct Task*);
 extern u32 PollPalettes(struct Task**,u16);
-extern u32 GetLayerMask(u8);
-extern volatile u16 gDisplayControl;
+extern u32 GetBackgroundDisplayBit(u8);
+extern volatile u16 gDisplayRegisters;
 extern const u8 gPositionSequence[],gResource[],gAuxiliary[],gPalette7[],gPalette8First[],gPalette8Second[],gPaletteDefault[],gPaletteCommon[],gStage9[],gStageDefault[];
 u32 AdvanceSelectedActionStage(struct Task*,struct Event*,struct Work*) __asm__("RemainingBand43_000F2CDC");
 u32 AdvanceSelectedActionStage(struct Task *task,struct Event *event,struct Work *work)
@@ -52,8 +52,8 @@ u32 AdvanceSelectedActionStage(struct Task *task,struct Event *event,struct Work
             work->auxiliary=PollAuxiliary(work->auxiliary);
             if(work->auxiliary==0) {
                 if((u8)PollPalettes(work->palettes,2)) {
-                    u32 mask=GetLayerMask(2);
-                    gDisplayControl &= ~mask;
+                    u32 mask=GetBackgroundDisplayBit(2);
+                    gDisplayRegisters &= ~mask;
                     event->state++;
                 }
             }

@@ -31,14 +31,14 @@ typedef struct {
     u16 buttons;
 } ButtonAction;
 
-extern MenuInput data_03000000;
-extern void func_080023D0(void *state);
+extern MenuInput gKeys;
+extern void CancelKeyRepeat(void *state);
 extern u16 CountVisibleListRows(MenuList *list);
 extern u8 CanScrollList(MenuList *list, u16 direction);
 extern void SetListRowPalette(MenuList *list, u32 row, u32 value);
 extern void SetListCursorRow(MenuCursor *cursor, u8 row);
 extern void func_08017FBC(void *settings, u32 direction);
-extern void func_08141540(u32 sound);
+extern void PlaySound(u32 sound);
 
 /*
  * Complete target: [0x08029F7C, 0x0802A1FC), 640 bytes, 283 instructions.
@@ -62,73 +62,73 @@ void func_08029F7C(Menu *menu, u8 flags, MenuCallback scroll, void *argument,
     u8 i;
 
     if (scroll) {
-        if (data_03000000.repeat & 0x80) {
-            func_080023D0(&data_03000000);
+        if (gKeys.repeat & 0x80) {
+            CancelKeyRepeat(&gKeys);
             next = previous = menu->cursor.row;
             next++;
             if (next < CountVisibleListRows(&menu->list)) {
                 changed = 1;
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 SetListCursorRow(&menu->cursor, next);
                 func_08017FBC(menu->settings, 0x80);
             } else if (CanScrollList(&menu->list, 0x80)) {
                 next = menu->cursor.row;
                 previous = next - 1;
                 changed = 1;
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 scroll(argument);
             }
         }
-        if (data_03000000.repeat & 0x40) {
-            func_080023D0(&data_03000000);
+        if (gKeys.repeat & 0x40) {
+            CancelKeyRepeat(&gKeys);
             next = previous = menu->cursor.row;
             next--;
             if (next >= 0) {
                 changed = 1;
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 SetListCursorRow(&menu->cursor, next);
                 func_08017FBC(menu->settings, 0x40);
             } else if (CanScrollList(&menu->list, 0x40)) {
                 next = menu->cursor.row;
                 previous = next + 1;
                 changed = 1;
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 scroll(argument);
             }
         }
     } else {
-        if (data_03000000.repeat & 0x80) {
-            func_080023D0(&data_03000000);
+        if (gKeys.repeat & 0x80) {
+            CancelKeyRepeat(&gKeys);
             next = previous = menu->cursor.row;
             changed = 1;
             next++;
             if (next > count - 1) {
                 if (!(flags & 1)) {
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                     next = 0;
                 } else {
                     next = count - 1;
                 }
             }
             if (next != previous) {
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 SetListCursorRow(&menu->cursor, next);
             }
-        } else if (data_03000000.repeat & 0x40) {
-            func_080023D0(&data_03000000);
+        } else if (gKeys.repeat & 0x40) {
+            CancelKeyRepeat(&gKeys);
             next = previous = menu->cursor.row;
             changed = 1;
             next--;
             if (next < 0) {
                 if (!(flags & 1)) {
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                     next = count - 1;
                 } else {
                     next = 0;
                 }
             }
             if (next != previous) {
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 SetListCursorRow(&menu->cursor, next);
             }
         }
@@ -138,7 +138,7 @@ void func_08029F7C(Menu *menu, u8 flags, MenuCallback scroll, void *argument,
         SetListRowPalette(&menu->list, next, 11);
     }
     for (i = 0; i < action_count; i++) {
-        if (data_03000000.pressed & actions[i].buttons)
+        if (gKeys.pressed & actions[i].buttons)
             actions[i].callback(actions[i].argument);
     }
 }

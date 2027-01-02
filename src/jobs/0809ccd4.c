@@ -30,7 +30,7 @@ extern s32 RetailCall_08099c1c(Actor *, s32, s32);
 extern void RetailCall_0809836c(Actor *, u32, s32, u32);
 extern void RetailCall_0809a570(Actor *, u32, u32);
 extern void RetailCall_080a92e4(s32, s32, s32, s32, u32);
-extern void RetailCall_08141520(u32);
+extern void PlaySoundOnOwnPlayer(u32);
 extern u32 RetailCall_08099c64(Actor *);
 
 /* Enter a phase; queue it as a continuation of the one entered after it. */
@@ -176,7 +176,7 @@ s32 CoreFrontier_0009CCD4(Motion *motion)
                 RetailCall_080a92e4(effect, (s16)actor->x,
                     (s16)(actor->height + 48), (s16)actor->y, disabled);
             }
-            RetailCall_08141520(137);
+            PlaySoundOnOwnPlayer(137);
             motion->saved_phase[motion->depth++] = motion->phase;
             motion->phase = 9;
         } else {

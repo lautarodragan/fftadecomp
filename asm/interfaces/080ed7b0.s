@@ -20,12 +20,8 @@
 .thumb_set CreateDefinitionFadeTask, 0x080dfd69
 .global CreateDefinitionPaletteTask
 .thumb_set CreateDefinitionPaletteTask, 0x080d4705
-.global CreateTaskInCurrentGroup
-.thumb_set CreateTaskInCurrentGroup, 0x08005b6d
 .global FinishDefinitionSequence
 .thumb_set FinishDefinitionSequence, 0x080d38b5
-.global IsTaskStateTwo
-.thumb_set IsTaskStateTwo, 0x08005bb1
 .global PollAndReleaseActionEffectChild
 .thumb_set PollAndReleaseActionEffectChild, 0x080edbdd
 .global PollDefinitionAuxiliary
@@ -34,8 +30,6 @@
 .thumb_set PollDefinitionEffectTask, 0x080e05dd
 .global PollDefinitionFadeTask
 .thumb_set PollDefinitionFadeTask, 0x080dfed9
-.global RemoveCurrentGroupTask
-.thumb_set RemoveCurrentGroupTask, 0x08005b59
 .global RemoveDefinitionPaletteTask
 .thumb_set RemoveDefinitionPaletteTask, 0x080d4769
 .global SetDefinitionPaletteEnabled

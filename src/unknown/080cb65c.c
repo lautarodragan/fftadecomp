@@ -19,8 +19,8 @@ typedef struct {
 } UnitRecordSelector;
 
 extern const UnitRecord14 gUnitRecords14[];
-extern u8 gRecordCopyBuffer[];
-extern void (*const gCopyRecordMemory)(void *, const void *, u32);
+extern u8 gSpritePalette[];
+extern void (*const gCopyBytes)(void *, const void *, u32);
 extern u8 UnitHasIndexedRecord(const UnitRecordSelector *unit);
 extern u32 GetUnitProperty(const u8 *unit, u8 property);
 extern const void *ReadRecordCopySource(u8 source_index);
@@ -39,12 +39,12 @@ u8 LoadUnitRecordSlot(const UnitRecordSelector *unit, u8 selector)
         const UnitRecord14 *record = &gUnitRecords14[unit->record_index];
         if (selector == 1) {
             if (record->source_a)
-                gCopyRecordMemory(gRecordCopyBuffer + record->slot_a * 32,
+                gCopyBytes(gSpritePalette + record->slot_a * 32,
                                   ReadRecordCopySource(record->source_a - 1), 32);
             return record->slot_a;
         } else {
             if (record->source_b)
-                gCopyRecordMemory(gRecordCopyBuffer + record->slot_b * 32,
+                gCopyBytes(gSpritePalette + record->slot_b * 32,
                                   ReadRecordCopySource(record->source_b - 1), 32);
             return record->slot_b;
         }

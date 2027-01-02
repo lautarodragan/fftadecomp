@@ -31,10 +31,10 @@ typedef char RandomValueOffset[((u32)&((struct MissionRecord *)0)->random_value 
 
 typedef void (*ClearRecordBytes)(void *, u32);
 extern const struct MissionDefinition MissionDefinitions[];
-extern ClearRecordBytes ClearMissionRecord;
+extern ClearRecordBytes gClearBytes;
 extern u8 ReadMissionProgressFlag(u16 flag);
-extern u32 NextRandom15(void);
-extern s32 SignedModulo(s32 value, s32 divisor);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32 value, s32 divisor);
 
 /* Existing implementations only: no helper bodies or emitted inline instructions. */
 
@@ -61,14 +61,14 @@ u32 GenerateType3MissionRecords(struct MissionRecord *output)
 
         ++count;
         record = output++;
-        ClearMissionRecord(record, 16);
+        gClearBytes(record, 16);
         record->mission_id = (u16)mission_id;
         record->definition_value16 = definition->encoded_value16;
         record->record_type = 2;
 
         value14 = definition->encoded_value14;
         record->definition_value14 = value14 ? value14 : 255;
-        random_value = SignedModulo((s16)NextRandom15(), 310);
+        random_value = __modsi3((s16)NextRandom(), 310);
         record->random_value = random_value;
     }
     return count;

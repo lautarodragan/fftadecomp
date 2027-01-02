@@ -63,18 +63,18 @@ typedef struct {
 extern DisplayState *data_03002818;
 extern SharedState gTextContext;
 extern Window data_030009E0[];
-extern u16 data_03000000[];
+extern u16 gKeys[];
 extern u8 data_02003CB0[];
-extern u8 data_03000990[];
-extern u8 data_03000E80[];
-extern u8 data_030008B0[];
+extern u8 gBackground3[];
+extern u8 gBackground1[];
+extern u8 gBackground2[];
 extern u16 data_030027F0;
 extern u8 data_030027A4;
 extern u8 data_0200F28E;
 extern u8 data_0200F28F;
 
-extern void func_08141540(u16 sound);
-extern void func_08141520(u16 sound);
+extern void PlaySound(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern void StartDialog(void *window, u8 x, u8 y, void *first,
                           void *second, s32 index, u32 flags,
                           u32 width, u32 height, u32 tile);
@@ -83,10 +83,10 @@ extern u16 UpdateDialog(void);
 extern void ContinueDialog(void);
 extern s8 GetDialogChoice(void);
 extern u8 func_080C8194(const void *object, u8 category);
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 extern void func_080C9574(u16 bitIndex, u16 enabled);
 extern void func_080C8C24(Character *record, u8 selector);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_08072130(int selection, u8 *availability);
 extern void func_08087B30(u8 index);
 extern void func_08076420(s32 selected);
@@ -104,7 +104,7 @@ static inline void show_character(u8 x, u8 y, u16 selection)
         (Character *)((u8 *)&gTextContext - 0x2050) + selection;
 
     StartDialog(data_03002818->window, x, y,
-                  data_03000990, data_030008B0, -1, 0, 22, 6, 0x157);
+                  gBackground3, gBackground2, -1, 0, 22, 6, 0x157);
     SetDialogUnitPortraitAt(character, 0, 0x4300);
 }
 
@@ -115,7 +115,7 @@ void func_080868D4(void *unused, u8 *state)
 
     switch (*state) {
     case 0:
-        func_08141540(0x65);
+        PlaySound(0x65);
         data_03002818->unknown_bf5 = 5;
         data_03002818->unknown_1d04 = 0;
         data_03002818->active = 0;
@@ -129,7 +129,7 @@ void func_080868D4(void *unused, u8 *state)
         buffer = data_02003CB0;
         data_03002818->saved_mode = data_03002818->mode;
         data_03002818->mode = 3;
-        StartDialog(buffer, 1, 0x13, data_03000990, data_03000E80,
+        StartDialog(buffer, 1, 0x13, gBackground3, gBackground1,
                       2, 7, 24, 4, 0x3a0);
         *state = 0xd;
         break;
@@ -162,18 +162,18 @@ void func_080868D4(void *unused, u8 *state)
         } else if (func_080C8194(data_03002818->record, 12)) {
             show_character(15, 24, data_03002818->selection);
         } else if (data_03002818->record->kind == 2) {
-            show_character(15, (s16)func_08002804() % 3,
+            show_character(15, (s16)NextRandom() % 3,
                            data_03002818->selection);
         } else {
             show_character(15, (data_03002818->record->unknown_06 - 1) * 3
-                               + (s16)func_08002804() % 3,
+                               + (s16)NextRandom() % 3,
                            data_03002818->selection);
         }
         *state = 0x11;
         break;
     case 0x11:
         if (data_03002818->timer == 5) {
-            g_control_flags_03000940.bg2cnt = 0x2b09;
+            gDisplayRegisters.bg2cnt = 0x2b09;
             data_030027F0 = 0;
             data_030027A4 = 0xfd;
         }
@@ -188,8 +188,8 @@ void func_080868D4(void *unused, u8 *state)
         UpdateDialog();
         break;
     case 0x12:
-        if ((data_03000000[1] & 1) || data_03002818->timer > 70) {
-            func_08141520(0x71);
+        if ((gKeys[1] & 1) || data_03002818->timer > 70) {
+            PlaySoundOnOwnPlayer(0x71);
             ContinueDialog();
             data_03002818->mode = data_03002818->saved_mode;
             data_03002818->counter = 0;
@@ -235,7 +235,7 @@ void func_080868D4(void *unused, u8 *state)
             u16 *source = &zero;
 
             *source = 0;
-            func_0814186C(source, data_03002818->record, 0x01000084);
+            CpuSet(source, data_03002818->record, 0x01000084);
         }
         func_08072130(gTextContext.unknown_14,
                       data_03002818->availability);

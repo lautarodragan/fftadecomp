@@ -22,8 +22,8 @@ typedef struct {
 } MenuList;
 
 extern u16 CountVisibleListRows(MenuList *list);
-extern s32 func_08142950(s32 dividend, s32 divisor);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern s32 __modsi3(s32 dividend, s32 divisor);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* Complete owner: 0x08041FB4..0x08042024, 112 bytes. */
 void func_08041FB4(MenuList *list, u16 row)
@@ -35,8 +35,8 @@ void func_08041FB4(MenuList *list, u16 row)
 
     while (remaining != 0)
     {
-        row = func_08142950(row, list->source_rows * 2);
-        func_0814186C(list->source + row * width, destination, ((width * 2) >> 1) & 0x001FFFFF);
+        row = __modsi3(row, list->source_rows * 2);
+        CpuSet(list->source + row * width, destination, ((width * 2) >> 1) & 0x001FFFFF);
         destination += list->destination_stride;
         remaining--;
         row++;

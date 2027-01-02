@@ -15,7 +15,7 @@ struct WaveFillState {
     u8 phase_step;
 };
 
-extern s32 RetailCall_08007a4c(u32 index);
+extern s32 Sin(u32 index);
 
 struct Halfword { volatile u8 low : 8; volatile u8 high : 8; } __attribute__((packed));
 
@@ -33,7 +33,7 @@ static inline void WriteWave(u8 *destination, u32 phase, u8 amplitude, s16 base)
     u32 low, high;
 
     if (amplitude != 0)
-        sample = (u16)((s16)RetailCall_08007a4c(phase) * amplitude >> 8);
+        sample = (u16)((s16)Sin(phase) * amplitude >> 8);
     sum = (s16)sample + (s16)base;
     sample = (u16)sum;
     low = sample & 0xff;

@@ -12,7 +12,5 @@
 .set JobRowGraphics, 0x0894eb6c
 .global PrepareJobRow
 .thumb_set PrepareJobRow, 0x0804c7a1
-.global SignedRemainder
-.thumb_set SignedRemainder, 0x08142951
 .global SortJobRowKeys
 .thumb_set SortJobRowKeys, 0x0808a159

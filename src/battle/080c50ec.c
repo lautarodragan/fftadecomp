@@ -15,7 +15,7 @@ struct BattleChoiceContext {
 };
 struct ChoiceCoordinate { u8 x; u8 y; u16 unknown_02; };
 extern u32 CanActorStopAtBattleTile(struct ChoiceOwner *, s8, s8) __asm__("IsChoiceCoordinateEligible");
-extern u32 NextRandom15(void) __asm__("ReadRandomValue");
+extern u32 NextRandom(void);
 extern void *AllocateGlobalPoolBytes(u32) __asm__("AllocateChoiceMemory");
 extern void ReleaseGlobalPoolAllocation(void *) __asm__("ReleaseChoiceMemory");
 
@@ -94,7 +94,7 @@ u32 ChooseBattlePositionFromGroupCentroids(struct BattleChoiceContext *choice)
         }
     }
     if (candidate_count != 0) {
-        s16 selected_candidate = (s16)NextRandom15() % candidate_count;
+        s16 selected_candidate = (s16)NextRandom() % candidate_count;
         choice->x = candidates[selected_candidate].x;
         choice->y = candidates[selected_candidate].y;
     }

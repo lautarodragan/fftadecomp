@@ -26,16 +26,16 @@ typedef struct {
 } TaskPayload080DE818;
 
 extern u8 func_080DBC58(void *object, u8 value);
-extern void *func_08147AD0(u16 first, u16 count, u16 duration);
-extern void *func_081484CC(void *effect);
+extern void *FadePaletteToWhite(u16 first, u16 count, u16 duration);
+extern void *FreeFinishedPaletteEffect(void *effect);
 extern u16 func_080DD6F4(void *object);
 extern void func_080DE10C(void *object, u16 action);
-extern void *func_08147D2C(u16 first, u16 count, u16 duration, const u16 *colors);
+extern void *FadePaletteToColors(u16 first, u16 count, u16 duration, const u16 *colors);
 extern s8 func_080DBC88(void *object);
 extern void func_080DE33C(void *object, s8 value, u8 option);
 extern u8 func_080DBC18(void *object, u8 value);
 
-extern const u16 data_03003A60[][16];
+extern const u16 gSpritePalette[][16];
 
 static inline u8 normal_kind(u16 value)
 {
@@ -58,12 +58,12 @@ u32 func_080DE818(void *task, TaskDescriptor080DE818 *event,
     case 0x100:
         if (--state->initial_countdown == 0) {
             state->previous_slot = func_080DBC58(state->object, 12);
-            state->effect = func_08147AD0(0x1C0, 16, 12);
+            state->effect = FadePaletteToWhite(0x1C0, 16, 12);
             event->state++;
         }
         break;
     case 0x101:
-        state->effect = func_081484CC(state->effect);
+        state->effect = FreeFinishedPaletteEffect(state->effect);
         if (state->effect == 0) {
             u16 action = 12;
 
@@ -71,8 +71,8 @@ u32 func_080DE818(void *task, TaskDescriptor080DE818 *event,
                 action = 0x44;
             func_080DE10C(state->object, action);
             state->phase_countdown = 6;
-            state->effect = func_08147D2C(0x1C0, 16, 12,
-                data_03003A60[state->previous_slot]);
+            state->effect = FadePaletteToColors(0x1C0, 16, 12,
+                gSpritePalette[state->previous_slot]);
             event->state++;
         }
         break;
@@ -85,7 +85,7 @@ u32 func_080DE818(void *task, TaskDescriptor080DE818 *event,
                 func_080DE33C(state->object, selection, 0);
             }
         }
-        state->effect = func_081484CC(state->effect);
+        state->effect = FreeFinishedPaletteEffect(state->effect);
         if (state->effect == 0) {
             func_080DBC18(state->object, state->previous_slot);
             event->state = 2;

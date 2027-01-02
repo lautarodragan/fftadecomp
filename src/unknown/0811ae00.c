@@ -18,14 +18,14 @@ extern u8 gBufferBase[];
 extern TaskNode *CreateDefinitionEffectTask(void *,const void *,u8,u8,const s16 *,TaskNode *);
 extern void CleanupDefinitionInputs(void);
 extern TaskNode *PollDefinitionEffect(TaskNode *);
-extern void ApplyBufferOperation(const void *,void *,u32,u32);
+extern void LightenColors(const void *,void *,u32,u32);
 extern void *GetActorNestedRecord(void *);
 extern void ConfigureRecordDelay(void *,u16);
 extern TaskNode *CreateRecordMotion(void *,u8 *,u8,s32,u32,u32,u32,TaskNode *);
 extern void ProjectRecordPosition(const void *,s16 *,s16 *);
 extern TaskNode *CreatePositionedTask(s32,s32,s32,u8,u32,void *,const void *,TaskNode *);
 extern TaskNode *CreateSequenceStage(const void *,u8,u16,u16,TaskNode *);
-extern TaskNode *CreateOppositePhaseChild(TaskCallback,u16,const void *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const void *,TaskNode *);
 extern void RunAuthoredFirstChild(TaskNode *,u16 *,void *);
 extern void RunAuthoredSecondChild(TaskNode *,u16 *,void *);
 extern TaskNode *PollPositionedTask(TaskNode *);
@@ -49,7 +49,7 @@ s32 AdvanceAuthoredPairedChildSequence(TaskNode *parent,struct PairedChildEvent 
   TaskNode *remaining;
   remaining=PollDefinitionEffect(work->opening);work->opening=remaining;
   if(remaining!=0) break;
-  ApplyBufferOperation(gBufferBase,gBufferBase+192,16,6);
+  LightenColors(gBufferBase,gBufferBase+192,16,6);
   work->record=GetActorNestedRecord(work->actor);
   ConfigureRecordDelay(work->record,60);
   work->motion=CreateRecordMotion(work->record,&work->completion,1,-1,(u32)remaining,58,(u32)remaining,parent);
@@ -65,8 +65,8 @@ s32 AdvanceAuthoredPairedChildSequence(TaskNode *parent,struct PairedChildEvent 
   if(work->delay!=0) {--work->delay;break;}
   /* The original passes one shared, unwritten 28B template. Both frozen
    * child interfaces consume no startup fields or retain its address. */
-  work->children[0]=CreateOppositePhaseChild(RunAuthoredFirstChild,48,&child_event,parent);
-  work->children[1]=CreateOppositePhaseChild(RunAuthoredSecondChild,36,&child_event,parent);
+  work->children[0]=CreateTask(RunAuthoredFirstChild,48,&child_event,parent);
+  work->children[1]=CreateTask(RunAuthoredSecondChild,36,&child_event,parent);
   work->sequence=CreateSequenceStage(gChildStage,1,4,0,parent);
   ++event->phase;break;
  case 259:

@@ -35,8 +35,8 @@ extern const u8 *const g_table_0851BA84[];
 extern const u8 *const g_table_085567F0[];
 
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
-extern void func_08005318(const void *table, void *destination, u32 index, u32 flag);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void DecodeDictionaryEntries(const void *table, void *destination, u32 index, u32 flag);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern s32 func_080C7EA4(const void *unit, u32 field);
 extern void DrawTextLine(void *state, void *tiles, const void *text, u32 style, u32 spacing);
 
@@ -54,7 +54,7 @@ void func_0807BDF8(u32 unused, u32 mode)
     u32 palette;
 
     *source = 0;
-    func_0814186C(source, data_0600C560, 0x010002C0);
+    CpuSet(source, data_0600C560, 0x010002C0);
     vram = data_0600C560;
     if (mode <= 1) {
         *func_0808B8E4(8, 1, 2, 2) = 0xd22d;
@@ -82,8 +82,8 @@ void func_0807BDF8(u32 unused, u32 mode)
         text = *(const u16 *)(row + data_03002818->record->entries[2] * 8);
         palette = 3;
     }
-    func_08005318(data_083C5744, buffer, palette, 1);
-    func_0814186C(buffer, vram, 0xa0);
+    DecodeDictionaryEntries(data_083C5744, buffer, palette, 1);
+    CpuSet(buffer, vram, 0xa0);
     func_080C7EA4(data_03002818->unit, 0x22);
     string = g_table_085567F0[text];
     vram = data_0600C820;

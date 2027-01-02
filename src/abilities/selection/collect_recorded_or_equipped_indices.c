@@ -7,7 +7,7 @@
 #include "items/property_access.h"
 
 // Complete [0x080CD0EC, 0x080CD1FA): 270 bytes, including the three-word
-// literal pool (g_table_0851BA84, g_callbacks_0836D4B8, g_table_08520080).
+// literal pool (g_table_0851BA84, gClearBytes, g_table_08520080).
 
 typedef struct ItemAbilityPair {
     u8 job_id;
@@ -39,7 +39,7 @@ typedef struct UnitAbilitySelectionView {
 typedef void (*BufferInitializer)(void *destination, u32 size);
 
 extern const AbilityTypeView *const g_table_0851BA84[];
-extern const BufferInitializer g_callbacks_0836D4B8[];
+extern const BufferInitializer gClearBytes[];
 extern const ItemAbilitySet g_table_08520080[];
 
 extern s32 ReadUnitField(const void *unit, u32 selector) __asm__("func_080C7EA4");
@@ -60,7 +60,7 @@ u8 CollectRecordedOrEquippedAbilityIndicesByType(UnitAbilitySelectionView *owner
     s32 j;
 
     entry++;
-    g_callbacks_0836D4B8[0](found, 0x20);
+    gClearBytes[0](found, 0x20);
     count = 0;
 
     for (i = 0; i < 5; i++) {

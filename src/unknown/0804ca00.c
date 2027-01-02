@@ -13,8 +13,8 @@ typedef void (*BufferInitializer)(void *destination, u32 size);
 
 extern u8 data_0201F550[];
 extern u8 *data_0201F53C;
-extern BufferInitializer const g_callbacks_0836D4B8[];
-extern u8 *func_080070C8(u8 *storage, u32 byte_count);
+extern BufferInitializer const gClearBytes[];
+extern u8 *InitializeHeap(u8 *storage, u32 byte_count);
 
 void func_0804CA00(void)
 {
@@ -26,6 +26,6 @@ void func_0804CA00(void)
         start += 4;
     }
     size = ADDRESS_02040000 - start;
-    g_callbacks_0836D4B8[0]((void *)start, size);
-    data_0201F53C = func_080070C8((u8 *)start, size);
+    gClearBytes[0]((void *)start, size);
+    data_0201F53C = InitializeHeap((u8 *)start, size);
 }

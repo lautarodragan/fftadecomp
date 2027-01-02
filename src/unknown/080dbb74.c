@@ -36,7 +36,7 @@ typedef struct {
 } TaskParameters;
 
 extern s32 func_080DAE7C(Task *task, TaskEvent *event, void *data);
-extern Task *func_08005B6C(s32 (*callback)(Task *, TaskEvent *, void *),
+extern Task *CreateTask(s32 (*callback)(Task *, TaskEvent *, void *),
                            u16 size, TaskEvent *event, Task *parent);
 
 Task *func_080DBB74(u32 value, u8 kind, u8 index, u16 first,
@@ -56,5 +56,5 @@ Task *func_080DBB74(u32 value, u8 kind, u8 index, u16 first,
     parameters.delay = delay;
     event.data = &payload;
     event.parameters = &parameters;
-    return func_08005B6C(func_080DAE7C, 0x14, &event, parent);
+    return CreateTask(func_080DAE7C, 0x14, &event, parent);
 }

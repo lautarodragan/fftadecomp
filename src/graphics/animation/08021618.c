@@ -8,7 +8,7 @@
 #include "ffta/types.h" /* Source reuse: shubshub/fftadecomp aac1e1343862fc1cfc96148120ca2c6e1336334b, src/08021618.c; original notices retained, no additional license grant. */
 
 // 0x08021618..0x080216F8: 224 bytes, 102 instructions, including the
-// literal word for SpriteProgramBufferInitializers.
+// literal word for gClearBytes.
 
 typedef struct {
     u8 unknown_00[4];
@@ -57,11 +57,11 @@ typedef struct SpriteProgramGroupView {
 
 typedef void (*SpriteProgramBufferInitializerView)(void *destination, u32 size);
 
-extern SpriteProgramBufferInitializerView const SpriteProgramBufferInitializers[] __asm__("g_callbacks_0836D4B8");
+extern SpriteProgramBufferInitializerView const gClearBytes[];
 extern const u8 *LookupSpriteProgramTableByteView(u32 bank, u32 selector) __asm__("func_08021004");
 extern void SetSpriteProgramTileRangeWideSpanView(SpriteProgramNodeView *state, u16 first_tile, s32 tile_span) __asm__("func_08021C84");
 extern s32 SelectSpriteProgramTileRange(void *state, u32 alternate, s32 tile_span) __asm__("func_08021C90");
-extern void *AllocateSpriteProgramStorage(void *pool_storage, u32 byte_count) __asm__("func_08007138");
+extern void *AllocateMemory(void *pool_storage, u32 byte_count);
 struct ListNode;
 extern struct ListNode *AppendSpriteProgramListNode(void *list, void *value) __asm__("func_080C7A74");
 
@@ -77,9 +77,9 @@ enum {
 static inline SpriteProgramNodeView *AllocateAndRegisterSpriteProgramNode(SpriteProgramGroupView *group)
 {
     SpriteProgramManagerView *manager = group->manager;
-    SpriteProgramNodeView *state = AllocateSpriteProgramStorage(manager->allocator, sizeof(*state));
+    SpriteProgramNodeView *state = AllocateMemory(manager->allocator, sizeof(*state));
 
-    SpriteProgramBufferInitializers[0](state, sizeof(*state));
+    gClearBytes[0](state, sizeof(*state));
     AppendSpriteProgramListNode(manager->list, state);
     AppendSpriteProgramListNode(group->list, state);
     return state;

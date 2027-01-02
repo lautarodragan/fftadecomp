@@ -6,8 +6,6 @@
 .thumb_set CreateAuthoredOwnerOpening, 0x080eeef1
 .global CreateDefinitionEffectTask
 .thumb_set CreateDefinitionEffectTask, 0x080e03f9
-.global CreateDefinitionTask
-.thumb_set CreateDefinitionTask, 0x08005b6d
 .global CreateProjectedAuthoredSequence
 .thumb_set CreateProjectedAuthoredSequence, 0x080eee51
 .global FinishDefinitionSequence

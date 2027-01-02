@@ -83,15 +83,15 @@ extern u8 data_03003862[];
 typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 extern u32 func_081102F4(void *task, void *descriptor, void *payload);
 extern u32 func_081104DC(void *task, void *descriptor, void *payload);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                            void *descriptor, void *parent);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void *func_080DAB84(u8, u8, u8, void *);
 extern void func_080DAC40(void *, s16, s16, u16);
 extern void func_080DADFC(void *);
 extern void func_080D9BA8(void *, u8);
-extern u16 func_080035D0(u8);
-extern u16 func_080035A8(u8);
+extern u16 GetFirstBlendTargetBit(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void *func_080D4704(const void *, void *);
 extern void func_080D47C8(void *, u16);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
@@ -107,7 +107,7 @@ extern void *func_080D99C0(u8, u32, u32, u16, u16, u16, u16, u16, void *);
 extern Line *func_080D9A14(void *);
 extern void *func_080D9B64(void *);
 extern u8 func_080D48DC(void **, u16);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void *func_080D3904(void);
 extern const u8 *GetBackdropSource(s16);
 extern void *func_080D9B18(u32, void *, void *);
@@ -126,13 +126,13 @@ static inline void *open_window(s16 x, s16 y, void *parent)
 
     func_080DAC40(window, x, y, 144);
     func_080D9BA8(window, 1);
-    g_control_flags_03000940.winin_lo = 0x3F & ~func_080035D0(2);
-    g_control_flags_03000940.winout_lo = 0x3F;
-    g_control_flags_03000940.win0h_hi = 0;
-    g_control_flags_03000940.win0h_lo = 0;
-    g_control_flags_03000940.win0v_hi = 0;
-    g_control_flags_03000940.win0v_lo = 255;
-    g_control_flags_03000940.display |= 0x2000;
+    gDisplayRegisters.winin_lo = 0x3F & ~GetFirstBlendTargetBit(2);
+    gDisplayRegisters.winout_lo = 0x3F;
+    gDisplayRegisters.win0h_hi = 0;
+    gDisplayRegisters.win0h_lo = 0;
+    gDisplayRegisters.win0v_hi = 0;
+    gDisplayRegisters.win0v_lo = 255;
+    gDisplayRegisters.display |= 0x2000;
     return window;
 }
 
@@ -235,7 +235,7 @@ u32 func_08110888(void *task, Descriptor *descriptor, Payload *payload)
             Descriptor effect;
 
             func_080DBED4(0, 0, 0, 0);
-            payload->effect = func_08005B6C(func_081102F4, 0x600, &effect,
+            payload->effect = CreateTask(func_081102F4, 0x600, &effect,
                                             task);
             descriptor->phase++;
         }
@@ -251,9 +251,9 @@ u32 func_08110888(void *task, Descriptor *descriptor, Payload *payload)
         descriptor->phase++;
         break;
     case 0x102:
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.winout_lo = func_080035D0(2) | 0x30;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.winout_lo = GetFirstBlendTargetBit(2) | 0x30;
         payload->window = func_080D9B64(payload->window);
         if (payload->window)
             break;
@@ -265,8 +265,8 @@ u32 func_08110888(void *task, Descriptor *descriptor, Payload *payload)
         if (!func_080D48DC(payload->texts, 3))
             break;
         payload->script = func_080D3E9C(data_0894D970, task);
-        func_0814186C(data_03003862, payload->saved_colors, 95);
-        func_0814186C(func_080D3904(), data_03003862, 95);
+        CpuSet(data_03003862, payload->saved_colors, 95);
+        CpuSet(func_080D3904(), data_03003862, 95);
         gradient_task = start_gradient(payload->gradient, task);
         /* The task is stored after this call (0x08110C22-0x08110C30). */
         func_080D9BA8(gradient_task, 1);
@@ -313,7 +313,7 @@ u32 func_08110888(void *task, Descriptor *descriptor, Payload *payload)
             break;
         if (*payload->status != 6)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         payload->lines = func_080D9B64(payload->lines);
         if (payload->lines)
             break;
@@ -324,7 +324,7 @@ u32 func_08110888(void *task, Descriptor *descriptor, Payload *payload)
             Descriptor actors;
 
             actors.status = payload->status;
-            payload->actors = func_08005B6C(func_081104DC, 0x35C, &actors,
+            payload->actors = CreateTask(func_081104DC, 0x35C, &actors,
                                             task);
         }
         descriptor->phase++;
@@ -341,7 +341,7 @@ u32 func_08110888(void *task, Descriptor *descriptor, Payload *payload)
     case 0x109:
         if (*payload->status == 7) {
             func_08115ACC(payload->object);
-            func_0814186C(payload->saved_colors, data_03003862, 95);
+            CpuSet(payload->saved_colors, data_03003862, 95);
             payload->fade = func_080DFD68(0, 30, task);
             *payload->status = 8;
         }

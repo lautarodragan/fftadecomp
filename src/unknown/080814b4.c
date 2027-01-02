@@ -61,8 +61,8 @@ extern const u8 data_08393C64[];
 extern const u8 data_08393C67[];
 
 extern u16 GetListIndex(Menu080814B4 *menu, u32 row);
-extern void func_08141868(const void *source, void *destination, u32 control);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void DrawTextLine(void *context, void *destination, const u8 *text,
                           u32 mode, u32 reset);
 extern u8 func_080CB99C(u16 id);
@@ -115,7 +115,7 @@ void func_080814B4(u32 slot, u16 row, Menu080814B4 *menu)
     tiles = data_03002818->slots[slot].vram
         + row_offset(&data_03002818->slots[slot].menu, (s8)row, width) * 32;
     zero = 0;
-    func_08141868(&zero, tiles, (width << 4) | 0x01000000);
+    CpuFastSet(&zero, tiles, (width << 4) | 0x01000000);
     text = texts[index];
     DrawTextLine(data_03002818->text_state, tiles + 0x80, text, flag, 1);
     id = object->entries[index].icon;
@@ -130,7 +130,7 @@ void func_080814B4(u32 slot, u16 row, Menu080814B4 *menu)
         out[menu->stride + 0x13] = 0;
     }
     func_080CB980(buffer, id);
-    func_0814186C(buffer, tiles, 0x40);
+    CpuSet(buffer, tiles, 0x40);
     DrawTextLine(data_03002818->text_state, tiles + 0x400, data_08393C64, flag, 1);
     number = object->entries[index].first;
     if (number == 0xff) {

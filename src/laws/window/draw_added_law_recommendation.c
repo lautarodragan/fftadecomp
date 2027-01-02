@@ -5,17 +5,17 @@ typedef signed int s32;
 struct NativePairCopyRequest;
 struct NativePairLayer {u8 unknown00[16];u8 *buffer;};
 typedef void (*NativePairClearFunction)(u8 *,s32);
-extern NativePairClearFunction NativePairClear;
+extern NativePairClearFunction gClearBytes;
 extern u8 NativeSelectionMemory[];
 extern const u8 gLaws[];
 extern const u8 *const NativePairTextCatalog[];
 extern u8 *gLawWindow;
 extern u8 NativePairWindowScratch[];
-extern struct NativePairLayer NativePairWindowLayer;
+extern struct NativePairLayer gBackground2;
 extern u8 *ResolveNativePairText(u32) asm("RetailCall_080cb4e0");
 extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
 extern struct NativePairCopyRequest *NextLawWindowTransfer(void);
-extern void QueueNativePairWindowCopy(struct NativePairCopyRequest *,u32,u32,u16) asm("RetailCall_08000adc");
+extern void QueueDmaCopy32(struct NativePairCopyRequest *,u32,u32,u16);
 extern void DrawAddedLawName(void);
 void DrawAddedLawRecommendation(void);
 void DrawAddedLawRecommendation(void)
@@ -38,7 +38,7 @@ void DrawAddedLawRecommendation(void)
     record=gLaws+16*(*selection_byte);
     buffer=NativePairWindowScratch+704*(initial_state[7]+initial_state[8]);
     selector=record[1];
-    NativePairClear(buffer,704);
+    gClearBytes(buffer,704);
     if (selector!=0) {
         const u8 *text=ResolveNativePairText(selector);
         DrawTextLine(gLawWindow+16,(u32)buffer,text,0,1);
@@ -46,9 +46,9 @@ void DrawAddedLawRecommendation(void)
         DrawTextLine(gLawWindow+16,(u32)buffer,NativePairTextCatalog[0],0,1);
     }
     request=NextLawWindowTransfer();
-    queue_layer=&NativePairWindowLayer;
+    queue_layer=&gBackground2;
     queue_state=gLawWindow;
     destination=queue_layer->buffer+8640+704*(queue_state[7]+queue_state[8]);
-    QueueNativePairWindowCopy(request,(u32)buffer,(u32)destination,176);
+    QueueDmaCopy32(request,(u32)buffer,(u32)destination,176);
     DrawAddedLawName();
 }

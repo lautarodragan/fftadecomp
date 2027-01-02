@@ -29,7 +29,7 @@ typedef struct {
 extern DrawState *data_020101F0;
 extern const u8 data_08394650[];
 extern void func_080BCDF8(DrawState *state);
-extern void func_08001F34(const void *image, s32 x, s32 y, u32 priority,
+extern void DrawSprite(const void *image, s32 x, s32 y, u32 priority,
                           u32 a4, u32 a5, u32 a6, u32 a7, u32 option,
                           u32 a9, u32 a10);
 
@@ -38,7 +38,7 @@ static inline void draw_entries(DrawEntry *entry, const void *image,
 {
     while (entry != 0) {
         if (entry->active != 0)
-            func_08001F34(image, entry->x >> 8, entry->y >> 8,
+            DrawSprite(image, entry->x >> 8, entry->y >> 8,
                            priority, 0, 0, 0, 0, option, layer, flags);
         entry = entry->next;
     }

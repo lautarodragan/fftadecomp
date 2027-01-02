@@ -14,8 +14,8 @@ struct LinkStatus {
 };
 struct LinkMessage { u16 unknown0, code, payload; };
 extern struct ExchangeState *gExchangeState;
-extern struct LinkStatus gLinkStatus;
-extern struct LinkMessage gLinkReceive, gLinkTransmit;
+extern struct LinkStatus gLink;
+extern struct LinkMessage gLinkMessageIn, gLinkMessageOut;
 
 void BeginExchangeConfirmation(void)
 {
@@ -27,12 +27,12 @@ void BeginExchangeConfirmation(void)
     }
     state->acknowledgments[1] = 0;
     state->acknowledgments[0] = 0;
-    gLinkTransmit.payload = 0;
-    gLinkTransmit.code = 0;
-    gLinkReceive.payload = 0;
-    gLinkReceive.code = 0;
-    if (gLinkStatus.pacing != 1) {
-        if (gLinkStatus.interrupt != 0 || (gLinkStatus.elapsed > 200 && gLinkStatus.type != 3)) {
+    gLinkMessageOut.payload = 0;
+    gLinkMessageOut.code = 0;
+    gLinkMessageIn.payload = 0;
+    gLinkMessageIn.code = 0;
+    if (gLink.pacing != 1) {
+        if (gLink.interrupt != 0 || (gLink.elapsed > 200 && gLink.type != 3)) {
             if (state->flags & 32) {
                 state->flags &= ~32u;
                 state->error = 255;
@@ -50,7 +50,7 @@ void BeginExchangeConfirmation(void)
         }
         return;
     }
-    state->acknowledgments[(gLinkStatus.flags & 8) == 0] = state->expected;
+    state->acknowledgments[(gLink.flags & 8) == 0] = state->expected;
     state->delay = 16;
     gExchangeState->stage = 58;
 }

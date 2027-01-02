@@ -8,7 +8,7 @@ struct MenuRowView {
 };
 
 extern u8 *gMenuOwner;
-extern const u16 gMenuKeyShadow;
+extern const u16 gKeys;
 extern const u8 gSelectionState[];
 extern const u8 gCommonTextPointers[];
 extern void *PreserveMenuScrollObject(void *, u32);
@@ -34,9 +34,9 @@ void RefreshMappedJobList(void)
 
     /* The actual control base is formed before its separate byte field read. */
     row = controls->row;
-    keys = gMenuKeyShadow;
+    keys = gKeys;
 
-    if (gMenuKeyShadow & 64) {
+    if (gKeys & 64) {
         u32 selected;
         u32 record_offset;
         u32 record_base;
@@ -67,7 +67,7 @@ void RefreshMappedJobList(void)
     }
 
     {
-    u32 active_keys = (u32)gMenuKeyShadow & 128;
+    u32 active_keys = (u32)gKeys & 128;
     /* This fullword predicate is the original R0 result, separate from keys. */
     if (active_keys) {
         u32 selected;

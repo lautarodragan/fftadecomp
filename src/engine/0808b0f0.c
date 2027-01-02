@@ -19,7 +19,7 @@ typedef struct {
 } Window0808B0F0;
 
 extern Window0808B0F0 data_030009E0[];
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_0808ADD4(int index, int height, int width);
 
 void func_0808B0F0(int index, int height, int width)
@@ -48,12 +48,12 @@ void func_0808B0F0(int index, int height, int width)
         for (row = 0; row < data_030009E0[index].height; row++) {
             first_word = &first_fill;
             *first_word = 0;
-            func_0814186C(first_word, first,
+            CpuSet(first_word, first,
                 (data_030009E0[index].width & 0x1FFFFF) | 0x01000000);
             first += 0x20;
             second_word = &second_fill;
             *second_word = 0;
-            func_0814186C(second_word, second,
+            CpuSet(second_word, second,
                 (data_030009E0[index].width & 0x1FFFFF) | 0x01000000);
             second += 0x20;
         }
@@ -63,7 +63,7 @@ void func_0808B0F0(int index, int height, int width)
         for (row = 0; row < height - 1; row++) {
             single_word = &single_fill;
             *single_word = 0;
-            func_0814186C(single_word, second,
+            CpuSet(single_word, second,
                 (data_030009E0[index].width & 0x1FFFFF) | 0x01000000);
             second += 0x20;
         }
@@ -73,7 +73,7 @@ void func_0808B0F0(int index, int height, int width)
         for (row = 0; row < height - 1; row++) {
             other_word = &other_fill;
             *other_word = 0;
-            func_0814186C(other_word, first,
+            CpuSet(other_word, first,
                 (data_030009E0[index].width & 0x1FFFFF) | 0x01000000);
             first += 0x20;
         }

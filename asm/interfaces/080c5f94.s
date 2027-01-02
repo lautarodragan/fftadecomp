@@ -14,11 +14,3 @@
 .set data_08149A0C, 0x08149a0c
 .global data_08149A14
 .set data_08149A14, 0x08149a14
-.global func_08003B1C
-.thumb_set func_08003B1C, 0x08003b1d
-.global func_08003D20
-.thumb_set func_08003D20, 0x08003d21
-.global func_08003D9C
-.thumb_set func_08003D9C, 0x08003d9d
-.global func_08005028
-.thumb_set func_08005028, 0x08005029

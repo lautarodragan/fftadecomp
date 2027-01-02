@@ -146,16 +146,16 @@ typedef struct {
 
 extern Root08083FB0 *data_03002818;
 extern Resource08083FB0 data_030009E0[];
-extern Input08083FB0 data_03000000;
+extern Input08083FB0 gKeys;
 extern u8 data_02003CB0[];
-extern u8 data_03000990[];
-extern u8 data_03000E80[];
+extern u8 gBackground3[];
+extern u8 gBackground1[];
 extern void InitializeWindow(State08017424 *state, u32 value_00, u32 value_04,
                          u8 value_10, u8 value_11, u8 value_12, u8 value_13,
                          u16 value_14, u8 value_16, u16 value_18,
                          u16 value_1A, u8 value_17);
 extern void OpenWindow(State08017424 *state, u8 mode);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 /* The ROM tests this call's result as a full word: cmp r0, #0 right after the
  * bl at 0x080842AC, with no 16-bit narrowing. */
 extern s32 func_0808389C(s32 index, u32 refresh);
@@ -221,7 +221,7 @@ static inline void inlined_08085450(void *unused, u32 *output,
  * loop at 0x08081818..0x08081850 as this function at 0x080841C4..0x080841FE. */
 static inline void fill16(u16 value, void *destination, u32 size)
 {
-    func_0814186C(&value, destination, ((size / 2) & 0x1FFFFF) | 0x01000000);
+    CpuSet(&value, destination, ((size / 2) & 0x1FFFFF) | 0x01000000);
 }
 
 static inline void clear_window(List08083FB0 *window)
@@ -323,7 +323,7 @@ u8 func_08083FB0(s32 index)
         data_03002818->field_C0C = 0;
         data_03002818->field_43A = 3;
         OpenHelpDialog(data_02003CB0, data_03002818->records[index].value,
-                      data_03000990, data_03000E80);
+                      gBackground3, gBackground1);
         data_03002818->records[index].phase = 11;
         break;
     case 11:
@@ -334,8 +334,8 @@ u8 func_08083FB0(s32 index)
             data_03002818->field_438 -= 0x80;
             data_03002818->records[index].phase = 6;
         }
-        data_03000000.held = 0;
-        data_03000000.pressed = 0;
+        gKeys.held = 0;
+        gKeys.pressed = 0;
         break;
     case 12:
         /* The table has 13 entries (cmp r0, #0xC at 0x08083FD4); entry 12

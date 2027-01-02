@@ -13,7 +13,7 @@ struct SelectionState {
     struct SelectionInput input;
 };
 extern u32 UpdateWindow(void *);
-extern void SetManagedTaskState(struct TaskNode *, u16);
+extern void SetTaskState(struct TaskNode *, u16);
 extern struct TaskNode *GetManagedUnitTaskHandle(u32);
 extern void QueueManagedUnitTaskTransition(struct TaskNode *, u8, u8);
 
@@ -30,9 +30,9 @@ u32 RouteManagedSelectionResult(struct SelectionState *state)
         if (owner != 0) {
             result = (*(struct SelectionResult **)ADDRESS_0200F438)->result;
             if (result > 0)
-                SetManagedTaskState(owner, 259);
+                SetTaskState(owner, 259);
             else if (result == -1)
-                SetManagedTaskState(owner, 263);
+                SetTaskState(owner, 263);
         } else {
             current = *(struct SelectionResult **)ADDRESS_0200F438;
             if (current->result == -1)

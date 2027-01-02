@@ -112,21 +112,21 @@ extern State080775A8 *data_03002818;
 extern Game080775A8 g_state_02000000;
 extern Unit080775A8 g_state_02000080[];
 extern Window080775A8 data_030009E0[];
-extern Input080775A8 data_03000000;
+extern Input080775A8 gKeys;
 extern Display080775A8 data_03000E30;
 extern Table data_03002730;
 extern const Item080775A8 g_table_0851D180[];
 extern const MenuEntry080775A8 data_08393B94[];
 extern u8 data_02003CB0[];
-extern u8 data_03000990[];
-extern u8 data_03000E80[];
+extern u8 gBackground3[];
+extern u8 gBackground1[];
 extern u8 data_06014300[];
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 extern u8 data_0200F22C;
 extern u8 data_0200F22D;
 
-extern void func_08141540(u16 sound);
-extern void func_08141520(u16 sound);
+extern void PlaySound(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern void func_08074CE8(u32 width);
 extern void func_08074908(Unit080775A8 *unit);
 extern void func_08074A54(Unit080775A8 *unit);
@@ -163,7 +163,7 @@ extern const u8 *func_080CB808(Unit080775A8 *unit);
 extern u8 *func_080CB868(u8 *buffer, Unit080775A8 *unit);
 extern void func_080CB8D4(void *object, u8 index);
 extern const u8 *func_080CB928(Unit080775A8 *unit);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* An inlined copy of func_08080E80 (src/08080E80.c).  The ROM holds four
  * copies (0x080779D6, 0x0807817A, 0x08078256, 0x080782EA), each reloading the
@@ -186,7 +186,7 @@ void func_080775A8(void *unused, u8 *state)
 
     switch (*state) {
     case 0:
-        func_08141540(0x65);
+        PlaySound(0x65);
         reset_entries(0);
         data_03002818->ready = 2;
         func_08074CE8(0x1E);
@@ -253,7 +253,7 @@ void func_080775A8(void *unused, u8 *state)
         data_03002818->field_43B = data_03002818->field_43A;
         data_03002818->field_43A = 3;
         data_03002818->timer = 0;
-        StartDialog(buffer, 1, 0x22, data_03000990, data_03000E80,
+        StartDialog(buffer, 1, 0x22, gBackground3, gBackground1,
                       2, 2, 0x18, 4, 0x3A0);
         *state = 0xD;
         break;
@@ -310,8 +310,8 @@ void func_080775A8(void *unused, u8 *state)
         *state = 0xB;
         break;
     case 0xB:
-        data_03000000.held = 0;
-        data_03000000.pressed = 0;
+        gKeys.held = 0;
+        gKeys.pressed = 0;
         if (data_03002818->timer) {
             data_03002818->timer--;
         } else {
@@ -334,11 +334,11 @@ void func_080775A8(void *unused, u8 *state)
             data_03002818->field_1D05 = 0;
             data_03002818->field_1D06 = 0;
         }
-        if (func_08088FEC(&data_03002818->menu, data_03000000.repeated)) {
+        if (func_08088FEC(&data_03002818->menu, gKeys.repeated)) {
             func_080774B4(&data_03002818->menu, 0);
             func_0808A604(4, 3);
         }
-        if (data_03000000.pressed == 4) {
+        if (gKeys.pressed == 4) {
             u16 item = data_03002818->selected_record->equipment[
                 data_03002818->menu.option];
 
@@ -351,38 +351,38 @@ void func_080775A8(void *unused, u8 *state)
             data_03002818->counter = 0;
             data_03002818->field_43A = 3;
             OpenHelpDialog(data_02003CB0, g_table_0851D180[item].name,
-                          data_03000990, data_03000E80);
+                          gBackground3, gBackground1);
             *state = 0xA;
             break;
         }
-        if (data_03000000.pressed & 1) {
+        if (gKeys.pressed & 1) {
             if (data_03002818->selected_category & 0x1C) {
-                func_08141540(0x6A);
+                PlaySound(0x6A);
                 break;
             }
             data_03002818->field_1D06 = 0;
             data_03002818->field_1D05 = 0;
-            func_08141520(0x64);
+            PlaySoundOnOwnPlayer(0x64);
             data_0200F22C = 4;
             *state = 0x26;
             break;
         }
-        if (data_03000000.pressed == 2) {
+        if (gKeys.pressed == 2) {
             data_03002818->field_1D06 = 0;
             data_03002818->field_1D05 = 0;
-            func_08141540(0x68);
+            PlaySound(0x68);
             data_0200F22C = 0xFE;
             *state = 0x25;
             break;
         }
         if (data_03002818->selected_record->equipment[
                 data_03002818->menu.option] &&
-            data_03000000.pressed == 0x100) {
+            gKeys.pressed == 0x100) {
             func_0808C354();
             func_08089CE4(&data_03002818->menu);
             data_03002818->field_42A = data_03002818->field_1D04;
             data_03002818->field_1D04 = 0;
-            func_08141540(0x64);
+            PlaySound(0x64);
             data_03002818->field_C20 = 1;
             data_03002818->field_C38 = 1;
             func_0808C630(data_03002818->selected_record->equipment[
@@ -390,11 +390,11 @@ void func_080775A8(void *unused, u8 *state)
             *state = 6;
             break;
         }
-        if (data_03000000.pressed == 0x200) {
+        if (gKeys.pressed == 0x200) {
             if (!(data_03002818->selected_category & 0x1C) &&
                 data_03002818->selected_record->equipment[
                     data_03002818->menu.option]) {
-                func_08141540(0x9C);
+                PlaySound(0x9C);
                 func_080CAF78(data_03002818->selected_record, 0,
                               data_03002818->menu.option);
                 func_080CA2E8(data_03002818->selected_record);
@@ -404,7 +404,7 @@ void func_080775A8(void *unused, u8 *state)
                 *state = 2;
                 break;
             }
-            func_08141540(0x6B);
+            PlaySound(0x6B);
             break;
         }
         if (data_03002818->field_44C)
@@ -419,27 +419,27 @@ void func_080775A8(void *unused, u8 *state)
         } else {
             data_03002818->field_42A = data_03002818->field_1D04 = 0;
         }
-        if (data_03000000.pressed & 0x20) {
+        if (gKeys.pressed & 0x20) {
             if (data_03002818->item_count == 1)
                 break;
             if (data_03002818->control & 2)
                 break;
             reset_entries(0);
-            func_08141540(0x74);
+            PlaySound(0x74);
             func_08072C78(0x2000, 1);
             data_03002818->counter = 0;
             data_0200F22C = 1;
             *state = 0x28;
             break;
         }
-        if (!(data_03000000.pressed & 0x10))
+        if (!(gKeys.pressed & 0x10))
             break;
         if (data_03002818->item_count == 1)
             break;
         if (data_03002818->control & 2)
             break;
         reset_entries(0);
-        func_08141540(0x74);
+        PlaySound(0x74);
         func_08072C78(0x1000, 1);
         data_03002818->counter = 0;
         data_0200F22C = 1;
@@ -456,14 +456,14 @@ void func_080775A8(void *unused, u8 *state)
         func_0808A604(6, 2);
         break;
     case 7:
-        if (data_03000000.pressed & 0x103) {
-            func_08141540(0x68);
+        if (gKeys.pressed & 0x103) {
+            PlaySound(0x68);
             data_03002818->field_C20 = 0;
             func_0808A1EC(&data_03002818->menu);
             func_0808A604(6, 0xA);
             data_030009E0[6].offset = -12;
             *state = 3;
-        } else if (data_03000000.pressed == 4) {
+        } else if (gKeys.pressed == 4) {
             u16 item = data_03002818->selected_record->equipment[
                 data_03002818->menu.option];
 
@@ -475,7 +475,7 @@ void func_080775A8(void *unused, u8 *state)
                 data_03002818->counter = 0;
                 data_03002818->field_43A = 3;
                 OpenHelpDialog(data_02003CB0, g_table_0851D180[item].name,
-                              data_03000990, data_03000E80);
+                              gBackground3, gBackground1);
                 *state = 8;
             }
         }
@@ -489,17 +489,17 @@ void func_080775A8(void *unused, u8 *state)
         *state = 9;
         break;
     case 9:
-        data_03000000.held = 0;
-        data_03000000.pressed = 0;
+        gKeys.held = 0;
+        gKeys.pressed = 0;
         if (data_03002818->timer)
             data_03002818->timer--;
         else
             *state = 7;
         break;
     case 4:
-        func_08141540(0x65);
+        PlaySound(0x65);
         func_08089CE4(&data_03002818->menu);
-        func_08006ADC(&data_03002730, 3, (u32)func_0807A79C);
+        SetRoutine(&data_03002730, 3, (u32)func_0807A79C);
         *state = 5;
         break;
     case 5:
@@ -564,17 +564,17 @@ void func_080775A8(void *unused, u8 *state)
             func_0804C788(data_03000E30.entries, 0x19, x, y);
             resource = func_080CB808(data_03002818->selected_record);
             func_080CB868(buffer, data_03002818->selected_record);
-            func_0814186C(buffer, data_06014300, ((u32)resource << 10) >> 11);
+            CpuSet(buffer, data_06014300, ((u32)resource << 10) >> 11);
             object = (u8 *)data_03002818 + 0x2E8;
             func_080CB8D4(object,
                           func_080CB7C0(data_03002818->selected_record, 1));
             data_03002818->field_454 =
                 func_080CB928(data_03002818->selected_record);
             data_03002818->field_452 = 3;
-            func_0814186C((u8 *)data_03002818 + 0x28,
-                          data_03003860, 0x04000080);
-            func_0814186C((u8 *)data_03002818 + 0x228,
-                          data_03003860 + 0x100, 0x04000080);
+            CpuSet((u8 *)data_03002818 + 0x28,
+                          gPaletteBuffer, 0x04000080);
+            CpuSet((u8 *)data_03002818 + 0x228,
+                          gPaletteBuffer + 0x100, 0x04000080);
             func_0808A604(4, 1);
             *state = data_0200F22C;
         }

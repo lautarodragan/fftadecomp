@@ -6,8 +6,8 @@ typedef struct __attribute__((packed)) {
     volatile u8 left : 8;
 } WindowLine;
 
-extern s32 func_08141870(s32 numerator, s32 denominator);
-extern u16 func_08141898(u32 value);
+extern s32 Div(s32 numerator, s32 denominator);
+extern u16 Sqrt(u32 value);
 
 void func_080DA074(s32 x, s32 y, u32 size, u32 x_scale, u32 y_scale,
                    void *buffer, u8 mode)
@@ -19,11 +19,11 @@ void func_080DA074(s32 x, s32 y, u32 size, u32 x_scale, u32 y_scale,
 
     if (size == 0)
         return;
-    width = func_08141870(size, func_08141898(x_scale));
+    width = Div(size, Sqrt(x_scale));
     offset = 0;
-    vertical_error = func_08141898(x_scale) * 2;
+    vertical_error = Sqrt(x_scale) * 2;
     vertical_error = -vertical_error;
-    horizontal_error = func_08141898(x_scale) * 4;
+    horizontal_error = Sqrt(x_scale) * 4;
     horizontal_error = -horizontal_error;
     vertical_error = vertical_error * size + x_scale + 2 * y_scale;
     horizontal_error = horizontal_error * size + 2 * x_scale + y_scale;

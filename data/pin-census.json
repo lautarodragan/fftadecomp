@@ -4,91 +4,91 @@
  "note": "Register pins and empty asm barriers left in the selected sources. Pins that feed instruction-bearing asm are not counted.",
  "sources": [
   {
-   "source": "src/audio/081448dc.c",
+   "source": "src/libraries/m4a/real_clear_chain.c",
    "remaining": 3,
    "pins": 0,
    "barriers": 3
   },
   {
-   "source": "src/audio/08144aac.c",
+   "source": "src/libraries/m4a/mp2_k_event_modt.c",
    "remaining": 2,
    "pins": 1,
    "barriers": 1
   },
   {
-   "source": "src/audio/08144ac4.c",
+   "source": "src/libraries/m4a/mp2_k_event_tune.c",
    "remaining": 3,
    "pins": 1,
    "barriers": 2
   },
   {
-   "source": "src/audio/08144ad8.c",
+   "source": "src/libraries/m4a/mp2_k_event_port.c",
    "remaining": 1,
    "pins": 0,
    "barriers": 1
   },
   {
-   "source": "src/audio/08145048.c",
+   "source": "src/libraries/m4a/clear_mod_m.c",
    "remaining": 3,
    "pins": 1,
    "barriers": 2
   },
   {
-   "source": "src/audio/dma/08144af0.c",
+   "source": "src/libraries/m4a/m4a_sound_v_sync.c",
    "remaining": 11,
    "pins": 4,
    "barriers": 7
   },
   {
-   "source": "src/audio/music-player/0814492c.c",
+   "source": "src/libraries/m4a/m_play_jump_table_copy.c",
    "remaining": 1,
    "pins": 0,
    "barriers": 1
   },
   {
-   "source": "src/audio/music-player/0814498c.c",
+   "source": "src/libraries/m4a/mp2_k_event_patt.c",
    "remaining": 3,
    "pins": 1,
    "barriers": 2
   },
   {
-   "source": "src/audio/music-player/081449f8.c",
+   "source": "src/libraries/m4a/mp2_k_event_tempo.c",
    "remaining": 3,
    "pins": 1,
    "barriers": 2
   },
   {
-   "source": "src/audio/music-player/08144a0c.c",
+   "source": "src/libraries/m4a/mp2_k_event_keysh.c",
    "remaining": 3,
    "pins": 1,
    "barriers": 2
   },
   {
-   "source": "src/audio/music-player/08144a20.c",
+   "source": "src/libraries/m4a/mp2_k_event_voice.c",
    "remaining": 1,
    "pins": 1,
    "barriers": 0
   },
   {
-   "source": "src/audio/music-player/08144a50.c",
+   "source": "src/libraries/m4a/mp2_k_event_vol.c",
    "remaining": 3,
    "pins": 1,
    "barriers": 2
   },
   {
-   "source": "src/audio/music-player/08144a64.c",
+   "source": "src/libraries/m4a/mp2_k_event_pan.c",
    "remaining": 3,
    "pins": 1,
    "barriers": 2
   },
   {
-   "source": "src/audio/music-player/08144a78.c",
+   "source": "src/libraries/m4a/mp2_k_event_bend.c",
    "remaining": 3,
    "pins": 1,
    "barriers": 2
   },
   {
-   "source": "src/audio/music-player/08144dd8.c",
+   "source": "src/libraries/m4a/chn_vol_set_asm.c",
    "remaining": 4,
    "pins": 0,
    "barriers": 4
@@ -112,7 +112,7 @@
    "barriers": 9
   },
   {
-   "source": "src/engine/resources/dictionary/decode_entry_to_active_buffer.c",
+   "source": "src/engine/resources/decode_dictionary_entry.c",
    "remaining": 22,
    "pins": 17,
    "barriers": 5
@@ -142,7 +142,7 @@
    "barriers": 3
   },
   {
-   "source": "src/graphics/display/0813f438.c",
+   "source": "src/title/opening/initialize_opening_pictures.c",
    "remaining": 9,
    "pins": 5,
    "barriers": 4
@@ -232,7 +232,7 @@
    "barriers": 2
   },
   {
-   "source": "src/runtime/08142950.c",
+   "source": "src/libraries/gcc/modsi3.c",
    "remaining": 4,
    "pins": 1,
    "barriers": 3
@@ -256,25 +256,25 @@
    "barriers": 3
   },
   {
-   "source": "src/saves/storage/read_validate_encoded_save_image.c",
+   "source": "src/saves/flash/read_save_slot.c",
    "remaining": 1,
    "pins": 0,
    "barriers": 1
   },
   {
-   "source": "src/unknown/08003454.c",
+   "source": "src/graphics/sprites/hide_all_sprites.c",
    "remaining": 2,
    "pins": 2,
    "barriers": 0
   },
   {
-   "source": "src/unknown/08007c84.c",
+   "source": "src/engine/math/step_path_smoothing.c",
    "remaining": 6,
    "pins": 3,
    "barriers": 3
   },
   {
-   "source": "src/unknown/0800977c.c",
+   "source": "src/game/initialize_game.c",
    "remaining": 3,
    "pins": 2,
    "barriers": 1
@@ -448,13 +448,13 @@
    "barriers": 1
   },
   {
-   "source": "src/unknown/0813c0ec.c",
+   "source": "src/title/opening/update_snow_opening.c",
    "remaining": 9,
    "pins": 7,
    "barriers": 2
   },
   {
-   "source": "src/unknown/081449a8.c",
+   "source": "src/libraries/m4a/mp2_k_event_pend.c",
    "remaining": 5,
    "pins": 2,
    "barriers": 3

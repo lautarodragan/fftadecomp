@@ -36,7 +36,7 @@ extern const u8 data_0894DF44[];
 extern const u8 data_088F3D90[];
 
 typedef u32 (*ObjectCallback)(void *, ObjectScript *, void *);
-extern void *func_08005B6C(ObjectCallback callback, u16 size,
+extern void *CreateTask(ObjectCallback callback, u16 size,
                            ObjectScript *script, void *parent);
 extern u32 func_0811F95C(void *, ObjectScript *, void *);
 extern u32 func_0811FFD8(void *, ObjectScript *, void *);
@@ -54,7 +54,7 @@ extern void *func_080D4B64(u8, const void *, u16, u8);
 extern void func_0800BD7C(void *sprite);
 extern void func_0800BDF8(void *sprite, u16 value);
 extern void func_080D4D14(void *sprite, u8 mode);
-extern u16 func_080035A8(u8 layer);
+extern u16 GetBackgroundDisplayBit(u8 layer);
 
 u32 func_081204A8(void *parent, ObjectScript *script, Payload081204A8 *payload)
 {
@@ -76,15 +76,15 @@ u32 func_081204A8(void *parent, ObjectScript *script, Payload081204A8 *payload)
         if (payload->startup != 0)
             break;
         payload->flags |= 1;
-        g_control_flags_03000940.winout_lo = 0x3F;
-        g_control_flags_03000940.winout_hi = 0x2F;
-        g_control_flags_03000940.display |= 0x8000;
+        gDisplayRegisters.winout_lo = 0x3F;
+        gDisplayRegisters.winout_hi = 0x2F;
+        gDisplayRegisters.display |= 0x8000;
         script->state++;
         break;
     case 0x101:
         loader.category = payload->index;
         loader.output = &payload->pending;
-        payload->loader = func_08005B6C(func_0811F95C, 0x103C, &loader, parent);
+        payload->loader = CreateTask(func_0811F95C, 0x103C, &loader, parent);
         script->state++;
         break;
     case 0x102:
@@ -97,13 +97,13 @@ u32 func_081204A8(void *parent, ObjectScript *script, Payload081204A8 *payload)
         if (payload->loader != 0)
             break;
         child.category = payload->index;
-        payload->group = func_08005B6C(func_0811FFD8, 0x44, &child, parent);
+        payload->group = CreateTask(func_0811FFD8, 0x44, &child, parent);
         for (i = 0; i < 4; i++) {
             child.category = payload->index;
             child.variant = i;
             child.delay = data_083A7A0C[payload->index][i] + 0x50;
             child.output = &payload->objects[i];
-            payload->children[i] = func_08005B6C(func_08120398, 0x18, &child, parent);
+            payload->children[i] = CreateTask(func_08120398, 0x18, &child, parent);
         }
         script->state++;
         break;
@@ -117,7 +117,7 @@ u32 func_081204A8(void *parent, ObjectScript *script, Payload081204A8 *payload)
             script->state = 0x101;
             break;
         }
-        g_control_flags_03000940.display &= 0x7FFF;
+        gDisplayRegisters.display &= 0x7FFF;
         payload->fade = func_080D3E9C(data_0894DF44, parent);
         script->state++;
         break;
@@ -130,7 +130,7 @@ u32 func_081204A8(void *parent, ObjectScript *script, Payload081204A8 *payload)
         payload->sprite = func_080D4B64(0, data_088F3D90, 0x19C, 8);
         func_0800BD7C(payload->sprite);
         func_0800BDF8(payload->sprite, 5);
-        g_control_flags_03000940.display |= func_080035A8(2);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
         script->state++;
         break;
     case 0x105:

@@ -14,14 +14,14 @@ struct BattleTransitionSnapshot {
 };
 extern u32 AdvanceOtherSnapshotMode(void *operation);
 extern u32 AdvanceZeroSnapshotMode(void *operation);
-extern void *BeginConstantRangeTransition(u16 start, u16 count, u16 duration,
+extern void *FadePaletteByScales(u16 start, u16 count, u16 duration,
                                          u16 first, u16 second, u16 third);
-extern void *BeginSavedRangeTransition(u16 start, u16 count, u16 duration,
+extern void *FadePaletteToColors(u16 start, u16 count, u16 duration,
                                       const u16 *saved);
-extern u32 IsTransitionTokenComplete(const void *token);
-extern void *ReleaseTransitionToken(void *token);
-extern u8 gLiveCopiedState[512];
-extern CopyRoutine const gCopyRoutine;
+extern u32 IsPaletteEffectFinished(const void *token);
+extern void *FreeFinishedPaletteEffect(void *token);
+extern u8 gPaletteBuffer[512];
+extern CopyRoutine const gCopyBytes;
 extern void CallCopy(void *destination, const void *source, u32 length,
                      CopyRoutine routine);
 
@@ -31,22 +31,22 @@ u8 AdvanceBattleSnapshotTransition(struct BattleTransitionSnapshot *snapshot)
         return (u8)AdvanceOtherSnapshotMode(snapshot->operation_state);
     switch (snapshot->transition_state) {
     case 0:
-        snapshot->first_token = BeginConstantRangeTransition(0, 96, 16,
+        snapshot->first_token = FadePaletteByScales(0, 96, 16,
                                                              217, 217, 217);
-        snapshot->second_token = BeginConstantRangeTransition(112, 144, 16,
+        snapshot->second_token = FadePaletteByScales(112, 144, 16,
                                                               217, 217, 217);
         snapshot->transition_state = 1;
         break;
     case 1: {
         void **first = &snapshot->first_token;
         void **second;
-        if (IsTransitionTokenComplete(*first) == 0)
+        if (IsPaletteEffectFinished(*first) == 0)
             break;
         second = &snapshot->second_token;
-        if (IsTransitionTokenComplete(*second) == 0)
+        if (IsPaletteEffectFinished(*second) == 0)
             break;
-        ReleaseTransitionToken(*first);
-        ReleaseTransitionToken(*second);
+        FreeFinishedPaletteEffect(*first);
+        FreeFinishedPaletteEffect(*second);
         snapshot->transition_state = 2;
         break;
     }
@@ -58,9 +58,9 @@ u8 AdvanceBattleSnapshotTransition(struct BattleTransitionSnapshot *snapshot)
             pending = (u8)AdvanceOtherSnapshotMode(snapshot->operation_state);
         if (pending != 0)
             break;
-        snapshot->first_token = BeginSavedRangeTransition(0, 96, 16,
+        snapshot->first_token = FadePaletteToColors(0, 96, 16,
                                                          snapshot->saved_first_range);
-        snapshot->second_token = BeginSavedRangeTransition(112, 144, 16,
+        snapshot->second_token = FadePaletteToColors(112, 144, 16,
                                                           snapshot->saved_second_range);
         snapshot->transition_state = 3;
         break;
@@ -69,16 +69,16 @@ u8 AdvanceBattleSnapshotTransition(struct BattleTransitionSnapshot *snapshot)
         CopyRoutine const *copy_cell;
         void **first = &snapshot->first_token;
         void **second;
-        if (IsTransitionTokenComplete(*first) == 0)
+        if (IsPaletteEffectFinished(*first) == 0)
             break;
         second = &snapshot->second_token;
-        if (IsTransitionTokenComplete(*second) == 0)
+        if (IsPaletteEffectFinished(*second) == 0)
             break;
-        ReleaseTransitionToken(*first);
-        ReleaseTransitionToken(*second);
+        FreeFinishedPaletteEffect(*first);
+        FreeFinishedPaletteEffect(*second);
         /* The native copy-cell address is materialized before copy arguments. */
-        copy_cell = &gCopyRoutine;
-        CallCopy(gLiveCopiedState, snapshot->saved_first_range, 512, *copy_cell);
+        copy_cell = &gCopyBytes;
+        CallCopy(gPaletteBuffer, snapshot->saved_first_range, 512, *copy_cell);
         snapshot->transition_state = 4;
         break;
     }

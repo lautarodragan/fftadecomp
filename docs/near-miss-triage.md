@@ -162,17 +162,17 @@ the byte count (+978 bytes moved the C share from 93.741% to 93.745%).
 
 | Range | Bytes | What it is | State |
 | --- | ---: | --- | --- |
-| 0x08FE1EC8 | 60 | debug monitor single-step driver | **exact** (src/engine/08fe1ec8.c) |
-| 0x08FE211C | 308 | debug monitor flash probe | **exact** (src/engine/08fe211c.c) |
-| 0x08FE2250 | 302 | flash erase, parameter blocks at the bottom | **exact** (src/engine/08fe2250.c) |
-| 0x08FE2380 | 308 | flash erase, parameter blocks at the top | **exact** (src/engine/08fe2380.c) |
-| 0x08FE24B4 | 352 | memory fill | **exact** (src/engine/08fe24b4.c; integer work-area pointer) |
-| 0x08FE176C | 164 | step-breakpoint planter | **exact** (src/engine/08fe176c.c; integer work-area pointer, goto retry loop) |
+| 0x08FE1EC8 | 60 | debug monitor single-step driver | **exact** (src/debug-monitor/plant_next_step.c) |
+| 0x08FE211C | 308 | debug monitor flash probe | **exact** (src/debug-monitor/detect_flash_cartridge.c) |
+| 0x08FE2250 | 302 | flash erase, parameter blocks at the bottom | **exact** (src/debug-monitor/erase_flash_cartridge_bottom_boot.c) |
+| 0x08FE2380 | 308 | flash erase, parameter blocks at the top | **exact** (src/debug-monitor/erase_flash_cartridge_top_boot.c) |
+| 0x08FE24B4 | 352 | memory fill | **exact** (src/debug-monitor/fill_monitor_memory.c; integer work-area pointer) |
+| 0x08FE176C | 164 | step-breakpoint planter | **exact** (src/debug-monitor/plant_step_breakpoint.c; integer work-area pointer, goto retry loop) |
 | 0x0800CBFC, 0x0800CAF0, 0x0800C9E4 | 144, 268, 268 | affine scanline profiles | 0x0800CBFC **exact** (src/unknown/0800cbfc.c; one local for the divisor and the scaled quotient); 0x0800CAF0 **exact** (src/unknown/0800caf0.c; first iterator call through an inline helper, `offsets[top]` row cursor); 0x0800C9E4 10 instructions (undone/) |
 | 0x0800E268 | 492 | shape-table span renderer | 119 instructions, full size (undone/) |
-| 0x08FE1810 | 224 | condition test (GDB's `condition_true`) | **exact** (src/engine/08fe1810.c, `link_address: 0x09FE3810`) |
-| 0x08FE1B04 | 964 | ARM single step (GDB's `arm_get_next_pc`) | **exact** (src/engine/08fe1b04.c, `link_address: 0x09FE3B04`): exits that return `pc += 4` themselves give the PC the global-allocation priority it has in the original |
-| 0x08FE1FCC | 44 | end of step (IME restore) | **exact** (src/engine/08fe1fcc.c) with the debug monitor's library profile `agbcc -O2 -mthumb-interwork -fprologue-bugfix`: a leaf with a branch that returns with `bx lr`, which the game's agbcc never emits (docs/debug-monitor-toolchain.md) |
+| 0x08FE1810 | 224 | condition test (GDB's `condition_true`) | **exact** (src/debug-monitor/is_condition_met.c, `link_address: 0x09FE3810`) |
+| 0x08FE1B04 | 964 | ARM single step (GDB's `arm_get_next_pc`) | **exact** (src/debug-monitor/get_next_arm_address.c, `link_address: 0x09FE3B04`): exits that return `pc += 4` themselves give the PC the global-allocation priority it has in the original |
+| 0x08FE1FCC | 44 | end of step (IME restore) | **exact** (src/debug-monitor/end_step.c) with the debug monitor's library profile `agbcc -O2 -mthumb-interwork -fprologue-bugfix`: a leaf with a branch that returns with `bx lr`, which the game's agbcc never emits (docs/debug-monitor-toolchain.md) |
 | 0x08FE2000 | 284 | ARM code of the second monitor program | out of scope (ARM) |
 | 0x0801BDBC | 2,908 | map collision step: floor lift + wall push (280-byte frame, nine calls) | 33 instructions at full size, all register/stack-slot/branch-target (undone/; lane 10: frame layout and shapes; lane 11: copies and reload order; left: GCSE bucket order of the late spill slots, one r8/r9 pair, one threaded branch) |
 
@@ -592,7 +592,7 @@ instructions off and from 162 to 50 bytes short, in five measured steps
 | animation clamp as `switch` (0,1 / 2,3) | 1317 | 150 | the original's signed range tests |
 | state read as `record->state` | 1151 | 54 | loop.c hoists record+220 before the loop (the original's entry); most pop tails stop cross-jumping |
 | route position as an inline helper taking &x/&y | 1149 | 38 | x/y addressable at sp+8/sp+12, &y hoisted to sp+28 |
-| state 20's counter as volatile `data_03000940[76]++` | 1145 | 30 | |
+| state 20's counter as volatile `gDisplayRegisters[76]++` | 1145 | 30 | |
 | `goto finish` into the early-return block | 1002 | 30 | the shared finish copy between the early return and the loop |
 | block-scoped segment temporaries in states 2/3 | 976 | 22 | they take r8/r9 in local-alloc; the state pointer gets sl and r6 joins the reload rotation |
 | coordinate words as an 8-byte pair struct | 951 | 50 | `[pair, #4]`; state 3 at its original size |
@@ -748,7 +748,7 @@ tools/quick_match.py counts them (scratchpad casediff totals in brackets):
 | --- | ---: | --- |
 | first draft | 2053 [1560] | 8,836 bytes, macros for the stack, the panel slides and the cursor focus |
 | stack operations as inlines on `&menu->stack`, clear as an inline | 1681 [1178] | one base pseudo: CSE folds the depth after a clear |
-| cursor stores through `g_state_0200F390.cursor` | 1650 [1098] | the ROM forms 0x0200F390 from 0x0200F3AC for them |
+| cursor stores through `gTitleResult.cursor` | 1650 [1098] | the ROM forms 0x0200F390 from 0x0200F3AC for them |
 | 2/0 side selector as a nested if | 1421 [933] | `movs r1,#2` before the flag test |
 | cursor reads through `&cursor.position`, placement test as an inline taking points/count/x/y by value | 846 [561] | |
 | free-point search as an inline with output pointers, marker loop as an inline | 728 [514] | |

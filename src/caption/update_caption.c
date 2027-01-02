@@ -50,8 +50,8 @@ extern void InitializeWindow(WindowState *state, u32 first, u32 second,
 extern void SetWindowLabels(WindowState *state, u8 first, u8 second);
 extern void LoadWindowLabel(WindowState *state, u8 *destination, u8 first);
 extern void OpenWindow(WindowState *state, u8 mode);
-extern u8 func_080098F4(u8 (*callback)(void), void *context);
-extern u8 func_080099A4(u8 handle);
+extern u8 StartVBlankJob(u8 (*callback)(void), void *context);
+extern u8 IsVBlankJobDone(u8 handle);
 extern void DrawText(void *source, void *destination, void *buffer,
                           u8 rows, u8 width, u8 height, u8 mode);
 extern void CloseWindow(WindowState *window, u8 value);
@@ -95,16 +95,16 @@ u8 UpdateCaption(void)
         }
         OpenWindow(window, 0x10);
         if (gCaption->flags & 2)
-            gCaption->handle = func_080098F4(DrawCaptionWindow, 0);
+            gCaption->handle = StartVBlankJob(DrawCaptionWindow, 0);
         else
-            gCaption->handle = func_080098F4(DrawCaptionBar, 0);
+            gCaption->handle = StartVBlankJob(DrawCaptionBar, 0);
         gCaption->phase = 2;
         break;
     case 5:
         gCaption = 0;
         return 1;
     case 2:
-        if (func_080099A4(gCaption->handle)) {
+        if (IsVBlankJobDone(gCaption->handle)) {
             if (gCaption->flags & 2)
                 DrawText(gCaption->context, gCaption->graphics,
                               gCaption->text, gCaption->width,
@@ -113,16 +113,16 @@ u8 UpdateCaption(void)
         }
         return 1;
     case 4:
-        if (func_080099A4(gCaption->handle))
+        if (IsVBlankJobDone(gCaption->handle))
             gCaption->phase = 5;
         break;
     case 3:
         if (gCaption->flags & 1) {
             CloseWindow(&gCaption->window, 0x10);
             if (gCaption->flags & 2)
-                gCaption->handle = func_080098F4(EraseCaptionWindow, 0);
+                gCaption->handle = StartVBlankJob(EraseCaptionWindow, 0);
             else
-                gCaption->handle = func_080098F4(EraseCaptionBar, 0);
+                gCaption->handle = StartVBlankJob(EraseCaptionBar, 0);
             gCaption->phase = 4;
         }
         break;

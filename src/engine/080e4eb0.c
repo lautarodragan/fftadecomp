@@ -43,9 +43,9 @@ extern void SetSpriteDoubleSize(void *object, u8 value);
 extern void *func_080DFD8C(const void *events, u8 count, u16 flags,
                            u16 delay, void *parent);
 extern void func_080D5F74(void **objects, u16 count);
-extern s16 func_08007A60(u8 angle);
-extern s32 func_08007A4C(u8 angle);
-extern s32 func_08141870(s32 numerator, s32 denominator);
+extern s16 Cos(u8 angle);
+extern s32 Sin(u8 angle);
+extern s32 Div(s32 numerator, s32 denominator);
 extern void func_080107D4(void *object, s16 x, s16 y, s16 z);
 extern void SetSpriteScale(void *object, s16 x, s16 y, s16 z);
 
@@ -92,18 +92,18 @@ u32 func_080E4EB0(void *task, E4EB0Descriptor *descriptor, E4EB0State *state)
         func_080D5F74(state->lower, 6);
         break;
     case 0x100:
-        radius = (state->radius.current * func_08007A60(state->spin.current)) >> 8;
-        height = (state->radius.current * (s16)func_08007A4C(state->spin.current)) >> 8;
+        radius = (state->radius.current * Cos(state->spin.current)) >> 8;
+        height = (state->radius.current * (s16)Sin(state->spin.current)) >> 8;
         scale = data_08396E78[state->scale.current];
         angle = state->angle.current;
         for (i = 0; i < 3; i++, angle += 0x2A) {
             j = i + 3;
             angle2 = 0xEA - angle;
 
-            dx = func_08007A60(angle);
+            dx = Cos(angle);
             dx *= radius;
             dx >>= 8;
-            dy = (s16)func_08007A4C(angle);
+            dy = (s16)Sin(angle);
             dy *= radius;
             dy >>= 9;
             x[i] = dx + 120;
@@ -115,17 +115,17 @@ u32 func_080E4EB0(void *task, E4EB0Descriptor *descriptor, E4EB0State *state)
                 dist = -dist;
             /* 0x080E50FA and 0x080E5190 move the quotient out of r0 before
                the multiplies at 0x080E5108 and 0x080E5196. */
-            ratio = func_08141870(dist << 16, radius);
+            ratio = Div(dist << 16, radius);
             offset = (height * ratio) >> 16;
             if (dx < 0)
                 offset = -offset;
             y[i] += offset;
             y[j] -= offset;
 
-            dx = func_08007A60(angle2);
+            dx = Cos(angle2);
             dx *= radius;
             dx >>= 8;
-            dy = (s16)func_08007A4C(angle2);
+            dy = (s16)Sin(angle2);
             dy *= radius;
             dy >>= 9;
             x2[i] = dx + 120;
@@ -135,7 +135,7 @@ u32 func_080E4EB0(void *task, E4EB0Descriptor *descriptor, E4EB0State *state)
             dist = dx;
             if (dist < 0)
                 dist = -dist;
-            ratio = func_08141870(dist << 16, radius);
+            ratio = Div(dist << 16, radius);
             offset = (height * ratio) >> 16;
             if (dx > 0)
                 offset = -offset;

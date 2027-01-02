@@ -12,8 +12,6 @@
 .thumb_set QueryNextMissionState, 0x0805d1c1
 .global ResetSelectionPair
 .thumb_set ResetSelectionPair, 0x08060ded
-.global gMissionClearEntry
-.set gMissionClearEntry, 0x0836d4b8
 .global gMissionController
 .set gMissionController, 0x0200f448
 .global gMissionDataBase

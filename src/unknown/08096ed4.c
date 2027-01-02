@@ -8,15 +8,15 @@ typedef unsigned int u32;
 struct BattleContext;
 typedef void (*MemoryClear)(void *, u32);
 extern u32 ComputeBattleRecordPoolBytes(u32);
-extern u32 BattleObjectIndexOffset(u8);
+extern u32 GetPathSearchOffset(u8);
 extern void *AllocateBattleBacking(u32);
-extern void *InitializePublishedBattleHeap(void *, u32);
+extern void *InitializeHeap(void *, u32);
 extern struct BattleContext *CreatePublishedBattleContext(void *);
 
 void InitializeBattleRuntimeStorage(void)
 {
     u32 record_bytes = ComputeBattleRecordPoolBytes(52);
-    u32 byte_count = BattleObjectIndexOffset(1);
+    u32 byte_count = GetPathSearchOffset(1);
     void **backing_slot;
     void *backing;
     void *pool;
@@ -29,7 +29,7 @@ void InitializeBattleRuntimeStorage(void)
     backing = AllocateBattleBacking(byte_count);
     *backing_slot = backing;
     (*(const MemoryClear *)ADDRESS_0836D4B8)(backing, byte_count);
-    pool = InitializePublishedBattleHeap(*backing_slot, byte_count);
+    pool = InitializeHeap(*backing_slot, byte_count);
     *(void **)ADDRESS_0200F4B4 = pool;
     context = CreatePublishedBattleContext(pool);
     *(struct BattleContext **)ADDRESS_0200F4B0 = context;

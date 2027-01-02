@@ -20,7 +20,7 @@ typedef struct {
 extern State0808CACC *data_03002818;
 extern u8 data_02003CB0[];
 extern void func_080CB9E0(void *object, u32 value);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u32 func_080CBA14(u8 index);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_0808B80C(s32 surface, u16 *tiles, u16 tile, u16 width, u16 flags);
@@ -45,7 +45,7 @@ void func_0808CACC(void)
                 data_03002818->current[i] = next < count ? next : 0;
                 destination = data_03002818->destinations[i];
                 func_080CB9E0(data_02003CB0, data_03002818->frames[i][previous]);
-                func_0814186C(data_02003CB0, destination, 0x80);
+                CpuSet(data_02003CB0, destination, 0x80);
                 palette = func_080CBA14(data_03002818->frames[i][previous]);
                 func_0808B80C(6, func_0808B8E4(6, 1, 1, i * 4 + 7),
                               0x365 + i * 8, 4, (palette & 15) << 12);

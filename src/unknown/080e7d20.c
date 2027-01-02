@@ -55,7 +55,7 @@ extern void *func_080DD748(void *object, s16 *x, s16 *y, s16 *z);
 extern void func_080D45D0(const void *record, u8 slot, u8 bank, u8 first, u8 count);
 extern void func_080D49FC(u8 slot, u8 mode, u16 value, s16 x, s16 y);
 extern void *func_080D4B64(u8 slot, const void *record, u16 value, u8 mode);
-extern u16 func_080035A8(u8 index);
+extern u16 GetBackgroundDisplayBit(u8 index);
 extern void *func_080D6098(s16 x, s16 y, s16 z, u8 mode, u16 count,
                           void *storage, const void *record, void *parent);
 extern void *func_080D3E9C(const void *record, void *parent);
@@ -89,7 +89,7 @@ u32 func_080E7D20(void *task, EffectDescriptor *entry, EffectState *state)
         state->resource = func_080D4B64(0,
             data_08397CC0[state->selector],
             data_08397CCC[state->selector], 6);
-        *(u16 *)0x03000940 |= func_080035A8(2);
+        *(u16 *)0x03000940 |= GetBackgroundDisplayBit(2);
         state->coordinate_child = func_080D6098(state->x, state->y, 0, 1,
             data_08397CA0[state->selector], state->unknown_14,
             data_08397C94[state->selector], task);
@@ -124,7 +124,7 @@ u32 func_080E7D20(void *task, EffectDescriptor *entry, EffectState *state)
 
         state->resource = func_080D4D2C(state->resource, 0);
         if (had_resource && state->resource == 0)
-            *(u16 *)0x03000940 &= ~func_080035A8(2);
+            *(u16 *)0x03000940 &= ~GetBackgroundDisplayBit(2);
         if (state->resource != 0)
             break;
         state->coordinate_child = func_080D6134(state->coordinate_child);

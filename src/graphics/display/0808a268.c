@@ -28,7 +28,7 @@ typedef struct DisplayBufferRecord {
 typedef char DisplayBufferRecordSize[sizeof(DisplayBufferRecord) == 76 ? 1 : -1];
 
 extern DisplayBufferRecord data_030009E0[];
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 #define CPUSET_FIXED_SOURCE 0x01000000u
 
@@ -85,9 +85,9 @@ DisplayBufferRecord *CoreRegion_0008A268(
         u32 planeFill;
         firstZero = 0;
         planeFill = ((u8)planeWidth * (u8)planeHeight) | CPUSET_FIXED_SOURCE;
-        func_0814186C(&firstZero, secondPlane, planeFill);
+        CpuSet(&firstZero, secondPlane, planeFill);
         secondZero = 0;
-        func_0814186C(&secondZero, firstPlane, planeFill);
+        CpuSet(&secondZero, firstPlane, planeFill);
     }
 
     if (secondOverlay == 0) {
@@ -99,9 +99,9 @@ DisplayBufferRecord *CoreRegion_0008A268(
         record->tileOrigin = signedLeft + 32 * signedTop;
         secondZero = 0;
         overlayFill = ((u8)width * (u8)height) | CPUSET_FIXED_SOURCE;
-        func_0814186C(&secondZero, secondOverlay, overlayFill);
+        CpuSet(&secondZero, secondOverlay, overlayFill);
         firstZero = 0;
-        func_0814186C(&firstZero, firstOverlay, overlayFill);
+        CpuSet(&firstZero, firstOverlay, overlayFill);
     }
     return record;
 }

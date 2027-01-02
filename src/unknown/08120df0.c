@@ -29,7 +29,7 @@ typedef struct {
     u16 pressed;
 } InputState;
 
-extern InputState data_03000000;
+extern InputState gKeys;
 
 extern void *func_080DD4A4(void *object, u32 mode);
 extern void *func_080DD748(void *unit, s16 *x, s16 *y, u32 mode);
@@ -56,38 +56,38 @@ u32 func_08120DF0(void *context, EffectCommand *command, EffectState *state)
         break;
     }
     case 0x101:
-        if (data_03000000.pressed & 8) {
+        if (gKeys.pressed & 8) {
             command->state = 0x104;
-        } else if (data_03000000.pressed & 1) {
+        } else if (gKeys.pressed & 1) {
             state->script = func_080D3508(0x161, state->object, state->entity);
             command->state = 0x103;
-        } else if (data_03000000.pressed & 0x200) {
+        } else if (gKeys.pressed & 0x200) {
             state->script = func_080D3508(0x164, state->object, state->entity);
             command->state = 0x103;
-        } else if (data_03000000.pressed & 0x100) {
+        } else if (gKeys.pressed & 0x100) {
             state->script = func_080D3508(0x165, state->object, state->entity);
             command->state = 0x103;
-        } else if (data_03000000.pressed & 4) {
+        } else if (gKeys.pressed & 4) {
             state->script = func_080D3508(0x163, state->object, state->entity);
             command->state = 0x103;
-        } else if (data_03000000.pressed & 2) {
+        } else if (gKeys.pressed & 2) {
             state->child = func_080DF8E8(state->entity, 0, 0, context);
             command->state++;
         }
         break;
     case 0x102:
-        if (data_03000000.pressed & 8) {
+        if (gKeys.pressed & 8) {
             command->state = 0x104;
         } else {
             state->child = func_080DBA5C(state->child);
-            if (state->child == 0 && (data_03000000.pressed & 2)) {
+            if (state->child == 0 && (gKeys.pressed & 2)) {
                 state->child = func_080DF90C(state->entity, 0, context);
                 command->state++;
             }
         }
         break;
     case 0x103:
-        if (data_03000000.pressed & 8) {
+        if (gKeys.pressed & 8) {
             command->state = 0x104;
         } else {
             state->child = func_080DBA5C(state->child);

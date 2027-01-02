@@ -1,11 +1,7 @@
 .syntax unified
 .thumb
-.global AdvanceSceneStep
-.thumb_set AdvanceSceneStep, 0x080076f5
 .global InitializeSceneHeightProfile
 .thumb_set InitializeSceneHeightProfile, 0x081277c9
-.global IsSceneStepComplete
-.thumb_set IsSceneStepComplete, 0x08007895
 .global SelectSceneUnitModeByDistance
 .thumb_set SelectSceneUnitModeByDistance, 0x08127381
 .global SetActorSequenceCursor

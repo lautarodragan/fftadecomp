@@ -29,7 +29,7 @@ extern void *CreateSecondaryTask(const void*,void*);
 extern void *CreateOverlayTask(const void*,u32,u32,u32,void*);
 extern u32 PollStageHandleArray(void**,u32);
 extern void *PollSequenceTask(void*);
-extern u32 GetDisplayShadowHighBitMask(u32);
+extern u32 GetBackgroundDisplayBit(u32);
 extern void CpuSet(const volatile void*,void*,u32);
 extern void CpuFastSet(const volatile void*,void*,u32);
 extern const void *const gStageFourFirstDescriptors[];
@@ -37,7 +37,7 @@ extern const void *const gStageFourSecondDescriptors[];
 extern const struct Offset4 data_08149C44, data_08149C74;
 extern const struct Offset8 data_08149C54;
 extern const u8 data_088F58E0[], data_0894D69C[], data_08395ADC[];
-extern u16 data_03000940;
+extern u16 gDisplayRegisters;
 extern u8 data_03003920[];
 static inline void ClearStageTiles(void)
 {
@@ -157,8 +157,8 @@ u32 RemainingBand43_000E1A38(void *task,struct StageEvent *event,struct StageSta
         state->sequence=PollSequenceTask(state->sequence);
         if(state->sequence) break;
         {
-            u32 mask=GetDisplayShadowHighBitMask(2);
-            data_03000940 &= ~mask;
+            u32 mask=GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         state->transition=PollActorChild(state->transition);
         if(state->transition) break;

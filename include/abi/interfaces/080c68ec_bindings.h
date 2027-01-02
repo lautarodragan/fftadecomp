@@ -16,6 +16,6 @@ struct BattleFollowupState {
 };
 typedef char FollowupSize[(sizeof(struct BattleFollowupState)==196)?1:-1];
 typedef char FollowupCountOffset[((u32)&((struct BattleFollowupState*)0)->selected_count==121)?1:-1];
-extern void (*const ClearFollowupMemory)(void *, s32);
+extern void (*const gClearBytes)(void *, s32);
 extern s32 CollectFollowupRecords(struct FollowupContext *, struct FollowupRecord **);
 extern u32 IsFollowupUnitInRoster(struct FollowupUnit *);

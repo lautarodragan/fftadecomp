@@ -59,7 +59,7 @@ typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 
 u32 func_080DC55C(void *task, void *descriptor, void *payload);
 u32 func_080DCAD4(void *task, void *descriptor, void *payload);
-void *func_08005B6C(TaskCallback callback, u16 payload_size,
+void *CreateTask(TaskCallback callback, u16 payload_size,
                     void *descriptor, void *parent);
 
 /* The same test as func_080DD580 (src/080DD580.c), with the flag read in one
@@ -85,7 +85,7 @@ static inline void *start_task(const Parameters080DC55C *parameters,
     descriptor.delay = delay;
     descriptor.flags = flags;
     descriptor.parameters = parameters;
-    return func_08005B6C(func_080DC55C, 0x38, &descriptor, parent);
+    return CreateTask(func_080DC55C, 0x38, &descriptor, parent);
 }
 
 /* An inlined copy of func_080DD1AC (src/080DD1AC.c): 0x080DD16C-0x080DD18C. */
@@ -102,7 +102,7 @@ static inline void *start_effect(void *object, u8 effect, s16 value, u8 delay,
     payload.timer = timer;
     descriptor.flags = flags;
     descriptor.payload = &payload;
-    return func_08005B6C(func_080DCAD4, 0xC, &descriptor, parent);
+    return CreateTask(func_080DCAD4, 0xC, &descriptor, parent);
 }
 
 /* func_080DCFE4 (src/080DCFE4.c) with the three default bytes replaceable:

@@ -13,7 +13,7 @@ extern TaskNode * CreateProjectedAuthoredSequence(void *,u8,TaskNode *);
 extern TaskNode * CreateAuthoredOwnerOpening(u32,void *,TaskNode *);
 extern u32 IsActionEffectChildAtState258(TaskNode *);
 extern TaskNode * PollAndReleaseAuthoredOperation(TaskNode *);
-extern TaskNode * CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode * CreateTask(const void *,u16,const void *,TaskNode *);
 extern const u8 gOpeningSequence[],gChildEntry[];
 
 typedef char WorkSize[sizeof(struct SequenceWork)==28?1:-1];
@@ -70,7 +70,7 @@ working|=pointer_snapshot;working>>=31;
   /* The getter precedes the fresh ordinal load into the partial child event. */
   child.record=GetDefinitionTargetRecord(work->owner,work->ordinal);
   child.ordinal=work->ordinal;
-  created=CreateDefinitionTask(gChildEntry,48,&child,parent);
+  created=CreateTask(gChildEntry,48,&child,parent);
   working<<=2;working=(u32)((u8 *)children+working);*(TaskNode **)working=created;
   work->delay=84;
   ordinal=work->ordinal+1;work->ordinal=ordinal;

@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 struct MenuPanelContext { void *parent; void *opaque4; void *panels[2]; };
 extern struct MenuPanelContext *gMenuContext;
-extern u8 *GetPanelData(void *);
+extern u8 *GetTaskData(void *);
 
 void RouteMenuPanelState(u8 selector,u8 mode)
 {
@@ -11,12 +11,12 @@ void RouteMenuPanelState(u8 selector,u8 mode)
     if(selector==0) {
         void *handle=gMenuContext->panels[0];
         if(handle==0) return;
-        child=GetPanelData(handle);
+        child=GetTaskData(handle);
     } else {
         for(i=0;i<2;++i) {
             void *handle=gMenuContext->panels[i];
             if(handle!=0) {
-                child=GetPanelData(handle);
+                child=GetTaskData(handle);
                 if(child[0]==selector) break;
             }
         }

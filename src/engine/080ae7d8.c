@@ -36,7 +36,7 @@ typedef struct {
     u16 unknown_06;
 } Position;
 
-/* The steering motion func_08007AD0 (src/08007AD0.c) advances. */
+/* The steering motion StepHoming (src/08007AD0.c) advances. */
 typedef struct {
     s32 target_x;
     s32 target_y;
@@ -104,13 +104,13 @@ extern const s8 data_0839457D[4];
 extern s32 abs(s32 value);
 extern u8 func_080D3878(const void *task);
 extern void func_080E2848(void *task, const Transition *parameters);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern void func_080A9B00(Projectile *projectile);
-extern void func_08007AD0(Steering *steering);
+extern void StepHoming(Steering *steering);
 extern void func_0809836C(Actor *actor, u16 animation, s8 direction, u16 command);
 extern void func_0809A570(Actor *actor, u32 clear, u32 set);
 extern void func_0809A09C(Actor *actor);
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 extern void func_080E2C00(void *effect, s16 x, s16 y, s16 z, u8 argument, u8 status);
 extern void func_0809D66C(s8 direction, s8 *x, s8 *z);
 extern s32 func_08099C34(Actor *actor);
@@ -154,9 +154,9 @@ u32 func_080AE7D8(State *state, Actor *target, void *task, void *effect)
         }
         state->spin = (state->spin + data_0839457D[state->direction]) & 0xF;
         if (state->spin == 0 && state->timer == 0 && state->count <= 1)
-            func_08141520(0x85);
+            PlaySoundOnOwnPlayer(0x85);
         func_080A9B00(&state->projectile);
-        func_08007AD0(&state->projectile.steering);
+        StepHoming(&state->projectile.steering);
         state->projectile.y = state->projectile.steering.current_y >> 8;
         if (state->projectile.flags & 2)
             state->projectile.x = state->projectile.steering.current_x >> 8;
@@ -172,7 +172,7 @@ u32 func_080AE7D8(State *state, Actor *target, void *task, void *effect)
                     state->projectile.steering.turn_percent = 1;
                     func_0809836C(target, 5, target->direction, 0);
                     func_0809A570(target, 0, 0x8000);
-                    func_08141520(0x7B);
+                    PlaySoundOnOwnPlayer(0x7B);
                     if (++state->count > 1) {
                         if (state->projectile.flags & 2)
                             state->projectile.steering.target_x = state->actor->x << 8;
@@ -180,9 +180,9 @@ u32 func_080AE7D8(State *state, Actor *target, void *task, void *effect)
                             state->projectile.steering.target_x = state->actor->z << 8;
                     }
                     state->flags |= 0x10;
-                    state->effect_x = target->x + (s16)func_08002804() % 41 - 20;
-                    state->effect_y = target->y + (s16)func_08002804() % 41;
-                    state->effect_z = target->z + (s16)func_08002804() % 41 - 20;
+                    state->effect_x = target->x + (s16)NextRandom() % 41 - 20;
+                    state->effect_y = target->y + (s16)NextRandom() % 41;
+                    state->effect_z = target->z + (s16)NextRandom() % 41 - 20;
                     state->effect_flag = 1;
                     state->effect_flag2 = 1;
                     func_080E2C00(effect, state->effect_x, state->effect_y, state->effect_z,
@@ -190,11 +190,11 @@ u32 func_080AE7D8(State *state, Actor *target, void *task, void *effect)
                 }
             } else {
                 if ((state->timer & 3) == 0 && state->timer <= 7)
-                    func_08141520(0x7B);
+                    PlaySoundOnOwnPlayer(0x7B);
                 if ((state->timer & 1) && state->timer <= 7) {
-                    state->effect_x = target->x + (s16)func_08002804() % 41 - 20;
-                    state->effect_y = target->y + (s16)func_08002804() % 41;
-                    state->effect_z = target->z + (s16)func_08002804() % 41 - 20;
+                    state->effect_x = target->x + (s16)NextRandom() % 41 - 20;
+                    state->effect_y = target->y + (s16)NextRandom() % 41;
+                    state->effect_z = target->z + (s16)NextRandom() % 41 - 20;
                     state->effect_flag = 1;
                     state->effect_flag2 = 1;
                     func_080E2C00(effect, state->effect_x, state->effect_y, state->effect_z,
@@ -206,12 +206,12 @@ u32 func_080AE7D8(State *state, Actor *target, void *task, void *effect)
         } else {
             if (state->timer != 0) {
                 if ((state->timer & 3) == 0 && state->timer <= 7)
-                    func_08141520(0x7B);
+                    PlaySoundOnOwnPlayer(0x7B);
                 if ((state->timer & 1) && state->timer <= 7) {
                     state->flags |= 0x10;
-                    state->effect_x = target->x + (s16)func_08002804() % 41 - 20;
-                    state->effect_y = target->y + (s16)func_08002804() % 41;
-                    state->effect_z = target->z + (s16)func_08002804() % 41 - 20;
+                    state->effect_x = target->x + (s16)NextRandom() % 41 - 20;
+                    state->effect_y = target->y + (s16)NextRandom() % 41;
+                    state->effect_z = target->z + (s16)NextRandom() % 41 - 20;
                     state->effect_flag = 1;
                     state->effect_flag2 = 1;
                     func_080E2C00(effect, state->effect_x, state->effect_y, state->effect_z,
@@ -281,12 +281,12 @@ u32 func_080AE7D8(State *state, Actor *target, void *task, void *effect)
             }
             state->projectile.steering.speed = 1;
             state->projectile.steering.turn_percent = 100;
-            func_08007AD0(&state->projectile.steering);
+            StepHoming(&state->projectile.steering);
             state->projectile.steering.turn_percent = 5;
             state->projectile.steering.speed = 0x800;
             state->spin = 0;
             func_08021DE4(state->saved_flags, 0x40, 0x100);
-            func_08141520(0x85);
+            PlaySoundOnOwnPlayer(0x85);
             state->flags |= 0xC;
             state->timer = 0;
             state->count = 0;
@@ -328,7 +328,7 @@ u32 func_080AE7D8(State *state, Actor *target, void *task, void *effect)
             state->effect_flag2 = 0;
             func_080E2C00(effect, state->effect_x, state->effect_y, state->effect_z,
                           state->effect_flag, state->effect_flag2);
-            func_08141520(0x91);
+            PlaySoundOnOwnPlayer(0x91);
             state->phase = 3;
         }
         break;
@@ -358,14 +358,14 @@ u32 func_080AE7D8(State *state, Actor *target, void *task, void *effect)
         /* The ROM adds 8 to the remainder (0x080AF056) before it adds
          * target->y (0x080AF058-0x080AF05A), with no extension between;
          * src/080AB674.c spells the same step this way, and src/080AB358.c
-         * with an explicit func_08142950 call. */
-        state->effect_y = (s16)((s16)func_08002804() % 9 + 8) + target->y;
+         * with an explicit __modsi3 call. */
+        state->effect_y = (s16)((s16)NextRandom() % 9 + 8) + target->y;
         state->effect_z = target->z - state->step_z * 16;
         state->effect_flag = 1;
         state->effect_flag2 = 0;
         func_080E2C00(effect, state->effect_x, state->effect_y, state->effect_z,
                       state->effect_flag, state->effect_flag2);
-        func_08141520(0x8B);
+        PlaySoundOnOwnPlayer(0x8B);
         state->flags &= ~2;
         state->motion.destination =
             func_08099C1C(target, target->x >> 5, target->z >> 5) << 12;
@@ -398,7 +398,7 @@ u32 func_080AE7D8(State *state, Actor *target, void *task, void *effect)
             state->flags &= ~2;
         }
         if (!moving) {
-            func_08141520(0x89);
+            PlaySoundOnOwnPlayer(0x89);
             func_0809836C(target, 5, target->direction, 0);
             state->effect_x = target->x;
             state->effect_y = target->y;

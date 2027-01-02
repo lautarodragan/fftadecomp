@@ -19,7 +19,7 @@ void CoreRegion_00044E44(u8 slot)
     case 3:
         count = EnumerateLocationNeighbors(state->current_location, neighbors);
         if (count == 0) goto none;
-        state->next_location = neighbors[(u8)UnsignedRemainder((u8)NextRandom15(), count)];
+        state->next_location = neighbors[(u8)UnsignedRemainder((u8)NextRandom(), count)];
         state->position_state = 0;
         break;
     case 1:
@@ -63,7 +63,7 @@ void CoreRegion_00044E44(u8 slot)
             count = EnumerateLocationNeighbors(state->current_location, neighbors);
             if (count == 0)
             goto none;
-            state->next_location = neighbors[(u8)UnsignedRemainder((u8)NextRandom15(), count)];
+            state->next_location = neighbors[(u8)UnsignedRemainder((u8)NextRandom(), count)];
             state->position_state = 0;
         }
         break;
@@ -78,7 +78,7 @@ void CoreRegion_00044E44(u8 slot)
         if (count == 0) goto none;
         associated = ResolveAssociatedLocation(persistent->association.bits.index);
         if (associated == state->current_location) {
-            state->next_location = neighbors[(u8)UnsignedRemainder((u8)NextRandom15(), count)];
+            state->next_location = neighbors[(u8)UnsignedRemainder((u8)NextRandom(), count)];
             state->position_state = 0;
             return;
         }
@@ -99,7 +99,7 @@ none:
         state->position_state = 255;
         return;
 choose_filtered:
-        random_value = NextRandom15();
+        random_value = NextRandom();
         cursor = filtered;
         cursor += (u8)UnsignedRemainder((u8)random_value, filtered_count);
         state->next_location = *cursor;

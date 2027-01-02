@@ -44,10 +44,10 @@ extern u32 RetailCall_080d3864(u32);
 extern u32 RetailCall_080d3878(u32);
 extern u32 RetailCall_080e2bdc(u32);
 extern u32 RetailCall_0812f0d8(u32, u32);
-extern u32 RetailCall_08141520(u32);
+extern u32 PlaySoundOnOwnPlayer(u32);
 typedef void (*ClearCallback)(u8 *, u32);
 typedef u32 (*BattleRecordCallback)(u32, u32, u32, u32, u32, u32);
-extern ClearCallback data_0836D4B8;
+extern ClearCallback gClearBytes;
 extern BattleRecordCallback data_08394034;
 extern u32 RetailCall_0814168c(u32);
 
@@ -219,10 +219,10 @@ u32 BattleCallbackProducer_000B351C(u8 *context)
         active_node_address = CONTEXT_WORD(0x1420);
         node = (u8 *)active_node_address;
         *(u32 *)(node + 48) &= 0xfffefffbu;
-        g_control_flags_03000940.bldcnt_lo = 64;
-        g_control_flags_03000940.bldcnt_hi = 63;
-        g_control_flags_03000940.bldalpha_lo = 15;
-        g_control_flags_03000940.bldalpha_hi = alpha_off;
+        gDisplayRegisters.bldcnt_lo = 64;
+        gDisplayRegisters.bldcnt_hi = 63;
+        gDisplayRegisters.bldalpha_lo = 15;
+        gDisplayRegisters.bldalpha_hi = alpha_off;
         index = 0;
         if (index < RECORD_COUNT_AT(index)) {
             BattleRecordCallback *callback_cell = &data_08394034;
@@ -259,7 +259,7 @@ u32 BattleCallbackProducer_000B351C(u8 *context)
                 goto visit_state1_record;
         }
         CONTEXT_BYTE(0x1540) = 0;
-        RetailCall_08141520(0x101);
+        PlaySoundOnOwnPlayer(0x101);
         CONTEXT_FIELD16(0x157c) = 2;
         goto pending_return;
 
@@ -275,9 +275,9 @@ u32 BattleCallbackProducer_000B351C(u8 *context)
             u32 fade_frame = CONTEXT_BYTE(0x1540) + 1u;
             CONTEXT_BYTE(0x1540) = (u8)fade_frame;
             if ((u8)fade_frame <= 15u)
-                g_control_flags_03000940.bldalpha_hi = (u8)fade_frame;
+                gDisplayRegisters.bldalpha_hi = (u8)fade_frame;
             else
-                g_control_flags_03000940.bldalpha_lo = (u8)(30u - fade_frame);
+                gDisplayRegisters.bldalpha_lo = (u8)(30u - fade_frame);
         }
         if (CONTEXT_BYTE(0x1540) <= 29u)
             goto pending_return;
@@ -285,10 +285,10 @@ u32 BattleCallbackProducer_000B351C(u8 *context)
         helper_address = CONTEXT_WORD(0x141c);
         helper_address = *(u32 *)(helper_address + 128);
         RetailCall_0809a548(helper_address, 0, 1);
-        g_control_flags_03000940.bldcnt_lo = 0;
-        g_control_flags_03000940.bldcnt_hi = 0;
-        g_control_flags_03000940.bldalpha_lo = 15;
-        g_control_flags_03000940.bldalpha_hi = 0;
+        gDisplayRegisters.bldcnt_lo = 0;
+        gDisplayRegisters.bldcnt_hi = 0;
+        gDisplayRegisters.bldalpha_lo = 15;
+        gDisplayRegisters.bldalpha_hi = 0;
         index = 0;
         if (index < RECORD_COUNT_AT(index)) {
             u32 callback_stack_zero;
@@ -540,7 +540,7 @@ u32 BattleCallbackProducer_000B351C(u8 *context)
             captured_action != 0 || CONTEXT_WORD(0x14dc) != 0)
             goto pending_return;
         helper_address = CONTEXT_WORD(0x141c);
-        { ClearCallback clear = data_0836D4B8; clear(context, clear_size); }
+        { ClearCallback clear = gClearBytes; clear(context, clear_size); }
         CONTEXT_WORD(0) = helper_address;
         CONTEXT_BYTE(0x40) = 1;
         CONTEXT_BYTE(0x3c) = (u8)captured_action;
@@ -753,10 +753,10 @@ u32 BattleCallbackProducer_000B351C(u8 *context)
         if ((u8)RetailCall_080d37c4() == 0)
             goto pending_return;
         CONTEXT_FIELD16(0x157c) = 12;
-        g_control_flags_03000940.bldcnt_lo = 64;
-        g_control_flags_03000940.bldcnt_hi = 63;
-        g_control_flags_03000940.bldalpha_lo = 0;
-        g_control_flags_03000940.bldalpha_hi = 15;
+        gDisplayRegisters.bldcnt_lo = 64;
+        gDisplayRegisters.bldcnt_hi = 63;
+        gDisplayRegisters.bldalpha_lo = 0;
+        gDisplayRegisters.bldalpha_hi = 15;
         RetailCall_0809a548(*(u32 *)(CONTEXT_WORD(0x141c) + 128), 1, 0);
         index = 0;
         if (index < RECORD_COUNT_AT(index)) {
@@ -801,7 +801,7 @@ u32 BattleCallbackProducer_000B351C(u8 *context)
             } while (index < RECORD_COUNT_AT(index));
         }
         CONTEXT_BYTE(0x1540) = 0;
-        RetailCall_08141520(0x124);
+        PlaySoundOnOwnPlayer(0x124);
         goto pending_return;
     }
 
@@ -811,16 +811,16 @@ u32 BattleCallbackProducer_000B351C(u8 *context)
             u32 fade_frame = CONTEXT_BYTE(0x1540) + 1u;
             CONTEXT_BYTE(0x1540) = (u8)fade_frame;
             if ((u8)fade_frame <= 15u)
-                g_control_flags_03000940.bldalpha_lo = (u8)fade_frame;
+                gDisplayRegisters.bldalpha_lo = (u8)fade_frame;
             else
-                g_control_flags_03000940.bldalpha_hi = (u8)(30u - fade_frame);
+                gDisplayRegisters.bldalpha_hi = (u8)(30u - fade_frame);
         }
         if (CONTEXT_BYTE(0x1540) <= 29u)
             goto pending_return;
-        g_control_flags_03000940.bldcnt_lo = 0;
-        g_control_flags_03000940.bldcnt_hi = 0;
-        g_control_flags_03000940.bldalpha_lo = 15;
-        g_control_flags_03000940.bldalpha_hi = 0;
+        gDisplayRegisters.bldcnt_lo = 0;
+        gDisplayRegisters.bldcnt_hi = 0;
+        gDisplayRegisters.bldalpha_lo = 15;
+        gDisplayRegisters.bldalpha_hi = 0;
         index = 0;
         if (index < RECORD_COUNT_AT(index)) {
             u32 callback_stack_zero;

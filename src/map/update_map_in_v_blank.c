@@ -15,7 +15,7 @@ struct State0801AC78 {
     u16 flags;
 };
 
-extern u16 data_03000E10;
+extern u16 gMainRoutines;
 extern u8 data_02009198;
 extern u8 gMapTilemaps[];
 extern struct State0801AC78 gMapView;
@@ -32,7 +32,7 @@ extern void UpdateBackdropInVBlank(void);
 /* Complete [0x0801AC78, 0x0801AD1C): 164 bytes, 61 instructions. */
 void UpdateMapInVBlank(void)
 {
-    if (data_03000E10 != 0 || data_02009198 != 0)
+    if (gMainRoutines != 0 || data_02009198 != 0)
         return;
     data_02009198 = 1;
     func_08020BA0(1);

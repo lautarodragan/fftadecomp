@@ -24,7 +24,7 @@ typedef struct DcRequest {
 typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 
 u32 func_080DB6D0(void *task, void *descriptor, void *payload);
-void *func_08005B6C(TaskCallback callback, u16 payload_size,
+void *CreateTask(TaskCallback callback, u16 payload_size,
                   void *descriptor, void *parent);
 
 void *func_080DC31C(u32 identifier, u8 enabled, u16 parameter, u8 mode,
@@ -36,5 +36,5 @@ void *func_080DC31C(u32 identifier, u8 enabled, u16 parameter, u8 mode,
     descriptor.enabled = enabled;
     descriptor.parameter = parameter;
     descriptor.mode = mode;
-    return func_08005B6C(func_080DB6D0, 0x10, &descriptor, parent);
+    return CreateTask(func_080DB6D0, 0x10, &descriptor, parent);
 }

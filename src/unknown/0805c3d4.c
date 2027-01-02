@@ -2,7 +2,7 @@
 typedef signed char s8;
 struct SelectionTextData { u8 unknown00[21]; u8 width_units; };
 struct SelectionTextWorkspace { u8 unknown00[16]; u8 *tile_base; };
-extern struct SelectionTextWorkspace gSelectionTextWorkspace;
+extern struct SelectionTextWorkspace gBackground3;
 extern u8 *gSceneStateRoot;
 extern u32 GetListRowTile(struct SelectionTextData *,u32);
 extern void ClearTextTiles(void *,u16);
@@ -15,7 +15,7 @@ void RenderSelectionText(const u8 *text,struct SelectionTextData *data,
                             s8 row,u8 glyph)
 {
     u32 tile_offset=GetListRowTile(data,row);
-    u8 *destination=gSelectionTextWorkspace.tile_base+((u32)(u16)tile_offset<<5);
+    u8 *destination=gBackground3.tile_base+((u32)(u16)tile_offset<<5);
     ClearTextTiles(destination,data->width_units*2);
     /* This is an embedded context, not a word loaded from offset0x1184. */
     DrawTextLine(gSceneStateRoot+0x1184,(u32)destination,text,glyph,1);

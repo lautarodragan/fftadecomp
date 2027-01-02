@@ -41,7 +41,7 @@ extern u8 func_080C8310(const void *);
 extern u8 func_080C82D8(const void *);
 extern u32 func_080614C4(const void *);
 extern void func_08029C34(State *, u8, u8, u8, u8, u8, u8);
-extern void func_08001CF0(const void *, s32, s32, u8, u8, u8, u8, u8, u32, u8, u32);
+extern void DrawFrontSprite(const void *, s32, s32, u8, u8, u8, u8, u8, u32, u8, u32);
 extern const u8 data_08393A2C[];
 
 /* Complete [0x08065D00, 0x08065EF2), including literal pools. */
@@ -88,7 +88,7 @@ u32 func_08065D00(void *unused, Descriptor *descriptor, State *state)
         }
         if (func_080C8310(state->object) || func_080C82D8(state->object)) {
             u32 variant = func_080C82D8(state->object) ? 0 : 4;
-            func_08001CF0(data_08393A2C, 168, 88, 0, 0, 0, 0, 0,
+            DrawFrontSprite(data_08393A2C, 168, 88, 0, 0, 0, 0, 0,
                           variant, 0, 0);
         }
         break;

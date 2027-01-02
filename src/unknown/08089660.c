@@ -17,14 +17,14 @@ typedef struct {
 extern Global08089660 g_state_02000000;
 extern u8 *data_03002818;
 extern const void *data_08393E78[];
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 
 /* Complete [0x08089660, 0x080896C0): 96 bytes, 38 instructions.
  */
 void func_08089660(void)
 {
-    func_0814186C(data_08393E78[g_state_02000000.selection * 2],
+    CpuSet(data_08393E78[g_state_02000000.selection * 2],
                   data_03002818 + 0x28, 0x100);
-    func_0814186C(data_08393E78[g_state_02000000.selection * 2 + 1],
+    CpuSet(data_08393E78[g_state_02000000.selection * 2 + 1],
                   data_03002818 + 0x228, 0x100);
 }

@@ -27,9 +27,9 @@ typedef struct {
     u16 cached_pressed;
 } State;
 
-extern State g_state_0200F390;
-extern Input data_03000000;
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
+extern State gTitleResult;
+extern Input gKeys;
+extern void (*gClearBytes[])(void *, u32);
 extern u8 func_08022C2C(void);
 
 static inline u8 filter_input(State *state)
@@ -46,14 +46,14 @@ static inline u8 filter_input(State *state)
 
 u8 func_08022C64(void)
 {
-    State *state = &g_state_0200F390;
-    Input *input = &data_03000000;
+    State *state = &gTitleResult;
+    Input *input = &gKeys;
 
     if (input->flags & 1)
         input->flags |= 8;
     if (state->delay) {
         state->delay--;
-        g_callbacks_0836D4B8[0](&state->filtered_held, 4);
+        gClearBytes[0](&state->filtered_held, 4);
         return 0;
     }
     state->held = input->held;

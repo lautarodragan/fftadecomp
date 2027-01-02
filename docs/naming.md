@@ -117,7 +117,8 @@ name. The second keeps its own, with a label to the new symbol.
   an antilaw card, a *slot* is a place for a law.
 - A wrong name is worse than an address. Leave an address when there is nothing to say.
 - Functions from a known library keep the library's names (m4a, AGB SDK, libgcc), with
-  the source of the name as evidence.
+  the source of the name as evidence. Start the evidence with `Public name`, and the
+  tool accepts the library's spelling (`m4aSongNumStart`, `__divsi3`).
 - Names never come from leaked or proprietary material.
 
 ## How certain
@@ -153,6 +154,17 @@ Each file used to declare its own struct for the same memory. The shared ones ar
 | --- | --- |
 | [`game/state.h`](../include/game/state.h) | `gGame`, the 0x02000000 block, and its last part `gBattle`, 0x02002FC4 |
 | [`game/unit.h`](../include/game/unit.h) | `Unit`, 0x108 bytes |
+| [`game/settings.h`](../include/game/settings.h) | `Settings`, the options menu |
+| [`saves/save.h`](../include/saves/save.h) | `SaveHeader`, slots and sizes of a save |
+| [`engine/keys.h`](../include/engine/keys.h) | `gKeys` and the keys |
+| [`engine/routines.h`](../include/engine/routines.h) | `RoutineList`, `gMainRoutines`, V-blank jobs |
+| [`engine/tasks.h`](../include/engine/tasks.h) | `Task`, `TaskList` |
+| [`engine/heap.h`](../include/engine/heap.h) | `Heap` |
+| [`engine/game_mode.h`](../include/engine/game_mode.h) | `enum GameMode` |
+| [`engine/system.h`](../include/engine/system.h) | `gSystem` |
+| [`graphics/dma.h`](../include/graphics/dma.h) | DMA queue and H-blank DMA |
+| [`graphics/palette_effects.h`](../include/graphics/palette_effects.h) | fades |
+| [`sound/sound.h`](../include/sound/sound.h) | music and sounds |
 | [`laws/law.h`](../include/laws/law.h) | `Law`, `LawViolation`, `gLaws`, `gDayLaws` |
 | [`laws/law_window.h`](../include/laws/law_window.h) | the object behind `gLawWindow` |
 | [`laws/functions.h`](../include/laws/functions.h) | prototypes |

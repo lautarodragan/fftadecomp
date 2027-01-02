@@ -19,13 +19,13 @@ typedef struct {
 
 extern void func_0808A1E8(void);
 extern u8 data_030027A4;
-extern DisplayCallbacks08089C84 data_030008D0;
-extern DisplayState08089C84 data_03000EA0;
+extern DisplayCallbacks08089C84 gIntrTable;
+extern DisplayState08089C84 gInterrupts;
 
 /* Complete target [0x08089C84, 0x08089CAC): 40 bytes, 12 instructions. */
 void func_08089C84(void)
 {
     data_030027A4 = 0xFF;
-    data_030008D0.callback_10 = func_0808A1E8;
-    data_03000EA0.flags_06 |= 4;
+    gIntrTable.callback_10 = func_0808A1E8;
+    gInterrupts.flags_06 |= 4;
 }

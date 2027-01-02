@@ -5,10 +5,10 @@ struct BattleWorkspaceMode {
     u8 unknown_0001[149];
     u16 selector;
 };
-extern struct BattleWorkspaceMode gBattleWorkspaceMode;
+extern struct BattleWorkspaceMode gTitleResult;
 
 void SetBattleWorkspaceMode17(void)
 {
-    gBattleWorkspaceMode.selector = 3;
-    gBattleWorkspaceMode.mode = 17;
+    gTitleResult.selector = 3;
+    gTitleResult.mode = 17;
 }

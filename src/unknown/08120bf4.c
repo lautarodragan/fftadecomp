@@ -64,7 +64,7 @@ typedef struct {
 extern const TransitionParameters080E2848 data_08149FD0;
 extern const OffsetTable08120BF4 data_08149FD8;
 
-extern InputState data_03000000;
+extern InputState gKeys;
 extern struct Child080DD4A4 *func_080DD4A4(struct Group080DD4A4 *, u8);
 extern struct PositionSourceLink *func_080DD748(struct PositionSourceLink *, s16 *, s16 *, s16 *);
 extern u8 func_080E28A8(const void *);
@@ -119,16 +119,16 @@ u32 func_08120BF4(void *task, EffectCommand *command, EffectState *state)
         TransitionParameters080E2848 transition = data_08149FD0;
         OffsetTable08120BF4 offsets = data_08149FD8;
 
-        if (data_03000000.pressed & 0x100) {
+        if (gKeys.pressed & 0x100) {
             if (++state->palette > 5)
                 state->palette = 0;
         }
         state->child = func_080DBA5C(state->child);
-        if (data_03000000.pressed & 3) {
+        if (gKeys.pressed & 3) {
             u16 x, y;
             u8 group;
 
-            DEBUG_TRACE((data_03000000.held, data_03000000.pressed, state->position,
+            DEBUG_TRACE((gKeys.held, gKeys.pressed, state->position,
                          state->palette, state->x, state->y, (u32)state->child));
             func_080E2848(state->transition, &transition);
             if (state->child) {
@@ -137,26 +137,26 @@ u32 func_08120BF4(void *task, EffectCommand *command, EffectState *state)
             }
             func_080DE10C(state->entity, 8);
             group = 0;
-            if (data_03000000.held & 0x80) {
+            if (gKeys.held & 0x80) {
                 group = 2;
-                if (data_03000000.pressed & 2)
+                if (gKeys.pressed & 2)
                     group = 3;
                 x = state->x;
                 y = state->y;
-            } else if (data_03000000.held & 0x40) {
+            } else if (gKeys.held & 0x40) {
                 group = 4;
-                if (data_03000000.pressed & 2)
+                if (gKeys.pressed & 2)
                     group = 7;
                 x = state->x;
                 y = state->y;
-            } else if (data_03000000.held & 0x20) {
+            } else if (gKeys.held & 0x20) {
                 group = 5;
-                if (data_03000000.pressed & 2)
+                if (gKeys.pressed & 2)
                     group = 6;
                 x = state->x;
                 y = state->y;
             } else {
-                if (data_03000000.pressed & 2)
+                if (gKeys.pressed & 2)
                     group = 1;
                 x = state->x + offsets.v[state->position].x;
                 y = offsets.v[state->position].y - 12 + state->y;
@@ -164,7 +164,7 @@ u32 func_08120BF4(void *task, EffectCommand *command, EffectState *state)
             func_080E29C4(state->pieces, x, y, group, state->palette);
             state->position = (state->position + 1) & 7;
         }
-        if (data_03000000.pressed & 8)
+        if (gKeys.pressed & 8)
             command->phase++;
         break;
     }

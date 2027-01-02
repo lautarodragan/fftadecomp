@@ -24,8 +24,8 @@ typedef struct {
 } SceneState;
 
 extern SceneState gTextContext;
-extern u8 data_030008B0[];
-extern u8 data_03000990[];
+extern u8 gBackground2[];
+extern u8 gBackground3[];
 extern const u8 data_0851BA72[];
 extern const u8 data_0851BA7A[];
 extern void StartDialog(void *window, s32 id, u8 selection,
@@ -37,7 +37,7 @@ extern void SetCursorSprite(Animation *animation, const u8 *graphics, s16 x, s16
 void func_08050E94(MenuObject *object)
 {
     StartDialog(object->window, 9, gTextContext.selection,
-                  data_030008B0, data_03000990, 2, 1, 24, 16, 0x140);
+                  gBackground2, gBackground3, 2, 1, 24, 16, 0x140);
     SetCursorSprite(&object->first, data_0851BA72, 216, 14);
     SetCursorSprite(&object->second, data_0851BA7A, 24, 14);
 }

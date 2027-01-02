@@ -1,14 +1,14 @@
 typedef unsigned char u8;
-extern unsigned QueryReleaseReady(unsigned);
-extern void ReleaseTask(void *);
+extern unsigned IsVBlankJobDone(unsigned);
+extern void FreeTaskMemory(void *);
 
 unsigned TryReleaseMenuChildren(u8 *context) {
- if((u8)QueryReleaseReady(context[9])) {
+ if((u8)IsVBlankJobDone(context[9])) {
   void **second=(void **)(context+156);
-  if(*second) {ReleaseTask(*second);*second=0;}
+  if(*second) {FreeTaskMemory(*second);*second=0;}
   {
    void **first=(void **)(context+152);
-   if(*first) {ReleaseTask(*first);*first=0;}
+   if(*first) {FreeTaskMemory(*first);*first=0;}
   }
   return 1;
  }

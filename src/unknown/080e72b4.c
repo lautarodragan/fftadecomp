@@ -19,7 +19,7 @@ extern TaskNode * PollDefinitionEffectTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern u32 PollDefinitionTaskArray(TaskNode **,u16);
 extern void * GetDefinitionTargetRecord(void *,u8);
-extern TaskNode * CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode * CreateTask(const void *,u16,const void *,TaskNode *);
 extern void InitializeDefinitionRamp(struct DefinitionRamp *,u16,u16,u16);
 extern void AdvanceDefinitionRamp(struct DefinitionRamp *);
 extern u32 IsDefinitionRampComplete(const struct DefinitionRamp *);
@@ -39,7 +39,7 @@ extern TaskNode * CreatePositionedDefinitionTask(int,s16,int,u8,u32,void *,const
 extern TaskNode * PollPositionedDefinitionTask(TaskNode *);
 extern void PlaceDefinitionResource(const void *,u32,u32,s32,s32,u32);
 extern TaskNode * CreateDefinitionStageTask(const void *,u8,u16,u16,TaskNode *);
-extern u32 ReadDisplayHighMaskWord(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 /* D6098 stores LOW16 y; this caller transports its original signed-H6 view.
  * BC08 stores LOW16 x/y; full signed words here preserve the native LDRSHs. */
 extern const u8 gOpeningSequence[],gInitialPalette[],gAuxiliarySequence[],gPositionedSequence[],gStageSequence[],gFollowPalette0[],gFollowPalette1[],gFollowPalette2[],gFollowModel[],gChildEntry[];
@@ -77,7 +77,7 @@ s32 AdvanceAuthoredRampedTargetSequence(TaskNode *parent,struct SequenceEvent *e
    model=CreateDefinitionResource(0,&gInitialResource,995,6);
    work->model=model;
    SetDefinitionResourceEnabled(model,1);
-   mask=ReadDisplayHighMaskWord(2);
+   mask=GetBackgroundDisplayBit(2);
    display=(u16 *)ADDRESS_03000940;
    value=*display;value|=mask;*display=value;
    work->palettes[0]=CreateDefinitionPaletteTask(gInitialPalette,parent);
@@ -106,7 +106,7 @@ s32 AdvanceAuthoredRampedTargetSequence(TaskNode *parent,struct SequenceEvent *e
    * across release and mask helpers, then is consumed by the actual call. */
   ReleaseDefinitionResource(work->model,0);
   work->model=palette;
-  mask=ReadDisplayHighMaskWord(2);
+  mask=GetBackgroundDisplayBit(2);
   display=(u16 *)ADDRESS_03000940;
   value=*display;value&=~mask;*display=value;
   PlaceDefinitionResource(gFollowModel,1,3,(s16)work->x,(s16)(work->y-10),(u32)palette);
@@ -143,7 +143,7 @@ s32 AdvanceAuthoredRampedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   slot=((0U-pointer_snapshot)|pointer_snapshot)>>31;
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
   child.ordinal=work->ordinal;
-  created=CreateDefinitionTask(gChildEntry,36,&child,parent);
+  created=CreateTask(gChildEntry,36,&child,parent);
   offset=slot<<2;
   offset+=saved_base;
   *(TaskNode **)offset=created;
@@ -157,7 +157,7 @@ s32 AdvanceAuthoredRampedTargetSequence(TaskNode *parent,struct SequenceEvent *e
  case 260: {
   u32 mask;u16 value;u16 *display;
   if((u8)PollPaletteArray((void **)work->palettes,3)==0)break;
-  mask=ReadDisplayHighMaskWord(3);
+  mask=GetBackgroundDisplayBit(3);
   display=(u16 *)ADDRESS_03000940;
   value=*display;value&=~mask;*display=value;
   if((u8)PollDefinitionTaskArray(work->children,2)!=0)event->phase=2;

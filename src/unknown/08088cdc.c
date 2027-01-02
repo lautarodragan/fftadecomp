@@ -13,8 +13,8 @@ typedef struct {
     s32 y;
 } RingPoint;
 
-extern s32 func_08007A4C(u8 angle);
-extern s16 func_08007A60(u8 angle);
+extern s32 Sin(u8 angle);
+extern s16 Cos(u8 angle);
 
 u16 func_08088CDC(s32 segments, s32 center_x, s32 center_y,
                   RingPoint *points, s32 radius)
@@ -39,8 +39,8 @@ u16 func_08088CDC(s32 segments, s32 center_x, s32 center_y,
         if (skipped >= 8 || !(alternate & 1)) {
             s32 index;
 
-            point.x = center_x + (s16)func_08007A4C(angle) * radius / 256;
-            point.y = center_y - (radius * func_08007A60(angle) / 256) * 0.4;
+            point.x = center_x + (s16)Sin(angle) * radius / 256;
+            point.y = center_y - (radius * Cos(angle) / 256) * 0.4;
             index = (count + half_circumference) % circumference;
             points[index] = point;
             count++;

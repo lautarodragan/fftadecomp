@@ -237,7 +237,7 @@ struct ProgressionPanel {
 };
 extern struct ProgressionPanel gProgressionPanels_030009E0[8];
 struct ProgressionKeys { u16 held; u16 pressed; };
-extern struct ProgressionKeys gProgressionKeys_03000000;
+extern struct ProgressionKeys gKeys;
 
 /* One byte of an ability group's (job, ability) pairs. The offset comes
  * first and the pair column is added to the group pointer by the caller, so
@@ -370,7 +370,7 @@ static inline u32 unit_message_base(const u8 *unit, u32 suffix)
 #define PROGRESSION_STATE_11_12_17_20(state) { \
     unit = (const u8 *)(PROGRESSION_ADDRESS_02000080_U + 264U * CHOSEN_INDEX);                                 \
     if (state == 12)                                                                                           \
-        IP03_ClearBuffer(outcome, 0, 8);                                                                       \
+        memset(outcome, 0, 8);                                                                       \
     ((struct NodeFlags *)node_from(CURRENT_CONTEXT))->bit5 = 0;                                                \
     ((struct NodeFlags *)node_from(CURRENT_CONTEXT))->bit6 = 0;                                                \
     PANELS[3].style = 6;                                                                                       \
@@ -420,7 +420,7 @@ static inline u32 unit_message_base(const u8 *unit, u32 suffix)
             /* The roll as an s32 local: (s16)x % 2 is shortened to a short   \
              * remainder, whose (u8) sum is narrowed to a QImode add that      \
              * expand_binop swaps (adds r1, r1, r4; the original r4, r1). */   \
-            s32 roll = (s16)IP03_RandomWord();                                                                 \
+            s32 roll = (s16)NextRandom();                                                                 \
             IT03_SetInterfaceParameter(11, (u8)(message + roll % 2 + 1), CHOSEN_INDEX);                        \
         } else                                                                                                 \
             IT03_SetInterfaceParameter(11, message, CHOSEN_INDEX);                                             \
@@ -432,7 +432,7 @@ static inline u32 unit_message_base(const u8 *unit, u32 suffix)
     else {                                                                                                     \
         message = unit_message_base(unit, 4);                                                                  \
         IT03_SetInterfaceParameter(11, (u8)(message +                                                          \
-            IT03_SignedRemainder((s16)IP03_RandomWord(), 3)), CHOSEN_INDEX);                                   \
+            __modsi3((s16)NextRandom(), 3)), CHOSEN_INDEX);                                   \
     }                                                                                                          \
     if (state == 11 || state == 17)                                                                            \
         set_state(slot, 18);                                                                                 \
@@ -449,7 +449,7 @@ static inline u32 unit_message_base(const u8 *unit, u32 suffix)
 /* States 60, 62 share this text; the original compiles a
  * separate copy for each (its jump table has one target per state). */
 #define PROGRESSION_STATE_60_62(state) { \
-    if (gProgressionKeys_03000000.pressed & 1) { \
+    if (gKeys.pressed & 1) { \
         IT01_ChangePanel(6, 10);                             \
         set_state(slot, state == 60 ? NEXT_STATE : 61);    \
     }                                                        \
@@ -483,7 +483,7 @@ static inline u32 unit_message_base(const u8 *unit, u32 suffix)
             CHOSEN_INDEX = last;                                            \
         else {                                                              \
             CHOSEN_INDEX = *(u8 *)((u32)CANDIDATE_LIST +                    \
-                IT03_SignedRemainder((s16)IP03_RandomWord(), count));       \
+                __modsi3((s16)NextRandom(), count));       \
         }                                                                   \
         SELECTION_FLAGS = 0;                                                \
         set_state(slot, 8);                                               \
@@ -507,7 +507,7 @@ static inline u32 unit_message_base(const u8 *unit, u32 suffix)
 #define PROGRESSION_STATE_32_33(state) { \
     if (state == 32)                              \
         ++CURRENT_CONTEXT[0x68c];                 \
-    IT01_PlaySound(105);                          \
+    PlaySound(105);                          \
     PREVIOUS_PANEL = 6;                           \
     IT01_ChangePanel(6, 10);                      \
     if (state == 32) {                            \
@@ -535,9 +535,9 @@ static inline u32 unit_message_base(const u8 *unit, u32 suffix)
 /* States 68, 69 share this text; the original compiles a
  * separate copy for each (its jump table has one target per state). */
 #define PROGRESSION_STATE_68_69(state) { \
-    if (state == 69 && !(gProgressionKeys_03000000.pressed & 1)) \
+    if (state == 69 && !(gKeys.pressed & 1)) \
         goto shared_exit;                                                    \
-    IT01_PlaySound(105);                                                     \
+    PlaySound(105);                                                     \
     PANELS[PREVIOUS_PANEL].request = 2;                                   \
     IT01_ChangePanel(PREVIOUS_PANEL, state == 68 ? 12 : 13);                 \
     set_state(slot, 87);                                                   \
@@ -569,7 +569,7 @@ static inline u32 unit_message_base(const u8 *unit, u32 suffix)
         if (node_from(CURRENT_CONTEXT)[102] != 0) {                        \
             IP03_AdvanceEmptyRecord(record_pool + (6U * node_from(CURRENT_CONTEXT)[102] - 6U)); \
             fill = 0;                                                      \
-            IT02_CpuSet((u16 *)&fill, CURRENT_CONTEXT + 1976U + 52U * node_from(CURRENT_CONTEXT)[102], 0x0100001a); \
+            CpuSet((u16 *)&fill, CURRENT_CONTEXT + 1976U + 52U * node_from(CURRENT_CONTEXT)[102], 0x0100001a); \
             node_from(CURRENT_CONTEXT)[102] = 0;                           \
         }                                                                  \
     } while (0)
@@ -702,7 +702,7 @@ void AdvanceProgressionController(u32 slot)
         blink_context = CURRENT_CONTEXT;
         if (blink_context[0x7b4] == 60) {
             fill = 0;
-            IT02_CpuSet((u16 *)&fill, blink_context + 1976U +
+            CpuSet((u16 *)&fill, blink_context + 1976U +
                         52U * node_from(blink_context)[102], 0x0100001a);
         } else {
             if (blink_context[0x7b4] & 1) {
@@ -743,7 +743,7 @@ void AdvanceProgressionController(u32 slot)
         value = SAVE.entries[0].value_2;
         if (value == 0 || ENTRY_NODE_MODE <= 2)
             goto initialize_selection;
-        IP03_StopSound(158);
+        PlaySoundOnOwnPlayer(158);
         CURRENT_CONTEXT[0x7b4] = 0;
         ((struct ProgressionRosterNode *)node_from(CURRENT_CONTEXT))->row = SAVE.entries[0].value_2;
         row_context = CURRENT_CONTEXT;
@@ -826,7 +826,7 @@ initialize_selection:
         SELECTION_MODE = 0;
         if (DISPLAY_READY == 0) {
             ++DISPLAY_READY;
-            IT01_PlaySound(101);
+            PlaySound(101);
             IP03_PrepareSelectionDisplay();
             PREVIOUS_PANEL = 4;
             PANELS[PREVIOUS_PANEL].request = 2;
@@ -863,7 +863,7 @@ initialize_selection:
             CHOSEN_INDEX = preferred;
         else {
             CHOSEN_INDEX = *(u8 *)((u32)CANDIDATE_LIST +
-                IT03_SignedRemainder((s16)IP03_RandomWord(), count));
+                __modsi3((s16)NextRandom(), count));
         }
         SELECTION_FLAGS = SAVE.flags_3c24 & 1;
         set_state(slot, 8);
@@ -901,7 +901,7 @@ initialize_selection:
             CHOSEN_INDEX = preferred;
         else {
             CHOSEN_INDEX = *(u8 *)((u32)CANDIDATE_LIST +
-                IT03_SignedRemainder((s16)IP03_RandomWord(), count));
+                __modsi3((s16)NextRandom(), count));
         }
         context = CURRENT_CONTEXT;
         if ((u8)(node_from(context)[169] - 4) <= 1) {
@@ -936,15 +936,15 @@ initialize_selection:
             /* No temporary: the CHOSEN_INDEX address is loaded before the
              * calls and kept in a call-saved register, as in the original. */
             CHOSEN_INDEX = *(u8 *)((u32)CANDIDATE_LIST +
-                IT03_SignedRemainder((s16)IP03_RandomWord(), count));
+                __modsi3((s16)NextRandom(), count));
         }
         SELECTION_FLAGS = SAVE.flags_3c24 & 1;
         set_state(slot, 10);
         goto shared_exit;
     }
     case 6:
-        if ((gProgressionKeys_03000000.pressed & 1) != 0) {
-            IT01_PlaySound(105);
+        if ((gKeys.pressed & 1) != 0) {
+            PlaySound(105);
             PREVIOUS_PANEL = 4;
             PANELS[PREVIOUS_PANEL].request = 2;
             IT01_ChangePanel(4, 12);
@@ -1000,11 +1000,11 @@ initialize_selection:
         /* set_state in both arms: the original keeps a store tail per arm
          * (the two differ in their reload registers, so jump2 keeps both). */
         if (SELECTION_FLAGS != 0) {
-            IT02_SelectionSound(2);
+            PlayMusic(2);
             NEXT_STATE = 20;
             set_state(slot, 87);
         } else {
-            IT02_SelectionSound(3);
+            PlayMusic(3);
             NEXT_STATE = 17;
             set_state(slot, 87);
         }
@@ -1013,11 +1013,11 @@ initialize_selection:
         PROGRESSION_STATE_11_12_17_20(20)
     case 10:
         if (SELECTION_FLAGS != 0) {
-            IT02_SelectionSound(2);
+            PlayMusic(2);
             NEXT_STATE = 12;
             set_state(slot, 87);
         } else {
-            IT02_SelectionSound(3);
+            PlayMusic(3);
             NEXT_STATE = 11;
             set_state(slot, 87);
         }
@@ -1038,7 +1038,7 @@ initialize_selection:
         }
         goto shared_exit;
     case 59:
-        if (gProgressionKeys_03000000.pressed & 1) {
+        if (gKeys.pressed & 1) {
             NEXT_STATE = 61;
             set_state(slot, 60);
         }
@@ -1094,7 +1094,7 @@ initialize_selection:
         }
         goto shared_exit;
     case 19:
-        if (gProgressionKeys_03000000.pressed & 1)
+        if (gKeys.pressed & 1)
             set_state(slot, NEXT_STATE);
         goto shared_exit;
     case 86:
@@ -1248,7 +1248,7 @@ initialize_selection:
             set_state(slot, 40);
             goto shared_exit;
         }
-        IP03_StopSound(16);
+        PlaySoundOnOwnPlayer(16);
         StartDialog(*(void **)(CURRENT_CONTEXT + 0xc08),
             1, 20, (void *)PROGRESSION_ADDRESS_03000990, (void *)PROGRESSION_ADDRESS_030008B0,
             2, 1, 24, 4, 203);
@@ -1268,7 +1268,7 @@ initialize_selection:
         goto shared_exit;
     case 53:
         UpdateDialog();
-        if (((gProgressionKeys_03000000.pressed & 1) &&
+        if (((gKeys.pressed & 1) &&
              CURRENT_CONTEXT[157] > 30) || CURRENT_CONTEXT[157] > 90) {
             CURRENT_CONTEXT[157] = 0;
             ContinueDialog();
@@ -1312,7 +1312,7 @@ initialize_selection:
         SAVE.entries[collection_index - 1].flags_9 |= 2;
         if ((u8)IP03_TestCollectionFlag(collection_index))
             IP03_ClearCollectionFlag(collection_index);
-        IP03_StopSound(16);
+        PlaySoundOnOwnPlayer(16);
         CURRENT_CONTEXT[0x686] = collection_index - 1;
         CURRENT_CONTEXT[0x687] = 255;
         CURRENT_CONTEXT[0x688] = 0;
@@ -1328,8 +1328,8 @@ initialize_selection:
         goto shared_exit;
     }
     case 41:
-        if (gProgressionKeys_03000000.pressed & 1) {
-            IT01_PlaySound(100);
+        if (gKeys.pressed & 1) {
+            PlaySound(100);
             set_state(slot, 42);
         }
         goto shared_exit;
@@ -1369,8 +1369,8 @@ initialize_selection:
         }
         goto shared_exit;
     case 47:
-        if (gProgressionKeys_03000000.pressed & 1) {
-            IT01_PlaySound(100);
+        if (gKeys.pressed & 1) {
+            PlaySound(100);
             set_state(slot, NEXT_STATE);
             NEXT_STATE = RETURN_STATE;
         }
@@ -1458,10 +1458,10 @@ initialize_selection:
          * below loads again (the original's second movs r0, #128). */
         struct __attribute__((packed, aligned(2))) { u16 v; } mark;
         u32 retained_word;
-        if (!(gProgressionKeys_03000000.pressed & 1))
+        if (!(gKeys.pressed & 1))
             goto shared_exit;
         fill = 0;
-        IT02_CpuSet((u16 *)&fill, CURRENT_CONTEXT + 0x4c4, 0x0100000c);
+        CpuSet((u16 *)&fill, CURRENT_CONTEXT + 0x4c4, 0x0100000c);
         CURRENT_CONTEXT[0x68c] = 0;
         CURRENT_CONTEXT[0x68d] = 0;
         for (roster_index = 0; roster_index < 8; ++roster_index) {
@@ -1603,13 +1603,13 @@ initialize_selection:
         IP03_FormatFourStrings(text,
             name_text, (const u8 *)PROGRESSION_ADDRESS_083917FA,
             ability_name, (const u8 *)PROGRESSION_ADDRESS_083917FD);
-        IT01_PlaySound(103);
-        IT01_WaitForVBlank();
+        PlaySound(103);
+        WaitForVBlank();
         /* The VRAM row as a local set before each render (the original
          * copies it into r1 from r7 at each call). */
         vram = (u8 *)0x0600c9e0;
         tile_fill = 0;
-        IT02_CpuSet((u16 *)&tile_fill, vram, 0x01000700);
+        CpuSet((u16 *)&tile_fill, vram, 0x01000700);
         DrawTextLine(CURRENT_CONTEXT + 0xc4c, vram,
                          name_text, 5, 1);
         IP03_FormatTwoStrings(text, ability_name,
@@ -1640,7 +1640,7 @@ advance_message_unit:
         if (SELECTION_MODE == 2)
             set_state(slot, 58);
         else {
-            IT01_PlaySound(101);
+            PlaySound(101);
             IP03_RefreshSelectionRecord();
             IP03_ShowProgressionRecord(CURRENT_RECORD, 0);
             PREVIOUS_PANEL = 5;
@@ -1671,7 +1671,7 @@ advance_message_unit:
         } else
             SAVE.counter_low = 0;
         if (PROGRESSION_FLAGS & 1) {
-            IT03_SetAudioParameter(1, 8);
+            PlaySoundOn(1, 8);
             IP03_ShowProgressionIncrease();
             IT03_EmitInterfaceEvent(87);
             PROGRESSION_THRESHOLDS = (const u8 *)&gAmountRecords10[counter_high];
@@ -1691,7 +1691,7 @@ advance_message_unit:
     }
     case 36:
         WAIT_COUNTER = 0;
-        IT01_PlaySound(105);
+        PlaySound(105);
         PREVIOUS_PANEL = 6;
         IT01_ChangePanel(6, 10);
         NEXT_STATE = 37;
@@ -1721,7 +1721,7 @@ advance_message_unit:
         if ((PROGRESSION_FLAGS & 510U) != 0) {
         reward37 = (u16)IP03_ResolveThresholdReward((u8 *)&reward_category);
         if (reward37 != 0) {
-            IT03_SetAudioParameter(1, 8);
+            PlaySoundOn(1, 8);
             IP03_ShowThresholdReward(reward37, reward_category);
             IT03_EmitInterfaceEvent(111);
             PREVIOUS_PANEL = 6;
@@ -1730,7 +1730,7 @@ advance_message_unit:
             NEXT_STATE = 38;
             set_state(slot, 82);
         } else {
-            IT03_SetAudioParameter(1, 8);
+            PlaySoundOn(1, 8);
             IP03_ShowThresholdIncrease();
             IT03_EmitInterfaceEvent(87);
             PREVIOUS_PANEL = 6;
@@ -1744,7 +1744,7 @@ advance_message_unit:
         goto shared_exit;
     case 38:
         IT03_EmitInterfaceEvent(87);
-        IT01_PlaySound(105);
+        PlaySound(105);
         IT01_ChangePanel(PREVIOUS_PANEL, 10);
         WAIT_COUNTER = 10;
         NEXT_STATE = 39;
@@ -1758,7 +1758,7 @@ advance_message_unit:
         set_state(slot, 82);
         goto shared_exit;
     case 57:
-        if (gProgressionKeys_03000000.pressed & 1) {
+        if (gKeys.pressed & 1) {
             PREVIOUS_PANEL = 5;
             NEXT_STATE = 58;
             set_state(slot, 68);
@@ -1770,7 +1770,7 @@ advance_message_unit:
             --WAIT_COUNTER;
         value = WAIT_COUNTER;
         if (value <= 60 &&
-            (value == 0 || (gProgressionKeys_03000000.pressed & 1)))
+            (value == 0 || (gKeys.pressed & 1)))
             set_state(slot, NEXT_STATE);
         goto shared_exit;
     }
@@ -1827,7 +1827,7 @@ advance_message_unit:
         }
         SAVE.flag_3c2b = 0;
         SceneHelper_080C9574(69, 0);
-        IT02_SelectionSound(12);
+        PlayMusic(12);
         if (SELECTION_MODE == 0)
             node_from(CURRENT_CONTEXT)[172] = 0;
         IT03_RefreshCurrency();
@@ -1851,7 +1851,7 @@ shared_exit:
      * up (lsls #24) and draws from that shifted value (lsrs #28). */
     phase = INDICATOR_PHASE;
     if ((u8)phase != 0) {
-        IP03_DrawIndicator((const u8 *)PROGRESSION_ADDRESS_083919EE, 112,
+        DrawSprite((const u8 *)PROGRESSION_ADDRESS_083919EE, 112,
             ((u8)phase >> 4) + 158, 0, 0, 0, 0, 1, 0, 0, 0);
         /* The draw helper may have changed the byte: increment it in memory
          * (the store comes before the zero extension of the compare). */

@@ -36,7 +36,7 @@ extern Context *data_03002818;
 extern RenderObject data_030009E0[];
 extern const u8 data_08393C6A[];
 extern const u8 data_0851BA52[];
-extern void func_08001F34(const void *graphic, s32 x, s32 y, u32 a4,
+extern void DrawSprite(const void *graphic, s32 x, s32 y, u32 a4,
                           u32 a5, u32 a6, u32 a7, u32 a8, u32 a9,
                           u32 layer, u32 a11);
 
@@ -46,14 +46,14 @@ void func_08081078(u32 index, void *geometry)
     DrawRect *rect = geometry;
 
     if ((data_03002818->flags & 0x0C) == 8) {
-        func_08001F34(data_08393C6A,
+        DrawSprite(data_08393C6A,
             rect->x + rect->x_offset +
                 (data_030009E0[index].x + data_030009E0[index].x_offset - 1) * 8,
             rect->y + rect->y_offset +
                 (data_030009E0[index].y + data_030009E0[index].y_offset - 1) * 8,
             0, 0, 0, 0, 0, 0, data_030009E0[index].layer, 0);
     } else if (index != 7) {
-        func_08001F34(data_0851BA52,
+        DrawSprite(data_0851BA52,
             rect->x + rect->x_offset +
                 (data_030009E0[index].x + data_030009E0[index].x_offset - 1) * 8,
             rect->y + rect->y_offset +

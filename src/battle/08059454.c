@@ -134,17 +134,17 @@ typedef struct {
 
 extern MenuContext *data_0200F428;
 extern GameState g_state_02000000;
-extern MenuInput data_03000000;
-extern GraphicsState data_030008B0;
-extern GraphicsState data_03000990;
+extern MenuInput gKeys;
+extern GraphicsState gBackground2;
+extern GraphicsState gBackground3;
 extern void *data_030027F4;
 extern u8 data_0600C000[];
 extern u8 data_0600D800[];
 extern const u16 data_0852A13E[];
 extern const u16 data_0839382C[];
 extern const u32 g_table_085567F0[];
-extern u8 g_state_0200F390;
-extern u8 g_control_flags_03000940[];
+extern u8 gTitleResult;
+extern u8 gDisplayRegisters[];
 
 extern void func_080592D0(void *store);
 extern void func_0805AD30(void *state);
@@ -154,7 +154,7 @@ extern void func_0805ABB0(void);
 extern void func_08058D40(u8 index, u8 *state);
 extern void func_0805ADA4(u8 index, u8 *state);
 
-extern void func_08006ADC(Table *tasks, u8 index, u32 callback);
+extern void SetRoutine(Table *tasks, u8 index, u32 callback);
 extern u16 UpdateDialog(void);
 extern s8 GetDialogChoice(void);
 extern void SetCurrentDialog(void *object);
@@ -216,10 +216,10 @@ extern void func_080CC510(u8 index);
 extern u8 func_080CCAD8(u8 index);
 extern u32 func_080CCB68(u8 index);
 extern u8 func_080CCB94(void);
-extern void func_08141540(u16 song_id);
-extern void func_0814186C(const void *source, void *destination,
+extern void PlaySound(u16 song_id);
+extern void CpuSet(const void *source, void *destination,
                           u32 control);
-extern void *func_081443FC(void *destination, const void *source,
+extern void *memcpy(void *destination, const void *source,
                            u32 byte_count);
 
 /* The cursor row is read through the controls record's address, as in
@@ -280,7 +280,7 @@ void func_08059454(u8 index, u8 *state)
         break;
     case 0x01:
         if (func_0802B548(data_0200F428->message) == 5
-            && (data_03000000.pressed & 1))
+            && (gKeys.pressed & 1))
             *state = 0xFF;
         break;
     case 0x02:
@@ -296,9 +296,9 @@ void func_08059454(u8 index, u8 *state)
     case 0x15:
     case 0x16:
         if (UpdateWindow(data_0200F428->window)) {
-            func_0802B460(&data_030008B0, 0x18, 1);
+            func_0802B460(&gBackground2, 0x18, 1);
             InitializeMenuListForWindow(data_0200F428->window, data_0200F428->content,
-                          (data_0600C000 - data_030008B0.tiles) / 32, 0x14);
+                          (data_0600C000 - gBackground2.tiles) / 32, 0x14);
             DRAW_UNIT_LIST(&data_0200F428->list);
             RedrawList(&data_0200F428->list);
             InitializeMenuCursors(data_0200F428->window, DrawListCursor, DrawScrollArrows);
@@ -329,32 +329,32 @@ void func_08059454(u8 index, u8 *state)
         *state = 0x18;
         break;
     case 0x18:
-        if (data_03000000.pressed & 0x100) {
+        if (gKeys.pressed & 0x100) {
             if (g_state_02000000.templates[data_0200F428->unit].name == 0) {
-                func_08141540(0x6B);
+                PlaySound(0x6B);
             } else {
                 data_0200F428->next = 0x18;
                 *state = 0xDC;
             }
-        } else if (data_03000000.pressed & 1) {
+        } else if (gKeys.pressed & 1) {
             func_0805AB34(state);
-        } else if (data_03000000.pressed & 4) {
+        } else if (gKeys.pressed & 4) {
             func_0802A2C0(2, 2, 0x1A, 6);
             SetCurrentDialog(data_0200F428);
             if (g_state_02000000.templates[data_0200F428->unit].name == 0)
-                OpenHelpDialog(data_0200F428, 0x25, &data_030008B0, &data_03000990);
+                OpenHelpDialog(data_0200F428, 0x25, &gBackground2, &gBackground3);
             else
                 OpenHelpDialog(data_0200F428,
                               func_080C8570(func_080CCAD8(data_0200F428->unit),
                                             func_080CCAD8(data_0200F428->unit), 0)
                                   + 0x247,
-                              &data_030008B0, &data_03000990);
+                              &gBackground2, &gBackground3);
             /* Both state stores are in the ROM (0x08059CC4, 0x08059CD4). */
             *state = 0xC8;
             data_0200F428->resume = 0x18;
             *state = 0xB4;
-        } else if ((data_03000000.held & 0x200)
-                   && (data_03000000.repeated & 0x40)) {
+        } else if ((gKeys.held & 0x200)
+                   && (gKeys.repeated & 0x40)) {
             if (data_0200F428->saved_scroll == 0) {
                 if (CURSOR_ROW(&data_0200F428->controls) != 0) {
                     SetListRowPalette(&data_0200F428->list,
@@ -362,7 +362,7 @@ void func_08059454(u8 index, u8 *state)
                     SetListRowPalette(&data_0200F428->list, 0, 11);
                     SetListCursorRow(&data_0200F428->controls, 0);
                     func_08017FBC(&data_0200F428->controls, 0x40);
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                     func_0805AAA8();
                 }
             } else {
@@ -377,7 +377,7 @@ void func_08059454(u8 index, u8 *state)
                  * lsrs (0x08059D8E), as src/0806E170.c writes it. */
                 fill_source = &fill;
                 *fill_source = 0;
-                func_0814186C(fill_source, data_0200F428->list.source,
+                CpuSet(fill_source, data_0200F428->list.source,
                               0x01000000 | ((u32)(data_0200F428->list.rows
                                                   * (data_0200F428->list.columns << 2)) >> 1));
                 func_0802B108(&data_0200F428->list);
@@ -386,10 +386,10 @@ void func_08059454(u8 index, u8 *state)
                 SetListRowPalette(&data_0200F428->list,
                               CURSOR_ROW(&data_0200F428->controls), 11);
                 func_0805AAA8();
-                func_08141540(0x6D);
+                PlaySound(0x6D);
             }
-        } else if ((data_03000000.held & 0x200)
-                   && (data_03000000.repeated & 0x80)) {
+        } else if ((gKeys.held & 0x200)
+                   && (gKeys.repeated & 0x80)) {
             if (data_0200F428->saved_scroll == 13) {
                 if (CURSOR_ROW(&data_0200F428->controls) != 6) {
                     SetListRowPalette(&data_0200F428->list,
@@ -397,7 +397,7 @@ void func_08059454(u8 index, u8 *state)
                     SetListRowPalette(&data_0200F428->list, 6, 11);
                     SetListCursorRow(&data_0200F428->controls, 6);
                     func_08017FBC(&data_0200F428->controls, 0x80);
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                     func_0805AAA8();
                 }
             } else {
@@ -408,7 +408,7 @@ void func_08059454(u8 index, u8 *state)
                 /* As above: 0x08059EE0-0x08059EE4, lsrs at 0x08059F00. */
                 fill_source = &fill;
                 *fill_source = 0;
-                func_0814186C(fill_source, data_0200F428->list.source,
+                CpuSet(fill_source, data_0200F428->list.source,
                               0x01000000 | ((u32)(data_0200F428->list.rows
                                                   * (data_0200F428->list.columns << 2)) >> 1));
                 func_0802B108(&data_0200F428->list);
@@ -417,7 +417,7 @@ void func_08059454(u8 index, u8 *state)
                 SetListRowPalette(&data_0200F428->list,
                               CURSOR_ROW(&data_0200F428->controls), 11);
                 func_0805AAA8();
-                func_08141540(0x6D);
+                PlaySound(0x6D);
             }
         } else {
             SetListCursorFlags(&data_0200F428->controls, 3);
@@ -460,7 +460,7 @@ void func_08059454(u8 index, u8 *state)
         break;
     case 0x29:
         if (UpdateWindow(data_0200F428->window)) {
-            func_0802B2E8(&data_030008B0, 0x18, 1, 3, 2);
+            func_0802B2E8(&gBackground2, 0x18, 1, 3, 2);
             func_0802A370(0, 0, 0, 0);
             *state = data_0200F428->saved_next;
         }
@@ -472,7 +472,7 @@ void func_08059454(u8 index, u8 *state)
         break;
     case 0x2D:
         if (UpdateWindow(data_0200F428->window)) {
-            func_0802B2E8(&data_030008B0, 0x18, 1, 3, 2);
+            func_0802B2E8(&gBackground2, 0x18, 1, 3, 2);
             func_0802B59C(data_0200F428->message, 0);
             func_0802B53C(data_0200F428->message, 1);
             func_0802B56C(data_0200F428->message, 0x36);
@@ -507,7 +507,7 @@ void func_08059454(u8 index, u8 *state)
         if (UpdateWindow(data_0200F428->options_window)) {
             InitializeMenuListForWindow(data_0200F428->options_window,
                           data_0200F428->options_content,
-                          (data_0600D800 - data_030008B0.tiles) / 32, 2);
+                          (data_0600D800 - gBackground2.tiles) / 32, 2);
             /* The row counter is item again (r6, 0x0805A3A4). */
             for (item = 0; item < CountVisibleListRows(&data_0200F428->options_list); item++)
                 func_0805C3D4(g_table_085567F0[item + 39],
@@ -529,10 +529,10 @@ void func_08059454(u8 index, u8 *state)
         }
         break;
     case 0x40:
-        if (data_03000000.pressed & 4) {
+        if (gKeys.pressed & 4) {
             OpenHelpDialogAtRow(data_0200F428,
                           data_0852A13E[data_0839382C[CURSOR_ROW(&data_0200F428->options_controls)]],
-                          &data_030008B0, &data_03000990, 2);
+                          &gBackground2, &gBackground3, 2);
             SetCurrentDialog(data_0200F428);
             SaveFullRowsBehindDialog();
             data_0200F428->resume = 0x40;
@@ -607,7 +607,7 @@ void func_08059454(u8 index, u8 *state)
         break;
     case 0x53:
         if (func_0802B548(data_0200F428->message) == 5
-            && (data_03000000.pressed & 1)) {
+            && (gKeys.pressed & 1)) {
             func_0802B53C(data_0200F428->message, 6);
             *state = 0x54;
         }
@@ -618,7 +618,7 @@ void func_08059454(u8 index, u8 *state)
         break;
     case 0x55:
         if (func_0802B548(data_0200F428->message) == 5
-            && (data_03000000.pressed & 1)) {
+            && (gKeys.pressed & 1)) {
             func_0802B53C(data_0200F428->message, 6);
             *state = 0x56;
         }
@@ -666,36 +666,36 @@ void func_08059454(u8 index, u8 *state)
         }
         break;
     case 0xDC:
-        func_081443FC(data_0200F428->control_flags, g_control_flags_03000940, 0x50);
+        memcpy(data_0200F428->control_flags, gDisplayRegisters, 0x50);
         func_08058C48(data_0200F428->unit_record, data_0200F428->unit);
         data_030027F4 = data_0200F428->unit_record;
         data_0200F428->backup_first = func_08022840(0x6C00);
         data_0200F428->backup_second = func_08022840(0x1000);
-        func_0814186C(data_03000990.tiles, data_0200F428->backup_first, 0x3600);
-        func_0814186C(data_03000990.map, data_0200F428->backup_second, 0x800);
+        CpuSet(gBackground3.tiles, data_0200F428->backup_first, 0x3600);
+        CpuSet(gBackground3.map, data_0200F428->backup_second, 0x800);
         func_08022E90(4, 16);
-        g_state_0200F390 = 0x1B;
+        gTitleResult = 0x1B;
         *state = 0xDD;
         break;
     case 0xDD:
-        if (g_state_0200F390 == 0x20) {
-            func_0814186C(data_0200F428->backup_first, data_03000990.tiles, 0x3600);
-            func_0814186C(data_0200F428->backup_second, data_03000990.map, 0x800);
+        if (gTitleResult == 0x20) {
+            CpuSet(data_0200F428->backup_first, gBackground3.tiles, 0x3600);
+            CpuSet(data_0200F428->backup_second, gBackground3.map, 0x800);
             func_08022854(data_0200F428->backup_first);
             func_08022854(data_0200F428->backup_second);
-            func_081443FC(g_control_flags_03000940, data_0200F428->control_flags, 0x50);
+            memcpy(gDisplayRegisters, data_0200F428->control_flags, 0x50);
             *state = 0xDE;
         }
         break;
     case 0xDE:
-        if (g_state_0200F390 == 0)
+        if (gTitleResult == 0)
             *state = data_0200F428->next;
         break;
     case 0xFE:
-        func_08006ADC(&data_0200F428->tasks, 0, (u32)func_0805ADA4);
+        SetRoutine(&data_0200F428->tasks, 0, (u32)func_0805ADA4);
         break;
     case 0xFF:
-        func_08006ADC(&data_0200F428->tasks, 0, (u32)func_08058D40);
+        SetRoutine(&data_0200F428->tasks, 0, (u32)func_08058D40);
         data_0200F428->handler_flags[0] = 1;
         break;
     }

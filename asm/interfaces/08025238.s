@@ -2,8 +2,6 @@
 .thumb
 .global ObjectVerticalOffsets
 .set ObjectVerticalOffsets, 0x0839141c
-.global RetailCall_08001dac
-.thumb_set RetailCall_08001dac, 0x08001dad
 .global RetailCall_0808efcc
 .thumb_set RetailCall_0808efcc, 0x0808efcd
 .global RetailCall_0808f79c

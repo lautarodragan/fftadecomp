@@ -14,7 +14,7 @@ typedef char FeeAmountOffset[(u32)&((struct MissionController*)0)->fee_amount==0
 typedef char CurrencyOffset[(u32)&((struct CurrencyState*)0)->currency==0x1f64?1:-1];
 extern struct MissionController *gMissionController;
 extern struct CurrencyState gMissionCurrencyState;
-extern struct NumericFeedbackContext gMissionNumericFeedback;
+extern struct NumericFeedbackContext gBackground2;
 /* The original caller passes full registers. The existing ASM helper consumes
  * low16 of column/row; it does not require caller extension of these constants. */
 extern void BeginCurrencyFeedback(s32,struct NumericFeedbackContext*,void*,u32,u32);
@@ -30,7 +30,7 @@ void AdvanceMissionFeeCommit(void)
 {
     if (++gMissionController->fee_timer == 1) {
         BeginCurrencyFeedback(-gMissionController->fee_amount,
-            &gMissionNumericFeedback, 0, 20, 17);
+            &gBackground2, 0, 20, 17);
     } else if (gMissionController->fee_timer > 10) {
         gMissionController->fee_timer = 0;
         gMissionCurrencyState.currency -= gMissionController->fee_amount;

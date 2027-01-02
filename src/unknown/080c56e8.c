@@ -19,7 +19,7 @@ typedef struct {
 
 extern const u8 data_08419CE0[];
 extern u8 data_06013800[];
-extern void func_08000A98(void *sprite, const void *image, void *destination,
+extern void QueueDmaCopy16(void *sprite, const void *image, void *destination,
                          u32 size);
 extern u8 func_080C72E4(void);
 
@@ -27,7 +27,7 @@ void func_080C56E8(Animation *animation)
 {
     switch (animation->state) {
     case 1:
-        func_08000A98(animation->sprite, data_08419CE0, data_06013800, 0x40);
+        QueueDmaCopy16(animation->sprite, data_08419CE0, data_06013800, 0x40);
         animation->flags |= 8;
         animation->state = 2;
         break;

@@ -16,7 +16,7 @@ extern void *RetailCall_0808a268(s32 index, u8 kind, const void *first,
  const void *second, void *first_tiles, void *second_tiles, void *third,
  void *fourth, u8 left, u8 top, u8 width, u8 height, u8 x, u8 y,
  u8 first_width, u8 first_height, u8 second_width, u8 second_height);
-extern void RetailCall_0814186c(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void DrawWindowBorder(u16 *tiles, u8 width, u8 height, u16 flags,
  u8 stride, u16 tile, u8 palette);
 extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
@@ -49,7 +49,7 @@ void CoreScene34_0007C00C(u32 enabled)
  windows[0x295] = 8;
  zero_source = &zero;
  *zero_source = 0;
- RetailCall_0814186c(zero_source, (void *)0x0600c560, 0x010002c0);
+ CpuSet(zero_source, (void *)0x0600c560, 0x010002c0);
  tile_destination = (u16 *)(windows + 0x26e);
  tile = 0x22b;
  *tile_destination = tile;

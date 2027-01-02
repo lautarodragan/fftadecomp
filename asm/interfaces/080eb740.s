@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global AdvanceCoordinateCurve
-.thumb_set AdvanceCoordinateCurve, 0x080076a1
 .global BeginDefinitionControlRelease
 .thumb_set BeginDefinitionControlRelease, 0x080d9b39
 .global ClearRelatedRecordFlags
@@ -24,18 +22,8 @@
 .thumb_set CreateDefinitionPaletteSet, 0x080d4871
 .global CreateDefinitionStageTask
 .thumb_set CreateDefinitionStageTask, 0x080dfd8d
-.global CreateDefinitionTask
-.thumb_set CreateDefinitionTask, 0x08005b6d
 .global FinishDefinitionSequence
 .thumb_set FinishDefinitionSequence, 0x080d38b5
-.global Import_080EB740_DisplayBytes
-.set Import_080EB740_DisplayBytes, 0x03000940
-.global InitializeCoordinateCurve
-.thumb_set InitializeCoordinateCurve, 0x080075cd
-.global IsCoordinateCurveComplete
-.thumb_set IsCoordinateCurveComplete, 0x08007881
-.global IsTaskStateTwo
-.thumb_set IsTaskStateTwo, 0x08005bb1
 .global PlaceDefinitionResource
 .thumb_set PlaceDefinitionResource, 0x080d7221
 .global PollAndReleaseActionEffectChild
@@ -48,12 +36,6 @@
 .thumb_set PollDefinitionFadeTask, 0x080dfed9
 .global ReadDefinitionObjectDataWord
 .thumb_set ReadDefinitionObjectDataWord, 0x080dabb5
-.global ReadDisplayHighMaskWord
-.thumb_set ReadDisplayHighMaskWord, 0x080035a9
-.global ReadDisplayLowMaskByte
-.thumb_set ReadDisplayLowMaskByte, 0x080035d1
-.global RemoveCurrentGroupTask
-.thumb_set RemoveCurrentGroupTask, 0x08005b59
 .global RemoveDefinitionControlTask
 .thumb_set RemoveDefinitionControlTask, 0x080d9b59
 .global RemoveDefinitionPaletteSet

@@ -2,13 +2,13 @@
 typedef signed short s16;
 typedef signed int s32;
 struct SelectionRequest {u8 unused0,active,status,index;u16 scene_id;u8 substate;};
-extern struct SelectionRequest gSelectionRequest;
+extern struct SelectionRequest gTitleResult;
 extern void BeginManagedSelection(u8);
 extern s32 ServiceManagedSelection(void);
 u32 AdvanceManagedSelectionHandoff(void) __asm__("SceneRegisteredRoot_00023A40");
 u32 AdvanceManagedSelectionHandoff(void)
 {
-    struct SelectionRequest *request=&gSelectionRequest;
+    struct SelectionRequest *request=&gTitleResult;
     u32 completion;
     switch(request->substate) {
     case 0:

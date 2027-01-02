@@ -14,7 +14,7 @@ void func_0804D86C(void *unused, u8 *state)
 {
     switch (*state) {
     case 8:
-        g_control_flags_03000940.display |= 0x1C00;
+        gDisplayRegisters.display |= 0x1C00;
         *state = 9;
         break;
     case 0:

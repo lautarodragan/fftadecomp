@@ -23,8 +23,8 @@ typedef struct {
     Interpolation080F0AC0 angle;
 } Orbit080F0AC0;
 
-extern s16 func_08007A60(u8 angle);
-extern s32 func_08007A4C(u8 angle);
+extern s16 Cos(u8 angle);
+extern s32 Sin(u8 angle);
 extern void func_080107D4(void *object, s16 x, s16 y, s16 z);
 extern void SetSpriteOrder(void *object, s16 order);
 extern void func_080E064C(Interpolation080F0AC0 *state);
@@ -40,8 +40,8 @@ u32 func_080F0AC0(Orbit080F0AC0 *state)
     u8 j;
 
     for (i = 0; i < 4; i++, angle += 64) {
-        x[i] = (-func_08007A60(angle) * state->radius.current) >> 8;
-        y[i] = ((s16)func_08007A4C(angle) * state->radius.current) >> 8;
+        x[i] = (-Cos(angle) * state->radius.current) >> 8;
+        y[i] = ((s16)Sin(angle) * state->radius.current) >> 8;
     }
     for (i = 0; i < 4; i++) {
         x[i] += 120;

@@ -37,8 +37,8 @@ typedef u32 (*EffectTaskCallbackView)(void *task, void *descriptor, void *payloa
 
 u32 RunEffectScriptTask(void *task, void *descriptor, void *payload) __asm__("func_080DC55C");
 u32 RunStagedCommandTaskUnsignedView(void *task, void *descriptor, void *payload) __asm__("func_080DCAD4");
-void *CreateEffectTaskWithStackDescriptorView(EffectTaskCallbackView callback, u16 payload_size,
-                    void *descriptor, void *parent) __asm__("func_08005B6C");
+void *CreateTask(EffectTaskCallbackView callback, u16 payload_size,
+                    void *descriptor, void *parent);
 
 /* The descriptor field at +0x14 is script delay for DC55C, options for
  * DCAD4. Keep both stack layouts and their uninitialized bytes distinct. */
@@ -78,7 +78,7 @@ static inline void *StartEffectScriptTask(EffectScriptStartParametersView *param
     descriptor.field_14 = script_delay;
     descriptor.field_16 = options;
     descriptor.data = parameters;
-    return CreateEffectTaskWithStackDescriptorView(RunEffectScriptTask, EFFECT_SCRIPT_PAYLOAD_BYTES, &descriptor, parent);
+    return CreateTask(RunEffectScriptTask, EFFECT_SCRIPT_PAYLOAD_BYTES, &descriptor, parent);
 }
 
 static inline void *StartCommand21Task(void *record, u8 command, u16 options, u16 initial_wait,
@@ -96,7 +96,7 @@ static inline void *StartCommand21Task(void *record, u8 command, u16 options, u1
     payload->initial_wait = initial_wait;
     frame.descriptor.field_14 = options;
     frame.descriptor.data = payload;
-    return CreateEffectTaskWithStackDescriptorView(RunStagedCommandTaskUnsignedView, COMMAND21_PAYLOAD_BYTES, &frame.descriptor, parent);
+    return CreateTask(RunStagedCommandTaskUnsignedView, COMMAND21_PAYLOAD_BYTES, &frame.descriptor, parent);
 }
 
 void *CreateEffectScriptOrCommand21Task(void *owner, const void *script, u8 kind,

@@ -53,7 +53,7 @@ extern const ItemDefinition g_table_0851D180[];
 extern const ItemAbilities g_table_08520080[];
 extern const u8 *const g_table_08526680[];
 extern const u8 *const g_table_085567F0[];
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern u16 DrawTextLine(void *state, void *destination, const u8 *text, u8 style, u8 reset);
 extern u8 func_080C8D14(u16 item, GrantedAbilities *out);
@@ -69,7 +69,7 @@ extern void func_0808A604(u32 object, u32 animation);
 
 #define CLEAR_TILES(dest, halfwords) do { \
     u16 zero = 0; \
-    func_0814186C(&zero, dest, 0x01000000 | (halfwords)); \
+    CpuSet(&zero, dest, 0x01000000 | (halfwords)); \
 } while (0)
 
 /* Original [0x0808C630, 0x0808C9C4), 916 bytes, 367 reachable instructions.
@@ -81,7 +81,7 @@ static inline void DecodeIcon(void *const buffer, const u32 graphic)
 
 static inline void CopyIcon(const void *const buffer, void *const destination)
 {
-    func_0814186C(buffer, destination, 0x80);
+    CpuSet(buffer, destination, 0x80);
 }
 
 void func_0808C630(u32 item)
@@ -150,22 +150,22 @@ void func_0808C630(u32 item)
             }
             if (count == 0) {
                 tail_fill = 0;
-                func_0814186C(&tail_fill, (void *)0x0600ECA0, 0x01000000 | 0x220);
+                CpuSet(&tail_fill, (void *)0x0600ECA0, 0x01000000 | 0x220);
             } else if (count == 1) {
                 tail_fill = 0;
-                func_0814186C(&tail_fill, (void *)0x0600EDA0, 0x01000000 | 0x100);
+                CpuSet(&tail_fill, (void *)0x0600EDA0, 0x01000000 | 0x100);
             } else if (count == 2) {
                 tail_fill = 0;
-                func_0814186C(&tail_fill, (void *)0x0600EEA0, 0x01000000 | 0x80);
+                CpuSet(&tail_fill, (void *)0x0600EEA0, 0x01000000 | 0x80);
             }
         } else {
             u16 second_fill;
             u16 *fill = &tail_fill;
             u16 zero = 0;
             *fill = zero;
-            func_0814186C(fill, (void *)0x0600EFA0, 0x01000000 | 0xA0);
+            CpuSet(fill, (void *)0x0600EFA0, 0x01000000 | 0xA0);
             second_fill = zero;
-            func_0814186C(&second_fill, (void *)0x0600ECA0, 0x01000220);
+            CpuSet(&second_fill, (void *)0x0600ECA0, 0x01000220);
         }
     }
     func_0808A604(6, 2);

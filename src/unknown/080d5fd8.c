@@ -6,11 +6,11 @@ struct Task;
 struct InitEvent {u16 state;u8 unknown2[2];void *destination;u8 unknown8[12];u16 id;u8 unknown22[6];};
 typedef char InitEventSize[sizeof(struct InitEvent)==28?1:-1];
 extern u32 QueryPaletteIndex(u16) __asm__("RetailQueryPaletteIndex");
-extern void CopyHalfwords(const void*,void*,u32) __asm__("RetailCopyHalfwords");
+extern void CpuSet(const void*,void*,u32);
 extern u32 TransferIndexedDefinition(struct Task*,struct InitEvent*,void*) __asm__("RetailTransferIndexedDefinition");
-extern struct Task *CreateTask(u32(*)(struct Task*,struct InitEvent*,void*),u16,struct InitEvent*,struct Task*) __asm__("RetailCreateTask");
+extern struct Task *CreateTask(u32(*)(struct Task*,struct InitEvent*,void*),u16,struct InitEvent*,struct Task*);
 extern struct DefinitionObject *CreateAnimatedSprite(const void*,const void*,u16,u8,s16,s16,s16,s16,s16,u16);
-extern u8 gPaletteData[];
+extern u8 gSpritePalette[];
 extern const u8 gIndexedDefinition[];
 
 struct DefinitionObject *CreateIndexedDefinition(u16 id,u8 mode,u16 x,u16 y,u16 z,void *destination,u8 palette,struct Task *parent) __asm__("RemainingBand43_000D5FD8");
@@ -18,7 +18,7 @@ struct DefinitionObject *CreateIndexedDefinition(u16 id,u8 mode,u16 x,u16 y,u16 
 {
     struct InitEvent init;
     u8 source_palette=QueryPaletteIndex(id);
-    CopyHalfwords(gPaletteData+source_palette*32,gPaletteData+palette*32,16);
+    CpuSet(gSpritePalette+source_palette*32,gSpritePalette+palette*32,16);
     init.id=id;
     init.destination=destination;
     CreateTask(TransferIndexedDefinition,136,&init,parent);

@@ -42,7 +42,7 @@ typedef struct {
 extern MapDma0RegisterView MapDma0Registers __asm__("data_040000B0");
 extern u8 HasFrontMapLayer(void);
 extern u8 HasBackMapLayer(void);
-extern void BiosCpuSet(const void *source, void *destination, u32 control) __asm__("func_0814186C");
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* One DMA0 transfer and its completion wait, the register sequence of
  * src/080012BC.c's DMA0_COPY32; the ROM has it eight times (0x0801AFCC,
@@ -78,7 +78,7 @@ static inline void cpu_fill16(u16 value, void *destination, u16 size)
 {
     u16 fill = value;
 
-    BiosCpuSet(&fill, destination, 0x01000000 | (size / 2));
+    CpuSet(&fill, destination, 0x01000000 | (size / 2));
 }
 
 /* Copies height rows of width tiles from a 64-tile-wide map buffer to a
@@ -100,7 +100,7 @@ static inline void cpu_copy_rows(const u16 *source, u8 *destination, u16 row_til
     u16 i;
 
     for (i = 0; i < row_count; i++) {
-        BiosCpuSet(source, destination, row_tile_count);
+        CpuSet(source, destination, row_tile_count);
         source += 64;
         destination += 64;
     }

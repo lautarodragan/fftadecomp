@@ -38,8 +38,8 @@ typedef struct {
 
 typedef void (*MenuCallback)(void);
 
-extern u8 data_030008B0[];
-extern u8 data_03000990[];
+extern u8 gBackground2[];
+extern u8 gBackground3[];
 extern void OpenHelpDialog(const void *images, u16 count, void *a, void *b);
 extern void SetDialogCallbacks(MenuCallback first, MenuCallback second);
 extern void SetListCursorFlags(CursorState *cursor, u32 mode);
@@ -62,7 +62,7 @@ void func_0804F060(MenuState *state)
     CursorState *lower = &state->lower;
 
     OpenHelpDialog(state->panel->image_data, state->panel->image_count,
-                  data_030008B0, data_03000990);
+                  gBackground2, gBackground3);
     switch (state->mode) {
     case 1:
     case 4:

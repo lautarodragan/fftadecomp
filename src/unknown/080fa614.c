@@ -34,7 +34,7 @@ extern TaskNode *ReplaceTransitionActorSequence(void *,u8,u8 *,const void *,u32,
 extern TaskNode *CreateTransitionStage(const void *,u8,u16,u16,TaskNode *);
 extern u32 IsTransitionActorFinished(void *);
 extern u32 TransitionDefinitionChild(TaskNode *,struct TransitionEvent *,void *);
-extern TaskNode *CreateTransitionTask(u32 (*)(TaskNode *,struct TransitionEvent *,void *),u32,struct TransitionEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct TransitionEvent *,void *),u32,struct TransitionEvent *,TaskNode *);
 extern TaskNode *PollTransitionFollowup(TaskNode *);
 
 u32 AdvanceActorSequenceTransitionToFollowUp122(TaskNode *,struct TransitionEvent *,struct TransitionWork *)
@@ -92,7 +92,7 @@ u32 AdvanceActorSequenceTransitionToFollowUp122(TaskNode *task,struct Transition
         child_event.definition=122;
         child_event.variant=1;
         child_event.record=work->record;
-        work->followup=CreateTransitionTask(TransitionDefinitionChild,28,&child_event,task);
+        work->followup=CreateTask(TransitionDefinitionChild,28,&child_event,task);
         event->phase++;
         break;
     }

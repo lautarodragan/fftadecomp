@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global PlayChoiceFeedbackSound
-.thumb_set PlayChoiceFeedbackSound, 0x08141541
 .global gChoiceEconomyState
 .set gChoiceEconomyState, 0x02000000
 .global gChoicePriceDefinitions

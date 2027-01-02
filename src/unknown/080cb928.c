@@ -21,7 +21,7 @@ extern const u8 data_08417F88[];
 extern const u8 g_table_085273D8[][14];
 extern u8 func_080C817C(void *object);
 extern u32 func_080C92F0(void *object, u32 selector);
-extern const u8 *func_080071A8(const u8 *table, u16 index);
+extern const u8 *GetArchiveEntry(const u8 *table, u16 index);
 
 /* Target: 080CB928..080CB968, 64 bytes. */
 const u8 *func_080CB928(struct Object *object)
@@ -34,5 +34,5 @@ const u8 *func_080CB928(struct Object *object)
     else
         name = func_080C92F0(object, 9);
 
-    return func_080071A8(names, (u8)name);
+    return GetArchiveEntry(names, (u8)name);
 }

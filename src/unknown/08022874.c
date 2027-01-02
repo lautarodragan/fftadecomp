@@ -17,10 +17,10 @@ typedef struct DisplayRecord {
     void *destination;
 } DisplayRecord;
 
-extern DisplayRecord data_03000E60;
-extern DisplayRecord data_03000E80;
-extern DisplayRecord data_030008B0;
-extern DisplayRecord data_03000990;
+extern DisplayRecord gBackground0;
+extern DisplayRecord gBackground1;
+extern DisplayRecord gBackground2;
+extern DisplayRecord gBackground3;
 extern u16 data_03000942[];
 extern u8 data_06007000[];
 extern u8 data_06006000[];
@@ -33,30 +33,30 @@ extern void SetUpBackground(u8 layer, u8 format, u8 mode, s16 x, s16 y,
 /* 08022874..0802292C: 184 bytes, 69 instructions, including literal pools. */
 void func_08022874(void)
 {
-    data_03000E60.control = &data_03000942[0];
-    data_03000E60.horizontal_offset = &data_03000942[4];
-    data_03000E60.vertical_offset = &data_03000942[5];
-    data_03000E60.width = 64;
-    data_03000E60.height = 32;
-    data_03000E60.tiles = (u8 *)0x06000000;
-    data_03000E60.destination = data_06007000;
+    gBackground0.control = &data_03000942[0];
+    gBackground0.horizontal_offset = &data_03000942[4];
+    gBackground0.vertical_offset = &data_03000942[5];
+    gBackground0.width = 64;
+    gBackground0.height = 32;
+    gBackground0.tiles = (u8 *)0x06000000;
+    gBackground0.destination = data_06007000;
 
-    data_03000E80.control = &data_03000942[1];
-    data_03000E80.horizontal_offset = &data_03000942[6];
-    data_03000E80.vertical_offset = &data_03000942[7];
-    data_03000E80.width = 64;
-    data_03000E80.height = 32;
-    data_03000E80.tiles = (u8 *)0x06000000;
-    data_03000E80.destination = data_06006000;
+    gBackground1.control = &data_03000942[1];
+    gBackground1.horizontal_offset = &data_03000942[6];
+    gBackground1.vertical_offset = &data_03000942[7];
+    gBackground1.width = 64;
+    gBackground1.height = 32;
+    gBackground1.tiles = (u8 *)0x06000000;
+    gBackground1.destination = data_06006000;
 
     SetUpBackground(2, 0, 0, 0, 0, data_06008000, data_06005800);
     SetUpBackground(3, 0, 0, 0, 0, data_06008000, data_06005000);
 
-    data_030008B0.control = &data_03000942[2];
-    data_030008B0.horizontal_offset = &data_03000942[8];
-    data_030008B0.vertical_offset = &data_03000942[9];
+    gBackground2.control = &data_03000942[2];
+    gBackground2.horizontal_offset = &data_03000942[8];
+    gBackground2.vertical_offset = &data_03000942[9];
 
-    data_03000990.control = &data_03000942[3];
-    data_03000990.horizontal_offset = &data_03000942[10];
-    data_03000990.vertical_offset = &data_03000942[11];
+    gBackground3.control = &data_03000942[3];
+    gBackground3.horizontal_offset = &data_03000942[10];
+    gBackground3.vertical_offset = &data_03000942[11];
 }

@@ -37,7 +37,7 @@ extern const u8 gStartFrames[];
 extern const u8 gEndFrames[];
 extern const u8 gActorParameters[];
 
-extern void *CopyBytes(void *destination, const void *source, u32 bytes);
+extern void *memcpy(void *destination, const void *source, u32 bytes);
 extern void *StartScenePrelude(const void *data, u32 mode, void *parent);
 extern void *PollScenePrelude(void *startup);
 extern void *RetainActorRecord(void *source);
@@ -81,9 +81,9 @@ u32 OriginalSceneDefinitionQuestion_0011E618(void *parent, Task0811E618 *task, S
         u32 count;
         u8 i;
 
-        CopyBytes(start, gStartFrames, 3);
-        CopyBytes(finish, gEndFrames, 3);
-        CopyBytes(values, gActorParameters, 6);
+        memcpy(start, gStartFrames, 3);
+        memcpy(finish, gEndFrames, 3);
+        memcpy(values, gActorParameters, 6);
         for (i = 0; i < 3; i++) {
             if (state->step == start[i]) {
                 ReadActorCoordinates(state->units[i], &x, &y);

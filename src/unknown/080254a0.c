@@ -16,7 +16,7 @@ struct SelectionStatus {
 };
 
 extern struct ActiveSelection *gActiveSelection;
-extern struct SelectionStatus gSelectionStatus;
+extern struct SelectionStatus gTitleResult;
 
 typedef char selection_value_offset[
     ((u32)&((struct ActiveSelection *)0)->selected_value == 20) ? 1 : -1];
@@ -54,7 +54,7 @@ u32 ResolveBattleSelectionValue(void)
     case 14:
         return gActiveSelection->selected_value;
     case 15:
-        return (gSelectionStatus.flags & 0x20) ? 33 : gActiveSelection->selected_value;
+        return (gTitleResult.flags & 0x20) ? 33 : gActiveSelection->selected_value;
     }
     return 0;
 }

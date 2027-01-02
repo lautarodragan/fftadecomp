@@ -69,7 +69,7 @@ typedef struct {
     u16 repeated;
 } Input08042774;
 
-extern Input08042774 data_03000000;
+extern Input08042774 gKeys;
 extern State08042774 *g_state_03002810;
 extern u16 GetListIndex(List08042774 *state, u32 index);
 extern u16 CountVisibleListRows(List08042774 *state);
@@ -79,7 +79,7 @@ extern void UpdateScrollArrowFlags(Settings08042774 *state);
 extern u8 func_080356A0(s32 index, u8 requested);
 extern void func_080426A4(u32 index, u8 option, s8 row, u8 refresh);
 extern void func_08085374(void);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 
 /* 0x08042774..0x08042B70: 1020 bytes, 411 instructions.
  *
@@ -93,7 +93,7 @@ u8 func_08042774(u32 index)
     u8 current;
     u8 next;
 
-    if (data_03000000.pressed & 4) {
+    if (gKeys.pressed & 4) {
         s8 selected = GetListIndex(&g_state_03002810->records[index].list,
                                     (s8)(&g_state_03002810->records[index].cursor)->row);
         g_state_03002810->records[index].extra =
@@ -103,7 +103,7 @@ u8 func_08042774(u32 index)
         g_state_03002810->records[index].flag = 0;
         return 9;
     }
-    if (data_03000000.pressed & 1) {
+    if (gKeys.pressed & 1) {
         Container08042774 *data = g_state_03002810->records[index].data;
         s8 selection = (&g_state_03002810->records[index].cursor)->row;
         u16 selected = GetListIndex(&g_state_03002810->records[index].list, selection);
@@ -114,19 +114,19 @@ u8 func_08042774(u32 index)
             g_state_03002810->records[index].direction = 1;
             return 0xff;
         }
-        func_08141540(0x6a);
+        PlaySound(0x6a);
     }
-    if (data_03000000.pressed & 2) {
+    if (gKeys.pressed & 2) {
         g_state_03002810->records[index].direction = 2;
         g_state_03002810->records[index].cancel = 0xff;
         return 0xff;
     }
-    if (data_03000000.repeated & 0x80) {
+    if (gKeys.repeated & 0x80) {
         g_state_03002810->records[index].direction = 0x80;
         func_08085374();
         current = (&g_state_03002810->records[index].cursor)->row;
         next = current + 1;
-        if (data_03000000.held & 0x200) {
+        if (gKeys.held & 0x200) {
             u16 visible = g_state_03002810->records[index].list.visible;
             u16 top = g_state_03002810->records[index].list.top;
             u16 total = g_state_03002810->records[index].list.total;
@@ -140,7 +140,7 @@ u8 func_08042774(u32 index)
                         g_state_03002810->records[index].list.top = top + visible;
                     else
                         g_state_03002810->records[index].list.top = top + visible - (top + span - total);
-                    func_08141540(0x6d);
+                    PlaySound(0x6d);
                     UpdateScrollArrowFlags(&g_state_03002810->records[index].settings);
                     return 5;
                 } else {
@@ -152,22 +152,22 @@ u8 func_08042774(u32 index)
             }
         }
         if ((s8)next < CountVisibleListRows(&g_state_03002810->records[index].list)) {
-            func_08141540(0x6d);
+            PlaySound(0x6d);
             SetListRowPalette(&g_state_03002810->records[index].list, (s8)current, 12);
             func_080426A4(index, 0x80, (s8)next, 0);
             return 3;
         } else if (CanScrollList(&g_state_03002810->records[index].list, 0x80)) {
-            func_08141540(0x6d);
+            PlaySound(0x6d);
             SetListRowPalette(&g_state_03002810->records[index].list, (s8)current, 12);
             func_080426A4(index, 0x80, (s8)next, 1);
             return 4;
         }
-    } else if (data_03000000.repeated & 0x40) {
+    } else if (gKeys.repeated & 0x40) {
         g_state_03002810->records[index].direction = 0x40;
         func_08085374();
         next = (&g_state_03002810->records[index].cursor)->row - 1;
         current = (&g_state_03002810->records[index].cursor)->row;
-        if (data_03000000.held & 0x200) {
+        if (gKeys.held & 0x200) {
             u16 visible = g_state_03002810->records[index].list.visible;
             u16 top = g_state_03002810->records[index].list.top;
             u16 cursor = g_state_03002810->records[index].cursor.row;
@@ -180,20 +180,20 @@ u8 func_08042774(u32 index)
                     g_state_03002810->records[index].list.top = top - visible;
                 else
                     g_state_03002810->records[index].list.top = 0;
-                func_08141540(0x6d);
+                PlaySound(0x6d);
                 UpdateScrollArrowFlags(&g_state_03002810->records[index].settings);
                 return 5;
             }
         }
         if ((s8)next < 0) {
             if (CanScrollList(&g_state_03002810->records[index].list, 0x40)) {
-                func_08141540(0x6d);
+                PlaySound(0x6d);
                 SetListRowPalette(&g_state_03002810->records[index].list, (s8)current, 12);
                 func_080426A4(index, 0x40, (s8)next, 1);
                 return 4;
             }
         } else {
-            func_08141540(0x6d);
+            PlaySound(0x6d);
             SetListRowPalette(&g_state_03002810->records[index].list, (s8)current, 12);
             func_080426A4(index, 0x40, (s8)next, 0);
         }

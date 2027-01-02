@@ -25,7 +25,7 @@ extern void MR04_DrawRewardRow(u32 panel, u32 base, u32 x, u32 y,
                               u32 unknown_7, u8 unknown_8);
 extern void MR04_FillRewardArea(u32 panel, u16 tile, u8 x, u8 y,
                                u32 width, u8 height);
-extern void MR04_CpuSet(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 void PrepareMissionRewardRows(const u8 *record, u32 amount, u16 count,
                              const u16 *fallback_rewards);
@@ -113,13 +113,13 @@ void PrepareMissionRewardRows(const u8 *record, u32 amount, u16 count_arg,
     tile_source = (const u16 *)0x06008a80U;
     {
         u32 destination = MR04_PanelTileAddress(5, PANEL_TILES, 0, 4);
-        MR04_CpuSet(tile_source,
+        CpuSet(tile_source,
                     (void *)(destination + 16), 16);
     }
     tile_source += 16;
     {
         u32 destination = MR04_PanelTileAddress(5, PANEL_TILES, 1, 4);
-        MR04_CpuSet(tile_source,
+        CpuSet(tile_source,
                     (void *)(destination + 16), 16);
     }
     MR04_FillRewardArea(5, 0xd000, 1, 6, 2, 2);

@@ -25,15 +25,15 @@ typedef struct {
 extern u8 data_02003CB0[];
 extern const u8 data_083A9CA4[];
 extern u8 data_06012840[];
-extern u32 func_08005318(const void *resource, void *destination,
+extern u32 DecodeDictionaryEntries(const void *resource, void *destination,
                         u16 first, u16 count);
 extern u32 func_08142AB0(u32 value, u32 divisor);
 extern u32 func_08142B28(u32 value, u32 divisor);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 static inline void copy_digit(const u8 *tiles, u8 digit, u8 *destination)
 {
-    func_0814186C(tiles + 0x240 + (digit << 6), destination, 0x20);
+    CpuSet(tiles + 0x240 + (digit << 6), destination, 0x20);
 }
 
 void func_080669B4(Display080669B4 *display)
@@ -45,7 +45,7 @@ void func_080669B4(Display080669B4 *display)
     u8 tens;
     u16 blank;
 
-    func_08005318(data_083A9CA4, tiles, 0, 0);
+    DecodeDictionaryEntries(data_083A9CA4, tiles, 0, 0);
     maximum = display->mode == 5 ? 64 : 20;
     destination = data_06012840;
     value = display->input->value;
@@ -54,12 +54,12 @@ void func_080669B4(Display080669B4 *display)
         copy_digit(tiles, tens, destination);
     } else {
         blank = 0;
-        func_0814186C(&blank, destination, 0x01000020);
+        CpuSet(&blank, destination, 0x01000020);
     }
     destination += 0x40;
     copy_digit(tiles, (u8)func_08142B28(value, 10), destination);
     destination += 0x40;
-    func_0814186C(tiles + 0x7E0, destination, 0x10);
+    CpuSet(tiles + 0x7E0, destination, 0x10);
     destination += 0x20;
     copy_digit(tiles, (u8)func_08142AB0(maximum, 10), destination);
     destination += 0x40;

@@ -2,11 +2,11 @@
  * (literal pool 0x00000FFF, 0x001FFFFF at 0x08017A88).
  *
  * Recolours two rows of a tile region and copies them out.  The source row is
- * (field_1A + row) * 2 wrapped by rows * 2 through func_08142950 (signed
+ * (field_1A + row) * 2 wrapped by rows * 2 through __modsi3 (signed
  * remainder); the destination row is row * 2.  A 0xFF palette selects the
  * region's own; `flags & 2` and `flags & 4` trim two columns from the left and
  * the right.  Each entry from start to end gets `palette << 12` as its top
- * nibble, then the span is copied with the 16-bit CpuSet (func_0814186C).
+ * nibble, then the span is copied with the 16-bit CpuSet (CpuSet).
  */
 
 #include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0801799C.c; SHA256 0d2b34f68e576bcf2a468b147489624c50190bf7a0a66051182e2621c4df7c83; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
@@ -27,8 +27,8 @@ typedef struct {
     u8   palette;
 } State0801799C;
 
-s32 func_08142950(s32 numerator, s32 denominator);
-void func_0814186C(const void *source, void *destination, u32 control);
+s32 __modsi3(s32 numerator, s32 denominator);
+void CpuSet(const void *source, void *destination, u32 control);
 
 void ColorListRow(State0801799C *state, s8 row, u8 palette, u8 width)
 {
@@ -43,7 +43,7 @@ void ColorListRow(State0801799C *state, s8 row, u8 palette, u8 width)
 
     stride = state->stride;
     row_tiles = state->tiles
-        + (u16)func_08142950((u16)((state->field_1A + row) << 1), state->rows << 1) * stride;
+        + (u16)__modsi3((u16)((state->field_1A + row) << 1), state->rows << 1) * stride;
     copy = state->destination + (row << 1) * state->field_1E;
 
     if (palette == 0xFF)
@@ -65,7 +65,7 @@ void ColorListRow(State0801799C *state, s8 row, u8 palette, u8 width)
     for (i = 0; i < 2; i++) {
         for (j = start; j < end; j++)
             row_tiles[j] = (row_tiles[j] & 0xFFF) | (palette << 12);
-        func_0814186C(row_tiles + start, copy + start, (size / 2) & 0x1FFFFF);
+        CpuSet(row_tiles + start, copy + start, (size / 2) & 0x1FFFFF);
         row_tiles += state->stride;
         copy += state->field_1E;
     }

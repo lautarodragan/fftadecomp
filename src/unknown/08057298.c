@@ -35,7 +35,7 @@ typedef struct {
 } InputState;
 
 extern MenuContext *data_0200F428;
-extern InputState data_03000000;
+extern InputState gKeys;
 extern u16 func_0805871C(MenuList *list, u8 row);
 extern void func_08057CDC(MenuList *list, u8 *buffer, u8 value, u32 row, u32 mode);
 extern void func_08058104(MenuList *list, u8 value, u32 mode, u32 row, u32 direction);
@@ -47,14 +47,14 @@ void func_08057298(void)
     MenuControls *controls = &data_0200F428->controls;
     u8 row = controls->row;
 
-    if (data_03000000.held & 0x40) {
+    if (gKeys.held & 0x40) {
         row--;
         row = func_0805871C(list, row);
         list->position--;
         func_08057CDC(list, data_0200F428->buffer,
                       data_0200F428->values[row], 0, 1);
         func_08058104(list, data_0200F428->values[row], 1, 0, 0x40);
-    } else if (data_03000000.held & 0x80) {
+    } else if (gKeys.held & 0x80) {
         row++;
         row = func_0805871C(list, row);
         list->position++;

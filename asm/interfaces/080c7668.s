@@ -8,7 +8,5 @@
 .set gBattlePayloadContext, 0x020158b4
 .global gBattlePayloadScratch
 .set gBattlePayloadScratch, 0x02015960
-.global gCopyBytesRoutine
-.set gCopyBytesRoutine, 0x0836d4bc
 .global gLivePayloadSource
 .set gLivePayloadSource, 0x02000000

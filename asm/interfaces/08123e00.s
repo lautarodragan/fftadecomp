@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global AttachSceneContinuation
-.thumb_set AttachSceneContinuation, 0x08006add
 .global BattleFrameCallback
 .thumb_set BattleFrameCallback, 0x08096e79
 .global BattleSceneCallback
@@ -40,12 +38,8 @@
 .thumb_set UnitSelectionCallback, 0x0802326d
 .global WriteSceneSaveByte
 .thumb_set WriteSceneSaveByte, 0x080c95c1
-.global gSceneClearRoutine
-.set gSceneClearRoutine, 0x0836d4b8
 .global gSceneObjectCell
 .set gSceneObjectCell, 0x0200f3ac
-.global gSceneRuntime
-.set gSceneRuntime, 0x0200f390
 .global gSceneSave
 .set gSceneSave, 0x02000000
 .global gSceneTaskGroup

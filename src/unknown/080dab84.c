@@ -2,7 +2,7 @@
 
 typedef signed short s16;
 
-extern TaskNode *CreateTaskInCurrentGroup(TaskCallback,u16,const u32 *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const u32 *,TaskNode *);
 extern void DefinitionObjectCallback(TaskNode *,u16 *,void *);
 TaskNode *CreateDefinitionObjectTask(u8 mode,u8 variant,u8 flags,TaskNode *parent)
 {
@@ -10,5 +10,5 @@ TaskNode *CreateDefinitionObjectTask(u8 mode,u8 variant,u8 flags,TaskNode *paren
     event[10] = mode;
     event[11] = variant;
     event[12] = flags;
-    return CreateTaskInCurrentGroup(DefinitionObjectCallback,8,(const u32 *)event,parent);
+    return CreateTask(DefinitionObjectCallback,8,(const u32 *)event,parent);
 }

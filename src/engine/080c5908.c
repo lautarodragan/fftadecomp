@@ -38,16 +38,16 @@ typedef struct {
     } status;
 } System080C5908;
 
-extern System080C5908 data_030028A0;
+extern System080C5908 gLink;
 extern const char data_081499DC[];
 extern const char data_081499E4[];
-extern void func_08004B9C(void);
-extern void func_08003A98(void);
-extern void func_08004C40(void);
-extern void func_08005028(void);
-extern u32 func_08002804(void);
-extern s32 func_08003B1C(const char *first, const char *second);
-extern u32 func_08003D9C(const void *send, void *send_destination,
+extern void InitializeLink(void);
+extern void StartLink(void);
+extern void StopLink(void);
+extern void ResetLinkPhrase(void);
+extern u32 NextRandom(void);
+extern s32 ExchangeLinkPhrase(const char *first, const char *second);
+extern u32 SwapLinkData(const void *send, void *send_destination,
                          u16 send_count, void *receive, void *receive_source,
                          u16 receive_count);
 
@@ -70,7 +70,7 @@ void func_080C5908(Link080C5908 *link)
     if (link->flags & 0x40)
         return;
     if (link->flags & 2) {
-        if (data_030028A0.busy != 0 || data_030028A0.mode != 3) {
+        if (gLink.busy != 0 || gLink.mode != 3) {
             link->flags |= 1;
             return;
         }
@@ -79,8 +79,8 @@ void func_080C5908(Link080C5908 *link)
 
     switch (link->queue.command) {
     case 1:
-        func_08004B9C();
-        func_08003A98();
+        InitializeLink();
+        StartLink();
         link->queue.command = 2;
         CLEAR_COMMANDS(&link->queue);
         PUSH_COMMAND(&link->queue, 4);
@@ -91,7 +91,7 @@ void func_080C5908(Link080C5908 *link)
         link->flags &= ~2;
         PUSH_COMMAND(&link->queue, 3);
         PUSH_COMMAND(&link->queue, 11);
-        if (data_030028A0.flags & 8) {
+        if (gLink.flags & 8) {
             PUSH_COMMAND(&link->queue, 7);
             PUSH_COMMAND(&link->queue, 10);
             PUSH_COMMAND(&link->queue, 12);
@@ -108,21 +108,21 @@ void func_080C5908(Link080C5908 *link)
         POP_COMMAND(&link->queue);
         break;
     case 4:
-        if (data_030028A0.busy != 0
-            || (data_030028A0.mode != 3 && data_030028A0.ticks > 16)) {
+        if (gLink.busy != 0
+            || (gLink.mode != 3 && gLink.ticks > 16)) {
             if (++link->retries > 14) {
                 link->retries = 14;
                 link->queue.command = 13;
             } else {
-                func_08004C40();
+                StopLink();
                 link->queue.command = 1;
             }
-        } else if (data_030028A0.busy != 0 || data_030028A0.mode != 3) {
+        } else if (gLink.busy != 0 || gLink.mode != 3) {
             /* busy is known zero here (tested at 0x080C5AB8); the ROM
              * reloads and tests it again (0x080C5AF6-0x080C5B00). */
-            func_08003A98();
-        } else if (data_030028A0.status.packed == 0x101) {
-            if (data_030028A0.flags & 8)
+            StartLink();
+        } else if (gLink.status.packed == 0x101) {
+            if (gLink.flags & 8)
                 link->delay = 8;
             else
                 link->delay = 16;
@@ -135,25 +135,25 @@ void func_080C5908(Link080C5908 *link)
             break;
         }
         link->flags |= 0x20;
-        func_08005028();
+        ResetLinkPhrase();
         link->queue.command = 6;
         break;
     case 6:
-        if (!func_08003B1C(data_081499DC, data_081499E4))
+        if (!ExchangeLinkPhrase(data_081499DC, data_081499E4))
             break;
         POP_COMMAND(&link->queue);
         link->delay = 0;
         PUSH_COMMAND(&link->queue, 3);
         PUSH_COMMAND(&link->queue, 11);
-        if (data_030028A0.flags & 8) {
+        if (gLink.flags & 8) {
             link->flags |= 4;
-            link->local_a = (s16)func_08002804();
+            link->local_a = (s16)NextRandom();
             PUSH_COMMAND(&link->queue, 10);
             PUSH_COMMAND(&link->queue, 12);
             PUSH_COMMAND(&link->queue, 10);
             PUSH_COMMAND(&link->queue, 8);
         } else {
-            link->local_b = (s16)func_08002804();
+            link->local_b = (s16)NextRandom();
             PUSH_COMMAND(&link->queue, 10);
             PUSH_COMMAND(&link->queue, 9);
             PUSH_COMMAND(&link->queue, 10);
@@ -170,21 +170,21 @@ void func_080C5908(Link080C5908 *link)
         POP_COMMAND(&link->queue);
         break;
     case 8:
-        if (func_08003D9C(&link->local_a, &link->local_a, 2,
+        if (SwapLinkData(&link->local_a, &link->local_a, 2,
                            &link->local_b, &link->local_b, 2))
             POP_COMMAND(&link->queue);
         break;
     case 12:
-        if (func_08003D9C(&link->local_a, &link->remote_a, 4,
+        if (SwapLinkData(&link->local_a, &link->remote_a, 4,
                            &link->local_a, &link->remote_a, 4))
             POP_COMMAND(&link->queue);
         break;
     case 9:
-        if (data_030028A0.status.bytes.flags == 12)
+        if (gLink.status.bytes.flags == 12)
             POP_COMMAND(&link->queue);
         break;
     case 10:
-        if (data_030028A0.status.packed == 0x101 && data_030028A0.mode == 3) {
+        if (gLink.status.packed == 0x101 && gLink.mode == 3) {
             link->delay = 0;
             link->queue.command = 7;
         }

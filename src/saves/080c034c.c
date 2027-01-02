@@ -15,7 +15,7 @@ typedef char FlagsOffset[(u32)&((struct BattleSelection*)0)->flags==0x54af?1:-1]
 typedef char PropertyOffset[(u32)&((struct BattleSelection*)0)->property21==0x54c8?1:-1];
 typedef char PhaseOffset[(u32)&((struct BattleSelection*)0 )->progress.phase==0x54f4?1:-1];
 typedef char HistoryOffset[(u32)&((struct BattleSelection*)0 )->progress.entries==0x54f8?1:-1];
-extern void (*const ClearSelectionBytes)(void *,s32);
+extern void (*const gClearBytes)(void *,s32);
 extern u32 ReadSaveByte(u16);
 extern u32 CheckSelectionMode(struct Actor *);
 extern u32 IsActorInInitialPair(struct Actor *);
@@ -30,7 +30,7 @@ extern u32 ReadUnitField(const struct Unit *,u8);
 void InitializeBattleSelection(struct BattleSelection *selection,struct Actor *actor);
 void InitializeBattleSelection(struct BattleSelection *selection,struct Actor *actor)
 {
-    ClearSelectionBytes(selection,0x553c);
+    gClearBytes(selection,0x553c);
     selection->actor=actor;
     if ((u8)ReadSaveByte(13)) {
         if (!(u8)CheckSelectionMode(actor)) {

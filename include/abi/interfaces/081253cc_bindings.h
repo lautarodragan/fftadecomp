@@ -11,7 +11,7 @@ struct SceneTransitionControl {
 };
 extern struct SceneContentSave gSceneContentSave;
 extern const struct SceneContentDefinition gSceneContentDefinitions[];
-extern struct SceneTransitionControl gSceneTransitionControl;
+extern struct SceneTransitionControl gTitleResult;
 extern struct Unit *FindUnitPoolRecordById(u32);
 extern void *GetContentConsumerContext(void);
 extern void *ResolveContentConsumerSelection(void *,struct Unit *);

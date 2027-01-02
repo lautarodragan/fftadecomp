@@ -26,12 +26,12 @@ typedef struct {
 extern const u8 data_083A8298[];
 extern const u8 data_083A82EC[];
 extern const u8 data_083A8295[];
-extern TransitionDestination data_03000990;
-extern TransitionDestination data_030008B0;
+extern TransitionDestination gBackground3;
+extern TransitionDestination gBackground2;
 extern s32 func_0812B3CC(u16 frame, u16 duration, s16 start, s16 end);
-extern void func_08001F34(const void *, s32, s32, u32, u32, u32, u32,
+extern void DrawSprite(const void *, s32, s32, u32, u32, u32, u32,
                          u32, u32, u32, u32);
-extern void func_08001CF0(const void *, s32, s32, u32, u32, u32, u32,
+extern void DrawFrontSprite(const void *, s32, s32, u32, u32, u32, u32,
                          u32, u32, u32, u32);
 extern void func_0812ADDC(TransitionState *, s16, s16);
 
@@ -44,16 +44,16 @@ u32 func_0812B094(TransitionState *state)
 
     state->frame++;
     x = func_0812B3CC(state->frame, 30, 80, 240);
-    func_08001F34(data_083A8298, x, 128, 0, 0, 0, 0, 0, 0, 0, 0);
+    DrawSprite(data_083A8298, x, 128, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0812ADDC(state, x + 12, 136);
-    func_08001CF0(state->resource, x + 160, 154, 0, 0, 1, 0, 0, 576, 0, 0);
+    DrawFrontSprite(state->resource, x + 160, 154, 0, 0, 1, 0, 0, 576, 0, 0);
 
     offset = func_0812B3CC(state->frame, 30, 0, 208);
-    *data_03000990.destination = offset;
-    *data_030008B0.destination = offset;
+    *gBackground3.destination = offset;
+    *gBackground2.destination = offset;
     negative_offset = offset;
     negative_offset = -negative_offset;
-    func_08001F34(data_083A82EC, negative_offset + data_083A8295[state->selector],
+    DrawSprite(data_083A82EC, negative_offset + data_083A8295[state->selector],
         8, 0, 0, 0, 0, 0, 0, 0, 0);
 
     if (state->frame < 30) {

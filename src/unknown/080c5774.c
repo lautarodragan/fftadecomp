@@ -24,7 +24,7 @@ typedef struct {
     u16 state;
 } Animation;
 
-extern u8 data_030028A0;
+extern u8 gLink;
 typedef struct {
     u16 first;
     u16 second;
@@ -36,7 +36,7 @@ extern const u8 data_084199E0[][32];
 extern u8 data_06013800[];
 extern u8 data_06013840[];
 
-extern void func_08000A98(Transfer *transfer, const void *source,
+extern void QueueDmaCopy16(Transfer *transfer, const void *source,
                           void *destination, u32 size);
 
 void func_080C5774(Animation *animation)
@@ -44,18 +44,18 @@ void func_080C5774(Animation *animation)
     switch (animation->state) {
     case 1: {
         s32 index = animation->index - 4;
-        if (data_030028A0 & 8) {
-            func_08000A98(&animation->first,
+        if (gLink & 8) {
+            QueueDmaCopy16(&animation->first,
                           data_084199E0[data_0839471C[index].first],
                           data_06013800, 32);
-            func_08000A98(&animation->second,
+            QueueDmaCopy16(&animation->second,
                           data_084199E0[data_0839471C[index].second],
                           data_06013840, 32);
         } else {
-            func_08000A98(&animation->first,
+            QueueDmaCopy16(&animation->first,
                           data_084199E0[data_08394734[index].first],
                           data_06013800, 32);
-            func_08000A98(&animation->second,
+            QueueDmaCopy16(&animation->second,
                           data_084199E0[data_08394734[index].second],
                           data_06013840, 32);
         }

@@ -26,11 +26,11 @@ typedef struct {
 
 typedef void (*BufferInitializer)(void *destination, u32 size);
 
-extern BufferInitializer const g_callbacks_0836D4B8[];
+extern BufferInitializer const gClearBytes[];
 extern Record080D2FD8 g_state_02002CC0[];
 extern const CounterDefinition g_table_08565416[];
 
-u32 func_08002804(void);
+u32 NextRandom(void);
 u8 func_080C95A8(u16 index);
 void func_080C95C0(u16 index, u32 value);
 void func_080C9574(u16 bitIndex, u16 enabled);
@@ -53,7 +53,7 @@ u8 func_080CFAD4(u8 *output, u8 clear_count)
     s32 index;
     Record080D2FD8 *record;
 
-    g_callbacks_0836D4B8[0](output, clear_count);
+    gClearBytes[0](output, clear_count);
     appended = 0;
     record = g_state_02002CC0;
     active = 0;
@@ -89,7 +89,7 @@ u8 func_080CFAD4(u8 *output, u8 clear_count)
                 }
             } else if (record->flags & 2) {
                 if (func_080C95A8(counterIndex) == 0) {
-                    s16 roll = (s16)func_08002804() % 100;
+                    s16 roll = (s16)NextRandom() % 100;
 
                     /* The ROM adds the count to the row before the +7
                      * displacement (adds r1, r7, r2; ldrb r1, [r1, #7] at
@@ -110,7 +110,7 @@ u8 func_080CFAD4(u8 *output, u8 clear_count)
                          * every active count >= 1 (its own record counts), so
                          * it never starts; this counter only times the next
                          * roll, which always fails. */
-                        amount += (s16)func_08002804() % (amount >> 1);
+                        amount += (s16)NextRandom() % (amount >> 1);
                         if (amount == 0)
                             amount = 1;
                         func_080C95C0(counterIndex, amount);

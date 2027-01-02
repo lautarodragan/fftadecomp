@@ -38,10 +38,10 @@ typedef struct {
 
 extern u8 g_state_02000000[];
 extern FilteredInput08024AD8 data_0200F3A4;
-extern InputState08024AD8 data_03000000;
+extern InputState08024AD8 gKeys;
 extern u8 IsMapCell(u8 column, u8 row);
 extern u8 GetCellFlags(u8 column, u8 row);
-extern void func_08141540(u32 sound);
+extern void PlaySound(u32 sound);
 
 /* Whether the cursor may stop on a tile: the tile exists and its flags do
  * not have bit 3 set.  The ROM has 22 inlined copies for the 24 calls and
@@ -183,10 +183,10 @@ void func_08024AD8(TileCursor08024AD8 *cursor)
             }
         }
     }
-    if (data_03000000.pressed)
-        data_03000000.pressed = 0;
+    if (gKeys.pressed)
+        gKeys.pressed = 0;
     if (cursor->current.column != x || cursor->current.row != y) {
-        func_08141540(0x6C);
+        PlaySound(0x6C);
         cursor->moved = 1;
     }
     cursor->previous = cursor->current;

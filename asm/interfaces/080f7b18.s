@@ -12,8 +12,6 @@
 .thumb_set CreateDefinitionEffectTask, 0x080e03f9
 .global CreateFollowupSequence
 .thumb_set CreateFollowupSequence, 0x080de4f5
-.global CreateOppositePhaseChild
-.thumb_set CreateOppositePhaseChild, 0x08005b6d
 .global CreatePaletteSequence
 .thumb_set CreatePaletteSequence, 0x080d4705
 .global CreatePositionedTask
@@ -54,8 +52,6 @@
 .thumb_set ReadActorCoordinates, 0x080d8c59
 .global ReadDefinitionTargetCount
 .thumb_set ReadDefinitionTargetCount, 0x080dd495
-.global ReadDisplayMask
-.thumb_set ReadDisplayMask, 0x080035a9
 .global ReadNestedType
 .thumb_set ReadNestedType, 0x080dd709
 .global RemoveTaskBranch
@@ -66,8 +62,6 @@
 .thumb_set SelectRecordFlag, 0x080de3bd
 .global gAuxiliary
 .set gAuxiliary, 0x0894d91c
-.global gDisplayControl
-.set gDisplayControl, 0x03000940
 .global gOpening
 .set gOpening, 0x0839bd08
 .global gPaletteA

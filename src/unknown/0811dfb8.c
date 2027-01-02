@@ -5,7 +5,7 @@ struct Definition395Work {void *record,*child;};
 struct SceneEvent {u32 unknown00;void *record;u8 unknown08[12];u16 definition,selector;u8 unknown24[4];};
 extern void RestoreSceneStage(void) asm("RetailCall_080D35D8");
 extern void ActorPhaseSequenceCallback(void) asm("ActorPhaseSequenceCallbackSymbol");
-extern void *CreateSceneTask(void(*)(void),u32,const struct SceneEvent*,void*) asm("RetailCall_08005B6C");
+extern void *CreateTask(void(*)(void),u32,const struct SceneEvent*,void*);
 extern void *PollSceneTask(void*) asm("RetailCall_080E051C");
 typedef char WorkSize[(sizeof(struct Definition395Work)==8)?1:-1];
 typedef char EventSize[(sizeof(struct SceneEvent)==28)?1:-1];
@@ -25,7 +25,7 @@ u32 AdvanceActorDefinition395(void *owner,struct SceneContext *context,struct De
         event.definition=395;
         event.selector=0;
         event.record=work->record;
-        work->child=CreateSceneTask(ActorPhaseSequenceCallback,64,&event,owner);
+        work->child=CreateTask(ActorPhaseSequenceCallback,64,&event,owner);
         context->state++;
         break;
     case 257:

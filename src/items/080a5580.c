@@ -11,7 +11,7 @@ void SetEffect(Actor*,u16,u16) ;
 void UpdateDirection(Actor*,s8,u32) ;
 void Effect(s32,s32,s32,s32,s32) ;
 s32 AbilityProperty(u32,u32) ;
-void Sound(u32) ;void ChannelSound(u32,u32) ;
+void PlaySoundOnOwnPlayer(u32) ;void PlaySoundOn(u32,u32) ;
 /* Coordinates store five fractional bits. Differences narrow to signed bytes
  * before choosing a facing; callbacks require fresh actor/flag loads. */
 void ApplyBattleResultFeedback(Transaction *transaction)
@@ -23,7 +23,7 @@ void ApplyBattleResultFeedback(Transaction *transaction)
      Category(transaction->source->unit,transaction->ability)==14||
      Category(transaction->source->unit,transaction->ability)==19)){
   Effect(0,transaction->x,transaction->y,transaction->z,21);
-  ChannelSound(2,141);
+  PlaySoundOn(2,141);
  }
  for(index=0;index<transaction->count;++index){
   switch(transaction->records[index].result){
@@ -31,7 +31,7 @@ void ApplyBattleResultFeedback(Transaction *transaction)
    s8 direction=Direction((s8)((transaction->source->x>>5)-transaction->origin_x),(s8)((transaction->source->z>>5)-transaction->origin_y));
    Action(transaction->records[index].actor,3,direction,0);
    transaction->records[index].actor->unit->facing=transaction->records[index].actor->facing;
-   ChannelSound(1,236);break;
+   PlaySoundOn(1,236);break;
   }
   case 1:
    any_hit=1;
@@ -67,27 +67,27 @@ void ApplyBattleResultFeedback(Transaction *transaction)
    Effect(transaction->records[index].effect_b,transaction->records[index].actor->x,(s16)(transaction->records[index].actor->y+48),transaction->records[index].actor->z,0);
   }
  }
- if(!any_hit){if(any_miss==1)Sound(133);}
- else if(special_hit)Sound(139);
+ if(!any_hit){if(any_miss==1)PlaySoundOnOwnPlayer(133);}
+ else if(special_hit)PlaySoundOnOwnPlayer(139);
  else{
   u16 ability=transaction->ability;
   s32 property;
   if(!ability)property=-1;
   else property=AbilityProperty(ability,3);
   switch(property){
-  case 1:case 2:case 3:case 4:case 5:case 6:case 7:case 9:Sound(123);break;
-  case 8:case 15:Sound(124);break;
-  case 10:case 11:case 12:Sound(125);break;
-  case 13:case 14:Sound(138);break;
+  case 1:case 2:case 3:case 4:case 5:case 6:case 7:case 9:PlaySoundOnOwnPlayer(123);break;
+  case 8:case 15:PlaySoundOnOwnPlayer(124);break;
+  case 10:case 11:case 12:PlaySoundOnOwnPlayer(125);break;
+  case 13:case 14:PlaySoundOnOwnPlayer(138);break;
   case 16:
    switch(ability){
-   case 206:case 207:case 209:Sound(131);break;
-   case 208:case 211:Sound(132);break;
-   case 203:Sound(130);break;
-   default:Sound(129);break;
+   case 206:case 207:case 209:PlaySoundOnOwnPlayer(131);break;
+   case 208:case 211:PlaySoundOnOwnPlayer(132);break;
+   case 203:PlaySoundOnOwnPlayer(130);break;
+   default:PlaySoundOnOwnPlayer(129);break;
    }break;
   case 19:break;
-  default:Sound(126);break;
+  default:PlaySoundOnOwnPlayer(126);break;
   }
  }
 }

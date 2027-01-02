@@ -15,28 +15,28 @@ struct NativeMenuTransition {
     void *snapshot;
 };
 
-extern struct NativeMenuTransition gNativeMenuTransition;
-extern u8 gNativePaletteShadow[];
-extern void (*const gNativeClearBytes)(u8 *destination, s32 bytes);
+extern struct NativeMenuTransition gTitleResult;
+extern u8 gPaletteBuffer[];
+extern void (*const gClearBytes)(u8 *destination, s32 bytes);
 extern void CaptureNativeMenuTransitionSnapshot(void);
 /* The native caller supplies signed full-word values; the callee stores LOW16. */
-extern void InitializeNativeTransitionStep(struct CoordinateStep *step,
+extern void InitializeLine16(struct CoordinateStep *step,
                                             s32 x, s32 y,
                                             s32 end_x, s32 end_y);
 
 void ConfigureNativeMenuTransition(u16 code, u8 mode)
 {
-    gNativeMenuTransition.half_code = code >> 1;
+    gTitleResult.half_code = code >> 1;
     switch (mode) {
     case 15:
-        gNativeClearBytes(gNativePaletteShadow, 1024);
-        InitializeNativeTransitionStep(&gNativeMenuTransition.step,
+        gClearBytes(gPaletteBuffer, 1024);
+        InitializeLine16(&gTitleResult.step,
                                          (s16)code, 0, 0, (s16)code);
         break;
     case 16:
-        if (gNativeMenuTransition.snapshot == 0) {
+        if (gTitleResult.snapshot == 0) {
             CaptureNativeMenuTransitionSnapshot();
-            InitializeNativeTransitionStep(&gNativeMenuTransition.step,
+            InitializeLine16(&gTitleResult.step,
                                              0, 0, (s16)code, (s16)code);
         }
         break;

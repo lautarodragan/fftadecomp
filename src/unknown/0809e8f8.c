@@ -1,5 +1,5 @@
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 
 struct BattleNode {
     u8 prefix[31];
@@ -13,7 +13,7 @@ struct SecondaryRecord { struct BattleNode *node; u16 phase; };
 /* Full-byte fields retain the observed read-before-store shadow accesses. */
 extern void (*const gTransitionCallback)(void *,u32,u32,u32,u32,u32);
 extern void RefreshNodeBoundary(struct BattleNode *);
-extern void PlayTransitionSound(u16);
+extern void PlaySoundOnOwnPlayer(u16);
 extern void ApplyNodeOperation(struct BattleNode *,u16,s32,u16);
 
 u32 CoreRegion30_0009E8F8(struct SecondaryRecord *record)
@@ -40,7 +40,7 @@ u32 CoreRegion30_0009E8F8(struct SecondaryRecord *record)
             record->node->flags&=~0x820;
             record->node->flags|=8;
             RefreshNodeBoundary(record->node);
-            PlayTransitionSound(144);
+            PlaySoundOnOwnPlayer(144);
             ApplyNodeOperation(record->node,0,record->node->direction,0);
             record->phase=3;
         }

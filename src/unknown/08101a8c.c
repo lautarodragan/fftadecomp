@@ -22,7 +22,7 @@ extern TaskNode *CreateDirectionInitial(void *,const void *,u8,u8,const s16 *,Ta
 extern void CleanupDirectionInputs(void);
 extern TaskNode *PollDirectionInitial(TaskNode *);
 extern TaskNode *CreateDirectionBridge(void *,u8,void *,TaskNode *);
-extern void *CopyDirectionTable(void *,const void *,u32);
+extern void *memcpy(void *,const void *,u32);
 extern void *GetDirectionActor(void *);
 extern void *GetDirectionTarget(void *,u8);
 extern void *ProjectDirectionTarget(void *,s16 *,s16 *,u8);
@@ -70,9 +70,9 @@ u32 AdvanceDirectionalActorResourceSequence(TaskNode *task,struct DirectionEvent
     case 257: {
         u8 images[4],variants[4];
         u8 *variant_base;
-        CopyDirectionTable(images,DirectionImageTable,4);
+        memcpy(images,DirectionImageTable,4);
         variant_base=variants;
-        CopyDirectionTable(variant_base,DirectionVariantTable,4);
+        memcpy(variant_base,DirectionVariantTable,4);
         if(work->ready==0) break;
         if(work->ready==2) {
             event->phase=259;

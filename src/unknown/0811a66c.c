@@ -37,7 +37,7 @@ extern const u8 data_0894DE80[];
 extern const u8 data_083A66F8[];
 extern const u8 data_083A6740[];
 extern const u8 data_083A6754[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void func_080D38B4(void);
@@ -52,7 +52,7 @@ extern void *func_080DCFE4(void *, const void *, u8, u16, u16, void *, u16);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080D6134(void *);
 extern void *func_080D3F08(void *);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080DBA5C(void *);
 
 /* Target: complete [0x0811A66C, 0x0811A7C0), 340 bytes. */
@@ -104,8 +104,8 @@ u32 func_0811A66C(void *task, struct Descriptor0811A66C *descriptor,
         if (payload->child != 0)
             break;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         payload->animation_task = func_080DBA5C(payload->animation_task);
         if (payload->animation_task == 0)

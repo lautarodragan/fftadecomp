@@ -20,5 +20,3 @@
 .set data_083A10C4, 0x083a10c4
 .global data_0894A26C
 .set data_0894A26C, 0x0894a26c
-.global memcpy
-.thumb_set memcpy, 0x081443fd

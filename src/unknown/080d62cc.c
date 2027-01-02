@@ -25,7 +25,7 @@ struct CoordinateTransitionEvent {
 typedef char ParametersSize[sizeof(struct CoordinateTransitionParameters)==28?1:-1];
 typedef char EventSize[sizeof(struct CoordinateTransitionEvent)==28?1:-1];
 extern u32 CoordinateTransitionCallback(TaskNode *,u16 *,void *);
-extern TaskNode *CreateDefinitionTask(TaskCallback,u16,const void *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const void *,TaskNode *);
 TaskNode *CreateCoordinateTransitionRequest(void **object_cell,
     const u16 *start_point,const u16 *end_point,u32 start_y_offset,
     u32 end_y_offset,u16 count,s16 *x_values,s16 *y_values,u16 flags,
@@ -46,5 +46,5 @@ TaskNode *CreateCoordinateTransitionRequest(void **object_cell,
     event.flags = flags;
     event.parameters = &parameters;
     event.override = 0;
-    return CreateDefinitionTask((TaskCallback)CoordinateTransitionCallback,40,&event,parent);
+    return CreateTask((TaskCallback)CoordinateTransitionCallback,40,&event,parent);
 }

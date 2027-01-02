@@ -1,15 +1,11 @@
 .syntax unified
 .thumb
-.global data_03003860
-.set data_03003860, 0x03003860
 .global data_083A6068
 .set data_083A6068, 0x083a6068
 .global data_083A60A4
 .set data_083A60A4, 0x083a60a4
 .global data_083A60B8
 .set data_083A60B8, 0x083a60b8
-.global func_08005B6C
-.thumb_set func_08005B6C, 0x08005b6d
 .global func_080D38B4
 .thumb_set func_080D38B4, 0x080d38b5
 .global func_080D8924

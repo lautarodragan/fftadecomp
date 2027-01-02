@@ -59,17 +59,17 @@ extern void CloseMenu(void *,u32);
 
 extern u32 UpdateDialog(void);
 
-extern void C6ADC(void *,u32,u32);
+extern void SetRoutine(void *,u32,u32);
 
 extern void C2A534(void);
 
-extern void C6B8C(void *,u8);
+extern void RemoveRoutine(void *,u8);
 
 
 struct FontWorkspace { u8 unknown00[16]; u32 tile_base; };
 struct KeyRecord { u16 held, pressed; };
-extern struct FontWorkspace gFontWorkspace;
-extern struct KeyRecord gKeyRecord;
+extern struct FontWorkspace gBackground2;
+extern struct KeyRecord gKeys;
 extern const u8 *gSceneNames[];
 
 
@@ -100,13 +100,13 @@ extern void CoreClosure31_000592D0(struct Payload *payload);
 extern void SelectCollectionContinuation(u8 *flow_state);
 extern void func_08059454(u8 index, u8 *state);
 extern u8 *gSceneRootSlot_0200F428;
-extern u8 gSceneGraphicBytes_03000990[];
+extern u8 gBackground3[];
 
 #define ROOT (gSceneRootSlot_0200F428)
 #define B(p,o) (*(u8 *)((p)+(o)))
 #define H(p,o) (*(u16 *)((p)+(o)))
 #define W(p,o) (*(u32 *)((p)+(o)))
-#define FONTBASE (gFontWorkspace.tile_base)
+#define FONTBASE (gBackground2.tile_base)
 
 void SceneNestedTask_00058D40(u8 task, u8 *state)
 {
@@ -192,14 +192,14 @@ void SceneNestedTask_00058D40(u8 task, u8 *state)
         break;
     }
     case 4: {
-        if (gKeyRecord.pressed & 4) {
+        if (gKeys.pressed & 4) {
             u8 *base=ROOT;
             const u16 *commands=gChoiceCommands;
             const u16 *order=gChoiceOrder;
             const struct SelectionRecordAt17 *selection=(const struct SelectionRecordAt17 *)(base+0xd40);
             u16 selected=order[selection->selection];
             OpenHelpDialogAtRow(base,commands[selected],
-                    &gFontWorkspace,gSceneGraphicBytes_03000990,2);
+                    &gBackground2,gBackground3,2);
             SetCurrentDialog(ROOT);
             SaveFullRowsBehindDialog();
             *state=60;
@@ -242,11 +242,11 @@ void SceneNestedTask_00058D40(u8 task, u8 *state)
         }
         break;
     case 254:
-        C6ADC(ROOT+0xcd8,0,(u32)func_08059454);
+        SetRoutine(ROOT+0xcd8,0,(u32)func_08059454);
         break;
     case 255:
         C2A534();
-        C6B8C(ROOT+0xcd8,task);
+        RemoveRoutine(ROOT+0xcd8,task);
         B(ROOT,0xcd4)=254;
         break;
     }

@@ -81,11 +81,11 @@ typedef void (*BufferInitializer)(void *destination, u32 size);
 typedef void (*BufferFiller)(void *destination, u32 size, u32 value);
 typedef void (*CursorCallback)(void *cursor);
 
-extern BufferInitializer g_callbacks_0836D4B8[];
-extern BufferFiller data_0836D4C0[];
+extern BufferInitializer gClearBytes[];
+extern BufferFiller gFillBytes[];
 extern u32 func_08067F14(ItemRecord **entries, u8 type);
-extern void func_08005B40(void *allocation);
-extern void *func_08005B28(u32 size);
+extern void FreeTaskMemory(void *allocation);
+extern void *AllocateTaskMemory(u32 size);
 extern void InitializeMenuListForWindow(ItemWindow *window, const void *content,
                          u16 tile_offset, u16 count);
 extern void func_08068158(MenuState *state);
@@ -100,7 +100,7 @@ extern void InitializeMenuCursors(ItemWindow *window, CursorCallback arrows,
 extern void DrawListCursor(void *arrows);
 extern void DrawScrollArrows(void *cursor);
 extern void SetListCursorRow(ListCursor *cursor, u8 row);
-extern TaskContext *func_08005BFC(void *task);
+extern TaskContext *GetTaskData(void *task);
 extern void UpdateMenuCursors(ItemWindow *window);
 
 /* Complete target [0x080682E4, 0x080684B4), 464 bytes, 197 instructions.
@@ -119,14 +119,14 @@ void func_080682E4(MenuState *state)
     u8 depth;
     TaskContext *task;
 
-    g_callbacks_0836D4B8[0](state->menu->entries, sizeof(state->menu->entries));
+    gClearBytes[0](state->menu->entries, sizeof(state->menu->entries));
     state->menu->count = func_08067F14(state->menu->entries,
                                       state->types[state->selection]);
     layout->count = state->menu->count;
     if (state->enabled != 0)
-        func_08005B40(state->enabled);
-    state->enabled = func_08005B28(layout->count);
-    data_0836D4C0[0](state->enabled, layout->count, 1);
+        FreeTaskMemory(state->enabled);
+    state->enabled = AllocateTaskMemory(layout->count);
+    gFillBytes[0](state->enabled, layout->count, 1);
     for (i = 0; i < state->menu->count; i++) {
         ItemRecord *item = state->menu->entries[i];
 
@@ -154,7 +154,7 @@ void func_080682E4(MenuState *state)
         state->flags |= 0x10;
     InitializeMenuCursors(window, DrawListCursor, cursor_callback);
     SetListCursorRow(arrows, position->row);
-    task = func_08005BFC(state->task);
+    task = GetTaskData(state->task);
     cursor = &window->cursor;
     /* The ROM null-tests the member address itself: sl = state + 0x84
      * (0x0806837C) is compared with zero at 0x0806847E, as src/0806890C.c

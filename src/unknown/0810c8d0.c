@@ -24,13 +24,13 @@ extern int func_080DFD8C(void *,int,int,int,int);
 extern int func_080D6134(int);
 extern int func_080D4774(int);
 extern int func_080D3F08(int);
-extern int func_080035A8(int);
+extern int GetBackgroundDisplayBit(int);
 extern int func_080D8858(int,int);
 extern int func_080D8B4C(void);
 extern int func_080E0570(void **,int);
 extern int func_080DD4A4(int,int);
 
-extern void *func_08005B6C(void *callback,int,Params *,int);
+extern void *CreateTask(void *callback,int,Params *,int);
 extern int func_080DE1F0(int);
 extern void func_080D38B4(void);
 extern void func_080DBDC8(int,s16 *,s16 *);
@@ -85,7 +85,7 @@ int func_0810C8D0(int owner, CallbackEntry *entry, State *s)
         if(s->other) break;
         s->object=func_080D3F08(s->object);
         if(s->object) break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         s->count=func_080D8858(s->resource,0);
         if(s->count<=0) entry->state=0x105;
         else {func_080D8CD4(s->resource); entry->state++;}
@@ -99,7 +99,7 @@ int func_0810C8D0(int owner, CallbackEntry *entry, State *s)
         p.index=s->index;
         p.resource=func_080DD4A4(s->resource,(u8)p.index);
         position=!!s->handles[0];
-        s->handles[position]=func_08005B6C(func_0810C730,0x28,&p,owner);
+        s->handles[position]=CreateTask(func_0810C730,0x28,&p,owner);
         s->timer=0x28;
         s->index++;
         if(s->index==s->count) entry->state++;

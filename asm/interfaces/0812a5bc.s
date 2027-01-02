@@ -1,27 +1,13 @@
 .syntax unified
 .thumb
-.global BiosCpuSet
-.thumb_set BiosCpuSet, 0x0814186d
 .global CopyNormalizedEditedName
 .thumb_set CopyNormalizedEditedName, 0x0812a879
-.global EraseAllSaveSectorsWithRetries
-.thumb_set EraseAllSaveSectorsWithRetries, 0x0813bc31
-.global FinishNameDialog
-.thumb_set FinishNameDialog, 0x08141541
 .global IsNameBufferBlank
 .thumb_set IsNameBufferBlank, 0x0812b571
 .global IsSamePaddedName
 .thumb_set IsSamePaddedName, 0x0812a819
-.global NameByteLength
-.thumb_set NameByteLength, 0x081444b9
-.global NameDialogStyle
-.set NameDialogStyle, 0x03000990
-.global NameDialogText
-.set NameDialogText, 0x030008b0
 .global PadEditedName
 .thumb_set PadEditedName, 0x0812b59d
-.global PrepareSaveReset
-.thumb_set PrepareSaveReset, 0x08141571
 .global PrimaryDefaultNames
 .set PrimaryDefaultNames, 0x085516d0
 .global PrimaryLiveName

@@ -67,14 +67,14 @@ typedef void (*ClearFunction)(void *destination, u32 size);
 extern UnitEventCurrencyView gUnitEventCurrency __asm__("g_state_02000000");
 extern const u8 *const gUnitEventMessagePointers[] __asm__("g_table_085567F0");
 extern const u8 *const gUnitEventContentNamePointers[] __asm__("g_table_08526680");
-extern ClearFunction gUnitEventClearCallbacks[] __asm__("g_callbacks_0836D4B8");
+extern ClearFunction gClearBytes[];
 extern const u8 gUnitEventReductionDivisors[] __asm__("data_083A8260");
 extern const u8 gUnitEventPendingRemovalCounts[] __asm__("data_083A8264");
 extern const u16 gUnitEventDefaultItemChoices[] __asm__("data_083A8268");
 extern const u16 gUnitEventVariant2ItemChoices[] __asm__("data_083A8274");
 extern const u16 gUnitEventVariant3ItemChoices[] __asm__("data_083A827E");
 
-extern u32 NextRandom15(void) __asm__("func_08002804");
+extern u32 NextRandom(void);
 extern u16 WriteNumber(u8 *buffer, u32 value);
 extern u16 CopyText(u8 *destination, const u8 *source);
 extern u16 WriteTextSpace(u8 *destination, s8 width);
@@ -113,14 +113,14 @@ static inline u8 PickAbilityWithProgress(UnitEventUnitView *unit)
     s32 i;
 
     eligible_indices = AllocateSceneTaskBytes(abilities->count);
-    gUnitEventClearCallbacks[0](eligible_indices, abilities->count);
+    gClearBytes[0](eligible_indices, abilities->count);
     selected = 0;
     for (i = 1, n = 0; i < abilities->count; i++) {
         if (abilities->ability_states[i] & 0x7F)
             eligible_indices[n++] = i;
     }
     if (n != 0)
-        selected = eligible_indices[(s16)NextRandom15() % n];
+        selected = eligible_indices[(s16)NextRandom() % n];
     ReleaseSceneTaskAllocation(eligible_indices);
     return selected;
 }
@@ -173,7 +173,7 @@ u16 CarryOutSentence(UnitEventContext *state)
 
     switch (state->violation->sentence) {
     case UNIT_EVENT_REDUCE_UNIT_VALUE: {
-        u8 stat = (s16)NextRandom15() % 7;
+        u8 stat = (s16)NextRandom() % 7;
 
         line += CopyText(line, gUnitEventMessagePointers[stat + 0x2D5]);
         line += WriteTextSpace(line, 5);
@@ -210,7 +210,7 @@ u16 CarryOutSentence(UnitEventContext *state)
         if (n == 0) {
             text = gUnitEventMessagePointers[737];
         } else {
-            item = available[(s16)NextRandom15() % n];
+            item = available[(s16)NextRandom() % n];
             text = gUnitEventContentNamePointers[GetItemProperty(item, 0)];
             SubtractInventoryQuantity(item, 99);
             result = item | UNIT_EVENT_ITEM_ICON_TAG;
@@ -270,7 +270,7 @@ u16 CarryOutSentence(UnitEventContext *state)
         s32 i;
         u16 picked;
 
-        gUnitEventClearCallbacks[0](equipped, sizeof(equipped));
+        gClearBytes[0](equipped, sizeof(equipped));
         for (i = 0, n = 0; i < 5; i++) {
             if (unit->equipment[i] != 0)
                 equipped[n++] = unit->equipment[i];
@@ -283,7 +283,7 @@ u16 CarryOutSentence(UnitEventContext *state)
             picked = 0;
             text = gUnitEventMessagePointers[737];
         } else {
-            picked = equipped[(s16)NextRandom15() % n];
+            picked = equipped[(s16)NextRandom() % n];
             text = gUnitEventContentNamePointers[GetItemProperty(picked, 0)];
             result = picked | UNIT_EVENT_ITEM_ICON_TAG;
         }

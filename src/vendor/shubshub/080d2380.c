@@ -28,7 +28,7 @@ typedef struct {
 
 extern ItemListState g_state_02000000;
 extern const Entry080D2380 g_table_08521214[];
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 
 static inline Item *find_item(u16 id)
 {
@@ -64,7 +64,7 @@ u32 func_080D2380(u32 id)
             if (second != 0) {
                 if (first != 1) {
                     if (second != 1) {
-                        u16 random = func_08002804();
+                        u16 random = NextRandom();
                         result = (random & 1) ? first : second;
                     } else {
                         result = first;

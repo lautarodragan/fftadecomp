@@ -72,7 +72,7 @@ typedef struct {
 } Entry0803A07C;
 
 extern State0803A07C *g_state_03002810;
-extern KeyState0803A07C data_03000000;
+extern KeyState0803A07C gKeys;
 extern DisplayState0803A07C data_030009E0;
 extern u8 data_0201F468;
 extern u16 data_0201F46A;
@@ -86,7 +86,7 @@ extern const Entry0803A07C data_08391C08[];
 extern const u16 data_08391C78[];
 extern const u8 *const data_085668B0[];
 
-extern void func_08003398(void);
+extern void WaitForVBlank(void);
 extern void ChangeDialogText(u8 kind, u16 entry);
 extern u16 UpdateDialog(void);
 extern void DrawDialogPortrait(void);
@@ -104,7 +104,7 @@ extern s32 func_0803890C(void);
 extern void func_08039D1C(void);
 extern void func_08039DF4(u16 id);
 extern void func_0808A604(u32 object, u32 command);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 
 /* The panel's current group.  The ROM recomputes it from both pointers and
  * the group index at every use (0x0803A27C, 0x0803A2E4, 0x0803A4A2,
@@ -134,16 +134,16 @@ void func_0803A07C(s32 index)
             g_state_03002810->slots[index].state = data_0201F468;
         break;
     case 4:
-        if (data_03000000.pressed & 1) {
+        if (gKeys.pressed & 1) {
             data_0201F46A = 0;
-            func_08141540(0x98);
+            PlaySound(0x98);
             func_08039D1C();
             g_state_03002810->slots[index].state = 6;
         }
         break;
     case 6:
         if (!(data_0201F46A & 1)) {
-            func_08003398();
+            WaitForVBlank();
             /* The VRAM address is a plain number, as in src/08038ECC.c:
              * named data_0600AFE0, it loads into r2, not r3 (0x0803A0FA). */
             DrawTextLine(g_state_03002810->text_state,
@@ -161,7 +161,7 @@ void func_0803A07C(s32 index)
         break;
     case 8:
         data_0201F46A = 0;
-        func_08141540(0x99);
+        PlaySound(0x99);
         /* An item byte of 0 or 0xFF is empty.  Without bit 7 it is a 1-based
          * index into the slot's own table; with it, item - 0x81 indexes
          * data_08391C78, and the ROM forms that u8 index before the
@@ -218,7 +218,7 @@ void func_0803A07C(s32 index)
         g_state_03002810->slots[index].state = 9;
         break;
     case 9:
-        if (data_0201F46A > 0x3C && (data_03000000.pressed & 1)) {
+        if (data_0201F46A > 0x3C && (gKeys.pressed & 1)) {
             if (CURRENT_GROUP.flags & 4) {
                 data_0201F474++;
                 data_0201F46A = 0;
@@ -237,7 +237,7 @@ void func_0803A07C(s32 index)
         break;
     case 7:
         data_0201F46A = 0;
-        func_08141540(0x98);
+        PlaySound(0x98);
         func_08039D1C();
         g_state_03002810->slots[index].state = 6;
         break;
@@ -267,7 +267,7 @@ void func_0803A07C(s32 index)
         }
         break;
     case 0xFD:
-        if (data_03000000.pressed & 1) {
+        if (gKeys.pressed & 1) {
             ContinueDialog();
             if (data_0201F478) {
                 data_030009E0.flags_9A.mode = 6;

@@ -48,11 +48,11 @@ typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
 extern GameState g_state_02000000;
 extern GameState data_02003CB0;
-extern BufferCopier data_0836D4BC[];
+extern BufferCopier gCopyBytes[];
 extern const u32 data_083A8410[];
 extern void func_080C960C(u16 bit_index, u16 enabled, void *base);
 extern void func_0812C030(GameState *state, Item *item);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* An inlined copy of func_0812C530 (src/0812C530.c): 0x0812C200-0x0812C21C
  * is that function's 0x0812C548-0x0812C562 in other registers, with the
@@ -118,7 +118,7 @@ static inline void remove_item(GameState *state, Item *item)
         }
         fill = &clear;
         *fill = 0;
-        func_0814186C(fill, node->item, 0x01000008);
+        CpuSet(fill, node->item, 0x01000008);
         node->item = 0;
     }
 }
@@ -132,7 +132,7 @@ void func_0812C170(void)
     backup->unknown_11 |= 1;
     backup->field_1f6a = 6;
     backup->field_1f6b = 0;
-    data_0836D4BC[0](&g_state_02000000.inventory, &backup->inventory,
+    gCopyBytes[0](&g_state_02000000.inventory, &backup->inventory,
                      sizeof(Inventory));
     for (i = 0; i < 7; i++) {
         Item *item = find_item(&g_state_02000000, data_083A8410[i]);
@@ -140,6 +140,6 @@ void func_0812C170(void)
         if (item != 0)
             remove_item(&g_state_02000000, item);
     }
-    data_0836D4BC[0](&backup->inventory, &g_state_02000000.inventory,
+    gCopyBytes[0](&backup->inventory, &g_state_02000000.inventory,
                      sizeof(Inventory));
 }

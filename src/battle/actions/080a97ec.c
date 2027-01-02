@@ -9,8 +9,8 @@ struct VisualTrajectoryRecord {
     u8 unknown36[3],active;
 };
 extern void WorldToScreen(int,int,int,s16 *,s16 *);
-extern u32 NextVisualTrajectoryRandom(void);
-extern int VisualTrajectoryRemainder(int,int);
+extern u32 NextRandom(void);
+extern int __modsi3(int,int);
 extern const u8 VisualTrajectoryDescriptor[];
 
 struct VisualTrajectoryRecord *InitializeVisualTrajectoryRecord(
@@ -41,8 +41,8 @@ initialize:
     record->timer=0;
     record->limit=100;
     if(mode) record->duration=2048;
-    else record->duration=(int)(((u32)(int)(s16)VisualTrajectoryRemainder(
-                                 (s16)NextVisualTrajectoryRandom(),3)<<8)+1280);
+    else record->duration=(int)(((u32)(int)(s16)__modsi3(
+                                 (s16)NextRandom(),3)<<8)+1280);
     record->descriptor=VisualTrajectoryDescriptor;
     record->field32=128;
     record->field34=256;
@@ -51,26 +51,26 @@ initialize:
         record->start_x=record->x;
         record->start_y=0;
     } else {
-        s16 edge=(s16)((s16)NextVisualTrajectoryRandom()%4);
+        s16 edge=(s16)((s16)NextRandom()%4);
         switch(edge) {
         case 0:
             record->start_x=65536;
-            record->start_y=(int)((u32)(int)(s16)VisualTrajectoryRemainder(
-                                    (s16)NextVisualTrajectoryRandom(),161)<<8);
+            record->start_y=(int)((u32)(int)(s16)__modsi3(
+                                    (s16)NextRandom(),161)<<8);
             break;
         case 1:
             record->start_x=-4096;
-            record->start_y=(int)((u32)(int)(s16)VisualTrajectoryRemainder(
-                                    (s16)NextVisualTrajectoryRandom(),161)<<8);
+            record->start_y=(int)((u32)(int)(s16)__modsi3(
+                                    (s16)NextRandom(),161)<<8);
             break;
         case 2:
-            record->start_x=(int)((u32)(int)(s16)VisualTrajectoryRemainder(
-                                    (s16)NextVisualTrajectoryRandom(),241)<<8);
+            record->start_x=(int)((u32)(int)(s16)__modsi3(
+                                    (s16)NextRandom(),241)<<8);
             record->start_y=45056;
             break;
         case 3:
-            record->start_x=(int)((u32)(int)(s16)VisualTrajectoryRemainder(
-                                    (s16)NextVisualTrajectoryRandom(),241)<<8);
+            record->start_x=(int)((u32)(int)(s16)__modsi3(
+                                    (s16)NextRandom(),241)<<8);
             record->start_y=-4096;
             break;
         }

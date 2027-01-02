@@ -57,7 +57,7 @@ u32 func_080DD73C(void *underlying);
 void func_080D49FC(u8 first, u8 second, u16 third, s16 position_x,
                    s16 position_y);
 void *func_080D4B64(u8 first, const void *record, u16 value, u8 mode);
-u16 func_080035A8(u8 index);
+u16 GetBackgroundDisplayBit(u8 index);
 void *func_080D6098(s16 position_x, s16 position_y, s16 position_z,
                    u8 mode, u16 count, void *output, const void *record,
                    void *parent);
@@ -96,7 +96,7 @@ u32 func_080E8158(void *task, CallbackDescriptor *descriptor, SelectorPollState 
         state->resource = func_080D4B64(
             0, data_08397F3C[state->selector],
             data_08397F48[state->selector], 6);
-        *(u16 *)0x03000940 |= func_080035A8(2);
+        *(u16 *)0x03000940 |= GetBackgroundDisplayBit(2);
         state->coordinate_task = func_080D6098(
             state->position_x, state->position_y, 0, 1,
             data_08397F38[state->selector], state->unknown_14,
@@ -131,7 +131,7 @@ u32 func_080E8158(void *task, CallbackDescriptor *descriptor, SelectorPollState 
         if (state->resource != 0)
             all_finished = 0;
         if (had_resource && state->resource == 0)
-            *(u16 *)0x03000940 &= ~func_080035A8(2);
+            *(u16 *)0x03000940 &= ~GetBackgroundDisplayBit(2);
         state->coordinate_task = func_080D6134(state->coordinate_task);
         if (state->coordinate_task != 0)
             all_finished = 0;

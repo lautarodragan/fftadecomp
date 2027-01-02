@@ -36,7 +36,7 @@ typedef struct {
     s32 magnitude;
 } Motion;
 
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 extern void func_080BB370(Motion *motion);
 
 /* Target: 0x080BB4F8..0x080BB5C2 (202 bytes). */
@@ -46,8 +46,8 @@ u32 func_080BB4F8(Position *source, Position **destination, Motion *motion,
     s32 start_x, start_z, end_x, end_z;
     s32 distance_x, distance_z;
 
-    func_08002804();
-    motion->velocity = -((s16)func_08002804() % 6 + 5);
+    NextRandom();
+    motion->velocity = -((s16)NextRandom() % 6 + 5);
     motion->scale = 1024;
     motion->step = 1;
     start_x = source->x << 8;

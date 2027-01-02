@@ -11,8 +11,8 @@ typedef char ResourceBufferOffset[((u32)&((struct ItemListContext *)0)->resource
 extern struct ActiveSelection *gActiveSelection;
 extern const u8 gItemListResource[];
 extern const u8 gSmallListLayouts[];
-extern void *AllocateContextBuffer(u32 size) __asm__("AllocateCurrentTaskBytes_08005B28");
-extern void LoadResourceRange(const void *source, void *destination, u16 first, u16 count) __asm__("DecodeA7IndexedGraphics");
+extern void *AllocateTaskMemory(u32 size);
+extern void DecodeDictionaryEntries(const void *source, void *destination, u16 first, u16 count);
 extern struct InventoryRecord *GetInventoryPartition(u16 item_id, s32 *count);
 extern u8 IsItemIdInRange1To252(u16 item_id);
 extern u8 UnitItemCategoryAllowed(const void *unit, u16 item_id);
@@ -36,10 +36,10 @@ void BuildEligibleEquipmentChoices(struct ItemListContext *context)
     struct InventoryRecord *entry;
     u8 *resource_buffer;
 
-    resource_buffer = AllocateContextBuffer(192);
+    resource_buffer = AllocateTaskMemory(192);
     context->resource_buffer = resource_buffer;
     resource_buffer += 128;
-    LoadResourceRange(gItemListResource, resource_buffer, 32, 1);
+    DecodeDictionaryEntries(gItemListResource, resource_buffer, 32, 1);
     for (index = 0; index < 5; index++) {
         if (gActiveSelection->unit->equipment[index] == 0) {
             empty_slot = index;

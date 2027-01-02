@@ -2,10 +2,6 @@
 .thumb
 .global ConfigureEffectBackground
 .thumb_set ConfigureEffectBackground, 0x080d7221
-.global CpuFastSet
-.thumb_set CpuFastSet, 0x08141869
-.global CpuSet
-.thumb_set CpuSet, 0x0814186d
 .global CreateActorChild
 .thumb_set CreateActorChild, 0x080df7a1
 .global CreateOverlayTask
@@ -16,8 +12,6 @@
 .thumb_set CreateSequenceTask, 0x080d3e9d
 .global CreateTransition
 .thumb_set CreateTransition, 0x080de4b1
-.global GetDisplayShadowHighBitMask
-.thumb_set GetDisplayShadowHighBitMask, 0x080035a9
 .global PollActorChild
 .thumb_set PollActorChild, 0x080dba5d
 .global PollSequenceTask
@@ -34,8 +28,6 @@
 .thumb_set SetActorAction, 0x080de10d
 .global SetFollowupDelay
 .thumb_set SetFollowupDelay, 0x080df951
-.global data_03000940
-.set data_03000940, 0x03000940
 .global data_08149C44
 .set data_08149C44, 0x08149c44
 .global data_08149C54

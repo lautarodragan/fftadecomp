@@ -21,7 +21,7 @@ typedef struct {
 
 typedef void (*BufferCopier080C5F94)(void *, void *, u32);
 
-extern BufferCopier080C5F94 const data_0836D4BC[];
+extern BufferCopier080C5F94 const gCopyBytes[];
 
 typedef struct {
     u8 flags;
@@ -42,7 +42,7 @@ typedef struct {
     u8 flags;
 } Input080C5F94;
 
-extern System080C5F94 data_030028A0;
+extern System080C5F94 gLink;
 extern Input080C5F94 data_02015738;
 extern u32 data_02015830[];
 extern const char data_081499EC[];
@@ -51,10 +51,10 @@ extern const char data_081499FC[];
 extern const char data_08149A04[];
 extern const char data_08149A0C[];
 extern const char data_08149A14[];
-extern void func_08005028(void);
-extern s32 func_08003B1C(const char *first, const char *second);
-extern u32 func_08003D20(const void *source, void *destination, u16 length);
-extern u32 func_08003D9C(const void *send, void *send_destination,
+extern void ResetLinkPhrase(void);
+extern s32 ExchangeLinkPhrase(const char *first, const char *second);
+extern u32 SendLinkData(const void *source, void *destination, u16 length);
+extern u32 SwapLinkData(const void *send, void *send_destination,
                          u16 send_count, void *receive, void *receive_source,
                          u16 receive_count);
 extern void func_08022854(void *allocation);
@@ -79,14 +79,14 @@ u8 func_080C5F94(CommandQueue080C5F94 *queue)
         break;
     case 17:
         if (queue->buffer) {
-            data_0836D4BC[0](queue->context, queue->buffer, queue->width);
+            gCopyBytes[0](queue->context, queue->buffer, queue->width);
             func_08022854(queue->buffer);
             queue->buffer = 0;
         }
         queue->command = queue->commands[--queue->count];
         break;
     case 13:
-        if (data_030028A0.flags & 8) {
+        if (gLink.flags & 8) {
             data_02015830[0] = (u32)queue->buffer;
             data_02015830[1] = (u32)queue->context;
         } else {
@@ -96,7 +96,7 @@ u8 func_080C5F94(CommandQueue080C5F94 *queue)
         queue->command = queue->commands[--queue->count];
         break;
     case 15:
-        if (data_030028A0.flags & 8) {
+        if (gLink.flags & 8) {
             queue->send_destination = (void *)data_02015830[16];
             queue->receive = (void *)data_02015830[17];
         } else {
@@ -106,7 +106,7 @@ u8 func_080C5F94(CommandQueue080C5F94 *queue)
         queue->command = queue->commands[--queue->count];
         break;
     case 14:
-        if (func_08003D9C(data_02015830, data_02015830, 4,
+        if (SwapLinkData(data_02015830, data_02015830, 4,
                            data_02015830 + 16, data_02015830 + 16, 4))
             queue->command = 7;
         break;
@@ -119,13 +119,13 @@ u8 func_080C5F94(CommandQueue080C5F94 *queue)
         }
         if (n > 64)
             n = 64;
-        if (!(data_030028A0.flags & 8)) {
+        if (!(gLink.flags & 8)) {
             queue->index++;
             queue->commands[queue->count++] = queue->command;
             queue->command = 5;
             break;
         }
-        if (!func_08003D9C((u8 *)queue->context + offset,
+        if (!SwapLinkData((u8 *)queue->context + offset,
                            (u8 *)queue->send_destination + offset, n >> 1,
                            (u8 *)queue->receive + offset,
                            (u8 *)queue->buffer + offset, n >> 1))
@@ -136,7 +136,7 @@ u8 func_080C5F94(CommandQueue080C5F94 *queue)
         break;
     case 8:
         data_02015830[0] = (u32)queue->context;
-        if (func_08003D20(data_02015830, data_02015830, 2))
+        if (SendLinkData(data_02015830, data_02015830, 2))
             queue->command = 7;
         break;
     case 9:
@@ -147,11 +147,11 @@ u8 func_080C5F94(CommandQueue080C5F94 *queue)
         count = queue->width;
         if (count & 1)
             count++;
-        if (func_08003D20(queue->context, queue->send_destination, count >> 1))
+        if (SendLinkData(queue->context, queue->send_destination, count >> 1))
             queue->command = 7;
         break;
     case 7:
-        if (data_030028A0.status.packed == 0x101 && data_030028A0.mode == 3)
+        if (gLink.status.packed == 0x101 && gLink.mode == 3)
             queue->command = 11;
         break;
     case 19:
@@ -163,31 +163,31 @@ u8 func_080C5F94(CommandQueue080C5F94 *queue)
             queue->command = queue->commands[--queue->count];
         break;
     case 5:
-        if (data_030028A0.status.bytes.flags == 12)
+        if (gLink.status.bytes.flags == 12)
             queue->command = 7;
         break;
     case 6:
-        if (data_030028A0.status.bytes.flags == 5)
+        if (gLink.status.bytes.flags == 5)
             queue->command = 7;
         break;
     case 0:
-        func_08005028();
+        ResetLinkPhrase();
         queue->command = queue->commands[--queue->count];
         break;
     case 1:
-        if (func_08003B1C(data_081499EC, data_081499F4))
+        if (ExchangeLinkPhrase(data_081499EC, data_081499F4))
             queue->command = 2;
         break;
     case 4:
-        if (func_08003B1C(data_081499FC, data_08149A04))
+        if (ExchangeLinkPhrase(data_081499FC, data_08149A04))
             queue->command = 2;
         break;
     case 18:
-        if (func_08003B1C(data_08149A0C, data_08149A14))
+        if (ExchangeLinkPhrase(data_08149A0C, data_08149A14))
             queue->command = 2;
         break;
     case 2:
-        if (data_030028A0.status.packed == 0x101 && data_030028A0.mode == 3) {
+        if (gLink.status.packed == 0x101 && gLink.mode == 3) {
             queue->delay = 0;
             queue->command = 3;
         }

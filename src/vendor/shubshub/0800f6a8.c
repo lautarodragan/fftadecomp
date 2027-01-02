@@ -25,8 +25,8 @@ struct Span0800F6A8 {
 };
 
 extern u8 data_02009160;
-extern void func_080075CC(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
-extern void func_080076A0(LineState *state);
+extern void InitializeLine(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
+extern void StepLine(LineState *state);
 
 void func_0800F6A8(s16 center_x, s16 center_y, u16 radius_x, u16 radius_y,
                    struct Span0800F6A8 *spans, u8 clip)
@@ -40,7 +40,7 @@ void func_0800F6A8(s16 center_x, s16 center_y, u16 radius_x, u16 radius_y,
     if (clip == 0)
         center_y = radius_y;
 
-    func_080075CC(&line, radius_x, 0, 0, radius_y);
+    InitializeLine(&line, radius_x, 0, 0, radius_y);
     for (i = 0; i < radius_y; i++) {
         row = center_y - i;
         if (row >= 0 && (clip == 0 || row < 160)) {
@@ -54,6 +54,6 @@ void func_0800F6A8(s16 center_x, s16 center_y, u16 radius_x, u16 radius_y,
             spans[row].right = center_x + line.x + data_02009160;
         }
 
-        func_080076A0(&line);
+        StepLine(&line);
     }
 }

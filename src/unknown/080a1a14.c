@@ -47,7 +47,7 @@ extern void func_0809A68C(Object080A1A14 *object, u32 value);
 extern void func_0809836C(Object080A1A14 *object, u16 action, s8 direction,
                           u16 option);
 extern s32 func_08099C34(Object080A1A14 *object);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern void GetCamera(s16 *x, s16 *y);
 extern void WorldToMap(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y,
                           s16 *screen_z);
@@ -110,7 +110,7 @@ u32 func_080A1A14(State080A1A14 *state)
 
         if (func_08099C34(state->object) != 0)
             break;
-        func_08141520(0x80);
+        PlaySoundOnOwnPlayer(0x80);
         position = &state->position;
         GetCamera(&camera.x, &camera.y);
         WorldToMap(position->x, position->y, position->z,

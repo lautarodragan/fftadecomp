@@ -71,14 +71,14 @@ extern void *func_080D6098(s16 x, s16 y, u16 depth, u8 mode, u16 count,
 extern void func_080D73AC(const void *position, u8 bank, u8 layer, s16 x,
                           s16 y, u8 wrap);
 extern void *func_080DAB84(u8 first, u8 second, u8 third, void *parent);
-extern u16 func_080035D0(u8 index);
-extern u16 func_080035A8(u8 index);
+extern u16 GetFirstBlendTargetBit(u8 index);
+extern u16 GetBackgroundDisplayBit(u8 index);
 extern void *func_080D99C0(u8 channel, u32 first, u32 second, u16 value0,
                            u16 value1, u16 value2, u16 value3, u16 value4,
                            void *parent);
 extern Line080F29B4 *func_080D9A14(void *task);
 extern void func_080D9BA8(void *task, u8 enabled);
-extern void func_08003620(u8 value);
+extern void SetDisplayMode(u8 value);
 extern void func_080E0608(Interpolation080F29B4 *state, s16 start, s16 end,
                           s16 duration);
 extern void func_080E064C(Interpolation080F29B4 *state);
@@ -128,7 +128,7 @@ static inline void *open_lines(void *owner)
     for (i = 0; i < table->count; i++)
         lines[i + 56].unknown_0C = table->values[i];
     func_080D9BA8(task, 1);
-    func_08003620(1);
+    SetDisplayMode(1);
     return task;
 }
 
@@ -156,13 +156,13 @@ u32 func_080F29B4(void *owner, Event080F29B4 *event, State080F29B4 *s)
                                     data_0839A838, owner);
         func_080D73AC(data_088F58D4, 0, 2, 0, 0, 1);
         window = func_080DAB84(0, 0, 0, owner);
-        g_control_flags_03000940.winin_lo = 0x3F;
-        g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(2);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 255;
-        g_control_flags_03000940.display |= 0x2000;
+        gDisplayRegisters.winin_lo = 0x3F;
+        gDisplayRegisters.winout_lo = 0x3F & ~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 255;
+        gDisplayRegisters.display |= 0x2000;
         s->window = window;
         s->lines = open_lines(owner);
         func_080E0608(&s->width, 0, 40, 24);
@@ -192,9 +192,9 @@ u32 func_080F29B4(void *owner, Event080F29B4 *event, State080F29B4 *s)
             break;
         if ((s->lines = func_080D9B64(s->lines)))
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
-        func_08003620(0);
-        g_control_flags_03000940.display &= ~0x2000;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+        SetDisplayMode(0);
+        gDisplayRegisters.display &= ~0x2000;
         event->state = 2;
         break;
     }

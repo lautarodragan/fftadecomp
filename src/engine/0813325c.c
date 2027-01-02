@@ -11,7 +11,7 @@ typedef struct {
 } ActionState;
 
 extern u32 func_0812F0CC(const void *unit, u16 *output);
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 extern s32 func_080C7EA4(const void *unit, u32 field);
 extern void func_080CAF78(void *unit, u16 item, u8 slot);
 extern u8 func_080CB54C(void *unit, u8 enabled);
@@ -31,7 +31,7 @@ void func_0813325C(ActionState *state)
     count = func_0812F0CC(state->target, items);
     if (count == 0)
         return;
-    index = (s16)func_08002804() % count;
+    index = (s16)NextRandom() % count;
     for (slot = 0; slot < 5; slot++) {
         u16 item = func_080C7EA4(state->target, (u8)(slot + 0x1D));
 

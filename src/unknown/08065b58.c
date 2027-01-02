@@ -6,18 +6,18 @@ struct NativeDialogResource;
 extern void *choice_owner;
 extern struct MessageState gTextContext;
 extern const u8 choice_text_bank[];
-extern struct NativeDialogResource dialog_resource;
-extern u32 dialog_auxiliary;
-extern void *AllocateChoiceWork(u32);
-extern void FreeChoiceWork(void *);
+extern struct NativeDialogResource gBackground2;
+extern u32 gBackground3;
+extern void *AllocateTaskMemory(u32);
+extern void FreeTaskMemory(void *);
 extern void InitializeCaption(void *, const u8 *, struct NativeDialogResource *, u32, u16);
 /* First coordinate is the original full-word -1 carrier at this call site. */
 extern void ShowCaption(int, u32, u16, u8, u16, const void *);
 extern u32 UpdateCaption(void);
 extern void CloseCaption(void);
 extern void ClearChoiceViewport(u32, u32, u32, u32);
-extern void RequestFixedDefinition(u32);
-extern void RequestDefinitionRoute(int, int);
+extern void PlaySound(u32);
+extern void PlaySoundOn(int, int);
 
 u32 AdvanceMode11ChoiceDialog(void *, struct ChoiceEvent *, struct Mode11Work *) __asm__("RemainingCore48_00065B58");
 u32 AdvanceMode11ChoiceDialog(void *task, struct ChoiceEvent *event, struct Mode11Work *work)
@@ -25,7 +25,7 @@ u32 AdvanceMode11ChoiceDialog(void *task, struct ChoiceEvent *event, struct Mode
     switch (event->phase) {
     case 1:
         if (work->dialog) {
-            FreeChoiceWork(work->dialog);
+            FreeTaskMemory(work->dialog);
             work->dialog = 0;
         }
         break;
@@ -36,9 +36,9 @@ u32 AdvanceMode11ChoiceDialog(void *task, struct ChoiceEvent *event, struct Mode
         ClearChoiceViewport(0, 0, 30, 20);
         break;
     case 256:
-        work->dialog = AllocateChoiceWork(984);
-        InitializeCaption(work->dialog, choice_text_bank, &dialog_resource,
-                                (u32)&dialog_auxiliary, 448);
+        work->dialog = AllocateTaskMemory(984);
+        InitializeCaption(work->dialog, choice_text_bank, &gBackground2,
+                                (u32)&gBackground3, 448);
         if (work->message == 25 || work->message == 27 || work->message == 28)
             ShowCaption(-1, 10, work->message, 20, 0, 0);
         else
@@ -52,13 +52,13 @@ u32 AdvanceMode11ChoiceDialog(void *task, struct ChoiceEvent *event, struct Mode
                 event->phase = 259;
             } else {
                 if (work->message == 16 || work->message == 17 || work->message == 13 || work->message == 14)
-                    RequestDefinitionRoute(1, 8);
+                    PlaySoundOn(1, 8);
                 else if (work->message == 25)
-                    RequestFixedDefinition(112);
+                    PlaySound(112);
                 else if (work->message == 27)
-                    RequestFixedDefinition(100);
+                    PlaySound(100);
                 else if (work->message == 28)
-                    RequestDefinitionRoute(1, 107);
+                    PlaySoundOn(1, 107);
                 event->phase = 262;
             }
         }
@@ -73,7 +73,7 @@ u32 AdvanceMode11ChoiceDialog(void *task, struct ChoiceEvent *event, struct Mode
         }
         break;
     case 259:
-        FreeChoiceWork(work->dialog);
+        FreeTaskMemory(work->dialog);
         work->dialog = 0;
         ClearChoiceViewport(0, 0, 30, 10);
         work->value = 0xFFFE;

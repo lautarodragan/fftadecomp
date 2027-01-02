@@ -61,7 +61,7 @@ typedef struct {
 
 extern ItemListState g_state_02000000;
 extern const ItemMetadata g_table_0855AE4C[];
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
+extern void (*gClearBytes[])(void *, u32);
 extern u8 func_080C9540(u16 bitIndex);
 extern void func_080C9574(u16 bitIndex, u16 enabled);
 extern u8 func_080C95A8(u16 index);
@@ -161,6 +161,6 @@ void func_080D0F74(ActionEntry *entry)
         entry->unknown_29 = 0x78;
         entry->selection = func_08036330(g_table_08563A70[entry->resource].unknown_00);
     } else {
-        g_callbacks_0836D4B8[0](entry, sizeof(*entry));
+        gClearBytes[0](entry, sizeof(*entry));
     }
 }

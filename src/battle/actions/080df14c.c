@@ -35,7 +35,7 @@ extern const s8 data_08149B7B[];
 extern const u8 data_084FF654[];
 extern const u8 data_08395624[];
 
-extern void *CopyBytesForward(void *destination, const void *source, u32 bytes) __asm__("func_081443FC");
+extern void *memcpy(void *destination, const void *source, u32 bytes);
 extern void *ReadOptionalDefinitionObjectCell(void *) __asm__("func_080DD4C4");
 extern void ReadDefinitionRecordTileCoordinates(void *, s16 *, s16 *, s16 *) __asm__("func_080DBD78");
 extern void ProjectDefinitionRecordPosition(void *, u16 *, u16 *) __asm__("func_080DBDC8");
@@ -108,8 +108,8 @@ u32 StepTemporaryFacingMarkerEffect(void *task, Descriptor080DF14C *descriptor, 
             u16 sx, sy;
             s8 direction;
 
-            CopyBytesForward(dx, data_08149B77, 4);
-            CopyBytesForward(dy, data_08149B7B, 4);
+            memcpy(dx, data_08149B77, 4);
+            memcpy(dy, data_08149B7B, 4);
             if (payload->record_signal == 0)
                 break;
             ProjectDefinitionRecordPosition(payload->state, &sx, &sy);

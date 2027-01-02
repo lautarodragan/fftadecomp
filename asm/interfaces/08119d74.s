@@ -12,8 +12,6 @@
 .thumb_set CreateDefinitionEffectTask, 0x080e03f9
 .global CreateDefinitionObject
 .thumb_set CreateDefinitionObject, 0x080dab85
-.global CreateOppositePhaseChild
-.thumb_set CreateOppositePhaseChild, 0x08005b6d
 .global CreatePaletteSequence
 .thumb_set CreatePaletteSequence, 0x080d4705
 .global CreateResource
@@ -44,10 +42,6 @@
 .thumb_set QueryDefinitionTargetAvailability, 0x080d8859
 .global QueryDefinitionTargets
 .thumb_set QueryDefinitionTargets, 0x080d8925
-.global ReadDisplayMask
-.thumb_set ReadDisplayMask, 0x080035a9
-.global ReadLowDisplayMask
-.thumb_set ReadLowDisplayMask, 0x080035d1
 .global RunAuthoredTargetOffsetChild
 .thumb_set RunAuthoredTargetOffsetChild, 0x08119c89
 .global UpdateCoordinateResource
@@ -58,8 +52,6 @@
 .set gAuxiliary, 0x0894dd24
 .global gCoordinateResource
 .set gCoordinateResource, 0x088f65bc
-.global gDisplayShadow
-.set gDisplayShadow, 0x03000940
 .global gOffsetsA
 .set gOffsetsA, 0x0894e5b8
 .global gOffsetsB

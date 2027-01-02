@@ -72,7 +72,7 @@ typedef struct {
 
 typedef void (*BufferInitializer)(void *destination, u32 size);
 
-extern BufferInitializer g_callbacks_0836D4B8[];
+extern BufferInitializer gClearBytes[];
 extern const KindEntry g_table_085273D8[];
 extern const u32 g_table_085516D0[];
 
@@ -82,8 +82,8 @@ extern u8 func_080C8298(void *object);
 extern u8 func_080C8240(void *object);
 extern u8 func_080C8260(void *object);
 extern u8 func_080C9B8C(Unit *unit);
-extern s16 func_08002838(s32 range);
-extern u32 func_08002804(void);
+extern s16 RandomSpread(s32 range);
+extern u32 NextRandom(void);
 extern u8 func_080CA078(void);
 extern void func_080CA268(Unit *unit, UnitSource *source);
 extern void func_080C9F88(Unit *unit, UnitSource *source);
@@ -91,7 +91,7 @@ extern void func_080CA22C(Unit *unit);
 extern void func_080CA2E8(Unit *unit);
 extern void func_080CA0BC(Unit *unit, u8 index);
 extern void func_080C9E00(Unit *unit);
-extern u8 func_08009FBC(void);
+extern u8 IsStorySceneRunning_Maybe(void);
 extern s32 func_080C7EA4(const void *object, u32 selector);
 extern void func_080C9574(u16 index, u16 enabled);
 
@@ -100,7 +100,7 @@ extern void func_080C9574(u16 index, u16 enabled);
 #define VARIED(selector) \
     (func_080C92F0(unit, selector) + \
      (func_080C92F0(unit, selector) / 20 - \
-      func_08002838(func_080C92F0(unit, selector) / 20 * 2)))
+      RandomSpread(func_080C92F0(unit, selector) / 20 * 2)))
 
 /* Complete [0x080C9644, 0x080C9B8C): 1352 bytes, 573 instructions.
  */
@@ -112,7 +112,7 @@ void func_080C9644(Unit *unit, UnitSource *source, u8 level)
     u16 value;
     const KindEntry *entry;
 
-    g_callbacks_0836D4B8[0](unit, sizeof(Unit));
+    gClearBytes[0](unit, sizeof(Unit));
     unit->flags |= source->flags;
     if (source->kind >= 0x14 && source->kind <= 0x17)
         unit->flags |= 0x1000;
@@ -205,13 +205,13 @@ void func_080C9644(Unit *unit, UnitSource *source, u8 level)
                 count = source->level;
             } else {
                 count = func_080CA078() - 1
-                        + (s16)((s16)func_08002804() % 3);
+                        + (s16)((s16)NextRandom() % 3);
                 if (count <= 0)
                     count = 1;
             }
             if (source->level_spread) {
                 s32 spread = count
-                             + (s16)func_08002804() % (source->level_spread + 1);
+                             + (s16)NextRandom() % (source->level_spread + 1);
 
                 if (spread > 0)
                     count = (u8)spread;
@@ -245,7 +245,7 @@ void func_080C9644(Unit *unit, UnitSource *source, u8 level)
         unit->value = g_table_085516D0[source->unknown_2C];
         unit->unknown_106 = 1;
     }
-    if (!func_08009FBC() && !func_080C8240(unit) && !func_080C8260(unit)
+    if (!IsStorySceneRunning_Maybe() && !func_080C8240(unit) && !func_080C8260(unit)
         && !func_080C8298(unit)) {
         /* Narrowed to u8 before the range test: lsls #24 at 0x080C9B54,
          * then the u8 subtraction at 0x080C9B56-0x080C9B5C. */

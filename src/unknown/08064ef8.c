@@ -16,13 +16,13 @@ typedef struct {
 
 void *func_08022840(u32 byte_count);
 void func_08022854(u8 *object);
-void func_08005A24(void *manager);
-void func_08005B18(void *manager);
-void *func_08005C14(void *storage, u32 byte_count);
-void func_08005C34(void *manager);
+void UpdateTasks(void *manager);
+void DestroyFirstTask(void *manager);
+void *CreateTaskList(void *storage, u32 byte_count);
+void DestroyTaskList(void *manager);
 
 extern TaskContext *data_0200F454;
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
+extern void (*gClearBytes[])(void *, u32);
 
 void func_08064EF8(u32 unused, u8 *phase)
 {
@@ -31,9 +31,9 @@ void func_08064EF8(u32 unused, u8 *phase)
         TaskContext *context = func_08022840(0x3800);
 
         data_0200F454 = context;
-        g_callbacks_0836D4B8[0](context, sizeof(*context));
+        gClearBytes[0](context, sizeof(*context));
         data_0200F454->allocation = (u8 *)context;
-        data_0200F454->manager = func_08005C14(context + 1, 0x20FC);
+        data_0200F454->manager = CreateTaskList(context + 1, 0x20FC);
         *phase = 1;
         break;
     }
@@ -41,9 +41,9 @@ void func_08064EF8(u32 unused, u8 *phase)
         if (data_0200F454 != 0) {
             u8 *allocation = data_0200F454->allocation;
 
-            func_08005A24(data_0200F454->manager);
-            func_08005B18(data_0200F454->manager);
-            func_08005C34(data_0200F454->manager);
+            UpdateTasks(data_0200F454->manager);
+            DestroyFirstTask(data_0200F454->manager);
+            DestroyTaskList(data_0200F454->manager);
             func_08022854(allocation);
             data_0200F454 = 0;
             *phase = 2;

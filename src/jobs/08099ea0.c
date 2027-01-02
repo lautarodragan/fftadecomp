@@ -25,7 +25,7 @@ typedef struct {
 } Object08099EA0;
 
 extern void func_080CA2E8(Child08099EA0 *child);
-extern void func_08149230(void *graphics, s8 x, s8 y, u8 mode,
+extern void SetPathSearchLimits(void *graphics, s8 x, s8 y, u8 mode,
                           s8 first_offset, s8 second_offset);
 
 /* 0x08099EA0..0x08099F00: 96 bytes, 46 instructions. */
@@ -42,6 +42,6 @@ void func_08099EA0(Object08099EA0 *object)
         x = 34;
         y = -34;
     }
-    func_08149230(object->graphics, x, y, 0xFF,
+    SetPathSearchLimits(object->graphics, x, y, 0xFF,
                   object->child->first_offset, object->child->second_offset);
 }

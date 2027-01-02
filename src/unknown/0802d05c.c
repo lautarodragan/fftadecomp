@@ -10,7 +10,7 @@ struct PrimaryTaskGraphic {
     u8 unknown20[16];
     void *graphic;
 };
-extern void SubmitTaskGraphic(void *, int, int, u32, u32, u32, u32, u32,
+extern void DrawFrontSprite(void *, int, int, u32, u32, u32, u32, u32,
                               u32, u32, u32);
 
 /* Truncate the optional displacement before the outgoing signed-halfword conversion. */
@@ -26,6 +26,6 @@ void DrawPrimaryUnitTaskGraphic(struct PrimaryTaskGraphic *payload)
     }
     graphic = payload->graphic;
     if (graphic != 0)
-        SubmitTaskGraphic(graphic, (s16)position, payload->height, 0,
+        DrawFrontSprite(graphic, (s16)position, payload->height, 0,
                           0, 1, 1, 0, 576, 1, 0);
 }

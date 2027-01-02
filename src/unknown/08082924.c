@@ -55,8 +55,8 @@ extern void InitializeMenuListForWindow(void *object, const void *content, u16 f
 extern void func_08081960(List08082924 *list);
 extern u16 CountVisibleListRows(List08082924 *list);
 extern void func_080814B4(u32 slot, s16 row, List08082924 *list);
-extern s32 func_08142950(s32 first, s32 second);
-extern void func_0814186C(const void *source, void *destination, u32 count);
+extern s32 __modsi3(s32 first, s32 second);
+extern void CpuSet(const void *source, void *destination, u32 count);
 extern void InitializeListCursor(u8 *cursor, List08082924 *list, Callback08082924 callback, u8 flags);
 extern void InitializeScrollArrows(u8 *settings, List08082924 *list, Callback08082924 callback, u8 flags);
 extern void func_08081078(u32 index, void *geometry);
@@ -72,8 +72,8 @@ static inline void inlined_08085558(List08082924 *state, u16 index)
     u32 remaining = rows;
 
     while (remaining != 0) {
-        index = (u16)func_08142950(index, state->unknown_17 * 2);
-        func_0814186C(state->unknown_0C + width * index,
+        index = (u16)__modsi3(index, state->unknown_17 * 2);
+        CpuSet(state->unknown_0C + width * index,
                       destination, ((u32)(width * sizeof(u16)) >> 1) & 0x001FFFFF);
         destination += state->unknown_1E;
         remaining--;

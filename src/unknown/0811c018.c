@@ -20,7 +20,7 @@ struct SceneDisplayShadow {
     u8 unknown20[2];volatile u16 horizontal22;
     u8 unknown24[50];volatile u8 byte74;u8 unknown75[3];volatile u8 byte78;
 };
-extern struct SceneDisplayShadow gSceneDisplay;
+extern struct SceneDisplayShadow gDisplayRegisters;
 extern const u8 gSceneWindowOverlayA[],gSceneWindowOverlayB[];
 
 extern u32 SetSceneResource(const void*,u32,u32,u32,u32) asm("RetailCall_080D45D0");
@@ -35,7 +35,7 @@ extern void *CreateSceneCompanion(u32,u32,u32,const void*,void*) asm("RetailCall
 extern u32 AdvanceSceneInterpolation(struct SceneInterpolation*) asm("RetailCall_080E064C");
 extern void ApplySceneWindowPhase(void*,u8,u8*,u8*,u8*,u8) asm("RetailCall_0811BEC0");
 extern u32 SceneInterpolationDone(struct SceneInterpolation*) asm("RetailCall_080E0690");
-extern u32 SceneLayerMask(u32) asm("RetailCall_080035A8");
+extern u32 GetBackgroundDisplayBit(u32);
 extern u32 SetSceneStageParameter(u32) asm("RetailCall_080D3AC0");
 extern u32 PrepareSceneEffectEnd(void*) asm("RetailCall_080DADFC");
 extern void *PollSceneScript(void*) asm("RetailCall_080D3F08");
@@ -91,20 +91,20 @@ u32 AdvanceVariantWindowSceneSequence(void *owner,struct SceneContext *context,s
         work->countdown=60;
         if(work->variant==1) {
             {
-                u32 mask=SceneLayerMask(2);
-                u32 control=gSceneDisplay.control;
+                u32 mask=GetBackgroundDisplayBit(2);
+                u32 control=gDisplayRegisters.control;
                 control&=~mask;
-                gSceneDisplay.control=control;
+                gDisplayRegisters.control=control;
             }
             {
-                u32 mask=SceneLayerMask(3);
-                u32 control=gSceneDisplay.control;
+                u32 mask=GetBackgroundDisplayBit(3);
+                u32 control=gDisplayRegisters.control;
                 control&=~mask;
                 control&=0xDFFF;
-                gSceneDisplay.control=control;
+                gDisplayRegisters.control=control;
             }
-            gSceneDisplay.byte74=255;
-            gSceneDisplay.byte78=16;
+            gDisplayRegisters.byte74=255;
+            gDisplayRegisters.byte78=16;
             SetSceneStageParameter(0);
             context->state=261;
         } else context->state++;
@@ -114,11 +114,11 @@ u32 AdvanceVariantWindowSceneSequence(void *owner,struct SceneContext *context,s
         ApplySceneWindowPhase(work->effect,(u8)work->radius.value,&work->phase_a,&work->phase_b,&work->phase_countdown,work->skip_deformation);
         if(work->shake && work->countdown<=40) {
             if(work->countdown&2) {
-                gSceneDisplay.horizontal18+=2;
-                gSceneDisplay.horizontal22+=2;
+                gDisplayRegisters.horizontal18+=2;
+                gDisplayRegisters.horizontal22+=2;
             } else {
-                gSceneDisplay.horizontal18-=2;
-                gSceneDisplay.horizontal22-=2;
+                gDisplayRegisters.horizontal18-=2;
+                gDisplayRegisters.horizontal22-=2;
             }
         }
         work->countdown--;
@@ -133,19 +133,19 @@ u32 AdvanceVariantWindowSceneSequence(void *owner,struct SceneContext *context,s
         ApplySceneWindowPhase(work->effect,(u8)work->radius.value,&work->phase_a,&work->phase_b,&work->phase_countdown,work->skip_deformation);
         if(!(u8)SceneInterpolationDone(radius)) break;
         {
-            u32 mask=SceneLayerMask(2);
-            u32 control=gSceneDisplay.control;
+            u32 mask=GetBackgroundDisplayBit(2);
+            u32 control=gDisplayRegisters.control;
             control&=~mask;
-            gSceneDisplay.control=control;
+            gDisplayRegisters.control=control;
         }
         {
-            u32 mask=SceneLayerMask(3);
-            u32 control=gSceneDisplay.control;
+            u32 mask=GetBackgroundDisplayBit(3);
+            u32 control=gDisplayRegisters.control;
             control&=~mask;
             control&=0xDFFF;
-            gSceneDisplay.control=control;
+            gDisplayRegisters.control=control;
         }
-        gSceneDisplay.byte74=0;
+        gDisplayRegisters.byte74=0;
         context->state++;
         break;
     }

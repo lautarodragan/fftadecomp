@@ -71,7 +71,7 @@ typedef struct {
 } TaskEvent;
 
 extern NavigationControl *gBattleNavigationControl __asm__("data_0200F438");
-extern void *ReadTaskParentPointer(const void *object) __asm__("func_08005BF8");
+extern void *GetTaskParent(const void *object);
 extern void InitializeBattleMenuLayoutAndBuffers(NavigationState *state) __asm__("func_08027DA0");
 extern void InitializeBattleMenuWindow(NavigationState *state) __asm__("func_080282D4");
 extern u8 RestoreCachedSelectionAndRestart(NavigationState *state) __asm__("func_08028B20");
@@ -111,7 +111,7 @@ u32 StepBattleNavigationSelectionTask(void *task, TaskEvent *event, NavigationSt
     switch (event->state) {
     case BATTLE_MENU_INITIALIZE:
         state->task = task;
-        state->parent = ReadTaskParentPointer(task);
+        state->parent = GetTaskParent(task);
         state->index = event->argument;
         break;
     case BATTLE_MENU_IDLE:

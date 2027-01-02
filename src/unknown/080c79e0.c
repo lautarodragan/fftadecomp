@@ -4,7 +4,7 @@ struct TreeContainer { void *pool; void *list; struct TreeNode *root; };
 typedef char ParentAt8[(u32)&((struct TreeNode *)0)->parent == 8 ? 1 : -1];
 typedef char LeftAt12[(u32)&((struct TreeNode *)0)->left == 12 ? 1 : -1];
 typedef char RightAt16[(u32)&((struct TreeNode *)0)->right == 16 ? 1 : -1];
-extern void ReleaseTreeAllocation(void *pool, void *node);
+extern void FreeMemory(void *pool, void *node);
 
 /* The private allocator preserves the payload parent link after release.
  * Keep that parent read after the call, as in the original traversal. */
@@ -28,7 +28,7 @@ scan_node:
             node = right;
             goto scan_node;
         }
-        ReleaseTreeAllocation(pool, node);
+        FreeMemory(pool, node);
         if (node != root) {
             previous = node;
             node = node->parent;

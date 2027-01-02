@@ -64,8 +64,8 @@ extern void SetSpriteVisible(void *,u8);
 extern void SetSpriteFlicker(void *,u8);
 extern s32 ReadActorSignedDirection(void *);
 extern void ApplyDefinitionRecordCurrentValue(void *,u16);
-extern u32 BiosSquareRoot(u32);
-extern s32 BiosDivide(s32,s32);
+extern u32 Sqrt(u32);
+extern s32 Div(s32,s32);
 extern TaskNode *CreateDefinitionTransition(void *,const u16 *,const u16 *,u32,
     u32,void *,void *,void *,u16,TaskNode *);
 extern TaskNode *CreatePointTransition(void *,const u16 *,const u16 *,u32,
@@ -78,7 +78,7 @@ extern u32 FinishDefinitionTransition(TaskNode *);
 extern u32 PollDefinitionRecordHandles(void *);
 extern void SetDefinitionRecordFlag(void *,u8);
 extern TaskNode *CreateDefinitionStageTask(const void *,u8,u16,u16,TaskNode *);
-extern void *CopyBytes(void *,const void *,u32);
+extern void *memcpy(void *,const void *,u32);
 extern int ChooseBattleDisplacementDirection(s8,s8);
 extern void SetDefinitionActorByte31(void *,u32);
 extern TaskNode *CreateActorMotion(void *,void **,u16,u8,u8 *,const void *,
@@ -169,12 +169,12 @@ u32 AdvanceAbilityDefinitionEffect(TaskNode *task,
         squared_distance = (u32)((s16)delta_x * (s16)delta_x);
         squared_distance += (u32)((s16)delta_z * (s16)delta_z);
         squared_distance <<= 8;
-        horizontal_distance = (u16)BiosSquareRoot(squared_distance) >> 4;
+        horizontal_distance = (u16)Sqrt(squared_distance) >> 4;
         squared_distance = horizontal_distance * horizontal_distance;
         squared_distance += (u32)((s16)delta_y * (s16)delta_y);
         squared_distance <<= 8;
-        spatial_distance = (u16)BiosSquareRoot(squared_distance) >> 4;
-        duration = BiosDivide(spatial_distance,5);
+        spatial_distance = (u16)Sqrt(squared_distance) >> 4;
+        duration = Div(spatial_distance,5);
         payload->duration = duration;
         if ((u16)duration < gAbilityMotionDelays[2])
             payload->duration = gAbilityMotionDelays[2];
@@ -218,7 +218,7 @@ u32 AdvanceAbilityDefinitionEffect(TaskNode *task,
         u32 direction;
         s32 direction_x;
         s32 direction_z;
-        CopyBytes(direction_map,gAbilityDirectionMap,4);
+        memcpy(direction_map,gAbilityDirectionMap,4);
         pending = PollAndReleaseDefinitionTransition(payload->point_motion);
         payload->point_motion = pending;
         if (pending != 0)

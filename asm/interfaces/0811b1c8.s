@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_08000B68
-.thumb_set RetailCall_08000B68, 0x08000b69
 .global FillMapRectangle
 .thumb_set FillMapRectangle, 0x0801b73d
 .global RetailCall_080D35D8
@@ -18,9 +16,5 @@
 .thumb_set RetailCall_080D4774, 0x080d4775
 .global RetailCall_080DFD8C
 .thumb_set RetailCall_080DFD8C, 0x080dfd8d
-.global RetailCall_0814186C
-.thumb_set RetailCall_0814186C, 0x0814186d
 .global gCompletionRecords
 .set gCompletionRecords, 0x083a69f0
-.global gScenePalette
-.set gScenePalette, 0x03003860

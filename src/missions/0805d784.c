@@ -8,7 +8,7 @@ u8 UpdateEligibleDefinitionSelection(void)
         u8 previous_count;
         const struct ContentRule **output;
         ResetDefinitionWindow(0, 0, 0, 0);
-        ConfigureDefinitionWindow(gDefinitionDisplay, 0, 0, 20, 17, phase);
+        ConfigureDefinitionWindow(gBackground2, 0, 0, 20, 17, phase);
         previous_count = gDefinitionChoiceContext->rule_count;
         output = gDefinitionChoiceContext->rules;
         gDefinitionChoiceContext->rule_count = CollectEligibleContentRules(output, 64,
@@ -33,7 +33,7 @@ u8 UpdateEligibleDefinitionSelection(void)
                 struct DefinitionChoiceContext *context = gDefinitionChoiceContext;
                 context->selected_rule = selected = context->rules[selected_index];
                 StartDialog(context, 8, (u16)(selected->definition_code - 1),
-                    gDefinitionDisplay, gDefinitionSecondaryDisplay, 2, phase, 24, 16, 448);
+                    gBackground2, gBackground3, 2, phase, 24, 16, 448);
                 gDefinitionChoiceContext->phase = 2;
                 break;
             }

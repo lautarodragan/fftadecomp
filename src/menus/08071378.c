@@ -60,7 +60,7 @@ extern void func_0804C524(Entry *base, u16 index, u32 selector,
                          u8 a4, u8 a5, u32 a6, u8 a7, u32 a8,
                          u8 *row, u16 a10, s8 a11);
 extern void func_0804C7A0(Entry *entries, u16 index);
-extern void func_08001CF0(const void *source, s32 first, s32 second,
+extern void DrawFrontSprite(const void *source, s32 first, s32 second,
                          u8 mode, u8 first_flag, u8 second_flag,
                          u8 third_flag, u8 fourth_flag, u32 value,
                          u8 count, u32 extra);
@@ -121,11 +121,11 @@ void func_08071378(void)
                     {
                         u16 active = unit->flags & 4;
                         if (active)
-                            func_08001CF0(data_08393ECA,
+                            DrawFrontSprite(data_08393ECA,
                                 data_03002818->records[i].x, y - 12,
                                 0, 0, 0, 0, 0, 0, 10, 0);
                         else if (unit->flags & 0x18)
-                            func_08001CF0(data_08393ED2,
+                            DrawFrontSprite(data_08393ED2,
                                 data_03002818->records[i].x, y - 12,
                                 0, 0, 0, 0, 0, 0, 10, 0);
                     }

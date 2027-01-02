@@ -8,5 +8,3 @@
 .thumb_set FreeCurrentGamePool, 0x0800a669
 .global RequestFixedPositionTransition
 .thumb_set RequestFixedPositionTransition, 0x080d8b29
-.global SignedDivide
-.thumb_set SignedDivide, 0x08141871

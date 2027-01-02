@@ -16,13 +16,13 @@ extern const u8 gPackedRecordData[];
 extern const u32 gRecordBank[];
 extern const u8 gRecordMetadata[];
 extern u8 gCurrentRecordBytes[32];
-extern ClearRoutine const gClearRoutine;
-extern CopyRoutine const gCopyRoutine;
+extern ClearRoutine const gClearBytes;
+extern CopyRoutine const gCopyBytes;
 extern void *AllocateWorkspace(u32 size);
 extern void CallClear(void *,u32,ClearRoutine);
 extern void CallCopy(void *,const void *,u32,CopyRoutine);
-extern void DecodeRecordData(void *,const void *);
-extern void QueueRecordTransfer(void *,u32,u32,u16);
+extern void DecompressLz(void *,const void *);
+extern void QueueDmaCopy16(void *,u32,u32,u16);
 extern const void *GetRecordByteSource(u8 index);
 
 struct BattleRecordWorkspace *CreateBattleRecordWorkspace(void)
@@ -33,10 +33,10 @@ struct BattleRecordWorkspace *CreateBattleRecordWorkspace(void)
     const void *byte_source;
     const u8 *record_bank;
     const void *record_metadata;
-    CallClear(workspace,172,gClearRoutine);
+    CallClear(workspace,172,gClearBytes);
     workspace->owned_allocation = AllocateWorkspace(1984);
-    DecodeRecordData(workspace->owned_allocation,gPackedRecordData);
-    QueueRecordTransfer(workspace->transfer_request,
+    DecompressLz(workspace->owned_allocation,gPackedRecordData);
+    QueueDmaCopy16(workspace->transfer_request,
                         (u32)workspace->owned_allocation,0x06013c00,992);
     record_bank = (const u8 *)gRecordBank;
     record_metadata = gRecordMetadata;
@@ -45,7 +45,7 @@ struct BattleRecordWorkspace *CreateBattleRecordWorkspace(void)
     workspace->bank_entry = (const u8 *)gRecordBank + gRecordBank[0];
     workspace->transfer_value = 480;
     workspace->initial_option = 6;
-    copy_cell = &gCopyRoutine;
+    copy_cell = &gCopyBytes;
     byte_destination = gCurrentRecordBytes;
     byte_source = GetRecordByteSource(13);
     CallCopy(byte_destination,byte_source,32,*copy_cell);

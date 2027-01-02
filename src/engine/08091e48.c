@@ -48,18 +48,18 @@ typedef struct {
     u8 unknown_02[2];
 } BlendStep;
 
-extern InputState g_state_0200F390;
+extern InputState gTitleResult;
 extern const BlendStep data_0839430C[];
 
 /* The definition (src/080A946C.c) forwards r0 to func_080A8DB8 unnamed;
  * the state is loaded for it at 0x08091E68. */
 extern void func_080A946C(AnimationState *state);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
+extern void DrawSprite(const void *source, s32 x, s32 y, u8 variant,
                           u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
                           u32 value, u8 mode, const void *transform);
 extern void func_08022854(u8 *object);
-extern void func_08141748(u16 interval);
-extern void func_08141520(u16 value);
+extern void FadeOutMusic(u16 interval);
+extern void PlaySoundOnOwnPlayer(u16 value);
 extern void func_080D376C(void);
 extern void func_080D3A50(u8 disabled);
 extern u8 func_080D37F8(void);
@@ -86,7 +86,7 @@ static inline void draw_animation(AnimationState *state, s32 x, s32 y,
                                   u32 variant)
 {
     if (state->current)
-        func_08001F34(state->current, x + state->x, y + state->y, variant,
+        DrawSprite(state->current, x + state->x, y + state->y, variant,
                       0, 0, 0, 0, state->number, 0,
                       (const void *)(u32)state->unknown_1c);
 }
@@ -103,13 +103,13 @@ u8 func_08091E48(Object08091E48 *object)
     switch (object->phase) {
     case 0:
         func_08022854(object->allocation);
-        func_08141748(4);
+        FadeOutMusic(4);
         object->timer = 100;
         object->phase = 1;
         break;
     case 1:
         if (--object->timer == 0) {
-            func_08141520(7);
+            PlaySoundOnOwnPlayer(7);
             object->allocation = 0;
             object->visible = 1;
             object->phase = 2;
@@ -142,22 +142,22 @@ u8 func_08091E48(Object08091E48 *object)
             object->phase = 7;
         break;
     case 7:
-        if (g_state_0200F390.filtered_pressed & 0x30F)
+        if (gTitleResult.filtered_pressed & 0x30F)
             object->phase = 8;
         break;
     case 8:
         object->variant = 1;
-        g_control_flags_03000940.bldcnt_lo = 0x40;
-        g_control_flags_03000940.bldcnt_hi = 0x3F;
-        g_control_flags_03000940.bldalpha_lo = 0x10;
-        g_control_flags_03000940.bldalpha_hi = 0;
+        gDisplayRegisters.bldcnt_lo = 0x40;
+        gDisplayRegisters.bldcnt_hi = 0x3F;
+        gDisplayRegisters.bldalpha_lo = 0x10;
+        gDisplayRegisters.bldalpha_hi = 0;
         object->step = 0;
         object->timer = 0;
         object->phase = 9;
         break;
     case 9:
-        g_control_flags_03000940.bldalpha_lo = data_0839430C[object->step].eva;
-        g_control_flags_03000940.bldalpha_hi = data_0839430C[object->step].evb;
+        gDisplayRegisters.bldalpha_lo = data_0839430C[object->step].eva;
+        gDisplayRegisters.bldalpha_hi = data_0839430C[object->step].evb;
         if (++object->timer > 3) {
             object->timer = 0;
             object->step++;

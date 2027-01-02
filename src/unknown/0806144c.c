@@ -14,7 +14,7 @@ typedef struct {
     u16 *tilemap;
 } DisplayState;
 
-extern DisplayState data_030008B0;
+extern DisplayState gBackground2;
 extern void ClearTilemapRectangle(u16 *destination, u8 width, u8 height,
                            u16 value, u16 stride);
 
@@ -23,10 +23,10 @@ void func_0806144C(u8 enabled)
     u16 *destination;
 
     if (enabled) {
-        destination = data_030008B0.tilemap + 0x58;
+        destination = gBackground2.tilemap + 0x58;
         ClearTilemapRectangle(destination, 3, 2, 0, 32);
     } else {
-        destination = data_030008B0.tilemap + 0x153;
+        destination = gBackground2.tilemap + 0x153;
         ClearTilemapRectangle(destination, 5, 2, 0, 32);
     }
 }

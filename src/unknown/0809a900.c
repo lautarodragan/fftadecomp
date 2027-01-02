@@ -4,10 +4,10 @@ struct BattleChoiceView {
     u8 prefix[150];
     u8 choice;
 };
-extern struct BattleChoiceView gBattleChoiceView;
+extern struct BattleChoiceView gTitleResult;
 
 /* The caller passes a value, but the original entry consumes no arguments. */
 u32 ReadBattleContinuationChoice(void)
 {
-    return gBattleChoiceView.choice;
+    return gTitleResult.choice;
 }

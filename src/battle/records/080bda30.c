@@ -6,7 +6,7 @@ typedef struct {
     u8 unknown_02[2];
 } BattleTileBiasRecord;
 
-extern void *CopyBytesForward(void *destination, const void *source, u32 size) __asm__("func_081443FC");
+extern void *memcpy(void *destination, const void *source, u32 size);
 
 /* Complete target: [0x080BDA30, 0x080BDAFA), 202 bytes.
  */
@@ -44,9 +44,9 @@ void SortBattleTilesByAbsoluteAxisDifference(BattleTileBiasRecord *records, s32 
             if (score < nscore) {
                 BattleTileBiasRecord temp;
 
-                CopyBytesForward(&temp, &records[i], sizeof(temp));
-                CopyBytesForward(&records[i], &records[j], sizeof(temp));
-                CopyBytesForward(&records[j], &temp, sizeof(temp));
+                memcpy(&temp, &records[i], sizeof(temp));
+                memcpy(&records[i], &records[j], sizeof(temp));
+                memcpy(&records[j], &temp, sizeof(temp));
                 score = nscore;
             }
         }

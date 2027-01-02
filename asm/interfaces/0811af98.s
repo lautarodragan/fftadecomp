@@ -1,9 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_080035A8
-.thumb_set RetailCall_080035A8, 0x080035a9
-.global RetailCall_080035D0
-.thumb_set RetailCall_080035D0, 0x080035d1
 .global RetailCall_080D35D8
 .thumb_set RetailCall_080D35D8, 0x080d35d9
 .global RetailCall_080D3E9C
@@ -28,10 +24,6 @@
 .thumb_set RetailCall_080D7ABC, 0x080d7abd
 .global RetailCall_080DFD8C
 .thumb_set RetailCall_080DFD8C, 0x080dfd8d
-.global gSequenceDisplay
-.set gSequenceDisplay, 0x03000940
-.global gSequencePalette
-.set gSequencePalette, 0x03003860
 .global gVariantCoordinates
 .set gVariantCoordinates, 0x083a69a4
 .global gVariantObjectCodes
@@ -58,5 +50,3 @@
 .set data_08507828, 0x08507828
 .global data_0894C744
 .set data_0894C744, 0x0894c744
-.global func_080035D0
-.thumb_set func_080035D0, 0x080035d1

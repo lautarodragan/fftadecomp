@@ -60,8 +60,8 @@ u32 AdvanceTargetSpawnMotionSequence(TaskNode *parent, EventRecord *event,
         void *actor;
         u32 mask;
         u32 target_count;
-        CopySequenceBytes(horizontal_offsets, HorizontalOffsets, 4);
-        CopySequenceBytes(vertical_offsets, VerticalOffsets, 4);
+        memcpy(horizontal_offsets, HorizontalOffsets, 4);
+        memcpy(vertical_offsets, VerticalOffsets, 4);
         if (work->ready == 0)
             break;
         remaining = work->ordinal;
@@ -79,11 +79,11 @@ u32 AdvanceTargetSpawnMotionSequence(TaskNode *parent, EventRecord *event,
         SetSequenceActorMode(actor, 1);
         if (work->direction > 1)
             SetSequenceActorMirror(work->actor, 1);
-        mask = SequenceMask(2);
+        mask = GetBackgroundDisplayBit(2);
         {
             u32 merged_shadow =
-                SequenceDisplayShadow | mask;
-            SequenceDisplayShadow = merged_shadow;
+                gDisplayRegisters | mask;
+            gDisplayRegisters = merged_shadow;
         }
         work->resource = CreateSequenceResource(SequenceResourceData, parent);
         work->sequence_child = CreateSecondarySequence(SecondarySequenceData,
@@ -133,7 +133,7 @@ u32 AdvanceTargetSpawnMotionSequence(TaskNode *parent, EventRecord *event,
          * two polled slots alone do not establish a maximum write index. */
         /* The constructor invokes the child immediately. Reload the ordinal
          * and form the destination only after that callback has returned. */
-        child = CreateOppositePhaseTask(SpawnTargetChild, 36, child_payload, parent);
+        child = CreateTask(SpawnTargetChild, 36, child_payload, parent);
         child_slot_address = (u32)children + 4u * work->ordinal;
         *(TaskNode **)child_slot_address = child;
         work->delay = 30;
@@ -152,8 +152,8 @@ u32 AdvanceTargetSpawnMotionSequence(TaskNode *parent, EventRecord *event,
             void *remaining = PollSequenceResource(work->resource);
             work->resource = remaining;
             if (remaining == 0) {
-                u32 mask = SequenceMask(2);
-                SequenceDisplayShadow &= ~mask;
+                u32 mask = GetBackgroundDisplayBit(2);
+                gDisplayRegisters &= ~mask;
                 ReleaseSequenceActor(work->actor, 0);
                 work->actor = remaining;
                 event->state = 2;

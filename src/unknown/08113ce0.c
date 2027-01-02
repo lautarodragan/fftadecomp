@@ -1,5 +1,5 @@
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 struct Event { u16 phase, unknown2; void *actor; void *out_y; u8 unknown12[8]; u16 x, y; u32 unknown24; };
 struct Work {
     s16 x, y; u16 delay; u8 variant, unknown7;
@@ -17,7 +17,7 @@ extern u32 Child113220(void *, struct Event *, struct Work *) __asm__("RetailChi
 extern u32 Child11360C(void *, struct Event *, struct Work *) __asm__("RetailChild11360C");
 extern u32 Child113918(void *, struct Event *, struct Work *) __asm__("RetailChild113918");
 extern u32 Child113C68(void *, struct Event *, struct Work *) __asm__("RetailChild113C68");
-extern void *Spawn(Callback, u32, struct Event *, void *) __asm__("RetailCall_08005b6c");
+extern void *CreateTask(Callback, u32, struct Event *, void *);
 extern void *PollFade(void *) __asm__("RetailCall_080dfed8");
 extern void *PollSetup(void *) __asm__("RetailCall_080e05dc");
 extern void *PollChild(void *) __asm__("RetailCall_080e051c");
@@ -28,11 +28,11 @@ extern void GetCamera(s16 *, s16 *);
 extern void SetupPhaseOne(void) __asm__("RetailCall_080d38b4");
 extern void *Allocate(u32) __asm__("RetailCall_0800a654");
 extern void Free(void *) __asm__("RetailCall_0800a668");
-extern void CopyHalfwords(const void *, void *, u32) __asm__("RetailCall_0814186c");
+extern void CpuSet(const void *, void *, u32);
 extern const void *PaletteAddress(void) __asm__("RetailCall_080d3904");
 extern void ShowMapLayers(void);
 extern void GetMapBackgrounds(u8 *, u8 *);
-extern u16 DisplayMask(u32) __asm__("RetailCall_080035a8");
+extern u16 GetBackgroundDisplayBit(u32);
 extern void SetCamera(s32, s32);
 extern void RequestMapRedraw(void);
 extern void FinishActor(void *) __asm__("RetailCall_08115acc");
@@ -46,8 +46,8 @@ static inline void EnableDisplayLayers(void)
     u8 first, second;
 
     GetMapBackgrounds(&first, &second);
-    SHADOW.display |= DisplayMask(first);
-    SHADOW.display |= DisplayMask(second);
+    SHADOW.display |= GetBackgroundDisplayBit(first);
+    SHADOW.display |= GetBackgroundDisplayBit(second);
 }
 
 u32 OriginalAuthoredSequence_00113CE0(void *task, struct Event *event, struct Work *work)
@@ -91,7 +91,7 @@ u32 OriginalAuthoredSequence_00113CE0(void *task, struct Event *event, struct Wo
             break;
         event_a.actor = &work->selected_x;
         event_a.out_y = &work->selected_y;
-        work->child_a = Spawn(Child112AEC, 28, &event_a, task);
+        work->child_a = CreateTask(Child112AEC, 28, &event_a, task);
         ++event->phase;
         break;
     case 258:
@@ -99,11 +99,11 @@ u32 OriginalAuthoredSequence_00113CE0(void *task, struct Event *event, struct Wo
         if (work->child_a)
             break;
         work->palette_backup = Allocate(192);
-        CopyHalfwords(PaletteShadow, work->palette_backup, 95);
-        CopyHalfwords(PaletteAddress(), PaletteShadow, 95);
+        CpuSet(PaletteShadow, work->palette_backup, 95);
+        CpuSet(PaletteAddress(), PaletteShadow, 95);
         event_b.x = work->selected_x;
         event_b.y = work->selected_y;
-        work->child_b = Spawn(Child112E88, 28, &event_b, task);
+        work->child_b = CreateTask(Child112E88, 28, &event_b, task);
         ++event->phase;
         break;
     case 259:
@@ -111,14 +111,14 @@ u32 OriginalAuthoredSequence_00113CE0(void *task, struct Event *event, struct Wo
         if (work->child_b)
             break;
         event_c.actor = &work->effect;
-        work->child_c = Spawn(Child112F80, 28, &event_c, task);
+        work->child_c = CreateTask(Child112F80, 28, &event_c, task);
         ++event->phase;
         break;
     case 260:
         work->child_c = PollChild(work->child_c);
         if (work->child_c)
             break;
-        work->child_d = Spawn(Child113220, 680, &event_d, task);
+        work->child_d = CreateTask(Child113220, 680, &event_d, task);
         ++event->phase;
         break;
     case 261:
@@ -126,7 +126,7 @@ u32 OriginalAuthoredSequence_00113CE0(void *task, struct Event *event, struct Wo
         if (work->child_d)
             break;
         event_e.actor = &work->effect;
-        work->child_e = Spawn(Child11360C, 44, &event_e, task);
+        work->child_e = CreateTask(Child11360C, 44, &event_e, task);
         ++event->phase;
         break;
     case 262:
@@ -134,14 +134,14 @@ u32 OriginalAuthoredSequence_00113CE0(void *task, struct Event *event, struct Wo
         if (work->child_e)
             break;
         event_f.actor = &work->effect;
-        work->child_f = Spawn(Child113918, 96, &event_f, task);
+        work->child_f = CreateTask(Child113918, 96, &event_f, task);
         ++event->phase;
         break;
     case 263:
         work->child_f = PollChild(work->child_f);
         if (work->child_f)
             break;
-        work->child_g = Spawn(Child113C68, 16, &event_g, task);
+        work->child_g = CreateTask(Child113C68, 16, &event_g, task);
         work->delay = 30;
         ++event->phase;
         break;
@@ -152,7 +152,7 @@ u32 OriginalAuthoredSequence_00113CE0(void *task, struct Event *event, struct Wo
         EnableDisplayLayers();
         SetCamera(work->x, work->y);
         RequestMapRedraw();
-        CopyHalfwords(work->palette_backup, PaletteShadow, 95);
+        CpuSet(work->palette_backup, PaletteShadow, 95);
         Free(work->palette_backup);
         FinishActor(work->actor);
         StartBackdrop();

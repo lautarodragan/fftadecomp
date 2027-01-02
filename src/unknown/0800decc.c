@@ -12,7 +12,7 @@ typedef struct {
     u16 y;
 } Point0800DECC;
 
-extern s32 func_08141874(s32 numerator, s32 denominator);
+extern s32 Mod(s32 numerator, s32 denominator);
 
 /* 0x0800DECC - 228 bytes. */
 u32 func_0800DECC(const Point0800DECC *points, u16 count, u16 *minimum_index)
@@ -48,13 +48,13 @@ u32 func_0800DECC(const Point0800DECC *points, u16 count, u16 *minimum_index)
     *minimum_index = minimum;
     ax = points[minimum].x;
     ay = points[minimum].y;
-    next = func_08141874((u16)(minimum + 1), count);
+    next = Mod((u16)(minimum + 1), count);
     bx = points[next].x;
     by = points[next].y;
     opposite = maximum;
     if (opposite == next)
         opposite++;
-    third = func_08141874(opposite, count);
+    third = Mod(opposite, count);
     c = (const Point0800DECC *)(third * sizeof(*points) + (u32)points);
     abx = (s16)bx - (s16)ax;
     aby = (s16)by - (s16)ay;

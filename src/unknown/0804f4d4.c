@@ -9,7 +9,7 @@
 
 /* 0x0804F4D4..0x0804F5BC: 232 bytes, 105 instructions. */
 typedef void (*BufferInitializer)(void *, u32);
-extern BufferInitializer g_callbacks_0836D4B8[];
+extern BufferInitializer gClearBytes[];
 extern const u8 *data_085668B0[];
 extern u16 MeasureTextWidth(const u8 *text);
 extern u16 WriteTextSpace(u8 *destination, s8 width);
@@ -21,7 +21,7 @@ u8 func_0804F4D4(u8 *buffer)
     u16 width;
     u8 alignment;
 
-    g_callbacks_0836D4B8[0](buffer, 128);
+    gClearBytes[0](buffer, 128);
     *cursor++ = 0x40;
     *cursor++ = 0x25;
     *cursor++ = 0x1f;

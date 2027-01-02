@@ -12,12 +12,12 @@ typedef struct {
     u16 *tilemap;
 } DisplayState08061390;
 
-extern DisplayState08061390 data_030008B0;
+extern DisplayState08061390 gBackground2;
 
 /* Complete [0x08061390, 0x080613D0): 64 bytes, 26 instructions. */
 void func_08061390(void)
 {
-    u16 *destination = data_030008B0.tilemap + 0x3A;
+    u16 *destination = gBackground2.tilemap + 0x3A;
 
     destination[0] = 0xD063;
     destination[1] = 0xD064;

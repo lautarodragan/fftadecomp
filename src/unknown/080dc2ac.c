@@ -31,7 +31,7 @@ struct Descriptor080DC2AC {
 };
 
 extern s32 func_080DB540(struct Task *, struct Descriptor080DC2AC *, void *);
-extern struct Task *func_08005B6C(
+extern struct Task *CreateTask(
     s32 (*)(struct Task *, struct Descriptor080DC2AC *, void *),
     u16, struct Descriptor080DC2AC *, struct Task *);
 
@@ -51,5 +51,5 @@ struct Task *func_080DC2AC(void *object, u32 first, u32 second,
     descriptor.first = a;
     descriptor.second = b;
     descriptor.payload = &payload;
-    return func_08005B6C(func_080DB540, 0x2C, &descriptor, parent);
+    return CreateTask(func_080DB540, 0x2C, &descriptor, parent);
 }

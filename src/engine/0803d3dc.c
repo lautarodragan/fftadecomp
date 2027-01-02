@@ -49,7 +49,7 @@ extern TileWindow *func_0808A268(u32 index, u8 mode, u16 *first_resource,
     u16 *first_output, u16 *second_output, u8 x, u8 y, u8 width, u8 height,
     u8 source_x, u8 source_y, u8 source_width, u8 source_height,
     u8 stride, u8 rows);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void DrawWindowBorder(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
 extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
@@ -92,7 +92,7 @@ void func_0803D3DC(s32 count)
     data_030009E0[4].field_4A = 12;
     data_030009E0[4].field_4B = 12 - inset;
     zero = 0;
-    func_0814186C(&zero, data_06009960, 0x01001500);
+    CpuSet(&zero, data_06009960, 0x01001500);
     DrawWindowBorder(data_030009E0[4].second_plane,
         data_030009E0[4].width, data_030009E0[4].height,
         0xC0, data_030009E0[4].width, 5, 12);

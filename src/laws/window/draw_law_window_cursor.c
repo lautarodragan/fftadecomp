@@ -4,7 +4,7 @@ typedef signed short s16;
 extern u8 *gLawWindow;
 extern u8 IndicatorAsset[];
 extern void DrawCursorSprite(void *);
-extern void Call_08001CF0(const void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
+extern void DrawFrontSprite(const void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
 
 void DrawLawWindowCursor(u32 advance)
 {
@@ -35,6 +35,6 @@ void DrawLawWindowCursor(u32 advance)
    u8 *flag_field;
    flag_field=indicator_context+flag_offset;
    if(*flag_field)
-     Call_08001CF0(IndicatorAsset,(*(u16 *)indicator_context+1)*8,*(u16 *)(indicator_context+2)*8-4,0,0,0,0,0,0,0,0);
+     DrawFrontSprite(IndicatorAsset,(*(u16 *)indicator_context+1)*8,*(u16 *)(indicator_context+2)*8-4,0,0,0,0,0,0,0,0);
  }
 }

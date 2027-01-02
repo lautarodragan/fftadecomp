@@ -1,11 +1,11 @@
 #include "ffta/unsigned_types.h"
 extern u8 *gPanelOwner asm("PanelOwner");
-extern u32 IsReady(u32) asm("RetailCall_080099a4");
+extern u32 IsVBlankJobDone(u32);
 extern void InitializePanel(void *) asm("RetailCall_0806025c");
 extern void *StartChild(void *,u32) asm("RetailCall_0805f670");
 u32 InitializeReadyPanel(u8 *object) asm("CoreRegion30_00060404");
 u32 InitializeReadyPanel(u8 *object) {
- if((u8)IsReady(object[7])) {
+ if((u8)IsVBlankJobDone(object[7])) {
   InitializePanel(object);
   if(object[0]==4) {
    u8 *root=gPanelOwner;

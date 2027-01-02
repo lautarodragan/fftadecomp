@@ -18,8 +18,8 @@ typedef struct {
 } ViewportState;
 
 extern ViewportState gMapView;
-extern void func_08003508(s16 offset, u8 layer);
-extern void func_08003558(s16 offset, u8 layer);
+extern void SetBackgroundScrollX(s16 offset, u8 layer);
+extern void SetBackgroundScrollY(s16 offset, u8 layer);
 extern void RequestMapRedraw(void);
 
 // 0801E144..0801E1B8: 116 bytes, 51 instructions.
@@ -37,9 +37,9 @@ void PlaceCameraWithMargins(u16 x, u16 y, s16 inset_x, s16 inset_y)
     x -= gMapView.shift_x;
     y -= gMapView.shift_y;
 
-    func_08003508(x, gMapView.first_layer);
-    func_08003558(y, gMapView.first_layer);
-    func_08003508(x, gMapView.second_layer);
-    func_08003558(y, gMapView.second_layer);
+    SetBackgroundScrollX(x, gMapView.first_layer);
+    SetBackgroundScrollY(y, gMapView.first_layer);
+    SetBackgroundScrollX(x, gMapView.second_layer);
+    SetBackgroundScrollY(y, gMapView.second_layer);
     RequestMapRedraw();
 }

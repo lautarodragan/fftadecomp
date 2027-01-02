@@ -29,7 +29,7 @@ typedef struct {
 } Request0802BA40;
 
 extern void *func_08096D7C(void);
-extern u16 func_0800A018(void);
+extern u16 GetCurrentMission(void);
 extern u32 func_08099D08(void *owner, Entry0802BA40 **out);
 extern Member0802BA40 *func_08099560(void *owner, u32 key);
 extern void *func_08099544(void *owner);
@@ -41,7 +41,7 @@ void func_0802BA40(Request0802BA40 *request, u32 key, u16 *first, u16 *second)
     void *owner = func_08096D7C();
 
     if (request->flags & 0x10) {
-        const ScriptRecord *record = &g_table_0854CD54[func_0800A018()];
+        const ScriptRecord *record = &g_table_0854CD54[GetCurrentMission()];
         Entry0802BA40 *entries[13];
         s32 count = func_08099D08(owner, entries);
         s32 active;

@@ -52,14 +52,14 @@ int func_080F1BE8(void *context, Message *message, State *state)
   state->object=func_080D3E9C(data_0894DB7C,context);
   state->effect=func_080DAB84(0,0,255,context);
   func_080D9BA8(state->effect,1);
-  g_control_flags_03000940.bldy_lo=0;
-  g_control_flags_03000940.winin_lo=63;
-  g_control_flags_03000940.winout_lo=31;
-  g_control_flags_03000940.win0h_hi=0;
-  g_control_flags_03000940.win0h_lo=255;
-  g_control_flags_03000940.win0v_hi=0;
-  g_control_flags_03000940.win0v_lo=255;
-  g_control_flags_03000940.display |= 0x2000;
+  gDisplayRegisters.bldy_lo=0;
+  gDisplayRegisters.winin_lo=63;
+  gDisplayRegisters.winout_lo=31;
+  gDisplayRegisters.win0h_hi=0;
+  gDisplayRegisters.win0h_lo=255;
+  gDisplayRegisters.win0v_hi=0;
+  gDisplayRegisters.win0v_lo=255;
+  gDisplayRegisters.display |= 0x2000;
   state->first=func_080D4704(data_0894B268,context);
   state->second=func_080D4704(data_089492DC,context);
   state->extra=func_080DFD8C(data_0839A594,1,4,0,context);
@@ -84,8 +84,8 @@ int func_080F1BE8(void *context, Message *message, State *state)
   break;
  case 259:
   if(--state->timer==0) {
-   g_control_flags_03000940.bldcnt_lo=0;
-   g_control_flags_03000940.display &= 0xdfff;
+   gDisplayRegisters.bldcnt_lo=0;
+   gDisplayRegisters.display &= 0xdfff;
    message->phase++;
   }
   break;

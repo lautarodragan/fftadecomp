@@ -9,7 +9,7 @@
 
 /* 0x080204D0..0x08020538: 104 bytes. */
 extern u8 data_02003CB0[];
-extern void func_08141890(const void *, void *);
+extern void LZ77UnCompWram(const void *, void *);
 extern void WriteTerrainRuns(const u8 *, const u8 *);
 
 void func_080204D0(const u32 *table, u16 index)
@@ -32,7 +32,7 @@ void func_080204D0(const u32 *table, u16 index)
         const u8 *payload = (const u8 *)table + offset;
 
         if (*payload) {
-            func_08141890(payload, data_02003CB0);
+            LZ77UnCompWram(payload, data_02003CB0);
             payload = data_02003CB0;
         } else {
             payload += 4;

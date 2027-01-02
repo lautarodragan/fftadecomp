@@ -51,10 +51,10 @@ typedef union Controller {
 extern Controller gMapGrid;
 extern PositionState gMapView;
 extern u16 gBackdropColors[];
-extern u16 data_03003860;
-extern void func_080075CC(LineState *, s32, s32, s32, s32);
-extern void func_080076A0(LineState *);
-extern void func_0814186C(const void *, void *, u32);
+extern u16 gPaletteBuffer;
+extern void InitializeLine(LineState *, s32, s32, s32, s32);
+extern void StepLine(LineState *);
+extern void CpuSet(const void *, void *, u32);
 
 void ScrollBackdrop(void)
 {
@@ -79,16 +79,16 @@ void ScrollBackdrop(void)
         else {
             offset = window->width - 160;
             if (x < ((window->right - window->left) >> 1)) {
-                func_080075CC(&line, window->left, 0,
+                InitializeLine(&line, window->left, 0,
                              window->right, offset);
                 while (line.x < x)
-                    func_080076A0(&line);
+                    StepLine(&line);
                 offset -= line.remaining;
             } else {
-                func_080075CC(&line, window->right, offset,
+                InitializeLine(&line, window->right, offset,
                              window->left, 0);
                 while (line.x > x)
-                    func_080076A0(&line);
+                    StepLine(&line);
                 offset = line.remaining;
             }
             source = window->first + offset;
@@ -99,9 +99,9 @@ void ScrollBackdrop(void)
         if (gMapGrid.transfer.enabled) {
             gMapGrid.transfer.pending = 1;
             gMapGrid.transfer.source = source;
-            data_03003860 = source[0];
+            gPaletteBuffer = source[0];
         } else {
-            func_0814186C(source, gBackdropColors, 0xA1);
+            CpuSet(source, gBackdropColors, 0xA1);
             gBackdropColors[160] = gBackdropColors[0];
         }
     } else {
@@ -111,9 +111,9 @@ void ScrollBackdrop(void)
         if (gMapGrid.transfer.enabled) {
             gMapGrid.transfer.pending = 1;
             gMapGrid.transfer.source = source;
-            data_03003860 = source[0];
+            gPaletteBuffer = source[0];
         } else {
-            func_0814186C(source, gBackdropColors, 0xA1);
+            CpuSet(source, gBackdropColors, 0xA1);
             gBackdropColors[160] = gBackdropColors[0];
         }
     }

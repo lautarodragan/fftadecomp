@@ -7,11 +7,11 @@
 typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;
 typedef struct {u16 phase,pad;void *record;u8 reserved[12];u16 mode,ordinal;} Event;
 typedef struct {u8 mode,ordinal;s16 x,y;u16 untouched;void *record,*coordinates,*layer,*script,*child,*always,*aux;} Work;
-extern u16 DisplayControl __asm__("DisplayControl");
+extern u16 gDisplayRegisters;
 extern void *Coordinates(void *,s16 *,s16 *,int) __asm__("Coordinates");
 extern void Setup(int,int,int,int,int) __asm__("Setup");
 extern void *CreateLayer(int,const void *,int,int) __asm__("CreateLayer");
-extern u32 LayerMask(u32) __asm__("LayerMask");
+extern u32 GetBackgroundDisplayBit(u32);
 extern void *CreateScript(const void *,void *) __asm__("CreateScript");
 extern void *CreateChild(void *,const void *,int,int,int,void *,int) __asm__("CreateChild");
 extern void *Aux(const void *,int,int,int,void *) __asm__("Aux");
@@ -30,7 +30,7 @@ u32 RemainingBand43_0010A6E8(void *parent,Event *event,Work *work)
  if((u8)Predicate(work->record)){int channel;
  Setup(0,2,0,work->x,(s16)(work->y-12));
  work->layer=CreateLayer(0,(void*)ADDRESS_088F1870,975,6);
- {u32 mask=LayerMask(2);u16 *control=&DisplayControl;u32 combined=*control|mask;*control=combined;}
+ {u32 mask=GetBackgroundDisplayBit(2);u16 *control=&gDisplayRegisters;u32 combined=*control|mask;*control=combined;}
  work->script=CreateScript((void*)ADDRESS_0894D690,parent);
  work->child=CreateFirst((void*)ADDRESS_0894CB4C,parent);
  if(work->mode&1)channel=16;else channel=8;
@@ -41,7 +41,7 @@ u32 RemainingBand43_0010A6E8(void *parent,Event *event,Work *work)
  work->script=PollScript(work->script);if(work->script)break;
  work->layer=PollLayer(work->layer,0);if(work->layer)break;
  work->child=PollFirst(work->child);if(work->child)break;
- {u32 mask=LayerMask(2);u16 *control=&DisplayControl;*control&=~mask;}
+ {u32 mask=GetBackgroundDisplayBit(2);u16 *control=&gDisplayRegisters;*control&=~mask;}
  ResetLayer();++event->phase;break;
  case 258:work->always=PollChild(work->always);if(work->always)break;event->phase=2;break;
  }return 0;

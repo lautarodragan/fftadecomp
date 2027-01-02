@@ -21,7 +21,7 @@ struct CoordinateTransitionPrefix {
 typedef char CurveSize[sizeof(struct CoordinateCurve)==44?1:-1];
 typedef char StatePrefixSize[sizeof(struct CoordinateTransitionPrefix)==148?1:-1];
 extern struct CoordinateTransitionPrefix gMapView;
-extern void InitializeCoordinateCurve(struct CoordinateCurve *,int,int,int,int);
+extern void InitializeLine(struct CoordinateCurve *,int,int,int,int);
 u32 MoveCameraInFrames(u16 target_x,u16 target_y,u16 duration)
 {
     if ((s16)target_x == gMapView.current_x &&
@@ -32,10 +32,10 @@ u32 MoveCameraInFrames(u16 target_x,u16 target_y,u16 duration)
         int end_frame;
         gMapView.target_x = target_x;
         gMapView.target_y = target_y;
-        InitializeCoordinateCurve(&gMapView.curves[0],
+        InitializeLine(&gMapView.curves[0],
             gMapView.current_x,0,(s16)target_x,
             end_frame = (int)duration - 1);
-        InitializeCoordinateCurve(&gMapView.curves[1],
+        InitializeLine(&gMapView.curves[1],
             gMapView.current_y,0,(s16)target_y,end_frame);
         gMapView.active = 1;
         gMapView.phase = reset_phase;

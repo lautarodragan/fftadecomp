@@ -17,7 +17,7 @@ struct BattlePhaseInitialState {
 };
 typedef void (*ClearBytesFunction)(void *,u32);
 extern struct BattlePhaseInitialState gBattlePhaseInitialState;
-extern ClearBytesFunction const gBattlePhaseClear;
+extern ClearBytesFunction const gClearBytes;
 extern struct BattleRouteRecord *CreateBattleRouteRecord(void);
 extern void SetBattleRegistryFlag8(struct BattleRegistry *,u8 enabled);
 extern u8 ReadGameFlag(u16 flag);
@@ -38,7 +38,7 @@ struct BattlePhaseInitialState *InitializeBattlePhasePolicy(struct BattleRegistr
     struct BattleRegistry *initial_registry = registry;
     struct BattlePhaseInitialState *phase;
     phase = &gBattlePhaseInitialState;
-    gBattlePhaseClear(phase, sizeof(*phase));
+    gClearBytes(phase, sizeof(*phase));
     phase->route = CreateBattleRouteRecord();
     phase->registry = initial_registry;
     {

@@ -73,7 +73,7 @@ extern const EffectGraphic data_083943FC[];
 extern u8 data_06010000[];
 extern void WorldToMap(s16 x, s16 height, s16 z, s16 *screen_x,
                           s16 *screen_y, s16 *depth);
-extern void func_08000ADC(TransferRecord *entry, const void *source,
+extern void QueueDmaCopy32(TransferRecord *entry, const void *source,
                           void *destination, u16 words);
 
 /* 0x080A8BC4..0x080A8DB8: 500 bytes, including the literal pools.
@@ -156,7 +156,7 @@ void func_080A8BC4(void *list, EffectSlot *slot, s16 value, s16 x, s16 height,
                  * address (0x080A8D2E-0x080A8D38). */
                 offset = data_083943FC[kind].tile * 32;
                 tile = slot->number * 9 + 10;
-                func_08000ADC(&manager->transfers[manager->transfer],
+                QueueDmaCopy32(&manager->transfers[manager->transfer],
                               manager->graphics + offset,
                               data_06010000 + (tile + manager->tile) * 32,
                               data_083943FC[kind].size / 4);

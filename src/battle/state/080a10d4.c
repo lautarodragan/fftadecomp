@@ -52,7 +52,7 @@ typedef struct {
     u8 unknown_9F0[0xA38 - 0x9F0];
 } BattleTrajectoryVisualState;
 
-extern BufferInitializer gTrajectoryStateClearCallbacks[] __asm__("g_callbacks_0836D4B8");
+extern BufferInitializer gClearBytes[];
 extern void *GetBattleRegistryContextAt8(const BattleTrajectoryRegistryView *registry) __asm__("func_08099C30");
 extern void CreateBattleDirectionalSprite(BattleTrajectoryVisualState *state) __asm__("func_080A0FF0");
 
@@ -71,7 +71,7 @@ void InitializeBattleTrajectoryVisualState(BattleTrajectoryVisualState *state, B
     s32 to_z;
     void *owner;
 
-    gTrajectoryStateClearCallbacks[0](state, sizeof(*state));
+    gClearBytes[0](state, sizeof(*state));
     state->unknown_9EC = arg9;
     state->unknown_1DE = arg6;
     state->unknown_1DA = arg7;
@@ -90,7 +90,7 @@ void InitializeBattleTrajectoryVisualState(BattleTrajectoryVisualState *state, B
     to_z = state->target.z;
     owner = GetBattleRegistryContextAt8(state->source->registry);
 
-    gTrajectoryStateClearCallbacks[0](state, 0x4C);
+    gClearBytes[0](state, 0x4C);
     state->from[0] = from_x;
     state->from[1] = from_y;
     state->from[2] = from_z;

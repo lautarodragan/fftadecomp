@@ -34,16 +34,16 @@ typedef struct {
     u32 selected;
 } NavigationControl;
 
-extern u8 data_03000000;
+extern u8 gKeys;
 extern NavigationControl *data_0200F438;
-extern void func_080023D0(void *state);
+extern void CancelKeyRepeat(void *state);
 extern void func_080284A0(NavigationState *state, u16 direction);
 extern u16 GetListIndex(NavigationUnit *unit, u32 row);
 extern s16 GetLastListIndex(NavigationUnit *unit);
 extern void SetListRowPalette(NavigationUnit *unit, u32 row, u32 value);
 extern u16 CountVisibleListRows(NavigationUnit *unit);
 extern u8 CanScrollList(NavigationUnit *unit, u16 direction);
-extern void func_08141540(u32 sound);
+extern void PlaySound(u32 sound);
 extern void func_08028434(NavigationState *state, u16 direction, s32 row, u32 wrap);
 
 /* Complete target: [0x08028584, 0x08028708), 388 bytes. */
@@ -54,7 +54,7 @@ u32 func_08028584(NavigationState *state, u16 pressed, u16 held)
 
     if (pressed & 0x80)
     {
-        func_080023D0(&data_03000000);
+        CancelKeyRepeat(&gKeys);
         if (held & 0x200)
             func_080284A0(state, 0x80);
         else
@@ -68,14 +68,14 @@ u32 func_08028584(NavigationState *state, u16 pressed, u16 held)
             if (row < CountVisibleListRows(unit))
             {
                 if (state->kind > 1)
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                 func_08028434(state, 0x80, row, 0);
                 if (data_0200F438->mode == 2)
                     data_0200F438->selected = state->entries[GetListIndex(unit, row)];
             }
             else if (CanScrollList(unit, 0x80))
             {
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 func_08028434(state, 0x80, row, 1);
                 data_0200F438->status = 0xFFFD;
                 return 1;
@@ -84,7 +84,7 @@ u32 func_08028584(NavigationState *state, u16 pressed, u16 held)
     }
     else if (pressed & 0x40)
     {
-        func_080023D0(&data_03000000);
+        CancelKeyRepeat(&gKeys);
         if (held & 0x200)
             func_080284A0(state, 0x40);
         else
@@ -97,14 +97,14 @@ u32 func_08028584(NavigationState *state, u16 pressed, u16 held)
             if (row >= 0)
             {
                 if (state->kind > 1)
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                 func_08028434(state, 0x40, row, 0);
                 if (data_0200F438->mode == 2)
                     data_0200F438->selected = state->entries[GetListIndex(unit, row)];
             }
             else if (CanScrollList(unit, 0x40))
             {
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 func_08028434(state, 0x40, row, 1);
                 data_0200F438->status = 0xFFFD;
                 return 1;

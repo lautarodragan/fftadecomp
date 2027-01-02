@@ -13,7 +13,7 @@
  *   current/depth stores share one base and a clear folds into the next push;
  * - the menu pointer copied from a void * parameter (the copy follows the
  *   u16 extensions of the two button masks);
- * - cursor writes through g_state_0200F390.cursor, cursor reads through
+ * - cursor writes through gTitleResult.cursor, cursor reads through
  *   &cursor.position (the ROM loads 0x0200F3B8 for them);
  * - PlacementVariant as a nested if returning 2 or 0;
  * - the placement loops as inlines that take points/count by value and
@@ -119,8 +119,8 @@ typedef struct {
     MenuStateStack stack;
 } RosterUnitSelectionMenu;
 
-extern MapControl g_state_0200F390;
-extern LinkState data_030028A0;
+extern MapControl gTitleResult;
+extern LinkState gLink;
 extern ScenePlacement g_table_0854CD54[];
 typedef struct {
     u8 first_target;
@@ -133,12 +133,12 @@ extern void (*data_08394034)(void *, u32, u32, u32, u32, u32);
 
 extern u8 func_080B7FC8(MenuDisplay *display);
 extern void func_080BA66C(void *markers);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
+extern void DrawSprite(const void *source, s32 x, s32 y, u8 variant,
                           u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
                           u32 value, u8 mode, u32 transform);
 extern u32 func_08096F7C(void);
 extern void *func_080BA728(u8 kind);
-extern u16 func_0800A018(void);
+extern u16 GetCurrentMission(void);
 extern void func_080BA7FC(void *markers);
 extern void func_080BA7D8(void *markers);
 extern void func_080BA818(void *markers, u8 x, u8 y);
@@ -154,10 +154,10 @@ extern void func_08024ABC(MapCursor *cursor, u8 mode);
 extern s32 func_08099D08(void *parent, MenuSceneObject **list);
 extern u8 func_08133BC4(MenuUnit *unit);
 extern void *func_0802B70C(MenuUnit *unit, u32 flags);
-extern void func_08141570(u32 player, u16 song);
+extern void PlaySoundOn(u32 player, u16 song);
 extern u16 UpdateLawWindowBeforeBattle(void);
 extern void OpenLawWindowBeforeBattle(void);
-extern void func_08141540(u16 sound);
+extern void PlaySound(u16 sound);
 extern void *func_0802D72C(u8 side);
 extern void func_0802D704(void *handle);
 extern u8 func_0802B880(void *handle);
@@ -188,8 +188,8 @@ extern void *func_08021854(void *source, u32 flags);
 extern u32 func_0802192C(void *task, u32 flags);
 extern void func_0802200C(void *task);
 
-#define CURSOR (&g_state_0200F390.cursor)
-#define CURSOR_TILE (&g_state_0200F390.cursor.position)
+#define CURSOR (&gTitleResult.cursor)
+#define CURSOR_TILE (&gTitleResult.cursor.position)
 #define ABS(v) ((v) < 0 ? -(v) : (v))
 
 static inline void PushMenuState(MenuStateStack *stack, u16 state)
@@ -218,12 +218,12 @@ static inline void ClearMenuStates(MenuStateStack *stack)
 #define SAVE_STATE() SaveMenuState(&menu->stack)
 #define PUSH_STATE(s) PushMenuState(&menu->stack, s)
 
-#define DRAW_DISPLAY(d, x, y) func_08001F34((d)->resource, x, y, 0, 0, 0, 0, 0, 0, 0, 0)
+#define DRAW_DISPLAY(d, x, y) DrawSprite((d)->resource, x, y, 0, 0, 0, 0, 0, 0, 0, 0)
 
 static inline int PlacementVariant(void)
 {
     if (func_080C95A8(13)) {
-        if ((data_030028A0.flags & 8))
+        if ((gLink.flags & 8))
             return 0;
         return 2;
     }
@@ -325,8 +325,8 @@ static inline void AddPlacementMarkers(void *markers, const u8 *points, u8 count
 
 #define FOCUS_POSITION(position)                                       \
     {                                                                  \
-        g_state_0200F390.cursor.position = g_state_0200F390.cursor.destination = (position); \
-        g_state_0200F390.cursor.position_changed = 1;                  \
+        gTitleResult.cursor.position = gTitleResult.cursor.destination = (position); \
+        gTitleResult.cursor.position_changed = 1;                  \
     }
 
 #define FOCUS_ON_PLACEMENT(entry)                                      \
@@ -416,7 +416,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
         POP_STATE();
         break;
     case 1: {
-        ScenePlacement *entry = &g_table_0854CD54[func_0800A018()];
+        ScenePlacement *entry = &g_table_0854CD54[GetCurrentMission()];
 
         func_080BA7FC(menu->markers);
         AddPlacementMarkers(menu->markers, entry->points[PlacementVariant()],
@@ -434,7 +434,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
         POP_STATE();
         break;
     case 4: {
-        ScenePlacement *entry = &g_table_0854CD54[func_0800A018()];
+        ScenePlacement *entry = &g_table_0854CD54[GetCurrentMission()];
         s16 x = entry->points[PlacementVariant()][0] * 32 + 16;
         s16 z = GetCellHeight(entry->points[PlacementVariant()][0], entry->points[PlacementVariant()][1]) * 16;
 
@@ -526,12 +526,12 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
 
         if (first & 4) {
             if (!CanOpenLawWindow()) {
-                func_08141570(1, 107);
+                PlaySoundOn(1, 107);
                 break;
             }
             if (!(menu->flags & 0x40)) {
                 menu->flags |= 0x40;
-                menu->saved_view = g_state_0200F390.cursor.view;
+                menu->saved_view = gTitleResult.cursor.view;
                 func_08024ABC(CURSOR, 0);
                 OpenLawWindowBeforeBattle();
                 SLIDE_PANELS_OUT();
@@ -559,7 +559,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
             index = 0;
         if (menu->index != index) {
             menu->index = index;
-            func_08141540(108);
+            PlaySound(108);
             CLEAR_STATES();
             menu->stack.current = 9;
             break;
@@ -576,7 +576,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
             break;
         }
         if (first & 1) {
-            ScenePlacement *entry = &g_table_0854CD54[func_0800A018()];
+            ScenePlacement *entry = &g_table_0854CD54[GetCurrentMission()];
 
             if (!menu->focus) {
                 s32 placed = func_08099CC4(menu->parent);
@@ -586,14 +586,14 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
                 goto refuse;
             }
             if (!IsCursorOnPlacement(entry)) {
-                func_08141540(106);
+                PlaySound(106);
                 SLIDE_PANELS_OUT();
                 SAVE_STATE();
                 menu->stack.current = 7;
                 break;
             }
         place:
-            func_08141540(100);
+            PlaySound(100);
             CLOSE_UNIT_WINDOWS();
             SLIDE_PANELS_OUT();
             menu->stack.current = 13;
@@ -602,7 +602,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
         if (first & 0x100) {
             func_08024ABC(CURSOR, 0);
             SLIDE_PANELS_OUT();
-            func_08141540(100);
+            PlaySound(100);
             CLOSE_UNIT_WINDOWS();
             PUSH_STATE(16);
             PUSH_STATE(3);
@@ -618,7 +618,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
             func_0802D704(func_0802D72C(1));
         func_0802D704(func_0802D72C(0));
         SLIDE_PANELS_OUT();
-        func_08141540(100);
+        PlaySound(100);
         PUSH_STATE(18);
         PUSH_STATE(3);
         menu->stack.current = 2;
@@ -631,14 +631,14 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
             break;
         if (menu->flags & 0x20)
             break;
-        g_state_0200F390.mode = 1;
+        gTitleResult.mode = 1;
         func_080294BC(menu->units[menu->index]);
         menu->stack.current = 17;
         break;
     case 17:
-        if (!(g_state_0200F390.mode & 0x80) && g_state_0200F390.mode)
+        if (!(gTitleResult.mode & 0x80) && gTitleResult.mode)
             break;
-        g_state_0200F390.mode = 0;
+        gTitleResult.mode = 0;
         CLEAR_STATES();
         PUSH_STATE(9);
         PUSH_STATE(1);
@@ -671,7 +671,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
             menu->saved_y = menu->focus->y;
             func_08024ABC(CURSOR, 1);
         } else {
-            ScenePlacement *entry = &g_table_0854CD54[func_0800A018()];
+            ScenePlacement *entry = &g_table_0854CD54[GetCurrentMission()];
             MapPosition position;
 
             FindFreePlacement(menu->parent, entry->points[PlacementVariant()],
@@ -689,10 +689,10 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
             func_08024ABC(CURSOR, 0);
             menu->stack.current = 14;
         }
-        g_control_flags_03000940.bldcnt_lo = 64;
-        g_control_flags_03000940.bldcnt_hi = 63;
-        g_control_flags_03000940.bldalpha_lo = data_08394598[0].first_target;
-        g_control_flags_03000940.bldalpha_hi = data_08394598[0].second_target;
+        gDisplayRegisters.bldcnt_lo = 64;
+        gDisplayRegisters.bldcnt_hi = 63;
+        gDisplayRegisters.bldalpha_lo = data_08394598[0].first_target;
+        gDisplayRegisters.bldalpha_hi = data_08394598[0].second_target;
         menu->blend_phase = 0;
         data_08394034(menu->focus->sprite, 1, 0, 0, 0, 0);
         func_0809A68C(menu->focus, 1);
@@ -709,8 +709,8 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
 
         if (++menu->blend_phase > 43)
             menu->blend_phase = 0;
-        g_control_flags_03000940.bldalpha_lo = data_08394598[(s8)menu->blend_phase].first_target;
-        g_control_flags_03000940.bldalpha_hi = data_08394598[(s8)menu->blend_phase].second_target;
+        gDisplayRegisters.bldalpha_lo = data_08394598[(s8)menu->blend_phase].first_target;
+        gDisplayRegisters.bldalpha_hi = data_08394598[(s8)menu->blend_phase].second_target;
         menu->focus->x = CURSOR_TILE->x * 32 + 16;
         menu->focus->y = CURSOR_TILE->y * 32 + 16;
         menu->focus->z = func_08099C1C(menu->focus, CURSOR_TILE->x, CURSOR_TILE->y) << 4;
@@ -722,20 +722,20 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
             other = func_08099644(menu->parent, CURSOR_TILE->x, CURSOR_TILE->y);
             if (other && other != menu->focus)
                 goto refuse;
-            entry = &g_table_0854CD54[func_0800A018()];
+            entry = &g_table_0854CD54[GetCurrentMission()];
             if (!IsCursorOnPlacement(entry))
                 goto refuse;
-            g_control_flags_03000940.bldcnt_lo = 0;
-            g_control_flags_03000940.bldcnt_hi = 0;
-            g_control_flags_03000940.bldalpha_lo = 15;
-            g_control_flags_03000940.bldalpha_hi = 0;
+            gDisplayRegisters.bldcnt_lo = 0;
+            gDisplayRegisters.bldcnt_hi = 0;
+            gDisplayRegisters.bldalpha_lo = 15;
+            gDisplayRegisters.bldalpha_hi = 0;
             data_08394034(menu->focus->sprite, 0, 0, 0, 0, 0);
             func_08024ABC(CURSOR, 0);
             func_08096F3C(menu->focus->x, menu->focus->z, menu->focus->y);
             PUSH_STATE(13);
             menu->stack.current = 26;
             menu->flags |= 3;
-            func_08141540(100);
+            PlaySound(100);
             func_0809A68C(menu->focus, 0);
             break;
         }
@@ -743,14 +743,14 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
             break;
         if (func_080CDD04(menu->focus->unit)) {
         refuse:
-            func_08141540(106);
+            PlaySound(106);
             break;
         }
-        func_08141540(104);
-        g_control_flags_03000940.bldcnt_lo = 0;
-        g_control_flags_03000940.bldcnt_hi = 0;
-        g_control_flags_03000940.bldalpha_lo = 15;
-        g_control_flags_03000940.bldalpha_hi = 0;
+        PlaySound(104);
+        gDisplayRegisters.bldcnt_lo = 0;
+        gDisplayRegisters.bldcnt_hi = 0;
+        gDisplayRegisters.bldalpha_lo = 15;
+        gDisplayRegisters.bldalpha_hi = 0;
         func_0809A68C(menu->focus, 0);
         func_080995C0(menu->focus);
         menu->focus->unit->flags &= ~1;
@@ -761,7 +761,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
         func_08024ABC(CURSOR, 0);
         menu->stack.current = 9;
         {
-            ScenePlacement *entry = &g_table_0854CD54[func_0800A018()];
+            ScenePlacement *entry = &g_table_0854CD54[GetCurrentMission()];
 
             FOCUS_ON_PLACEMENT(entry);
         }
@@ -777,7 +777,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
             SHOW_INFO_PANEL();
         menu->stack.current = 19;
         if (!menu->focus) {
-            ScenePlacement *entry = &g_table_0854CD54[func_0800A018()];
+            ScenePlacement *entry = &g_table_0854CD54[GetCurrentMission()];
 
             FOCUS_ON_PLACEMENT(entry);
             menu->flags |= 1;
@@ -838,7 +838,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
         func_08024ABC(CURSOR, 0);
         object = func_08099560(menu->parent, menu->units[menu->index]);
         func_080A9548();
-        func_08141540(104);
+        PlaySound(104);
         CLEAR_STATES();
         menu->stack.current = 9;
         if (object) {
@@ -848,7 +848,7 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
                           object->unit->y * 32 + 16);
             menu->flags |= 3;
         } else {
-            ScenePlacement *entry = &g_table_0854CD54[func_0800A018()];
+            ScenePlacement *entry = &g_table_0854CD54[GetCurrentMission()];
 
             FOCUS_ON_PLACEMENT(entry);
             menu->flags |= 3;
@@ -891,13 +891,13 @@ u8 UpdateRosterUnitSelectionMenu(void *record, u16 first, u16 second)
             break;
         if (!UNIT_WINDOW_READY(1))
             break;
-        g_state_0200F390.mode = 1;
+        gTitleResult.mode = 1;
         menu->stack.current = 24;
         break;
     case 24:
-        if (!(g_state_0200F390.mode & 0x80) && g_state_0200F390.mode)
+        if (!(gTitleResult.mode & 0x80) && gTitleResult.mode)
             break;
-        g_state_0200F390.mode = 0;
+        gTitleResult.mode = 0;
         func_080A9528();
         func_0802B70C(menu->hovered->unit, 16);
         menu->stack.current = 25;

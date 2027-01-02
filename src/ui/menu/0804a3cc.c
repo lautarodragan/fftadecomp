@@ -13,7 +13,7 @@ extern const u8 data_083917FA[];
 extern const u8 *const g_table_08526680[];
 extern const u8 *const data_085668B0[];
 extern MenuState *g_state_03002810;
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_08038D10(u8 *destination, const u8 *first,
                           const u8 *second, const u8 *third);
 extern void func_08038CF0(u8 *destination, const u8 *first, const u8 *second);
@@ -29,7 +29,7 @@ void func_0804A3CC(u8 index, u8 count)
     u8 number[16];
     u16 zero = 0;
 
-    func_0814186C(&zero, data_06009960, 0x01000D00);
+    CpuSet(&zero, data_06009960, 0x01000D00);
     func_08038D10(first, g_table_08526680[index + 0x2CD],
                   data_083917FA, data_085668B0[27]);
     DrawTextLine(g_state_03002810->text,

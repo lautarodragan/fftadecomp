@@ -1,5 +1,5 @@
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *owner;u8 unknown08[12];u16 definition,variant;u8 unknown18[4];};
 struct CoordinateCurve {union {u32 word;u16 halves[2];} initial;u8 unknown04[40];};
@@ -18,18 +18,18 @@ extern TaskNode * CreateDefinitionObjectTask(u8,u8,u8,TaskNode *);
 extern u32 ReadDefinitionObjectDataWord(TaskNode *);
 extern void UpdateDefinitionObjectShape(TaskNode *,u32,u32,u32,u16);
 extern void CommitDefinitionObjectUpdate(TaskNode *);
-extern void InitializeCoordinateCurve(struct CoordinateCurve *,s32,s32,s32,s32);
-extern void AdvanceCoordinateCurve(struct CoordinateCurve *);
-extern u32 IsCoordinateCurveComplete(const struct CoordinateCurve *);
-extern u32 ReadDisplayLowMaskByte(u8);
-extern u32 IsTaskStateTwo(const TaskNode *);
-extern TaskNode * CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern void InitializeLine(struct CoordinateCurve *,s32,s32,s32,s32);
+extern void StepLine(struct CoordinateCurve *);
+extern u32 IsLineDone(const struct CoordinateCurve *);
+extern u32 GetFirstBlendTargetBit(u8);
+extern u32 IsTaskDone(const TaskNode *);
+extern TaskNode * CreateTask(const void *,u16,const void *,TaskNode *);
 extern TaskNode * CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
 extern void ClearRelatedRecordFlags(void *);
 extern TaskNode * PollDefinitionAuxiliary(TaskNode *);
 extern void BeginDefinitionControlRelease(TaskNode *);
-extern u32 ReadDisplayHighMaskWord(u8);
-extern void RemoveCurrentGroupTask(TaskNode *);
+extern u32 GetBackgroundDisplayBit(u8);
+extern void DestroyTask(TaskNode *);
 extern void RemoveDefinitionControlTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern TaskNode * CreateActionEffectChild(void *,u8,TaskNode *);
@@ -74,11 +74,11 @@ s32 AdvanceAuthoredCurvedOwnerFlagSequence(TaskNode *parent,struct SequenceEvent
   for(index=0;index<3;index++) SetDefinitionPaletteMode(work->palettes[index],1);
   work->control=CreateDefinitionObjectTask(0,0,0,parent);
   ReadDefinitionObjectDataWord(work->control);
-  InitializeCoordinateCurve(&work->first_curve,0,0,120,89);
-  InitializeCoordinateCurve(&work->second_curve,0,0,80,89);
+  InitializeLine(&work->first_curve,0,0,120,89);
+  InitializeLine(&work->second_curve,0,0,80,89);
   UpdateDefinitionObjectShape(work->control,120,80,work->first_curve.initial.halves[0],(u16)work->second_curve.initial.word);
   SHADOW.winin_lo=63;
-  SHADOW.winout_lo=63&~ReadDisplayLowMaskByte(2);
+  SHADOW.winout_lo=63&~GetFirstBlendTargetBit(2);
   SHADOW.win0h_hi=0;
   SHADOW.win0h_lo=0;
   SHADOW.win0v_hi=0;
@@ -89,13 +89,13 @@ s32 AdvanceAuthoredCurvedOwnerFlagSequence(TaskNode *parent,struct SequenceEvent
   break;
  }
  case 258:
-  AdvanceCoordinateCurve(&work->first_curve);
-  AdvanceCoordinateCurve(&work->second_curve);
+  StepLine(&work->first_curve);
+  StepLine(&work->second_curve);
   UpdateDefinitionObjectShape(work->control,120,80,work->first_curve.initial.halves[0],(u16)work->second_curve.initial.word);
   CommitDefinitionObjectUpdate(work->control);
-  if(IsCoordinateCurveComplete(&work->first_curve)==0) break;
-  if(IsCoordinateCurveComplete(&work->second_curve)==0) break;
-  work->child=CreateDefinitionTask(gChildEntry,1228,child_event,parent);
+  if(IsLineDone(&work->first_curve)==0) break;
+  if(IsLineDone(&work->second_curve)==0) break;
+  work->child=CreateTask(gChildEntry,1228,child_event,parent);
   work->timer=250;
   ++event->phase;
   break;
@@ -107,13 +107,13 @@ s32 AdvanceAuthoredCurvedOwnerFlagSequence(TaskNode *parent,struct SequenceEvent
   break;
  case 260:
   if(--work->timer!=0) break;
-  if(work->child!=0 && IsTaskStateTwo(work->child)!=0) {
-   RemoveCurrentGroupTask(work->child);
+  if(work->child!=0 && IsTaskDone(work->child)!=0) {
+   DestroyTask(work->child);
    work->child=0;
   }
   RemoveDefinitionPaletteSet(work->palettes,3);
   BeginDefinitionControlRelease(work->control);
-  SHADOW.display&=~ReadDisplayHighMaskWord(2);
+  SHADOW.display&=~GetBackgroundDisplayBit(2);
   SHADOW.display&=0xdfff;
   work->fade=CreateDefinitionFadeTask(0,30,parent);
   ClearRelatedRecordFlags(work->owner);

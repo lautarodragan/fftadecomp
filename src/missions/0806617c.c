@@ -53,12 +53,12 @@ typedef struct Context0806617C {
     u8 types[0];
 } Context0806617C;
 
-extern void (*const data_0836D4BC)(void *, const void *, u32);
-extern void (*const data_0836D4C0)(void *, u32, u32);
-extern void (*const g_callbacks_0836D4B8[])(void *, u32);
+extern void (*const gCopyBytes)(void *, const void *, u32);
+extern void (*const gFillBytes)(void *, u32, u32);
+extern void (*const gClearBytes[])(void *, u32);
 extern const Layout0806617C data_08393A24[];
 extern const u8 data_08393AB4[];
-extern void *func_08005B28(u32);
+extern void *AllocateTaskMemory(u32);
 extern u32 func_0806807C(void);
 extern u8 func_080680E0(void);
 extern u8 func_080680F8(void);
@@ -78,7 +78,7 @@ extern void InitializeWindowOnDefaultLayers(void *, u8, u8, u8, u8, u16, u16, u1
 extern void SetUpWindowLabels(const Layout0806617C *, void *, const void *);
 extern void OpenWindow(void *, u8);
 extern u8 func_08066DDC(Context0806617C *);
-extern u8 func_080098F4(u8 (*)(Context0806617C *), Context0806617C *);
+extern u8 StartVBlankJob(u8 (*)(Context0806617C *), Context0806617C *);
 
 /* Complete [0x0806617C, 0x080664C4): 840 bytes, 339 instructions. */
 void func_0806617C(Context0806617C *context)
@@ -87,10 +87,10 @@ void func_0806617C(Context0806617C *context)
     void *window;
     u8 available;
 
-    data_0836D4BC(layout, &data_08393A24[context->mode], sizeof(*layout));
-    context->enabled = func_08005B28(layout->count);
-    data_0836D4C0(context->enabled, layout->count, 1);
-    g_callbacks_0836D4B8[0](context->table->entries, 0x5E0);
+    gCopyBytes(layout, &data_08393A24[context->mode], sizeof(*layout));
+    context->enabled = AllocateTaskMemory(layout->count);
+    gFillBytes(context->enabled, layout->count, 1);
+    gClearBytes[0](context->table->entries, 0x5E0);
     context->table->count = 0;
 
     switch (context->mode) {
@@ -116,8 +116,8 @@ void func_0806617C(Context0806617C *context)
             context->enabled[2] = available;
         break;
     case 3:
-        context->temporary = func_08005B28(0xC0);
-        g_callbacks_0836D4B8[0](context->temporary, 0xC0);
+        context->temporary = AllocateTaskMemory(0xC0);
+        gClearBytes[0](context->temporary, 0xC0);
         context->table->count = func_080D29D4(context->temporary);
         context->table->count = func_080D2AD0(context->temporary, 12,
                                              context->table->entries, 12);
@@ -179,11 +179,11 @@ void func_0806617C(Context0806617C *context)
     }
 
     window = context->window;
-    context->tiles = func_08005B28(SizeWindowForText(layout));
+    context->tiles = AllocateTaskMemory(SizeWindowForText(layout));
     InitializeWindowOnDefaultLayers(window, layout->x, layout->y, layout->width, layout->height,
                  layout->flags, 5, 1, 12);
     SetUpWindowLabels(layout, window, context->table->blocks);
     OpenWindow(window, layout->appearance);
     context->flags = 0;
-    context->handle = func_080098F4(func_08066DDC, context);
+    context->handle = StartVBlankJob(func_08066DDC, context);
 }

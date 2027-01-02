@@ -16,7 +16,7 @@ The monitor's C modules are built with **`agbcc -O2 -mthumb-interwork
 -fprologue-bugfix`**. `-fprologue-bugfix` is the pinned pret/agbcc option that
 "prevents unnecessary saving of the lr register" (toplev.c); pret added it
 because some GBA games were built by an agbcc release without that defect.
-It is recorded on `DebugMonitorEndStep_FE1FCC` (src/engine/08fe1fcc.c). The
+It is recorded on `EndStep` (src/debug-monitor/end_step.c). The
 eleven monitor modules selected before produce identical output with and
 without it (each was compiled both ways and the assembly compared: no
 difference), so they keep the flags they were verified with; a module added
@@ -24,7 +24,7 @@ to the monitor later takes the profile.
 
 ## Evidence
 
-1. **The deciding shape.** `func_08FE1FCC` (44 bytes) is a leaf with one
+1. **The deciding shape.** `EndStep` (44 bytes) is a leaf with one
    conditional branch that returns with a bare `bx lr` and saves nothing.
    In the pinned agbcc, `far_jump_used_p()` caches a positive answer in
    `current_function_has_far_jump`; it is first asked from
@@ -45,12 +45,12 @@ to the monitor later takes the profile.
    `use_return_register`, loop.c): with it three of the eleven exact monitor
    modules no longer match (0x08FE176C 27, 0x08FE18F0 17, 0x08FE1F04 23
    differing instructions). `agbcc -fprologue-bugfix` keeps all eleven exact
-   and makes `func_08FE1FCC` exact.
-4. **It is compiled C, not hand-written assembly.** `func_08FE1F04` contains
+   and makes `EndStep` exact.
+4. **It is compiled C, not hand-written assembly.** `HandleStepBreakpoint` contains
    an inlined copy of the same code (0x08FE1F9A-0x08FE1FB4): same registers,
    same order, the same three literal words. The two functions also compile
-   as one unit with `func_08FE1FCC` as a non-static `inline` function: agbcc
-   writes its out-of-line copy after `func_08FE1F04`, which is where it sits
+   as one unit with `EndStep` as a non-static `inline` function: agbcc
+   writes its out-of-line copy after `HandleStepBreakpoint`, which is where it sits
    in the ROM, and the unit [0x08FE1F04, 0x08FE1FF8) is exact with the
    profile (6 instructions off without it). The selection keeps the two as
    separate modules, the upstream import unchanged.
@@ -64,14 +64,14 @@ no further discriminating shape (none of them is a leaf with a branch).
 
 ## Effect on the remaining monitor code
 
-`func_08FE1B04` (GDB's `arm_get_next_pc`, 964 bytes) is not a leaf; the
+`GetNextArmAddress` (GDB's `arm_get_next_pc`, 964 bytes) is not a leaf; the
 profile does not change its candidate (still one PC/instruction register
 swap, 76 differing instructions at its run address). See
 `tools/regalloc_explain.py` and undone/08FE1B04.c for that one.
 
 ## Reproducing
 
-    python3 tools/quick_match.py --rom "$RETAIL_ROM" src/engine/08fe1fcc.c 0x08FE1FCC 44 \
+    python3 tools/quick_match.py --rom "$RETAIL_ROM" src/debug-monitor/end_step.c 0x08FE1FCC 44 \
         --sup asm/interfaces/08fe1f04.s --cflag=-fprologue-bugfix
     python3 tools/quick_match.py ... --compiler old_agbcc      # the old_agbcc check
 

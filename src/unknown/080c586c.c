@@ -20,7 +20,7 @@ typedef struct {
 } Animation080C586C;
 
 typedef void (*BufferInitializer080C586C)(void *destination, u32 size);
-extern BufferInitializer080C586C g_callbacks_0836D4B8[];
+extern BufferInitializer080C586C gClearBytes[];
 extern void func_080C55D8(Animation080C586C *animation);
 extern void func_080C566C(Animation080C586C *animation);
 extern void func_080C56E8(Animation080C586C *animation);
@@ -35,11 +35,11 @@ void func_080C586C(Animation080C586C *animation)
         if (!busy) {
             u8 index = animation->requested_index;
 
-            g_callbacks_0836D4B8[0](animation, sizeof(Animation080C586C));
+            gClearBytes[0](animation, sizeof(Animation080C586C));
             animation->index = 0;
             animation->x = 0xD8;
             animation->y = 0x98;
-            g_callbacks_0836D4B8[0](animation, sizeof(Animation080C586C));
+            gClearBytes[0](animation, sizeof(Animation080C586C));
             animation->index = index;
             animation->x = 0xD8;
             animation->y = 0x98;

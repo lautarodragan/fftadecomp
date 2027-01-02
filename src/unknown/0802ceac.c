@@ -27,11 +27,11 @@ typedef struct {
     u8 *map;
 } TileMap;
 
-extern TileMap data_03000990;
-extern TileMap data_030008B0;
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern TileMap gBackground3;
+extern TileMap gBackground2;
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void *func_0802BA08(void);
-extern void func_08000BAC(void *request, const void *source, void *destination,
+extern void QueueDmaCopyRows16(void *request, const void *source, void *destination,
                          u16 width, u16 height, u16 source_stride, u16 destination_stride);
 
 /* Complete target: [0x0802CEAC, 0x0802CFB0), 260 bytes. */
@@ -44,27 +44,27 @@ void func_0802CEAC(TileRows *state)
 
     for (i = 0; i < 6; i++)
     {
-        func_0814186C(source + state->shift, destination,
+        CpuSet(source + state->shift, destination,
                       (17 - state->shift) & 0x1FFFFF);
         for (j = 17 - state->shift; j < 17; j++)
             destination[j] = 0;
         destination += 17;
         source += 17;
     }
-    func_08000BAC(func_0802BA08(), state->first,
-                  data_03000990.map + state->row * 64, 17, 6, 34, 64);
+    QueueDmaCopyRows16(func_0802BA08(), state->first,
+                  gBackground3.map + state->row * 64, 17, 6, 34, 64);
 
     destination = state->second[0];
     source = state->second_source[0];
     for (i = 0; i <= 6; i++)
     {
-        func_0814186C(source + state->shift, destination,
+        CpuSet(source + state->shift, destination,
                       (17 - state->shift) & 0x1FFFFF);
         for (j = 17 - state->shift; j < 17; j++)
             destination[j] = 0;
         destination += 17;
         source += 17;
     }
-    func_08000BAC(func_0802BA08(), state->second,
-                  data_030008B0.map + state->row * 64, 17, 7, 34, 64);
+    QueueDmaCopyRows16(func_0802BA08(), state->second,
+                  gBackground2.map + state->row * 64, 17, 7, 34, 64);
 }

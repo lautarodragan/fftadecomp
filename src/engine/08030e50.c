@@ -25,18 +25,18 @@ typedef struct {
 } State08030E50;
 
 extern State08030E50 *g_state_03002810;
-extern u16 data_03003860[];
-extern Display08030E50 data_03000E60;
-extern Display08030E50 data_03000E80;
-extern Display08030E50 data_030008B0;
-extern Display08030E50 data_03000990;
+extern u16 gPaletteBuffer[];
+extern Display08030E50 gBackground0;
+extern Display08030E50 gBackground1;
+extern Display08030E50 gBackground2;
+extern Display08030E50 gBackground3;
 extern u8 data_06005000[];
 extern u8 data_06006000[];
 extern u8 data_06007000[];
 extern u8 data_06007800[];
 extern u8 data_06008000[];
 
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 void func_08030E50(void)
 {
@@ -46,80 +46,80 @@ void func_08030E50(void)
 
     source = &clear;
     *source = 0;
-    func_0814186C(source, data_03003860, 0x01000100);
+    CpuSet(source, gPaletteBuffer, 0x01000100);
     clear_upper[0] = 0;
-    func_0814186C(clear_upper, data_03003860 + 0x100, 0x01000100);
+    CpuSet(clear_upper, gPaletteBuffer + 0x100, 0x01000100);
 
-    g_control_flags_03000940.bg0hofs = 0;
-    g_control_flags_03000940.bg0vofs = g_control_flags_03000940.bg0hofs;
-    g_control_flags_03000940.bg1hofs = 0;
-    g_control_flags_03000940.bg1vofs = g_control_flags_03000940.bg1hofs;
-    g_control_flags_03000940.bg2hofs = 0;
-    g_control_flags_03000940.bg2vofs = g_control_flags_03000940.bg2hofs;
-    g_control_flags_03000940.bg3hofs = 0;
-    g_control_flags_03000940.bg3vofs = g_control_flags_03000940.bg3hofs;
-    g_control_flags_03000940.bg0cnt = 0xAA03;
-    g_control_flags_03000940.bg1cnt = 0xAC02;
-    g_control_flags_03000940.bg2cnt = 0x2E09;
-    g_control_flags_03000940.bg3cnt = 0x2F08;
+    gDisplayRegisters.bg0hofs = 0;
+    gDisplayRegisters.bg0vofs = gDisplayRegisters.bg0hofs;
+    gDisplayRegisters.bg1hofs = 0;
+    gDisplayRegisters.bg1vofs = gDisplayRegisters.bg1hofs;
+    gDisplayRegisters.bg2hofs = 0;
+    gDisplayRegisters.bg2vofs = gDisplayRegisters.bg2hofs;
+    gDisplayRegisters.bg3hofs = 0;
+    gDisplayRegisters.bg3vofs = gDisplayRegisters.bg3hofs;
+    gDisplayRegisters.bg0cnt = 0xAA03;
+    gDisplayRegisters.bg1cnt = 0xAC02;
+    gDisplayRegisters.bg2cnt = 0x2E09;
+    gDisplayRegisters.bg3cnt = 0x2F08;
 
-    g_control_flags_03000940.winin_hi = 0;
-    g_control_flags_03000940.winin_lo = g_control_flags_03000940.winin_hi;
-    g_control_flags_03000940.win0v_lo = 0;
-    g_control_flags_03000940.win0v_hi = g_control_flags_03000940.win0v_lo;
-    g_control_flags_03000940.win0h_lo = g_control_flags_03000940.win0v_hi;
-    g_control_flags_03000940.win0h_hi = g_control_flags_03000940.win0h_lo;
-    g_control_flags_03000940.win1v_hi = 0;
-    g_control_flags_03000940.win1v_lo = g_control_flags_03000940.win1v_hi;
-    g_control_flags_03000940.win1h_hi = g_control_flags_03000940.win1v_lo;
-    g_control_flags_03000940.win1h_lo = g_control_flags_03000940.win1h_hi;
+    gDisplayRegisters.winin_hi = 0;
+    gDisplayRegisters.winin_lo = gDisplayRegisters.winin_hi;
+    gDisplayRegisters.win0v_lo = 0;
+    gDisplayRegisters.win0v_hi = gDisplayRegisters.win0v_lo;
+    gDisplayRegisters.win0h_lo = gDisplayRegisters.win0v_hi;
+    gDisplayRegisters.win0h_hi = gDisplayRegisters.win0h_lo;
+    gDisplayRegisters.win1v_hi = 0;
+    gDisplayRegisters.win1v_lo = gDisplayRegisters.win1v_hi;
+    gDisplayRegisters.win1h_hi = gDisplayRegisters.win1v_lo;
+    gDisplayRegisters.win1h_lo = gDisplayRegisters.win1h_hi;
 
-    g_control_flags_03000940.display = 0x1F40;
-    g_control_flags_03000940.bldcnt_lo = 0x46;
-    g_control_flags_03000940.bldcnt_hi = 0x13;
-    g_control_flags_03000940.bldy_lo = 0;
-    g_control_flags_03000940.bldalpha_lo = 13;
-    g_control_flags_03000940.bldalpha_hi = 8;
+    gDisplayRegisters.display = 0x1F40;
+    gDisplayRegisters.bldcnt_lo = 0x46;
+    gDisplayRegisters.bldcnt_hi = 0x13;
+    gDisplayRegisters.bldy_lo = 0;
+    gDisplayRegisters.bldalpha_lo = 13;
+    gDisplayRegisters.bldalpha_hi = 8;
 
-    g_control_flags_03000940.winin_hi = 0;
-    g_control_flags_03000940.winin_lo = g_control_flags_03000940.winin_hi;
-    g_control_flags_03000940.winout_lo = 0x3F;
-    g_control_flags_03000940.winout_hi = 0;
-    g_control_flags_03000940.win0v_lo = 0;
-    g_control_flags_03000940.win0h_lo = g_control_flags_03000940.win0v_lo;
-    g_control_flags_03000940.win0v_hi = g_control_flags_03000940.win0h_lo;
-    g_control_flags_03000940.win0h_hi = g_control_flags_03000940.win0v_hi;
+    gDisplayRegisters.winin_hi = 0;
+    gDisplayRegisters.winin_lo = gDisplayRegisters.winin_hi;
+    gDisplayRegisters.winout_lo = 0x3F;
+    gDisplayRegisters.winout_hi = 0;
+    gDisplayRegisters.win0v_lo = 0;
+    gDisplayRegisters.win0h_lo = gDisplayRegisters.win0v_lo;
+    gDisplayRegisters.win0v_hi = gDisplayRegisters.win0h_lo;
+    gDisplayRegisters.win0h_hi = gDisplayRegisters.win0v_hi;
 
-    data_03000E60.tiles = (u8 *)0x06000000;
-    data_03000E60.destination = data_06005000;
-    data_03000E60.vertical_offset = 0;
-    data_03000E60.horizontal_offset = 0;
-    data_03000E60.unknown_0c = 0x40;
-    data_03000E60.unknown_0d = 0x20;
+    gBackground0.tiles = (u8 *)0x06000000;
+    gBackground0.destination = data_06005000;
+    gBackground0.vertical_offset = 0;
+    gBackground0.horizontal_offset = 0;
+    gBackground0.unknown_0c = 0x40;
+    gBackground0.unknown_0d = 0x20;
 
-    data_03000E80.tiles = (u8 *)0x06000000;
-    data_03000E80.destination = data_06006000;
-    data_03000E80.vertical_offset = 0;
-    data_03000E80.horizontal_offset = 0;
-    data_03000E80.unknown_0c = 0x40;
-    data_03000E80.unknown_0d = 0x20;
+    gBackground1.tiles = (u8 *)0x06000000;
+    gBackground1.destination = data_06006000;
+    gBackground1.vertical_offset = 0;
+    gBackground1.horizontal_offset = 0;
+    gBackground1.unknown_0c = 0x40;
+    gBackground1.unknown_0d = 0x20;
 
-    data_030008B0.tiles = data_06008000;
-    data_030008B0.destination = data_06007000;
-    data_030008B0.vertical_offset = 0;
-    data_030008B0.horizontal_offset = 0;
-    data_030008B0.unknown_0c = 0x20;
-    data_030008B0.unknown_0d = 0x20;
+    gBackground2.tiles = data_06008000;
+    gBackground2.destination = data_06007000;
+    gBackground2.vertical_offset = 0;
+    gBackground2.horizontal_offset = 0;
+    gBackground2.unknown_0c = 0x20;
+    gBackground2.unknown_0d = 0x20;
 
-    data_03000990.tiles = data_06008000;
-    data_03000990.destination = data_06007800;
-    data_03000990.vertical_offset = 0;
-    data_03000990.horizontal_offset = 0;
-    data_03000990.unknown_0c = 0x20;
-    data_03000990.unknown_0d = 0x20;
+    gBackground3.tiles = data_06008000;
+    gBackground3.destination = data_06007800;
+    gBackground3.vertical_offset = 0;
+    gBackground3.horizontal_offset = 0;
+    gBackground3.unknown_0c = 0x20;
+    gBackground3.unknown_0d = 0x20;
 
-    g_state_03002810->map_8c = data_03000E60.destination;
-    g_state_03002810->map_88 = data_03000E80.destination;
-    g_state_03002810->map_94 = data_030008B0.destination;
-    g_state_03002810->map_90 = data_03000990.destination;
+    g_state_03002810->map_8c = gBackground0.destination;
+    g_state_03002810->map_88 = gBackground1.destination;
+    g_state_03002810->map_94 = gBackground2.destination;
+    g_state_03002810->map_90 = gBackground3.destination;
 }

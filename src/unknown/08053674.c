@@ -21,7 +21,7 @@ typedef struct {
 } State08053674;
 
 extern u8 func_080CB99C(u32 value);
-extern s32 func_08142950(s32 first, s32 second);
+extern s32 __modsi3(s32 first, s32 second);
 extern void func_0802AB64(State08053674 *state, u16 index, u16 value,
                          u8 offset, u8 count, u16 tag, u8 flag);
 
@@ -42,7 +42,7 @@ void func_08053674(State08053674 *state, u8 row, u8 selection, u16 entry)
 
     width = state->unknown_15;
     first = row * width * 2;
-    remainder = (u32)func_08142950(selection, state->unknown_16 + 1);
+    remainder = (u32)__modsi3(selection, state->unknown_16 + 1);
     value = remainder * width * 2 + state->unknown_1C;
 
     func_0802AB64(state, first, value, width, 2, palette, 0);

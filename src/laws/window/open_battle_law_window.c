@@ -2,17 +2,17 @@
 #include "laws/functions.h"
 #include "laws/law_window.h"
 
-extern void (*const ClearPairContextCell)(void *destination, u32 size);
+extern void (*const gClearBytes)(void *destination, u32 size);
 extern void *AllocatePairContext_08022840(u32 size);
 extern void SetCursorSprite(LawWindowSprite *sprite, const void *image, s16 x, s16 y);
-extern void RequestPairService_08141540(u32 sound);
+extern void PlaySound(u32 sound);
 extern void LoadLawWindowGraphics(u32 before_battle);
 extern const u8 PairAssetA[], PairAssetB[], PairAssetC[];
 
 extern void ResetPairWidget_080255FC(u32 sound);
-extern u8 SceneState[];
-struct PairDisplayShadow { u8 before[74]; volatile u8 byte74, byte75; };
-extern struct PairDisplayShadow PairDisplayShadow;
+extern u8 gTitleResult[];
+struct gDisplayRegisters { u8 before[74]; volatile u8 byte74, byte75; };
+extern struct gDisplayRegisters gDisplayRegisters;
 
 /* SYSTEM > Laws in a battle: one row for each slot, with the free one. */
 void OpenBattleLawWindow(u32 allocation_bytes)
@@ -22,13 +22,13 @@ void OpenBattleLawWindow(u32 allocation_bytes)
     Game *game;
     u8 zero;
 
-    PairDisplayShadow.byte75 = 0;
-    zero = PairDisplayShadow.byte75;
-    PairDisplayShadow.byte74 = zero;
+    gDisplayRegisters.byte75 = 0;
+    zero = gDisplayRegisters.byte75;
+    gDisplayRegisters.byte74 = zero;
     CompactLawCards();
     allocation = AllocatePairContext_08022840(allocation_bytes);
     gLawWindow = allocation;
-    ClearPairContextCell(allocation, sizeof(LawWindow));
+    gClearBytes(allocation, sizeof(LawWindow));
     window = gLawWindow;
     game = &gGame;
     window->rows = game->battle.law_slots;
@@ -52,7 +52,7 @@ void OpenBattleLawWindow(u32 allocation_bytes)
         SetCursorSprite(&pointed->cursor, PairAssetC,
             (s16)cursor_x, (s16)(cursor_y * 8));
     }
-    ResetPairWidget_080255FC(SceneState[3]);
-    RequestPairService_08141540(101);
+    ResetPairWidget_080255FC(gTitleResult[3]);
+    PlaySound(101);
     gLawWindow->state = 0;
 }

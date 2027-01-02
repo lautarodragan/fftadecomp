@@ -16,8 +16,6 @@
 .thumb_set CreateDefinitionPaletteTask, 0x080d4705
 .global CreateDefinitionStageTask
 .thumb_set CreateDefinitionStageTask, 0x080dfd8d
-.global CreateTaskInCurrentGroup
-.thumb_set CreateTaskInCurrentGroup, 0x08005b6d
 .global FinishDefinitionSequence
 .thumb_set FinishDefinitionSequence, 0x080d38b5
 .global GetDefinitionTargetRecord
@@ -38,8 +36,6 @@
 .thumb_set ReadDefinitionReadiness, 0x080d8b4d
 .global ReadDefinitionTargetRowCount
 .thumb_set ReadDefinitionTargetRowCount, 0x080dd495
-.global ReadDisplayHighMaskWord
-.thumb_set ReadDisplayHighMaskWord, 0x080035a9
 .global ReadOptionalDefinitionObjectCell
 .thumb_set ReadOptionalDefinitionObjectCell, 0x080dd4c5
 .global RefreshActorCurrentDirection

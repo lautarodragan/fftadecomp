@@ -12,8 +12,6 @@
 .thumb_set FindUnitPoolRecordById, 0x080c83cd
 .global GetContentConsumerContext
 .thumb_set GetContentConsumerContext, 0x08096d7d
-.global ReadCurrentContentIndex
-.thumb_set ReadCurrentContentIndex, 0x0800a019
 .global ReapplySceneActorState
 .thumb_set ReapplySceneActorState, 0x08124711
 .global ResolveSceneUnitByEncodedId

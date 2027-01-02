@@ -13,8 +13,8 @@ extern u8 GetCellHeight(u8 column, u8 row);
 extern void CellToWorld(s16 column, s16 height, s16 row,
                          s16 *world_x, s16 *world_y, s16 *world_z);
 extern void func_080A92E4(u16 mode, s16 x, s16 height, s16 y, s32 effect);
-extern void func_08141570(s32 mode, u16 sound);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOn(s32 mode, u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 
 static inline void get_coordinates(void *object, s16 *x, s16 *y)
 {
@@ -44,9 +44,9 @@ static inline void play_effect_sound(u16 flags)
     else if (flags & 4)
         mode = 2;
     if (mode != 0)
-        func_08141570(mode, 0x8D);
+        PlaySoundOn(mode, 0x8D);
     else
-        func_08141520(0x8D);
+        PlaySoundOnOwnPlayer(0x8D);
 }
 
 u8 func_080D8858(void *object, u16 flags)

@@ -16,7 +16,5 @@
 .thumb_set ReadJobGroup, 0x080c93f1
 .global ReadProperty
 .thumb_set ReadProperty, 0x080ce4dd
-.global gClearRoutine
-.set gClearRoutine, 0x0836d4b8
 .global gUnits
 .set gUnits, 0x02000080

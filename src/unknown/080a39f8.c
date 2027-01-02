@@ -21,8 +21,8 @@ extern u32 RetailCall_080b7c50(u32 unit_address, u32 action_id,
                                u32 equipment_id, u32 zero);
 extern u32 RetailCall_080c8280(u32 unit_address);
 extern u32 RetailCall_080cdcec(u32 unit_address);
-extern u32 RetailCall_08002804(void);
-extern s32 RetailCall_08142950(s32 dividend, s32 divisor);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32 dividend, s32 divisor);
 extern s32 RetailCall_080b4a1c(const void *coordinate_query,
                                s32 radius, s32 include_origin,
                                u32 coordinate_list);
@@ -37,7 +37,7 @@ extern void RetailCall_080a3848(u32 record_block, u32 lookup_context,
 extern u32 GetCellHeight(u32 coordinate_x, u32 coordinate_y);
 extern u32 RetailCall_08099644(u32 lookup_context, s32 coordinate_x,
                                s32 coordinate_y);
-extern void (* volatile gCopyRecordMemory)(void *destination,
+extern void (* volatile gCopyBytes)(void *destination,
                                             const void *source,
                                             u32 byte_count);
 
@@ -234,9 +234,9 @@ u32 ResolveActionTargets(TargetRecord *record,
                 APPEND_ROW(record, contexts[index]);
             }
             if (action == 301) {
-                s32 selected = RetailCall_08142950((s16)RetailCall_08002804(), record->row_count);
+                s32 selected = __modsi3((s16)NextRandom(), record->row_count);
                 if (selected != 0)
-                    gCopyRecordMemory(&record->rows[0], &record->rows[selected], 44);
+                    gCopyBytes(&record->rows[0], &record->rows[selected], 44);
                 record->row_count = 1;
             }
         } else {

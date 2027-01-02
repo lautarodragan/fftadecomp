@@ -17,7 +17,7 @@ typedef char PayloadSizeIs16[sizeof(struct StageThenChild) == 16 ? 1 : -1];
 typedef char CoordinatesSizeIs4[sizeof(union StageCoordinates) == 4 ? 1 : -1];
 extern u16 DefinitionShadow[];
 extern const u8 FixedStageDefinition[];
-extern void BiosCpuSet(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern void *CreateDefinitionEffectTask(void *, const void *, u8, u8,
                                       const s16 *, void *);
 extern void *PollDefinitionEffect(void *);
@@ -39,10 +39,10 @@ u32 AdvanceFixedStageThenChild(void *context, struct EffectRequest *request,
         position.packed = 0x00b80068;
         first_zero = state;
         shadow = DefinitionShadow;
-        BiosCpuSet(&first_zero, shadow, 0x01000040);
+        CpuSet(&first_zero, shadow, 0x01000040);
         second_zero = state;
         shadow += 256;
-        BiosCpuSet(&second_zero, shadow, 0x01000070);
+        CpuSet(&second_zero, shadow, 0x01000070);
         effect->stage = CreateDefinitionEffectTask(effect->owner,
             FixedStageDefinition, 3, 6, position.coordinates, context);
         break;

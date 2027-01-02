@@ -23,15 +23,15 @@ typedef struct {
     u16 commands[34];
 } CommandQueue080C5D60;
 
-extern void (*g_callbacks_0836D4B8[])(void *destination, u32 size);
-extern u8 data_030028A0;
+extern void (*gClearBytes[])(void *destination, u32 size);
+extern u8 gLink;
 extern void *func_08022840(u32 size);
 
 /* Complete target: [0x080C5D60, 0x080C5F92), 562 bytes. */
 void func_080C5D60(CommandQueue080C5D60 *queue, void *context,
                    u16 width, u8 mode)
 {
-    g_callbacks_0836D4B8[0](queue, sizeof(CommandQueue080C5D60));
+    gClearBytes[0](queue, sizeof(CommandQueue080C5D60));
     queue->context = context;
     queue->mode = mode;
     queue->width = width + (width & 1);
@@ -69,7 +69,7 @@ void func_080C5D60(CommandQueue080C5D60 *queue, void *context,
         queue->command = 0;
         break;
     default:
-        if (data_030028A0 & 8) {
+        if (gLink & 8) {
             queue->commands[queue->count++] = queue->command;
             queue->command = 0x11;
             queue->commands[queue->count++] = queue->command;

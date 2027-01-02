@@ -43,7 +43,7 @@ typedef struct {
 } State0806B274;
 
 extern State0806B274 *data_0200F428;
-extern TileMap0806B274 data_030008B0;
+extern TileMap0806B274 gBackground2;
 extern u8 func_080CC9A0(u8 selector, u16 value);
 extern void func_08070170(TilePosition0806B274 *position,
                           TileMap0806B274 *map, u8 row);
@@ -62,7 +62,7 @@ void func_0806B274(TilePosition0806B274 *position)
             if (func_080CC9A0(data_0200F428->type,
                              data_0200F428->items[position->first + row].item)) {
                 if (data_0200F428->counter < 40)
-                    func_08070170(position, &data_030008B0, row);
+                    func_08070170(position, &gBackground2, row);
                 else if (data_0200F428->counter == 40)
                     func_0806E528();
                 else if (data_0200F428->counter >= 80)

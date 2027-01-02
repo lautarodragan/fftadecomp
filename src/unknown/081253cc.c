@@ -11,7 +11,7 @@ void BeginSceneEntityTransition_081253CC(void)
             SetUnitStateEDBit7(unit, 1);
     }
     UpdateSceneEntityActions(255);
-    gSceneTransitionControl.state = 0;
-    gSceneTransitionControl.flags = (gSceneTransitionControl.flags & 0xfffe) | 2;
-    gSceneTransitionControl.mode = 0;
+    gTitleResult.state = 0;
+    gTitleResult.flags = (gTitleResult.flags & 0xfffe) | 2;
+    gTitleResult.mode = 0;
 }

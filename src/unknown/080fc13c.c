@@ -68,7 +68,7 @@ extern const u8 data_0839D258[];
 
 typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 extern u32 func_080FC058(void *task, void *descriptor, void *payload);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                            void *descriptor, void *parent);
 extern void *func_080E03F8(void *object, const void *data, u32 mode,
                            u32 first, u32 second, void *context);
@@ -83,7 +83,7 @@ extern void func_080D49FC(u32 a, u32 b, u32 c, s16 x, s16 y);
 extern void *func_080D4B64(u32 a, const void *data, u32 size, u32 mode);
 extern void func_0800BDA4(void *layer, u32 value);
 extern void func_0800BE10(void *layer, u32 value);
-extern u16 func_080035A8(u8 layer);
+extern u16 GetBackgroundDisplayBit(u8 layer);
 extern void *func_080D3E9C(const void *data, void *context);
 extern void *func_080D3F08(void *scene);
 extern void *func_080D4704(const void *data, void *context);
@@ -141,7 +141,7 @@ u32 func_080FC13C(void *context, Command080FC13C *command, State080FC13C *state)
         func_080D49FC(0, 2, 0, state->x, state->y);
         state->layer = func_080D4B64(0, data_088EDB7C, 0x3C6, 6);
         func_0800BDA4(state->layer, 1);
-        g_control_flags_03000940.display |= func_080035A8(2);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
         state->scene = func_080D3E9C(data_0894D7BC, context);
         state->first_text = func_080D4704(data_08949554, context);
         state->second_text = func_080D4704(data_08949564, context);
@@ -174,7 +174,7 @@ u32 func_080FC13C(void *context, Command080FC13C *command, State080FC13C *state)
                 func_080D4938(&state->first_text, 2);
                 func_080D4D14(state->layer, 0);
                 state->layer = 0;
-                g_control_flags_03000940.display &= ~func_080035A8(2);
+                gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
             }
             state->movement = func_080D6134(state->movement);
             if (state->movement == 0) {
@@ -201,7 +201,7 @@ u32 func_080FC13C(void *context, Command080FC13C *command, State080FC13C *state)
             break;
         descriptor.selector = state->index;
         descriptor.object = func_080DD4A4(state->object, (u8)state->index);
-        state->tasks[state->index] = func_08005B6C((TaskCallback)func_080FC058,
+        state->tasks[state->index] = CreateTask((TaskCallback)func_080FC058,
             0x24, &descriptor, context);
         state->timer = 30;
         state->index++;

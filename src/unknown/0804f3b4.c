@@ -26,10 +26,10 @@ typedef struct {
     u8 active;
 } MenuState;
 
-extern InputState data_03000000;
+extern InputState gKeys;
 extern ChoiceState gTextContext;
-extern void func_08141570(u32 channel, u32 sound);
-extern void func_08141540(u32 sound);
+extern void PlaySoundOn(u32 channel, u32 sound);
+extern void PlaySound(u32 sound);
 extern void ContinueDialog(void);
 extern void ChangeDialogText(u32 index, u32 value);
 
@@ -37,17 +37,17 @@ extern void ChangeDialogText(u32 index, u32 value);
 u8 func_0804F3B4(MenuState *state)
 {
     u8 changed = 0;
-    u16 buttons = data_03000000.pressed;
+    u16 buttons = gKeys.pressed;
 
     if (buttons & 2) {
-        func_08141570(1, 0x69);
+        PlaySoundOn(1, 0x69);
         ContinueDialog();
         state->active = 0;
         state->state = 0x40;
         return 1;
     }
     if (buttons & 1) {
-        func_08141540(0x64);
+        PlaySound(0x64);
         ContinueDialog();
         state->active = 0;
         state->state = 0x40;
@@ -72,7 +72,7 @@ u8 func_0804F3B4(MenuState *state)
         gTextContext.selection = selection - 1;
     }
     if (changed) {
-        func_08141540(0x6D);
+        PlaySound(0x6D);
         ContinueDialog();
         ChangeDialogText(9, gTextContext.selection);
         return 1;

@@ -77,7 +77,7 @@ that holds pointers has one into it. Words elsewhere that would fall in the rang
 if read as pointers sit in sample, graphics and coordinate data.
 
 The original game did read one word of it in the test run below: `0x0BADF408`, a
-mirror of ROM offset `0xADF408`. `ReadDecodedGameImage`
+mirror of ROM offset `0xADF408`. `LoadGame`
 converts the records of a save image even when reading it failed, so it uses
 leftover memory as indexes ([original bugs](original-bugs.md)). The address can be
 anywhere. The moved ROM reads another value there, which is discarded with the
@@ -144,7 +144,7 @@ as the existing ones.
 - **Six references point into the middle of a hand-written sound or start-up
   routine.** Editing one of those modules is refused with a message: the
   reference has no meaning once the instructions move.
-- **`Library42AudioDmaUpdate` reads a literal pool of `M4aMPlayMainAsm`**, three
+- **`m4aSoundVSync` reads a literal pool of `M4aMPlayMainAsm`**, three
   functions later, as the original assembly file did. Nothing between them may
   change size.
 - **The resources cannot grow or move.** To replace one with something larger,

@@ -24,7 +24,7 @@ struct BattleChoicePosition {
     u16 x;
     u16 y;
 };
-struct BattleChoiceInput {
+struct gKeys {
     u16 held;
     u16 pressed;
     u16 repeated;
@@ -33,25 +33,25 @@ struct BattleChoiceInput {
 struct BattleChoiceResult {
     u16 selection_result;
 };
-extern struct BattleChoiceInput BattleChoiceInput;
+extern struct gKeys gKeys;
 extern struct BattleChoiceResult *BattleChoiceResult;
-extern void ChoiceRequestDefinition(u32);
-extern void ChoiceRouteDefinition(s32, s32);
-extern void ChoiceResetInputRepeat(u8 *);
+extern void PlaySound(u32);
+extern void PlaySoundOn(s32, s32);
+extern void CancelKeyRepeat(u8 *);
 
 u32 PollBattleBinaryChoice(struct BattleChoicePayload *payload)
 {
     struct BattleChoiceWidget *widget = &payload->widget;
-    u32 pressed = BattleChoiceInput.pressed;
-    u32 repeated = BattleChoiceInput.repeated;
+    u32 pressed = gKeys.pressed;
+    u32 repeated = gKeys.repeated;
 
     if ((pressed & 2) != 0) {
-        ChoiceRouteDefinition(1, 105);
+        PlaySoundOn(1, 105);
         BattleChoiceResult->selection_result = 0xffff;
         return 1;
     }
     if ((pressed & 1) != 0) {
-        ChoiceRequestDefinition(100);
+        PlaySound(100);
         BattleChoiceResult->selection_result = widget->selected_position + 1;
         return 1;
     }
@@ -60,8 +60,8 @@ u32 PollBattleBinaryChoice(struct BattleChoicePayload *payload)
             (struct BattleChoicePosition *)((u8 *)payload + 128);
         u8 previous = widget->selected_position;
         u8 selected;
-        ChoiceRequestDefinition(109);
-        ChoiceResetInputRepeat((u8 *)&BattleChoiceInput);
+        PlaySound(109);
+        CancelKeyRepeat((u8 *)&gKeys);
         selected = previous ^ 1;
         widget->selected_position = selected;
         /* The native index sign-extends the stored byte before scaling by8. */

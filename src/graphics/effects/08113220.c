@@ -5,7 +5,7 @@ typedef struct Ramp {u16 value;s16 remaining,error;u16 step,period,magnitude;} R
 typedef struct Row {u8 redirected,pad1[3];void *sprite;u8 kind,pad9;s16 dx,dy;u8 steps_x,steps_y;Ramp x,y;} Row;
 typedef struct Work {s16 tick;u8 opaque2[4],created,pad7;Row rows[16];Ramp window_ramp;void *background,*sequence,*sequence2,*window,*extra;} Work;
 typedef struct Cue {u8 time,kind;s16 x,y;s8 dx,dy;u8 steps_x,steps_y;u16 opaque10;} Cue;
-void RetailCall_0814186c(const void*,void*,u32);void RetailCall_080d7220(const void*,u32,u32,u32,u32,u32);
+void CpuSet(const void*,void*,u32);void RetailCall_080d7220(const void*,u32,u32,u32,u32,u32);
 void *RetailCall_080d3e9c(const void*,void*);void *RetailCall_080d3f08(void*);void *RetailCall_080d4704(const void*,void*);void *RetailCall_080d4774(void*);
 void *RetailCall_080dfd8c(const void*,u32,u32,u32,void*);void RetailCall_081130b8(Row*,u32);
 void RetailCall_080e0608(Ramp*,s32,s32,u16);void RetailCall_080e064c(Ramp*);u32 RetailCall_080e0690(const Ramp*);
@@ -13,8 +13,8 @@ void *RetailCall_080d5cc0(const void*,u32,s32,s32,u16,u8,u8,u8);
 void SetSpriteRepeatCount(void*,s32);void SetSpriteOrder(void*,s32);void SetSpriteAnimation(void*,u32);
 void *RetailCall_080dab84(u32,u32,u32,void*);void RetailCall_080d9ba8(void*,u32);void *RetailCall_080d9b64(void*);
 void RetailCall_080dac40(void*,u32,u32,u32);u8 *RetailCall_080dabb4(void*);
-u32 RetailCall_080035a8(u32);u32 RetailCall_080035d0(u32);
-u32 RetailCall_08141860(s32,s32);u32 RetailCall_08007a60(u32);u32 RetailCall_08007a4c(u32);
+u32 GetBackgroundDisplayBit(u32);u32 GetFirstBlendTargetBit(u32);
+u32 ArcTan2(s32,s32);u32 Cos(u32);u32 Sin(u32);
 extern const Cue EffectCues[] asm("data_083A3638");
 extern u8 EffectPaletteBytes[] asm("data_03003920");
 extern const u8 EffectProgramBytes[] asm("data_088F5F08");
@@ -24,11 +24,11 @@ extern const u8 EffectExtraDescriptorBytes[] asm("data_083A37C0");
 extern const u8 EffectSpriteDescriptorBytes[] asm("data_08505B84");
 extern const u8 EffectSecondSequenceBytes[] asm("data_0894BDC8");
 
-#define CONTROL (g_control_flags_03000940.display)
+#define CONTROL (gDisplayRegisters.display)
 #define CUES EffectCues
 typedef char RowMustBe40[(sizeof(Row)==40)?1:-1];
 typedef char WorkMustBe680[(sizeof(Work)==680)?1:-1];
-static inline u32 Direction(s32 dx,s32 dy) { return (u16)RetailCall_08141860((s16)dx,(s16)dy)>>8; }
+static inline u32 Direction(s32 dx,s32 dy) { return (u16)ArcTan2((s16)dx,(s16)dy)>>8; }
 /* The sign extension of the u16 delta stays a step of its own. */
 static inline s32 Advance(s16 delta,s32 value) { return delta+value; }
 
@@ -38,7 +38,7 @@ s32 RemainingBand43_00113220(void *parent,Event *event,Work *work)
     switch(event->phase) {
     case 0:
         zero=0;
-        RetailCall_0814186c(&zero,EffectPaletteBytes,0x01000010);
+        CpuSet(&zero,EffectPaletteBytes,0x01000010);
         break;
     case 1:
         break;
@@ -72,12 +72,12 @@ s32 RemainingBand43_00113220(void *parent,Event *event,Work *work)
         }
         if(++work->tick<=159) break;
         work->window=RetailCall_080dab84(0,0,0,parent);
-        g_control_flags_03000940.win0h_hi=0;
-        g_control_flags_03000940.win0h_lo=0;
-        g_control_flags_03000940.win0v_hi=0;
-        g_control_flags_03000940.win0v_lo=160;
-        g_control_flags_03000940.winin_lo=63&~RetailCall_080035d0(2);
-        g_control_flags_03000940.winout_lo=63;
+        gDisplayRegisters.win0h_hi=0;
+        gDisplayRegisters.win0h_lo=0;
+        gDisplayRegisters.win0v_hi=0;
+        gDisplayRegisters.win0v_lo=160;
+        gDisplayRegisters.winin_lo=63&~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.winout_lo=63;
         CONTROL|=0x2000;
         RetailCall_080d9ba8(work->window,1);
         RetailCall_080e0608(&work->window_ramp,0,160,20);
@@ -94,7 +94,7 @@ s32 RemainingBand43_00113220(void *parent,Event *event,Work *work)
             RetailCall_080e064c(&work->window_ramp);
             RetailCall_080dac40(work->window,120,80,work->window_ramp.value);
         } else {
-            u32 mask=RetailCall_080035a8(2);
+            u32 mask=GetBackgroundDisplayBit(2);
             u32 display=CONTROL;
             display&=~mask;
             display&=0xdfff;
@@ -113,8 +113,8 @@ s32 RemainingBand43_00113220(void *parent,Event *event,Work *work)
                 if(x>=edge[1]&&x<edge[0]) {
                     u32 angle=Direction(x-120,y-80);
                     s32 shifted_x;
-                    u16 dx=RetailCall_08007a60(angle);
-                    u16 dy=RetailCall_08007a4c(angle);
+                    u16 dx=Cos(angle);
+                    u16 dy=Sin(angle);
                     work->rows[index].dx=dx;
                     work->rows[index].dy=dy;
                     work->rows[index].steps_x=1;

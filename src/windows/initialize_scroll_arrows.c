@@ -5,14 +5,14 @@ struct SecondarySelectionWidget {
     void *callback; struct SelectionData *data;
     u16 width, height, x, y; u8 flags, counter, state;
 };
-extern void (*const ClearWidgetCallbackCell)(void *, u32);
+extern void (*const gClearBytes)(void *, u32);
 extern u32 GetListWidth(struct SelectionData *);
 extern void UpdateScrollArrowFlags(struct SecondarySelectionWidget *);
 void InitializeScrollArrows(struct SecondarySelectionWidget *widget,
                                          struct SelectionData *data, void *callback, u8 flags)
 {
     if (callback == 0) {
-        ClearWidgetCallbackCell(widget, 20);
+        gClearBytes(widget, 20);
     } else {
         u32 width;
         widget->callback = callback;

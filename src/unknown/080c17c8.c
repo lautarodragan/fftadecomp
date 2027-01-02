@@ -52,7 +52,7 @@ typedef char Offset_second_action[(u32)&((struct BattleRecordPackingView *)0)->s
 typedef char Offset_raw_tags[(u32)&((struct BattleRecordPackingView *)0)->raw_tags == 0x54e4 ? 1 : -1];
 typedef char Offset_raw_count[(u32)&((struct BattleRecordPackingView *)0)->raw_count == 0x54e8 ? 1 : -1];
 extern struct BattleRecordPackingView gBattleRecordPackingView;
-extern void (*const CopyBattleRecordBytes)(void *destination, const void *source, u32 bytes);
+extern void (*const gCopyBytes)(void *destination, const void *source, u32 bytes);
 
 void PackCurrentBattleActionRecord(void)
 {
@@ -68,7 +68,7 @@ void PackCurrentBattleActionRecord(void)
     gBattleRecordPackingView.second_target.fields.high = gBattleRecordPackingView.raw_first_y;
     gBattleRecordPackingView.first_action = gBattleRecordPackingView.raw_first_action;
     gBattleRecordPackingView.second_action = gBattleRecordPackingView.raw_second_action;
-    CopyBattleRecordBytes(gBattleRecordPackingView.tags, gBattleRecordPackingView.raw_tags, 4);
+    gCopyBytes(gBattleRecordPackingView.tags, gBattleRecordPackingView.raw_tags, 4);
     /* The real helper may modify either source count or the preserved low nibble. */
     gBattleRecordPackingView.count.fields.high = gBattleRecordPackingView.raw_count;
 }

@@ -19,7 +19,7 @@ typedef struct {
 } MenuList;
 
 extern u16 data_02003CB0[];
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 void func_0802B07C(MenuList *list, u16 direction)
 {
@@ -31,15 +31,15 @@ void func_0802B07C(MenuList *list, u16 direction)
 
     /* Each count is the copy's byte size converted to a halfword count. */
     if (direction == 0x80) {
-        func_0814186C(list->buffer + stride, temporary,
+        CpuSet(list->buffer + stride, temporary,
                       (((total - stride) * 2) >> 1) & 0x1FFFFF);
-        func_0814186C(temporary, list->buffer,
+        CpuSet(temporary, list->buffer,
                       (((total - stride) * 2) >> 1) & 0x1FFFFF);
         list->position++;
     } else if (direction == 0x40) {
-        func_0814186C(list->buffer, temporary,
+        CpuSet(list->buffer, temporary,
                       (((total - stride) * 2) >> 1) & 0x1FFFFF);
-        func_0814186C(temporary, list->buffer + stride,
+        CpuSet(temporary, list->buffer + stride,
                       (((total - stride) * 2) >> 1) & 0x1FFFFF);
         list->position--;
     }

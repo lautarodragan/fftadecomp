@@ -28,7 +28,7 @@ typedef struct RequestNode {
     struct RequestNode *next;
 } RequestNode;
 
-extern DisplayRecord data_03000E80;
+extern DisplayRecord gBackground1;
 typedef struct {
     u16 unknown_00;
     u16 field_02;
@@ -36,8 +36,8 @@ typedef struct {
 
 extern DisplayControl data_03003920;
 extern RequestNode data_02007EB0;
-extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08000B20(RequestNode *entry, u16 first, u32 second, u16 count);
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern void QueueDmaFill16(RequestNode *entry, u16 first, u32 second, u16 count);
 
 /* Complete target [0x08125938, 0x08125994), 92 bytes. */
 void func_08125938(void)
@@ -46,12 +46,12 @@ void func_08125938(void)
     u16 zero;
     u16 *source;
 
-    *data_03000E80.horizontal_offset = zero = 0;
-    *data_03000E80.vertical_offset = zero;
+    *gBackground1.horizontal_offset = zero = 0;
+    *gBackground1.vertical_offset = zero;
     data_03003920.field_02 = zero;
     source = &fill_value;
     *source = 0x1111;
-    func_0814186C(source, data_03000E80.tiles + 0x7FE0, 0x01000010);
-    func_08000B20(&data_02007EB0, 0x63FF,
-                  (u32)data_03000E80.destination, 0x400);
+    CpuSet(source, gBackground1.tiles + 0x7FE0, 0x01000010);
+    QueueDmaFill16(&data_02007EB0, 0x63FF,
+                  (u32)gBackground1.destination, 0x400);
 }

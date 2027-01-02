@@ -17,7 +17,7 @@ extern TaskNode * PollAndReleasePositionedDefinitionTask(TaskNode *);
 extern TaskNode * CreateDefinitionMotionTask(void *,const void *,u8,u16,u16,TaskNode *,u16);
 extern TaskNode * PollAndReleaseDefinitionMotion(TaskNode *);
 extern TaskNode * CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
-extern void * CopyBytes(void *,const void *,u32);
+extern void * memcpy(void *,const void *,u32);
 extern const u8 gOpeningSequence[],gOffsets[],gFirstProjection[],gSecondProjection[],gMotionRows[],gStageSequence[];
 
 typedef char WorkSize[sizeof(struct SequenceWork)==72?1:-1];
@@ -57,7 +57,7 @@ s32 AdvanceAuthoredTargetPropertySequence(TaskNode *input_parent,struct Sequence
  case 258:{
   u32 selection;
   u32 stage_variant;
-  CopyBytes(offsets,gOffsets,2);
+  memcpy(offsets,gOffsets,2);
   if((u8)ReadDefinitionTargetRowCount(work->owner)==0){
    work->operation=PollAndReleaseAuthoredOperation(work->operation);
    if(work->operation==0)event->phase=2;

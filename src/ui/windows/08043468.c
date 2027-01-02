@@ -102,7 +102,7 @@ extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
 extern u32 func_0808A604(u32 renderer, u16 command);
 extern u32 func_08040388(u32 index, u16 mask);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 extern void func_08035844(u32 enabled);
 extern void func_080C9574(u16 bit_index, u16 enabled);
 extern void func_080359E4(s32 index, u8 value);
@@ -163,17 +163,17 @@ void func_08043468(u32 slot)
             g_state_03002810->slots[slot].state = 0xFF;
         } else if (g_state_03002810->slots[slot].buttons & 1) {
             if (g_state_03002810->slots[slot].selection == 0) {
-                func_08141540(100);
+                PlaySound(100);
                 func_08035844(0);
                 g_state_03002810->slots[slot].buttons = 0;
                 g_state_03002810->field_80 = 0x16;
             } else if (g_state_03002810->slots[slot].selection == 1) {
-                func_08141540(100);
+                PlaySound(100);
                 func_08035844(0);
                 g_state_03002810->slots[slot].buttons = 0;
                 g_state_03002810->field_80 = 0x15;
             } else if (g_state_03002810->slots[slot].selection == 2) {
-                func_08141540(100);
+                PlaySound(100);
                 func_08035844(0);
                 g_state_03002810->slots[slot].buttons = 0;
                 func_080C9574(0x40, 1);
@@ -188,7 +188,7 @@ void func_08043468(u32 slot)
                 g_state_03002810->slots[slot].state = 0xFD;
                 break;
             } else if (g_state_03002810->slots[slot].selection == 4) {
-                func_08141540(100);
+                PlaySound(100);
                 data_030009E0[4].status = 3;
                 func_0808A604(4, 12);
                 g_state_03002810->slots[slot].state = 3;
@@ -198,7 +198,7 @@ void func_08043468(u32 slot)
             data_0201F4E4 = 0xFF;
             g_state_03002810->slots[slot].state = 0xFD;
         } else if (g_state_03002810->slots[slot].buttons & 2) {
-            func_08141540(105);
+            PlaySound(105);
             data_030009E0[4].status = 3;
             func_0808A604(4, 12);
             data_0201F4E4 = 0xFF;

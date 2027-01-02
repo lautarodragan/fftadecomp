@@ -22,7 +22,7 @@ extern u32 func_080E05DC(u32);
 extern u32 func_080D8858(u32, int);
 extern u8 func_080E0570(void **, u16);
 extern u32 func_080DD4A4(u32, int);
-extern void *func_08005B6C(void *, int, void *, u32);
+extern void *CreateTask(void *, int, void *, u32);
 /* Target: 0x080EF120, complete 0x112-byte Thumb body including literal pools. */
 u32 func_080EF120(u32 owner, struct Input *input, struct State *state)
 {
@@ -59,7 +59,7 @@ u32 func_080EF120(u32 owner, struct Input *input, struct State *state)
             u8 slot = tasks[0] != 0;
             payload.index = state->index;
             payload.object = func_080DD4A4(state->object, state->index);
-            state->tasks[slot] = func_08005B6C(func_080EEF98, 44, &payload, owner);
+            state->tasks[slot] = CreateTask(func_080EEF98, 44, &payload, owner);
             state->delay = 52;
             state->index++;
             if (state->index == state->count) input->phase++;

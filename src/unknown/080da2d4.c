@@ -12,7 +12,7 @@ struct Point080DA2D4 {
     u16 y;
 };
 
-extern u32 func_08141874(u32 dividend, u32 divisor);
+extern u32 Mod(u32 dividend, u32 divisor);
 
 /* Complete [0x080DA2D4, 0x080DA3B8): 228 bytes, 112 instructions. */
 u8 func_080DA2D4(const struct Point080DA2D4 *points, u16 count,
@@ -50,13 +50,13 @@ u8 func_080DA2D4(const struct Point080DA2D4 *points, u16 count,
     *minimum_index = minimum;
     first_x = points[minimum].x;
     first_y = points[minimum].y;
-    next = func_08141874((u16)(minimum + 1), count);
+    next = Mod((u16)(minimum + 1), count);
     second_x = points[next].x;
     second_y = points[next].y;
     opposite = maximum;
     if (opposite == next)
         opposite++;
-    wrapped = func_08141874(opposite, count);
+    wrapped = Mod(opposite, count);
     third = (const struct Point080DA2D4 *)(wrapped * sizeof(*points) + (u32)points);
     dx1 = (s16)second_x - (s16)first_x;
     dy1 = (s16)second_y - (s16)first_y;

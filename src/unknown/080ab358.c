@@ -56,13 +56,13 @@ extern void func_0809D66C(s8, s8 *, s8 *);
 extern void func_0809836C(void *, u16, s8, u16);
 extern s32 func_08099C34(void *);
 extern u32 func_08099C64(const void *);
-extern void func_08141520(u16);
+extern void PlaySoundOnOwnPlayer(u16);
 extern void func_080A92E4(u16, s16, s16, s16, u32);
 extern void func_0809A570(void *, u32, u32);
 /* Both byte output pointers are consumed by the full captured A8390/A1D84 chain. */
 extern void func_080A8390(s8, s8, s8 *, s8 *);
-extern u32 func_08002804(void);
-extern s32 func_08142950(s32, s32);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32, s32);
 extern void func_080E2C00(const void *, s16, s16, s16, u8, u8);
 extern u8 func_080A9E6C(void *, s32);
 
@@ -97,7 +97,7 @@ u32 func_080AB358(State *state, Actor *target, u32 unused, const void *effect)
     case 1:
         event = func_08099C34(state->actor);
         if (event == 0) {
-            func_08141520(0x80);
+            PlaySoundOnOwnPlayer(0x80);
             if (state->mode == 0) {
                 func_080A92E4(0, target->x, target->y, target->z, 0x15);
             } else {
@@ -109,7 +109,7 @@ u32 func_080AB358(State *state, Actor *target, u32 unused, const void *effect)
                 if (second)
                     func_0809A570(target, 0, 0x400);
                 state->effect_x = state->step_x * 16 + target->x;
-                state->effect_y = (s16)(func_08142950((s16)func_08002804(), 9) + 8) + target->y;
+                state->effect_y = (s16)(__modsi3((s16)NextRandom(), 9) + 8) + target->y;
                 state->effect_z = state->step_z * 16 + target->z;
                 state->effect_flag = 0;
                 state->effect_flag2 = 0;

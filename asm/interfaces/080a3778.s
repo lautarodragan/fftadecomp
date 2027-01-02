@@ -12,7 +12,5 @@
 .thumb_set ResolveEffect, 0x08131025
 .global SelectEffect
 .thumb_set SelectEffect, 0x0812f329
-.global gContext
-.set gContext, 0x0200f390
 .global gTargets
 .set gTargets, 0x0200f3f0

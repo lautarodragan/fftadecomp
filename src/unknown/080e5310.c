@@ -22,7 +22,7 @@ typedef struct EffectSequenceWork {
     void *record_child;
 } EffectSequenceWork;
 
-extern u32 func_080035A8(u8 index);
+extern u32 GetBackgroundDisplayBit(u8 index);
 extern void func_080D49FC(u8 first, u8 second, u16 third, s16 fourth, s16 fifth);
 extern void *func_080D4B64(u8 index, const void *record, u16 value, u8 mode);
 extern void *func_080D4704(const void *record, void *parent);
@@ -39,7 +39,7 @@ extern void *func_080D4D2C(void *resource, u8 mode);
 extern void *func_080D6134(void *task);
 extern void *func_080D9B64(void *task);
 
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 extern const u8 data_0894D69C[];
 extern const u8 g_object_088ED968[];
 extern const u8 g_object_08949498[];
@@ -57,10 +57,10 @@ u32 func_080E5310(void *task, void *descriptor, void *payload)
         func_080D49FC(0, 2, 0, 0, 0);
         work->resource = func_080D4B64(0, g_object_088ED968, 0x31B, 6);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         work->effect_child = func_080D4704(g_object_08949498, task);
         work->sequence_child = func_080D3E9C(data_0894D69C, task);
@@ -84,10 +84,10 @@ u32 func_080E5310(void *task, void *descriptor, void *payload)
         if (work->resource != 0)
             break;
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags &= ~mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         work->coordinate_child = func_080D6134(work->coordinate_child);
         if (work->coordinate_child != 0)

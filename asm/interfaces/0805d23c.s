@@ -14,8 +14,6 @@
 .thumb_set NResetPair, 0x08060ded
 .global NResolveSelector
 .thumb_set NResolveSelector, 0x08036351
-.global gClearRoutine
-.set gClearRoutine, 0x0836d4b8
 .global gMissionContext
 .set gMissionContext, 0x0200f448
 .global gMissionData

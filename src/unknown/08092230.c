@@ -10,16 +10,16 @@ struct RestoredBattleBytes {
     u8 unknown_0000[74];
     volatile u8 first, second, third, fourth;
 };
-extern struct RestoredBattleBytes gBattleState;
+extern struct RestoredBattleBytes gDisplayRegisters;
 extern void FreeSavedState(void *memory);
 
 void ReleaseBattleSavedState(struct BattleSavedState *state)
 {
     if (state->owned_allocation != 0)
         FreeSavedState(state->owned_allocation);
-    gBattleState.first = state->saved_first;
-    gBattleState.second = state->saved_second;
-    gBattleState.third = state->saved_third;
-    gBattleState.fourth = state->saved_fourth;
+    gDisplayRegisters.first = state->saved_first;
+    gDisplayRegisters.second = state->saved_second;
+    gDisplayRegisters.third = state->saved_third;
+    gDisplayRegisters.fourth = state->saved_fourth;
     FreeSavedState(state);
 }

@@ -67,7 +67,7 @@ typedef struct {
 extern State0808BAD0 *data_03002818;
 extern Window0808BAD0 data_030009E0[];
 extern Entries0808BAD0 data_03000E30;
-extern Layer0808BAD0 data_03000E80;
+extern Layer0808BAD0 gBackground1;
 extern Table data_03002730;
 extern u8 data_0200F294;
 extern u8 data_0200F295;
@@ -78,17 +78,17 @@ extern u8 data_06000020[];
 extern const u8 data_083BB7F0[];
 extern const u8 data_08393FC0[];
 
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 extern void func_0808B984(u32 mode);
 extern void func_0808BA08(void);
 extern void func_08089570(void);
 extern void func_080CB9E0(void *object, u32 value);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_0808A604(u32 index, u16 mode);
 extern void func_0808D624(void);
 extern u32 func_080876F4(u32 index, u16 entry, s32 mode);
 extern void func_0804C7A0(void *entries, u16 index);
-extern u32 func_0800543C(void *destination, const void *source);
+extern u32 DecompressLz(void *destination, const void *source);
 
 /* An inlined copy of func_0808EE74 (src/0808EE74.c): 0x0808BB96..0x0808BBC0
  * repeats its 0x0808EE76..0x0808EE9E instruction for instruction, with the
@@ -102,7 +102,7 @@ static inline void inlined_0808EE74(void)
 
     do {
         func_080CB9E0(buffer, data_08393FC0[index]);
-        func_0814186C(buffer, destination, 0x80);
+        CpuSet(buffer, destination, 0x80);
         destination += 0x100;
         index++;
     } while (index < count);
@@ -118,8 +118,8 @@ static inline void inlined_0808EE74(void)
  * the code (824/828 bytes). */
 static inline void load_tiles_083BB7F0(u8 *buffer)
 {
-    func_0800543C(buffer, data_083BB7F0);
-    func_0814186C(buffer, (void *)0x0600AB60, 0x1C0);
+    DecompressLz(buffer, data_083BB7F0);
+    CpuSet(buffer, (void *)0x0600AB60, 0x1C0);
 }
 
 void func_0808BAD0(u32 unused, u8 *state)
@@ -129,7 +129,7 @@ void func_0808BAD0(u32 unused, u8 *state)
 
     switch (*state) {
     case 0:
-        func_08141540(0x65);
+        PlaySound(0x65);
         data_03002818->field_44d = 2;
         data_03002818->copy_1244 = data_03002818->source_98c;
         state_block = data_03002818;
@@ -152,7 +152,7 @@ void func_0808BAD0(u32 unused, u8 *state)
         *state = 2;
         break;
     case 2:
-        func_08006ADC(&data_03002730, 2, (u32)func_0808D624);
+        SetRoutine(&data_03002730, 2, (u32)func_0808D624);
         *state = 3;
         break;
     case 3:
@@ -193,8 +193,8 @@ void func_0808BAD0(u32 unused, u8 *state)
              * temporary, spelled through a pointer until fftadecomp-kit#164. */
             fill = &clear;
             *fill = 0;
-            func_0814186C(fill, data_03000E80.map,
-                (data_03000E80.width * data_03000E80.height) | 0x01000000);
+            CpuSet(fill, gBackground1.map,
+                (gBackground1.width * gBackground1.height) | 0x01000000);
             *state = data_0200F294;
         }
         break;
@@ -207,7 +207,7 @@ void func_0808BAD0(u32 unused, u8 *state)
         break;
     case 0xfe:
         buffer = data_02003CB0;
-        g_control_flags_03000940.bg1cnt = 0xAC0A;
+        gDisplayRegisters.bg1cnt = 0xAC0A;
         load_tiles_083BB7F0(buffer);
         data_03002818->field_44d = 0;
         *state = 0xff;

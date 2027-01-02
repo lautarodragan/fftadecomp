@@ -72,7 +72,7 @@ void func_0809836C(SceneObject *object, u16 action, s8 value, u16 option);
 void func_0809A570(void *object, u32 clear, u32 set);
 s32 func_0809B014(SceneObject *object, RoutePoint *route, s32 count,
                   s8 destination_x, s8 destination_z);
-s32 func_08148A98(RoutePoint *route, s32 count);
+s32 SplitLongPathSteps(RoutePoint *route, s32 count);
 SceneObject *func_08099644(void *owner, s8 x, s8 z);
 
 /* An inlined copy of func_0809D620 (src/0809D620.c). */
@@ -126,7 +126,7 @@ void func_0809D464(MovementState *state, SceneObject *object,
     }
     if (found) {
         state->status.counter = 1;
-        length = func_08148A98(route, count);
+        length = SplitLongPathSteps(route, count);
         point = route;
         state->length = length;
         last = count - 1;

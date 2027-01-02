@@ -10,15 +10,15 @@
 struct Event { u16 state, unknown_2; void *value; };
 struct Tween { u16 value; u16 unknown_2; u32 unknown_4, unknown_8; };
 struct State { s16 x,y; u8 delay; u8 unknown_5[3]; void *unknown_8; void *window,*image,*text1,*text2; struct Tween a,b; void *sprite1,*sprite2,*value,*effect; };
-extern struct { u8 unknown_0[0xc2]; u16 field_c2; } data_03003860;
+extern struct { u8 unknown_0[0xc2]; u16 field_c2; } gPaletteBuffer;
 extern u8 data_0839A4F4[],data_088F46CC[],data_0894D7E4[],data_0894B268[],data_08948684[],data_0839A55C[];
 extern void *func_080D6098(int,int,int,int,int,void *,void *,void *);
 extern void func_080D7220(void *,int,int,int,int,int);
 extern void *func_080D3E9C(void *,void *);
 extern void func_080D3F84(void *,int,int);
 extern void *func_080D4704(void *,void *);
-extern int func_080035D0(int);
-extern int func_080035A8(int);
+extern int GetFirstBlendTargetBit(int);
+extern int GetBackgroundDisplayBit(int);
 extern void func_080E0608(struct Tween *,int,int,int);
 extern void func_080E064C(struct Tween *);
 extern u8 func_080E0690(struct Tween *);
@@ -35,7 +35,7 @@ int func_080F123C(void *owner,struct Event *event,struct State *s)
  switch(event->state) {
  case 0:
  s->value=event->value;
- data_03003860.field_c2=0x7fff;
+ gPaletteBuffer.field_c2=0x7fff;
  s->x=104; s->y=32;
  break;
  case 0x100:
@@ -45,18 +45,18 @@ int func_080F123C(void *owner,struct Event *event,struct State *s)
  func_080D3F84(s->image,8,255);
  s->text1=func_080D4704(data_0894B268,owner);
  s->text2=func_080D4704(data_08948684,owner);
- g_control_flags_03000940.winin_lo=0x3f & ~func_080035D0(3);
- g_control_flags_03000940.winin_hi=0x3f;
- g_control_flags_03000940.winout_lo=0x3f & ~func_080035D0(3);
- g_control_flags_03000940.win0h_hi=0;
- g_control_flags_03000940.win0h_lo=0;
- g_control_flags_03000940.win0v_hi=0;
- g_control_flags_03000940.win0v_lo=255;
- g_control_flags_03000940.win1h_hi=0;
- g_control_flags_03000940.win1h_lo=0;
- g_control_flags_03000940.win1v_hi=0;
- g_control_flags_03000940.win1v_lo=255;
- g_control_flags_03000940.display |= 0x6000;
+ gDisplayRegisters.winin_lo=0x3f & ~GetFirstBlendTargetBit(3);
+ gDisplayRegisters.winin_hi=0x3f;
+ gDisplayRegisters.winout_lo=0x3f & ~GetFirstBlendTargetBit(3);
+ gDisplayRegisters.win0h_hi=0;
+ gDisplayRegisters.win0h_lo=0;
+ gDisplayRegisters.win0v_hi=0;
+ gDisplayRegisters.win0v_lo=255;
+ gDisplayRegisters.win1h_hi=0;
+ gDisplayRegisters.win1h_lo=0;
+ gDisplayRegisters.win1v_hi=0;
+ gDisplayRegisters.win1v_lo=255;
+ gDisplayRegisters.display |= 0x6000;
  func_080E0608(&s->a,0,64,60);
  func_080E0608(&s->b,0,64,54);
  s->delay=6;
@@ -74,9 +74,9 @@ int func_080F123C(void *owner,struct Event *event,struct State *s)
  func_080E064C(&s->b);
  func_080DAC40(s->sprite2,s->x,s->y,s->b.value);
  if(func_080E0690(&s->a) && func_080E0690(&s->b)) {
- g_control_flags_03000940.bldcnt_lo=0;
- g_control_flags_03000940.display &= 0x9fff;
- g_control_flags_03000940.display &= ~func_080035A8(3);
+ gDisplayRegisters.bldcnt_lo=0;
+ gDisplayRegisters.display &= 0x9fff;
+ gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
  event->state++;
  }
  break;

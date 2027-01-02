@@ -29,11 +29,11 @@ typedef struct {
 } Global0804E6EC;
 
 extern void *data_0201F548;
-extern u8 data_030008B0[];
-extern u8 data_03000990[];
+extern u8 gBackground2[];
+extern u8 gBackground3[];
 extern Global0804E6EC g_state_02000000;
-extern void *func_08005B28(u32);
-extern void func_08005B40(void *);
+extern void *AllocateTaskMemory(u32);
+extern void FreeTaskMemory(void *);
 extern u8 func_0804F4D4(u8 *buffer);
 extern void InitializeCaption(void *, void *, void *, void *, u32);
 extern void ShowCaption(s32, u32, u32, u32, u32, u32);
@@ -51,11 +51,11 @@ u32 func_0804E6EC(void *owner, Command0804E6EC *command, void *data)
     switch (code) {
     case 1:
         if (state->small_buffer) {
-            func_08005B40(state->small_buffer);
+            FreeTaskMemory(state->small_buffer);
             state->small_buffer = 0;
         }
         if (state->large_buffer) {
-            func_08005B40(state->large_buffer);
+            FreeTaskMemory(state->large_buffer);
             state->large_buffer = 0;
         }
         break;
@@ -65,11 +65,11 @@ u32 func_0804E6EC(void *owner, Command0804E6EC *command, void *data)
         break;
     case 0x100:
         {
-            state->large_buffer = func_08005B28(0x3d8);
-            state->small_buffer = func_08005B28(0x80);
+            state->large_buffer = AllocateTaskMemory(0x3d8);
+            state->small_buffer = AllocateTaskMemory(0x80);
             selection = func_0804F4D4(state->small_buffer);
             InitializeCaption(state->large_buffer, state->small_buffer,
-                          data_030008B0, data_03000990, code);
+                          gBackground2, gBackground3, code);
             ShowCaption(-1, 1, 0xffff, selection,
                           g_state_02000000.option, 0);
             func_0804D91C(0, 1, 30, 2);
@@ -97,9 +97,9 @@ u32 func_0804E6EC(void *owner, Command0804E6EC *command, void *data)
         }
         break;
     case 0x102:
-        func_08005B40(state->small_buffer);
+        FreeTaskMemory(state->small_buffer);
         state->small_buffer = 0;
-        func_08005B40(state->large_buffer);
+        FreeTaskMemory(state->large_buffer);
         state->large_buffer = 0;
         state->result = 0xfffe;
         command->code = 0x105;

@@ -19,11 +19,11 @@ typedef struct {
     u8 kind;
 } TaskPayload;
 
-void *func_08005BFC(void *task);
+void *GetTaskData(void *task);
 
 void *func_0806514C(void *task)
 {
-    const TaskPayload *payload = func_08005BFC(task);
+    const TaskPayload *payload = GetTaskData(task);
     u16 index = payload->count - 1;
 
     switch (payload->kind) {

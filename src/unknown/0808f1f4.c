@@ -38,9 +38,9 @@ extern u32 func_08021C2C(const void *);
 extern u16 func_08021C8C(const void *);
 extern u32 func_08021E60(const void *);
 extern void func_08021D14(const void *, u16 *, u16 *);
-extern void func_08001F34(const void *, s32, s32, u8, u8, u8,
+extern void DrawSprite(const void *, s32, s32, u8, u8, u8,
                           u8, u8, u32, u8, u32);
-extern void func_080018A0(const void *, s32, s32, u8, u8, u8,
+extern void DrawScaledSprite(const void *, s32, s32, u8, u8, u8,
                           u32, u8, u32, s16, s16, u16, u8);
 extern void (*data_0839402C)(const void *, s32, s32, u8, u8, u8,
                             u8, u8, u32, const void *, u32, u32);
@@ -61,7 +61,7 @@ void func_0808F1F4(const void *object, RenderView *view)
                 u32 mode = (u8)func_08021C2C(object) ? 2 : view->mode;
                 u32 parameter = func_08021E60(object);
                 RenderRecord *record = view->record;
-                func_08001F34(graphics,
+                DrawSprite(graphics,
                     record->x + offset_x, record->y + offset_y,
                     record->variant, record->flip_x, record->flip_y,
                     flip_x, flip_y, value, mode, parameter);
@@ -83,7 +83,7 @@ void func_0808F1F4(const void *object, RenderView *view)
                 u32 mode = (u8)func_08021C2C(object) ? 2 : view->mode;
                 u32 parameter = func_08021E60(object);
                 RenderRecord *record = view->record;
-                func_08001F34(graphics,
+                DrawSprite(graphics,
                     record->x + offset_x, record->y + offset_y,
                     record->variant, record->flip_x, record->flip_y,
                     flip_x, flip_y, value, mode, parameter);
@@ -91,7 +91,7 @@ void func_0808F1F4(const void *object, RenderView *view)
                 u32 mode = (u8)func_08021C2C(object) ? 2 : view->mode;
                 u32 parameter = func_08021E60(object);
                 RenderRecord *record = view->record;
-                func_080018A0(graphics,
+                DrawScaledSprite(graphics,
                     record->x + offset_x, record->y + offset_y,
                     0, 0, 0, value, mode, parameter,
                     (s16)scale_x, (s16)scale_y, 0, 0);

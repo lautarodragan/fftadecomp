@@ -14,6 +14,6 @@ typedef char MissionNodeSize[sizeof(struct MissionNode)==12?1:-1];
 extern const struct MissionDefinition gRetentionMissionDefinitions[];
 extern struct MissionNode gRetentionMissionNodes[64];
 extern struct MissionRuntime gRetentionMissionRuntime;
-extern void (*const gRetentionMissionClear)(void*,u32);
+extern void (*const gClearBytes)(void*,u32);
 /* Caller passes a full register; existing ASM consumes low8 of mode. */
 extern void DetachMissionAssignments(struct MissionRecord*,u32);

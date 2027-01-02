@@ -79,7 +79,7 @@ extern void *func_080DD748(void *, s16 *, s16 *, u32);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void *func_080D3E9C(const void *, void *);
 extern u8 func_080DD580(void *);
 extern u8 func_080DD670(void *, u8);
@@ -177,7 +177,7 @@ u32 func_08109B64(void *task, Descriptor08109B64 *descriptor,
             break;
         func_080D49FC(0, 2, 0, payload->x, payload->y);
         payload->resource_task = func_080D4B64(0, data_088ED3F0, 943, 6);
-        g_control_flags_03000940.display |= func_080035A8(2);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
         payload->timeline = func_080D3E9C(data_0894D6B4, task);
         payload->countdown = 0;
         if (func_080DD580(payload->actor_object) != 0
@@ -202,7 +202,7 @@ u32 func_08109B64(void *task, Descriptor08109B64 *descriptor,
         payload->resource_task = func_080D4D2C(payload->resource_task, 0);
         if (payload->resource_task != 0)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         payload->object_task = func_080DBA5C(payload->object_task);
         if (payload->object_task == 0)
             descriptor->phase = 2;

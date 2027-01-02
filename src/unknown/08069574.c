@@ -2,7 +2,7 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern void SelectAudioCue(u32 cue) __asm__("SelectAudioCue");
+extern void PlaySound(u32 cue);
 extern u32 CheckGameFlag(u32 flag) __asm__("CheckGameFlag");
 #define SCENE_HOLDER ((u8 **)ADDRESS_0200F428)
 struct SceneRow { u8 prefix[17]; u8 choice; u8 suffix[14]; };
@@ -12,7 +12,7 @@ void ContinueGameMenuChoice(u8 *caller_state)
 {
     u8 *scene;
     u8 choice;
-    SelectAudioCue(100);
+    PlaySound(100);
     if ((u8)CheckGameFlag(794) == 0) {
         scene = *SCENE_HOLDER;
         choice = ((struct SceneRow *)scene)[167].choice;

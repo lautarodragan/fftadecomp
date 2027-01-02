@@ -12,7 +12,7 @@ struct BattleActionWorkspace {
 };
 typedef char BattleActionWorkspaceSize[(sizeof(struct BattleActionWorkspace) == 1504) ? 1 : -1];
 extern struct BattleActionWorkspace gBattleActionWorkspace;
-extern void ReleaseWorkspaceAllocation(void *pool, void *allocation);
+extern void FreeMemory(void *pool, void *allocation);
 extern void RemoveWorkspaceListEntry(void *list, void *entry);
 extern void DestroyWorkspaceList(void *list);
 extern void ClearWorkspaceRecordList(void *records);
@@ -22,7 +22,7 @@ extern void NotifyWorkspaceOwner(void);
 void EndBattleActionWorkspace(void)
 {
     struct BattleActionWorkspace *workspace = &gBattleActionWorkspace;
-    ReleaseWorkspaceAllocation(workspace->allocation_pool, workspace->transient_allocation);
+    FreeMemory(workspace->allocation_pool, workspace->transient_allocation);
     workspace->transient_allocation = 0;
     workspace->active = 0;
     RemoveWorkspaceListEntry(workspace->owned_list, workspace->list_entry);

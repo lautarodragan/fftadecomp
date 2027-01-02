@@ -169,8 +169,8 @@ typedef struct {
 typedef void (*BufferInitializer)(void *destination, u32 size);
 typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
-extern BufferInitializer g_callbacks_0836D4B8[];
-extern BufferCopier data_0836D4BC[];
+extern BufferInitializer gClearBytes[];
+extern BufferCopier gCopyBytes[];
 extern u8 data_0200F898[];
 extern u8 data_03003B20[];
 
@@ -189,7 +189,7 @@ extern u8 func_080A5994(Sequence080A5B98 *sequence);
 extern u8 func_080A5A7C(Battle080A5B98 *battle, Sequence080A5B98 *sequence);
 extern u8 func_08099C34(void *actor);
 extern s32 func_08099C64(void *actor);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern void *func_080CBB40(void);
 extern void func_080A9270(void);
 extern void func_080A9298(void);
@@ -390,7 +390,7 @@ u8 BattleCallbackProducer_000A5B98(Battle080A5B98 *battle)
     }
     if (battle->flags & 0x200) {
         if (!func_08099C34(sequence->actor))
-            func_08141520(236);
+            PlaySoundOnOwnPlayer(236);
         if (func_08099C64(sequence->actor))
             battle->flags &= ~0x200;
     }
@@ -400,7 +400,7 @@ u8 BattleCallbackProducer_000A5B98(Battle080A5B98 *battle)
         sequence = &battle->sequences[battle->current];
         switch (battle->machine.phase) {
         case 0:
-            data_0836D4BC[0](data_03003B20, func_080CBB40(), 12);
+            gCopyBytes[0](data_03003B20, func_080CBB40(), 12);
             func_080A9270();
             battle->machine.phase = 1;
             break;
@@ -451,7 +451,7 @@ u8 BattleCallbackProducer_000A5B98(Battle080A5B98 *battle)
             model = sequence->actor->model;
             func_08021C84(model, func_08021C8C(model), value);
             battle->unknown_3448 = func_08022840(0x108);
-            data_0836D4BC[0](battle->unknown_3448, sequence->actor->unit,
+            gCopyBytes[0](battle->unknown_3448, sequence->actor->unit,
                              0x108);
             func_0812F194(sequence->selection, &first, &second);
             sequence->actor->unit->b4 = 1;
@@ -568,7 +568,7 @@ u8 BattleCallbackProducer_000A5B98(Battle080A5B98 *battle)
             Action080A5B98 *action = &battle->action;
             Actor080A5B98 *actor = sequence->actor;
 
-            g_callbacks_0836D4B8[0](action, sizeof(*action));
+            gClearBytes[0](action, sizeof(*action));
             action->actor = actor;
             action->span = sequence->span;
             action->target = target;
@@ -598,7 +598,7 @@ u8 BattleCallbackProducer_000A5B98(Battle080A5B98 *battle)
             if (sequence->flags & 0x40)
                 sequence->actor->flags |= 2;
             else
-                data_0836D4BC[0](data_03003B20, func_080CBB40(), 12);
+                gCopyBytes[0](data_03003B20, func_080CBB40(), 12);
             func_0809A68C(sequence->actor, 1);
             {
                 Actor080A5B98 *actor = sequence->actor;
@@ -878,7 +878,7 @@ u8 BattleCallbackProducer_000A5B98(Battle080A5B98 *battle)
             break;
         }
         case 33:
-            data_0836D4BC[0](sequence->actor->unit, battle->unknown_3448, 0x108);
+            gCopyBytes[0](sequence->actor->unit, battle->unknown_3448, 0x108);
             func_08022854(battle->unknown_3448);
             battle->unknown_3448 = 0;
             battle->task = func_080D3508(0x167, sequence, 0);

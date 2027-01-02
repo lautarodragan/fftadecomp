@@ -60,8 +60,8 @@ typedef struct {
 
 extern State08083A00 *data_03002818;
 extern RenderObject08083A00 data_030009E0[];
-extern s32 func_08142950(s32 numerator, s32 denominator);
-extern void func_08141868(const void *source, void *destination, u32 control);
+extern s32 __modsi3(s32 numerator, s32 denominator);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
 extern u16 GetListIndex(MenuList *list, u32 row);
 extern void DrawTextLine(void *context, void *destination, const u8 *text,
                          u32 mode, u32 reset);
@@ -108,10 +108,10 @@ void func_08083A00(s32 index, s16 source_row, MenuList *list)
     line = clamp_row(menu, row);
     /* Called by name: written as %, agbcc keeps &data_03002818 in a callee-saved
        register across the call, where the ROM reloads it afterwards. */
-    tile = (u16)func_08142950(line, menu->rows) * (width << 1) + menu->tile_base;
+    tile = (u16)__modsi3(line, menu->rows) * (width << 1) + menu->tile_base;
     vram = data_03002818->slots[index].vram + (tile << 5);
     zero = 0;
-    func_08141868(&zero, vram, (width << 4) | 0x01000000);
+    CpuFastSet(&zero, vram, (width << 4) | 0x01000000);
 
     entry_index = GetListIndex(&data_03002818->slots[index].list, (s8)row);
     text = table->texts[table->entries[entry_index].text_id];

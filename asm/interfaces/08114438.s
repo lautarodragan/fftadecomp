@@ -14,13 +14,9 @@
 .set data_0894BF40, 0x0894bf40
 .global data_0894DBDC
 .set data_0894DBDC, 0x0894dbdc
-.global func_080035D0
-.thumb_set func_080035D0, 0x080035d1
 .global func_080DAB84
 .thumb_set func_080DAB84, 0x080dab85
 .global func_080DADFC
 .thumb_set func_080DADFC, 0x080dadfd
 .global func_0811435C
 .thumb_set func_0811435C, 0x0811435d
-.global memcpy
-.thumb_set memcpy, 0x081443fd

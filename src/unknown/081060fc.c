@@ -40,7 +40,7 @@ extern const u8 data_083A0268[];
 extern const u8 data_088F468C[];
 extern const u8 data_083A0230[];
 extern const u8 data_0894D690[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *, const void *, int, int, int, void *);
 extern void func_080D38B4(void);
@@ -57,7 +57,7 @@ extern void func_080D4870(const void *, void **, int, void *);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080D3F08(void *);
 extern u8 func_080D48DC(void **, int);
-extern u32 func_080035A8(int);
+extern u32 GetBackgroundDisplayBit(int);
 extern void *func_080D6134(void *);
 extern void *func_080DBA5C(void *);
 
@@ -117,8 +117,8 @@ u32 func_081060FC(void *task, Command081060FC *command, State081060FC *state)
             break;
         if (!func_080D48DC(state->effects, 2))
             break;
-        mask = func_080035A8(2);
-        g_control_flags_03000940 &= ~mask;
+        mask = GetBackgroundDisplayBit(2);
+        gDisplayRegisters &= ~mask;
         state->effect_18 = func_080D6134(state->effect_18);
         if (state->effect_18)
             break;

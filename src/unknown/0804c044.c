@@ -44,9 +44,9 @@ typedef char OneSpriteSizeCheck[sizeof(OneSpriteList)==8 ? 1 : -1];
 extern RestoreDisplayRegistry NativeRestoreDisplayRegistry;
 extern RestoreCursorState *NativeRestoreCursorRoot;
 extern const s8 NativeRestoreCursorMotion[];
-extern void AppendRestoreBank48(const void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32) asm("RetailCall_08001cf0");
-extern void AppendRestoreActiveBank(const void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32) asm("RetailCall_08001f34");
-extern s32 RestoreSignedModulo(s32,s32) asm("RetailCall_08142950");
+extern void DrawFrontSprite(const void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
+extern void DrawSprite(const void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
+extern s32 __modsi3(s32,s32);
 typedef struct MarkerView {
     u8 flags;
     u8 opaque01[23];
@@ -104,15 +104,15 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
                 list = FrameList(record);
 
                 if (record->format == 1)
-                    AppendRestoreBank48(list,record->x,record->y,0,
+                    DrawFrontSprite(list,record->x,record->y,0,
                         0,0,0,0,record->tile_offset,record->priority,0);
                 else
-                    AppendRestoreActiveBank(list,record->x,record->y,0,
+                    DrawSprite(list,record->x,record->y,0,
                         0,0,0,0,record->tile_offset,record->priority,record->palette);
                 if (++record->tick >= record->frames[record->frame_index].duration) {
                     record->tick = 0;
                     if (record->mode_counter == 1)
-                        record->frame_index = RestoreSignedModulo(record->frame_index+1,record->frame_count);
+                        record->frame_index = __modsi3(record->frame_index+1,record->frame_count);
                     else if (record->frame_index+1 < record->frame_count)
                         record->frame_index++;
                 }
@@ -123,28 +123,28 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
                 single_sprite[1] = 0;
                 single_sprite[2] = 0;
                 single_sprite[3] = record->frame_index;
-                AppendRestoreActiveBank(single_sprite,record->x,record->y,record->attributes,
+                DrawSprite(single_sprite,record->x,record->y,record->attributes,
                     0,0,0,0,0,record->priority,record->palette);
                 break;
             case 3:
-                AppendRestoreActiveBank(record->direct_list,record->x,record->y,0,
+                DrawSprite(record->direct_list,record->x,record->y,0,
                     0,0,0,0,0,record->priority,record->palette);
                 break;
             case 4:
-                AppendRestoreBank48(record->direct_list,record->x,record->y,0,
+                DrawFrontSprite(record->direct_list,record->x,record->y,0,
                     0,0,0,0,0,record->priority,record->palette);
                 break;
             case 6:
             {
                 list = FrameList(record);
-                AppendRestoreActiveBank(list,record->x,record->y,0,
+                DrawSprite(list,record->x,record->y,0,
                     0,0,0,0,record->tile_offset,record->priority,0);
                 break;
             }
             case 5:
             {
                 u32 counter, tick;
-                AppendRestoreActiveBank(record->direct_list+8*record->tick,
+                DrawSprite(record->direct_list+8*record->tick,
                     record->x,record->y,0,0,0,0,0,0,record->priority,record->palette);
                 counter = record->mode_counter+1;
                 record->mode_counter = counter;
@@ -177,9 +177,9 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
         }
         SetRestoreRecordCoordinates(NativeRestoreDisplayRegistry.records,1,4,
             gMarkerRoot->view->slide);
-        AppendRestoreBank48(gMarkerBank_083919B0,156,data_030009E0[0x119]*8+1,0,
+        DrawFrontSprite(gMarkerBank_083919B0,156,data_030009E0[0x119]*8+1,0,
             0,0,0,0,0,0,0);
-        AppendRestoreBank48(gMarkerBank_083919BE,224,data_030009E0[0x119]*8+1,0,
+        DrawFrontSprite(gMarkerBank_083919BE,224,data_030009E0[0x119]*8+1,0,
             0,0,0,0,0,0,0);
     }
     marker = gMarkerRoot;
@@ -194,7 +194,7 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
                     x = left - swing;
                 }
                 y = gMarkerRoot->slots[gMarkerRoot->selection].y;
-                AppendRestoreBank48(gMarkerBank_083919C6,x,y,0,0,0,!(gMarkerRoot->flags & 8),0,0,0,0);
+                DrawFrontSprite(gMarkerBank_083919C6,x,y,0,0,0,!(gMarkerRoot->flags & 8),0,0,0,0);
                 if (gMarkerRoot->flags & 2) {
                     gMarkerRoot->phase++;
                     { MarkerState *m = gMarkerRoot; m->phase = MarkerUnsignedModulo(m->phase,48); }
@@ -207,7 +207,7 @@ void CoreRegion_0004C044(u32 unused, const u8 *task)
                 u8 animate;
                 x = marker->slots[marker->selection].x;
                 y = marker->slots[marker->selection].y;
-                AppendRestoreActiveBank(gMarkerBank_083919CE,x,y,0,0,0,0,0,
+                DrawSprite(gMarkerBank_083919CE,x,y,0,0,0,0,0,
                     gMarkerBobOffsets[marker->phase],0,0);
                 animate = gMarkerRoot->flags & 2;
                 if (animate) {

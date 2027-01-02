@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 extern void *NextRequest(void);
-extern void QueueCopy32(void *, u32, u32, u16);
+extern void QueueDmaCopy32(void *, u32, u32, u16);
 
 void TaskConstructor45_0002C008(u32 source_offset, u32 destination_offset)
 {
@@ -10,5 +10,5 @@ void TaskConstructor45_0002C008(u32 source_offset, u32 destination_offset)
     void *request = NextRequest();
     source += 0x06013900;
     destination += 0x06013900;
-    QueueCopy32(request, source, destination, 8);
+    QueueDmaCopy32(request, source, destination, 8);
 }

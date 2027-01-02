@@ -22,7 +22,7 @@ struct Task080A7C9C {
 };
 
 extern void func_0809836C(void *object, u16 action, s8 value, u16 option);
-extern void func_08141520(u16 value);
+extern void PlaySoundOnOwnPlayer(u16 value);
 
 /* Complete [0x080A7C9C, 0x080A7D5E): 194 bytes, 78 instructions.
  */
@@ -38,7 +38,7 @@ u8 func_080A7C9C(void *task)
         next_state = 1;
         goto push_state;
     case 1:
-        func_08141520(0x113);
+        PlaySoundOnOwnPlayer(0x113);
         func_0809836C(state->child, 3, state->child->value_1F, 0);
         state->timer = 22;
         next_state = 2;

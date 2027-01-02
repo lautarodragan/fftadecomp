@@ -1,5 +1,5 @@
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 #define ADDRESS_083A33D4 0x083A33D4
 #define ADDRESS_08504D8C 0x08504D8C
 
@@ -10,8 +10,8 @@ extern void InitCurve(Curve *,s32,s32,u32) __asm__("InitCurve");
 extern void TickCurve(Curve *) __asm__("TickCurve");
 extern u32 CurveDone(Curve *) __asm__("CurveDone");
 extern void SetupLayer(u32,u32,u32,s32,s32,void *,void *) __asm__("SetupLayer");
-extern u16 LayerMask(u32) __asm__("LayerMask");
-extern void SetLayerY(s32,u32) __asm__("SetLayerY");
+extern u16 GetBackgroundDisplayBit(u32);
+extern void SetBackgroundScrollY(s32,u32);
 extern void *CreateAux(const void *,u32,u32,u32,void *) __asm__("CreateAux");
 extern void *CreateObject(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("CreateObject");
 extern void SetPosition(void *,s32,s32,u32) __asm__("SetPosition");
@@ -24,7 +24,7 @@ u32 RemainingBand43_00112594(void *parent,Event *event,SequenceWork *work)
         work->y=event->y;
         InitCurve(&work->scroll,224,106,60);
         SetupLayer(1,2,1,(s16)(work->x-120),(s16)(work->y-work->scroll.value),(void *)0x06008000,(void *)0x06007000);
-        SHADOW.display|=LayerMask(1);
+        SHADOW.display|=GetBackgroundDisplayBit(1);
         work->aux=CreateAux((const void *)ADDRESS_083A33D4,1,4,0,parent);
         work->counter=52;
         break;
@@ -33,7 +33,7 @@ u32 RemainingBand43_00112594(void *parent,Event *event,SequenceWork *work)
     case 256:
         if(!(u8)CurveDone(&work->scroll)) {
             TickCurve(&work->scroll);
-            SetLayerY((s16)(work->y-work->scroll.value),1);
+            SetBackgroundScrollY((s16)(work->y-work->scroll.value),1);
         }
         if(--work->counter==0) {
             InitCurve(&work->jitter,12,104,8);
@@ -46,7 +46,7 @@ u32 RemainingBand43_00112594(void *parent,Event *event,SequenceWork *work)
 
         if(!(u8)CurveDone(&work->scroll)) {
             TickCurve(&work->scroll);
-            SetLayerY((s16)(work->y-work->scroll.value),1);
+            SetBackgroundScrollY((s16)(work->y-work->scroll.value),1);
             bothDone=0;
         }
         if(!(u8)CurveDone(&work->jitter)) {

@@ -26,7 +26,7 @@ struct MenuState08041848 {
 extern u8 data_02003CB0[];
 extern struct MenuState08041848 *g_state_03002810;
 extern void func_080CB9B0(void *object, u32 value);
-extern void func_0814186C(const void *source, void *destination, u32 count);
+extern void CpuSet(const void *source, void *destination, u32 count);
 extern void DrawTextLine(void *context, void *tiles, const void *text,
                           u32 mode, u32 spacing);
 
@@ -37,7 +37,7 @@ void func_08041848(u32 graphic, u16 index, u8 *tiles,
     u8 *source = data_02003CB0;
 
     func_080CB9B0(source, (u8)graphic);
-    func_0814186C(source, tiles, 0x40);
+    CpuSet(source, tiles, 0x40);
     source = resources->entries[index].text;
     DrawTextLine(g_state_03002810->text_state, tiles + 0x80, source, 0, 1);
 }

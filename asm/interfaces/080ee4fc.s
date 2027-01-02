@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global CopyBytes
-.thumb_set CopyBytes, 0x081443fd
 .global CreateAuthoredOwnerOpening
 .thumb_set CreateAuthoredOwnerOpening, 0x080eeef1
 .global CreateDefinitionEffectTask

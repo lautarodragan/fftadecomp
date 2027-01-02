@@ -44,7 +44,7 @@ extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern u8 *func_0808B92C(u32 index, u8 *tiles, u32 column, u32 row);
 extern u8 func_080CB99C(u16 index);
 extern void func_080CB980(void *buffer, u32 index);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void DrawTextLine(void *context, void *tiles, const void *text,
                          u32 mode, u32 spacing);
 
@@ -73,7 +73,7 @@ const u8 *func_08037A30(u32 window, u8 *tiles, s32 x, s32 y, u16 index,
     case 0:
         attributes = (func_080CB99C(index) + 13) << 12;
         func_080CB980(buffer, index);
-        func_0814186C(buffer, tiles, 0x40);
+        CpuSet(buffer, tiles, 0x40);
         tiles += 0x80;
         if (text == 0)
             text = g_table_08526680[g_table_0851D180[index].text_index];
@@ -85,7 +85,7 @@ const u8 *func_08037A30(u32 window, u8 *tiles, s32 x, s32 y, u16 index,
             ((const u8 *)g_table_08521214 + index * sizeof(*items) - 0x1770);
         graphic = items->graphic ? items->graphic + 394 : 0;
         func_080CB980(buffer, graphic);
-        func_0814186C(buffer, tiles, 0x40);
+        CpuSet(buffer, tiles, 0x40);
         attributes = (func_080CB99C(graphic) + 13) << 12;
         tiles += 0x80;
         if (text == 0)
@@ -100,7 +100,7 @@ const u8 *func_08037A30(u32 window, u8 *tiles, s32 x, s32 y, u16 index,
             graphic = 394;
         }
         func_080CB980(buffer, graphic);
-        func_0814186C(buffer, tiles, 0x40);
+        CpuSet(buffer, tiles, 0x40);
         attributes = (func_080CB99C(graphic) + 13) << 12;
         text = g_table_08526680[index + 625];
         tiles += 0x80;

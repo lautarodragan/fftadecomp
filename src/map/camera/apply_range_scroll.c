@@ -26,8 +26,8 @@ typedef struct {
 } ScrollState08019C74;
 
 extern ScrollState08019C74 gMapView;
-extern void func_08003508(s16 coordinate, u8 layer);
-extern void func_08003558(s16 coordinate, u8 layer);
+extern void SetBackgroundScrollX(s16 coordinate, u8 layer);
+extern void SetBackgroundScrollY(s16 coordinate, u8 layer);
 
 static inline s32 adjusted_coordinate(const u16 *adjustment, s16 coordinate)
 {
@@ -47,8 +47,8 @@ void ApplyRangeScroll(void)
         if (gMapView.adjust_y_enabled)
             y = adjusted_coordinate(&gMapView.adjust_y, y);
     }
-    func_08003508(x, 1);
-    func_08003558(y, 1);
-    func_08003508(x, 0);
-    func_08003558(y, 0);
+    SetBackgroundScrollX(x, 1);
+    SetBackgroundScrollY(y, 1);
+    SetBackgroundScrollX(x, 0);
+    SetBackgroundScrollY(y, 0);
 }

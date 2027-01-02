@@ -1,6 +1,6 @@
 struct ListNode { unsigned int word; struct ListNode *previous; struct ListNode *next; };
 struct ListOwner { void *pool; struct ListNode *head; };
-extern void ReleaseListNodeAllocation(void *pool, void *allocation);
+extern void FreeMemory(void *pool, void *allocation);
 void UnlinkAndFreeListNode(struct ListOwner *owner, struct ListNode *node)
 {
     struct ListNode *previous = node->previous;
@@ -13,5 +13,5 @@ void UnlinkAndFreeListNode(struct ListOwner *owner, struct ListNode *node)
         if (next != 0)
             next->previous = node->previous;
     }
-    ReleaseListNodeAllocation(owner->pool, node);
+    FreeMemory(owner->pool, node);
 }

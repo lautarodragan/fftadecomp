@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global ClearRuleCandidate
-.set ClearRuleCandidate, 0x836d4b8
 .global CountActions
 .thumb_set CountActions, 0x80a88e1
 .global CountTargetRows

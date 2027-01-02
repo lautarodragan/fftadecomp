@@ -25,7 +25,7 @@ extern void * CreateDefinitionObject(const void *,u16,s32,s32,s32,u16,u8);
 extern void SetSpriteOrder(void *,s16);
 extern void * RemoveSpriteIfFinished(void *);
 extern void CopyDefinitionRecordCoordinates(const void *,u16 *,u16 *,u16 *);
-extern u32 ReadDisplayHighMaskWord(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern TaskNode * CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
 extern TaskNode * PollDefinitionAuxiliary(TaskNode *);
 extern const u8 gOpeningSequence[],gPositionedSequence[],gPaletteResource[],gAuxiliarySequence[],gMotionRow[],gStageSequence[],gObjectResource[];
@@ -75,7 +75,7 @@ s32 AdvanceAuthoredTargetCoordinateObjectSequence(TaskNode *input_parent,struct 
   work->positioned=CreatePositionedDefinitionTask(work->x,work->y,0,1,1,work->output,gPositionedSequence,parent);
   ConfigureDefinitionResourceCoordinates(0,2,0,work->x,work->y);
   work->palette=CreateDefinitionResource(0,gPaletteResource,904,6);
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
+  mask=GetBackgroundDisplayBit(2);shadow=(u16 *)ADDRESS_03000940;
   previous=*shadow;
   previous|=mask;*shadow=previous;
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
@@ -98,7 +98,7 @@ s32 AdvanceAuthoredTargetCoordinateObjectSequence(TaskNode *input_parent,struct 
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
   work->palette=PollAndReleaseDefinitionResource(work->palette,0);if(work->palette!=0)break;
   /* This clear happens on every reached cleanup entry, before the remaining polls. */
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
+  mask=GetBackgroundDisplayBit(2);shadow=(u16 *)ADDRESS_03000940;
   previous=*shadow;*shadow=previous&~mask;
   work->positioned=PollAndReleasePositionedDefinitionTask(work->positioned);if(work->positioned!=0)break;
   work->object=RemoveSpriteIfFinished(work->object);if(work->object!=0)break;

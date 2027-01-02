@@ -72,7 +72,7 @@ typedef struct State08072C78 {
 
 extern State08072C78 *data_03002818;
 extern Unit08072C78 g_state_02000080[];
-extern void func_08141540(u16 sound);
+extern void PlaySound(u16 sound);
 
 /* Complete target [0x08072C78, 0x08073254), 1500 bytes. */
 void func_08072C78(u16 keys, int fast)
@@ -118,7 +118,7 @@ void func_08072C78(u16 keys, int fast)
         if (!(data_03002818->control.bytes.flags & 2)) {
             if (keys & 0x20) {
                 data_03002818->input_flash = 15;
-                func_08141540(0x72);
+                PlaySound(0x72);
                 data_03002818->control.bits.moving = 1;
                 if (data_03002818->control.bytes.column)
                     data_03002818->control.bytes.column--;
@@ -128,7 +128,7 @@ void func_08072C78(u16 keys, int fast)
                     data_03002818->control.bytes.column = last_column;
             } else if (keys & 0x10) {
                 data_03002818->input_flash = 15;
-                func_08141540(0x72);
+                PlaySound(0x72);
                 data_03002818->control.bits.moving = 1;
                 if (data_03002818->control.bytes.row != last_row) {
                     if (data_03002818->control.bytes.column <= 2)
@@ -145,7 +145,7 @@ void func_08072C78(u16 keys, int fast)
 
             if (keys & 0x40) {
                 data_03002818->input_flash = 15;
-                func_08141540(0x72);
+                PlaySound(0x72);
                 data_03002818->control.bits.moving = 1;
                 if (data_03002818->control.bytes.row)
                     data_03002818->control.bytes.row--;
@@ -156,7 +156,7 @@ void func_08072C78(u16 keys, int fast)
                 }
             } else if (keys & 0x80) {
                 data_03002818->input_flash = 15;
-                func_08141540(0x72);
+                PlaySound(0x72);
                 data_03002818->control.bits.moving = 1;
                 if (data_03002818->control.bytes.row != last_row) {
                     data_03002818->control.bytes.row++;

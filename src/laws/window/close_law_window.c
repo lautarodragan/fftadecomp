@@ -16,7 +16,7 @@ struct DisplayShadowBytes {
     volatile u8 field_68;
 };
 
-extern struct DisplayShadowBytes DisplayShadow;
+extern struct DisplayShadowBytes gDisplayRegisters;
 extern void Call_08022854(void *allocation);
 
 void CloseLawWindow(void)
@@ -24,12 +24,12 @@ void CloseLawWindow(void)
     if (gLawWindow) {
         Call_08022854(gLawWindow->allocation);
         gLawWindow = 0;
-        DisplayShadow.field_68 = 0;
-        DisplayShadow.field_66 = 0;
-        DisplayShadow.field_63 = 0;
-        DisplayShadow.field_59 = DisplayShadow.field_63;
-        DisplayShadow.field_62 = 0;
-        DisplayShadow.field_58 = DisplayShadow.field_62;
-        DisplayShadow.control &= 0xdfff;
+        gDisplayRegisters.field_68 = 0;
+        gDisplayRegisters.field_66 = 0;
+        gDisplayRegisters.field_63 = 0;
+        gDisplayRegisters.field_59 = gDisplayRegisters.field_63;
+        gDisplayRegisters.field_62 = 0;
+        gDisplayRegisters.field_58 = gDisplayRegisters.field_62;
+        gDisplayRegisters.control &= 0xdfff;
     }
 }

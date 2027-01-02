@@ -56,10 +56,10 @@ u32 StepStaggeredEllipseWindowTransition(void *parent, Descriptor *descriptor, P
     switch (descriptor->phase) {
     case ELLIPSE_TRANSITION_INITIALIZE:
         payload->pair = descriptor->object;
-        g_control_flags_03000940.winin_lo = 0x1F;
-        g_control_flags_03000940.winin_hi = 0x3F;
-        g_control_flags_03000940.winout_lo = 0x1F;
-        g_control_flags_03000940.display |= 0x6000;
+        gDisplayRegisters.winin_lo = 0x1F;
+        gDisplayRegisters.winin_hi = 0x3F;
+        gDisplayRegisters.winout_lo = 0x1F;
+        gDisplayRegisters.display |= 0x6000;
         payload->auxiliary_task = CreateDefinitionAuxiliaryTask(gEllipseTransitionAuxiliarySequence, parent);
         InitializeDefinitionRamp(&payload->first_center_y, 0x7C, 0x7C, 0x27);
         InitializeDefinitionRamp(&payload->first_width, 4, 0x78, 0x27);
@@ -91,8 +91,8 @@ u32 StepStaggeredEllipseWindowTransition(void *parent, Descriptor *descriptor, P
         payload->auxiliary_task = PollAndReleaseDefinitionAuxiliaryTask(payload->auxiliary_task);
         if (payload->auxiliary_task == 0 && IsDefinitionRampComplete(&payload->first_width) &&
             IsDefinitionRampComplete(&payload->second_width)) {
-            g_control_flags_03000940.bldcnt_lo = 0;
-            g_control_flags_03000940.display &= 0x9FFF;
+            gDisplayRegisters.bldcnt_lo = 0;
+            gDisplayRegisters.display &= 0x9FFF;
             descriptor->phase = ELLIPSE_TRANSITION_COMPLETE;
         }
         break;

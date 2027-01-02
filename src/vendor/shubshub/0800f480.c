@@ -1,7 +1,7 @@
 #include "abi/upstream/shubshub/pin-f6df61ff/polygon_scanline.h" /* Imported from https://github.com/shubshub/fftadecomp, commit f6df61ff17768901c47265fab4b261ca541e802c; src/0800F480.c; original SHA256 d2f7cd0d9f54523dc6281bde26df70ebd8e130373c457c22947143497adbbd73; original notices retained; no additional license grant. */
 
 // Target: complete [0x0800F480, 0x0800F6A6), 550 executable bytes.
-extern s32 func_08141874(s32, s32);
+extern s32 Mod(s32, s32);
 
 static inline void scale_point(s16 *x, s16 *y, const PolygonScale *s)
 {
@@ -38,7 +38,7 @@ void func_0800F480(const PolygonPoint *vertices, u16 count,
     previous_x = start_x;
     previous_y = start_y;
     for (i = 1; i < count; i++) {
-        u16 index = func_08141874((u16)(first + i), count);
+        u16 index = Mod((u16)(first + i), count);
 
         x = x_offset + vertices[index].x;
         y = y_offset + vertices[index].y - y_base;

@@ -4,8 +4,6 @@
 .set BaseResource, 0x088f548c
 .global ContinuationSequence
 .set ContinuationSequence, 0x08396d9c
-.global CpuSet
-.thumb_set CpuSet, 0x0814186d
 .global CreateContinuation
 .thumb_set CreateContinuation, 0x080dfd8d
 .global CreateDefinition
@@ -16,12 +14,8 @@
 .thumb_set CreateScript, 0x080d4705
 .global DefinitionSequence
 .set DefinitionSequence, 0x08396d88
-.global DisplayShadow
-.set DisplayShadow, 0x03000940
 .global EffectSequence
 .set EffectSequence, 0x08396d70
-.global LayerMask
-.thumb_set LayerMask, 0x080035a9
 .global LoadVariantAsset
 .thumb_set LoadVariantAsset, 0x080d45d1
 .global PlaceResource

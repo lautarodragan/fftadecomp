@@ -92,9 +92,9 @@ extern void func_0809836C(Actor *actor, u16 animation, s8 direction, u16 command
 extern s32 func_08099C34(Actor *actor);
 extern void func_0809A570(Actor *actor, u32 clear, u32 set);
 extern void func_080A8390(s8 first, s8 second, s8 *left, s8 *right);
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 extern void func_080E2C00(void *effect, s16 x, s16 y, s16 z, u8 argument, u8 status);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern s32 func_08099C1C(Actor *actor, s8 x, s8 z);
 extern u32 func_080A83A4(const Position *source, u32 value_08, u32 value_0E,
                          u32 value_0A, u32 value_0C);
@@ -196,7 +196,7 @@ u32 func_080AC05C(State *state, Actor *target, void *task, void *effect)
                 /* The ROM adds 8 to the remainder (0x080AC3E0) before it adds
                  * target->y (0x080AC3E2-0x080AC3E6), as src/080AB358.c and
                  * src/080AB674.c spell the same step. */
-                state->effect_y = (s16)((s16)func_08002804() % 9 + 8) + target->y;
+                state->effect_y = (s16)((s16)NextRandom() % 9 + 8) + target->y;
                 state->effect_z = target->z - state->step_z * 16;
                 state->effect_flag = 1;
                 state->effect_flag2 = 0;
@@ -279,7 +279,7 @@ u32 func_080AC05C(State *state, Actor *target, void *task, void *effect)
         state->count++;
         state->motion.velocity = 0x280;
         state->effect_x = target->x - state->step_x * 16;
-        state->effect_y = (s16)((s16)func_08002804() % 9 + 8) + target->y;
+        state->effect_y = (s16)((s16)NextRandom() % 9 + 8) + target->y;
         state->effect_z = target->z - state->step_z * 16;
         state->effect_flag = 0;
         state->effect_flag2 = 1;
@@ -370,7 +370,7 @@ u32 func_080AC05C(State *state, Actor *target, void *task, void *effect)
         state->actor->x = (((target->x >> 5) + state->step_x) << 5) + 16;
         state->actor->z = (((target->z >> 5) + state->step_z) << 5) + 16;
         state->motion.height = state->actor->y << 8;
-        func_08141520(0x7B);
+        PlaySoundOnOwnPlayer(0x7B);
         if (state->count > 1) {
             state->phase = 7;
             state->timer = 0x20;
@@ -429,7 +429,7 @@ u32 func_080AC05C(State *state, Actor *target, void *task, void *effect)
             func_080E2C00(effect, state->effect_x, state->effect_y, state->effect_z,
                           state->effect_flag, state->effect_flag2);
             func_0809A09C(state->actor);
-            func_08141520(0x89);
+            PlaySoundOnOwnPlayer(0x89);
             return 0;
         }
         break;

@@ -16,14 +16,10 @@
 .thumb_set CreateDefinitionPaletteTask, 0x080d4705
 .global CreateDefinitionStageTask
 .thumb_set CreateDefinitionStageTask, 0x080dfd8d
-.global CreateDefinitionTask
-.thumb_set CreateDefinitionTask, 0x08005b6d
 .global CreatePositionedDefinitionTask
 .thumb_set CreatePositionedDefinitionTask, 0x080d6099
 .global FinishDefinitionSequence
 .thumb_set FinishDefinitionSequence, 0x080d38b5
-.global IsTaskStateTwo
-.thumb_set IsTaskStateTwo, 0x08005bb1
 .global PlaceDefinitionResource
 .thumb_set PlaceDefinitionResource, 0x080d7221
 .global PollAndReleaseActionEffectChild
@@ -38,8 +34,6 @@
 .thumb_set PollDefinitionFadeTask, 0x080dfed9
 .global PollDefinitionPalette
 .thumb_set PollDefinitionPalette, 0x080d4775
-.global RemoveCurrentGroupTask
-.thumb_set RemoveCurrentGroupTask, 0x08005b59
 .global gAuxiliarySequence
 .set gAuxiliarySequence, 0x0894d69c
 .global gChildEntry

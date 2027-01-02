@@ -50,7 +50,7 @@ struct Options {
 enum { WINDOW_CONTROL_MASK = 0xC00 };
 
 struct ControlFlags { u16 display; };
-extern struct ControlFlags g_control_flags_03000940;
+extern struct ControlFlags gDisplayRegisters;
 extern struct Options *data_0200F438;
 extern void InitializeWindowOnDefaultLayers(struct Window *window, u8 x, u8 y,
                          u8 width, u8 height, u16 tile,
@@ -62,7 +62,7 @@ void func_080282D4(struct Dialog *dialog)
     struct Window *window = &dialog->window;
     const struct WindowConfig *config = &dialog->config;
 
-    g_control_flags_03000940.display |= WINDOW_CONTROL_MASK;
+    gDisplayRegisters.display |= WINDOW_CONTROL_MASK;
     InitializeWindowOnDefaultLayers(window, config->x, config->y, config->width,
                  config->height, config->tile, config->color,
                  config->style, config->color == 0x32 ? 0xB : 0xC);

@@ -108,11 +108,11 @@ extern void *func_080DD4A4(void *, u8);
 extern void *func_080DD4C4(void *);
 extern void func_080DBDA0(void *, s16 *, s16 *, s16 *);
 extern s8 func_080DBC88(void *);
-extern u16 func_08141860(s16 horizontal, s16 vertical);
-extern s32 func_08141870(s32 numerator, s32 denominator);
-extern s32 func_08007A4C(u8 angle);
-extern s16 func_08007A60(u8 angle);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern u16 ArcTan2(s16 horizontal, s16 vertical);
+extern s32 Div(s32 numerator, s32 denominator);
+extern s32 Sin(u8 angle);
+extern s16 Cos(u8 angle);
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                            ChildDescriptor *descriptor, void *parent);
 extern u32 func_081031AC(void *, ChildDescriptor *, void *);
 extern u32 func_08103510(void *, ChildDescriptor *, void *);
@@ -187,9 +187,9 @@ u32 func_081037B0(void *task, Descriptor *d, Payload *p)
         p->points[0].y = p->points[4].y + y_offsets.v[facing];
         dx = p->points[4].x - p->points[0].x;
         dy = p->points[4].y - p->points[0].y;
-        angle = func_08141860(dx, dy) >> 8;
-        dx = func_08141870(dx, 4);
-        dy = func_08141870(dy, 4);
+        angle = ArcTan2(dx, dy) >> 8;
+        dx = Div(dx, 4);
+        dy = Div(dy, 4);
         for (i = 1; i < 4; i++) {
             p->points[i].x = p->points[i - 1].x + dx;
             p->points[i].y = p->points[i - 1].y + dy;
@@ -197,10 +197,10 @@ u32 func_081037B0(void *task, Descriptor *d, Payload *p)
         /* Three assignments each: the sine is in r5 (0x0810399C), the
          * product goes back to r5 (0x081039A2) and the shift stays apart
          * (0x081039A4).  One expression folds to an asrs #5. */
-        dx = (s16)func_08007A4C(angle);
+        dx = (s16)Sin(angle);
         dx *= 40;
         dx >>= 8;
-        dy = func_08007A60(angle);
+        dy = Cos(angle);
         dy *= 40;
         dy >>= 8;
         for (i = 1; i < 4; i++) {
@@ -231,7 +231,7 @@ u32 func_081037B0(void *task, Descriptor *d, Payload *p)
             child.status = &p->arrow_status[i];
             child.index = i;
             child.delay = delays.v[i];
-            p->arrows[i] = func_08005B6C(func_081031AC, 0x120, &child, task);
+            p->arrows[i] = CreateTask(func_081031AC, 0x120, &child, task);
         }
         d->phase++;
         break;
@@ -291,7 +291,7 @@ u32 func_081037B0(void *task, Descriptor *d, Payload *p)
             child.start = &p->points[p->index];
             child.end = &p->points[p->index + 1];
             child.status = &p->segment_status[p->index];
-            p->segments[p->index] = func_08005B6C(func_08103510, 0x48, &child,
+            p->segments[p->index] = CreateTask(func_08103510, 0x48, &child,
                                                   task);
         }
         p->index = 0;

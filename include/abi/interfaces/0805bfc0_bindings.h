@@ -23,5 +23,5 @@ typedef char CollectionListOffset[((u32)&((struct CollectionFlowRoot *)0)->list 
 typedef char CollectionIndexOffset[((u32)&((struct CollectionFlowRoot *)0)->selected_index == 0x1bba) ? 1 : -1];
 typedef char CollectionPendingOffset[((u32)&((struct CollectionFlowRoot *)0)->pending_state == 0x2ca0) ? 1 : -1];
 extern struct CollectionFlowRoot *gCollectionFlowRoot;
-extern void PlayCollectionCue(u32);
+extern void PlaySound(u32);
 extern u32 GetListIndex(struct CollectionList *, s8);

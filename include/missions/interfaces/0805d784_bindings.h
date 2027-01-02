@@ -28,7 +28,7 @@ typedef char ChoiceRulesOffset[((u32)&((struct DefinitionChoiceContext*)0)->rule
 typedef char ChoiceSelectedOffset[((u32)&((struct DefinitionChoiceContext*)0)->selected_rule==0x1458)?1:-1];
 extern struct DefinitionChoiceContext *gDefinitionChoiceContext;
 extern struct DefinitionChoiceSave gDefinitionChoiceSave;
-extern u8 gDefinitionDisplay[], gDefinitionSecondaryDisplay[];
+extern u8 gBackground2[], gBackground3[];
 extern void ResetDefinitionWindow(u8,u8,u8,u8);
 extern void ConfigureDefinitionWindow(void*,u32,void*,s16,s16,u8);
 extern u32 ResolveCurrentSceneSelector(u32);

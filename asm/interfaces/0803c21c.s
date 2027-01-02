@@ -8,8 +8,6 @@
 .thumb_set CollectPreviewEntries, 0x0803ad09
 .global ConfigureTransition
 .thumb_set ConfigureTransition, 0x0808a269
-.global CpuSet
-.thumb_set CpuSet, 0x0814186d
 .global DrawBanner
 .thumb_set DrawBanner, 0x0803776d
 .global DrawPreview
@@ -20,8 +18,6 @@
 .thumb_set FillRows, 0x0808b7c1
 .global GridPointer
 .thumb_set GridPointer, 0x0808b8e5
-.global RequestService
-.thumb_set RequestService, 0x08141541
 .global RequestTransition
 .thumb_set RequestTransition, 0x0808a605
 .global gContentCategory
@@ -52,8 +48,6 @@
 .set gDialogResume, 0x0201f483
 .global gDisplayContext
 .set gDisplayContext, 0x03000e30
-.global gInput
-.set gInput, 0x03000000
 .global gPanelWorkspace
 .set gPanelWorkspace, 0x03002810
 .global gPreviewDefinitions

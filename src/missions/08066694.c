@@ -22,7 +22,7 @@ extern u32 UpdateDialog(void);
 extern void SetListCursorFlags(void *, u8);
 extern void UpdateScrollArrowFlags(void *);
 extern void SetCurrentDialog(void *);
-extern u8 *GetTaskPayload(void *);
+extern u8 *GetTaskData(void *);
 extern void SetGameFlag(u16, u8);
 /* Declaration-only bindings to verified original direct targets. */
 
@@ -43,7 +43,7 @@ u32 FinalizePendingRecordSelection(struct SelectionContext *context)
     if (context->data->record_code == 1145)
         SetGameFlag(1409, 1);
     if (context->mode == 4) {
-        u8 *payload = GetTaskPayload(context->task);
+        u8 *payload = GetTaskData(context->task);
         payload[9] &= 247;
     }
     return 1;

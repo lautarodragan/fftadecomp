@@ -52,16 +52,16 @@ typedef struct {
 } Secondary;
 
 extern Secondary gRangeOverlay;
-extern BufferInitializer const g_callbacks_0836D4B8[];
+extern BufferInitializer const gClearBytes[];
 extern u8 HasFrontMapLayer(void);
 extern u8 HasBackMapLayer(void);
 /* The callee takes the last two as u32.  Here they are addresses. */
 extern void SetUpBackground(u8 layer, u8 format, u8 mode, s16 x, s16 y,
                           void *source, void *destination);
-extern u16 func_080035A8(u8 layer);
+extern u16 GetBackgroundDisplayBit(u8 layer);
 extern void ClearRangeOverlay(void);
 extern void CenterRangeOverlay(void);
-extern void *func_08147FD8(u16, u16, s16, u16, u16);
+extern void *StartPaletteRotation(u16, u16, s16, u16, u16);
 
 void OpenRangeOverlay(u32 a, void *b, void *c, u8 d, u16 e, u8 f)
 {
@@ -83,8 +83,8 @@ void OpenRangeOverlay(u32 a, void *b, void *c, u8 d, u16 e, u8 f)
         SetUpBackground(3, state->format, state->primaryMode, width,
                       height, state->source, state->primaryDestination);
         SetUpBackground(1, 0, state->primaryMode, baseX, baseY, (void *)a, b);
-        g_control_flags_03000940.display |= func_080035A8(3);
-        g_control_flags_03000940.display &= ~func_080035A8(state->primaryLayer);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(3);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(state->primaryLayer);
         state->primaryLayer = 3;
     }
 
@@ -92,8 +92,8 @@ void OpenRangeOverlay(u32 a, void *b, void *c, u8 d, u16 e, u8 f)
         SetUpBackground(2, state->format, state->secondaryMode, width,
                       height, state->source, state->secondaryDestination);
         SetUpBackground(0, 0, state->secondaryMode, baseX, baseY, (void *)a, c);
-        g_control_flags_03000940.display |= func_080035A8(2);
-        g_control_flags_03000940.display &= ~func_080035A8(state->secondaryLayer);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(state->secondaryLayer);
         state->secondaryLayer = 2;
     }
 
@@ -106,10 +106,10 @@ void OpenRangeOverlay(u32 a, void *b, void *c, u8 d, u16 e, u8 f)
     secondary->unknown_06 = (a << 18) >> 23;
     secondary->unknown_08 = e;
     secondary->mode = 0;
-    g_callbacks_0836D4B8[0](secondary->buffer, sizeof(secondary->buffer));
+    gClearBytes[0](secondary->buffer, sizeof(secondary->buffer));
     secondary->active = 1;
     ClearRangeOverlay();
     CenterRangeOverlay();
-    secondary->unknown_20 = func_08147FD8(0xA2, 7, -1, 8, 0);
-    secondary->unknown_24 = func_08147FD8(0xA9, 7, -1, 8, 1);
+    secondary->unknown_20 = StartPaletteRotation(0xA2, 7, -1, 8, 0);
+    secondary->unknown_24 = StartPaletteRotation(0xA9, 7, -1, 8, 1);
 }

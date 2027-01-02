@@ -25,7 +25,7 @@ typedef void (*BufferCopier08071704)(void *destination, const void *source,
                                     u32 size);
 
 extern const PaletteEntry08071704 g_table_085273D8[];
-extern BufferCopier08071704 data_0836D4BC[];
+extern BufferCopier08071704 gCopyBytes[];
 extern u8 *data_03002818;
 extern u8 func_080C817C(void *unit);
 extern const u8 *func_080CBB7C(u8 index);
@@ -39,14 +39,14 @@ u8 func_08071704(Unit08071704 *unit, u8 selector)
 
         if (selector == 1) {
             if (entry->first_resource != 0) {
-                data_0836D4BC[0](data_03002818 + 0x228 +
+                gCopyBytes[0](data_03002818 + 0x228 +
                                  (entry->first_slot << 5),
                                  func_080CBB7C(entry->first_resource - 1), 32);
             }
             return entry->first_slot;
         } else {
             if (entry->second_resource != 0) {
-                data_0836D4BC[0](data_03002818 + 0x228 +
+                gCopyBytes[0](data_03002818 + 0x228 +
                                  (entry->second_slot << 5),
                                  func_080CBB7C(entry->second_resource - 1), 32);
             }

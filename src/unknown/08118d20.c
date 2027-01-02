@@ -39,14 +39,14 @@ extern TaskNode *CreatePaletteTask(const void *,TaskNode *);
 extern TaskNode *PollAndReleasePalette(TaskNode *);
 extern TaskNode *CreateRecordMotionTask(u8,u32,void *,u16,u32,TaskNode *);
 extern TaskNode *PollAndReleaseMotion(TaskNode *);
-extern TaskNode *CreateOppositePhaseChild(TaskCallback,u16,const u32 *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const u32 *,TaskNode *);
 extern TaskNode *PollAndReleaseChild(TaskNode *);
 extern void SelectActorFlag256(void *,u8);
 extern const u16 *GetDefinitionValues(void);
 extern u16 *AllocateSequenceBuffer(u32);
-extern void MapDefinitionValues(const u16 *,u16 *,u16,u8);
-extern struct RangeRequestNode *BeginSavedRangeTransition(u32,u32,u32,const u16 *);
-extern struct RangeRequestNode *ReleaseCompletedRangeRequest(struct RangeRequestNode *);
+extern void DarkenColors(const u16 *,u16 *,u16,u8);
+extern struct RangeRequestNode *FadePaletteToColors(u32,u32,u32,const u16 *);
+extern struct RangeRequestNode *FreeFinishedPaletteEffect(struct RangeRequestNode *);
 extern void FreeSequenceBuffer(void *);
 extern void *GetDefinitionTarget(void *,u8);
 extern void *ReadOptionalTargetObject(void *);
@@ -115,28 +115,28 @@ s32 AdvanceAuthoredFourStageTargetSequence(TaskNode *parent,struct AuthoredSeque
         work->motion_child=PollAndReleaseMotion(work->motion_child);
         if(work->motion_child!=0) break;
         first_event[1]=(u32)work->actor;
-        work->first=CreateOppositePhaseChild((TaskCallback)RunFirstStageChild,16,first_event,parent);
+        work->first=CreateTask((TaskCallback)RunFirstStageChild,16,first_event,parent);
         ++event->phase;
         break;
     case 260:
         work->first=PollAndReleaseChild(work->first);
         if(work->first!=0) break;
         second_event[1]=(u32)work->actor;
-        work->second=CreateOppositePhaseChild((TaskCallback)RunSecondStageChild,20,second_event,parent);
+        work->second=CreateTask((TaskCallback)RunSecondStageChild,20,second_event,parent);
         ++event->phase;
         break;
     case 261:
         work->second=PollAndReleaseChild(work->second);
         if(work->second!=0) break;
         third_event[1]=(u32)work->actor;
-        work->third=CreateOppositePhaseChild((TaskCallback)RunThirdStageChild,16,third_event,parent);
+        work->third=CreateTask((TaskCallback)RunThirdStageChild,16,third_event,parent);
         ++event->phase;
         break;
     case 262:
         work->third=PollAndReleaseChild(work->third);
         if(work->third!=0) break;
         fourth_event[1]=(u32)work->actor;
-        work->fourth=CreateOppositePhaseChild((TaskCallback)RunFourthStageChild,16,fourth_event,parent);
+        work->fourth=CreateTask((TaskCallback)RunFourthStageChild,16,fourth_event,parent);
         ++event->phase;
         break;
     case 263:
@@ -154,13 +154,13 @@ s32 AdvanceAuthoredFourStageTargetSequence(TaskNode *parent,struct AuthoredSeque
         source=GetDefinitionValues();
         saved=AllocateSequenceBuffer(192);
         work->saved_values=saved;
-        MapDefinitionValues(source,saved,95,8);
-        work->range=BeginSavedRangeTransition(1,95,30,work->saved_values);
+        DarkenColors(source,saved,95,8);
+        work->range=FadePaletteToColors(1,95,30,work->saved_values);
         ++event->phase;
         break;
     }
     case 266:
-        work->range=ReleaseCompletedRangeRequest(work->range);
+        work->range=FreeFinishedPaletteEffect(work->range);
         if(work->range!=0) break;
         FreeSequenceBuffer(work->saved_values);
         work->delay=1;

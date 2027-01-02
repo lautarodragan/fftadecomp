@@ -29,12 +29,12 @@ extern const u8 data_083A82BA[];
 extern const u8 data_083A82C8[];
 extern const u8 data_083A82EC[];
 extern const u8 data_083A8295[];
-extern Destination0812AF1C data_03000990;
-extern Destination0812AF1C data_030008B0;
+extern Destination0812AF1C gBackground3;
+extern Destination0812AF1C gBackground2;
 extern s32 func_0812B384(u16, u16, s16, s16);
-extern void func_08001F34(const void *, s32, s32, u32, u32, u32, u32,
+extern void DrawSprite(const void *, s32, s32, u32, u32, u32, u32,
                           u32, u32, u32, u32);
-extern void func_08001CF0(const void *, s32, s32, u32, u32, u32, u32,
+extern void DrawFrontSprite(const void *, s32, s32, u32, u32, u32, u32,
                           u32, u32, u32, u32);
 extern void func_0812ADDC(State0812AF1C *, s16, s16);
 
@@ -47,26 +47,26 @@ u32 func_0812AF1C(State0812AF1C *state)
 
     state->frame++;
     x = func_0812B384(state->frame, 30, 240, 80);
-    func_08001F34(data_083A8298, x, 128, 0, 0, 0, 0, 0, 0, 0, 0);
+    DrawSprite(data_083A8298, x, 128, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0812ADDC(state, x + 12, 136);
-    func_08001F34(state->resource, x + 160, 154, 0, 0, 1, 0, 0, 576, 0, 0);
+    DrawSprite(state->resource, x + 160, 154, 0, 0, 1, 0, 0, 576, 0, 0);
 
-    func_08001F34(data_083A82AC,
+    DrawSprite(data_083A82AC,
         (s16)func_0812B384(state->frame, 30, 240, 192),
         16, 0, 0, 0, 0, 0, 0, 0, 0);
-    func_08001F34(data_083A82BA,
+    DrawSprite(data_083A82BA,
         (s16)func_0812B384(state->frame, 30, 240, 192),
         32, 0, 0, 0, 0, 0, 0, 0, 0);
-    func_08001CF0(data_083A82C8,
+    DrawFrontSprite(data_083A82C8,
         (s16)func_0812B384(state->frame, 30, 240, 192),
         48, 0, 0, 0, 0, 0, 0, 0, 0);
 
     offset = func_0812B384(state->frame, 30, 208, 0);
-    *data_03000990.destination = offset;
-    *data_030008B0.destination = offset;
+    *gBackground3.destination = offset;
+    *gBackground2.destination = offset;
     negative_offset = offset;
     negative_offset = -negative_offset;
-    func_08001F34(data_083A82EC, negative_offset + data_083A8295[state->selector],
+    DrawSprite(data_083A82EC, negative_offset + data_083A8295[state->selector],
         8, 0, 0, 0, 0, 0, 0, 0, 0);
 
     if (state->frame < 30) {

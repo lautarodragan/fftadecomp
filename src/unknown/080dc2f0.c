@@ -11,7 +11,7 @@ struct DefinitionLayerExitEvent {
 };
 typedef char DefinitionLayerExitEventMustBe28Bytes[
     sizeof(struct DefinitionLayerExitEvent) == 28 ? 1 : -1];
-extern TaskNode *CreateTaskInCurrentGroup(TaskCallback, u16, const u32 *, TaskNode *);
+extern TaskNode *CreateTask(TaskCallback, u16, const u32 *, TaskNode *);
 extern void DefinitionLayerExitCallback(TaskNode *, u16 *, void *);
 
 TaskNode *RemainingBand43_000DC2F0(void *record, u8 gate, u16 parameter,
@@ -22,6 +22,6 @@ TaskNode *RemainingBand43_000DC2F0(void *record, u8 gate, u16 parameter,
     event.range_gate = gate;
     event.range_parameter = parameter;
     event.layer = 3;
-    return CreateTaskInCurrentGroup(DefinitionLayerExitCallback, 16,
+    return CreateTask(DefinitionLayerExitCallback, 16,
                                     (const u32 *)&event, parent);
 }

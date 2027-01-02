@@ -12,7 +12,7 @@ extern void *CreateObject(void) __asm__("RetailCall_0808f79c");
 extern u32 GetCellHeight(u32,u32);
 extern void WorldToMap(int,int,int,s16*,s16*,s16*);
 extern void MapToScreen(int,int,s16*,s16*);
-extern void Draw(const void*,int,int,int,int,int) __asm__("RetailCall_08001dac");
+extern void DrawFrontSpritePlain(const void*,int,int,int,int,int);
 extern void Position(void*,int,int,int) __asm__("RetailCall_0808efcc");
 void UpdateBattleControllerObject(struct State *state) __asm__("CoreFrontier_00025238");
 void UpdateBattleControllerObject(struct State *state)
@@ -32,7 +32,7 @@ void UpdateBattleControllerObject(struct State *state)
     worldZ=(s16)z;
     WorldToMap(worldX,height,worldZ,&sx,&sy,&sz);
     MapToScreen(sx,sy,&sx,&sy);
-    Draw((const void*)ADDRESS_08391554,sx-5,sy-ObjectVerticalOffsets[state->index>>1],0,0,0);
+    DrawFrontSpritePlain((const void*)ADDRESS_08391554,sx-5,sy-ObjectVerticalOffsets[state->index>>1],0,0,0);
     if(state->object) Position(state->object,worldX,height,worldZ);
 }
 

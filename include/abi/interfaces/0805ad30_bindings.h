@@ -9,5 +9,5 @@ struct InventoryFlowRoot {
 };
 typedef char InventoryPendingOffset[((u32)&((struct InventoryFlowRoot *)0)->pending_state == 0x2ca0) ? 1 : -1];
 extern struct InventoryFlowRoot *gInventoryFlowRoot;
-extern void PlayInventoryCue(u32);
+extern void PlaySound(u32);
 extern u32 HasNonzeroExtensionInventoryCount(void);

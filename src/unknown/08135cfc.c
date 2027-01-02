@@ -17,7 +17,7 @@ typedef struct {
 
 extern State08135CFC g_state_02000000;
 extern void func_08135D38(void);
-extern void func_08148540(void);
+extern void StopAllPaletteEffects(void);
 extern void func_08135F40(void);
 
 void func_08135CFC(u8 mode)
@@ -25,7 +25,7 @@ void func_08135CFC(u8 mode)
     if (mode != g_state_02000000.mode) {
         g_state_02000000.mode = mode;
         func_08135D38();
-        func_08148540();
+        StopAllPaletteEffects();
         func_08135F40();
     }
 }

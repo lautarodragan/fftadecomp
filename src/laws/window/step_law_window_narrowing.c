@@ -26,8 +26,8 @@ typedef struct {
 
 extern BorderState *gLawWindow;
 extern const u16 data_083C4AD8[];
-extern BorderMap data_03000990;
-extern BorderMap data_030008B0;
+extern BorderMap gBackground3;
+extern BorderMap gBackground2;
 extern u16 GetTilemapIndex(u8 x, u8 y, u8 width);
 extern void DrawAddedLawName(void);
 
@@ -44,7 +44,7 @@ u32 StepLawWindowNarrowing(void)
     if (gLawWindow->step == 5)
         finished = 1;
     source = data_083C4AD8;
-    destination = data_03000990.map +
+    destination = gBackground3.map +
         GetTilemapIndex(gLawWindow->x + offset, gLawWindow->y, 32);
     destination[0] = 0;
     destination[1] = 0;
@@ -61,7 +61,7 @@ u32 StepLawWindowNarrowing(void)
     }
 
     source += 26;
-    destination = data_03000990.map +
+    destination = gBackground3.map +
         GetTilemapIndex(gLawWindow->x + offset, gLawWindow->y + 1, 32);
     destination[0] = 0;
     destination[1] = 0;
@@ -79,7 +79,7 @@ u32 StepLawWindowNarrowing(void)
     }
 
     source += 26;
-    destination = data_03000990.map +
+    destination = gBackground3.map +
         GetTilemapIndex(gLawWindow->x + offset,
                       gLawWindow->height * 2 + gLawWindow->y + 2, 32);
     destination[0] = 0;
@@ -105,8 +105,8 @@ u32 StepLawWindowNarrowing(void)
 
         index = GetTilemapIndex(gLawWindow->x + offset,
                              i * 2 + 2 + gLawWindow->y, 32);
-        destination = data_03000990.map + index;
-        background = data_030008B0.map + index;
+        destination = gBackground3.map + index;
+        background = gBackground2.map + index;
         background_left = background - 2;
         background_left[0] = 0;
         destination[0] = 0;

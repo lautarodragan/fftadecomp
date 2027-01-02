@@ -34,7 +34,7 @@ typedef struct {
     u16 pressed;
 } InputState;
 
-extern InputState data_03000000;
+extern InputState gKeys;
 extern void *func_08096D7C(void);
 extern struct Context *func_080BCA24(void *argument);
 extern u8 func_080BCA40(void *context, u16 parameter);
@@ -53,7 +53,7 @@ u32 func_0812B980(void *object, ContextScript *script, ContextPayload *payload)
         script->state = 0x101;
         break;
     case 0x101:
-        if (func_080BCA40(payload->context, data_03000000.pressed) == 0) {
+        if (func_080BCA40(payload->context, gKeys.pressed) == 0) {
             func_080BCA54(payload->context);
             script->state = 0x102;
         }

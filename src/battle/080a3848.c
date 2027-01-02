@@ -41,10 +41,10 @@ typedef struct {
 typedef void (*BufferCopier)(void *, const void *, u32);
 typedef void (*BufferInitializer)(void *, u32);
 
-extern BattleSelectionCountState gBattleSelectionCountState __asm__("g_state_0200F390");
+extern BattleSelectionCountState gTitleResult;
 extern void *gBattleActionUnitPair[2] __asm__("data_0200F3F0");
-extern BufferCopier const gSelectionEntryCopyCallbacks[] __asm__("data_0836D4BC");
-extern BufferInitializer const gSelectionEntryClearCallbacks[] __asm__("g_callbacks_0836D4B8");
+extern BufferCopier const gCopyBytes[];
+extern BufferInitializer const gClearBytes[];
 
 extern BattleSelectionActorView *FindContentEntryWithUnitFlag12(void *context) __asm__("func_08099544");
 extern void InitializeGlobalBattleActionState(u16 first_id, u16 second_id, u8 mode) __asm__("func_0812F2A4");
@@ -78,9 +78,9 @@ void FilterAndCompactBattleSelectionEntries(BattleSelectionFilterState *state, v
 
         InitializeGlobalBattleActionState(state->first_id, state->second_id, mode);
         if (UnitField27HasBit15(state->object->unit))
-            gBattleSelectionCountState.eligible_actor_count = CountContextEligibleActors(context);
+            gTitleResult.eligible_actor_count = CountContextEligibleActors(context);
         else
-            gBattleSelectionCountState.eligible_actor_count = CountAlternateContextEligibleActors(context);
+            gTitleResult.eligible_actor_count = CountAlternateContextEligibleActors(context);
 
         mask = 0;
         for (j = 0; j < SELECTION_EFFECT_SLOT_COUNT; j++) {
@@ -102,9 +102,9 @@ void FilterAndCompactBattleSelectionEntries(BattleSelectionFilterState *state, v
         if (state->entries[i - 1].object != 0) {
             i++;
         } else {
-            gSelectionEntryCopyCallbacks[0](&state->entries[i - 1], &state->entries[i],
+            gCopyBytes[0](&state->entries[i - 1], &state->entries[i],
                              (SELECTION_COMPACT_LIMIT - i) * sizeof(BattleSelectionFilterEntry));
-            gSelectionEntryClearCallbacks[0](&state->entries[SELECTION_COMPACT_LAST_SLOT],
+            gClearBytes[0](&state->entries[SELECTION_COMPACT_LAST_SLOT],
                                     sizeof(BattleSelectionFilterEntry));
             retries++;
         }

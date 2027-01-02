@@ -26,14 +26,14 @@ typedef struct {
 } BorderMap;
 
 extern BorderState *gLawWindow;
-extern BorderMap data_03000990;
-extern BorderMap data_030008B0;
+extern BorderMap gBackground3;
+extern BorderMap gBackground2;
 
 void *NextLawWindowTransfer(void);
 u16 GetTilemapIndex(u8 x, u8 y, u8 width);
-void func_08000A98(void *request, const void *source, void *destination,
+void QueueDmaCopy16(void *request, const void *source, void *destination,
                    u16 count);
-void func_08000BAC(void *request, const void *source, void *destination,
+void QueueDmaCopyRows16(void *request, const void *source, void *destination,
                    u16 width, u16 height, u16 source_stride,
                    u16 destination_stride);
 
@@ -45,30 +45,30 @@ u32 StepLawWindowClosing(void)
         const u16 *source = gLawWindow->tiles;
         u16 *destination;
 
-        destination = data_03000990.map +
+        destination = gBackground3.map +
             GetTilemapIndex(gLawWindow->x,
                           y + gLawWindow->height * 2, 32);
         if (gLawWindow->progress == gLawWindow->initial)
-            func_08000A98(NextLawWindowTransfer(), source, destination, 26);
+            QueueDmaCopy16(NextLawWindowTransfer(), source, destination, 26);
 
-        destination = data_03000990.map +
+        destination = gBackground3.map +
             GetTilemapIndex(gLawWindow->x,
                           y + (gLawWindow->progress - 1) * 2, 32);
-        func_08000BAC(NextLawWindowTransfer(), source, destination, 26, 2, 52, 64);
+        QueueDmaCopyRows16(NextLawWindowTransfer(), source, destination, 26, 2, 52, 64);
 
-        destination = data_030008B0.map +
+        destination = gBackground2.map +
             GetTilemapIndex(gLawWindow->x + 1,
                           y + (gLawWindow->progress - 1) * 2, 32);
-        func_08000BAC(NextLawWindowTransfer(), source, destination, 26, 2, 52, 64);
+        QueueDmaCopyRows16(NextLawWindowTransfer(), source, destination, 26, 2, 52, 64);
     }
 
     gLawWindow->progress--;
     if (gLawWindow->progress == 0) {
         void *request = NextLawWindowTransfer();
-        u16 *destination = data_03000990.map +
+        u16 *destination = gBackground3.map +
             GetTilemapIndex(gLawWindow->x, gLawWindow->y, 32);
 
-        func_08000BAC(request, gLawWindow->tiles,
+        QueueDmaCopyRows16(request, gLawWindow->tiles,
                        destination, 26, 2, 52, 64);
     }
     return gLawWindow->progress == 0;

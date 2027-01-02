@@ -1,12 +1,12 @@
 #include "engine/tasks/task_tree.h"
 
-extern u32 IsTaskStateTwo(const TaskNode *task);
+extern u32 IsTaskDone(const TaskNode *task);
 
 TaskNode *PollAndReleaseDefinitionChild(TaskNode *task)
 {
     if (task != 0) {
-        if (IsTaskStateTwo(task) != 0) {
-            RemoveCurrentGroupTask(task);
+        if (IsTaskDone(task) != 0) {
+            DestroyTask(task);
             return 0;
         }
     }

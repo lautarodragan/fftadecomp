@@ -14,7 +14,5 @@
 .thumb_set SetSelectedFlag, 0x080dbed5
 .global SetSelectedVisibility
 .thumb_set SetSelectedVisibility, 0x080dd809
-.global gCopyRoutine
-.set gCopyRoutine, 0x0836d4bc
 .global gToggleSequence
 .set gToggleSequence, 0x08395618

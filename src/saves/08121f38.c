@@ -14,7 +14,7 @@ struct Queue08121F38 {
 };
 
 extern struct Queue08121F38 data_02002190;
-extern void func_08009FD0(void);
+extern void StartQueuedStoryScene(void);
 
 /* Complete [0x08121F38, 0x08121F7E): 70 bytes, 31 instructions. */
 u8 func_08121F38(void)
@@ -30,7 +30,7 @@ u8 func_08121F38(void)
     if (queue->count == 0) {
         result = 0;
     } else {
-        func_08009FD0();
+        StartQueuedStoryScene();
         result = 1;
     }
     return result;

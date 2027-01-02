@@ -8,7 +8,7 @@ extern void CopyNativeWindowPlaneRows(u32) asm("RetailCall_0808aa18");
 extern void DrawNoticeWindow(volatile u16 *,u32,u32,u32,u32,u32,u32,u32);
 extern u16 *ResolveNativeWindowTilemap(u32,u32,u32,u32) asm("RetailCall_0808b8e4");
 extern void WriteNativeWindowTilePairs(u32,u16 *,u16,u16,u16) asm("RetailCall_0808b7c0");
-extern void FillNativeWindowHalfwords(const void *,void *,u32) asm("RetailCall_0814186c");
+extern void CpuSet(const void *,void *,u32);
 extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
 void InitializeNativeCompactTextWindow(void) asm("CoreRegion_000457B0");
 void InitializeNativeCompactTextWindow(void)
@@ -40,6 +40,6 @@ void InitializeNativeCompactTextWindow(void)
     WriteNativeWindowTilePairs(6,tiles,0x24f,13,0xb000);
     zero_address=&zero;
     *zero_address=0;
-    FillNativeWindowHalfwords(&zero,(void *)0x0600c9e0,0x010001e0);
+    CpuSet(&zero,(void *)0x0600c9e0,0x010001e0);
     DrawTextLine(NativeWindowContext+3148,0x0600ca20,NativeWindowTextResources[15],5,1);
 }

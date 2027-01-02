@@ -11,7 +11,7 @@ struct InterpolatedSceneEffect {
     void *overlay;
 };
 struct SceneDisplay {u16 control;};
-extern struct SceneDisplay gSceneDisplay;
+extern struct SceneDisplay gDisplayRegisters;
 
 extern u32 SetSceneResource(const void*,u32,u32,u32,u32) asm("RetailCall_080D45D0");
 extern u32 ResumeScene(void) asm("RetailCall_080D35D8");
@@ -24,7 +24,7 @@ extern u32 AdvanceSceneInterpolation(struct SceneInterpolation*) asm("RetailCall
 extern u32 SetSceneEffectPosition(void*,s32,s32,u32) asm("RetailCall_080DAC40");
 extern u32 SceneInterpolationDone(struct SceneInterpolation*) asm("RetailCall_080E0690");
 extern u32 FinishSceneStage(void) asm("RetailCall_080D8D78");
-extern u32 SceneLayerMask(u32) asm("RetailCall_080035A8");
+extern u32 GetBackgroundDisplayBit(u32);
 extern void *DeleteSceneEffectObject(void*) asm("RetailCall_080D9B64");
 typedef char WorkSize[(sizeof(struct InterpolatedSceneEffect)==32)?1:-1];
 typedef char InterpolationSize[(sizeof(struct SceneInterpolation)==12)?1:-1];
@@ -56,17 +56,17 @@ u32 AdvanceInterpolatedSceneEffect(void *owner,struct SceneContext *context,stru
         if(!(u8)SceneInterpolationDone(&work->interpolation)) break;
         FinishSceneStage();
         {
-            u32 mask=SceneLayerMask(2);
-            u32 control=gSceneDisplay.control;
+            u32 mask=GetBackgroundDisplayBit(2);
+            u32 control=gDisplayRegisters.control;
             control&=~mask;
-            gSceneDisplay.control=control;
+            gDisplayRegisters.control=control;
         }
         {
-            u32 mask=SceneLayerMask(3);
-            u32 control=gSceneDisplay.control;
+            u32 mask=GetBackgroundDisplayBit(3);
+            u32 control=gDisplayRegisters.control;
             control&=~mask;
             control&=0xDFFF;
-            gSceneDisplay.control=control;
+            gDisplayRegisters.control=control;
         }
         context->state++;
         break;

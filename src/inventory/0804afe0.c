@@ -72,15 +72,15 @@ typedef struct {
 } MenuUnit;
 
 extern MenuState *g_state_03002810;
-extern MenuInput data_03000000;
+extern MenuInput gKeys;
 extern MenuUnit data_030009E0[];
 extern u8 data_0201F536;
 extern u8 data_0201F537;
 extern u8 data_0201F538;
 extern u8 data_0201F539;
 extern u8 data_030027A4;
-extern u8 data_03000990[];
-extern u8 data_030008B0[];
+extern u8 gBackground3[];
+extern u8 gBackground2[];
 extern u8 data_02003CB0[];
 extern const u16 data_0852A212[];
 extern void func_08035720(void);
@@ -91,7 +91,7 @@ extern void StartDialog(void *window, u32 layer, u32 page, void *a3, void *a4,
 extern u16 UpdateDialog(void);
 extern void ContinueDialog(void);
 extern u8 GetDialogChoice(void);
-extern void func_08141540(u32 sound);
+extern void PlaySound(u32 sound);
 extern u8 func_08038734(void);
 extern void func_0804A6B0(u32 count, u32 mode);
 extern void func_0808A604(u32 unit, u32 animation);
@@ -117,12 +117,12 @@ void func_0804AFE0(s32 index)
         func_08031708(0x46);
         g_state_03002810->requestFlags[index] = 0;
         StartDialog(g_state_03002810->region.tail.window, 1, 7,
-                     data_03000990, data_030008B0, 2, 2, 24, 4, 203);
+                     gBackground3, gBackground2, 2, 2, 24, 4, 203);
         g_state_03002810->region.slots[index].stage = 2;
         break;
     case 2:
         UpdateDialog();
-        if (data_03000000.pressed & 1)
+        if (gKeys.pressed & 1)
         {
             ContinueDialog();
             data_0201F536 = 3;
@@ -135,7 +135,7 @@ void func_0804AFE0(s32 index)
         u8 *count;
 
         func_08031714();
-        func_08141540(0x65);
+        PlaySound(0x65);
         count = &data_0201F539;
         *count = func_08038734();
         func_0804A6B0(*count, 1);
@@ -169,11 +169,11 @@ void func_0804AFE0(s32 index)
         func_08031714();
         g_state_03002810->region.tail.flags = 0x23;
         func_0804ADC8(5, g_state_03002810->region.tail.positions, 0, 1);
-        if (data_03000000.held & 0xF0)
+        if (gKeys.held & 0xF0)
             break;
-        if (data_03000000.pressed & 1)
+        if (gKeys.pressed & 1)
         {
-            func_08141540(0x64);
+            PlaySound(0x64);
             if (g_state_03002810->region.tail.cursor == g_state_03002810->region.tail.count - 1)
             {
                 func_0808A604(5, 5);
@@ -201,9 +201,9 @@ void func_0804AFE0(s32 index)
                 g_state_03002810->region.slots[index].stage = 9;
             }
         }
-        else if (data_03000000.pressed & 2)
-            func_08141540(0x6A);
-        else if (data_03000000.pressed & 4)
+        else if (gKeys.pressed & 2)
+            PlaySound(0x6A);
+        else if (gKeys.pressed & 4)
         {
             if (g_state_03002810->region.tail.cursor != g_state_03002810->region.tail.count - 1)
             {
@@ -216,7 +216,7 @@ void func_0804AFE0(s32 index)
                     func_08031708(0x3F);
                     g_state_03002810->region.tail.flags |= 0x10;
                     text = g_state_03002810->choices[g_state_03002810->region.tail.cursor].id + 0x439;
-                    OpenHelpDialog(data_02003CB0, text, data_03000990, data_030008B0);
+                    OpenHelpDialog(data_02003CB0, text, gBackground3, gBackground2);
                     SetDialogCursorTile(-288);
                     g_state_03002810->region.slots[index].stage = 17;
                 }
@@ -227,7 +227,7 @@ void func_0804AFE0(s32 index)
                     g_state_03002810->savedDisplay = data_030027A4;
                     func_08031708(0x3F);
                     g_state_03002810->region.tail.flags |= 0x10;
-                    OpenHelpDialog(data_02003CB0, text, data_03000990, data_030008B0);
+                    OpenHelpDialog(data_02003CB0, text, gBackground3, gBackground2);
                     SetDialogCursorTile(-288);
                     g_state_03002810->region.slots[index].stage = 17;
                 }
@@ -237,7 +237,7 @@ void func_0804AFE0(s32 index)
     case 6:
         if (g_state_03002810->region.slots[index + 1].event & 1)
         {
-            func_08141540(0x64);
+            PlaySound(0x64);
             if (g_state_03002810->region.slots[index + 1].kind == 1)
                 g_state_03002810->choices[g_state_03002810->region.tail.cursor].id =
                     func_08038524(g_state_03002810->choices[g_state_03002810->region.tail.cursor].id,
@@ -264,9 +264,9 @@ void func_0804AFE0(s32 index)
         }
         break;
     case 18:
-        data_03000000.pressed = 0;
-        data_03000000.held = 0;
-        data_03000000.repeat = 0;
+        gKeys.pressed = 0;
+        gKeys.held = 0;
+        gKeys.repeat = 0;
         if (g_state_03002810->delay)
             g_state_03002810->delay--;
         else
@@ -296,7 +296,7 @@ void func_0804AFE0(s32 index)
         func_08031708(0x40);
         g_state_03002810->requestFlags[index] = 0;
         StartDialog(g_state_03002810->region.tail.window, 1, 8,
-                     data_03000990, data_030008B0, 2, 1, 24, 4, 203);
+                     gBackground3, gBackground2, 2, 1, 24, 4, 203);
         SetDialogCursorTile(-288);
         func_0804AD44(27, 36, 67, 36, 0, 243);
         g_state_03002810->timer = 0;

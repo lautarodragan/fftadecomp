@@ -73,7 +73,7 @@ typedef struct {
     u16 repeated;
 } InputState;
 
-extern InputState data_03000000;
+extern InputState gKeys;
 extern MenuState *data_03002818;
 extern u16 GetListIndex(MenuList *list, u32 row);
 extern u16 CountVisibleListRows(MenuList *list);
@@ -81,7 +81,7 @@ extern u8 CanScrollList(MenuList *list, u16 direction);
 extern void func_08080F68(MenuList *list, s8 row, u8 mode, u8 style);
 extern void func_0807BCD8(u8 kind);
 extern void UpdateScrollArrowFlags(void *control);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 extern void func_080837AC(u32 index, u8 direction, s8 row, u8 refresh);
 
 /* One owner's view of the state: its 204-byte record starts at 0x2C88. */
@@ -104,7 +104,7 @@ u8 CoreScene34_00083C08(u32 index)
         data_03002818->delay--;
         return 6;
     }
-    if (data_03000000.pressed == 4) {
+    if (gKeys.pressed == 4) {
         u16 selected = GetListIndex(&data_03002818->records[index].list,
             SignedCursorRow(&data_03002818->records[index].cursor));
         MenuSlot *slot = (MenuSlot *)((u8 *)data_03002818 + index * sizeof(MenuRecord));
@@ -114,20 +114,20 @@ u8 CoreScene34_00083C08(u32 index)
         MenuEntry *entry = (MenuEntry *)(position * sizeof(MenuEntry) + (u32)entries);
         slot->record.value = entry->value;
         if (entry->value == 0) {
-            func_08141540(106);
+            PlaySound(106);
             return 6;
         }
         return 10;
     }
-    if (data_03000000.pressed == 1) {
+    if (gKeys.pressed == 1) {
         data_03002818->records[index].action = 1;
-    } else if (data_03000000.pressed == 2) {
+    } else if (gKeys.pressed == 2) {
         data_03002818->records[index].action = 2;
-    } else if (data_03000000.repeated == 128) {
+    } else if (gKeys.repeated == 128) {
         MenuSlot *slot = (MenuSlot *)(index * sizeof(MenuRecord) + (u32)data_03002818);
         cursor = &slot->record.cursor; old_row = CursorRow(cursor);
         next = SignedCursorRow(cursor) + 1;
-        if (data_03000000.held & 512) {
+        if (gKeys.held & 512) {
             u16 page, offset, count;
             s16 row;
             /* The one-trip loop weights the page read, so the page and the
@@ -143,7 +143,7 @@ u8 CoreScene34_00083C08(u32 index)
                         slot->record.list.offset = offset + page;
                     else
                         slot->record.list.offset = offset + page - (offset + page * 2 - count);
-                    func_08141540(109);
+                    PlaySound(109);
                     UpdateScrollArrowFlags(data_03002818->records[index].settings);
                     return 4;
                 } else {
@@ -160,20 +160,20 @@ u8 CoreScene34_00083C08(u32 index)
             func_0807BCD8(table->entries[selected].preview_kind);
         }
         if ((s8)next < CountVisibleListRows(&data_03002818->records[index].list)) {
-            func_08141540(109);
+            PlaySound(109);
             func_08080F68(&data_03002818->records[index].list, (s8)old_row, 12, 11);
             func_080837AC(index, 128, (s8)next, 0);
         } else if (CanScrollList(&data_03002818->records[index].list, 128)) {
-            func_08141540(109);
+            PlaySound(109);
             func_08080F68(&data_03002818->records[index].list, (s8)old_row, 12, 11);
             func_080837AC(index, 128, (s8)next, 1);
             return 7;
         }
-    } else if (data_03000000.repeated == 64) {
+    } else if (gKeys.repeated == 64) {
         MenuSlot *slot = (MenuSlot *)(index * sizeof(MenuRecord) + (u32)data_03002818);
         cursor = &slot->record.cursor; old_row = CursorRow(cursor);
         next = SignedCursorRow(cursor) - 1;
-        if (data_03000000.held & 512) {
+        if (gKeys.held & 512) {
             u16 page, offset, row; /* same lever as above */
             do { page = slot->record.list.page_size; } while (0);
             offset = slot->record.list.offset;
@@ -187,7 +187,7 @@ u8 CoreScene34_00083C08(u32 index)
                     slot->record.list.offset = offset - page;
                 else
                     slot->record.list.offset = 0;
-                func_08141540(109);
+                PlaySound(109);
                 UpdateScrollArrowFlags(data_03002818->records[index].settings);
                 return 4;
             }
@@ -198,18 +198,18 @@ u8 CoreScene34_00083C08(u32 index)
             func_0807BCD8(table->entries[selected].preview_kind);
         }
         if ((s8)next >= 0) {
-            func_08141540(109);
+            PlaySound(109);
             func_08080F68(&data_03002818->records[index].list, (s8)old_row, 12, 11);
             func_080837AC(index, 64, (s8)next, 0);
         } else if (CanScrollList(&data_03002818->records[index].list, 64)) {
-            func_08141540(109);
+            PlaySound(109);
             func_08080F68(&data_03002818->records[index].list, (s8)old_row, 12, 11);
             func_080837AC(index, 64, (s8)next, 1);
             return 7;
         }
-    } else if (data_03000000.pressed == 32) {
+    } else if (gKeys.pressed == 32) {
         data_03002818->records[index].action = 32;
-    } else if (data_03000000.pressed == 16) {
+    } else if (gKeys.pressed == 16) {
         data_03002818->records[index].action = 16;
     }
     return 6;

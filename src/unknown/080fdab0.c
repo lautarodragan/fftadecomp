@@ -51,7 +51,7 @@ u32 AdvanceRecordContinuationSequence(TaskNode *parent, EventRecord *event,
                 followup.selector = 158;
                 followup.mode = 1;
                 followup.source = work->source;
-                work->followup = CreateOppositePhaseTask(FollowupCallback, 64,
+                work->followup = CreateTask(FollowupCallback, 64,
                                                           &followup, parent);
                 event->state++;
             }

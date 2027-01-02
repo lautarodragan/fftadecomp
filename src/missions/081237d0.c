@@ -5,7 +5,7 @@ typedef char UnitBankOffsetCheck[(unsigned)&((struct ScenePopulationContext *)0)
 extern const struct ScenePopulationContext gTextContext;
 extern void PopulateSceneUnitsAtUniquePositions(u16 unit_bank, u16 placement_bank);
 extern void PopulateSceneUnitBank(u16 bank);
-extern u16 ReadCurrentContentIndex(void);
+extern u16 GetCurrentMission(void);
 extern u8 ReadSaveByte(u16 index);
 
 u32 HandleSceneUnitPopulation(void *unused_state, const u8 *unused_command);
@@ -16,7 +16,7 @@ u32 HandleSceneUnitPopulation(void *unused_state, const u8 *unused_command)
     if (gTextContext.unit_bank != 0)
         PopulateSceneUnitsAtUniquePositions(gTextContext.unit_bank, gTextContext.placement_bank);
     else
-        PopulateSceneUnitBank(ReadCurrentContentIndex());
+        PopulateSceneUnitBank(GetCurrentMission());
     progression_mode = ReadSaveByte(13);
     result = 0x110;
     if (progression_mode == 1)

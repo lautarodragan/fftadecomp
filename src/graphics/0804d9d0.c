@@ -28,21 +28,21 @@ typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
 extern void SetUpBackground(u8 layer, u8 format, u8 mode, u16 x, u16 y,
                                   u32 source, u32 destination);
-extern void BiosCpuSet(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void *func_0804CA8C(void);
-extern void QueueDmaFixedSource16(void *request, u16 source,
+extern void QueueDmaFill16(void *request, u16 source,
                                   u32 destination, u16 count);
 extern const u8 *func_080CBA3C(u8 index);
 extern const u8 *CoreFrontier_000CBA84(u8 index);
-extern void func_08148318(const u16 *source, u16 *destination,
+extern void DarkenColors(const u16 *source, u16 *destination,
                           u16 count, u8 amount);
-extern BufferCopier data_0836D4BC[];
+extern BufferCopier gCopyBytes[];
 extern u8 data_03000942[];
-extern u16 data_03003860[];
-extern DisplayLayerRecord data_03000E60;
-extern DisplayLayerRecord data_03000E80;
-extern DisplayLayerRecord data_030008B0;
-extern DisplayLayerRecord data_03000990;
+extern u16 gPaletteBuffer[];
+extern DisplayLayerRecord gBackground0;
+extern DisplayLayerRecord gBackground1;
+extern DisplayLayerRecord gBackground2;
+extern DisplayLayerRecord gBackground3;
 extern const u8 data_0841B280[];
 extern const u8 data_0841BD60[];
 extern const u8 data_0841A780[];
@@ -79,20 +79,20 @@ void CoreRegion_0004D9D0(void)
     SetUpBackground(3, 0, 0, 0, 0, 0x06008000,
                           0x06007800);
 
-    layer0 = &data_03000E60;
+    layer0 = &gBackground0;
     register_base = data_03000942;
     layer0->binding0 = (u32)(register_base + 0);
     layer0->binding4 = (u32)(register_base + 8);
     layer0->binding8 = (u32)(register_base + 10);
-    layer1 = &data_03000E80;
+    layer1 = &gBackground1;
     layer1->binding0 = (u32)(register_base + 2);
     layer1->binding4 = (u32)(register_base + 12);
     layer1->binding8 = (u32)(register_base + 14);
-    layer2 = &data_030008B0;
+    layer2 = &gBackground2;
     layer2->binding0 = (u32)(register_base + 4);
     layer2->binding4 = (u32)(register_base + 16);
     layer2->binding8 = (u32)(register_base + 18);
-    layer3 = &data_03000990;
+    layer3 = &gBackground3;
     layer3->binding0 = (u32)(register_base + 6);
     layer3->binding4 = (u32)(register_base + 20);
     layer3->binding8 = (u32)(register_base + 22);
@@ -105,24 +105,24 @@ void CoreRegion_0004D9D0(void)
     control->display = 0x0840;
 
     fill_pattern = 0x1111;
-    BiosCpuSet((const void *)&fill_pattern,
+    CpuSet((const void *)&fill_pattern,
                (void *)(layer3->source + 0x7FE0), 0x01000010);
     request = func_0804CA8C();
-    QueueDmaFixedSource16(request, 0xC3FF, layer3->destination,
+    QueueDmaFill16(request, 0xC3FF, layer3->destination,
                           (u32)layer3->width * (u32)layer3->height);
 
     zero0 = 0;
-    BiosCpuSet((const void *)&zero0, (void *)layer0->destination,
+    CpuSet((const void *)&zero0, (void *)layer0->destination,
                0x01000000 | ((u32)layer0->width * (u32)layer0->height));
     zero1 = 0;
-    BiosCpuSet((const void *)&zero1, (void *)layer1->destination,
+    CpuSet((const void *)&zero1, (void *)layer1->destination,
                0x01000000 | ((u32)layer1->width * (u32)layer1->height));
     zero2 = 0;
-    BiosCpuSet((const void *)&zero2, (void *)layer2->destination,
+    CpuSet((const void *)&zero2, (void *)layer2->destination,
                0x01000000 | ((u32)layer2->width * (u32)layer2->height));
 
-    data_0836D4BC[0](data_03003860 + 256, func_080CBA3C(0), 512);
-    data_0836D4BC[0](data_03003860, CoreFrontier_000CBA84(0), 512);
+    gCopyBytes[0](gPaletteBuffer + 256, func_080CBA3C(0), 512);
+    gCopyBytes[0](gPaletteBuffer, CoreFrontier_000CBA84(0), 512);
 
     switch (data_02000000.mode) {
     case 2:
@@ -137,8 +137,8 @@ void CoreRegion_0004D9D0(void)
         break;
     }
 
-    data_0836D4BC[0](data_03003860, palette, 160);
-    data_03003860[0] = 0;
-    func_08148318(data_03003860 + 208,
-                  data_03003860 + 96, 48, 6);
+    gCopyBytes[0](gPaletteBuffer, palette, 160);
+    gPaletteBuffer[0] = 0;
+    DarkenColors(gPaletteBuffer + 208,
+                  gPaletteBuffer + 96, 48, 6);
 }

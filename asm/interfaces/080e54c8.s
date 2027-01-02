@@ -6,8 +6,6 @@
 .thumb_set CreateOpening, 0x080e03f9
 .global CreatePalette
 .thumb_set CreatePalette, 0x080d4705
-.global CreateTask
-.thumb_set CreateTask, 0x08005b6d
 .global GetTarget
 .thumb_set GetTarget, 0x080dd4a5
 .global PollOpening

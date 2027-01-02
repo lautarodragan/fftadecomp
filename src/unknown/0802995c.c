@@ -20,9 +20,9 @@ typedef char PreviewGroupOffset[(u32)&((struct NativeRecordPreviewWindow *)0)->g
 typedef char PreviewPhaseOffset[(u32)&((struct NativeRecordPreviewWindow *)0)->phase == 0x1089 ? 1 : -1];
 
 extern u32 UpdateWindow(void *);
-extern void *InitializePreviewPool(void *, u32);
+extern void *InitializeHeap(void *, u32);
 extern void *CreatePreviewOwner(void *, u16, u16, u16, u16);
-extern void (*const ClearPreviewWord)(void *, u32);
+extern void (*const gClearBytes)(void *, u32);
 extern void *CreatePreviewGroup(void *);
 extern void RemovePreviewRecord(void *, void *);
 extern void *CreatePreviewRecord(void *, u32, u32, u32, u32, u32, u32);
@@ -32,7 +32,7 @@ extern void DrawPreviewQuantity(u8, u8, u8, u8);
 extern void AdvancePreviewOwner(void *);
 extern u16 ReadPreviewSelectorValue(u32);
 extern void DrawPreviewRecord(void *, u32, u32, u32, u32, u32, u32, u32, u32, u32);
-extern void DrawPreviewSpriteList(const u8 *, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
+extern void DrawSprite(const u8 *, u32, u32, u32, u32, u32, u32, u32, u32, u32, u32);
 extern void CloseWindow(void *, u32);
 
 
@@ -53,10 +53,10 @@ u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *window)
 
         if ((u8)UpdateWindow(window) == 0)
             break;
-        pool = InitializePreviewPool(window->pool_storage, 4096);
+        pool = InitializeHeap(window->pool_storage, 4096);
         window->pool = pool;
         window->owner = CreatePreviewOwner(pool, 704, 725, 0, 0);
-        ClearPreviewWord(&window->record, 4);
+        gClearBytes(&window->record, 4);
         group = CreatePreviewGroup(window->owner);
         group_address = &window->group;
         *group_address = group;
@@ -121,10 +121,10 @@ u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *window)
         mode_address = &window->render_mode;
         if (*mode_address == 2) {
             if (ReadPreviewSelectorValue(window->selector) == 16)
-                DrawPreviewSpriteList((const u8 *)ADDRESS_0839169C, horizontal,
+                DrawSprite((const u8 *)ADDRESS_0839169C, horizontal,
                     vertical, 0, 0, 0, 1, 0, 0, 0, 0);
             else
-                DrawPreviewSpriteList((const u8 *)ADDRESS_083916AA, horizontal,
+                DrawSprite((const u8 *)ADDRESS_083916AA, horizontal,
                     vertical, 0, 0, 0, 1, 0, 0, 0, 0);
         } else {
             DrawPreviewRecord(window->group, horizontal, vertical,
@@ -136,10 +136,10 @@ u32 AdvanceNativeRecordPreviewWindow(struct NativeRecordPreviewWindow *window)
             if (overlay == 0 || overlay == 12 || overlay == 16)
                 break;
             if (ReadPreviewSelectorValue(window->selector) == 16)
-                DrawPreviewSpriteList((const u8 *)ADDRESS_0839169C, horizontal,
+                DrawSprite((const u8 *)ADDRESS_0839169C, horizontal,
                     vertical, 0, 0, 0, mode, 0, 0, 0, 0);
             else
-                DrawPreviewSpriteList((const u8 *)ADDRESS_083916AA, horizontal,
+                DrawSprite((const u8 *)ADDRESS_083916AA, horizontal,
                     vertical, 0, 0, 0, mode, 0, 0, 0, 0);
         }
         break;

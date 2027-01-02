@@ -11,7 +11,7 @@ typedef struct {
 
 extern Table08022DD0 data_03002710;
 extern const u8 data_08149994[2];
-extern void *func_081443FC(void *, const void *, u32);
+extern void *memcpy(void *, const void *, u32);
 
 // Complete target [0x08022DD0, 0x08022E24): 84 bytes, 42 instructions.
 void CoreDependency29_00022DD0(void)
@@ -19,7 +19,7 @@ void CoreDependency29_00022DD0(void)
     u8 order[2];
     s32 i;
 
-    func_081443FC(order, data_08149994, 2);
+    memcpy(order, data_08149994, 2);
     for (i = 0; i <= 1; i++) {
         u32 index = order[i];
 

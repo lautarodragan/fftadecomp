@@ -27,7 +27,7 @@ u32 AdvanceSelectedRecordChildSequence(TaskNode *parent,SelectedChildEvent *even
   child_event.mode=0;
   child_event.source=work->source;
   child_event.nested=work->nested;
-  work->child=CreateOppositePhaseTask(SelectedRecordChildCallback,52,&child_event,parent);
+  work->child=CreateTask(SelectedRecordChildCallback,52,&child_event,parent);
   event->state++;
   break;
  }

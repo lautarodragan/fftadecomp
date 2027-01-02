@@ -8,8 +8,8 @@
 /* func_0800A654 - 0x0800A654, 20 bytes (16 code + 4 literal pool)
  *
  * Allocates `size` bytes out of the game's owner block and returns the
- * block.  The owner is the global pointer kept at 0x02008FF4: func_080070C8
- * stores it there, func_0800A61C clears it again, and func_08007138 does the
+ * block.  The owner is the global pointer kept at 0x02008FF4: InitializeHeap
+ * stores it there, func_0800A61C clears it again, and AllocateMemory does the
  * allocation from it.  This wrapper only supplies that owner.
  *
  *   pool 0x0800A664: 0x02008FF4
@@ -50,7 +50,7 @@ typedef struct {
     u8  *flags;
 } Table;
 
-void func_08006ADC(Table *t, u8 index, u32 value);
+void SetRoutine(Table *t, u8 index, u32 value);
 
 /* 0x0801CD4C - 26 bytes + literal pool - MATCH.
  * NB: keep the 0x02007F10 address in a variable in the function body - as a
@@ -183,11 +183,11 @@ typedef struct {
 
 
 
-void *func_08007138(void *owner, u32 size);
+void *AllocateMemory(void *owner, u32 size);
 
 void *func_0800A654(u32 size)
 {
     void *owner = *(void **)ADDRESS_02008FF4;
 
-    return func_08007138(owner, size);
+    return AllocateMemory(owner, size);
 }

@@ -20,8 +20,6 @@
 .thumb_set CreateDefinitionPaletteTask, 0x080d4705
 .global CreateDefinitionStageTask
 .thumb_set CreateDefinitionStageTask, 0x080dfd8d
-.global CreateDefinitionTask
-.thumb_set CreateDefinitionTask, 0x08005b6d
 .global CreatePositionedDefinitionTask
 .thumb_set CreatePositionedDefinitionTask, 0x080d6099
 .global FinishDefinitionSequence
@@ -40,10 +38,6 @@
 .thumb_set PollDefinitionFadeTask, 0x080dfed9
 .global PollDefinitionPalette
 .thumb_set PollDefinitionPalette, 0x080d4775
-.global ReadDisplayHighMaskWord
-.thumb_set ReadDisplayHighMaskWord, 0x080035a9
-.global RemoveCurrentGroupTask
-.thumb_set RemoveCurrentGroupTask, 0x08005b59
 .global RemoveDefinitionControlTask
 .thumb_set RemoveDefinitionControlTask, 0x080d9b59
 .global SetDefinitionControlPair

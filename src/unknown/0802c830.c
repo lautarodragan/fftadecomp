@@ -3,7 +3,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef void (*MemoryCopy)(void *, const void *, u32);
 extern void *gUnitTaskContext;
-extern MemoryCopy gMemoryCopy;
+extern MemoryCopy gCopyBytes;
 /* Blank leading slots remain untouched; preserve the observed divide/modulo call sequence. */
 void FormatUnitTaskMagnitude(void *destination, s16 signed_value)
 {
@@ -17,10 +17,10 @@ void FormatUnitTaskMagnitude(void *destination, s16 signed_value)
         magnitude = 999;
     digit_offset = (magnitude / 100) << 5;
     if (digit_offset != 0)
-        gMemoryCopy(output, digits + digit_offset, 32);
+        gCopyBytes(output, digits + digit_offset, 32);
     digit_offset = ((magnitude / 10) % 10) << 5;
     if (magnitude > 99 || digit_offset != 0)
-        gMemoryCopy(output + 32, digits + digit_offset, 32);
+        gCopyBytes(output + 32, digits + digit_offset, 32);
     digit_offset = (magnitude % 10) << 5;
-    gMemoryCopy(output + 64, digits + digit_offset, 32);
+    gCopyBytes(output + 64, digits + digit_offset, 32);
 }

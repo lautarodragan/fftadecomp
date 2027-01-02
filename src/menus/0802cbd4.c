@@ -5,11 +5,11 @@ typedef unsigned int u32;
 struct Unit {u8 unknown0[9];u8 level,experience;u8 unknown11[13];u16 current_hp,max_hp,current_mp,max_mp;u8 unknown32[182];u16 value214;};
 struct Panel {u8 unknown0[6];s16 y;u8 unknown8[4];struct Unit *unit;u16 flags;u8 unknown18[6];u8 parts,index;u16 part_bytes;void *graphics,*vram,*overlay;u8 unknown40[768];u16 map[119];u8 unknown1046[274];u8 first_glyphs[128],second_glyphs[128];};
 struct Assets {u8 unknown0[20];u8 *map;};
-extern void *gCopyMethod,*gClearMethod;
+extern void *gCopyBytes,*gClearBytes;
 extern u8 gPanelPalette[],gPanelAccent[];
 extern const u16 data_083BD948[68], data_083BD78C[119];
 extern u8 *gPanelStorage;
-extern struct Assets gPanelAssets;
+extern struct Assets gBackground2;
 typedef char FirstGlyphOffset[(u32)&((struct Panel *)0)->first_glyphs==1320?1:-1];
 extern u32 HasAlternatePanel(struct Unit *);
 extern void ResetAlternatePanel(struct Panel *);
@@ -21,12 +21,12 @@ extern u32 ReadPanelUnitProperty(struct Unit *,u8);
 extern void GetPanelMetrics(struct Panel *,struct Unit *,u16 *,u16 *);
 extern void BuildMetricGlyphs(void *,u16,u32);
 extern void *GetTransferContext(void);
-extern void CopyToVram(void *,const void *,void *,u32);
+extern void QueueDmaCopy32(void *,const void *,void *,u32);
 extern void DrawPanelValue(u16 *,u16,u32,u32);
 extern void DrawPanelSmallValue(u16 *,u16,u32,u32);
 extern void AddUnitDecoration(u16 *,struct Unit *);
 extern void AddPanelDecoration(u16 *);
-extern void CopyPanelMap(void *,const void *,void *,u32,u32,u32,u32);
+extern void QueueDmaCopyRows16(void *,const void *,void *,u32,u32,u32,u32);
 extern u32 GetUnitGraphicsBytes(struct Unit *);
 extern u32 Remainder(u32,u32);
 extern u32 Quotient(u32,u32);
@@ -47,10 +47,10 @@ void TaskConstructor45_0002CBD4(struct Panel *panel,u8 flags)
   ResetAlternatePanel(panel);
   /* The slot address is kept across the palette callbacks; its contents
    * are read after each of them. */
-  copy_slot=&gCopyMethod;
+  copy_slot=&gCopyBytes;
   CopyData(gPanelPalette,GetPalette(10),32,*copy_slot);
   CopyData(gPanelPalette+88,GetSubpalette(23)+24,2,*copy_slot);
-  ClearData(map,238,gClearMethod);
+  ClearData(map,238,gClearBytes);
   map=panel->map+51;
   CopyData(map,data_083BD948,136,*copy_slot);
   palette=13;
@@ -68,8 +68,8 @@ void TaskConstructor45_0002CBD4(struct Panel *panel,u8 flags)
  } else {
   struct Unit *unit;
   u16 *second_output;
-  CopyToVram(GetTransferContext(),gPanelStorage+0xbdc,(void *)0x06009740,32);
-  copy_slot=&gCopyMethod;
+  QueueDmaCopy32(GetTransferContext(),gPanelStorage+0xbdc,(void *)0x06009740,32);
+  copy_slot=&gCopyBytes;
   CopyData(gPanelPalette+88,GetPalette(12)+24,2,*copy_slot);
   CopyData(map,data_083BD78C,238,*copy_slot);
   DrawPanelValue(map,panel->unit->current_hp,42,1);
@@ -88,7 +88,7 @@ void TaskConstructor45_0002CBD4(struct Panel *panel,u8 flags)
   AddUnitDecoration(map,panel->unit);
   if(panel->flags&2)AddPanelDecoration(map);
  }
- CopyPanelMap(GetTransferContext(),panel->map,gPanelAssets.map+panel->y*64,17,7,34,64);
+ QueueDmaCopyRows16(GetTransferContext(),panel->map,gBackground2.map+panel->y*64,17,7,34,64);
  if(flags&1) {
   u16 bytes=GetUnitGraphicsBytes(panel->unit);
   if((u16)Remainder(bytes,6)==0) {panel->part_bytes=Quotient(bytes,6);panel->parts=6;}

@@ -52,7 +52,7 @@ typedef struct {
 } AnimationState;
 
 extern AnimationState *g_state_0200F1D4;
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
+extern void (*gClearBytes[])(void *, u32);
 extern u16 *GetMapTilemap(u8);
 
 static inline AnimationSlot *find_free_slot(void)
@@ -71,7 +71,7 @@ AnimationSlot *func_08020E3C(const AnimationResource *resource,
     AnimationSlot *slot = find_free_slot();
     u16 *base;
 
-    g_callbacks_0836D4B8[0](slot, sizeof(AnimationSlot));
+    gClearBytes[0](slot, sizeof(AnimationSlot));
     slot->enabled = 1;
     {
         u32 low = resource->frames[slot->frame].duration_low;

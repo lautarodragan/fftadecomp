@@ -2,7 +2,7 @@
 struct NativeShopIconSurface { u8 unknown00[12]; u8 stride; u8 unknown13[7]; u16 *tilemap; };
 extern u32 ReadNativeShopIconPalette(u32);
 extern void LoadNativeShopIconPixels(u8 *,u32);
-extern void CopyNativeShopIconPixels(const void *,void *,u32);
+extern void CpuSet(const void *,void *,u32);
 extern void FillNativeShopIconTiles(u16 *,u16,u8,u16);
 
 void DrawNativeShopResourceIcon(struct NativeShopIconSurface *,void *,u32,u8,u8,u8)
@@ -19,7 +19,7 @@ void DrawNativeShopResourceIcon(struct NativeShopIconSurface *surface,void *dest
     if (!palette_flag)
         palette -= 6;
     LoadNativeShopIconPixels(pixels,graphics_id);
-    CopyNativeShopIconPixels(pixels,destination,128);
+    CpuSet(pixels,destination,128);
     tile_index = ((u32)destination - 0x06008000U) >> 5;
     FillNativeShopIconTiles(surface->tilemap + (y * surface->stride + x),tile_index,palette,4);
     second_row = surface->tilemap + (surface->stride * (y + 1) + x);

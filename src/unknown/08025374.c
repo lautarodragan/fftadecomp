@@ -9,9 +9,9 @@ struct ManagedResultContextView {
     void *allocation;
 };
 extern struct ManagedResultContextView *gCurrentManagedResult;
-extern void RunTaskTree(struct TaskGroup *group);
-extern void RemoveFirstTaskRoot(struct TaskGroup *group);
-extern void ReleaseTaskGroupStorage(struct TaskGroup *group);
+extern void UpdateTasks(struct TaskGroup *group);
+extern void DestroyFirstTask(struct TaskGroup *group);
+extern void DestroyTaskList(struct TaskGroup *group);
 extern void ReleaseGlobalPoolAllocation(void *allocation);
 
 void ReleaseCurrentManagedResultContext(void) __asm__("SceneRegisteredRoot_00025374");
@@ -20,9 +20,9 @@ void ReleaseCurrentManagedResultContext(void)
     if (gCurrentManagedResult != 0) {
         void *allocation = gCurrentManagedResult->allocation;
         /* Callback effects require the current record to be reloaded after each helper. */
-        RunTaskTree(gCurrentManagedResult->group);
-        RemoveFirstTaskRoot(gCurrentManagedResult->group);
-        ReleaseTaskGroupStorage(gCurrentManagedResult->group);
+        UpdateTasks(gCurrentManagedResult->group);
+        DestroyFirstTask(gCurrentManagedResult->group);
+        DestroyTaskList(gCurrentManagedResult->group);
         gCurrentManagedResult->group = 0;
         ReleaseGlobalPoolAllocation(allocation);
         gCurrentManagedResult = 0;

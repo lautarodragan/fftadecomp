@@ -1,9 +1,9 @@
 #include "engine/tasks/task_tree.h"
 struct PendingChildPrefix { u16 unknown00, unknown02, request_flags; signed short counter; };
-extern struct PendingChildPrefix *GetTaskPayload(TaskNode *task);
+extern struct PendingChildPrefix *GetTaskData(TaskNode *task);
 void ResetPendingFlowChild(TaskNode *task)
 {
- struct PendingChildPrefix *child=GetTaskPayload(task);
+ struct PendingChildPrefix *child=GetTaskData(task);
  child->counter=0;
  child->request_flags=64;
 }

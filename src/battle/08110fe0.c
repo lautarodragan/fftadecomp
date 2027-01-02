@@ -63,7 +63,7 @@ extern u8 data_06005000[];
 extern u32 func_0810FD78(void *task, void *request, void *payload);
 extern u32 func_081101DC(void *task, void *request, void *payload);
 extern u32 func_08110888(void *task, void *request, void *payload);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                            void *descriptor, void *parent);
 extern void *func_080E03F8(void *, const void *, u32, u32, u32, void *);
 extern void *func_080E05DC(void *);
@@ -143,7 +143,7 @@ u32 func_08110FE0(void *owner, Request *request, State *state)
             state->object = func_080E05DC(state->object);
             if (state->object == 0) {
                 first.flags = &state->flags;
-                state->task0 = func_08005B6C(func_0810FD78, 0x44, &first, owner);
+                state->task0 = CreateTask(func_0810FD78, 0x44, &first, owner);
                 request->phase++;
             }
         }
@@ -185,7 +185,7 @@ u32 func_08110FE0(void *owner, Request *request, State *state)
         if (state->window != 0)
             break;
         state->flags = 2;
-        state->task1 = func_08005B6C(func_081101DC, 0x10, &second, owner);
+        state->task1 = CreateTask(func_081101DC, 0x10, &second, owner);
         request->phase++;
         break;
     case 0x103:
@@ -197,7 +197,7 @@ u32 func_08110FE0(void *owner, Request *request, State *state)
         third.size = state->size;
         third.flags = &state->flags;
         third.argument = state->argument;
-        state->task2 = func_08005B6C(func_08110888, 800, &third, owner);
+        state->task2 = CreateTask(func_08110888, 800, &third, owner);
         request->phase++;
         break;
     case 0x105:

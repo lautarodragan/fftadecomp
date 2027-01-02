@@ -34,14 +34,14 @@ typedef struct {
 typedef void (*BufferInitializer080A1B58)(void *destination, u32 size);
 typedef void (*ChildCallback080A1B58)(void *object, u8 value);
 
-extern BufferInitializer080A1B58 const g_callbacks_0836D4B8[];
+extern BufferInitializer080A1B58 const gClearBytes[];
 extern ChildCallback080A1B58 const data_08394054[];
 
 /* Complete [0x080A1B58, 0x080A1BE8): 144 bytes, 64 instructions. */
 void func_080A1B58(State080A1B58 *state, Parent080A1B58 *parent,
                    u16 x, u16 y, u16 z, u8 value)
 {
-    g_callbacks_0836D4B8[0](state, sizeof(*state));
+    gClearBytes[0](state, sizeof(*state));
     state->parent = parent;
     if ((s16)x >= 0 && (s16)y >= 0 && (s16)z >= 0) {
         state->x = x;

@@ -1,9 +1,9 @@
 .syntax unified
 .thumb
-.global ClearEquipmentCounters
-.set ClearEquipmentCounters, 0x0836d4b8
-.global CopyEquipmentItems
-.set CopyEquipmentItems, 0x0836d4bc
+.global gClearBytes
+.set gClearBytes, 0x0836d4b8
+.global gCopyBytes
+.set gCopyBytes, 0x0836d4bc
 .global GetItemProperty
 .thumb_set GetItemProperty, 0x080ca7a5
 .global GetUnitProperty

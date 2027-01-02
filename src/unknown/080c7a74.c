@@ -4,12 +4,12 @@ struct ListContainer { void *pool; struct ListNode *head; void *tree; };
 typedef char NodeSize12[sizeof(struct ListNode) == 12 ? 1 : -1];
 typedef char PreviousAt4[(u32)&((struct ListNode *)0)->previous == 4 ? 1 : -1];
 typedef char NextAt8[(u32)&((struct ListNode *)0)->next == 8 ? 1 : -1];
-extern void *AllocateListNode(void *pool, u32 size);
+extern void *AllocateMemory(void *pool, u32 size);
 
 /* The original requires successful allocation and an acyclic existing list. */
 struct ListNode *AppendListNode(struct ListContainer *list, void *value)
 {
-    struct ListNode *node = AllocateListNode(list->pool, 12);
+    struct ListNode *node = AllocateMemory(list->pool, 12);
     struct ListNode *tail;
     node->value = value;
     node->next = 0;

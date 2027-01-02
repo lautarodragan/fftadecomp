@@ -22,8 +22,8 @@ typedef struct {
 } State08085558;
 
 extern u16 CountVisibleListRows(State08085558 *state);
-extern s32 func_08142950(s32 first, s32 second);
-extern void func_0814186C(const void *source, void *destination, u32 count);
+extern s32 __modsi3(s32 first, s32 second);
+extern void CpuSet(const void *source, void *destination, u32 count);
 
 /* Complete target [0x08085558, 0x080855C8), 112 bytes.
  */
@@ -35,8 +35,8 @@ void func_08085558(State08085558 *state, u16 index)
     u32 remaining = rows;
 
     while (remaining != 0) {
-        index = (u16)func_08142950(index, state->unknown_17 * 2);
-        func_0814186C(state->unknown_0C + width * index,
+        index = (u16)__modsi3(index, state->unknown_17 * 2);
+        CpuSet(state->unknown_0C + width * index,
                       destination, ((u32)(width * sizeof(u16)) >> 1) & 0x001FFFFF);
         destination += state->unknown_1E;
         remaining--;

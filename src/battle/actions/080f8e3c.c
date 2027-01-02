@@ -48,11 +48,11 @@ extern const void *const data_0839C388[];
 extern const u16 data_0839C394[];
 extern const void *const data_0839C360[];
 extern const u8 data_0839C3A0[][8];
-extern const CopyBuffer080F8E3C data_0836D4BC[];
+extern const CopyBuffer080F8E3C gCopyBytes[];
 extern const Settings080F8E3C data_0839C36C;
 extern const u16 data_0839C380[];
 
-extern void *func_081443FC(void *destination, const void *source, u32 bytes);
+extern void *memcpy(void *destination, const void *source, u32 bytes);
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);
@@ -98,8 +98,8 @@ u32 func_080F8E3C(void *task, Descriptor080F8E3C *descriptor,
         func_080D38B4();
         break;
     case 0x100:
-        func_081443FC(first, data_08149D64, sizeof(first));
-        func_081443FC(second, data_08149D68, sizeof(second));
+        memcpy(first, data_08149D64, sizeof(first));
+        memcpy(second, data_08149D68, sizeof(second));
         payload->initial_child = func_080E05DC(payload->initial_child);
         if (payload->initial_child != 0)
             break;
@@ -133,7 +133,7 @@ u32 func_080F8E3C(void *task, Descriptor080F8E3C *descriptor,
         selected = func_080DD4A4(payload->source, 0);
         payload->coordinate_result = func_080DD748(selected,
             &payload->x, &payload->y, 0);
-        data_0836D4BC[0](&payload->settings, &data_0839C36C,
+        gCopyBytes[0](&payload->settings, &data_0839C36C,
             sizeof(payload->settings));
         payload->settings.value = data_0839C380[payload->index];
         payload->object_child = func_080DCFE4(selected, &payload->settings,

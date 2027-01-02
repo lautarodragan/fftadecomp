@@ -66,12 +66,12 @@ typedef struct {
     u16 repeated;
 } InputState;
 
-extern InputState data_03000000;
+extern InputState gKeys;
 extern u16 GetListIndex(MenuCursor *cursor, s8 position);
 extern u16 func_08066718(MenuContext *context, s16 selection);
-extern WidgetState *func_08005BFC(void *widget);
-extern void func_08141570(u32 channel, u32 sound);
-extern void func_08141540(u32 sound);
+extern WidgetState *GetTaskData(void *widget);
+extern void PlaySoundOn(u32 channel, u32 sound);
+extern void PlaySound(u32 sound);
 extern void SetListCursorFlags(MenuPanel *panel, u32 mode);
 extern u32 func_08067B80(MenuContext *context, u16 pressed, u16 repeated, u16 held);
 extern u32 func_08067A40(MenuContext *context, u16 pressed, u16 repeated, u16 held);
@@ -79,9 +79,9 @@ extern u32 func_08067A40(MenuContext *context, u16 pressed, u16 repeated, u16 he
 u8 func_080667E4(MenuContext *context)
 {
     MenuPanel *panel = &context->panel;
-    u16 pressed = data_03000000.pressed;
-    u16 repeated = data_03000000.repeated;
-    u16 held = data_03000000.held;
+    u16 pressed = gKeys.pressed;
+    u16 repeated = gKeys.repeated;
+    u16 held = gKeys.held;
     u16 cancel;
     u32 result;
 
@@ -102,12 +102,12 @@ u8 func_080667E4(MenuContext *context)
             tab->selection = context->cursor.selection;
             tab->position = (u8)panel->position;
             context->saved->tab = context->tab;
-            if (context->widget && (func_08005BFC(context->widget)->flags & 4)) {
+            if (context->widget && (GetTaskData(context->widget)->flags & 4)) {
                 context->result = 0xFFFC;
                 return 1;
             }
         }
-        func_08141570(1, 0x69);
+        PlaySoundOn(1, 0x69);
         context->confirmed = 0;
         if (panel->flags & 1)
             SetListCursorFlags(panel, 1);
@@ -126,11 +126,11 @@ u8 func_080667E4(MenuContext *context)
         }
         index = selection;
         if (context->availability[index] <= 0) {
-            func_08141570(1, 0x6B);
+            PlaySoundOn(1, 0x6B);
             return 0;
         }
         context->confirmed = 0;
-        func_08141540(0x64);
+        PlaySound(0x64);
         context->result = index + 1;
         if (panel->flags & 1) {
             if (panel->first + panel->second <= 0x3F)

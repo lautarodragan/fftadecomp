@@ -32,7 +32,7 @@ typedef struct {
 
 typedef u32 (*TaskCallback)(void *, void *, void *);
 extern u32 func_080DAE7C(void *task, void *control, void *state);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                           void *descriptor, void *parent);
 
 /* Complete [0x080DBB14, 0x080DBB74): 96 bytes including literal pool.
@@ -53,5 +53,5 @@ void *func_080DBB14(void *value, u8 arg1, u8 arg2, u16 arg3, void *parent)
     payload_b.unknown_06 = arg3;
     request.payload_a = &payload_a;
     request.payload_b = &payload_b;
-    return func_08005B6C(func_080DAE7C, 0x14, &request, parent);
+    return CreateTask(func_080DAE7C, 0x14, &request, parent);
 }

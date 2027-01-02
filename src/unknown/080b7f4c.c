@@ -9,13 +9,13 @@ struct BattleByteWorkspace {
     u8 unknown_0a[2];
 };
 extern struct BattleByteWorkspace gBattleByteWorkspace;
-extern MemoryRoutine const gClearBytesRoutine;
+extern MemoryRoutine const gClearBytes;
 extern void CallMemoryRoutine(void *, u32, MemoryRoutine);
 
 
 void InitializeBattleByteWorkspace(void)
 {
-    MemoryRoutine const *routine_cell = &gClearBytesRoutine;
+    MemoryRoutine const *routine_cell = &gClearBytes;
     struct BattleByteWorkspace *workspace = &gBattleByteWorkspace;
     CallMemoryRoutine(workspace, 12, *routine_cell);
     workspace->first_sentinel = 255;

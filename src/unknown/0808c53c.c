@@ -11,8 +11,8 @@
 extern u8 data_02003CB0[];
 extern const u8 data_083C5744[];
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
-extern void func_08005318(const void *table, void *destination, u32 index, u32 flag);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void DecodeDictionaryEntries(const void *table, void *destination, u32 index, u32 flag);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 void func_0808C53C(s32 mode)
 {
@@ -37,6 +37,6 @@ void func_0808C53C(s32 mode)
         *func_0808B8E4(6, 1, 9, 3) = 0xe381;
         palette = 3;
     }
-    func_08005318(data_083C5744, buffer, palette, 1);
-    func_0814186C(buffer, vram, 0xa0);
+    DecodeDictionaryEntries(data_083C5744, buffer, palette, 1);
+    CpuSet(buffer, vram, 0xa0);
 }

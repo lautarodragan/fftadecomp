@@ -2,8 +2,6 @@
 .thumb
 .global ConfigureNativeMenuWindow
 .thumb_set ConfigureNativeMenuWindow, 0x0808a269
-.global CopyNativeHalfwords
-.thumb_set CopyNativeHalfwords, 0x0814186d
 .global NativeLayerCell
 .thumb_set NativeLayerCell, 0x0808b8e5
 .global WriteNativeTilePairs

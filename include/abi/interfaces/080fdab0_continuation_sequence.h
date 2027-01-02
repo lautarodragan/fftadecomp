@@ -27,7 +27,7 @@ extern TaskNode *PollInitialSequence(TaskNode *);
 /* Fourth full-word parameter is forwarded unchanged by the accepted helper;
  * this call site supplies the actual work+3 address. */
 extern TaskNode *CreateRecordEffectContinuation(void *, u8, u8, u32, TaskNode *);
-extern TaskNode *CreateOppositePhaseTask(TaskCallback, u16, const EventRecord *, TaskNode *);
+extern TaskNode *CreateTask(TaskCallback, u16, const EventRecord *, TaskNode *);
 extern TaskNode *PollContinuation(TaskNode *);
 extern TaskNode *PollFollowup(TaskNode *);
 extern u32 FollowupCallback(TaskNode *, EventRecord *, void *);

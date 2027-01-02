@@ -53,7 +53,7 @@ extern const u8 data_08397060[];
 extern const u8 data_08949374[];
 extern const u8 data_0894D69C[];
 extern const u8 data_08949F18[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern u32 func_080E03F8(void *object, const void *resource, u32 type,
                          u32 enabled, u32 flags, void *context);
@@ -65,7 +65,7 @@ extern void *func_080DD748(void *target, s16 *x, s16 *y, s16 *z);
 extern void func_080D49FC(u32 index, u32 type, u32 flags, s16 x, s16 y);
 extern u32 func_080D4B64(u32 index, const void *resource, u16 size, u32 type);
 extern void func_0800BDA4(u32 sprite, u8 enabled);
-extern u32 func_080035A8(u32 index);
+extern u32 GetBackgroundDisplayBit(u32 index);
 extern u32 func_080D3E9C(const void *resource, void *context);
 extern u32 func_080D6098(s16 x, s16 y, u32 flags, u32 enabled,
                          u32 count, void *data, const void *resource,
@@ -120,11 +120,11 @@ u32 func_080E56B0(void *context, StagedEffectCommand *command,
         state->sprite = func_080D4B64(0, data_088EE8B0, 0x3B4, 7);
         func_0800BDA4(state->sprite, 1);
         {
-            u32 mask = func_080035A8(2);
-            u32 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u32 flags = gDisplayRegisters;
 
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         state->main_effect = func_080D3E9C(data_0894D7F0, context);
         state->particle_a = func_080D6098(state->x, state->y, 0, 1, 2,
@@ -144,22 +144,22 @@ u32 func_080E56B0(void *context, StagedEffectCommand *command,
         func_080D4D14(state->sprite, 0);
         state->sprite = 0;
         {
-            u32 mask = func_080035A8(2);
-            u32 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u32 flags = gDisplayRegisters;
 
             flags &= ~mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         func_080D49FC(0, 3, 0, state->x, (s16)(state->y - 8));
         func_0800BC4C(0, 1);
         state->sprite = func_080D4B64(0, data_088ED5BC, 0x39B, 6);
         func_0800BDA4(state->sprite, 1);
         {
-            u32 mask = func_080035A8(3);
-            u32 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(3);
+            u32 flags = gDisplayRegisters;
 
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         state->particle_b = func_080D6098(state->x, state->y, 0, 1, 1,
             state->particle_b_data, data_08397060, context);
@@ -179,11 +179,11 @@ u32 func_080E56B0(void *context, StagedEffectCommand *command,
         if (state->effect_a)
             break;
         {
-            u32 mask = func_080035A8(3);
-            u32 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(3);
+            u32 flags = gDisplayRegisters;
 
             flags &= ~mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         state->particle_a = func_080D6134(state->particle_a);
         if (state->particle_a)

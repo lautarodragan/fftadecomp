@@ -59,7 +59,7 @@ extern const u8 data_0839F74C[];
 extern const u8 data_0839F754[];
 
 extern u32 func_0810493C(void *task, void *command, void *state);
-extern void *func_08005B6C(Callback08104AEC callback, u16 payload_size,
+extern void *CreateTask(Callback08104AEC callback, u16 payload_size,
                            void *descriptor, void *parent);
 extern void *func_080DD47C(void *);
 extern s8 func_080DBC88(void *);
@@ -193,7 +193,7 @@ u32 func_08104AEC(void *task, Command08104AEC *command, State08104AEC *state)
         for (i = 0; i < 5; i++) {
             descriptor.index = i;
             descriptor.direction = state->direction;
-            state->children[i] = func_08005B6C(func_0810493C, 0x28,
+            state->children[i] = CreateTask(func_0810493C, 0x28,
                                                &descriptor, task);
         }
         state->controller = func_080DFD8C(data_0839F754, 1, 4, 0, task);

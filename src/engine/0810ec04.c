@@ -37,16 +37,16 @@ typedef struct {
     InterpolationState scroll;
 } Payload;
 
-extern u16 data_03003A60[][16];
+extern u16 gSpritePalette[][16];
 extern const u8 data_08504BE4[];
 extern const u8 data_0894D690[];
 
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
 extern void func_080E064C(InterpolationState *);
 extern u8 func_080E0690(InterpolationState *);
-extern void func_0814186C(const void *, void *, u32);
-extern void func_08148318(const u16 *, u16 *, u16, u8);
-extern void func_08148274(const u16 *, u16 *, u16, u16, u8, u8);
+extern void CpuSet(const void *, void *, u32);
+extern void DarkenColors(const u16 *, u16 *, u16, u8);
+extern void MixColorArray(const u16 *, u16 *, u16, u16, u8, u8);
 extern void *func_080D5CC0(const void *, u16, s16, s16, s16, u8, u8, u8);
 extern void SetSpriteOrder(void *, s16);
 extern void SetSpriteFlipX(void *, u8);
@@ -59,7 +59,7 @@ extern void RemoveSprite(void *);
  * value unextended.  The merged definition's u16 view is 280 bytes off. */
 extern void func_080107D4(void *, s16, s16, u8);
 extern void SetBackdropColors(const u16 *);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 
 u32 func_0810EC04(void *task, Descriptor *descriptor, Payload *payload)
 {
@@ -84,7 +84,7 @@ u32 func_0810EC04(void *task, Descriptor *descriptor, Payload *payload)
              * loads 0x65C9 into r1 and copies it to r0 for the store
              * (0x0810ECD8-0x0810ECDE). */
             volatile u16 fill = 0x65C9;
-            func_0814186C((const void *)&fill, payload->backdrop, 0x010000A0);
+            CpuSet((const void *)&fill, payload->backdrop, 0x010000A0);
         }
         *payload->status = 0;
         break;
@@ -92,8 +92,8 @@ u32 func_0810EC04(void *task, Descriptor *descriptor, Payload *payload)
     case 1:
         break;
     case 0x100:
-        func_08148318(data_03003A60[7], data_03003A60[9], 16, 8);
-        func_08148274(data_03003A60[7], data_03003A60[7], 16, 0x65C9, 16, 14);
+        DarkenColors(gSpritePalette[7], gSpritePalette[9], 16, 8);
+        MixColorArray(gSpritePalette[7], gSpritePalette[7], 16, 0x65C9, 16, 14);
         payload->upper = func_080D5CC0(data_08504BE4, 0, 0x78, 0, 0x32C, 7, 1, 0);
         payload->lower = func_080D5CC0(data_08504BE4, 0, 0x80, 0, 0x32C, 9, 1, 0);
         SetSpriteOrder(payload->upper, -1);
@@ -121,7 +121,7 @@ u32 func_0810EC04(void *task, Descriptor *descriptor, Payload *payload)
             done = 0;
         }
         if (payload->counter == 0)
-            g_control_flags_03000940.display &= ~func_080035A8(3);
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
         if (++payload->counter > 0x27) {
             func_080E064C(&payload->scroll);
             SetBackdropColors(&payload->gradient[payload->scroll.current]);

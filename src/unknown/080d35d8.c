@@ -22,28 +22,28 @@ typedef struct {
 } DisplayState080D35D8;
 extern void *data_020159C0;
 extern u8 data_06005800[], data_06005000[];
-extern void *func_08005BFC(void *task);
-extern void func_08003620(u8 value);
-extern u16 func_080035A8(u8 index);
+extern void *GetTaskData(void *task);
+extern void SetDisplayMode(u8 value);
+extern u16 GetBackgroundDisplayBit(u8 index);
 extern void *func_080D3AF8(void);
-extern void func_08000B20(void *, int, void *, unsigned);
+extern void QueueDmaFill16(void *, int, void *, unsigned);
 
 void func_080D35D8(void)
 {
-    DisplayState080D35D8 *state = func_08005BFC(data_020159C0);
-    func_08003620(0);
-    g_control_flags_03000940.display &= ~func_080035A8(2);
-    g_control_flags_03000940.display &= ~func_080035A8(3);
-    g_control_flags_03000940.display &= 0x9FFF;
-    g_control_flags_03000940.display &= 0x7FFF;
-    g_control_flags_03000940.bg2cnt = state->bg2cnt;
-    g_control_flags_03000940.bg2hofs = state->bg2hofs;
-    g_control_flags_03000940.bg2vofs = state->bg2vofs;
-    g_control_flags_03000940.bg3cnt = state->bg3cnt;
-    g_control_flags_03000940.bg3hofs = state->bg3hofs;
-    g_control_flags_03000940.bg3vofs = state->bg3vofs;
+    DisplayState080D35D8 *state = GetTaskData(data_020159C0);
+    SetDisplayMode(0);
+    gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+    gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
+    gDisplayRegisters.display &= 0x9FFF;
+    gDisplayRegisters.display &= 0x7FFF;
+    gDisplayRegisters.bg2cnt = state->bg2cnt;
+    gDisplayRegisters.bg2hofs = state->bg2hofs;
+    gDisplayRegisters.bg2vofs = state->bg2vofs;
+    gDisplayRegisters.bg3cnt = state->bg3cnt;
+    gDisplayRegisters.bg3hofs = state->bg3hofs;
+    gDisplayRegisters.bg3vofs = state->bg3vofs;
     if ((state->flags & 16) == 0)
-        g_control_flags_03000940.bldcnt_lo = 0;
-    func_08000B20(func_080D3AF8(), 0, data_06005800, 0x400);
-    func_08000B20(func_080D3AF8(), 0, data_06005000, 0x400);
+        gDisplayRegisters.bldcnt_lo = 0;
+    QueueDmaFill16(func_080D3AF8(), 0, data_06005800, 0x400);
+    QueueDmaFill16(func_080D3AF8(), 0, data_06005000, 0x400);
 }

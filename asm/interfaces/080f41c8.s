@@ -2,8 +2,6 @@
 .thumb
 .global CleanupOpeningInputs
 .thumb_set CleanupOpeningInputs, 0x080d38b5
-.global CopyOpeningParameters
-.thumb_set CopyOpeningParameters, 0x081443fd
 .global CountOpeningTargets
 .thumb_set CountOpeningTargets, 0x080d8859
 .global CreateOpeningActorSequence
@@ -16,8 +14,6 @@
 .thumb_set CreateOpeningSequence, 0x080d4725
 .global CreateOpeningStage
 .thumb_set CreateOpeningStage, 0x080dfd8d
-.global CreateOpeningTask
-.thumb_set CreateOpeningTask, 0x08005b6d
 .global GetOpeningTarget
 .thumb_set GetOpeningTarget, 0x080dd4a5
 .global IsOpeningActorFinished

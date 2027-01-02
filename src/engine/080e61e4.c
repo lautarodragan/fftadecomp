@@ -91,7 +91,7 @@ extern void func_080E064C(InterpolationState *);
 extern void *func_080DABB4(void *);
 extern void func_080D9B98(void *);
 extern void func_080DAC80(void *, s16, s16, u16, u16);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void *func_080D6134(void *);
 extern void *func_080D3F08(void *);
 extern void *func_080D4774(void *);
@@ -99,7 +99,7 @@ extern void *func_080D9B64(void *);
 extern void *func_080DBA5C(void *);
 
 /* The task that 080E6590 starts for each object of its group
- * (func_08005B6C(func_080E61E4, 0x40, ...), passing the object and its
+ * (CreateTask(func_080E61E4, 0x40, ...), passing the object and its
  * number).  0 takes the object's position and loads two palettes.  0x100
  * starts five effect tasks and the scanline tasks of window 1 (top) and
  * window 0 (bottom), sets the window registers, and starts a transition from
@@ -141,20 +141,20 @@ u32 func_080E61E4(void *task, Command080E61E4 *command, State080E61E4 *state)
         state->top = func_080DAB84(1, 0, 0xff, task);
         state->bottom = func_080DAB84(0, 0, 0, task);
         func_080E0608(&state->transition, table->count, 0, 0x28);
-        g_control_flags_03000940.win0v_lo = 0xff;
-        g_control_flags_03000940.win1v_lo = 0xff;
+        gDisplayRegisters.win0v_lo = 0xff;
+        gDisplayRegisters.win1v_lo = 0xff;
         func_080D7220(data_088F46CC, 0, 2, 0, 0, 0);
         func_080D7220(data_088F46CC, 1, 3, 0, 0, 0);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win1h_hi = 0;
-        g_control_flags_03000940.win1h_lo = 0xf0;
-        g_control_flags_03000940.win0v_hi = state->y - 0x20;
-        g_control_flags_03000940.win0v_lo = state->y - 0x20 + table->count;
-        g_control_flags_03000940.win1v_hi = 0;
-        g_control_flags_03000940.win1v_lo = 0xa0;
-        g_control_flags_03000940.display |= 0x2000;
-        g_control_flags_03000940.display |= 0x4000;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win1h_hi = 0;
+        gDisplayRegisters.win1h_lo = 0xf0;
+        gDisplayRegisters.win0v_hi = state->y - 0x20;
+        gDisplayRegisters.win0v_lo = state->y - 0x20 + table->count;
+        gDisplayRegisters.win1v_hi = 0;
+        gDisplayRegisters.win1v_lo = 0xa0;
+        gDisplayRegisters.display |= 0x2000;
+        gDisplayRegisters.display |= 0x4000;
         command->state++;
         break;
     }
@@ -199,16 +199,16 @@ u32 func_080E61E4(void *task, Command080E61E4 *command, State080E61E4 *state)
                 func_080D9B98(state->bottom);
             }
         } else {
-            g_control_flags_03000940.display &= ~func_080035A8(2);
-            g_control_flags_03000940.display &= 0xdfff;
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+            gDisplayRegisters.display &= 0xdfff;
             state->particle = func_080D6134(state->particle);
             if (state->particle)
                 break;
             state->effect_28 = func_080D3F08(state->effect_28);
             if (state->effect_28)
                 break;
-            g_control_flags_03000940.display &= ~func_080035A8(3);
-            g_control_flags_03000940.display &= 0xbfff;
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
+            gDisplayRegisters.display &= 0xbfff;
             state->effect_2c = func_080D4774(state->effect_2c);
             if (state->effect_2c)
                 break;

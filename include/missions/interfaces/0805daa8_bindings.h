@@ -7,4 +7,4 @@ extern struct MissionContext *gMissionContext;
 extern struct GameContext gTextContext;
 extern struct KeyState gKeys;
 extern u32 MissionHasRuleBit4(const struct Mission*),ResolveProgressChoiceCode(u8);
-extern void ShowChoiceDialogue(void*,u8),ContinueDialog(void),PlayChoiceSound(u16),PlayChoiceSoundGroup(int,u16),ChangeDialogText(u8,u16);
+extern void ShowChoiceDialogue(void*,u8),ContinueDialog(void),PlaySound(u16),PlaySoundOn(int,u16),ChangeDialogText(u8,u16);

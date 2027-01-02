@@ -70,6 +70,6 @@ extern struct {
     volatile u8 bldalpha_hi : 8;
     volatile u8 bldy_lo : 8;
     u8 bldy_hi;
-} g_control_flags_03000940;
+} gDisplayRegisters;
 
 #endif

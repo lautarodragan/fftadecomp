@@ -54,10 +54,6 @@
 .thumb_set ShowRootMessage, 0x08061029
 .global UpdateSelection
 .thumb_set UpdateSelection, 0x0805d949
-.global keys
-.set keys, 0x03000000
-.global mission_display
-.set mission_display, 0x030008b0
 .global mission_root
 .set mission_root, 0x0200f448
 .global mission_save

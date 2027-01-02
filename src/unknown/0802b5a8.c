@@ -15,10 +15,10 @@ typedef struct TransferRecord {
 } TransferRecord;
 
 extern const u8 data_083BD9F4[];
-extern void func_08000ADC(TransferRecord *entry, const void *source,
+extern void QueueDmaCopy32(TransferRecord *entry, const void *source,
                           void *destination, u16 words);
-extern void func_08141868(const void *source, void *destination, u32 control);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 void func_0802B5A8(TransferRecord *records)
 {
@@ -33,15 +33,15 @@ void func_0802B5A8(TransferRecord *records)
 
     if (records != 0) {
         size = 0x400;
-        func_08000ADC(records, source, vram, size / 4);
-        func_08000ADC(records + 1, source + size, vram + size, size / 4);
+        QueueDmaCopy32(records, source, vram, size / 4);
+        QueueDmaCopy32(records + 1, source + size, vram + size, size / 4);
         vram += 0x800;
         fill = 0x66666666;
-        func_0814186C(&fill, vram, 0x05000100);
+        CpuSet(&fill, vram, 0x05000100);
     } else {
-        func_08141868(source, vram, 0x200);
+        CpuFastSet(source, vram, 0x200);
         vram += 0x800;
         fill = 0x66666666;
-        func_0814186C(&fill, vram, 0x05000100);
+        CpuSet(&fill, vram, 0x05000100);
     }
 }

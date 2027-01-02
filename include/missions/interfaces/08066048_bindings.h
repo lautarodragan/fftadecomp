@@ -13,9 +13,9 @@ struct Record {
 typedef char RecordStride[(sizeof(struct Record)==16)?1:-1];
 struct Context {void *allocator;u8 gap[12];struct Record *selected;u8 gap2[0xa3c-20];struct Record selection;};
 extern struct Context *gContext;
-extern u32 gCopyRoutine;
-extern struct Record * AllocateBuffer(void *,int);
-extern void FreeBuffer(void *,void *);
+extern u32 gCopyBytes;
+extern struct Record * AllocateTaskMemoryIn(void *,int);
+extern void FreeTaskMemoryIn(void *,void *);
 extern u8 GetGameFlag(int);
 extern void SetGameFlag(int,int);
 extern int FillRecords(struct Record *);

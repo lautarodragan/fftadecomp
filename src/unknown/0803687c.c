@@ -72,9 +72,9 @@ extern const u16 data_08391E02[];
 extern u8 data_06010980[];
 extern u8 func_0803616C(s16 *column, s16 *row);
 extern u8 func_080363C0(u8 selector, HintMap *map);
-extern void func_08005318(const void *source, void *destination, u32 count, u32 offset);
-extern void func_08000A98(void *request, const void *source, void *destination, u16 count);
-extern void func_08001F34(const void *graphic, s32 x, s32 y, u32 a3, u32 a4,
+extern void DecodeDictionaryEntries(const void *source, void *destination, u32 count, u32 offset);
+extern void QueueDmaCopy16(void *request, const void *source, void *destination, u16 count);
+extern void DrawSprite(const void *graphic, s32 x, s32 y, u32 a3, u32 a4,
                          u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 a10);
 extern void func_080366BC(void);
 
@@ -114,7 +114,7 @@ void func_0803687C(u32 mode)
                     g_state_03002810->cursor->flags.width =
                         data_08391DE4[g_state_03002810->cursor->selected - 1];
                     g_state_03002810->graphic = data_08391A48[g_state_03002810->cursor->flags.width];
-                    func_08005318(data_083AB42C, buffer,
+                    DecodeDictionaryEntries(data_083AB42C, buffer,
                                   data_08391E02[g_state_03002810->cursor->selected - 1] >> 1,
                                   g_state_03002810->cursor->flags.width + 5);
                     pixelX = g_state_03002810->records[record].x * 8;
@@ -132,7 +132,7 @@ void func_0803687C(u32 mode)
                     g_state_03002810->cursor->y = g_state_03002810->records[record].y * 8 + 10;
                     g_state_03002810->cursor->flags.shown = 1;
                     g_state_03002810->cursor->flags.dirty = 1;
-                    func_08000A98(g_state_03002810->request, buffer, data_06010980,
+                    QueueDmaCopy16(g_state_03002810->request, buffer, data_06010980,
                                   g_state_03002810->cursor->flags.width * 32 + 160);
                 }
 
@@ -142,10 +142,10 @@ void func_0803687C(u32 mode)
                 else if (y > 144)
                     y = 144;
                 if (g_state_03002810->cursor->visible)
-                    func_08001F34(g_state_03002810->graphic, g_state_03002810->cursor->x,
+                    DrawSprite(g_state_03002810->graphic, g_state_03002810->cursor->x,
                                   y, 0, 0, 0, 0, 0, 0, 3, 3);
                 else
-                    func_08001F34(g_state_03002810->graphic, g_state_03002810->cursor->x,
+                    DrawSprite(g_state_03002810->graphic, g_state_03002810->cursor->x,
                                   y, 0, 0, 0, 0, 0, 0, 3, 0);
                 if (g_state_03002810->timer < 255)
                     g_state_03002810->timer++;

@@ -2,10 +2,6 @@
 .thumb
 .global AdvanceSceneHeightSample
 .thumb_set AdvanceSceneHeightSample, 0x08127c95
-.global AdvanceSceneStep
-.thumb_set AdvanceSceneStep, 0x080076f5
-.global IsSceneStepComplete
-.thumb_set IsSceneStepComplete, 0x08007895
 .global QueryActorSequenceIndex
 .thumb_set QueryActorSequenceIndex, 0x0809a53d
 .global SelectSceneUnitModeByDistance

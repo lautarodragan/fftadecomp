@@ -8,8 +8,8 @@ typedef char EventSize[sizeof(struct VariantEvent)==28?1:-1];
 typedef char WorkSize[sizeof(struct VariantWork)==52?1:-1];
 extern const u8 gFirstGroups[],gSecondGroups[],gOpeningDescriptor[],gBgPalette[],gObjPalette[],gResource[],gAuxiliarySequence[],gFinalStage[];
 extern const void *gPaletteSequences[],*gPositionedSequences[];
-extern u16 gDisplayControl;
-extern void *CopyBytes(void *,const void *,u32);
+extern u16 gDisplayRegisters;
+extern void *memcpy(void *,const void *,u32);
 extern void CleanupDefinitionInputs(void);
 extern TaskNode *CreateManagedTaskChild(const void *,u8,TaskNode *);
 extern TaskNode *PollManagedTaskChild(TaskNode *);
@@ -19,7 +19,7 @@ extern TaskNode *CreateRecordMotion(void *,u8 *,u8,s32,u32,u32,u32,TaskNode *);
 extern void ProjectRecordPosition(const void *,s16 *,s16 *);
 extern void ConfigureResourceCoordinates(u8,u8,u16,s16,s16);
 extern void *CreateDefinitionResource(u8,const void *,u16,u8);
-extern u32 ReadDisplayMaskWord(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern TaskNode *CreateAuxiliaryTask(const void *,TaskNode *);
 extern TaskNode *CreatePaletteTask(const void *,TaskNode *);
 extern TaskNode *CreatePositionedTask(s32,s32,s32,u8,u32,void *,const void *,TaskNode *);
@@ -40,8 +40,8 @@ s32 AdvanceAuthoredVariantRecordSequence(TaskNode *parent,struct VariantEvent *e
   work->record=event->record;break;
  case 1:CleanupDefinitionInputs();break;
  case 256:
-  CopyBytes(first_groups,gFirstGroups,2);
-  CopyBytes(second_groups,gSecondGroups,2);
+  memcpy(first_groups,gFirstGroups,2);
+  memcpy(second_groups,gSecondGroups,2);
   work->opening=CreateManagedTaskChild(gOpeningDescriptor,3,parent);
   CopyPaletteGroups(gBgPalette,6,0,first_groups[work->variant],1);
   CopyPaletteGroups(gObjPalette,6,1,second_groups[work->variant],1);
@@ -58,7 +58,7 @@ s32 AdvanceAuthoredVariantRecordSequence(TaskNode *parent,struct VariantEvent *e
   ProjectRecordPosition(work->record,&work->x,&work->y);
   ConfigureResourceCoordinates(0,2,0,work->x,(s16)(work->y-32));
   work->resource=CreateDefinitionResource(0,gResource,975,6);
-  { u32 mask=ReadDisplayMaskWord(2); u16 value=gDisplayControl; value|=mask; gDisplayControl=value; }
+  { u32 mask=GetBackgroundDisplayBit(2); u16 value=gDisplayRegisters; value|=mask; gDisplayRegisters=value; }
   work->auxiliary=CreateAuxiliaryTask(gAuxiliarySequence,parent);
   work->palette=CreatePaletteTask(gPaletteSequences[work->variant],parent);
   work->positioned=CreatePositionedTask(work->x,(s16)(work->y-32),0,1,2,&work->positioned_out,gPositionedSequences[work->variant],parent);
@@ -67,7 +67,7 @@ s32 AdvanceAuthoredVariantRecordSequence(TaskNode *parent,struct VariantEvent *e
  case 259:
   work->resource=PollResource(work->resource,0);if(work->resource!=0)break;
   work->auxiliary=PollAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
-  { u32 mask=ReadDisplayMaskWord(2); gDisplayControl&=~mask; }
+  { u32 mask=GetBackgroundDisplayBit(2); gDisplayRegisters&=~mask; }
   work->palette=PollPalette(work->palette);if(work->palette!=0)break;
   work->positioned=PollPositioned(work->positioned);if(work->positioned!=0)break;
   work->motion=PollRecordMotion(work->motion);if(work->motion!=0)break;

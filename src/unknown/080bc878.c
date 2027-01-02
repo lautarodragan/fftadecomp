@@ -18,7 +18,7 @@ void InitializeBattleRecordCallbackContext(void *current_node,
 
     state_byte = (u8)state_word;
     option_byte = (u8)option_word;
-    clear_callback_cell = &gBattleCallbackContextClear;
+    clear_callback_cell = &gClearBytes;
     context = (u8 *)gBattleNodeWorkspace;
 
     (*clear_callback_cell)(context, 192);

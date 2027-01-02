@@ -6,8 +6,8 @@
 .thumb_set EffectDirect_00131BB8, 0x08131bb9
 .global GetItemProperty
 .thumb_set GetItemProperty, 0x080ca7a5
-.global NextRandom15
-.thumb_set NextRandom15, 0x08002805
+.global NextRandom
+.thumb_set NextRandom, 0x08002805
 .global ReadUnitField
 .thumb_set ReadUnitField, 0x080c7ea5
 .global RemoveInventoryItem

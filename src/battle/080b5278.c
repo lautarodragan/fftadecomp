@@ -70,8 +70,8 @@ typedef struct {
     BattleSelectionPosition cursor;
 } BattleTargetPositionState;
 
-extern void (*const gActionSelectionClearCallbacks[])(void *, u32) __asm__("g_callbacks_0836D4B8");
-extern BattleTargetPositionState gBattleTargetPositionState __asm__("g_state_0200F390");
+extern void (*const gClearBytes[])(void *, u32);
+extern BattleTargetPositionState gTitleResult;
 extern s32 CollectBattleUnitEquipmentItems(const void *object, u16 *entries) __asm__("func_0812F0D8");
 extern u32 GetAbilityProperty(u16 index, u8 selector) __asm__("func_080CCD50");
 extern u8 UnitField27HasBit15(const void *object) __asm__("func_080C8240");
@@ -107,7 +107,7 @@ void InitializeBattleActionSelectionState(BattleActionSelectionState *state, Bat
     u32 i;
     u16 flags;
 
-    gActionSelectionClearCallbacks[0](state, sizeof(*state));
+    gClearBytes[0](state, sizeof(*state));
     state->argument6 = argument6;
     state->context = context;
     state->action = action;
@@ -159,8 +159,8 @@ void InitializeBattleActionSelectionState(BattleActionSelectionState *state, Bat
     position.x = state->context->x >> 5;
     position.y = state->context->y >> 5;
     position.height = state->context->height >> 4;
-    gBattleTargetPositionState.cursor = position;
-    gBattleTargetPositionState.target = position;
-    gBattleTargetPositionState.unknown_26 = 1;
+    gTitleResult.cursor = position;
+    gTitleResult.target = position;
+    gTitleResult.unknown_26 = 1;
     state->unknown_049 = context->unknown_1F;
 }

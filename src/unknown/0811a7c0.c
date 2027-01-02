@@ -47,7 +47,7 @@ extern const u8 data_083A6774[];
 extern const u8 data_088F3334[];
 extern const u8 data_0894DE94[];
 extern const u8 data_083A678C[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void func_080D38B4(void);
@@ -58,7 +58,7 @@ extern void *func_080DD748(void *, s16 *, s16 *, u32);
 extern void func_080E0608(Motion0811A7C0 *, s16, s16, s16);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080DBB14(void *, u8, u8, u16, void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
@@ -104,10 +104,10 @@ u32 func_0811A7C0(void *task, Descriptor0811A7C0 *descriptor,
         func_080D49FC(0, 2, 0, payload->x, payload->motion.current);
         payload->sprite = func_080D4B64(0, data_088F3334, 874, 6);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         payload->timeline = func_080D3E9C(data_0894DE94, task);
         payload->transition_child = func_080DBB14(payload->coordinate_result,
@@ -130,8 +130,8 @@ u32 func_0811A7C0(void *task, Descriptor0811A7C0 *descriptor,
         if (payload->sprite != 0)
             break;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         payload->outgoing_child = func_080DCFE4(payload->actor_object,
             0, 12, 0, 4, task, 0);

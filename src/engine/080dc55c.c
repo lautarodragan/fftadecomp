@@ -1,7 +1,7 @@
 #include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/080DC55C.c; SHA256 16dbe6b5baeba247ed188325699e70c75ba9224bb0a8f224d143fd2ec46737d2; original notices retained. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x080DC55C, 0x080DCAD2): 1398 bytes, 617 instructions, with the
- * literal words data_0836D4BC, 0x151 (twice), 0x7FFF and the address of the
+ * literal words gCopyBytes, 0x151 (twice), 0x7FFF and the address of the
  * 22-entry jump table at 0x080DC99C.
  */
 
@@ -75,7 +75,7 @@ typedef struct Payload080DC55C {
 
 typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
-extern BufferCopier data_0836D4BC[];
+extern BufferCopier gCopyBytes[];
 
 extern void *func_080DBA5C(void *task);
 extern void *func_080DBB74(void *value, u8 kind, u8 index, u16 first,
@@ -98,8 +98,8 @@ extern void *func_080DD1AC(void *value, u8 effect, s16 amount, u8 delay,
                            u16 flags, u16 timer, void *parent);
 extern u8 func_080DD684(const Object080DC55C *object, u8 selector);
 extern void func_080DE390(void *value);
-extern void func_08141570(u32 player_id, u16 song_id);
-extern void func_08141520(u16 song_id);
+extern void PlaySoundOn(u32 player_id, u16 song_id);
+extern void PlaySoundOnOwnPlayer(u16 song_id);
 
 /* The sound of the -3, -4 and -2 actions: func_080D8DC0 (src/080D8DC0.c)
  * with the song picked by flag bits 3-5 instead of a fixed 0x8D.  The ROM
@@ -123,9 +123,9 @@ static inline void play_action_sound(u16 flags)
     else if (flags & 4)
         player = 2;
     if (player != 0)
-        func_08141570(player, song);
+        PlaySoundOn(player, song);
     else
-        func_08141520(song);
+        PlaySoundOnOwnPlayer(song);
 }
 
 u32 func_080DC55C(void *task, SchedulerDescriptor080DC55C *descriptor,
@@ -140,7 +140,7 @@ u32 func_080DC55C(void *task, SchedulerDescriptor080DC55C *descriptor,
         payload->unknown_07 = parameters->unknown_05;
         payload->unknown_08 = parameters->unknown_06;
         payload->unknown_09 = parameters->unknown_07;
-        data_0836D4BC[0](&payload->script, parameters->script,
+        gCopyBytes[0](&payload->script, parameters->script,
                          sizeof(payload->script));
         payload->delay = descriptor->delay;
         payload->flags = descriptor->flags;

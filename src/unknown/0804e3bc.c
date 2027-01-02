@@ -16,13 +16,13 @@ typedef struct {
     u8 flags;
 } MenuState0804E3BC;
 
-void *func_08005BFC(void *task);
+void *GetTaskData(void *task);
 void UpdateScrollArrowFlags(MenuState0804E3BC *state);
 
 void func_0804E3BC(void *task, u8 enabled)
 {
     MenuState0804E3BC *state =
-        (MenuState0804E3BC *)((u8 *)func_08005BFC(task) + 0x7C);
+        (MenuState0804E3BC *)((u8 *)GetTaskData(task) + 0x7C);
 
     if (enabled) {
         if (state != 0) {

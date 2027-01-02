@@ -15,9 +15,9 @@ typedef struct {
 extern void GetCamera(s16 *x, s16 *y);
 extern void WorldToMap(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y,
                           s16 *depth);
-extern u16 BiosArcTan2(s16 horizontal, s16 vertical) __asm__("func_08141860");
-extern s16 ReadCosine8Q8(u8 angle) __asm__("func_08007A60");
-extern s32 ReadSine8Q8(u8 angle) __asm__("func_08007A4C");
+extern u16 ArcTan2(s16 horizontal, s16 vertical);
+extern s16 Cos(u8 angle);
+extern s32 Sin(u8 angle);
 extern void SetCamera(s16 x, s16 y);
 
 u32 MoveCurrentCoordinatesTowardProjectedPoint(ProjectedPointFollowState *state) __asm__("func_0809FDC0");
@@ -37,15 +37,15 @@ u32 MoveCurrentCoordinatesTowardProjectedPoint(ProjectedPointFollowState *state)
     screen[1] += state->offset_y;
     dx = screen[0] - origin[0];
     dy = screen[1] - p[1];
-    angle = BiosArcTan2(dx, dy) >> 8;
+    angle = ArcTan2(dx, dy) >> 8;
     if (dx < 0)
         dx = -dx;
     if (dy < 0)
         dy = -dy;
     if (dx >= dy)
         dy = dx;
-    dx = ReadCosine8Q8(angle) * dy >> 8;
-    dy = (s16)ReadSine8Q8(angle) * dy >> 8;
+    dx = Cos(angle) * dy >> 8;
+    dy = (s16)Sin(angle) * dy >> 8;
     if (dx == 0 && dy == 0)
         return 0;
     if (dx != 0) {

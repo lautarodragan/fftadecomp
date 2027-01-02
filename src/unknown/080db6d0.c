@@ -16,16 +16,16 @@ typedef struct LayerExitPayload {
     void *range;
 } LayerExitPayload;
 
-extern void *StartRange(u16 start, u16 count, u16 parameter);
-extern void *ReleaseCompletedRange(void *range);
+extern void *FadePaletteToWhite(u16 start, u16 count, u16 parameter);
+extern void *FreeFinishedPaletteEffect(void *range);
 extern void *CreateDefinitionAuxiliary(const void *definition, void *parent);
 extern void ConfigureDefinitionAuxiliary(void *auxiliary, u8 first, u8 second);
 extern void SetDefinitionRecordFlag(void *record, u8 mode);
 extern void *PollDefinitionAuxiliary(void *auxiliary);
 /* The selected halfword getter returns a zero-extended full R0 here. */
-extern u32 GetDisplayLayerMask(u8 layer);
+extern u32 GetBackgroundDisplayBit(u8 layer);
 extern const u8 LayerExitDefinition[];
-extern u16 DisplayControlShadow;
+extern u16 gDisplayRegisters;
 
 u32 AdvanceDefinitionLayerExit(void *context, LayerExitRequest *request,
                                LayerExitPayload *payload)
@@ -40,12 +40,12 @@ u32 AdvanceDefinitionLayerExit(void *context, LayerExitRequest *request,
         payload->layer = (u8)request->layer;
         /* A zero gate leaves the previous range pointer untouched. */
         if (request->range_gate != 0)
-            payload->range = StartRange(144, 16, request->range_parameter);
+            payload->range = FadePaletteToWhite(144, 16, request->range_parameter);
         break;
     case 1:
         break;
     case 256:
-        payload->range = ReleaseCompletedRange(payload->range);
+        payload->range = FreeFinishedPaletteEffect(payload->range);
         if (payload->range != 0)
             break;
         payload->auxiliary = CreateDefinitionAuxiliary(LayerExitDefinition, context);
@@ -59,8 +59,8 @@ u32 AdvanceDefinitionLayerExit(void *context, LayerExitRequest *request,
         payload->auxiliary = PollDefinitionAuxiliary(payload->auxiliary);
         if (payload->auxiliary != 0)
             break;
-        layer_mask = GetDisplayLayerMask(payload->layer);
-        DisplayControlShadow &= ~layer_mask;
+        layer_mask = GetBackgroundDisplayBit(payload->layer);
+        gDisplayRegisters &= ~layer_mask;
         request->state = 2;
         break;
     }

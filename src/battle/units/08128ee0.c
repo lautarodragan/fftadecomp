@@ -21,7 +21,7 @@ typedef struct {
 extern UnitTemplateSelectionState gUnitTemplateSelectionState __asm__("g_state_02000000");
 extern UnitTemplateSelectionRecord gUnitTemplateRecords[] __asm__("data_02002E78");
 extern const u32 gUnitTemplateFallbackWords[] __asm__("g_table_085567F0");
-extern u32 NextRandom15(void) __asm__("func_08002804");
+extern u32 NextRandom(void);
 extern void EraseConfirmedCollectionRecord(u8 index) __asm__("func_080CC510");
 extern u32 ReadTemplateMappedDefinitionWord(u8 index) __asm__("func_080CCB68");
 
@@ -41,7 +41,7 @@ u32 LoseCapturedMonster(u8 mode)
         return gUnitTemplateFallbackWords[744];
     switch (mode) {
     case UNIT_TEMPLATE_SELECT_RANDOM:
-        selected = active[(s16)NextRandom15() % count];
+        selected = active[(s16)NextRandom() % count];
         break;
     case UNIT_TEMPLATE_SELECT_HIGHEST_BYTE05: {
         u8 high = 0;

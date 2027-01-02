@@ -21,7 +21,7 @@ typedef struct {
 extern s32 func_0800DECC(const Point0800F308 *, u16, u16 *);
 extern void func_0800DFB0(s16, s16, s16, s16, Range0800F308 *);
 extern void func_0800E05C(s16, s16, s16, s16, Range0800F308 *);
-extern s32 func_08141874(s32, s32);
+extern s32 Mod(s32, s32);
 
 void func_0800F308(const Point0800F308 *vertices, u16 count,
                   s16 x_offset, s16 y_offset, Range0800F308 *ranges,
@@ -42,7 +42,7 @@ void func_0800F308(const Point0800F308 *vertices, u16 count,
     previous_x = first_x;
     previous_y = first_y;
     for (i = 1; i < count; i++) {
-        u16 index = func_08141874((u16)(first + i), count);
+        u16 index = Mod((u16)(first + i), count);
         s16 x = x_offset + vertices[index].x;
         s16 y = y_offset + vertices[index].y - y_base;
 

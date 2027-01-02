@@ -7,8 +7,8 @@ struct Event {u16 state;u8 gap[18];u16 argument;};
 struct View {void *selected;u8 gap[12];u8 mode;u8 kind;};
 extern struct Root *gRoot;
 extern struct View gTextContext;
-extern void * AllocateTaskBytes(u32);
-extern void FreeTaskBytes(void *);
+extern void * AllocateTaskMemory(u32);
+extern void FreeTaskMemory(void *);
 extern u32 UpdateDialog(void);
 extern int GetDialogChoice(void);
 extern void SetCurrentDialog(void *);
@@ -25,11 +25,11 @@ int AdvanceDialogSelectionState(void *unused,struct Event *event,struct State *s
     switch (event_state) {
     case 1:
         if (state->frame) {
-            FreeTaskBytes(state->frame);
+            FreeTaskMemory(state->frame);
             state->frame = 0;
         }
         if (state->dialog) {
-            FreeTaskBytes(state->dialog);
+            FreeTaskMemory(state->dialog);
             state->dialog = 0;
         }
         break;
@@ -41,7 +41,7 @@ int AdvanceDialogSelectionState(void *unused,struct Event *event,struct State *s
         gTextContext.kind = 3;
         break;
     case 256:
-        state->frame = AllocateTaskBytes(0x794);
+        state->frame = AllocateTaskMemory(0x794);
         PrepareState(state);
         goto active;
     case 260:
@@ -69,13 +69,13 @@ int AdvanceDialogSelectionState(void *unused,struct Event *event,struct State *s
         }
         break;
     case 259:
-        FreeTaskBytes(state->frame);
+        FreeTaskMemory(state->frame);
         state->frame = 0;
         state->current = state->choice;
         event->state = 262;
         break;
     case 265:
-        state->dialog = AllocateTaskBytes(0xa04);
+        state->dialog = AllocateTaskMemory(0xa04);
         OpenDialog(state->dialog,2);
         event->state = 266;
         break;
@@ -83,7 +83,7 @@ int AdvanceDialogSelectionState(void *unused,struct Event *event,struct State *s
         if ((u16)UpdateDialog()) {
             result = GetDialogChoice();
             SetCurrentDialog(state->frame);
-            FreeTaskBytes(state->dialog);
+            FreeTaskMemory(state->dialog);
             state->dialog = 0;
             if ((s8)result < 0) {
 resume:

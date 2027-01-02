@@ -14,8 +14,6 @@
 .thumb_set CreatePairedTargetInitial, 0x080e03f9
 .global CreatePairedTargetStage
 .thumb_set CreatePairedTargetStage, 0x080dfd8d
-.global CreatePairedTargetTask
-.thumb_set CreatePairedTargetTask, 0x08005b6d
 .global GetPairedTarget
 .thumb_set GetPairedTarget, 0x080dd4a5
 .global IsPairedTargetActorFinished

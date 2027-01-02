@@ -48,8 +48,8 @@ extern const u8 g_table_08563A50[];
 /* Script entries 0xE1 and up of g_table_08563A70 (12 * 0xE1 = 0xA8C). */
 extern const ScriptEntry g_table_085644FC[];
 extern const SelectionRecord g_table_08564670[];
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
-extern u32 func_08002804(void);
+extern void (*gClearBytes[])(void *, u32);
+extern u32 NextRandom(void);
 extern u8 func_08036330(u8 selector);
 
 /* With byte 0x2190 of the state above 4 and at most three of the five records
@@ -84,7 +84,7 @@ void func_080CF7F4(void)
     if (n > 3)
         return;
     threshold = g_table_08563A4C[n];
-    random = (s16)func_08002804() % 100;
+    random = (s16)NextRandom() % 100;
     if (random > threshold)
         return;
     n = 0;
@@ -94,7 +94,7 @@ void func_080CF7F4(void)
     }
     if (n == 0)
         return;
-    remaining = (s16)func_08002804() % n;
+    remaining = (s16)NextRandom() % n;
     for (i = 1; i <= 30; i++) {
         if (func_08036330(i)) {
             remaining -= g_table_08563A50[i - 1];
@@ -116,7 +116,7 @@ void func_080CF7F4(void)
         if (other->category != 0 && other->resource == n + 0xE1)
             return;
     }
-    g_callbacks_0836D4B8[0](entry, sizeof(*entry));
+    gClearBytes[0](entry, sizeof(*entry));
     script = &g_table_085644FC[n];
     record = &g_table_08564670[script->selector];
     entry->category = i + 1;

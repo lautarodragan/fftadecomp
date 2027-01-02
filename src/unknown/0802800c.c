@@ -27,7 +27,7 @@ struct SelectionPayloadView {
     void *work_buffer3;
 };
 extern struct ManagedSelectionView *gManagedSelection;
-extern void FreeCurrentTaskGroupAllocation_08005B40(void *allocation);
+extern void FreeTaskMemory(void *allocation);
 
 typedef char work_buffer_offset_check[(u32)&((struct SelectionPayloadView *)0)->work_buffer0 == 148 ? 1 : -1];
 typedef char choice_offset_check[(u32)&((struct SelectionPayloadView *)0)->choice == 82 ? 1 : -1];
@@ -37,13 +37,13 @@ void CommitSelectionCacheAndFinishRoot(struct SelectionPayloadView *payload)
 {
     /* Each pointer is read after the preceding free; the slots are not cleared. */
     if (payload->work_buffer0 != 0)
-        FreeCurrentTaskGroupAllocation_08005B40(payload->work_buffer0);
+        FreeTaskMemory(payload->work_buffer0);
     if (payload->work_buffer1 != 0)
-        FreeCurrentTaskGroupAllocation_08005B40(payload->work_buffer1);
+        FreeTaskMemory(payload->work_buffer1);
     if (payload->work_buffer2 != 0)
-        FreeCurrentTaskGroupAllocation_08005B40(payload->work_buffer2);
+        FreeTaskMemory(payload->work_buffer2);
     if (payload->work_buffer3 != 0)
-        FreeCurrentTaskGroupAllocation_08005B40(payload->work_buffer3);
+        FreeTaskMemory(payload->work_buffer3);
     {
         struct ManagedSelectionView **selection_slot = &gManagedSelection;
         u32 cache_offset;

@@ -36,12 +36,12 @@ typedef struct {
     MenuRecord *records[1];
 } MenuState;
 
-extern InputState gNativePanelInput __asm__("data_03000000");
+extern InputState gKeys;
 extern MenuState *gNativePanelState __asm__("data_0200F44C");
 extern void NavigateMenuPage(Menu *menu, u8 direction) __asm__("func_0805F774");
 extern void SetListRowPalette(MenuList *list, s8 index, u8 value);
-extern void DispatchIndexedDefinition(u16 song_id) __asm__("func_08141540");
-extern void ConsumePressedInput(InputState *input) __asm__("func_080023D0");
+extern void PlaySound(u16 song_id);
+extern void CancelKeyRepeat(InputState *input);
 extern void ClearPanelIndicatorTiles(u8 enabled) __asm__("func_0806144C");
 extern void WritePanelIndicatorTiles(void) __asm__("func_080613D0");
 extern void SetListCursorRow(Cursor *cursor, u8 index);
@@ -59,8 +59,8 @@ u8 PollNativePanelRowNavigation(Menu *menu)
     Cursor *cursor = &menu->cursor;
     s8 row = 0;
     u8 changed = 0;
-    u16 pressed = gNativePanelInput.pressed;
-    u16 held = gNativePanelInput.held;
+    u16 pressed = gKeys.pressed;
+    u16 held = gKeys.held;
     s8 oldRow;
     s32 i;
 
@@ -75,8 +75,8 @@ u8 PollNativePanelRowNavigation(Menu *menu)
         oldRow = row;
         SetListRowPalette(&menu->list, row, 0xFF);
         if (menu->count > 1 && menu->mode != 5)
-            DispatchIndexedDefinition(0x6D);
-        ConsumePressedInput(&gNativePanelInput);
+            PlaySound(0x6D);
+        CancelKeyRepeat(&gKeys);
         row++;
         if (row >= menu->count)
         {
@@ -92,7 +92,7 @@ u8 PollNativePanelRowNavigation(Menu *menu)
             }
         }
         if (menu->mode == 5 && row != oldRow)
-            DispatchIndexedDefinition(0x6D);
+            PlaySound(0x6D);
         changed = 1;
     }
     else if (pressed & PANEL_NAV_UP)
@@ -106,8 +106,8 @@ u8 PollNativePanelRowNavigation(Menu *menu)
         oldRow = row;
         SetListRowPalette(&menu->list, row, 0xFF);
         if (menu->count > 1 && menu->mode != 5)
-            DispatchIndexedDefinition(0x6D);
-        ConsumePressedInput(&gNativePanelInput);
+            PlaySound(0x6D);
+        CancelKeyRepeat(&gKeys);
         row--;
         if (menu->mode == 5)
         {
@@ -123,7 +123,7 @@ u8 PollNativePanelRowNavigation(Menu *menu)
         else if (row < 0)
             row = menu->count - 1;
         if (menu->mode == 5 && row != oldRow)
-            DispatchIndexedDefinition(0x6D);
+            PlaySound(0x6D);
         changed = 1;
     }
     if (changed)

@@ -8,11 +8,11 @@ struct BattleRouteRecord {
 typedef char BattleRouteRecordSize[(sizeof(struct BattleRouteRecord) == 292) ? 1 : -1];
 typedef void (*ClearBattleRecord)(void *destination, u32 bytes);
 extern void *AllocateBattleRecord(u32 bytes);
-extern ClearBattleRecord const gBattleRecordClear;
+extern ClearBattleRecord const gClearBytes;
 struct BattleRouteRecord *CreateBattleRouteRecord(void)
 {
     struct BattleRouteRecord *record = AllocateBattleRecord(sizeof(struct BattleRouteRecord));
-    ClearBattleRecord clear = gBattleRecordClear;
+    ClearBattleRecord clear = gClearBytes;
     clear(record, sizeof(struct BattleRouteRecord));
     {
         struct RecordContinuationHeader *continuation = &record->continuation;

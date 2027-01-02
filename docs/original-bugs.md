@@ -60,11 +60,11 @@ original does set is a reconstruction error, not an original bug.
 
 ## 0x0813B480: the records of a save are converted although reading it failed
 
-- **Source:** `src/saves/save-image-policy/0813b480.c`, `ReadDecodedGameImage`.
+- **Source:** `src/saves/flash/load_game.c`, `LoadGame`.
 - **What happens:** the function reads a save image into a buffer and keeps the
   result. It then converts the unit references in the buffer from table indexes to
   pointers without looking at the result, which it only returns. If the slot does
-  not exist, `ReadValidateEncodedSaveImage` returns 0 before it writes to the
+  not exist, `ReadSaveSlot` returns 0 before it writes to the
   buffer, so the "indexes" are leftovers of whatever used that memory before. Each
   one is multiplied by 4, added to the unit table and read.
 - **When it shows:** nothing is visible; the buffer is discarded with the failed
@@ -94,3 +94,23 @@ original does set is a reconstruction error, not an original bug.
   0x080A3D68.
 - **Likely intended code:** the same store on the early exit, and a test of the
   lookup result before its position is read.
+
+## 0x08148498 and three siblings: freeing the last palette effect writes to address 0x24
+
+- **Source:** `src/graphics/palette/stop_palette_effect.c`; the same lines are in
+  `FreeFinishedPaletteEffect` (0x081484CC), `StopAllPaletteEffects` (0x08148540) and
+  `UpdatePaletteEffects` (0x08147288).
+- **What happens:** the effect is taken out of a doubly linked list with
+  `next->previous = previous`, without a test that there is a next one.
+- **When it shows:** every time the last effect of the list is freed, so after nearly
+  every fade. The word goes to 0x24, which is in the BIOS. The console ignores writes
+  there, and so do emulators.
+- **Likely intended code:** `if (next) next->previous = previous;`.
+
+## 0x080098F4: `StartVBlankJob` returns 0 for the first place and for failure
+
+- **Source:** `src/engine/routines/start_v_blank_job.c`.
+- **What happens:** with all four places taken, the job is not started and the result
+  is 0, which is also the number of the first place. The caller then waits with
+  `IsVBlankJobDone(0)` for somebody else's job.
+- **When it shows:** no place in the game is known that starts a fifth job.

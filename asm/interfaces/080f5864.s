@@ -22,8 +22,6 @@
 .thumb_set CreateAlternatingSequence, 0x080d4725
 .global CreateAlternatingStage
 .thumb_set CreateAlternatingStage, 0x080dfd8d
-.global CreateAlternatingTask
-.thumb_set CreateAlternatingTask, 0x08005b6d
 .global GetAlternatingTarget
 .thumb_set GetAlternatingTarget, 0x080dd4a5
 .global IsAlternatingActionBusy

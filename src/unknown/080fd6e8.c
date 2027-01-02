@@ -67,7 +67,7 @@ extern const u8 data_0839D740[];
 extern const u8 data_0839D758[];
 extern const u8 data_0839D744[];
 extern const u8 data_089492DC[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *, const void *, s32, s32, s32, void *);
 extern void func_080D38B4(void);
@@ -80,7 +80,7 @@ extern void func_080D7220(const void *, s32, s32, s32, s32, s32);
 extern void *func_080D979C(s32, s32, s32, const void *, void *);
 extern void *func_080D9A24(s32, s32, s32, const void *, void *);
 extern void *func_080D9B08(void *);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern void func_080E0608(Interpolation080FD6E8 *, s16, s16, s16);
 extern void *func_080DFD8C(const void *, s32, s32, s32, void *);
 extern void *func_080DCFE4(void *, const void *, s32, s32, s32, void *, s32);
@@ -90,7 +90,7 @@ extern void func_080D9B98(void *);
 extern void func_080D7468(const void *, s32, s32, s32);
 extern u8 func_080E0690(Interpolation080FD6E8 *);
 extern void func_080D9ADC(void *, s32, s32);
-extern u32 func_080035A8(s32);
+extern u32 GetBackgroundDisplayBit(s32);
 extern void *func_080D4774(void *);
 extern void *func_080FDEBC(void *);
 extern void *func_080D3F08(void *);
@@ -160,7 +160,7 @@ s32 func_080FD6E8(void *task, Descriptor080FD6E8 *descriptor,
             payload->pairs[i].mode = 16;
         }
         payload->second_display = func_080D9A24(0, 16, 0, 0, task);
-        func_0814186C(payload->pairs,
+        CpuSet(payload->pairs,
                      func_080D9B08(payload->second_display), 160);
         func_080E0608(&payload->vertical, payload->y,
                      (s16)(payload->y - 96), 96);
@@ -182,7 +182,7 @@ s32 func_080FD6E8(void *task, Descriptor080FD6E8 *descriptor,
         } else {
             func_080E064C(&payload->horizontal);
             display_data = func_080D9B08(payload->second_display);
-            func_0814186C(payload->pairs + payload->horizontal.current,
+            CpuSet(payload->pairs + payload->horizontal.current,
                          display_data,
                          (160 - payload->horizontal.current) & 0x1fffff);
             func_080D9B98(payload->second_display);
@@ -194,8 +194,8 @@ s32 func_080FD6E8(void *task, Descriptor080FD6E8 *descriptor,
         if (func_080E0690(&payload->horizontal) == 0)
             break;
         func_080D9ADC(payload->second_display, 0, 16);
-        mask = func_080035A8(2);
-        g_control_flags_03000940 &= ~mask;
+        mask = GetBackgroundDisplayBit(2);
+        gDisplayRegisters &= ~mask;
         descriptor->phase++;
         break;
     }

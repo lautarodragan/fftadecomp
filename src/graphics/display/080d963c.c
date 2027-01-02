@@ -45,7 +45,7 @@ struct TransferTargets {
 extern ScanlineTask *CreateBufferedScanlineTransfer(ScanlineTransfer callback, u16 bytes,
                                        u16 transfer_size, volatile void *target) __asm__("RetailCall_0800c3cc");
 extern struct TransferConfiguration *GetScanlineTransferPayload(ScanlineTask *transfer) __asm__("RetailCall_0800c614");
-extern void CpuSetScanlineSource(const void *source, void *destination, u32 control) __asm__("RetailCall_0814186c");
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void ReleaseBufferedScanlineTransfer(ScanlineTask *transfer) __asm__("RetailCall_0800c668");
 extern void SuspendBufferedScanlineTransfer(ScanlineTask *transfer) __asm__("RetailCall_0800c6c0");
 
@@ -73,10 +73,10 @@ int UpdateAffineScanlineCommand(void *unused, struct TransferRequest *request,
                                       targets.entries[request->channel - 2]);
         work->transfer = transfer;
         row = GetScanlineTransferPayload(transfer);
-        CpuSetScanlineSource(request->configuration, &configuration, AFFINE_SCANLINE_SOURCE_HALFWORDS);
+        CpuSet(request->configuration, &configuration, AFFINE_SCANLINE_SOURCE_HALFWORDS);
         line = 0;
         do {
-            CpuSetScanlineSource(&configuration, row, AFFINE_SCANLINE_SOURCE_HALFWORDS);
+            CpuSet(&configuration, row, AFFINE_SCANLINE_SOURCE_HALFWORDS);
             configuration.second += AFFINE_SCANLINE_SECOND_FIELD_STEP;
             ++row;
             ++line;

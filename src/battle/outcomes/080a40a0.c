@@ -49,7 +49,7 @@ typedef char CheckRow[(sizeof(TargetRow)==44)?1:-1];
 typedef char CheckBlock[(sizeof(OutcomeBlock)==708)?1:-1];
 
 typedef struct RuleContext { u8 before_units[96]; EffectUnits units; u8 before_descriptor[8]; u8 descriptor[8]; u8 before_amounts[8]; u16 amounts[2]; u8 before_flags[2]; u16 flags; } RuleContext;
-extern RuleContext BattleRuleWorkspace;
+extern RuleContext gTitleResult;
 typedef char CheckRuleContextFlags[((u32)&((RuleContext*)0)->flags==134)?1:-1];
 
 typedef void (*EffectCopyFunction)(const void *,void *,u32);
@@ -87,7 +87,7 @@ void AppendFlaggedBattleOutcomes(OutcomeContext *context)
         InitializeEffect(5,0,0);
         {
             Unit *selected_unit = block->targets[0].actor->unit;
-            EffectUnits *units = &BattleRuleWorkspace.units;
+            EffectUnits *units = &gTitleResult.units;
             units->actor = selected_unit;
             units->target = selected_unit;
         }
@@ -99,14 +99,14 @@ void AppendFlaggedBattleOutcomes(OutcomeContext *context)
                 SelectEffectUnit(block->targets[0].actor->unit);
                 amount = CalculateEffectAmount();
                 if (channel <= 1)
-                    BattleRuleWorkspace.amounts[channel] = amount;
+                    gTitleResult.amounts[channel] = amount;
                 block->targets[0].amount = amount;
                 block->targets[0].flags |= 1;
                 block->targets[0].actor->unit->current_hp -= amount;
-                CopyBytes(BattleRuleWorkspace.descriptor, block->targets[0].descriptor, 8);
+                CopyBytes(gTitleResult.descriptor, block->targets[0].descriptor, 8);
                 ApplySelectedEffect();
-                CopyBytes(block->targets[0].descriptor, BattleRuleWorkspace.descriptor, 8);
-                if (BattleRuleWorkspace.flags & 0x20)
+                CopyBytes(block->targets[0].descriptor, gTitleResult.descriptor, 8);
+                if (gTitleResult.flags & 0x20)
                     block->targets[0].word_flags |= 0x4000;
             }
         }

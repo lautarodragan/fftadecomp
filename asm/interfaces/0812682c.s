@@ -8,8 +8,6 @@
 .thumb_set GetActorPaletteSlotEntry, 0x08121c99
 .global GetOverrideActorRegistry
 .thumb_set GetOverrideActorRegistry, 0x08096d7d
-.global MarkActorPaletteHandle
-.thumb_set MarkActorPaletteHandle, 0x08148601
 .global OverrideUnsignedRemainder
 .thumb_set OverrideUnsignedRemainder, 0x08142b29
 .global ReadOverrideUnitPropertyAndSlot

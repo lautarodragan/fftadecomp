@@ -11,7 +11,7 @@
  *
  * Copies CountVisibleListRows(region) * 2 tile rows of a region record (the layout
  * of src/08017618.c and src/0801799C.c) out to its destination.  Each source
- * row is `row + n` wrapped by rows * 2 through func_08142950 (signed
+ * row is `row + n` wrapped by rows * 2 through __modsi3 (signed
  * remainder).  With a palette callback the first two tiles of the row get
  * the callback's palette for item index / 2 and the rest is copied from the
  * third tile on; without one the whole row is copied.  `flags & 4` gives the
@@ -41,10 +41,8 @@ typedef struct {
  * other caller, follows the definition and needs u16; src/0804F948.c needs
  * the int view too. */
 s32 CountVisibleListRows(TileRegion *region);
-s32 CompilerSignedRemainder(s32 numerator, s32 denominator)
-    __asm__("func_08142950");
-void BiosCpuSet(const void *source, void *destination, u32 control)
-    __asm__("func_0814186C");
+s32 __modsi3(s32 numerator, s32 denominator);
+void CpuSet(const void *source, void *destination, u32 control);
 
 void DrawList(TileRegion *region, u16 row);
 
@@ -62,7 +60,7 @@ void DrawList(TileRegion *region, u16 row)
     width = region->width;
     destination = region->destination;
     for (i = count; i != 0; i--, row++) {
-        row = CompilerSignedRemainder(row, region->rows * 2);
+        row = __modsi3(row, region->rows * 2);
         source = region->tiles + row * stride;
         if (region->row_palette) {
             u8 palette = region->row_palette(region->context, index++ >> 1);
@@ -75,14 +73,14 @@ void DrawList(TileRegion *region, u16 row)
              * asrs #1 at the call (0x080177C4), as src/0801799C.c halves
              * its byte size for the same CpuSet call. */
             size = (width - 2) * 2;
-            BiosCpuSet(source + 2, destination + 2, (size / 2) & 0x1FFFFF);
+            CpuSet(source + 2, destination + 2, (size / 2) & 0x1FFFFF);
         } else {
             /* The same byte size for the whole row; the halving folds here,
              * as in src/0801799C.c, and the ROM loads width into r2 ahead of
              * the source and destination moves (0x080177D8). */
             s32 size = width * 2;
 
-            BiosCpuSet(source, destination, (size / 2) & 0x1FFFFF);
+            CpuSet(source, destination, (size / 2) & 0x1FFFFF);
         }
         if (region->flags & 4) {
             destination[stride - 2] = (source[stride - 2] & 0xFFF) | 0xD000;

@@ -9,5 +9,5 @@ struct BattleChoiceContext {
     u16 count_10;
     u16 count_12;
 };
-extern u32 ReadRandomValue(void);
+extern u32 NextRandom(void);
 extern s32 DirectionFromCoordinateDelta(s8, s8);

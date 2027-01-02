@@ -13,9 +13,9 @@ typedef struct {
     u16 values[1];
 } Rows080D465C;
 
-extern u16 data_03003860[];
-extern u16 data_03003A60[];
-extern void (*data_0836D4BC)(void *destination, const void *source, u32 length);
+extern u16 gPaletteBuffer[];
+extern u16 gSpritePalette[];
+extern void (*gCopyBytes)(void *destination, const void *source, u32 length);
 
 /* 0x080D465C: 104 bytes; copy rows into the selected halfword bank. */
 void func_080D465C(const Rows080D465C *rows, u8 index, u8 bank)
@@ -25,13 +25,13 @@ void func_080D465C(const Rows080D465C *rows, u8 index, u8 bank)
     u8 row;
 
     if (bank == 0)
-        destination = data_03003860 + index * 16;
+        destination = gPaletteBuffer + index * 16;
     else
-        destination = data_03003A60 + index * 16;
+        destination = gSpritePalette + index * 16;
     destination++;
     source = rows->values;
     for (row = 0; row < rows->rows; row++) {
-        data_0836D4BC(destination, source, rows->columns * 2);
+        gCopyBytes(destination, source, rows->columns * 2);
         destination += 16;
         source += rows->columns;
     }

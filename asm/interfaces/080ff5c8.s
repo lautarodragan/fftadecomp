@@ -8,8 +8,6 @@
 .thumb_set CountDelayedTargets, 0x080d8859
 .global CreateDelayedActorSequence
 .thumb_set CreateDelayedActorSequence, 0x080ddf69
-.global CreateDelayedChild
-.thumb_set CreateDelayedChild, 0x08005b6d
 .global CreateDelayedInitial
 .thumb_set CreateDelayedInitial, 0x080e03f9
 .global CreateDelayedSecondary

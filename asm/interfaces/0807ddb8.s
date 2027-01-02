@@ -8,8 +8,6 @@
 .thumb_set ActivatePane, 0x08089ce5
 .global BuildAbilityList
 .thumb_set BuildAbilityList, 0x0807d96d
-.global CopyCategoryTypes
-.thumb_set CopyCategoryTypes, 0x081443fd
 .global DrawAbilityList
 .thumb_set DrawAbilityList, 0x0807dc25
 .global FillWindowText
@@ -22,8 +20,6 @@
 .thumb_set InitializeAbilitySelection, 0x0808136d
 .global LoadUnitPreview
 .thumb_set LoadUnitPreview, 0x08074a55
-.global PlaySound
-.thumb_set PlaySound, 0x08141541
 .global PollAbilitySelection
 .thumb_set PollAbilitySelection, 0x08084da1
 .global RecalculateUnitByte8
@@ -34,8 +30,6 @@
 .thumb_set RefreshPane, 0x080774b5
 .global ResetUnitPreview
 .thumb_set ResetUnitPreview, 0x08074ce9
-.global SetChildTask
-.thumb_set SetChildTask, 0x08006af9
 .global SetWindowState
 .thumb_set SetWindowState, 0x0808a605
 .global gAbilityContext
@@ -44,8 +38,6 @@
 .set gCategoryTypes, 0x081499c0
 .global gEntryCount
 .set gEntryCount, 0x0200f239
-.global gKeys
-.set gKeys, 0x03000000
 .global gResumeState
 .set gResumeState, 0x0200f237
 .global gTaskSystem

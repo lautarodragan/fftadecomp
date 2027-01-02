@@ -27,7 +27,7 @@ typedef char SpeedOffset[OFFSET(UnitGrowthValues, base_speed)==210?1:-1];
 extern u32 UnitGrowthBypass(const UnitGrowthValues *);
 extern u32 GetUnitProperty(const void *,u8);
 extern s32 DivideSigned(s32,s32);
-extern s32 ModuloSigned(s32,s32);
+extern s32 __modsi3(s32,s32);
 extern u32 NextRandom(void);
 
 
@@ -37,9 +37,9 @@ extern u32 NextRandom(void);
     if (unit->field != 0) { \
         growth = read_growth(unit); \
         unit->field += DivideSigned(growth, 10); \
-        growth = ModuloSigned(growth, 10); \
+        growth = __modsi3(growth, 10); \
         if (growth != 0) { \
-            if ((s16)ModuloSigned((s16)NextRandom(), 10) < growth) \
+            if ((s16)__modsi3((s16)NextRandom(), 10) < growth) \
                 unit->field++; \
         } \
         if (unit->field > 999) \

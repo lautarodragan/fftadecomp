@@ -86,11 +86,11 @@ extern void func_0809A68C(Object080A1600 *object, u8 value);
 extern void func_0809836C(Object080A1600 *object, u16 action, s8 direction,
                           u16 option);
 extern s32 func_08099C34(Object080A1600 *object);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern void GetCamera(s16 *x, s16 *y);
 extern void WorldToMap(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y,
                           s16 *screen_z);
-extern u16 func_08141860(s16 horizontal, s16 vertical);
+extern u16 ArcTan2(s16 horizontal, s16 vertical);
 extern void func_0808EFCC(void *object, s16 x, s16 y, s16 z);
 extern void func_0808F7CC(void *object);
 extern void func_08021BD4(void *menu, void *attachment);
@@ -132,7 +132,7 @@ static inline s32 inlined_080A8430(const Position080A1600 *first,
     }
     second_y = second->y;
     first_y = first->y;
-    angle = func_08141860(dx + dz, second_y - first_y) >> 8;
+    angle = ArcTan2(dx + dz, second_y - first_y) >> 8;
     angle -= 0x40;
     angle = (0xFF & ~angle) - 0x0F;
     if (angle < 0) {
@@ -225,7 +225,7 @@ u32 func_080A1600(State080A1600 *state)
 
         if (func_08099C34(state->object) != 0)
             break;
-        func_08141520(0x7F);
+        PlaySoundOnOwnPlayer(0x7F);
         state->phase = 5;
         position = state->points + state->count - 1;
         GetCamera(&camera.x, &camera.y);

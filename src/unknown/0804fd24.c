@@ -8,7 +8,7 @@
 #include "ffta.h"
 
 extern s32 func_081426B8(s32 numerator, s32 denominator);
-extern s32 func_08142950(s32 numerator, s32 denominator);
+extern s32 __modsi3(s32 numerator, s32 denominator);
 
 /* Complete target [0x0804FD24, 0x0804FD60), 60 bytes. */
 void func_0804FD24(u16 *output, u16 value)
@@ -19,5 +19,5 @@ void func_0804FD24(u16 *output, u16 value)
         output[0] = first + 0xD01E;
     else
         output[0] = 0;
-    output[1] = (u8)func_08142950((s16)value, 10) + 0xD01E;
+    output[1] = (u8)__modsi3((s16)value, 10) + 0xD01E;
 }

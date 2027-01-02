@@ -59,7 +59,7 @@ extern const u8 data_0839EC24[];
 extern const u8 data_0839EC38[];
 extern const u8 data_088F0800[];
 extern const u8 data_0894DAB0[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *, const void *, u8, u8, void *, void *);
 extern void func_080D38B4(void);
@@ -74,7 +74,7 @@ extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
 extern void func_0800BDA4(void *, u8);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D3E9C(const void *, void *);
 extern void func_080E0608(struct InterpolationState *, s16, s16, s16);
 extern void func_080E064C(struct InterpolationState *);
@@ -142,10 +142,10 @@ u32 func_0810163C(void *task, struct Descriptor *descriptor, struct Payload *pay
         payload->sprite = func_080D4B64(0, data_088F0800, 996, 6);
         func_0800BDA4(payload->sprite, 1);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         payload->resource_task = func_080D3E9C(data_0894DAB0, task);
         func_080E0608(&payload->y_motion, (s16)(payload->y - 32), payload->y, 64);
@@ -168,8 +168,8 @@ u32 func_0810163C(void *task, struct Descriptor *descriptor, struct Payload *pay
             u32 mask;
             func_080D4D14(payload->sprite, 0);
             payload->sprite = 0;
-            mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         payload->coordinate_task = func_080D6134(payload->coordinate_task);
         if (payload->coordinate_task)

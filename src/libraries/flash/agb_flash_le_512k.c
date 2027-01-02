@@ -1,3 +1,8 @@
+/* 0x08141F2C EraseFlashSector_LE */
+/* 0x08141FC8 ProgramByte */
+/* 0x08142000 ProgramFlashSector_LE */
+/* 0x08142124 VerifyEraseSector_Core */
+/* 0x08142148 VerifyEraseSector */
 /* agb_flash_le_512k.o of the AGB flash library, [0x08141EB8, 0x08142160).
  * Bodies follow SAT-R/sa2 393357f src/lib/agb_flash/agb_flash_le_512k.c; see
  * include/libraries/flash/agb_flash.h for provenance.  Its tables

@@ -24,14 +24,8 @@
 .thumb_set CreateDescriptorSequence, 0x080d4705
 .global CreateDescriptorStage
 .thumb_set CreateDescriptorStage, 0x080dfd8d
-.global CreateDescriptorTask
-.thumb_set CreateDescriptorTask, 0x08005b6d
 .global CreateDescriptorTimedSequence
 .thumb_set CreateDescriptorTimedSequence, 0x080d4725
-.global DescriptorDisplayFlagMask
-.thumb_set DescriptorDisplayFlagMask, 0x080035a9
-.global DescriptorDisplayFlags
-.set DescriptorDisplayFlags, 0x03000940
 .global DescriptorTargetChild
 .thumb_set DescriptorTargetChild, 0x080f6491
 .global FinishDescriptorActor

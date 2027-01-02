@@ -60,9 +60,9 @@ typedef struct { u8 count; u8 unknown_01; EffectPair pairs[9]; } EffectList;
 typedef struct { u8 unknown_00[6]; u8 category; u8 value; } Effect;
 typedef struct { u8 unknown_00[0x10]; u8 *tiles; } Graphics;
 
-extern Graphics data_030008B0;
+extern Graphics gBackground2;
 extern u8 data_02003CB0[];
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
+extern void (*gClearBytes[])(void *, u32);
 extern const ItemRecord g_table_0851D180[];
 extern const EffectList g_table_08520080[];
 extern const u8 *const g_table_08526680[];
@@ -79,7 +79,7 @@ extern void func_0802ACA0(u16 *, u16, u8, u16);
 extern void func_08029730(u16 *, u8, u16);
 extern void func_0802AC14(Renderer *, u16 *, u8, u8, u8);
 extern void func_080CB9E0(void *, u32);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern u32 func_080CBA14(u8);
 
 static inline const ItemRecord *item_record(u16 id)
@@ -116,7 +116,7 @@ static inline void draw_ability_icons(Menu *menu)
             break;
         }
         func_080CB9E0(buffer, *category);
-        func_0814186C(buffer, data_030008B0.tiles + tile * 32, 0x80);
+        CpuSet(buffer, gBackground2.tiles + tile * 32, 0x80);
         palette = func_080CBA14(*category);
         func_0802AB64(list, width * 7 + 1 + (width << 2) * i,
                      tile, width, 4, palette, 0);
@@ -144,8 +144,8 @@ void func_080670B4(Menu *menu)
     u16 selected_index;
     const u8 *text;
 
-    g_callbacks_0836D4B8[0](menu->tilemap, 0x1D4);
-    tiles = data_030008B0.tiles + GetListRowTile(list, 0) * 32;
+    gClearBytes[0](menu->tilemap, 0x1D4);
+    tiles = gBackground2.tiles + GetListRowTile(list, 0) * 32;
     ClearTextTiles(tiles, list->width * 2);
     selected_index = menu->selection->first;
     selected_index += menu->selection->selection;
@@ -186,9 +186,9 @@ void func_080670B4(Menu *menu)
         }
     }
     category_label = menu->tilemap + width * 3 + 7;
-    g_callbacks_0836D4B8[0](category_label, 6);
+    gClearBytes[0](category_label, 6);
     effect_label = category_label + width;
-    g_callbacks_0836D4B8[0](effect_label, 10);
+    gClearBytes[0](effect_label, 10);
     if (count) {
         effect = func_080CD480(
             func_080C8570(effects->pairs[0].category,

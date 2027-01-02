@@ -14,8 +14,6 @@
 .thumb_set CreateDefinitionResource, 0x080d4b65
 .global CreateDefinitionStageTask
 .thumb_set CreateDefinitionStageTask, 0x080dfd8d
-.global CreateTaskInCurrentGroup
-.thumb_set CreateTaskInCurrentGroup, 0x08005b6d
 .global FinishDefinitionSequence
 .thumb_set FinishDefinitionSequence, 0x080d38b5
 .global PollAndReleaseDefinitionChild
@@ -32,8 +30,6 @@
 .thumb_set ReadDefinitionOwnerCoordinates, 0x080d8c59
 .global ReadDefinitionTargetRowCount
 .thumb_set ReadDefinitionTargetRowCount, 0x080dd495
-.global ReadDisplayHighMaskWord
-.thumb_set ReadDisplayHighMaskWord, 0x080035a9
 .global StartDefinitionOwnerResponse
 .thumb_set StartDefinitionOwnerResponse, 0x080d8925
 .global gAuxiliarySequence

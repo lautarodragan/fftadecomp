@@ -9,11 +9,11 @@ struct AllocationHandle {
     u8 unknown_00[8];
 };
 
-extern void *AllocateHandleMemory(struct AllocationHandle *handle,
+extern void *AllocateTaskMemoryIn(struct AllocationHandle *handle,
                                   u32 byte_count);
-extern void ReleaseHandleAllocation(struct AllocationHandle *handle,
+extern void FreeTaskMemoryIn(struct AllocationHandle *handle,
                                     void *allocation);
-extern u32 CoreDependency29_000028C8(u32 allocation, u32 output,
+extern u32 SortArray(u32 allocation, u32 output,
                                      u32 count, u32 element_size,
                                      u32 callback);
 
@@ -49,12 +49,12 @@ u32 CoreRegion_00050CE8(void *context, void *output)
 
         root = *(u32 *)context;
         handle = (struct AllocationHandle *)(*(u32 *)((u8 *)root + 8));
-        allocation = AllocateHandleMemory(handle, 100);
-        (void)CoreDependency29_000028C8((u32)allocation, (u32)original_output,
+        allocation = AllocateTaskMemoryIn(handle, 100);
+        (void)SortArray((u32)allocation, (u32)original_output,
                                         count, 4, ADDRESS_08050CDD);
         root = *(u32 *)context;
         handle = (struct AllocationHandle *)(*(u32 *)((u8 *)root + 8));
-        ReleaseHandleAllocation(handle, allocation);
+        FreeTaskMemoryIn(handle, allocation);
     }
     return count;
 }

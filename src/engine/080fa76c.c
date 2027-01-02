@@ -100,10 +100,10 @@ extern void *func_080D4774(void *);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void func_0800BC90(u32, u32, u32);
 extern void *func_080D4B64(u8, const void *, u16, u8);
-extern void func_08003620(u8);
-extern u32 func_080035A8(u8);
-extern void func_08141864(const AffineSource080FA76C *, AffineTransform080FA76C *, int);
-extern void func_080032F8(const AffineTransform080FA76C *, u8);
+extern void SetDisplayMode(u8);
+extern u32 GetBackgroundDisplayBit(u8);
+extern void BgAffineSet(const AffineSource080FA76C *, AffineTransform080FA76C *, int);
+extern void SetBackgroundMatrix(const AffineTransform080FA76C *, u8);
 extern void *func_080D3E9C(const void *, void *);
 extern void func_080E0608(Interpolation080FA76C *, s16, s16, u16);
 extern void func_080E064C(Interpolation080FA76C *);
@@ -133,8 +133,8 @@ static inline void set_affine_080FA76C(u8 kind, s16 x, s16 y, s16 scale_y)
     src.scale_x = 0x100;
     src.scale_y = scale_y;
     src.angle = 0;
-    func_08141864(&src, &dst, 1);
-    func_080032F8(&dst, 2);
+    BgAffineSet(&src, &dst, 1);
+    SetBackgroundMatrix(&dst, 2);
 }
 
 u32 func_080FA76C(void *owner, Descriptor080FA76C *desc, State080FA76C *state)
@@ -201,12 +201,12 @@ u32 func_080FA76C(void *owner, Descriptor080FA76C *desc, State080FA76C *state)
         func_0800BC90(0, 0, 2);
         state->background = func_080D4B64(0, data_0839C9E0[state->kind],
             data_0839C9E8[state->kind], 6);
-        func_08003620(1);
+        SetDisplayMode(1);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940.display;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters.display;
             flags |= mask;
-            g_control_flags_03000940.display = flags;
+            gDisplayRegisters.display = flags;
         }
         set_affine_080FA76C(state->kind, state->x, state->y - 0x40, 0x100);
         state->task_a = func_080D3E9C(data_0894D9E4, owner);
@@ -271,8 +271,8 @@ u32 func_080FA76C(void *owner, Descriptor080FA76C *desc, State080FA76C *state)
         state->background = func_080D4D2C(state->background, 0);
         if (state->background)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
-        func_08003620(0);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+        SetDisplayMode(0);
         state->particle = func_080D6134(state->particle);
         if (state->particle)
             break;

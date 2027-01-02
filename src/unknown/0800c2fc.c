@@ -17,7 +17,7 @@ typedef struct {
 extern u8 g_records_02009000[];
 extern void *data_02008FF8;
 extern void func_0800C1C8(u8 index);
-extern void func_08007170(void *owner, u8 *object);
+extern void FreeMemory(void *owner, u8 *object);
 
 void func_0800C2FC(void)
 {
@@ -32,6 +32,6 @@ void func_0800C2FC(void)
             (AllocationRecord0800C2FC *)(g_records_02009000 + index * 40);
 
         if (record->allocation != 0)
-            func_08007170(data_02008FF8, record->allocation);
+            FreeMemory(data_02008FF8, record->allocation);
     } while (++index < 2);
 }

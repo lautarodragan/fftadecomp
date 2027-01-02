@@ -245,7 +245,7 @@ void CallCopy(void *, const void *, u32, void (*)(void *, const void *, u32));
 
 /* The palette buffer, 16 colors per row. Rows 6-8 hold faded copies of
  * rows 0-2; row 9 is reloaded from row 15 for the target highlight. */
-extern u16 data_03003A60[][16];
+extern u16 gSpritePalette[][16];
 #define ADDR_0836D4B8 0x0836d4b8
 #define ADDR_0836D4BC 0x0836d4bc
 /* 28-byte action definitions; +22 names the flagged request to start. */
@@ -274,17 +274,17 @@ struct CursorPointState {
     u8 dirty, field27;
     struct PackedPoint current, target;
 };
-extern struct CursorPointState data_0200F390;
+extern struct CursorPointState gTitleResult;
 /* Some readers take only the low byte of the published cursor cell. */
-#define CURSOR_CELL (&data_0200F390.current)
-#define CURSOR_TILE_X (*(u8 *)&data_0200F390.current.x)
-#define CURSOR_TILE_Y (*(u8 *)&data_0200F390.current.y)
+#define CURSOR_CELL (&gTitleResult.current)
+#define CURSOR_TILE_X (*(u8 *)&gTitleResult.current.x)
+#define CURSOR_TILE_Y (*(u8 *)&gTitleResult.current.y)
 struct MarkerState { u8 field00[8]; u8 marker_x; s8 marker_y; u8 field0a[2]; };
 extern struct MarkerState data_02010050;
 #define StorePackedPoint(point) do { \
-    data_0200F390.target = (point); \
-    data_0200F390.current = (point); \
-    data_0200F390.dirty = 1; \
+    gTitleResult.target = (point); \
+    gTitleResult.current = (point); \
+    gTitleResult.dirty = 1; \
 } while (0)
 /* Publish the cell (x, y) with its map height. Its do/while nests the
  * stores one loop deeper than StorePackedPoint alone, which the original's
@@ -414,7 +414,7 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
             }
             if ((s8)record->fade_tick == 0) {
                 s32 bank;
-                u16 (*palette)[16] = data_03003A60;
+                u16 (*palette)[16] = gSpritePalette;
                 for (bank = 0; bank <= 2; bank++) {
                     s32 full = 31;
                     s32 cell;
@@ -526,7 +526,7 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
     case 25:
         if (record->saved != 0) {
             PublishNodePoint(record->saved);
-            RefreshCursorActor(record->primary->context, (u8)data_0200F390.current.x, (u8)data_0200F390.current.y);
+            RefreshCursorActor(record->primary->context, (u8)gTitleResult.current.x, (u8)gTitleResult.current.y);
         }
         { PopState(&record->flow); goto done; }
     case 24:
@@ -553,14 +553,14 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
         }
         { PopState(&record->flow); goto done; }
     case 22:
-        record->saved_mode = data_0200F390.mode;
-        SetCursorMode(data_0200F390.mode_state, 0);
+        record->saved_mode = gTitleResult.mode;
+        SetCursorMode(gTitleResult.mode_state, 0);
         { PopState(&record->flow); goto done; }
     case 23:
         if (record->saved != 0) {
             PublishNodePoint(record->saved);
         }
-        SetCursorMode(data_0200F390.mode_state, record->saved_mode);
+        SetCursorMode(gTitleResult.mode_state, record->saved_mode);
         { PopState(&record->flow); goto done; }
     case 15:
         if (GetUnitTask(1) != 0) {
@@ -639,7 +639,7 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
         }
         {
         void (**copy)(void *, const void *, u32) = (void (**)(void *, const void *, u32))ADDR_0836D4BC;
-        CallCopy(data_03003A60[6], data_03003A60[0], 96, *copy);
+        CallCopy(gSpritePalette[6], gSpritePalette[0], 96, *copy);
         }
         record->fade_increment = 8;
         record->fade_tick = 4;
@@ -748,14 +748,14 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
                 HighlightListNodes(&record->list, 0, 9);
                 {
                 void (**copy)(void *, const void *, u32) = (void (**)(void *, const void *, u32))ADDR_0836D4BC;
-                u16 (*palette)[16] = data_03003A60;
+                u16 (*palette)[16] = gSpritePalette;
                 CallCopy(palette[9], palette[15], 32, *copy);
                 }
                 record->flags |= 0x20;
                 SetContextFlag(record->primary->context, 0);
             }
             record->temporary = record->primary;
-            SetCursorMode(data_0200F390.mode_state, 0);
+            SetCursorMode(gTitleResult.mode_state, 0);
             PushState(&record->flow, 13);
             PushState(&record->flow, 0);
             if (record->flags & 1) PushState(&record->flow, 28);
@@ -851,7 +851,7 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
                 PushState(&record->flow, 13);
                 goto done;
             }
-            if (data_0200F390.mode == 0) {
+            if (gTitleResult.mode == 0) {
                 struct PackedPoint point9a;
                 PublishCell(point9a, (s8)record->result_x, (s8)record->result_y);
             }
@@ -859,10 +859,10 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
             struct BattleNode *list_source = record->primary;
             BuildExchangeList(list_source->context, list_source, &record->list,
                 record->points, record->point_count, record->action, record->equipment,
-                (u8)data_0200F390.current.x, (u8)data_0200F390.current.y);
+                (u8)gTitleResult.current.x, (u8)gTitleResult.current.y);
             }
             if (record->flags & 1) {
-                SetCursorMode(data_0200F390.mode_state, 0);
+                SetCursorMode(gTitleResult.mode_state, 0);
                 record->saved_mode = 0;
                 record->saved = FindActor(record->primary->context,
                     (s8)record->requested_x, (s8)record->requested_y);
@@ -877,7 +877,7 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
                 PushState(&record->flow, 24);
                 PushState(&record->flow, 21);
             } else
-                SetCursorMode(data_0200F390.mode_state, 1);
+                SetCursorMode(gTitleResult.mode_state, 1);
             {
             void (**clear)(void *, u32) = (void (**)(void *, u32))ADDR_0836D4B8;
             CallClear(&data_02010050, 12, *clear);
@@ -911,7 +911,7 @@ u32 AdvanceActionDecision(struct ActionDecision *record, u32 first_input,
                 record->points, record->point_count, record->action, record->equipment,
                 CURSOR_TILE_X, CURSOR_TILE_Y);
             }
-            SetCursorMode(data_0200F390.mode_state, 0);
+            SetCursorMode(gTitleResult.mode_state, 0);
             if (record->list.count == 0) {
                 BeginCoordinateTransition(record->primary->x,
                     (u8)GetCellHeight(record->primary->x >> 5, record->primary->y >> 5) << 4,
@@ -981,8 +981,8 @@ mode_done:
             record->points, record->point_count, record->action, record->equipment,
             record->result_x, record->result_y);
         }
-        if (record->list.count > 0 && !(record->flags & 1)) SetCursorMode(data_0200F390.mode_state, 4);
-        else SetCursorMode(data_0200F390.mode_state, 0);
+        if (record->list.count > 0 && !(record->flags & 1)) SetCursorMode(gTitleResult.mode_state, 4);
+        else SetCursorMode(gTitleResult.mode_state, 0);
 
         /* Original B7004: shared by the two area kinds after their own setup. */
         PushState(&record->flow, 29);
@@ -993,7 +993,7 @@ mode_done:
         }
         {
         void (**copy)(void *, const void *, u32) = (void (**)(void *, const void *, u32))ADDR_0836D4BC;
-        u16 (*palette)[16] = data_03003A60;
+        u16 (*palette)[16] = gSpritePalette;
         CallCopy(palette[9], palette[15], 32, *copy);
         }
         record->flags |= 0x20;
@@ -1089,7 +1089,7 @@ transition_to_selection:
             if (record->options[record->program_index] == 0) {
                 record->second = selected;
                 PushState(&record->flow, 23);
-                if (data_0200F390.mode != 1) {
+                if (gTitleResult.mode != 1) {
                     if (record->flags & 1)
                         PushState(&record->flow, 24);
                     else
@@ -1157,9 +1157,9 @@ selection_allowed:
                 record->flow.selector = 6;
                 if (record->flags & 1) {
                     PushState(&record->flow, 28);
-                    SetCursorMode(data_0200F390.mode_state, 0);
+                    SetCursorMode(gTitleResult.mode_state, 0);
                 } else
-                    SetCursorMode(data_0200F390.mode_state, 4);
+                    SetCursorMode(gTitleResult.mode_state, 4);
                 PushState(&record->flow, 12);
                 PushState(&record->flow, 11);
                 PlaySound(100);
@@ -1170,11 +1170,11 @@ selection_allowed:
                     struct BattleNode *actor = record->primary;
                     if ((actor->x >> 5) == CURSOR_CELL->x &&
                         (actor->y >> 5) == CURSOR_CELL->y)
-                        SetCursorMode(data_0200F390.mode_state, 4);
+                        SetCursorMode(gTitleResult.mode_state, 4);
                     else
-                        SetCursorMode(data_0200F390.mode_state, 0);
+                        SetCursorMode(gTitleResult.mode_state, 0);
                 } else
-                    SetCursorMode(data_0200F390.mode_state, 4);
+                    SetCursorMode(gTitleResult.mode_state, 4);
                 record->flow.selector = 6;
                 PushState(&record->flow, 12);
                 PushState(&record->flow, 11);
@@ -1192,7 +1192,7 @@ selection_allowed:
                     goto done;
                 if (!(record->program[record->program_index] & 0x70))
                     goto done;
-                SetCursorMode(data_0200F390.mode_state, 0);
+                SetCursorMode(gTitleResult.mode_state, 0);
                 CloseUnitTask(GetUnitTask(0));
                 record->second = 0;
                 record->flow.selector = 6;
@@ -1201,7 +1201,7 @@ selection_allowed:
                 goto done;
             case -2:
                 record->program_index--;
-                SetCursorMode(data_0200F390.mode_state, 0);
+                SetCursorMode(gTitleResult.mode_state, 0);
                 CloseUnitTask(GetUnitTask(0));
                 record->flow.selector = 6;
                 PushState(&record->flow, 12);

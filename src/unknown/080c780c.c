@@ -21,7 +21,7 @@ typedef struct {
 
 typedef void (*BufferInitializer)(void *destination, u32 size);
 
-extern BufferInitializer const g_callbacks_0836D4B8[];
+extern BufferInitializer const gClearBytes[];
 
 /* 080C780C..080C7858: 76 bytes. */
 void func_080C780C(DisplayState *state, u8 value)
@@ -32,7 +32,7 @@ void func_080C780C(DisplayState *state, u8 value)
             state->pending = value;
         }
     } else {
-        g_callbacks_0836D4B8[0](state, sizeof(*state));
+        gClearBytes[0](state, sizeof(*state));
         state->current = value;
         state->width = 216;
         state->height = 152;

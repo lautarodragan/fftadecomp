@@ -29,7 +29,7 @@ typedef struct {
 } Owner;
 
 typedef void (*BufferCopier)(void *, const void *, u32);
-extern BufferCopier data_0836D4BC[];
+extern BufferCopier gCopyBytes[];
 extern u16 data_03003BC0[];
 extern u16 data_03003BCC;
 extern void func_0802C0E0(SourceObject *);
@@ -46,18 +46,18 @@ void func_0802C168(Owner *owner)
     u16 color;
     if (owner->flags & 0x10) {
         func_0802C0E0(owner->object);
-        data_0836D4BC[0](data_03003BC0, func_080CBABC(2), 32);
-        data_0836D4BC[0](data_03003BC0 + 16, func_080CBABC(1), 32);
+        gCopyBytes[0](data_03003BC0, func_080CBABC(2), 32);
+        gCopyBytes[0](data_03003BC0 + 16, func_080CBABC(1), 32);
     } else {
         func_0802C034(owner);
         func_0802BB70(owner->first_digits, owner->object->first, 0x40);
         func_0802BB70(owner->second_digits, owner->object->second, 0x140);
-        data_0836D4BC[0](data_03003BC0, func_080CBABC(2), 64);
+        gCopyBytes[0](data_03003BC0, func_080CBABC(2), 64);
         if (owner->flags & 2) {
             if (owner->flags & 4)
-                data_0836D4BC[0](data_03003BC0 + 1, func_080CBABC(2) + 2, 6);
+                gCopyBytes[0](data_03003BC0 + 1, func_080CBABC(2) + 2, 6);
             else
-                data_0836D4BC[0](data_03003BC0 + 1, func_080CBA84(12) + 8, 6);
+                gCopyBytes[0](data_03003BC0 + 1, func_080CBA84(12) + 8, 6);
         }
     }
     color = ((u16 *)func_080CBA84(12))[7];

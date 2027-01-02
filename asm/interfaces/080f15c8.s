@@ -8,8 +8,6 @@
 .thumb_set CreateScript, 0x080d4705
 .global CreateWindow
 .thumb_set CreateWindow, 0x080dad95
-.global DisplayShadow
-.set DisplayShadow, 0x03000940
 .global PollBlend
 .thumb_set PollBlend, 0x080d3f09
 .global PollScript

@@ -32,7 +32,7 @@ route_u32 AccumulateBattleRouteNodePending(void *node, struct RoutePendingQuery 
 extern route_u32 RetailCall_0809a53c(void *node);
 extern void RetailCall_0809836c(void *node, route_u32 operation, route_s32 direction, route_u32 value);
 extern void RetailCall_0809a570(void *node, route_u32 first, route_u32 second);
-extern route_u32 RetailCall_08148a98(route_u8 *route, route_s32 length);
+extern route_u32 SplitLongPathSteps(route_u8 *route, route_s32 length);
 extern void *RetailCall_08099644(void *context, route_s32 x, route_s32 y);
 extern const volatile route_u8 *RetailCall_080c7ea4(void *unit, route_u32 property);
 extern route_s32 RetailCall_08099c1c(void *node, route_s32 x, route_s32 y);

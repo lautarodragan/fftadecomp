@@ -53,7 +53,7 @@ typedef struct {
 
 extern GlobalState g_state_02000000;
 
-void func_08141540(u16 song);
+void PlaySound(u16 song);
 u8 func_080543CC(ListState *state, u8 offset);
 void func_08053E4C(ListState *state, void *context, u16 item,
                    u8 row, u8 enabled);
@@ -70,7 +70,7 @@ void func_080530A0(u8 *command)
     u8 count, total;
 
     if (data_0200F428->active[data_0200F428->active_index] == 1) {
-        func_08141540(0x68);
+        PlaySound(0x68);
         data_0200F428->active[data_0200F428->active_index] = 0;
         func_08053E4C((ListState *)((u8 *)data_0200F428 + 0xD1C),
                       (u8 *)data_0200F428 + 0x1A60,
@@ -78,7 +78,7 @@ void func_080530A0(u8 *command)
                           func_080543CC((ListState *)((u8 *)data_0200F428 + 0xD1C), row)],
                       row, 0);
     } else {
-        func_08141540(0x64);
+        PlaySound(0x64);
         data_0200F428->active[data_0200F428->active_index] = 1;
         func_08053E4C((ListState *)((u8 *)data_0200F428 + 0xD1C),
                       (u8 *)data_0200F428 + 0x1A60,

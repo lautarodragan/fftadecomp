@@ -2,7 +2,7 @@
 
 extern u8 func_080CDA7C(const void *object);
 extern s32 ReadUnitField(const void *object, u32 selector) __asm__("func_080C7EA4");
-extern u32 NextRandom15(void) __asm__("func_08002804");
+extern u32 NextRandom(void);
 
 enum { RANDOM_DAMAGE_MAX_HP_FIELD = 20 };
 
@@ -35,7 +35,7 @@ s16 CalculateEighthMaxHpRandomDamage(const void *object)
     else
         base = ReadUnitField(object, RANDOM_DAMAGE_MAX_HP_FIELD);
     value = (s16)base / 8;
-    random = NextRandom15();
+    random = NextRandom();
     value += (s16)random % 11 - 5;
     if (value <= 0)
         value = 1;

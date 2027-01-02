@@ -120,7 +120,7 @@ typedef struct {
 extern MenuContext *g_state_03002810;
 extern GameState g_state_02000000;
 extern MessageArguments gTextContext;
-extern KeyState data_03000000;
+extern KeyState gKeys;
 extern Renderer data_030009E0[];
 extern u8 data_0201F498;
 extern u8 data_0201F499;
@@ -151,8 +151,8 @@ extern void func_0803E2E0(u32 value, const u16 *label);
 extern int func_0808A604(int index, u16 mode);
 extern s32 func_080CA9E8(u16 identifier, u8 quantity);
 extern u8 func_080CB2B4(u32 identifier);
-extern void func_08141540(u16 song_id);
-extern void func_08141570(s32 player_id, u16 song_id);
+extern void PlaySound(u16 song_id);
+extern void PlaySoundOn(s32 player_id, u16 song_id);
 
 /* Complete target: [0x0803E3B4, 0x0803F650), 4764 bytes, 1404 instructions
  * (the index row's 2382 is half the byte count). */
@@ -170,7 +170,7 @@ void func_0803E3B4(u32 index)
     case 1: {
         const SelectionRecord *row =
             &g_table_08564670[g_state_03002810->window->selector];
-        func_08141570(1, 0xA6);
+        PlaySoundOn(1, 0xA6);
         if (row->item != 0) {
             if (row->item == 0x8000) {
                 gTextContext.amount = row->count * 200;
@@ -189,7 +189,7 @@ void func_0803E3B4(u32 index)
     case 9:
         if (g_state_03002810->slots[1].state != 0xFF)
             break;
-        func_08141540(0x64);
+        PlaySound(0x64);
         if (g_state_03002810->slots[1].choice == 0) {
             ContinueDialog();
             data_0201F498 = 10;
@@ -248,7 +248,7 @@ void func_0803E3B4(u32 index)
                 ContinueDialog();
                 func_0803E078(0);
                 func_0803E1C0(id, row->count, data_085668B0[47], 2);
-                func_08141540(0x65);
+                PlaySound(0x65);
                 data_030009E0[5].enabled = 1;
                 func_0808A604(5, 11);
                 data_0201F498 = 0x14;
@@ -284,7 +284,7 @@ void func_0803E3B4(u32 index)
                 ContinueDialog();
                 func_0803E078(0);
                 func_0803E1C0(id, row->count, data_085668B0[47], 1);
-                func_08141540(0x65);
+                PlaySound(0x65);
                 data_030009E0[5].enabled = 1;
                 func_0808A604(5, 11);
                 data_0201F498 = 0x14;
@@ -302,7 +302,7 @@ void func_0803E3B4(u32 index)
                 ContinueDialog();
                 func_0803E078(0);
                 func_0803E1C0(row->item, row->count, data_085668B0[47], 0);
-                func_08141540(0x65);
+                PlaySound(0x65);
                 data_030009E0[5].enabled = 1;
                 func_0808A604(5, 11);
                 data_0201F498 = 0x14;
@@ -344,7 +344,7 @@ void func_0803E3B4(u32 index)
             g_state_03002810->slots[index].state = 0xC;
             break;
         }
-        func_08141540(0x69);
+        PlaySound(0x69);
         data_0201F49A = 5;
         /* Indexed through the renderer number just stored: base + 0x17C,
          * then strb [r0, #5] (0x0803ED84), not the folded base + 0x181. */
@@ -359,7 +359,7 @@ void func_0803E3B4(u32 index)
         const SelectionRecord *row =
             &g_table_08564670[g_state_03002810->window->selector];
         *amount = row->count * 200;
-        func_08141540(0x65);
+        PlaySound(0x65);
         func_08031708(0x77);
         func_0808A604(5, 2);
         func_080354AC(13, row->second_y, row->second_selection | 0x8000);
@@ -383,7 +383,7 @@ void func_0803E3B4(u32 index)
             step = 50;
         if (*amount > 0) {
             if (*amount % 100 == 0)
-                func_08141540(0x73);
+                PlaySound(0x73);
             *amount -= step;
             g_state_02000000.money -= step;
             func_08035C48();
@@ -405,7 +405,7 @@ void func_0803E3B4(u32 index)
             step = 50;
         if (*amount > 0) {
             if (*amount % 100 == 0)
-                func_08141540(0x73);
+                PlaySound(0x73);
             *amount -= step;
             g_state_02000000.money += step;
             if (g_state_02000000.money > MENU_MONEY_SATURATION_VALUE)
@@ -418,8 +418,8 @@ void func_0803E3B4(u32 index)
         break;
     }
     case 28:
-        if (g_state_03002810->timer-- <= 0 || (data_03000000.pressed & 1)) {
-            func_08141540(0x69);
+        if (g_state_03002810->timer-- <= 0 || (gKeys.pressed & 1)) {
+            PlaySound(0x69);
             func_0808A604(5, 1);
             g_state_03002810->slots[index].state = data_0201F498;
         }
@@ -433,7 +433,7 @@ void func_0803E3B4(u32 index)
             s32 *amount = &g_state_03002810->amount;
             *amount = row->quantity * 200;
             data_0201F498 = 0x19;
-            func_08141540(0x65);
+            PlaySound(0x65);
             func_0803E078(6);
             func_08031708(0x77);
             if (*amount > 0) {
@@ -460,7 +460,7 @@ void func_0803E3B4(u32 index)
             func_0803E078(4);
             func_08031708(0x77);
             func_0803E1C0(id, row->quantity, data_085668B0[48], kind);
-            func_08141540(0x65);
+            PlaySound(0x65);
             data_030009E0[5].enabled = 1;
             func_0808A604(5, 11);
             func_08038820();
@@ -473,12 +473,12 @@ void func_0803E3B4(u32 index)
     }
     case 22:
         if (func_0803890C()) {
-            func_08141540(0x69);
+            PlaySound(0x69);
             data_030009E0[5].enabled = 1;
             func_0808A604(5, 12);
             g_state_03002810->slots[index].state = 0x10;
         } else {
-            func_08141540(0x69);
+            PlaySound(0x69);
             data_030009E0[5].enabled = 1;
             func_0808A604(5, 12);
             ContinueDialog();
@@ -491,8 +491,8 @@ void func_0803E3B4(u32 index)
         g_state_03002810->slots[index].state = 0x10;
         break;
     case 13:
-        if (data_03000000.pressed & 1) {
-            func_08141540(0x64);
+        if (gKeys.pressed & 1) {
+            PlaySound(0x64);
             ContinueDialog();
             ChangeDialogText(4, 0x50);
             data_0201F498 = 0xFD;
@@ -575,9 +575,9 @@ void func_0803E3B4(u32 index)
         break;
     case 4:
         if (UpdateDialog()) {
-            if (g_state_03002810->timer == 0 || (data_03000000.pressed & 1)) {
-                if (data_03000000.pressed & 1)
-                    func_08141540(0x69);
+            if (g_state_03002810->timer == 0 || (gKeys.pressed & 1)) {
+                if (gKeys.pressed & 1)
+                    PlaySound(0x69);
                 g_state_03002810->slots[index].state = 0x1E;
             } else {
                 g_state_03002810->timer--;
@@ -597,9 +597,9 @@ void func_0803E3B4(u32 index)
             g_state_03002810->timer--;
             break;
         }
-        if (g_state_03002810->timer-- <= 0 || (data_03000000.pressed & 1)) {
-            if (data_03000000.pressed & 1)
-                func_08141540(0x69);
+        if (g_state_03002810->timer-- <= 0 || (gKeys.pressed & 1)) {
+            if (gKeys.pressed & 1)
+                PlaySound(0x69);
             g_state_03002810->slots[index].state = data_0201F498;
         }
         break;

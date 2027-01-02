@@ -48,18 +48,18 @@ typedef struct {
     u8 unknown_4A[0x46];
 } Animation080C6480;
 
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
-extern System080C6480 data_030028A0;
+extern void (*gClearBytes[])(void *, u32);
+extern System080C6480 gLink;
 extern u32 data_02015830[];
 extern Animation080C6480 data_02015744;
 extern const char data_08149A1C[];
 extern const char data_08149A28[];
 extern const char data_08149A30[];
 extern const char data_08149A38[];
-extern void func_08005028(void);
-extern s32 func_08003B1C(const char *first, const char *second);
-extern u32 func_08003D20(const void *source, void *destination, u16 length);
-extern u32 func_08003D9C(const void *send, void *send_destination,
+extern void ResetLinkPhrase(void);
+extern s32 ExchangeLinkPhrase(const char *first, const char *second);
+extern u32 SendLinkData(const void *source, void *destination, u16 length);
+extern u32 SwapLinkData(const void *send, void *send_destination,
                          u16 send_count, void *receive, void *receive_source,
                          u16 receive_count);
 extern u8 func_080C95A8(u16 index);
@@ -80,7 +80,7 @@ static inline void request_animation(u16 request)
         animation->flags |= 4;
         animation->pending = value;
     } else {
-        g_callbacks_0836D4B8[0](animation, sizeof(*animation));
+        gClearBytes[0](animation, sizeof(*animation));
         animation->current = value;
         animation->x = 216;
         animation->y = 152;
@@ -93,19 +93,19 @@ u8 func_080C6480(State080C62CC *state)
 {
     switch (state->current) {
     case 0:
-        func_08005028();
+        ResetLinkPhrase();
         state->current = state->history[--state->depth];
         break;
     case 1:
-        if (func_08003B1C(data_08149A1C, data_08149A28))
+        if (ExchangeLinkPhrase(data_08149A1C, data_08149A28))
             state->current = 2;
         break;
     case 4:
-        if (func_08003B1C(data_08149A30, data_08149A38))
+        if (ExchangeLinkPhrase(data_08149A30, data_08149A38))
             state->current = 2;
         break;
     case 2:
-        if (data_030028A0.status.packed == 0x101 && data_030028A0.mode == 3) {
+        if (gLink.status.packed == 0x101 && gLink.mode == 3) {
             state->delay = 0;
             state->current = 3;
         }
@@ -124,7 +124,7 @@ u8 func_080C6480(State080C62CC *state)
         u32 *list;
         s32 i;
 
-        g_callbacks_0836D4B8[0](&data_02015830[mode * 16], 2);
+        gClearBytes[0](&data_02015830[mode * 16], 2);
         list = &data_02015830[state->mode * 16];
         for (i = 0; i < state->count; i++)
             list[i + 1] = (u32)state->items[i];
@@ -147,7 +147,7 @@ u8 func_080C6480(State080C62CC *state)
         u32 *local = &data_02015830[state->mode * 16];
         u32 *remote = &data_02015830[(state->mode ^ 1) * 16];
 
-        if (func_08003D9C(local, local, (state->count + 2) * 2, remote, remote,
+        if (SwapLinkData(local, local, (state->count + 2) * 2, remote, remote,
                           (state->count + 2) * 2))
             state->current = 14;
         break;
@@ -196,7 +196,7 @@ u8 func_080C6480(State080C62CC *state)
             state->current = 13;
             break;
         }
-        if (!func_08003D20((u8 *)state->items[state->unit] + offset,
+        if (!SendLinkData((u8 *)state->items[state->unit] + offset,
                            (u8 *)state->received[state->unit] + offset, n >> 1))
             break;
         state->block++;
@@ -205,20 +205,20 @@ u8 func_080C6480(State080C62CC *state)
         break;
     }
     case 12:
-        if (data_030028A0.status.bytes.flags == 12)
+        if (gLink.status.bytes.flags == 12)
             state->current = 14;
         break;
     case 13:
-        if (data_030028A0.status.bytes.flags == 5)
+        if (gLink.status.bytes.flags == 5)
             state->current = 14;
         break;
     case 14:
-        if (data_030028A0.status.packed == 0x101 && data_030028A0.mode == 3)
+        if (gLink.status.packed == 0x101 && gLink.mode == 3)
             state->current = 5;
         break;
     case 15:
-        g_control_flags_03000940.display = state->saved_control;
-        g_control_flags_03000940.bldcnt_lo = state->saved_attributes;
+        gDisplayRegisters.display = state->saved_control;
+        gDisplayRegisters.bldcnt_lo = state->saved_attributes;
         request_animation(0);
         return 0;
     }

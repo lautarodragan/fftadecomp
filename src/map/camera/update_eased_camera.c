@@ -22,15 +22,15 @@ typedef char CurveSize[sizeof(struct CoordinateCurve)==44?1:-1];
 typedef char RequestSize[sizeof(struct CoordinateRequest)==108?1:-1];
 extern struct CoordinateRequest CoordinateRequest;
 extern struct CoordinateStatePrefix gMapView;
-extern void AdvanceCoordinateCurveBy(struct CoordinateCurve *,u16);
+extern void AdvanceLine(struct CoordinateCurve *,u16);
 extern void SetCamera(int,s16);
 void UpdateEasedCamera(void)
 {
     struct CoordinateRequest *request = &CoordinateRequest;
     /* Keep the real request header as the address anchor; no hard binding. */
-    AdvanceCoordinateCurveBy(&request->curves[0],
+    AdvanceLine(&request->curves[0],
                              request->current_control);
-    AdvanceCoordinateCurveBy(&request->curves[1],
+    AdvanceLine(&request->curves[1],
                              request->current_control);
     SetCamera(request->curves[0].from_x.halves.low,
                           request->curves[1].from_x.halves.low);

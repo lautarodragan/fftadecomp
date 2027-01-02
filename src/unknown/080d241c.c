@@ -31,11 +31,11 @@
  *   the loops' pointer givs (the ROM's counter-before-pointer registers);
  * - the weight is a u8 (the ROM narrows the doubled weight with
  *   lsls #25 / lsrs #24).
- * Established from the ROM: ClearMemory (pointer at 0x0836D4B8) clears the
+ * Established from the ROM: gClearBytes (pointer at 0x0836D4B8) clears the
  * output and the 48-byte descriptor; missions 123-127 and 360-364 double
  * the weight; the party count loop runs upwards (agbcc reverses its
  * counter); abilities go through a signed (id - 1) / 32 helper.
- * Bindings: ClearMemory 0x0836D4B8, gGameState 0x02000000, gMissionRewardRows
+ * Bindings: gClearBytes 0x0836D4B8, gGameState 0x02000000, gMissionRewardRows
  * 0x08529764, gRewardTemplatePointers 0x085516D0 (asm/interfaces/080d241c.s);
  * callees by name in asm/external_thumb_symbols.s. */
 #include "ffta/types.h"
@@ -78,7 +78,7 @@ typedef struct {
 #define PARTY_UNITS 24
 #define REWARD_OUTPUT_BYTES 0x108
 
-extern void (*const ClearMemory)(void *destination, u32 size);
+extern void (*const gClearBytes)(void *destination, u32 size);
 extern const MissionRewardRow gMissionRewardRows[];
 /* The game state at 0x02000000; the party unit pool starts at +0x80. */
 typedef struct {
@@ -91,8 +91,8 @@ extern const void *const gRewardTemplatePointers[];
 extern u8 GetMissionProperty(u16 mission_id, u16 selector);
 extern u32 SelectMissionRewardGroupRoot(u32 mission_id);
 extern u32 GetMissionRewardWeightBonus(u32 mission_id);
-extern u32 NextRandom15(void);
-extern s32 SignedModulo(s32 dividend, s32 divisor);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32 dividend, s32 divisor);
 extern u8 GetGameFlag(u16 flag_id);
 extern void SetGameFlag(u16 flag_id, u16 value);
 extern u8 GetMissionRewardLevelAverage(void);
@@ -135,12 +135,12 @@ static inline u32 DrawRewardUnit(u32 mission_id, u8 *output, u8 group, s32 bonus
                 previous = weight;
             } while (0);
         } while (0);
-        if (SignedModulo((s16)NextRandom15(), remaining) >= weight + bonus)
+        if (__modsi3((s16)NextRandom(), remaining) >= weight + bonus)
             continue;
         if (row->kind == 0)
             break;
         d = &descriptor;
-        ClearMemory(&descriptor, sizeof(descriptor));
+        gClearBytes(&descriptor, sizeof(descriptor));
         switch (group) {
         case 150:
             if (GetGameFlag(600))
@@ -255,7 +255,7 @@ static inline u32 DrawRewardUnit(u32 mission_id, u8 *output, u8 group, s32 bonus
             d->race_job = 1;
             d->job = row->job;
             if (group == 1)
-                d->job = SignedModulo((s16)NextRandom15(), 42) + 2;
+                d->job = __modsi3((s16)NextRandom(), 42) + 2;
             if (row->abilities[0] != 0)
                 AddRewardAbility(d, row->abilities[0]);
             if (row->abilities[1] != 0)
@@ -315,7 +315,7 @@ u32 SelectWeightedMissionReward(u32 mission_id, u8 *output)
     u8 group;
     s32 bonus;
 
-    ClearMemory(output, REWARD_OUTPUT_BYTES);
+    gClearBytes(output, REWARD_OUTPUT_BYTES);
     group = GetMissionProperty(mission_id, 29);
     if (group != 0) {
         if (group == 1) {

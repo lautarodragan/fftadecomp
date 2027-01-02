@@ -6,5 +6,3 @@
 .set NativeIconTileScratch, 0x02003cb0
 .global RetailCall_080cb9b0
 .thumb_set RetailCall_080cb9b0, 0x080cb9b1
-.global RetailCall_0814186c
-.thumb_set RetailCall_0814186c, 0x0814186d

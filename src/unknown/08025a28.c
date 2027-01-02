@@ -40,7 +40,7 @@ extern PairContext08025A28 *data_0200F438;
 PairRecord08025A28 *func_080CB210(u32 identifier, s32 *count);
 void WriteZeroPaddedNumber(u8 *text, u32 value, u32 digits);
 void DrawTextLine(void *context, s32 position, const u8 *text, u32 mode, u32 style);
-void func_0814186C(void *source, s32 destination, u32 count);
+void CpuSet(void *source, s32 destination, u32 count);
 
 void func_08025A28(PairPanel08025A28 *panel, void *context, s32 position, u16 index)
 {
@@ -66,7 +66,7 @@ void func_08025A28(PairPanel08025A28 *panel, void *context, s32 position, u16 in
     else
         DrawTextLine(context, position, data_0200F438->text, 0, 1);
     position += 0x40;
-    func_0814186C(glyph, position, 0x20);
+    CpuSet(glyph, position, 0x20);
     position += 0x40;
 
     digits = record->second <= 9 ? 1 : 2;

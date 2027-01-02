@@ -16,19 +16,19 @@ struct BattleStateView {
     u8 current_first;
     u8 current_second;
 };
-extern struct BattleStateView gBattleState;
+extern struct BattleStateView gDisplayRegisters;
 extern void FreeSnapshot(void *snapshot);
 
 void ReleaseBattleStateSnapshot(struct BattleStateSnapshot *snapshot)
 {
     u8 first;
     u8 second;
-    gBattleState.restored_halfword = snapshot->saved_halfword;
+    gDisplayRegisters.restored_halfword = snapshot->saved_halfword;
     first = snapshot->saved_first;
-    gBattleState.restored_first = first;
+    gDisplayRegisters.restored_first = first;
     second = snapshot->saved_second;
-    gBattleState.restored_second = second;
-    snapshot->current_first = gBattleState.current_first;
-    snapshot->current_second = gBattleState.current_second;
+    gDisplayRegisters.restored_second = second;
+    snapshot->current_first = gDisplayRegisters.current_first;
+    snapshot->current_second = gDisplayRegisters.current_second;
     FreeSnapshot(snapshot);
 }

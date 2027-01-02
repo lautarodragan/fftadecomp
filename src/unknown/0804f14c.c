@@ -40,11 +40,11 @@ typedef struct {
     s8 *enabled;
 } State0804F14C;
 
-extern Input0804F14C data_03000000;
+extern Input0804F14C gKeys;
 extern s16 GetListIndex(void *, s8);
 extern u16 func_0804EFD0(State0804F14C *, s16);
-extern void func_08141570(int, int);
-extern void func_08141540(int);
+extern void PlaySoundOn(int, int);
+extern void PlaySound(int);
 extern void SetListCursorFlags(Controls0804F14C *, int);
 extern u8 func_0805093C(State0804F14C *, u16, u16);
 extern void func_08050844(State0804F14C *, u16, u16);
@@ -52,9 +52,9 @@ extern void func_08050844(State0804F14C *, u16, u16);
 u8 func_0804F14C(State0804F14C *state)
 {
     Controls0804F14C *controls = &state->controls;
-    u16 pressed = data_03000000.pressed;
-    u16 repeated = data_03000000.repeated;
-    u16 held = data_03000000.held;
+    u16 pressed = gKeys.pressed;
+    u16 repeated = gKeys.repeated;
+    u16 held = gKeys.held;
 
     if (pressed & 4) {
         state->selection->remaining = func_0804EFD0(
@@ -66,7 +66,7 @@ u8 func_0804F14C(State0804F14C *state)
         }
     }
     if (pressed & 2) {
-        func_08141570(1, 0x69);
+        PlaySoundOn(1, 0x69);
         if (controls->flags & 1)
             SetListCursorFlags(controls, 1);
         state->result = 0xffff;
@@ -75,10 +75,10 @@ u8 func_0804F14C(State0804F14C *state)
     if (pressed & 1) {
         s16 index = GetListIndex(state->menu, controls->cursor);
         if (!state->enabled[index]) {
-            func_08141570(1, 0x6b);
+            PlaySoundOn(1, 0x6b);
             return 0;
         }
-        func_08141540(0x64);
+        PlaySound(0x64);
         state->result = index + 1;
         if (controls->flags & 1) {
             if (state->mode != 1) {

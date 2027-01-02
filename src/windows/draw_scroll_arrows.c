@@ -21,8 +21,8 @@ struct gTextContext {
 extern struct gTextContext gTextContext;
 extern const u8 SelectionBlinkSprite[];
 extern u32 GetListHeight(const u8 *);
-extern void SubmitSelectionPlainSprite(const u8 *, u32, u32, u32, u32, u32);
-extern void SubmitSelectionTransformedSprite(const u8 *, u32, u32, u32,
+extern void DrawFrontSpritePlain(const u8 *, u32, u32, u32, u32, u32);
+extern void DrawFrontSprite(const u8 *, u32, u32, u32,
                                              u32, u32, u32, u32, u32, u32, u32);
 
 void DrawScrollArrows(struct SelectionBlinkWidget *widget)
@@ -33,7 +33,7 @@ void DrawScrollArrows(struct SelectionBlinkWidget *widget)
             widget->blink ^= 1;
     }
     if ((widget->flags & 4) != 0)
-        SubmitSelectionPlainSprite(SelectionBlinkSprite, widget->x,
+        DrawFrontSpritePlain(SelectionBlinkSprite, widget->x,
                                    widget->y - widget->blink,
                                    gTextContext.tile_offset, 0, 0);
     if ((widget->flags & 8) != 0) {
@@ -45,7 +45,7 @@ void DrawScrollArrows(struct SelectionBlinkWidget *widget)
         draw_y += blink;
         /* Complete Y before preparing the remaining outgoing arguments. */
         /* The native Y wraps before the fresh blink-byte addition. */
-        SubmitSelectionTransformedSprite(SelectionBlinkSprite, widget->x,
+        DrawFrontSprite(SelectionBlinkSprite, widget->x,
                                          draw_y, 0,
                                          0, 0, 0, 1,
                                          gTextContext.tile_offset, 0, 0);

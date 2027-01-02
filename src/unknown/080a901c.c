@@ -30,8 +30,8 @@ extern const u8 data_08418FCC[];
 extern u8 data_06013600[], data_06013700[];
 extern u8 GetCellHeight(u8, u8);
 extern s32 func_081426B8(s32, s32);
-extern void func_08000A98(TransferRecord *, const void *, void *, u16);
-extern void func_08000B20(TransferRecord *, u16, void *, u16);
+extern void QueueDmaCopy16(TransferRecord *, const void *, void *, u16);
+extern void QueueDmaFill16(TransferRecord *, u16, void *, u16);
 extern void func_080A8F60(DisplayState *);
 extern void func_080A8FBC(DisplayState *);
 
@@ -49,10 +49,10 @@ void func_080A901C(DisplayState *state, s8 column, s8 row)
             s32 ones = value - tens * 10;
             state->buffer ^= 1;
             if (tens == 0)
-                func_08000B20(&state->transfers[state->buffer][0], 0, data_06013600, 128);
+                QueueDmaFill16(&state->transfers[state->buffer][0], 0, data_06013600, 128);
             else
-                func_08000A98(&state->transfers[state->buffer][0], data_08418FCC + tens * 256, data_06013600, 128);
-            func_08000A98(&state->transfers[state->buffer][1], data_08418FCC + ones * 256, data_06013700, 128);
+                QueueDmaCopy16(&state->transfers[state->buffer][0], data_08418FCC + tens * 256, data_06013600, 128);
+            QueueDmaCopy16(&state->transfers[state->buffer][1], data_08418FCC + ones * 256, data_06013700, 128);
         }
         state->index = value;
         state->selection = column;

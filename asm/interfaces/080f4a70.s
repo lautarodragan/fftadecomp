@@ -20,8 +20,6 @@
 .thumb_set RetailCall_080e064c, 0x080e064d
 .global RetailCall_080e0690
 .thumb_set RetailCall_080e0690, 0x080e0691
-.global display_shadow
-.set display_shadow, 0x03000940
 .global data_0839B278
 .set data_0839B278, 0x0839b278
 .global func_080D3EC0

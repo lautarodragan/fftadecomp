@@ -34,7 +34,7 @@ typedef struct {
 } Params0810CC44;
 
 typedef void (*Initializer0810CC44)(void *, u32);
-extern Initializer0810CC44 const g_callbacks_0836D4B8[];
+extern Initializer0810CC44 const gClearBytes[];
 extern const u8 data_083A2638[];
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void func_080D38B4(void);
@@ -45,7 +45,7 @@ extern u32 func_080E0570(void **, u16);
 extern void *func_080DD4A4(void *, u8);
 extern int func_080E2398(void *, void *, void *);
 extern int func_0810CB68(void *, void *, void *);
-extern void *func_08005B6C(int (*)(void *, void *, void *), u16, void *, void *);
+extern void *CreateTask(int (*)(void *, void *, void *), u16, void *, void *);
 
 int func_0810CC44(void *owner, Descriptor0810CC44 *descriptor, State0810CC44 *state)
 {
@@ -65,13 +65,13 @@ int func_0810CC44(void *owner, Descriptor0810CC44 *descriptor, State0810CC44 *st
         break;
     case 0x100:
         if (state->flag) {
-            g_callbacks_0836D4B8[0](&first, sizeof(first));
+            gClearBytes[0](&first, sizeof(first));
             /* The original loads the base effect and adds the variant offset. */
             first.effect = 0x159;
             first.effect += 0xB2;
             first.variant = 0x51;
             first.resource = state->actor;
-            state->handles[0] = func_08005B6C(func_080E2398, 0x28, &first, owner);
+            state->handles[0] = CreateTask(func_080E2398, 0x28, &first, owner);
         }
         descriptor->phase++;
         break;
@@ -105,7 +105,7 @@ int func_0810CC44(void *owner, Descriptor0810CC44 *descriptor, State0810CC44 *st
         position = state->handles[0] != 0;
         params.index = state->index;
         params.resource = func_080DD4A4(state->actor, state->index);
-        state->handles[position] = func_08005B6C(func_0810CB68, 0x20, &params, owner);
+        state->handles[position] = CreateTask(func_0810CB68, 0x20, &params, owner);
         state->timer = 0x28;
         state->index++;
         if (state->index == state->count)

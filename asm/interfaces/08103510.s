@@ -6,8 +6,6 @@
 .thumb_set CreateLegResource, 0x080d5dd5
 .global CreatePointTransition
 .thumb_set CreatePointTransition, 0x080d6285
-.global GetDeltaAngle
-.thumb_set GetDeltaAngle, 0x08141861
 .global IsTransitionComplete
 .thumb_set IsTransitionComplete, 0x080d6479
 .global IsTransitionReady

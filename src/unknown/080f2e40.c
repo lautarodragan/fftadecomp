@@ -26,7 +26,7 @@ typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 extern TaskCallback const data_0839A8E8[];
 extern const u16 data_0839A910[];
 
-void *func_08005B6C(TaskCallback callback, u16 payload_size,
+void *CreateTask(TaskCallback callback, u16 payload_size,
                   void *descriptor, void *parent);
 
 void *func_080F2E40(u8 kind, void *value, void *parent)
@@ -35,6 +35,6 @@ void *func_080F2E40(u8 kind, void *value, void *parent)
 
     descriptor.kind = kind;
     descriptor.value = value;
-    return func_08005B6C(data_0839A8E8[kind], data_0839A910[kind],
+    return CreateTask(data_0839A8E8[kind], data_0839A910[kind],
                          &descriptor, parent);
 }

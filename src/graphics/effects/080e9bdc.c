@@ -75,15 +75,15 @@ extern void *CreateBg2ObjectLayerTask(void *object, u8 first, u8 second, u8 mode
                           void *source, void *destination, void *parent) __asm__("func_080DC1E8");
 extern void ProjectBg2AffineObjectPositionMutableView(void *object, s16 *x, s16 *y) __asm__("func_080DBDC8");
 extern void *PollAndReleaseBg2ObjectLayerTask(void *task) __asm__("func_080DBA5C");
-extern u32 EncodeBg2ScreenBaseWideResultView(u32 packed) __asm__("func_08003A74");
-extern u32 EncodeBg2CharacterBase(u32 packed) __asm__("func_08003A80");
-extern void SetBg2ControlShadow(u16 control, u8 layer) __asm__("func_080034B8");
-extern u16 ReadBg2DisplayLayerMask(u8 layer) __asm__("func_080035A8");
-extern void MergeBgAffineDisplayMode(u8 value) __asm__("func_08003620");
+extern u32 GetMapBaseBits(u32 packed);
+extern u32 GetTileBaseBits(u32 packed);
+extern void SetBackgroundControl(u16 control, u8 layer);
+extern u16 GetBackgroundDisplayBit(u8 layer);
+extern void SetDisplayMode(u8 value);
 extern u16 ReadBg2AffineObjectCode(void *object) __asm__("func_080DD6E0");
-extern void BuildBgAffineParametersSignedCountView(const struct BgAffineSrc *src,
-                          struct BgAffineDst *dst, s32 count) __asm__("func_08141864");
-extern void WriteBgAffineDisplayShadowByteBankView(const struct BgAffineDst *dst, u8 layer) __asm__("func_080032F8");
+extern void BgAffineSet(const struct BgAffineSrc *src,
+                          struct BgAffineDst *dst, s32 count);
+extern void SetBackgroundMatrix(const struct BgAffineDst *dst, u8 layer);
 extern u8 ReadBg2WrapperFlag7ByteView(void *wrapper) __asm__("func_080DD580");
 extern void InitializeBg2AffineRampNarrowView(Bg2AffineRampView *state, s16 start, s16 end,
                           u8 duration) __asm__("func_080E0608");
@@ -118,8 +118,8 @@ u32 RunBg2AffineZoomEffectTask(void *task, Bg2AffineZoomDescriptorView *descript
         payload->wrapper = descriptor->wrapper;
         break;
     case 1:
-        g_control_flags_03000940.display &= ~ReadBg2DisplayLayerMask(2);
-        MergeBgAffineDisplayMode(0);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+        SetDisplayMode(0);
         break;
     case 0x100:
         payload->object = ReadOptionalBg2ObjectCellMutableView(payload->wrapper);
@@ -140,10 +140,10 @@ u32 RunBg2AffineZoomEffectTask(void *task, Bg2AffineZoomDescriptorView *descript
             break;
         if (payload->timer != 0)
             break;
-        control = EncodeBg2ScreenBaseWideResultView((u32)Bg2AffineScreenMapBytes);
-        SetBg2ControlShadow((u16)EncodeBg2CharacterBase(BG2_AFFINE_CHARACTER_BASE_PACKED_ADDRESS) | 0x4000 | control | 0x80, 2);
-        g_control_flags_03000940.display |= ReadBg2DisplayLayerMask(2);
-        MergeBgAffineDisplayMode(1);
+        control = GetMapBaseBits((u32)Bg2AffineScreenMapBytes);
+        SetBackgroundControl((u16)GetTileBaseBits(BG2_AFFINE_CHARACTER_BASE_PACKED_ADDRESS) | 0x4000 | control | 0x80, 2);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
+        SetDisplayMode(1);
         payload->affine.texX = 0x1000;
         payload->affine.texY = 0x3000;
         if (ReadBg2AffineObjectCode(payload->object) == 0x51)
@@ -153,8 +153,8 @@ u32 RunBg2AffineZoomEffectTask(void *task, Bg2AffineZoomDescriptorView *descript
         payload->affine.sx = 0x100;
         payload->affine.sy = 0x100;
         payload->affine.alpha = 0;
-        BuildBgAffineParametersSignedCountView(&payload->affine, &dst, 1);
-        WriteBgAffineDisplayShadowByteBankView(&dst, 2);
+        BgAffineSet(&payload->affine, &dst, 1);
+        SetBackgroundMatrix(&dst, 2);
         payload->timer = 60;
         descriptor->phase++;
         break;
@@ -185,8 +185,8 @@ u32 RunBg2AffineZoomEffectTask(void *task, Bg2AffineZoomDescriptorView *descript
             AdvanceBg2AffineRamp(&payload->scale_y);
             payload->affine.sy = payload->scale_y.value;
         }
-        BuildBgAffineParametersSignedCountView(&payload->affine, &dst, 1);
-        WriteBgAffineDisplayShadowByteBankView(&dst, 2);
+        BgAffineSet(&payload->affine, &dst, 1);
+        SetBackgroundMatrix(&dst, 2);
         payload->timer++;
         break;
     }

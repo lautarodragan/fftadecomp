@@ -74,10 +74,10 @@ typedef struct {
 } SelectionState;
 
 extern BattleContext *data_0200F438;
-extern InputState g_state_0200F390;
+extern InputState gTitleResult;
 extern SelectionState gTextContext;
 extern const ResourceEntry data_0855187C[];
-extern BufferInitializer const g_callbacks_0836D4B8[];
+extern BufferInitializer const gClearBytes[];
 extern s32 func_080C7EA4(const void *object, u32 selector);
 extern u16 func_080258C4(const void *unit, u16 value);
 extern const u8 *func_080CCE60(Unit *unit, u8 mode, u8 *first, u8 *second);
@@ -96,10 +96,10 @@ void Source52_00027918(MenuContext *context)
     s32 count;
     s32 category;
 
-    g_callbacks_0836D4B8[0](&list, sizeof(list));
+    gClearBytes[0](&list, sizeof(list));
     context->selection = func_080C7EA4(data_0200F438->unit, 3);
     reserved = 0;
-    if ((g_state_0200F390.flags & 0x60) == 0x60) {
+    if ((gTitleResult.flags & 0x60) == 0x60) {
         const ResourceEntry *selected = &data_0855187C[gTextContext.selection];
 
         reserved = (u8)func_080258C4(data_0200F438->unit, selected->cost);

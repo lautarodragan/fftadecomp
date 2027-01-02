@@ -25,7 +25,7 @@ state_one: {
     if ((readiness_result << 16) == 0)
         goto state_default;
 
-    ConfigureMissionRuntime(gRuntimeInterface, 0, 0, 20, 17, 0);
+    ConfigureMissionRuntime(gBackground2, 0, 0, 20, 17, 0);
     ClearMissionTaskState_0802A2C0(0, 0, 0, 0);
     gMissionSelection->continuation = 0;
     gMissionSelection->state_1199 = 255;

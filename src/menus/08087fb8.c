@@ -92,17 +92,17 @@ extern const u8 data_08393EBC[];
 extern const u8 data_08393EE2[];
 extern const u8 data_08393EEA[];
 extern const u8 data_08393EFE[];
-extern void DrawA(const void *, s32, s32, u32, u32, u32, u32, u32, u32, u32, u32);
-extern void DrawB(const void *, s32, s32, u32, u32, u32, u32, u32, u32, u32, u32);
+extern void DrawFrontSprite(const void *, s32, s32, u32, u32, u32, u32, u32, u32, u32, u32);
+extern void DrawSprite(const void *, s32, s32, u32, u32, u32, u32, u32, u32, u32, u32);
 extern void Position(MenuRecordEntry *, u8, u8, u8);
 
-#define DECOR_A(image, x, y, palette) DrawA(image, x, y, 0, 0, 0, 0, 0, 0, palette, 0)
-#define DECOR_B(image, x, y, palette) DrawB(image, x, y, 0, 0, 0, 0, 0, 0, palette, 0)
+#define DECOR_A(image, x, y, palette) DrawFrontSprite(image, x, y, 0, 0, 0, 0, 0, 0, palette, 0)
+#define DECOR_B(image, x, y, palette) DrawSprite(image, x, y, 0, 0, 0, 0, 0, 0, palette, 0)
 #define SCROLL_ALL(source) \
-    g_control_flags_03000940.bg0vofs = (source).bg0vofs; \
-    g_control_flags_03000940.bg0hofs = (source).bg0hofs; \
-    g_control_flags_03000940.bg1vofs = (source).bg1vofs; \
-    g_control_flags_03000940.bg1hofs = (source).bg1hofs;
+    gDisplayRegisters.bg0vofs = (source).bg0vofs; \
+    gDisplayRegisters.bg0hofs = (source).bg0hofs; \
+    gDisplayRegisters.bg1vofs = (source).bg1vofs; \
+    gDisplayRegisters.bg1hofs = (source).bg1hofs;
 
 /* The image table holds offsets from its own start. */
 static inline u8 *RecordImage(MenuRecordEntry *record)
@@ -129,9 +129,9 @@ void CoreRegion_00087FB8(void)
         case 1:
             image = RecordImage(record);
             if (record->kind == 1)
-                DrawA(image, record->x, record->y, record->unknown_14, 0, 0, 0, 0, record->tile, record->palette, 0);
+                DrawFrontSprite(image, record->x, record->y, record->unknown_14, 0, 0, 0, 0, record->tile, record->palette, 0);
             else
-                DrawB(image, record->x, record->y, record->unknown_14, 0, 0, 0, 0, record->tile, record->palette, record->priority);
+                DrawSprite(image, record->x, record->y, record->unknown_14, 0, 0, 0, 0, record->tile, record->palette, record->priority);
             if (++record->tick >= record->frames[record->frame].duration) {
                 record->tick = 0;
                 if (record->timer == 1)
@@ -145,20 +145,20 @@ void CoreRegion_00087FB8(void)
             tile[1] = 0;
             tile[2] = 0;
             tile[3] = record->frame;
-            DrawB(tile, record->x, record->y, record->unknown_14, 0, 0, 0, 0, 0, record->palette, record->priority);
+            DrawSprite(tile, record->x, record->y, record->unknown_14, 0, 0, 0, 0, 0, record->palette, record->priority);
             break;
         case 3:
-            DrawB(record->object, record->x, record->y, 0, 0, 0, 0, 0, 0, record->palette, record->priority);
+            DrawSprite(record->object, record->x, record->y, 0, 0, 0, 0, 0, 0, record->palette, record->priority);
             break;
         case 4:
-            DrawA(record->object, record->x, record->y, 0, 0, 0, 0, 0, 0, record->palette, record->priority);
+            DrawFrontSprite(record->object, record->x, record->y, 0, 0, 0, 0, 0, 0, record->palette, record->priority);
             break;
         case 6:
             image = RecordImage(record);
-            DrawB(image, record->x, record->y, 0, 0, 0, 0, 0, record->tile, record->palette, 0);
+            DrawSprite(image, record->x, record->y, 0, 0, 0, 0, 0, record->tile, record->palette, 0);
             break;
         case 5:
-            DrawB(record->object + record->tick * 8, record->x, record->y, 0, 0, 0, 0, 0, 0, record->palette, record->priority);
+            DrawSprite(record->object + record->tick * 8, record->x, record->y, 0, 0, 0, 0, 0, 0, record->palette, record->priority);
             if (++record->timer >= record->frame) {
                 record->timer = 0;
                 if (++record->tick >= record->frame_count)
@@ -168,7 +168,7 @@ void CoreRegion_00087FB8(void)
         }
     }
     if (data_03002818->icon_palette)
-        DrawA(data_03002818->icon, data_03002818->icon_x, data_03002818->icon_y, 0, 0, 1, 1, 0, 536, data_03002818->icon_palette, 0);
+        DrawFrontSprite(data_03002818->icon, data_03002818->icon_x, data_03002818->icon_y, 0, 0, 1, 1, 0, 536, data_03002818->icon_palette, 0);
     enabled = data_03002818->wave_enabled;
     if (enabled && data_03002818->marker) {
         switch (data_03002818->wave_mode) {
@@ -274,9 +274,9 @@ void CoreRegion_00087FB8(void)
     } else if (data_03002818->scroll_source == 1) {
         SCROLL_ALL(data_03002818->scroll_0c04)
     } else if (data_03002818->scroll_source == 2) {
-        g_control_flags_03000940.bg0hofs = data_03002818->scroll_124c.bg0hofs;
-        g_control_flags_03000940.bg1vofs = data_03002818->scroll_124c.bg1vofs;
-        g_control_flags_03000940.bg1hofs = data_03002818->scroll_124c.bg1hofs;
+        gDisplayRegisters.bg0hofs = data_03002818->scroll_124c.bg0hofs;
+        gDisplayRegisters.bg1vofs = data_03002818->scroll_124c.bg1vofs;
+        gDisplayRegisters.bg1hofs = data_03002818->scroll_124c.bg1hofs;
     }
     data_03002818->frame_counter++;
 }

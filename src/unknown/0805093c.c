@@ -1,8 +1,8 @@
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed short s16;
-extern u8 gInputState[];
-extern void ResetInputRepeat(u8*);
+extern u8 gKeys[];
+extern void CancelKeyRepeat(u8*);
 extern u32 GetListIndex(u8*,u32);
 extern u32 GetLastListIndex(u8*);
 extern u32 CountVisibleListRows(u8*);
@@ -10,7 +10,7 @@ extern u32 CanScrollList(u8*,u32);
 extern void MarkMenuRow(u8*,u8);
 extern void MoveMenuCursor(u8*,u8,u32,u8);
 extern void MoveMenuPage(u8*,u8);
-extern void RequestMenuFeedback(u32);
+extern void PlaySound(u32);
 
 struct MenuCursor { u8 unknown_00[17]; u8 row; };
 u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier) __asm__("CoreRegion_0005093C");
@@ -22,7 +22,7 @@ u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier)
     s8 next_row;
 
     if (pressed&128) {
-        ResetInputRepeat(gInputState);
+        CancelKeyRepeat(gKeys);
         if ((modifier&512) && context[8]!=1) {
             MoveMenuPage(context,128);
             return 0;
@@ -33,13 +33,13 @@ u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier)
         next_row=row+1;
         if (next_row<(u16)CountVisibleListRows(list)) {
             if (context[10]>1)
-                RequestMenuFeedback(109);
+                PlaySound(109);
             MoveMenuCursor(context,128,next_row,0);
             return 0;
         }
         if ((u8)CanScrollList(list,128)==0)
             return 0;
-        RequestMenuFeedback(109);
+        PlaySound(109);
         MoveMenuCursor(context,128,next_row,1);
         {
             u32 committed=0xfffd;
@@ -49,7 +49,7 @@ u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier)
         return 1;
     }
     if (pressed&64) {
-        ResetInputRepeat(gInputState);
+        CancelKeyRepeat(gKeys);
         if (modifier&512) {
             MoveMenuPage(context,64);
             return 0;
@@ -60,13 +60,13 @@ u32 HandleMenuVerticalSelection(u8 *context,u16 pressed,u16 modifier)
         next_row=row-1;
         if (next_row>=0) {
             if (context[10]>1)
-                RequestMenuFeedback(109);
+                PlaySound(109);
             MoveMenuCursor(context,64,next_row,0);
             return 0;
         }
         if ((u8)CanScrollList(list,64)==0)
             return 0;
-        RequestMenuFeedback(109);
+        PlaySound(109);
         MoveMenuCursor(context,64,next_row,1);
         {
             u32 committed=0xfffd;

@@ -45,12 +45,12 @@ extern direction_s32 AdvanceDirectionChoiceObjectBody(
     volatile DirectionChoiceObject *choice, direction_u32 input);
 extern void WorldToScreen(direction_s32 x, direction_s32 height,
     direction_s32 y, direction_s16 *screen_x, direction_s16 *screen_y);
-extern void IP03_DrawIndicator(const void *list, direction_s32 x,
+extern void DrawSprite(const void *list, direction_s32 x,
     direction_s32 y, direction_u32 attributes, direction_u32 attribute_12,
     direction_u32 attribute_13, direction_u32 mirror_x, direction_u32 mirror_y,
     direction_u32 tile_offset, direction_u32 priority, direction_u32 palette);
 extern void RetailCall_0809836c(void *node, direction_u32 code,
     direction_s32 direction, direction_u32 value);
-extern void DirectionPlaySound(direction_u32 sound);
+extern void PlaySound(direction_u32 sound);
 
 #endif

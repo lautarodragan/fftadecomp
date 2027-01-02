@@ -21,18 +21,18 @@ typedef char PendingFlagOffset[((u32)&((struct TransitionSaveFlags*)0)->pending_
 typedef char TransientModeOffset[((u32)&((struct TransitionTransientState*)0)->mode==150)?1:-1];
 extern struct TransitionCleanupAnchor gTransitionCleanup;
 extern struct TransitionSaveFlags gTransitionSave;
-extern struct TransitionIwramControl gTransitionIwram;
-extern struct TransitionTransientState gTransitionTransient;
-extern u16 gTransitionPaletteControl;
+extern struct TransitionIwramControl gKeys;
+extern struct TransitionTransientState gTitleResult;
+extern u16 gPaletteBuffer;
 extern void ReleaseTransitionAllocation(void **);
 extern void ReleaseTransitionResources(void);
 extern void FinishTransitionCallbacks(void);
 extern void ReleaseTransitionHeap(void);
 /* Native mode3 writes reset markers then loops forever; preserve call CFG. */
 extern void EnterTransitionResetLoop(void);
-extern int IsTransitionDisplayActive(void);
-extern void ClearTransitionDisplayWithFlag(u32);
+extern int HasGameModeBelow(void);
+extern void PopGameModeAt(u32);
 extern u8 GetTransitionGameFlag(u16);
-extern void SetTransitionDisplayValue(u16);
-extern void SetTransitionDisplayValueHighBit(u16);
+extern void PushGameMode(u16);
+extern void SetGameMode(u16);
 extern void CompactDeferredUnitRoster(void);

@@ -1,8 +1,20 @@
+/* 0x08002A08 IsAlphanumeric */
+/* 0x08002A3C IsAlphabetic */
+/* 0x08002A64 IsAscii */
+/* 0x08002A78 IsControlCharacter */
+/* 0x08002A90 IsDigit */
+/* 0x08002AAC IsLowerCase */
+/* 0x08002AC8 IsPrintable */
+/* 0x08002AE4 IsPunctuation */
+/* 0x08002B28 IsWhitespace */
+/* 0x08002B4C IsUpperCase */
+/* 0x08002D60 ToLowerCase */
+/* 0x08002D84 ToUpperCase */
 typedef unsigned char u8;
 
 /* These predicates operate on the low byte of the caller's argument. */
 #if defined(CLASS_ALNUM)
-int IsAsciiAlphanumeric(int value)
+int IsAlphanumeric(int value)
 {
     u8 character = (u8)value;
     if ((u8)(character - 'a') <= 25 ||
@@ -12,7 +24,7 @@ int IsAsciiAlphanumeric(int value)
     return 0;
 }
 #elif defined(CLASS_ALPHA)
-int IsAsciiLetter(int value)
+int IsAlphabetic(int value)
 {
     u8 character = (u8)value;
     if ((u8)(character - 'a') <= 25 ||
@@ -21,7 +33,7 @@ int IsAsciiLetter(int value)
     return 0;
 }
 #elif defined(CLASS_SEVEN_BIT)
-int IsAsciiSevenBit(int value)
+int IsAscii(int value)
 {
     /* The sign of the low byte is its ASCII high-bit test. */
     if ((signed char)value >= 0)
@@ -29,7 +41,7 @@ int IsAsciiSevenBit(int value)
     return 0;
 }
 #elif defined(CLASS_CONTROL)
-int IsAsciiControlOrDelete(int value)
+int IsControlCharacter(int value)
 {
     u8 character = (u8)value;
     if (character <= 0x1f || character == 0x7f)
@@ -37,7 +49,7 @@ int IsAsciiControlOrDelete(int value)
     return 0;
 }
 #elif defined(CLASS_DIGIT)
-int IsAsciiDigit(int value)
+int IsDigit(int value)
 {
     u8 character = (u8)value;
     if ((u8)(character - '0') <= 9)
@@ -45,7 +57,7 @@ int IsAsciiDigit(int value)
     return 0;
 }
 #elif defined(CLASS_LOWER)
-int IsAsciiLowercase(int value)
+int IsLowerCase(int value)
 {
     u8 character = (u8)value;
     if ((u8)(character - 'a') <= 25)
@@ -53,7 +65,7 @@ int IsAsciiLowercase(int value)
     return 0;
 }
 #elif defined(CLASS_PRINTABLE)
-int IsAsciiPrintable(int value)
+int IsPrintable(int value)
 {
     u8 character = (u8)value;
     if ((u8)(character - ' ') <= 0x5e)
@@ -77,7 +89,7 @@ static inline u8 IsControl(u8 character)
         return 0;
 }
 
-int IsAsciiNonLetterNonControl(int value)
+int IsPunctuation(int value)
 {
     u8 character = (u8)value;
     if (IsLetter(character) || IsControl(character))
@@ -85,7 +97,7 @@ int IsAsciiNonLetterNonControl(int value)
     return 1;
 }
 #elif defined(CLASS_WHITESPACE)
-int IsAsciiWhitespace(int value)
+int IsWhitespace(int value)
 {
     u8 character = (u8)value;
     if (character == ' ' || character == '\t' ||
@@ -94,7 +106,7 @@ int IsAsciiWhitespace(int value)
     return 0;
 }
 #elif defined(CLASS_UPPER)
-int IsAsciiUppercase(int value)
+int IsUpperCase(int value)
 {
     u8 character = (u8)value;
     if ((u8)(character - 'A') <= 25)
@@ -102,7 +114,7 @@ int IsAsciiUppercase(int value)
     return 0;
 }
 #elif defined(CLASS_TO_LOWER)
-int ToAsciiLowercase(int value)
+int ToLowerCase(int value)
 {
     u8 character = (u8)value;
     if ((u8)(character - 'A') <= 25)
@@ -111,7 +123,7 @@ int ToAsciiLowercase(int value)
         return character;
 }
 #elif defined(CLASS_TO_UPPER)
-int ToAsciiUppercase(int value)
+int ToUpperCase(int value)
 {
     u8 character = (u8)value;
     u8 result = (u8)(character - 'a') <= 25 ? character - ('a' - 'A') : character;

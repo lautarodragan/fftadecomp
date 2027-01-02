@@ -51,7 +51,7 @@ extern const u8 data_0894DE6C[];
 extern const u8 data_0894CF34[];
 extern const void *const data_0839646C[];
 extern const u8 data_08396474[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern u32 func_080DD478(void *object);
 extern u8 func_080CE410(u32 actor);
@@ -68,7 +68,7 @@ extern void func_080D49FC(u32 index, u32 type, u32 flags, s16 x, s16 y);
 extern u32 func_080D4B64(u32 index, const void *resource, u16 size, u32 type);
 extern void func_0800BE10(u32 sprite, u8 enabled);
 extern void func_0800BDA4(u32 sprite, u8 enabled);
-extern u32 func_080035A8(u32 index);
+extern u32 GetBackgroundDisplayBit(u32 index);
 extern u32 func_080D3E9C(const void *resource, void *context);
 extern u32 func_080D4704(const void *resource, void *context);
 extern u32 func_080DFD8C(const void *resource, u8 parameter, u32 type,
@@ -130,11 +130,11 @@ u32 func_080E3788(void *context, PositionEffectCommand *command,
                 func_0800BE10(state->sprite, 1);
             func_0800BDA4(state->sprite, 1);
             {
-                u32 mask = func_080035A8(2);
-                u32 flags = g_control_flags_03000940;
+                u32 mask = GetBackgroundDisplayBit(2);
+                u32 flags = gDisplayRegisters;
 
                 flags |= mask;
-                g_control_flags_03000940 = flags;
+                gDisplayRegisters = flags;
             }
             state->effect_a = func_080D3E9C(data_0894DE6C, context);
             if (state->special == 0)
@@ -162,11 +162,11 @@ u32 func_080E3788(void *context, PositionEffectCommand *command,
                     func_080D4D14(state->sprite, 0);
                     state->sprite = 0;
                     {
-                        u32 mask = func_080035A8(2);
-                        u32 flags = g_control_flags_03000940;
+                        u32 mask = GetBackgroundDisplayBit(2);
+                        u32 flags = gDisplayRegisters;
 
                         flags &= ~mask;
-                        g_control_flags_03000940 = flags;
+                        gDisplayRegisters = flags;
                     }
                     if (state->special == 1)
                         func_080DE390(state->object);

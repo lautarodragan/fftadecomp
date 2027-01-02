@@ -39,7 +39,7 @@ extern u8 ResourceScratch[];
 extern const u8 *const UnitMenuLabels[];
 extern u8 LabelTileBuffer[];
 extern void *ConfigureUnitPanel(u32,u32,void *,void *,void *,void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
-extern void NativeCpuSet(const void *,void *,u32);
+extern void CpuSet(const void *,void *,u32);
 extern u16 *GetWindowCell(u32,u32,u32,u32);
 extern void DrawWindowTileRun(u32,u16 *,u32,u32,u32);
 extern void DrawTextLine(u8 *,u8 *,const u8 *,u32,u32);
@@ -74,7 +74,7 @@ u32 InitializeUnitThreeRowPanel(u8 *unit)
     PanelLayouts.field_378 = 11;
     PanelLayouts.field_379 = 6;
     zero = 0;
-    NativeCpuSet(&zero,LabelTileBuffer,0x01000580);
+    CpuSet(&zero,LabelTileBuffer,0x01000580);
     for (index = 0; index < 6; index += 2) {
         const u8 *label;
 

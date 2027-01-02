@@ -68,7 +68,7 @@ typedef struct {
     u16 repeated;
 } InputState;
 
-extern InputState data_03000000;
+extern InputState gKeys;
 extern MenuState *data_03002818;
 extern u16 GetListIndex(MenuList *list, u32 row);
 extern u16 CountVisibleListRows(MenuList *list);
@@ -77,7 +77,7 @@ extern void SetListRowPalette(MenuList *list, s8 row, u8 mode);
 extern void CloseWindow(u8 *panel, u8 mode);
 extern void SetListCursorFlags(void *control, u8 flags);
 extern void UpdateScrollArrowFlags(void *control);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 extern void func_080845B4(u32 index, u8 direction, s8 row, u8 refresh);
 
 u8 CoreScene34_000846B0(u32 index, u16 mask)
@@ -91,7 +91,7 @@ u8 CoreScene34_000846B0(u32 index, u16 mask)
         return 6;
     }
 
-    pressed = data_03000000.pressed & mask;
+    pressed = gKeys.pressed & mask;
     if (pressed == 4) {
         s8 selected = GetListIndex(&data_03002818->records[index].list,
                                     (s8)(&data_03002818->records[index].cursor)->row);
@@ -99,7 +99,7 @@ u8 CoreScene34_000846B0(u32 index, u16 mask)
         if ((data_03002818->records[index].value =
              data_03002818->records[index].primary->entries[selected].value) != 0)
             return 10;
-        func_08141540(0x6A);
+        PlaySound(0x6A);
     }
 
     if (pressed == 1) {
@@ -111,7 +111,7 @@ u8 CoreScene34_000846B0(u32 index, u16 mask)
             data_03002818->records[index].action = 1;
             data_03002818->records[index].selected_id = table->entries[selected].kind;
         } else {
-            func_08141540(0x6A);
+            PlaySound(0x6A);
         }
     }
 
@@ -125,7 +125,7 @@ u8 CoreScene34_000846B0(u32 index, u16 mask)
         return 9;
     }
 
-    if (data_03000000.repeated == 0x80) {
+    if (gKeys.repeated == 0x80) {
         data_03002818->records[index].action = 0x80;
         old_row = (&data_03002818->records[index].cursor)->row;
         {
@@ -138,7 +138,7 @@ u8 CoreScene34_000846B0(u32 index, u16 mask)
 
             next = row + 1;
         }
-        if (data_03000000.held & 0x200) {
+        if (gKeys.held & 0x200) {
             u16 page = data_03002818->records[index].list.page_size;
             u16 offset = data_03002818->records[index].list.offset;
             u16 count = data_03002818->records[index].list.count;
@@ -157,7 +157,7 @@ u8 CoreScene34_000846B0(u32 index, u16 mask)
                     else
                         data_03002818->records[index].list.offset =
                             offset + page - (offset + span - count);
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                     UpdateScrollArrowFlags(data_03002818->records[index].settings);
                     return 4;
                 } else {
@@ -170,20 +170,20 @@ u8 CoreScene34_000846B0(u32 index, u16 mask)
         }
 
         if ((s8)next < CountVisibleListRows(&data_03002818->records[index].list)) {
-            func_08141540(0x6D);
+            PlaySound(0x6D);
             SetListRowPalette(&data_03002818->records[index].list, old_row, 12);
             func_080845B4(index, 0x80, (s8)next, 0);
         } else if (CanScrollList(&data_03002818->records[index].list, 0x80)) {
-            func_08141540(0x6D);
+            PlaySound(0x6D);
             SetListRowPalette(&data_03002818->records[index].list, old_row, 12);
             func_080845B4(index, 0x80, (s8)next, 1);
             return 7;
         }
-    } else if (data_03000000.repeated == 0x40) {
+    } else if (gKeys.repeated == 0x40) {
         data_03002818->records[index].action = 0x40;
         old_row = (&data_03002818->records[index].cursor)->row;
         next = old_row - 1;
-        if (data_03000000.held & 0x200) {
+        if (gKeys.held & 0x200) {
             u16 page = data_03002818->records[index].list.page_size;
             u16 offset = data_03002818->records[index].list.offset;
             u16 cursor = data_03002818->records[index].cursor.row;
@@ -196,7 +196,7 @@ u8 CoreScene34_000846B0(u32 index, u16 mask)
                     data_03002818->records[index].list.offset = offset - page;
                 else
                     data_03002818->records[index].list.offset = 0;
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 UpdateScrollArrowFlags(data_03002818->records[index].settings);
                 return 4;
             }
@@ -204,13 +204,13 @@ u8 CoreScene34_000846B0(u32 index, u16 mask)
 
         if ((s8)next < 0) {
             if (CanScrollList(&data_03002818->records[index].list, 0x40)) {
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 SetListRowPalette(&data_03002818->records[index].list, old_row, 12);
                 func_080845B4(index, 0x40, (s8)next, 1);
                 return 7;
             }
         } else {
-            func_08141540(0x6D);
+            PlaySound(0x6D);
             SetListRowPalette(&data_03002818->records[index].list, old_row, 12);
             func_080845B4(index, 0x40, (s8)next, 0);
         }

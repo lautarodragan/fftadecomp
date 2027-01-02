@@ -12,7 +12,7 @@ typedef struct {
 
 extern s32 ReadUnitField(void *unit, u8 field);
 extern s32 GetItemProperty(u16 entry, u8 selector);
-extern s16 NextRandom15(void);
+extern s16 NextRandom(void);
 extern void ReplaceEquipmentSlotForScan(void *unit, int, u8);
 extern void ScanEquipmentMask81(void *unit, int);
 extern u8 EffectDirect_00131BB8(void *unit);
@@ -35,7 +35,7 @@ int EffectDirect_00132CB8(PickState *state, u16 equipment_category)
     }
     if (count == 0)
         return 0;
-    pick = found[NextRandom15() % count];
+    pick = found[NextRandom() % count];
     entry = ReadUnitField(state->unit, 0x1D + pick);
     state->selected_entry = entry;
     ReplaceEquipmentSlotForScan(state->unit, 0, pick);

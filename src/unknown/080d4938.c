@@ -8,7 +8,7 @@
 #include "abi/interfaces/08001fec_bindings.h"
 
 /* 0x080D4938..0x080D4968: 48 bytes. */
-extern void func_08005B58(u32 handle);
+extern void DestroyTask(u32 handle);
 
 void func_080D4938(u32 *handles, u16 count)
 {
@@ -16,7 +16,7 @@ void func_080D4938(u32 *handles, u16 count)
 
     for (i = 0; i < count; i++) {
         if (handles[i] != 0) {
-            func_08005B58(handles[i]);
+            DestroyTask(handles[i]);
             handles[i] = 0;
         }
     }

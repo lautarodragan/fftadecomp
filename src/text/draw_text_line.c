@@ -23,7 +23,7 @@ extern void DrawGlyph(TextState *state, s32 character);
 extern void MoveTextPen(TextState *state, s32 amount);
 extern u8 WriteTextVariable(u8 *destination, u8 code);
 extern u8 LoadTextIcon(void *destination, u8 code, u8 *missing);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 u16 DrawTextLine(TextState *state, void *buffer, const u8 *text,
                   u8 style, u8 mode)
@@ -94,7 +94,7 @@ u16 DrawTextLine(TextState *state, void *buffer, const u8 *text,
 
                         LoadTextIcon(data_02003CB0, p[2], &missing);
                         if (!missing) {
-                            func_0814186C(data_02003CB0, state->destination,
+                            CpuSet(data_02003CB0, state->destination,
                                           0x40);
                             MoveTextPen(state, 16);
                         }

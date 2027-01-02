@@ -53,7 +53,7 @@ typedef struct {
 
 extern RenderState08088FEC data_03000E30;
 extern void func_0804C788(u8 *base, u16 index, u8 lo, u8 hi);
-extern void func_08141540(u16 sound);
+extern void PlaySound(u16 sound);
 
 /* Complete target: [0x08088FEC, 0x080891BC), 464 bytes.
  */
@@ -72,7 +72,7 @@ u32 func_08088FEC(DisplayObject08088FEC *object, u16 input)
         next = object->entries[*option].field_07;
         if ((next & 0x80) && !object->visible)
             return 0;
-        func_08141540(0x6D);
+        PlaySound(0x6D);
         object->selection = *option;
         *option = next & 0x7F;
         object->width = object->entries[next].x;
@@ -83,7 +83,7 @@ u32 func_08088FEC(DisplayObject08088FEC *object, u16 input)
         u8 *option = &object->option;
         next = object->entries[*option].field_06;
         if (!(next & 0x80) || object->visible) {
-            func_08141540(0x6D);
+            PlaySound(0x6D);
             object->selection = *option;
             *option = next & 0x7F;
             object->width = object->entries[next].x;
@@ -97,7 +97,7 @@ u32 func_08088FEC(DisplayObject08088FEC *object, u16 input)
         next = object->entries[*option].field_05;
         if ((next & 0x80) && !object->enabled)
             return 0;
-        func_08141540(0x6D);
+        PlaySound(0x6D);
         object->selection = *option;
         *option = next & 0x7F;
         object->width = object->entries[next].x;
@@ -109,7 +109,7 @@ u32 func_08088FEC(DisplayObject08088FEC *object, u16 input)
         next = object->entries[*option].field_04;
         if ((next & 0x80) && !object->enabled)
             return 0;
-        func_08141540(0x6D);
+        PlaySound(0x6D);
         object->selection = *option;
         *option = next & 0x7F;
         object->width = object->entries[next].x;

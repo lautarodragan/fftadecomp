@@ -50,8 +50,8 @@ typedef struct {
 
 extern AnimationState *g_state_0200F1D4;
 extern DmaRegisters08020BA0 data_040000D4;
-extern s32 func_08141870(s32 numerator, s32 denominator);
-extern s32 func_08141874(s32 numerator, s32 denominator);
+extern s32 Div(s32 numerator, s32 denominator);
+extern s32 Mod(s32 numerator, s32 denominator);
 extern u8 IsMapRedrawRequested(void);
 extern u8 func_08020780(const MapWindow *window);
 extern void func_080207F4(MapWindow *window);
@@ -107,15 +107,15 @@ u16 func_08020BA0(u8 kind)
             amount = slot->size;
         else if (slot->kind == 1)
         {
-            rows = func_08141870(amount, width * 2);
-            amount -= func_08141874(amount, width * 2);
+            rows = Div(amount, width * 2);
+            amount -= Mod(amount, width * 2);
         }
 
         if (slot->elapsed + amount > slot->size)
         {
             amount = slot->size - slot->elapsed;
             if (slot->kind == 1)
-                rows = func_08141870(amount, width * 2);
+                rows = Div(amount, width * 2);
         }
 
         switch (slot->kind)

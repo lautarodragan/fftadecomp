@@ -117,8 +117,8 @@ extern const struct ItemDefinition gItemDefinitions[];
 extern const struct ItemClassRule gItemClassRules[];
 extern const u8 *const gRewardLabels[];
 extern const u8 gItemFontArchive[];
-extern struct LayerDescriptor gPrimaryLayer,gSecondaryLayer;
-extern struct InputState gInput;
+extern struct LayerDescriptor gBackground2,gBackground3;
+extern struct InputState gKeys;
 extern volatile u16 gDisplayControl;
 extern u8 gItemVram[];
 extern u32 CountRandomItemSlots(void);
@@ -156,7 +156,7 @@ extern void RedrawList(struct MenuList*);
 extern void DrawText(void*,void*,const u8*,u8,u8,u8,u8);
 extern s32 AddInventoryItem(u16,u8);
 extern s32 UpdateDialog(void);
-extern void AttachTaskCallback(struct TaskGroup*,u8,TaskCallback);
+extern void SetRoutine(struct TaskGroup*,u8,TaskCallback);
 extern void ResumeInventoryMenu(u8,u8*);
 
 /* Always 0: the upper half of a u16. Neither cse nor the tree folder sees
@@ -197,7 +197,7 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
         }
         break;
     case 1:
-        if ((u8)ReadDialogState(&CONTROLLER->dialog) == 5 && (gInput.pressed & 1))
+        if ((u8)ReadDialogState(&CONTROLLER->dialog) == 5 && (gKeys.pressed & 1))
             PUBLISH_NEXT_STATE(255);
         break;
     case 2:
@@ -220,7 +220,7 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
         if ((u8)UpdateWindow(&CONTROLLER->primary_window)) {
             struct Window *window = &CONTROLLER->primary_window;
             void *image = CONTROLLER->primary_image;
-            u16 first_tile = (s32)(gItemVram - gPrimaryLayer.tile_data) / 32;
+            u16 first_tile = (s32)(gItemVram - gBackground2.tile_data) / 32;
             u8 row;
             const struct ItemDefinition *definitions;
             const u16 *reward_items;
@@ -301,11 +301,11 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
         PUBLISH_NEXT_STATE(23);
         break;
     case 23:
-        if (gInput.pressed & 4) {
+        if (gKeys.pressed & 4) {
             SetCurrentDialog(CONTROLLER);
             OpenHelpDialog(CONTROLLER,
                 0x613 + gItemDefinitions[gRewardSave.reward_items[CONTROLLER->selected_reward]].category,
-                &gPrimaryLayer, &gSecondaryLayer);
+                &gBackground2, &gBackground3);
             ConfigureSceneWindow(2, 2, 26, 6);
             CONTROLLER->dialog_return = 23;
             PUBLISH_NEXT_STATE(140);
@@ -376,7 +376,7 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
         if ((u8)ReadDialogState(&CONTROLLER->dialog) == 5) {
             if (!(u8)GetDialogChoice()) {
                 gRewardSave.money -= CONTROLLER->price;
-                DisplayMoney(0, &gPrimaryLayer, 0, 20, 17);
+                DisplayMoney(0, &gBackground2, 0, 20, 17);
                 SetDialogState(&CONTROLLER->dialog, 4);
                 SetDialogMessage(&CONTROLLER->dialog, (u8)(CONTROLLER->message_base + 6));
                 PUBLISH_NEXT_STATE(102);
@@ -400,11 +400,11 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
             PUBLISH_NEXT_STATE(20);
         break;
     case 104:
-        if ((u8)ReadDialogState(&CONTROLLER->dialog) == 5 && (gInput.pressed & 1))
+        if ((u8)ReadDialogState(&CONTROLLER->dialog) == 5 && (gKeys.pressed & 1))
             PUBLISH_NEXT_STATE(255);
         break;
     case 120:
-        InitializeWindow(&CONTROLLER->item_window, gPrimaryLayer.map, gSecondaryLayer.map,
+        InitializeWindow(&CONTROLLER->item_window, gBackground2.map, gBackground3.map,
             2, 9, 24, 6, 2048, 32, 13, 3, 11);
         OpenWindow(&CONTROLLER->item_window, 1);
         ConfigureSceneWindow(0, 0, 30, 15);
@@ -418,7 +418,7 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
 #define ROOT ((struct RewardController *)*cell)
         u32 offset = (u32)&((struct RewardController *)0)->item_window | Zero(*cell);
         if ((u8)UpdateWindow((struct Window *)((u8 *)ROOT + offset))) {
-            struct LayerDescriptor *fill_layer = &gSecondaryLayer;
+            struct LayerDescriptor *fill_layer = &gBackground3;
             u8 *item_vram;
             u32 tile_byte_offset;
             {
@@ -431,7 +431,7 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
             }
             FillTiles((u16 *)((u8 *)fill_layer->map + tile_byte_offset), 844, 11, 4);
             InitializeMenuListForWindow(&ROOT->item_window, ROOT->item_image,
-                ({ u8 *layer_tiles = gPrimaryLayer.tile_data;
+                ({ u8 *layer_tiles = gBackground2.tile_data;
                    item_vram = gItemVram;
                    (s32)(item_vram - layer_tiles) / 32; }), 2);
             ROOT->item_window.list.palette = 11;
@@ -464,7 +464,7 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
     case 122:
         if (CONTROLLER->timer <= 59)
             CONTROLLER->timer++;
-        if (((gInput.pressed & 1) && CONTROLLER->timer > 59) || (gInput.pressed & 2)) {
+        if (((gKeys.pressed & 1) && CONTROLLER->timer > 59) || (gKeys.pressed & 2)) {
             AddInventoryItem(gRewardSave.reward_items[CONTROLLER->selected_reward], 1);
             gRewardSave.reward_items[CONTROLLER->selected_reward] = 0;
             CloseMenu(&CONTROLLER->item_window, 1);
@@ -492,7 +492,7 @@ void SceneNestedState_0006D664(u8 slot, u8 *state)
         }
         break;
     case 255:
-        AttachTaskCallback(&CONTROLLER->group, 0, ResumeInventoryMenu);
+        SetRoutine(&CONTROLLER->group, 0, ResumeInventoryMenu);
         CONTROLLER->dirty = 1;
         break;
     }

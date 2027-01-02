@@ -23,13 +23,13 @@ struct UnitTaskRequest {
 struct UnitTaskSlots { u8 unknown0[12]; struct TaskNode *secondary; };
 extern struct UnitTaskSlots *gUnitTaskContext;
 struct InputState { u16 unknown0; u16 edges; };
-extern struct InputState gInputState;
+extern struct InputState gKeys;
 extern void InitializeSecondaryTaskPosition(struct UnitTaskPayload *);
 extern void PrepareSecondaryTaskContents(struct UnitTaskPayload *);
 extern void UpdateSecondaryTaskContents(struct UnitTaskPayload *);
 extern void DrawSecondaryTaskContents(struct UnitTaskPayload *);
-extern void PlayTaskSound(u32);
-extern u32 InvokeTaskCallback(struct TaskNode *, struct UnitTaskRequest *);
+extern void PlaySoundOnOwnPlayer(u32);
+extern u32 SendTaskEvent(struct TaskNode *, struct UnitTaskRequest *);
 
 typedef char unit_offset_check[(u32)&((struct UnitTaskPayload *)0)->unit==12?1:-1];
 typedef char status_offset_check[(u32)&((struct UnitTaskPayload *)0)->status==18?1:-1];
@@ -98,8 +98,8 @@ u32 RunSecondaryUnitTask(struct TaskNode *task, struct UnitTaskRequest *request,
         }
         break;
     case 258:
-        if (!(payload->flags & 16) && (gInputState.edges & 4)) {
-            PlayTaskSound(156);
+        if (!(payload->flags & 16) && (gKeys.edges & 4)) {
+            PlaySoundOnOwnPlayer(156);
             {
                 u8 *selection = gTextContext;
                 selection += 181;
@@ -108,7 +108,7 @@ u32 RunSecondaryUnitTask(struct TaskNode *task, struct UnitTaskRequest *request,
             request->operation = 266;
             request->unit = payload->unit;
             request->flags = payload->flags;
-            InvokeTaskCallback(task, request);
+            SendTaskEvent(task, request);
             request->operation = 267;
         }
         DrawSecondaryTaskContents(payload);

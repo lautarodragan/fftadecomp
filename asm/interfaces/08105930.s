@@ -6,16 +6,16 @@
 .thumb_set CheckSourceStage, 0x080d8859
 .global ConfigureNestedTransition
 .thumb_set ConfigureNestedTransition, 0x080de10d
-.global CopyBytes
-.thumb_set CopyBytes, 0x081443fd
+.global memcpy
+.thumb_set memcpy, 0x081443fd
 .global CopyCountedPaletteGroupsToShadow
 .thumb_set CopyCountedPaletteGroupsToShadow, 0x080d45d1
 .global CountSourceTargets
 .thumb_set CountSourceTargets, 0x080dd495
 .global CreateInitialSequence
 .thumb_set CreateInitialSequence, 0x080e03f9
-.global CreateOppositePhaseTask
-.thumb_set CreateOppositePhaseTask, 0x08005b6d
+.global CreateTask
+.thumb_set CreateTask, 0x08005b6d
 .global CreatePositionedDefinitionTask
 .thumb_set CreatePositionedDefinitionTask, 0x080d6099
 .global CreateReadyTransition
@@ -34,8 +34,8 @@
 .thumb_set GetRecordNestedPointer, 0x080dd47d
 .global InitialSequenceData
 .set InitialSequenceData, 0x0839fbd8
-.global InitializeDescriptor
-.set InitializeDescriptor, 0x0836d4b8
+.global gClearBytes
+.set gClearBytes, 0x0836d4b8
 .global LeadingActorCallback
 .thumb_set LeadingActorCallback, 0x08105685
 .global OptionalSecondaryData

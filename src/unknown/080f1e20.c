@@ -9,8 +9,8 @@
 
 extern u8 data_0839A5CC[];
 extern const s16 data_0839A5D2[];
-s32 func_08007A4C(u8 angle);
-s16 func_08007A60(u8 angle);
+s32 Sin(u8 angle);
+s16 Cos(u8 angle);
 void func_080107D4(void *object, s16 x, s16 y, s16 z);
 void SetSpriteScale(Vec3 *object, s16 x, s16 y, s16 z);
 
@@ -21,9 +21,9 @@ void func_080F1E20(Vec3 **objects, u8 angle, u8 radius, u8 style)
     u8 i;
 
     for (i = 0; i < 3; i++) {
-        x[i] = (-func_08007A60(angle + data_0839A5CC[i]) * radius) >> 8;
+        x[i] = (-Cos(angle + data_0839A5CC[i]) * radius) >> 8;
         x[i + 3] = -x[i];
-        y[i] = ((s16)func_08007A4C(angle + data_0839A5CC[i]) * radius) >> 8;
+        y[i] = ((s16)Sin(angle + data_0839A5CC[i]) * radius) >> 8;
         y[i + 3] = -y[i];
         x[i] += 120;
         x[i + 3] += 120;

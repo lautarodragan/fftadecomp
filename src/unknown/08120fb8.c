@@ -26,7 +26,7 @@ typedef struct {
     u16 pressed;
 } InputState;
 
-extern InputState data_03000000;
+extern InputState gKeys;
 extern void *func_080D3508(u16, void *, int);
 extern u8 func_080D3878(void *);
 extern void func_080D3864(void *);
@@ -48,7 +48,7 @@ u32 func_08120FB8(void *owner, Message *message, MessageWork *work)
             ++message->event;
         break;
     case 0x102:
-        if (data_03000000.pressed & 1) {
+        if (gKeys.pressed & 1) {
             func_080D3864(work->handle);
             work->timer = 30;
             ++message->event;

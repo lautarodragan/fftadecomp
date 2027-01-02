@@ -1,6 +1,6 @@
 #include "abi/upstream/shubshub/control_flags.h"
 
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *actor;u8 unknown08[12];short definition;u16 variant;u8 unknown18[4];};
 struct ChildEvent {u16 phase,unknown02;void *record;u8 unknown08[12];u16 ordinal,unwritten22;u8 unknown18[4];};
@@ -14,12 +14,12 @@ extern TaskNode *PollDefinitionEffectTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern u32 PollDefinitionTaskArray(TaskNode **,u16);
 extern void *GetDefinitionTargetRecord(void *,u8);
-extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode *CreateTask(const void *,u16,const void *,TaskNode *);
 extern const u8 gOpeningSequence[],gChildEntry[];
 /* Physical full-R0 views: each selected getter ends in LDRH R0 and returns
  * that zero-extended word; the caller performs full-word bit operations. */
-extern u32 ReadDisplayLowMaskWord(u8);
-extern u32 ReadDisplayHighMaskWord(u8);
+extern u32 GetFirstBlendTargetBit(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 
 
 s32 AdvanceAuthoredMaskedTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E6590");
@@ -53,9 +53,9 @@ s32 AdvanceAuthoredMaskedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   work->count=CountDefinitionTargets(work->actor,0);
   if(work->count==0) {event->phase=2;break;}
   work->delay=1;
-  SHADOW.winin_lo=63&~ReadDisplayLowMaskWord(3);
-  SHADOW.winin_hi=63&~(ReadDisplayLowMaskWord(2)|ReadDisplayLowMaskWord(3));
-  SHADOW.winout_lo=63&~ReadDisplayLowMaskWord(2);
+  SHADOW.winin_lo=63&~GetFirstBlendTargetBit(3);
+  SHADOW.winin_hi=63&~(GetFirstBlendTargetBit(2)|GetFirstBlendTargetBit(3));
+  SHADOW.winout_lo=63&~GetFirstBlendTargetBit(2);
   ++event->phase;
   break;
  case 257: {
@@ -66,7 +66,7 @@ s32 AdvanceAuthoredMaskedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   slot=IsTaskActive(work->children[0]);
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
   child.ordinal=work->ordinal;
-  work->children[slot]=CreateDefinitionTask(gChildEntry,64,&child,parent);
+  work->children[slot]=CreateTask(gChildEntry,64,&child,parent);
   work->delay=68;
   work->ordinal++;
   if(work->ordinal==work->count) ++event->phase;
@@ -74,8 +74,8 @@ s32 AdvanceAuthoredMaskedTargetSequence(TaskNode *parent,struct SequenceEvent *e
  }
  case 258:
   if((u8)PollDefinitionTaskArray(work->children,2)==0) break;
-  SHADOW.display&=~ReadDisplayHighMaskWord(2);
-  SHADOW.display&=~ReadDisplayHighMaskWord(3);
+  SHADOW.display&=~GetBackgroundDisplayBit(2);
+  SHADOW.display&=~GetBackgroundDisplayBit(3);
   SHADOW.display&=0x9fff;
   event->phase=2;
   break;

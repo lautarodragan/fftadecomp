@@ -7,8 +7,8 @@ struct NativeCurrencySurface { u8 unknown00[20]; u16 *tilemap; };
 struct CurrencyRam { u8 unknown00[0x1F64]; u32 currency; };
 extern struct CurrencyRam gNativeShopCurrencyRam;
 extern void FormatNativeCurrencyTiles(u16 *,u16,u32,u16);
-extern void QueueNativeDisplayDefinition(int,int);
-extern void CopyNativeCurrencyTiles(const void *,void *,u32);
+extern void PlaySoundOn(int,int);
+extern void CpuSet(const void *,void *,u32);
 
 void RenderNativeCurrencyDelta(u32,struct NativeCurrencySurface *,u16 *,u16,u16)
     __asm__("SceneTaskDependency_00029F18");
@@ -29,6 +29,6 @@ void RenderNativeCurrencyDelta(u32 delta,struct NativeCurrencySurface *surface,
     index += (s16)x;
     destination = surface->tilemap + index;
     FormatNativeCurrencyTiles(buffer,8,gNativeShopCurrencyRam.currency + delta,0xD000);
-    QueueNativeDisplayDefinition(1,115);
-    CopyNativeCurrencyTiles(buffer,destination,8);
+    PlaySoundOn(1,115);
+    CpuSet(buffer,destination,8);
 }

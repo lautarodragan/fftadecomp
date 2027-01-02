@@ -31,10 +31,10 @@ struct DisplayShadow { u16 control; };
 struct TaskVisualRecord;
 typedef void (*MemoryCopy)(void *, const void *, u32);
 extern struct TaskSlots *gUnitTaskContext;
-extern struct LayerBindings gLayer2;
-extern struct LayerBindings gLayer3;
-extern struct DisplayShadow gDisplayShadow;
-extern MemoryCopy gMemoryCopy;
+extern struct LayerBindings gBackground2;
+extern struct LayerBindings gBackground3;
+extern struct DisplayShadow gDisplayRegisters;
+extern MemoryCopy gCopyBytes;
 extern void SetUpBackground(u32, u32, u32, u32, u32, void *, void *);
 extern void PreparePrimaryContents(struct PrimaryUnitPayload *, u8);
 extern void UpdatePrimaryContents(struct PrimaryUnitPayload *, u8);
@@ -43,14 +43,14 @@ extern void RestorePrimaryContents(struct PrimaryUnitPayload *);
 extern void PreparePrimaryTransfer(struct PrimaryUnitPayload *);
 extern void DrawPrimaryContents(struct PrimaryUnitPayload *);
 extern struct TaskVisualRecord *TakeUnitTaskRingRecord(void);
-extern void QueuePrimaryTransfer(struct TaskVisualRecord *, void *, const void *, u32);
+extern void QueueDmaCopy32(struct TaskVisualRecord *, void *, const void *, u32);
 
 typedef char transfer_offset_check[(u32)&((struct PrimaryUnitPayload *)0)->destination==28?1:-1];
 /* Original request continuations remain separate; helpers may change payload fields. */
 static inline void SetLayerOrigins(struct PrimaryUnitPayload *payload)
 {
-    *gLayer2.horizontal = 512 - (u16)payload->x;
-    *gLayer3.horizontal = 512 - (u16)payload->x;
+    *gBackground2.horizontal = 512 - (u16)payload->x;
+    *gBackground3.horizontal = 512 - (u16)payload->x;
 }
 
 u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
@@ -66,7 +66,7 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
     case 0:
         SetUpBackground(2, 1, 0, 0, 0, (void *)0x06008000, (void *)0x0600e000);
         SetUpBackground(3, 1, 1, 0, 0, (void *)0x06008000, (void *)0x06005000);
-        gDisplayShadow.control |= 0xc00;
+        gDisplayRegisters.control |= 0xc00;
         payload->status = 1;
         payload->unit = request->unit;
         payload->flags = request->flags;
@@ -109,12 +109,12 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
     case 257:
         payload->x += 18;
         if (payload->transfer_index < payload->transfer_count) {
-            QueuePrimaryTransfer(TakeUnitTaskRingRecord(), payload->destination,
+            QueueDmaCopy32(TakeUnitTaskRingRecord(), payload->destination,
                                  payload->source, payload->transfer_bytes >> 2);
             payload->source += payload->transfer_bytes;
             payload->destination += payload->transfer_bytes;
             if (++payload->transfer_index == payload->transfer_count)
-                gMemoryCopy((void *)ADDRESS_03003B20, (u8 *)gUnitTaskContext + 0x1f9c, 96);
+                gCopyBytes((void *)ADDRESS_03003B20, (u8 *)gUnitTaskContext + 0x1f9c, 96);
         }
         if (payload->x >= 0 && payload->transfer_index == payload->transfer_count) {
             payload->x = 0;
@@ -128,12 +128,12 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
     case 268:
         payload->secondary_x += 18;
         if (payload->transfer_index < payload->transfer_count) {
-            QueuePrimaryTransfer(TakeUnitTaskRingRecord(), payload->destination,
+            QueueDmaCopy32(TakeUnitTaskRingRecord(), payload->destination,
                                  payload->source, payload->transfer_bytes >> 2);
             payload->source += payload->transfer_bytes;
             payload->destination += payload->transfer_bytes;
             if (++payload->transfer_index == payload->transfer_count)
-                gMemoryCopy((void *)ADDRESS_03003B20, (u8 *)gUnitTaskContext + 0x1f9c, 96);
+                gCopyBytes((void *)ADDRESS_03003B20, (u8 *)gUnitTaskContext + 0x1f9c, 96);
         }
         if (payload->secondary_x >= 0 && payload->transfer_index == payload->transfer_count) {
             payload->secondary_x = payload->x;
@@ -164,8 +164,8 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
         SetLayerOrigins(payload);
         break;
     case 263:
-        *gLayer2.horizontal = 0;
-        *gLayer3.horizontal = 0;
+        *gBackground2.horizontal = 0;
+        *gBackground3.horizontal = 0;
         request->operation = 261;
         payload->status = 3;
         break;
@@ -179,7 +179,7 @@ u32 RunPrimaryUnitTask(void *ignored_task, struct UnitTaskRequest *request,
         payload->field36 = 0;
         SetUpBackground(2, 1, 0, 0, 0, (void *)0x06008000, (void *)0x0600e000);
         SetUpBackground(3, 1, 1, 0, 0, (void *)0x06008000, (void *)0x06005000);
-        gDisplayShadow.control |= 0xc00;
+        gDisplayRegisters.control |= 0xc00;
         SetLayerOrigins(payload);
         payload->status = 1;
         break;

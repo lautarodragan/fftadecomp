@@ -6,7 +6,7 @@ struct SceneContext {u16 state;u8 unknown02[2];void *record;u8 unknown08[12];u8 
 struct SceneChildEvent {u8 untouched00[4];void *record;u8 untouched08[20];};
 struct ThreeVariantScene {u16 unknown00;u8 variant,ready;s16 x,y;void *record,*script,*resources[3],*prelude,*ready_child,*record_resource,*child,*overlay;};
 struct SceneDisplayShadow {u16 control;};
-extern struct SceneDisplayShadow gSceneDisplay;
+extern struct SceneDisplayShadow gDisplayRegisters;
 extern const u8 gVariantScenePrelude[],gVariantSceneCoordinateEffect[];
 extern const u8 gSceneFirstResource[],gSceneSecondResource[];
 extern const u8 gVariant2FirstResource[],gVariant2SecondResource[];
@@ -23,12 +23,12 @@ extern void *StartSceneScript(const void*,void*) asm("RetailCall_080D3E9C");
 extern void *StartSceneOverlay(const void*,u32,u32,u32,void*) asm("RetailCall_080DFD8C");
 extern void *PollSceneScript(void*) asm("RetailCall_080D3F08");
 extern u32 SceneResourcesDone(void**,u32) asm("RetailCall_080D48DC");
-extern u32 SceneLayerMask(u32) asm("RetailCall_080035A8");
+extern u32 GetBackgroundDisplayBit(u32);
 extern void *StartRecordLayerSequence(void*,u32,u32,u32,u32,u32,void*,void*,u32,u32,void*) asm("RetailCall_080DFA70");
 typedef u32 (*SceneCallback)(void*,void*,void*);
 extern u32 AdvanceActorChild(void*,void*,void*) asm("RetailChild_0811C50C");
 extern u32 AdvanceRingChild(void*,void*,void*) asm("RetailChild_0811C6B0");
-extern void *CreateSceneChild(SceneCallback,u32,const struct SceneChildEvent*,void*) asm("RetailCall_08005B6C");
+extern void *CreateTask(SceneCallback,u32,const struct SceneChildEvent*,void*);
 extern void *PollSceneChild(void*) asm("RetailCall_080E051C");
 extern void *PollRecordResource(void*) asm("RetailCall_080DBA5C");
 typedef char WorkSize[(sizeof(struct ThreeVariantScene)==48)?1:-1];
@@ -80,10 +80,10 @@ u32 AdvanceAuthoredThreeVariantScene(void *owner,struct SceneContext *context,st
         if(work->script) break;
         if(!(u8)SceneResourcesDone(work->resources,3)) break;
         {
-            u32 mask=SceneLayerMask(2);
-            u32 control=gSceneDisplay.control;
+            u32 mask=GetBackgroundDisplayBit(2);
+            u32 control=gDisplayRegisters.control;
             control&=~mask;
-            gSceneDisplay.control=control;
+            gDisplayRegisters.control=control;
         }
         context->state++;
         break;
@@ -93,11 +93,11 @@ u32 AdvanceAuthoredThreeVariantScene(void *owner,struct SceneContext *context,st
             work->record_resource=StartRecordLayerSequence(work->record,3,7,7,1005,998,(void*)0x0600DF60,(void*)0x06005000,0,0,owner);
             if(work->variant==2) {
                 event.record=work->record;
-                work->child=CreateSceneChild(AdvanceRingChild,92,&event,owner);
+                work->child=CreateTask(AdvanceRingChild,92,&event,owner);
             }
         } else {
             event.record=work->record;
-            work->child=CreateSceneChild(AdvanceActorChild,28,&event,owner);
+            work->child=CreateTask(AdvanceActorChild,28,&event,owner);
         }
         context->state++;
         break;

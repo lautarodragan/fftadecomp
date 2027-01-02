@@ -12,7 +12,7 @@ u32 ReadGameFlag(u32) __asm__("RetailCall_080c95a8");
 u32 SelectionRestricted(void) __asm__("RetailCall_08027ae8");
 void PrepareBattleContext(void) __asm__("RetailCall_08096d7c");
 void *CurrentBattleActor(void) __asm__("RetailCall_08099544");
-void PlaySelectionSound(u32,u32) __asm__("RetailCall_08141570");
+void PlaySoundOn(u32,u32);
 /* Selection eligibility combines saved choice, game flags, region policy and
  * current battle availability. The exact six option labels remain tentative. */
 u32 CheckSavedSelectionEligibility(void *unused,Task *task)
@@ -60,7 +60,7 @@ u32 CheckSavedSelectionEligibility(void *unused,Task *task)
  reject:
   SelectionRuntime->result=-1;
  check:
-  if(SelectionRuntime->result==-1) PlaySelectionSound(1,107);
+  if(SelectionRuntime->result==-1) PlaySoundOn(1,107);
   task->state=260;
   break;
  case 260:

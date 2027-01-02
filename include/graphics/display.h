@@ -7,7 +7,7 @@ struct InterruptState {
     u16 enabled;
     u16 display_status;
 };
-extern volatile struct InterruptState gInterruptState;
+extern volatile struct InterruptState gInterrupts;
 extern volatile u16 gInterruptEnable;
 extern volatile u16 gSavedDisplayControl;
 

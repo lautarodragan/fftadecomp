@@ -16,8 +16,6 @@
 .thumb_set CreateDefinitionResource, 0x080d4b65
 .global CreateInitialSequence
 .thumb_set CreateInitialSequence, 0x080e03f9
-.global CreateOppositePhaseTask
-.thumb_set CreateOppositePhaseTask, 0x08005b6d
 .global CreatePositionedDefinitionTask
 .thumb_set CreatePositionedDefinitionTask, 0x080d6099
 .global CreateSecondarySequence
@@ -26,8 +24,6 @@
 .thumb_set CreateTargetSequence, 0x080dcfe5
 .global DisplayResource
 .set DisplayResource, 0x088eeb54
-.global DisplayShadowControl
-.set DisplayShadowControl, 0x03000940
 .global HandshakeActorCallback
 .thumb_set HandshakeActorCallback, 0x081074d9
 .global InitialSequenceData
@@ -50,8 +46,6 @@
 .thumb_set ProjectActorWithDefaultTransition, 0x080dd749
 .global QueryProjectedActorAdjustment
 .thumb_set QueryProjectedActorAdjustment, 0x080dd73d
-.global ReadDisplayHighBitMask
-.thumb_set ReadDisplayHighBitMask, 0x080035a9
 .global ReadSequenceTarget
 .thumb_set ReadSequenceTarget, 0x080dd4a5
 .global ReadSourceUnavailable

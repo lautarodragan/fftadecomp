@@ -27,22 +27,22 @@ typedef struct {
 extern const CountView g_table_0854CD7C;
 extern const u16 g_table_085273D8[][7];
 
-u32 func_08002804(void);
+u32 NextRandom(void);
 void func_080C9574(u16 bitIndex, u16 enabled);
 s32 func_080C7EA4(const void *object, u32 selector);
 void func_080C9E00(void *object);
 
 void func_080CEA80(u8 flag)
 {
-    u32 random_value = (s16)func_08002804();
+    u32 random_value = (s16)NextRandom();
 
-    random_value |= func_08002804() << 16;
+    random_value |= NextRandom() << 16;
     if (flag) {
         u8 *record;
         u16 count;
 
         gTextContext.primary_random = random_value;
-        if (func_08002804() & 1)
+        if (NextRandom() & 1)
             func_080C9574(0x5A5, 1);
         record = (u8 *)((u32)&gTextContext - 0x2050);
         count = g_table_0854CD7C.count;
@@ -57,7 +57,7 @@ void func_080CEA80(u8 flag)
         }
     } else {
         gTextContext.secondary_random = random_value;
-        if (func_08002804() & 1)
+        if (NextRandom() & 1)
             func_080C9574(0x5A6, 1);
     }
 }

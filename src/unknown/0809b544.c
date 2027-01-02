@@ -41,8 +41,8 @@ typedef struct {
 } Position0809B544;
 
 extern u8 IsMapCell(u8 x, u8 y);
-extern s32 func_08149384(void *map, u8 x, u8 y);
-extern s32 func_081493AC(void *map, u8 x, u8 y);
+extern s32 IsSquareReachable(void *map, u8 x, u8 y);
+extern s32 GetPathCost(void *map, u8 x, u8 y);
 extern u8 GetCellHeight(u8 x, u8 y);
 
 static inline void set_direction(s32 direction, s8 *dx, s8 *dy)
@@ -99,10 +99,10 @@ u8 func_0809B544(void *state, u32 unused, u16 keys)
     if (!IsMapCell((u16)destination.x, (u16)destination.y))
         return 0;
     if (movement->actor->flags & 0x10) {
-        if (!func_08149384(movement->actor->map,
+        if (!IsSquareReachable(movement->actor->map,
                            (u16)destination.x, (u16)destination.y))
             return 0;
-        if ((u8)func_081493AC(movement->actor->map,
+        if ((u8)GetPathCost(movement->actor->map,
                               (u16)destination.x, (u16)destination.y)
             > movement->actor->height_limit)
             return 0;

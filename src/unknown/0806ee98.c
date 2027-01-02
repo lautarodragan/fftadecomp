@@ -30,7 +30,7 @@ typedef struct {
 } Menu0806EE98;
 
 extern const u8 data_08393B46[];
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* Complete target: 0x0806EE98..0x0806EFA8, 272 bytes. */
 void func_0806EE98(Menu0806EE98 *state)
@@ -50,6 +50,6 @@ void func_0806EE98(Menu0806EE98 *state)
         state->bottom[column] = (data_08393B46[state->entries[entry]] * 4 + 0x110) | (palette << 12);
         state->bottom[column + 1] = (data_08393B46[state->entries[entry]] * 4 + 0x111) | (palette << 12);
     }
-    func_0814186C(state->top, state->grid->tiles + (state->grid->width * state->y + state->x), state->count * 2);
-    func_0814186C(state->bottom, state->grid->tiles + (state->grid->width * (state->y + 1) + state->x), state->count * 2);
+    CpuSet(state->top, state->grid->tiles + (state->grid->width * state->y + state->x), state->count * 2);
+    CpuSet(state->bottom, state->grid->tiles + (state->grid->width * (state->y + 1) + state->x), state->count * 2);
 }

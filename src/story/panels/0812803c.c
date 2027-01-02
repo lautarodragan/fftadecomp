@@ -73,24 +73,24 @@ typedef struct {
 typedef void (*ClearFunction)(void *destination, u32 size);
 typedef void (*CopyFunction)(void *destination, const void *source, u32 size);
 
-extern SystemState g_state_0200F390;
+extern SystemState gTitleResult;
 extern GameState gTextContext;
-extern Background data_030008B0;
-extern Background data_03000990;
-extern InputState data_03000000;
+extern Background gBackground2;
+extern Background gBackground3;
+extern InputState gKeys;
 extern u8 data_03003920[];
 extern const u8 data_083C11BC[];
 extern const u8 data_083C15B4[];
 extern const u8 data_083C16F4[];
-extern ClearFunction g_callbacks_0836D4B8[];
-extern CopyFunction data_0836D4BC[];
+extern ClearFunction gClearBytes[];
+extern CopyFunction gCopyBytes[];
 
 extern void *func_08121B64(u32 size);
 extern void func_08121B78(void *allocation);
 extern void func_0800C6C0(void *effect);
 extern void func_0800C668(void *effect);
 extern const void *func_080CBABC(u32 index);
-extern void func_0800543C(void *destination, const void *source);
+extern void DecompressLz(void *destination, const void *source);
 extern const void *func_080CEB34(u8 selection);
 extern u32 func_080CEBF8(u8 selection);
 extern void func_080CB9B0(void *destination, u8 job);
@@ -104,20 +104,20 @@ extern void func_0800DAB8(void *effect, u8 first, u8 second,
                          u8 alpha_a, u8 alpha_b);
 extern void func_0800DB0C(void *effect, s16 position, u8 width,
                          u8 first, u8 second, u8 third, u8 fourth);
-extern void func_08000ADC(void *request, const void *source,
+extern void QueueDmaCopy32(void *request, const void *source,
                          void *destination, u32 words);
-extern void func_08000B20(TransferRequest *request, u32 fill,
+extern void QueueDmaFill16(TransferRequest *request, u32 fill,
                          void *destination, u32 count);
-extern void func_08000B68(TransferRequest *request, u32 fill,
+extern void QueueDmaFill32(TransferRequest *request, u32 fill,
                          void *destination, u32 count);
-extern void func_08000BAC(TransferRequest *request, const void *source,
+extern void QueueDmaCopyRows16(TransferRequest *request, const void *source,
                          void *destination, u16 width, u16 height,
                          u16 source_stride, u16 destination_stride);
 
 /* Target [0x0812803C, 0x081286DA): 1694 bytes, 732 instructions. */
 u32 CoreRegion_0012803C(void *unused, PanelRequest *request, PanelState *state)
 {
-    u16 aborted = g_state_0200F390.flags & 0x400;
+    u16 aborted = gTitleResult.flags & 0x400;
 
     if (aborted)
     {
@@ -151,18 +151,18 @@ u32 CoreRegion_0012803C(void *unused, PanelRequest *request, PanelState *state)
         gTextContext.selection = state->selection;
         state->graphics = func_08121B64(0xA80);
         state->text_buffer = func_08121B64(0x2C0);
-        g_callbacks_0836D4B8[0](state->text_buffer, 4);
-        g_callbacks_0836D4B8[0](state->tilemap, 0x38);
+        gClearBytes[0](state->text_buffer, 4);
+        gClearBytes[0](state->tilemap, 0x38);
         if (state->selection == 0)
             state->mode = gTextContext.selection_mode == 0;
         else
             state->mode = state->selection != 1;
-        data_0836D4BC[0](data_03003920, func_080CBABC(8), 0x40);
+        gCopyBytes[0](data_03003920, func_080CBABC(8), 0x40);
         break;
 
     case 0x100:
-        func_08000B20(&state->transfers[5], 0,
-                     data_030008B0.map + 0x290, 0x40);
+        QueueDmaFill16(&state->transfers[5], 0,
+                     gBackground2.map + 0x290, 0x40);
         request->phase = 0x101;
         break;
 
@@ -170,34 +170,34 @@ u32 CoreRegion_0012803C(void *unused, PanelRequest *request, PanelState *state)
     {
         u8 job;
 
-        func_0800543C(state->graphics, data_083C11BC);
+        DecompressLz(state->graphics, data_083C11BC);
         DrawTextLine(state->text, state->text_buffer,
                      func_080CEB34(state->selection), 0, 1);
         job = func_080CEBF8(state->selection);
         func_080CB9B0(state->icon, job);
         state->palette = func_080CB9CC(job);
-        g_control_flags_03000940.bldcnt_lo = 0x4C;
-        g_control_flags_03000940.bldcnt_hi = 0x33;
-        g_control_flags_03000940.bldalpha_lo = 0;
-        g_control_flags_03000940.bldalpha_hi = 16;
-        g_control_flags_03000940.bldy_lo = 0;
-        g_control_flags_03000940.display =
-            (g_control_flags_03000940.display & ~0x400) | 0x800;
+        gDisplayRegisters.bldcnt_lo = 0x4C;
+        gDisplayRegisters.bldcnt_hi = 0x33;
+        gDisplayRegisters.bldalpha_lo = 0;
+        gDisplayRegisters.bldalpha_hi = 16;
+        gDisplayRegisters.bldy_lo = 0;
+        gDisplayRegisters.display =
+            (gDisplayRegisters.display & ~0x400) | 0x800;
         request->phase = 0x102;
         break;
     }
 
     case 0x102:
-        func_08000ADC(&state->transfers[0], state->graphics,
-                     data_03000990.tiles + 0x1C00, 0x2A0);
+        QueueDmaCopy32(&state->transfers[0], state->graphics,
+                     gBackground3.tiles + 0x1C00, 0x2A0);
         request->phase = 0x103;
         break;
 
     case 0x103:
-        func_08000ADC(&state->transfers[1], state->text_buffer,
-                     data_030008B0.tiles + 0x2680, 0xB0);
-        func_08000ADC(&state->transfers[2], state->icon,
-                     data_030008B0.tiles + 0x2940, 0x20);
+        QueueDmaCopy32(&state->transfers[1], state->text_buffer,
+                     gBackground2.tiles + 0x2680, 0xB0);
+        QueueDmaCopy32(&state->transfers[2], state->icon,
+                     gBackground2.tiles + 0x2940, 0x20);
         request->phase = 0x104;
         break;
 
@@ -213,13 +213,13 @@ u32 CoreRegion_0012803C(void *unused, PanelRequest *request, PanelState *state)
         row = state->tilemap[1];
         row[0] = (state->palette << 12) + 0x14C;
         row[1] = (state->palette << 12) + 0x14D;
-        func_08000BAC(&state->transfers[3],
+        QueueDmaCopyRows16(&state->transfers[3],
                      (state->mode ? data_083C16F4 : data_083C15B4),
-                     data_03000990.map + 0x18A, 20, 8, 40, 64);
-        func_08000BAC(&state->transfers[4], state->tilemap,
-                     data_030008B0.map + 0x290, 14, 2, 28, 64);
+                     gBackground3.map + 0x18A, 20, 8, 40, 64);
+        QueueDmaCopyRows16(&state->transfers[4], state->tilemap,
+                     gBackground2.map + 0x290, 14, 2, 28, 64);
         state->effect = func_0800D61C(0, 16);
-        g_callbacks_0836D4B8[0](&state->first, 8);
+        gClearBytes[0](&state->first, 8);
         state->timer = 0x80;
         request->phase = 0x105;
         break;
@@ -256,10 +256,10 @@ u32 CoreRegion_0012803C(void *unused, PanelRequest *request, PanelState *state)
         {
             first->x = 0;
             first->width = 0;
-            g_control_flags_03000940.bldcnt_lo = 0x44;
-            g_control_flags_03000940.bldcnt_hi = 0x3B;
+            gDisplayRegisters.bldcnt_lo = 0x44;
+            gDisplayRegisters.bldcnt_hi = 0x3B;
             func_0800DAB8(state->effect, 48, 64, first->x, 16 - first->x);
-            g_control_flags_03000940.display |= 0x400;
+            gDisplayRegisters.display |= 0x400;
             request->phase = 0x106;
         }
         break;
@@ -279,7 +279,7 @@ u32 CoreRegion_0012803C(void *unused, PanelRequest *request, PanelState *state)
     case 0x107:
         if (state->timer)
             state->timer--;
-        if (state->timer <= 95 && (data_03000000.pressed & 1))
+        if (state->timer <= 95 && (gKeys.pressed & 1))
             state->timer = 0;
         if (state->timer == 0)
             request->phase = 0x108;
@@ -296,9 +296,9 @@ u32 CoreRegion_0012803C(void *unused, PanelRequest *request, PanelState *state)
         }
         else
         {
-            g_control_flags_03000940.display &= ~0x400;
-            g_control_flags_03000940.bldcnt_lo = 0x4C;
-            g_control_flags_03000940.bldcnt_hi = 0x33;
+            gDisplayRegisters.display &= ~0x400;
+            gDisplayRegisters.bldcnt_lo = 0x4C;
+            gDisplayRegisters.bldcnt_hi = 0x33;
             first->x = 32;
             first->width = 20;
             state->second.x = 112;
@@ -343,10 +343,10 @@ u32 CoreRegion_0012803C(void *unused, PanelRequest *request, PanelState *state)
         state->graphics = 0;
         func_08121B78(state->text_buffer);
         state->text_buffer = 0;
-        func_08000B20(&state->transfers[0], 0,
-                     data_03000990.map + 0x18A, 0x100);
-        func_08000B20(&state->transfers[1], 0,
-                     data_030008B0.map + 0x290, 0x40);
+        QueueDmaFill16(&state->transfers[0], 0,
+                     gBackground3.map + 0x18A, 0x100);
+        QueueDmaFill16(&state->transfers[1], 0,
+                     gBackground2.map + 0x290, 0x40);
         state->timer = 0;
         request->phase = 0x10B;
         break;
@@ -354,20 +354,20 @@ u32 CoreRegion_0012803C(void *unused, PanelRequest *request, PanelState *state)
     case 0x10B:
         if (++state->timer == 1)
         {
-            func_08000B68(&state->transfers[2], 0,
-                         data_03000990.tiles + 0x1C00, 0x2A0);
-            func_08000B68(&state->transfers[3], 0,
-                         data_030008B0.tiles + 0x2680, 0xD0);
+            QueueDmaFill32(&state->transfers[2], 0,
+                         gBackground3.tiles + 0x1C00, 0x2A0);
+            QueueDmaFill32(&state->transfers[3], 0,
+                         gBackground2.tiles + 0x2680, 0xD0);
             func_0800C6C0(state->effect);
         }
         else if (state->timer > 7)
         {
             func_0800C668(state->effect);
-            g_control_flags_03000940.bldcnt_lo = 0;
-            g_control_flags_03000940.bldcnt_hi = 0;
-            g_control_flags_03000940.bldalpha_lo = 0;
-            g_control_flags_03000940.bldalpha_hi = 0;
-            g_control_flags_03000940.display |= 0x400;
+            gDisplayRegisters.bldcnt_lo = 0;
+            gDisplayRegisters.bldcnt_hi = 0;
+            gDisplayRegisters.bldalpha_lo = 0;
+            gDisplayRegisters.bldalpha_hi = 0;
+            gDisplayRegisters.display |= 0x400;
             state->timer = 0;
             request->phase = 0x10C;
         }

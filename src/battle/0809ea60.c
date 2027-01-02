@@ -20,8 +20,8 @@ struct BattleEffectSequenceInitView {
 typedef char SeedOffset[(u32)&((struct BattleEffectSequenceInitView*)0)->saved_random_seed==100?1:-1];
 typedef char ProgressOffset[(u32)&((struct BattleEffectSequenceInitView*)0)->progress==204?1:-1];
 typedef char HistoryOffset[(u32)&((struct BattleEffectSequenceInitView*)0)->progress.return_states==208?1:-1];
-extern void (*const ClearEffectSequence)(void *,int);
-extern volatile u32 *GetRandomSeedAddress(void);
+extern void (*const gClearBytes)(void *,int);
+extern volatile u32 *GetRandomSeed(void);
 extern u32 ReadSaveByte(u16);
 
 
@@ -55,8 +55,8 @@ static inline void PushBattleEffectReturnState(struct BattleEffectSequenceInitVi
 void InitializeBattleEffectSequence(struct BattleEffectSequenceInitView *sequence,const struct BattleEffectSubjectView *subject);
 void InitializeBattleEffectSequence(struct BattleEffectSequenceInitView *sequence,const struct BattleEffectSubjectView *subject)
 {
-    ClearEffectSequence(sequence,276);
-    sequence->saved_random_seed=*GetRandomSeedAddress();
+    gClearBytes(sequence,276);
+    sequence->saved_random_seed=*GetRandomSeed();
     sequence->subject=subject;
     sequence->progress.current=BATTLE_EFFECT_FINISH;
     PushBattleEffectReturnState(sequence);

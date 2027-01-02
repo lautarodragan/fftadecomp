@@ -40,12 +40,12 @@ typedef struct {
 } State080817F8;
 
 extern State080817F8 *data_03002818;
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void SetListCursorFlags(Control080817F8 *control, u8 flags);
 
 static inline void fill16(u16 value, void *destination, u32 size)
 {
-    func_0814186C(&value, destination, ((size / 2) & 0x1FFFFF) | 0x01000000);
+    CpuSet(&value, destination, ((size / 2) & 0x1FFFFF) | 0x01000000);
 }
 
 static inline void clear_window(Window080817F8 *window)

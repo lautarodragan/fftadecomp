@@ -4,7 +4,7 @@ typedef signed int s32;
 extern u32 NativeUnsignedQuotient(u32,u32) asm("RetailCall_08142ab0");
 extern u32 NativeUnsignedRemainder(u32,u32) asm("RetailCall_08142b28");
 extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
-extern void BiosCpuSetHalfwordView(const void *,void *,u32) asm("RetailCall_0814186c");
+extern void CpuSet(const void *,void *,u32);
 /* Each displayed cell advances 64 bytes. Preserve all original register
  * constraints and signed leading-cell arithmetic, including narrow widths. */
 enum {
@@ -41,7 +41,7 @@ void RenderFixedWidthDecimalCells(void *context,u8 *output,u32 number,
                              tokens+ENCODED_GLYPH_BYTES*(DECIMAL_LAST_PAIR_INDEX-index),style,1);
     if (index<width-1) {
         zero=0;
-        BiosCpuSetHalfwordView(&zero,output,
+        CpuSet(&zero,output,
              (((width-index-1)<<DECIMAL_CELL_HALFWORD_SHIFT)&BIOS_CPU_SET_COUNT_MASK)|BIOS_CPU_SET_SOURCE_FIXED);
     }
 }

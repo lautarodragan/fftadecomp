@@ -3,7 +3,7 @@ struct BattleRecordEntry { u8 unknown_000[28]; u8 marker; u8 unknown_01d[679]; }
 
 static inline void ResetEntry(struct BattleRecordEntry *entry)
 {
- ClearBytesCell(entry,sizeof(struct BattleRecordEntry));
+ gClearBytes(entry,sizeof(struct BattleRecordEntry));
  entry->marker=255;
 }
 
@@ -16,7 +16,7 @@ BattleRecord *BattleCallbackProducer_000A8194(void *actor,u16 first,u16 second,u
  int i;
 
  record=AllocateRecord(0x3498);
- ClearBytesCell(record,0x3498);
+ gClearBytes(record,0x3498);
  for (i=0;i<14;i++) ResetEntry(&((struct BattleRecordEntry *)record->bytes)[i]);
  ProcessRecords(record,actor,(s8)cell_x,(s8)cell_y,first,second,(u8)mode,option);
  if (record->bytes[0x26bd]==0) {

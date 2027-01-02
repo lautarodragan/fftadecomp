@@ -2,8 +2,6 @@
 .thumb
 .global BeginPrelude
 .thumb_set BeginPrelude, 0x080d7a71
-.global CreateChild
-.thumb_set CreateChild, 0x08005b6d
 .global EndScene
 .thumb_set EndScene, 0x080d4021
 .global InterpDone
@@ -12,10 +10,6 @@
 .thumb_set InterpInit, 0x080e0609
 .global InterpStep
 .thumb_set InterpStep, 0x080e064d
-.global PlaneDisable
-.thumb_set PlaneDisable, 0x080035d1
-.global PlaneMask
-.thumb_set PlaneMask, 0x080035a9
 .global PollBg
 .thumb_set PollBg, 0x080d3f09
 .global PollPrelude
@@ -40,7 +34,5 @@
 .thumb_set StartSeq, 0x080d4705
 .global StopRaster
 .thumb_set StopRaster, 0x080d4d15
-.global shadow
-.set shadow, 0x03000940
 .global timeline
 .set timeline, 0x083a7504

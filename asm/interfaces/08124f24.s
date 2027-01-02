@@ -8,5 +8,3 @@
 .thumb_set SetGameFlag, 0x080c9575
 .global gEwramBase
 .set gEwramBase, 0x02000000
-.global gSceneRuntimeBase
-.set gSceneRuntimeBase, 0x0200f390

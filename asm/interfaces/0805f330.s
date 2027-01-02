@@ -8,5 +8,3 @@
 .thumb_set ConfigureMissionRuntime, 0x08029e49
 .global gMissionSelection
 .set gMissionSelection, 0x0200f448
-.global gRuntimeInterface
-.set gRuntimeInterface, 0x030008b0

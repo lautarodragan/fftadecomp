@@ -16,8 +16,6 @@
 .set RetailCall_080e2bdc, 0x80e2bdc
 .global RetailCall_0814168c
 .set RetailCall_0814168c, 0x814168c
-.global data_0836D4B8
-.set data_0836D4B8, 0x836d4b8
 .global func_080AB674
 .thumb_set func_080AB674, 0x80ab675
 .global func_080ABBD8

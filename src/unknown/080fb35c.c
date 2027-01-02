@@ -48,7 +48,7 @@ extern void *func_080D3E9C(const void *, void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080D3F08(void *);
 extern void *func_080D4774(void *);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 
 extern const u8 data_0839CC7C[];
 extern const void *const data_0839CC74[];
@@ -109,7 +109,7 @@ u32 func_080FB35C(void *task, Descriptor080FB35C *descriptor,
         payload->effect = func_080D4774(payload->effect);
         if (payload->effect != 0)
             break;
-        *(u16 *)ADDRESS_03000940 &= ~func_080035A8(2);
+        *(u16 *)ADDRESS_03000940 &= ~GetBackgroundDisplayBit(2);
         descriptor->phase = 2;
         break;
     }

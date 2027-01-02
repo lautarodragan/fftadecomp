@@ -53,8 +53,8 @@ extern u32 func_080DE4B0(u32 owner, u8 *finished, u8 type, s8 x,
                          s8 y, u8 direction, u32 flags, void *context);
 extern u32 func_080DBA5C(u32 handle);
 extern void func_080DBA50(u32 handle);
-extern void func_08141570(u8 mode, u16 sound);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOn(u8 mode, u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 
 static inline void play_completion_sound(u16 sound, u32 flags)
 {
@@ -66,9 +66,9 @@ static inline void play_completion_sound(u16 sound, u32 flags)
         else if (flags & 4)
             mode = 2;
         if (mode)
-            func_08141570(mode, sound);
+            PlaySoundOn(mode, sound);
         else
-            func_08141520(sound);
+            PlaySoundOnOwnPlayer(sound);
     }
 }
 

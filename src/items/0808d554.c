@@ -8,7 +8,7 @@ typedef char CategoryOffset[(u32)&((struct InventoryContext*)0)->category==0xc1d
 typedef char CountOffset[(u32)&((struct InventoryContext*)0)->category_counts==0xc5c?1:-1];
 extern struct InventoryContext *gInventoryContext;
 /* The existing ASM sound helper consumes low16 of the caller's full register. */
-extern void PlayInventoryNavigationSound(u32);
+extern void PlaySound(u32);
 
 
 
@@ -23,6 +23,6 @@ u32 SelectNextAvailableInventoryCategory(void)
             gInventoryContext->category = 0;
     } while (!gInventoryContext->category_counts[gInventoryContext->category]);
     if (previous_category != gInventoryContext->category)
-        PlayInventoryNavigationSound(101);
+        PlaySound(101);
     return gInventoryContext->category;
 }

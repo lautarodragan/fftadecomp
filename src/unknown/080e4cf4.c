@@ -12,14 +12,14 @@ extern TaskNode *PollDefinitionEffectTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern u32 PollDefinitionTaskArray(TaskNode **,u16);
 extern void *GetDefinitionTargetRecord(void *,u8);
-extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode *CreateTask(const void *,u16,const void *,TaskNode *);
 extern const u8 gOpeningSequence[],gChildEntry[],gAuxiliarySequence[],gModelResource[];
 extern TaskNode *CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
 extern void ConfigureDefinitionAuxiliary(TaskNode *,u8,u8);
 extern TaskNode *PollDefinitionAuxiliary(TaskNode *);
 extern void PlaceDefinitionResource(const void *,u32,u32,s32,s32,u32);
-extern u32 ReadDisplayLowMaskWord(u8);
-extern u32 ReadDisplayHighMaskWord(u8);
+extern u32 GetFirstBlendTargetBit(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 
 static inline u32 IsActive(const void *task)
 {
@@ -56,9 +56,9 @@ s32 OriginalActionCallback_000E4CF4(TaskNode *parent,struct SequenceEvent *event
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
   ConfigureDefinitionAuxiliary(work->auxiliary,12,255);
   PlaceDefinitionResource(gModelResource,1,3,0,0,0);
-  g_control_flags_03000940.winout_lo=63&~ReadDisplayLowMaskWord(3);
-  g_control_flags_03000940.winout_hi=63;
-  g_control_flags_03000940.display|=0x8000;
+  gDisplayRegisters.winout_lo=63&~GetFirstBlendTargetBit(3);
+  gDisplayRegisters.winout_hi=63;
+  gDisplayRegisters.display|=0x8000;
   ++event->phase;
   break;
  case 257: {
@@ -72,7 +72,7 @@ s32 OriginalActionCallback_000E4CF4(TaskNode *parent,struct SequenceEvent *event
   child.ordinal=work->ordinal;
   child.flags=work->child_variant;
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
-  work->children[slot]=CreateDefinitionTask(gChildEntry,44,&child,parent);
+  work->children[slot]=CreateTask(gChildEntry,44,&child,parent);
   work->delay=64;
   work->ordinal++;
   if(work->ordinal==work->count) ++event->phase;
@@ -83,11 +83,11 @@ s32 OriginalActionCallback_000E4CF4(TaskNode *parent,struct SequenceEvent *event
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);
   if(work->auxiliary!=0) break;
   if((u8)PollDefinitionTaskArray(work->children,2)==0) break;
-  mask=ReadDisplayHighMaskWord(3);
-  display=g_control_flags_03000940.display;
+  mask=GetBackgroundDisplayBit(3);
+  display=gDisplayRegisters.display;
   display&=~mask;
   display&=0x7fff;
-  g_control_flags_03000940.display=display;
+  gDisplayRegisters.display=display;
   event->phase=2;
   break;
  }

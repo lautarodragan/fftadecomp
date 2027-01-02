@@ -2,7 +2,7 @@
 #include "ffta/unsigned_types.h"
 struct PolicyState { u8 unknown; u8 flags; u8 active; u8 pending; u16 width; u16 height; u8 rest[64]; u16 initialized; };
 extern struct PolicyState gPolicyState;
-extern const u32 gClearMemory;
+extern const u32 gClearBytes;
 extern u8 ReadSaveByte(u16 index);
 extern void CallR2Trampoline(void *destination, u32 size, u32 routine);
 
@@ -21,7 +21,7 @@ void RequestSaveGatedPolicyMode(u16 value)
             state->pending = mode;
         }
     } else {
-        CallR2Trampoline(state, 144, gClearMemory);
+        CallR2Trampoline(state, 144, gClearBytes);
         state->active = mode;
         state->width = 216;
         state->height = 152;

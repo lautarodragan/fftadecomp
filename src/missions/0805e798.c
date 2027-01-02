@@ -17,7 +17,7 @@ void CancelMissionSelectionAndRefreshOperations(void)
     operations = context->operations;
     gMissionOperation->operation_count = EnumerateMissionOperations(
         operations, 16, (u8)ResolveCurrentSceneSelector(gMissionSave.selector));
-    ConfigureMissionRuntime(gMissionRuntime, 0, 0, 20, 17, 1);
+    ConfigureMissionRuntime(gBackground2, 0, 0, 20, 17, 1);
     SetMissionDisplayOptions(0, 0, 0, 0);
     OpenMissionChooser(3);
     SetMissionChooserEntries(gMissionOperation->operations,

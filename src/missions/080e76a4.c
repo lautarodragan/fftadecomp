@@ -85,26 +85,26 @@ extern const u8 data_08397880[];
 typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 
 extern u32 func_080E75B8(void *task, void *descriptor, void *payload);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                            void *descriptor, void *parent);
 extern void *func_080E03F8(void *, const void *, int, int, int, void *);
 extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);
 extern void func_080D45D0(const void *, u8, u8, u8, u8);
 extern u8 func_080D8858(void *, int);
-extern void func_080075CC(LineState *, s32, s32, s32, s32);
-extern void func_080076A0(LineState *);
+extern void InitializeLine(LineState *, s32, s32, s32, s32);
+extern void StepLine(LineState *);
 extern void func_080D73AC(const void *, u8, u8, s16, s16, u8);
 extern void func_080D6E30(const void *, u8, s16, s16, s16, s16, u16);
 extern void *func_080D4704(const void *, void *);
 extern void *func_080D3E9C(const void *, void *);
-extern void func_08003620(u8);
+extern void SetDisplayMode(u8);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern u8 func_080D48DC(void **, u16);
 extern void func_080D47C8(void *, u16);
 extern void *func_080D3F08(void *);
 extern void func_080D4938(void **, u16);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void func_080D3F84(void *, u8, u8);
 extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *);
@@ -151,7 +151,7 @@ int func_080E76A4(void *context, Descriptor *desc, State *state)
         }
         state->x = 0x78;
         state->y = 0x50;
-        func_080075CC(&state->rotation, 0, 0, 0x8000, 0x96);
+        InitializeLine(&state->rotation, 0, 0, 0x8000, 0x96);
         func_080D73AC(data_088F4F98, 0, 2, state->x, state->y, 0);
         func_080D6E30(data_088F4F98, 2, state->x, state->y,
                       data_083978E0[state->counter], data_083978E0[state->counter],
@@ -165,7 +165,7 @@ int func_080E76A4(void *context, Descriptor *desc, State *state)
         state->step = 1;
         state->timer = 0x1B;
         state->animation = func_080D3E9C(data_0894D8DC, context);
-        func_08003620(1);
+        SetDisplayMode(1);
         state->controller = func_080DFD8C(data_08397A20, 2, 4, 0, context);
         if (state->mode == 0)
             state->overlay_68 = func_080D4704(data_0894AFA0, context);
@@ -207,7 +207,7 @@ int func_080E76A4(void *context, Descriptor *desc, State *state)
         }
         if (state->counter <= 0x94) {
             state->counter++;
-            func_080076A0(&state->rotation);
+            StepLine(&state->rotation);
             func_080D6E30(data_088F4F98, 2, state->x, state->y,
                           data_083978E0[state->counter], data_083978E0[state->counter],
                           state->rotation.x);
@@ -218,9 +218,9 @@ int func_080E76A4(void *context, Descriptor *desc, State *state)
         func_080D4938(state->overlays, 5);
         state->x = 0x78;
         state->y = 0x60;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         func_080D7220(data_088F53DC, 1, 3, state->x, state->y, 0);
-        func_08003620(0);
+        SetDisplayMode(0);
         if (state->mode == 0)
             state->overlays[0] = func_080D4704(data_089493BC, context);
         else
@@ -244,7 +244,7 @@ int func_080E76A4(void *context, Descriptor *desc, State *state)
         state->particle = func_080D6134(state->particle);
         if (state->particle)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(3);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
         state->timer = 1;
         state->counter = 0;
         state->count = func_080D8858(state->object, 0);
@@ -261,7 +261,7 @@ int func_080E76A4(void *context, Descriptor *desc, State *state)
         slot = state->children[0] != 0;
         child.index = state->counter;
         child.object = func_080DD4A4(state->object, state->counter);
-        state->children[slot] = func_08005B6C(func_080E75B8, 0x20, &child, context);
+        state->children[slot] = CreateTask(func_080E75B8, 0x20, &child, context);
         state->timer = 0x28;
         state->counter++;
         if (state->counter == state->count)

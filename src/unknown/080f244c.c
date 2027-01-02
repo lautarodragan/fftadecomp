@@ -32,8 +32,8 @@ typedef struct {
     void *result;
 } Payload080F244C;
 
-extern u16 g_control_flags_03000940;
-extern u32 func_080035A8(u8 index);
+extern u16 gDisplayRegisters;
+extern u32 GetBackgroundDisplayBit(u8 index);
 extern void func_080D49FC(u8 bank, u8 channel, u16 flags, s16 x, s16 y);
 extern void *func_080D4B64(u8 bank, const void *resource, u16 size, u8 mode);
 extern void *func_080D3E9C(const void *resource, void *parent);
@@ -61,12 +61,12 @@ u32 func_080F244C(void *task, Descriptor080F244C *descriptor,
         func_080D49FC(0, 2, 0, (s16)payload->x, (s16)payload->y);
         payload->handle = func_080D4B64(0, (const void *)0x088F0D08, 0x29B, 6);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             u8 reset;
             flags |= mask;
             reset = 0;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
             payload->timeline = func_080D3E9C((const void *)0x0894DAF8, task);
             payload->first_child = func_080D4704((const void *)0x0894B3E8, task);
             payload->second_child = func_080D98D4(2, 0, 0, 0,
@@ -85,8 +85,8 @@ u32 func_080F244C(void *task, Descriptor080F244C *descriptor,
         if (payload->handle)
             break;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         payload->second_child = func_080D9B64(payload->second_child);
         if (payload->second_child)

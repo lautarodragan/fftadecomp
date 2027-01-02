@@ -60,7 +60,7 @@ extern void func_0809836C(void *object, u16 command, s8 value, u16 duration);
 extern void *func_080DD350(void *object);
 extern void func_080DE12C(void *object, u16 command, s8 value);
 extern u32 func_080DDA94(void *task, EventCommand *command, EventState *state);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                            void *descriptor, void *parent);
 
 /* This dispatch also occurs in func_080DDF68, whose caller consumes duration. */
@@ -102,7 +102,7 @@ static inline void *start_event(void *object, u8 *result, u8 mode, s8 event,
     definition.delay = delay;
     definition.initial_delay = initial_delay;
     request.command.definition = &definition;
-    return func_08005B6C((TaskCallback)func_080DDA94, 0x10, &request, parent);
+    return CreateTask((TaskCallback)func_080DDA94, 0x10, &request, parent);
 }
 
 void *func_080DE524(void *group, void **out, u16 command, u8 *result, u8 mode,

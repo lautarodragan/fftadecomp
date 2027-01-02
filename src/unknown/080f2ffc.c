@@ -51,7 +51,7 @@ typedef struct {
 } EffectState;
 
 typedef void (*BufferCopier)(void *, const void *, u32);
-extern BufferCopier data_0836D4BC;
+extern BufferCopier gCopyBytes;
 extern const u8 data_0839AA30[];
 extern const void *data_0839AA48[];
 extern const u8 data_0839AA68[];
@@ -195,7 +195,7 @@ u32 func_080F2FFC(void *context, EffectCommand *command, EffectState *state)
             SetSpriteOrder(state->particles[2], 1);
             state->timeline = func_080D4704(data_0839AA70[state->kind],
                                             context);
-            data_0836D4BC(&state->config, &data_0839AA90,
+            gCopyBytes(&state->config, &data_0839AA90,
                            sizeof(state->config));
             state->config.animation = data_0839AAA4[state->kind];
             state->config.mode = data_0839AAB4[state->kind];

@@ -35,7 +35,7 @@ extern const float g_table_08149B88[];
 extern void func_080E0608(Interpolator080DFCAC *state, s16 start, s16 end, s16 duration);
 extern void func_080E064C(Interpolator080DFCAC *state);
 extern u8 func_080E0690(Interpolator080DFCAC *state);
-extern void func_08141780(float value);
+extern void SetMusicVolume(float value);
 
 /* 0x080DFCAC - 188 bytes, including literal pools.
  */
@@ -67,7 +67,7 @@ u32 func_080DFCAC(void *task, FadeDescriptor080DFCAC *event,
                 state->value = 0.5f;
             event->phase = 2;
         }
-        func_08141780(state->value);
+        SetMusicVolume(state->value);
         break;
     }
     return 0;

@@ -28,8 +28,8 @@ typedef struct {
 } State080BCB2C;
 
 extern Node080BCB2C *func_080BCA74(State080BCB2C *state);
-extern u32 func_08002804(void);
-extern s32 func_08142950(s32 numerator, s32 denominator);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32 numerator, s32 denominator);
 
 static inline Node080BCB2C *findInactive(Node080BCB2C *node)
 {
@@ -104,10 +104,10 @@ void func_080BCB2C(State080BCB2C *state, u8 enabled)
                 Node080BCB2C **slot = &state->unknown_1C0;
                 *slot = insertNode(head, node);
             }
-            node->unknown_00 = (s16)func_08142950((s16)func_08002804(), 0x10F) << 8;
+            node->unknown_00 = (s16)__modsi3((s16)NextRandom(), 0x10F) << 8;
             node->unknown_04 = 0;
-            node->unknown_08 = -((s16)func_08142950((s16)func_08002804(), 0x41) + 128);
-            node->unknown_0C = (s16)func_08142950((s16)func_08002804(), 0x81) + 384;
+            node->unknown_08 = -((s16)__modsi3((s16)NextRandom(), 0x41) + 128);
+            node->unknown_0C = (s16)__modsi3((s16)NextRandom(), 0x81) + 384;
             node->unknown_11 = 1;
         }
     }

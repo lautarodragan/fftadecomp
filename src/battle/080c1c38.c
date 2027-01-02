@@ -3,7 +3,7 @@ typedef int s32;
 typedef void (*ClearBytes)(void *, u32);
 extern u32 GetAbilityProperty(u16 ability, u8 selector) __asm__("AbilityProperty");
 struct EffectRow { u8 unknown_00; u8 selector; u8 unknown_02[2]; };
-extern ClearBytes const gClearMemory;
+extern ClearBytes const gClearBytes;
 extern const struct EffectRow data_08553E70[];
 typedef char EffectRowSize[(sizeof(struct EffectRow)==4)?1:-1];
 
@@ -85,7 +85,7 @@ u8 RankAiAbilityCategories(const u16 *abilities, u16 count, u8 *order)
     s32 category;
     u8 temporary;
 
-    gClearMemory(histogram, 8);
+    gClearBytes(histogram, 8);
     for (index = 0; index < count; index++) {
         ability = abilities[index];
         category = ClassifyAbility(ability);

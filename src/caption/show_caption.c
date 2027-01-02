@@ -32,7 +32,7 @@ typedef struct {
 } TextArguments;
 
 typedef void (*BufferCopier)(void *, const void *, u32);
-extern BufferCopier data_0836D4BC[];
+extern BufferCopier gCopyBytes[];
 extern PanelContext *gCaption;
 extern TextArguments gTextContext;
 extern u16 MeasureTextWidth(const u8 *text);
@@ -51,7 +51,7 @@ void ShowCaption(u8 x, u8 y, u16 text, u8 width,
     gCaption->flags = 0;
     if (text == 0xFFFF) {
         gCaption->height = 1;
-        data_0836D4BC[0](gCaption->text, gCaption->source, 0x80);
+        gCopyBytes[0](gCaption->text, gCaption->source, 0x80);
         if (width == 0)
             width = MeasureTextWidth(gCaption->text) >> 3;
     } else {

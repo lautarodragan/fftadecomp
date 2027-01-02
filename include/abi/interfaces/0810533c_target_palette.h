@@ -30,7 +30,7 @@ typedef struct TargetPaletteWork {
 typedef char Event28[sizeof(PaletteSequenceEvent)==28?1:-1];
 typedef char Work68[sizeof(TargetPaletteWork)==68?1:-1];
 typedef char ChildArrayAt40[(u32)&((TargetPaletteWork *)0)->palettes==40?1:-1];
-extern void CopyBytes(void *,const void *,u32);
+extern void memcpy(void *,const void *,u32);
 extern TaskNode *CreateInitialSequence(void *,const void *,u32,u32,u32,TaskNode *);
 extern void CopyCountedPaletteGroupsToShadow(const u8 *,u32,u32,u32,u32);
 extern void AdvanceCurrentSequenceState(void);
@@ -45,7 +45,7 @@ extern void *ProjectActorWithDefaultTransition(void *,u16 *,u16 *,u16 *);
 /* Site ABI retains full SIGN16 coordinates, including stack argument five. */
 extern void ConfigureDefinitionCoordinates(u32,u32,u32,s32,s32);
 extern void *CreateDefinitionResource(u32,const void *,u32,u32);
-extern u32 ReadDisplayHighBitMask(u32);
+extern u32 GetBackgroundDisplayBit(u32);
 extern TaskNode *CreateAuthoredSequence(const void *,TaskNode *);
 extern TaskNode *CreateDefinitionPaletteTask(const void *,TaskNode *);
 extern TaskNode *CreateSecondarySequence(const void *,u32,u32,u32,TaskNode *);
@@ -70,5 +70,5 @@ extern const u8 SecondaryStartData[];
 extern const void *const PositionedSequences[];
 extern const u8 SecondaryImpactData[];
 extern const u8 TargetSequences[];
-extern u16 DisplayShadowControl;
+extern u16 gDisplayRegisters;
 #endif

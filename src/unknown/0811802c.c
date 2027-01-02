@@ -62,12 +62,12 @@ extern void *func_080E03F8(void *, const void *, u8, u8, void *, void *);
 extern u8 func_080DD494(void *);
 extern void *func_080DD4B4(void *, u8);
 extern void func_080DE268(void *);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *);
-extern void *func_08005B6C(TaskCallback, u16, void *, void *);
+extern void *CreateTask(TaskCallback, u16, void *, void *);
 extern void *func_080D6134(void *);
 extern void *func_080E051C(void *);
 extern void *func_080DD4A4(void *, u8);
@@ -108,9 +108,9 @@ u32 OriginalActionCallback_0011802C(void *task, Descriptor *descriptor, Payload 
         fill_a = &pos[2];
         fill_b = &pos[3];
         *fill_a = 0x56E;
-        func_0814186C(fill_a, data_03003920, 0x01000010);
+        CpuSet(fill_a, data_03003920, 0x01000010);
         *fill_b = 0;
-        func_0814186C(fill_b, data_03003920 + 0x10, 0x01000010);
+        CpuSet(fill_b, data_03003920 + 0x10, 0x01000010);
         break;
     case 1:
         func_080D38B4();
@@ -129,7 +129,7 @@ u32 OriginalActionCallback_0011802C(void *task, Descriptor *descriptor, Payload 
     case 0x101:
         payload->timer--;
         if (payload->timer == 0) {
-            payload->task_0c = func_08005B6C(func_081179B4, 0x30, &sched_a, task);
+            payload->task_0c = CreateTask(func_081179B4, 0x30, &sched_a, task);
             payload->task_2c = func_080D6098(payload->x, payload->y, 0, 1, 1, (u8 *)payload + 0x28, data_083A51D4, task);
             descriptor->phase++;
         }
@@ -148,7 +148,7 @@ u32 OriginalActionCallback_0011802C(void *task, Descriptor *descriptor, Payload 
         break;
     case 0x103:
         payload->effect = func_080DFD8C(data_083A6018, 2, 4, 0, task);
-        payload->task_10 = func_08005B6C(func_08117B9C, 0x174, &sched_b, task);
+        payload->task_10 = CreateTask(func_08117B9C, 0x174, &sched_b, task);
         descriptor->phase++;
         break;
     case 0x104:

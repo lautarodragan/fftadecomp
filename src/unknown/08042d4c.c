@@ -48,7 +48,7 @@ extern State08042D4C *g_state_03002810;
 extern Unit08042D4C data_030009E0[];
 extern u16 GetListIndex(void *, u32);
 extern u16 func_08037F40(void *, s8, u16);
-extern void func_08141868(const void *, void *, u32);
+extern void CpuFastSet(const void *, void *, u32);
 extern void func_08042B70(u16, u16, u8 *, TextList08042D4C *, void *, u8, u32);
 extern void func_08042C10(u16, void *, u16, u32);
 
@@ -65,7 +65,7 @@ void func_08042D4C(s32 slot, s16 row, void *map)
     u16 palette;
     u16 id;
 
-    func_08141868(&fill, tiles, (width << 4) | 0x01000000);
+    CpuFastSet(&fill, tiles, (width << 4) | 0x01000000);
     id = text->entries[selected].id;
     palette = (text->entries[selected].palette & 15) << 12;
     func_08042B70(id, selected, tiles, text, map,

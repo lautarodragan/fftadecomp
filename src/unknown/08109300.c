@@ -60,7 +60,7 @@ extern const u8 data_0894DCCC[];
 extern const u16 data_083A1314[];
 
 extern u32 func_08109214(void *task, void *descriptor, void *payload);
-extern void *func_08005B6C(u32 (*callback)(void *, void *, void *), u16 size,
+extern void *CreateTask(u32 (*callback)(void *, void *, void *), u16 size,
                            void *descriptor, void *parent);
 extern void *func_080E03F8(void *, const void *, u32, u32, u32, void *);
 extern u8 func_080DD494(void *);
@@ -82,14 +82,14 @@ extern u16 MoveCameraFromInFrames(s16, s16, s16, s16, u16);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
 extern void func_080E064C(InterpolationState *);
 extern void *func_080D9B08(void *);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern u8 func_080E0690(InterpolationState *);
 extern void *func_080DD4A4(void *, u8);
 extern void func_080DD4C4(void);
 extern void func_080DB838(void);
 extern u8 func_080D8B4C(void);
 extern u8 func_080E0570(void **, u32);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void *func_080D9B64(void *);
 
 u32 func_08109300(void *task, Descriptor08109300 *descriptor,
@@ -166,7 +166,7 @@ u32 func_08109300(void *task, Descriptor08109300 *descriptor,
 
         func_080E064C(&payload->transition);
         buffer = func_080D9B08(payload->screen);
-        func_0814186C(data_083A1314 + payload->transition.current, buffer, 0xa0);
+        CpuSet(data_083A1314 + payload->transition.current, buffer, 0xa0);
         if (func_080E0690(&payload->transition) == 0)
             break;
         payload->timer = 0x14;
@@ -192,7 +192,7 @@ u32 func_08109300(void *task, Descriptor08109300 *descriptor,
         slot = payload->index & 3;
         child.mode = payload->index;
         child.actor = payload->selected;
-        payload->children[slot] = func_08005B6C(func_08109214, 0x20, &child, task);
+        payload->children[slot] = CreateTask(func_08109214, 0x20, &child, task);
         payload->index++;
         if (payload->index == payload->count) {
             descriptor->phase++;
@@ -213,7 +213,7 @@ u32 func_08109300(void *task, Descriptor08109300 *descriptor,
 
         func_080E064C(&payload->transition);
         buffer = func_080D9B08(payload->screen);
-        func_0814186C(data_083A1314 + payload->transition.current, buffer, 0xa0);
+        CpuSet(data_083A1314 + payload->transition.current, buffer, 0xa0);
         if (func_080E0690(&payload->transition) == 0)
             break;
         descriptor->phase++;
@@ -223,7 +223,7 @@ u32 func_08109300(void *task, Descriptor08109300 *descriptor,
         payload->effect = func_080D3F08(payload->effect);
         if (payload->effect != 0)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         payload->screen = func_080D9B64(payload->screen);
         if (payload->screen != 0)
             break;

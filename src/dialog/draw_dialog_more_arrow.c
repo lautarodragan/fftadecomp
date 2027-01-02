@@ -24,7 +24,7 @@ extern State08012FD8 *gDialog;
 extern const u8 data_0836D60C[];
 extern const u8 data_0851BA6A[];
 
-void func_08001CF0(const void *source, s32 first, s32 second, u8 mode,
+void DrawFrontSprite(const void *source, s32 first, s32 second, u8 mode,
                   u8 first_flag, u8 second_flag, u8 third_flag, u8 fourth_flag,
                   u32 value, u8 count, u32 extra);
 
@@ -36,7 +36,7 @@ void DrawDialogMoreArrow(void)
 
         if (gDialog->flags_0C & 0x20)
             offset -= 4;
-        func_08001CF0(data_0851BA6A, gDialog->x,
+        DrawFrontSprite(data_0851BA6A, gDialog->x,
                      (s8)offset + gDialog->y, 0,
                      0, 0, 0, 0, gDialog->value, 0, 0);
         gDialog->phase &= 0x1F;

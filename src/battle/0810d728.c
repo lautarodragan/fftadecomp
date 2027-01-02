@@ -57,9 +57,9 @@ extern const u8 data_08149F2D[3];
 extern const u8 data_0850873C[];
 extern const u16 data_083A2920[3];
 
-extern void *func_081443FC(void *destination, const void *source, u32 bytes);
-extern u16 func_08141860(s16 horizontal, s16 vertical);
-extern u16 func_08141898(u32 value);
+extern void *memcpy(void *destination, const void *source, u32 bytes);
+extern u16 ArcTan2(s16 horizontal, s16 vertical);
+extern u16 Sqrt(u32 value);
 extern void *func_080D5DD4(const void *header, u16 index, s16 x, s16 y,
                            u16 height, u8 mode, u8 palette);
 extern void SetSpriteRepeatCount(void *object, s16 value);
@@ -110,7 +110,7 @@ u32 func_0810D728(void *task, ChildDescriptor *descriptor, ChildState *state)
     case 0x100:
         dx = state->end.x - state->start.x;
         dy = state->end.y - state->start.y;
-        state->direction = func_08141860(dx, dy) >> 12;
+        state->direction = ArcTan2(dx, dy) >> 12;
         state->object = func_080D5DD4(data_0850873C, 0, state->start.x,
                                       state->start.y, 0x3FD, 6, 0);
         SetSpriteRepeatCount(state->object, -1);
@@ -118,11 +118,11 @@ u32 func_0810D728(void *task, ChildDescriptor *descriptor, ChildState *state)
         descriptor->phase++;
         break;
     case 0x101:
-        func_081443FC(option, data_08149F24, 3);
-        func_081443FC(range, data_08149F27, 3);
-        func_081443FC(minimum, data_08149F2A, 3);
-        func_081443FC(maximum, data_08149F2D, 3);
-        distance = func_08141898(
+        memcpy(option, data_08149F24, 3);
+        memcpy(range, data_08149F27, 3);
+        memcpy(minimum, data_08149F2A, 3);
+        memcpy(maximum, data_08149F2D, 3);
+        distance = Sqrt(
             ((state->end.x - state->start.x) * (state->end.x - state->start.x)
              + (state->end.y - state->start.y) * (state->end.y - state->start.y))
             << 8) >> 4;

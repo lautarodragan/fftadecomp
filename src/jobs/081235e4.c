@@ -7,8 +7,8 @@ u32 FinishSceneAndApplyPendingRosterCleanup(void *unused,const u8 *command)
         ReleaseCurrentSceneState();
         RefreshSceneRestoreResources();
         buffer=gSceneRestoreBuffer;
-        DecodeSceneRestoreResource(buffer,gSceneRestoreResource);
-        CpuFastSetSceneRestore(buffer,gSceneRestoreVram,1088);
+        DecompressLz(buffer,gSceneRestoreResource);
+        CpuFastSet(buffer,gSceneRestoreVram,1088);
         if((u8)ReadSceneRestoreFlag(64)!=0) {
             UpdateCurrentContentFlag(0);
             RefreshSceneRestoreDisplay();

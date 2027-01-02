@@ -54,7 +54,7 @@ extern void *func_0808A268(s32 index, u32 mode, u16 *first_resource,
     u16 *first_buffer, u16 *second_buffer, u32 x, u32 y, u32 width,
     u32 height, s32 source_x, s32 source_y, u32 source_width,
     u32 source_height, u32 stride, u32 rows);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void DrawWindowBorder(u16 *destination, u8 width, u8 height, u16 flags,
     u8 stride, u16 tile, u8 palette);
 extern void FillWindow(u16 *destination, u8 width, u8 height, u16 flags,
@@ -79,9 +79,9 @@ void func_080454A8(void)
         data_03002740.tiles + 0x134, 0, 0,
         1, 1, 28, 11, 1, 1, 28, 11, 28, 11);
     second_zero = 0;
-    func_0814186C(&second_zero, data_030009E0[4].second_plane, 0x01000134);
+    CpuSet(&second_zero, data_030009E0[4].second_plane, 0x01000134);
     first_zero = 0;
-    func_0814186C(&first_zero, data_030009E0[4].first_plane, 0x01000134);
+    CpuSet(&first_zero, data_030009E0[4].first_plane, 0x01000134);
     DrawWindowBorder(data_030009E0[4].second_plane,
         data_030009E0[4].width, data_030009E0[4].height - 4,
         0xc0, data_030009E0[4].width, 5, 12);
@@ -96,7 +96,7 @@ void func_080454A8(void)
     func_08035678(0xc03e, func_0808B8E4(4, 1, 1, 1),
         LoadWindowLabelTiles(data_02003CB0, 0x3e, 23), 1);
     graphics_zero = 0;
-    func_0814186C(&graphics_zero, data_06009960, 0x01000d00);
+    CpuSet(&graphics_zero, data_06009960, 0x01000d00);
     DrawTextLine(g_state_03002810->text_context,
         data_06009960, data_085668B0.first, 0, 1);
     DrawTextLine(g_state_03002810->text_context,

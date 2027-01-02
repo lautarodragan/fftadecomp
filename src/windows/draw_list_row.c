@@ -11,8 +11,8 @@
  * Copies two tile rows of a scrolling region out to the destination; the
  * record is the one 0x0801799C recolours (and 0x08085558 / 0x08017B9C read).
  * The source row is (source_row_offset + row) * 2 wrapped by rows * 2 through
- * func_08142950 (signed remainder); the destination row is row * 2.  Each row
- * is a 16-bit CpuSet (func_0814186C) of `stride` halfwords.  An optional
+ * __modsi3 (signed remainder); the destination row is row * 2.  Each row
+ * is a 16-bit CpuSet (CpuSet) of `stride` halfwords.  An optional
  * callback at +0 picks a palette for the row (called through _call_via_r3),
  * and flags & 4 gives the last two entries palette 0xD.
  */
@@ -37,17 +37,15 @@ typedef struct {
     u8   destination_row_stride;
 } State080178A4;
 
-s32 CompilerSignedRemainder(s32 numerator, s32 denominator)
-    __asm__("func_08142950");
-void BiosCpuSet(const void *source, void *destination, u32 control)
-    __asm__("func_0814186C");
+s32 __modsi3(s32 numerator, s32 denominator);
+void CpuSet(const void *source, void *destination, u32 control);
 
 void DrawListRow(State080178A4 *state, s8 row);
 
 void DrawListRow(State080178A4 *state, s8 row)
 {
     u8 stride = state->stride;
-    u16 first = CompilerSignedRemainder((u16)((state->source_row_offset + row) << 1), state->rows << 1);
+    u16 first = __modsi3((u16)((state->source_row_offset + row) << 1), state->rows << 1);
     u16 *row_tiles = state->tiles + stride * first;
     u16 *copy = state->destination + (row << 1) * state->destination_row_stride;
     /* The ROM keeps the remainder twice: r0 scales the source row
@@ -57,7 +55,7 @@ void DrawListRow(State080178A4 *state, s8 row)
     u16 i;
 
     for (i = 0; i < 2; i++) {
-        BiosCpuSet(row_tiles, copy, ((stride * sizeof(u16)) >> 1) & 0x1FFFFF);
+        CpuSet(row_tiles, copy, ((stride * sizeof(u16)) >> 1) & 0x1FFFFF);
         if (state->row_palette) {
             u8 palette = state->row_palette(state->context, line++ >> 1);
             copy[0] = (row_tiles[0] & 0xFFF) | (palette << 12);

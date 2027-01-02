@@ -8,7 +8,7 @@
  */
 #include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 // Target: 0x08043DF4..0x08043ECC, 216 bytes including literals.
-extern void *func_081443FC(void *destination, const void *source, u32 bytes);
+extern void *memcpy(void *destination, const void *source, u32 bytes);
 extern u8 func_080C9540(u16 bit_index);
 extern const u16 data_081499AC[5];
 extern const u32 g_table_085567F0[];
@@ -43,7 +43,7 @@ int func_08043DF4(State *state, int kind)
     int count;
     int height;
     Item *items;
-    func_081443FC(ids, data_081499AC, sizeof(ids));
+    memcpy(ids, data_081499AC, sizeof(ids));
     items = state->storage;
     state->items = items;
     count = 0;

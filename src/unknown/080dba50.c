@@ -1,6 +1,6 @@
-extern void RemoveCurrentGroupTaskSubtree(void *node);
+extern void DestroyTask(void *node);
 
 void RemoveSceneTaskBranch(void *node)
 {
-    RemoveCurrentGroupTaskSubtree(node);
+    DestroyTask(node);
 }

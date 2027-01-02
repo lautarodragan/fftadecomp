@@ -1,9 +1,5 @@
 .syntax unified
 .thumb
-.global CadencedControlMask
-.thumb_set CadencedControlMask, 0x080035a9
-.global CadencedDisplayFlags
-.set CadencedDisplayFlags, 0x03000940
 .global CadencedTargetChild
 .thumb_set CadencedTargetChild, 0x080f8609
 .global CleanupCadencedInputs
@@ -26,8 +22,6 @@
 .thumb_set CreateCadencedSequence, 0x080d4705
 .global CreateCadencedStage
 .thumb_set CreateCadencedStage, 0x080dfd8d
-.global CreateCadencedTask
-.thumb_set CreateCadencedTask, 0x08005b6d
 .global GetCadencedActorMode
 .thumb_set GetCadencedActorMode, 0x080dbc89
 .global GetCadencedTarget

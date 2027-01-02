@@ -8,13 +8,13 @@ extern struct PairBank PairBank;
 struct Definition { u8 primary; u8 recommended; u8 unknown[14]; };
 extern const struct Definition gLaws[];
 extern const u8 *FallbackText;
-extern u32 TransferBank[];
-extern void (*ClearBytesCell)(void *, u32);
+extern u32 gBackground2[];
+extern void (*gClearBytes)(void *, u32);
 extern const u8 *LookupPairLabel(u16);
 extern u32 DrawTextLine(void *, const void *, const u8 *, u32, u32);
 extern void PlaceTextTiles(void *, u8, u8, u8, u8, u8, u16, u8);
 extern struct DmaRequest *NextLawWindowTransfer(void);
-extern void QueuePairTiles(struct DmaRequest *, u32, u32, u16);
+extern void QueueDmaCopy32(struct DmaRequest *, u32, u32, u16);
 extern void StartLawWindowOpening(void);
 
 
@@ -36,19 +36,19 @@ void DrawLawWindowText(void)
         u8 *destination = WorkTiles + 704 * row;
         u32 label_id;
 
-        ClearBytesCell(destination, 704);
+        gClearBytes(destination, 704);
         label_id = PairBank.law_bytes[2 * row];
         DrawPairLabel(destination, label_id);
         PlaceTextTiles(gLawWindow + 0x49c + 104 * row,
                          0, 0, 11, 1, 26, 22 * row + 270, 7);
         destination = WorkTiles + 704 * (row + gLawWindow[8]);
-        ClearBytesCell(destination, 704);
+        gClearBytes(destination, 704);
         label_id = (gLaws + label_id)->recommended;
         DrawPairLabel(destination, label_id);
         PlaceTextTiles((u8 *)(104 * row + (u32)gLawWindow) + 0x4b4,
                          0, 0, 11, 1, 26, 22 * (row + gLawWindow[8]) + 270, 8);
     }
-    QueuePairTiles(NextLawWindowTransfer(), (u32)WorkTiles, TransferBank[4] + 8640,
+    QueueDmaCopy32(NextLawWindowTransfer(), (u32)WorkTiles, gBackground2[4] + 8640,
                    gLawWindow[8] * 352);
     gLawWindow[14] = 0;
     StartLawWindowOpening();

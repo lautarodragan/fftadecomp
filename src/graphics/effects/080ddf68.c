@@ -47,8 +47,8 @@ extern EffectCommandObjectView *EffectCommandObjectIdentity(EffectCommandObjectV
 extern void ApplyObjectCommandSignedDirectionView(EffectCommandObjectView *object, u16 command, s8 value) __asm__("func_080DE12C");
 extern u32 SelectEffectCompletionSoundForItem(void *group, u16 entry, u16 flags) __asm__("func_080DDE1C");
 extern u32 RunEffectSpawnSequenceTask(void *task, void *descriptor, void *payload) __asm__("func_080DDC18");
-extern void *CreateEffectTaskWithStackDescriptorView(EffectTaskCallbackView callback, u16 payload_size,
-                           void *descriptor, void *parent) __asm__("func_08005B6C");
+extern void *CreateTask(EffectTaskCallbackView callback, u16 payload_size,
+                           void *descriptor, void *parent);
 
 /* The group's +0x12 halfword is an item ID: both the action animator and
  * completion-sound selector consume it. Retain the reload after animation. */
@@ -120,5 +120,5 @@ void *StartGroupCommandEffectSequence(void *group, EffectCommandObjectView **out
             config.flags &= EFFECT_SEQUENCE_CLEAR_SPECIAL_MASK;
     }
     descriptor.config = &config;
-    return CreateEffectTaskWithStackDescriptorView(RunEffectSpawnSequenceTask, EFFECT_SEQUENCE_PAYLOAD_BYTES, &descriptor, parent);
+    return CreateTask(RunEffectSpawnSequenceTask, EFFECT_SEQUENCE_PAYLOAD_BYTES, &descriptor, parent);
 }

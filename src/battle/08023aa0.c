@@ -21,7 +21,7 @@ typedef struct PairedRecordPanelCallerState {
     u8 mode;
 } PairedRecordPanelCallerState;
 
-extern PairedRecordPanelCallerState gPairedRecordPanelCallerState __asm__("g_state_0200F390");
+extern PairedRecordPanelCallerState gTitleResult;
 extern void OpenBattleLawWindow(u32 size);
 extern s16 UpdateBattleLawWindow(void);
 
@@ -29,10 +29,10 @@ extern s16 UpdateBattleLawWindow(void);
 u32 StepBattleLawWindow(void);
 u32 StepBattleLawWindow(void)
 {
-    switch (gPairedRecordPanelCallerState.mode) {
+    switch (gTitleResult.mode) {
     case RECORD_PANEL_INITIALIZE:
         OpenBattleLawWindow(0x1c00);
-        gPairedRecordPanelCallerState.mode = RECORD_PANEL_POLL;
+        gTitleResult.mode = RECORD_PANEL_POLL;
         break;
     case RECORD_PANEL_POLL:
         {
@@ -40,10 +40,10 @@ u32 StepBattleLawWindow(void)
 
             if ((result = UpdateBattleLawWindow()) != 0) {
                 if (result < 0)
-                    gPairedRecordPanelCallerState.phase = 0x80;
+                    gTitleResult.phase = 0x80;
                 else
-                    gPairedRecordPanelCallerState.phase = 0;
-                gPairedRecordPanelCallerState.active = 0;
+                    gTitleResult.phase = 0;
+                gTitleResult.active = 0;
                 return 1;
             }
         }

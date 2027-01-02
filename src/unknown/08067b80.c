@@ -27,9 +27,9 @@ typedef struct {
     Cursor cursor;
 } Menu;
 
-extern u8 data_03000000[];
+extern u8 gKeys[];
 extern u8 func_08067994(Menu *menu, u16 buttons);
-extern void func_080023D0(void *input);
+extern void CancelKeyRepeat(void *input);
 extern s8 func_08067D6C(Menu *menu, u16 direction);
 extern u16 GetListIndex(MenuList *list, u32 index);
 extern s16 GetLastListIndex(MenuList *list);
@@ -37,7 +37,7 @@ extern u16 CountVisibleListRows(MenuList *list);
 extern u8 CanScrollList(MenuList *list, u16 direction);
 extern void func_08067E9C(Menu *menu, u8 index);
 extern void func_08067CF8(Menu *menu, u16 direction, s8 index, s32 wrap);
-extern void func_08141540(s32 sound);
+extern void PlaySound(s32 sound);
 
 /* Complete target: [0x08067B80, 0x08067CF6), 374 bytes, 161 instructions. */
 s32 func_08067B80(Menu *menu, u16 buttons, u16 pressed, u16 held)
@@ -50,7 +50,7 @@ s32 func_08067B80(Menu *menu, u16 buttons, u16 pressed, u16 held)
     if ((menu->flags & 4) && func_08067994(menu, buttons))
         return 1;
     if (pressed & 0x80) {
-        func_080023D0(data_03000000);
+        CancelKeyRepeat(gKeys);
         if (held & 0x200) {
             return func_08067D6C(menu, 0x80);
         } else {
@@ -61,18 +61,18 @@ s32 func_08067B80(Menu *menu, u16 buttons, u16 pressed, u16 held)
             next = current + 1;
             if (next < CountVisibleListRows(list)) {
                 if (menu->count > 1)
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                 func_08067CF8(menu, 0x80, next, 0);
                 return 0;
             } else if (CanScrollList(list, 0x80)) {
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 func_08067CF8(menu, 0x80, next, 1);
                 menu->status = 0xFFFD;
                 return 1;
             }
         }
     } else if (pressed & 0x40) {
-        func_080023D0(data_03000000);
+        CancelKeyRepeat(gKeys);
         if (held & 0x200) {
             return func_08067D6C(menu, 0x40);
         } else {
@@ -83,11 +83,11 @@ s32 func_08067B80(Menu *menu, u16 buttons, u16 pressed, u16 held)
             next = current - 1;
             if (next >= 0) {
                 if (menu->count > 1)
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                 func_08067CF8(menu, 0x40, next, 0);
                 return 0;
             } else if (CanScrollList(list, 0x40)) {
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 func_08067CF8(menu, 0x40, next, 1);
                 menu->status = 0xFFFD;
                 return 1;

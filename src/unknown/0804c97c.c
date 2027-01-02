@@ -11,13 +11,13 @@
 /* Complete 0x0804C97C..0x0804C9E2, 102 bytes, 37 instructions.
  */
 extern u32 data_0201F540;
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 extern void func_0804CA6C(u32 bytes);
 extern void func_0804CA44(void);
-extern void func_0814186C(const void *source, void *destination, u32 control);
-extern u8 func_0800395C(void);
-extern void func_08003934(u8 value);
-extern void func_080038C8(u16 value);
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern u8 HasGameModeBelow(void);
+extern void PopGameModeAt(u8 value);
+extern void SetGameMode(u16 value);
 
 void func_0804C97C(void)
 {
@@ -27,12 +27,12 @@ void func_0804C97C(void)
     func_0804CA6C(data_0201F540);
     data_0201F540 = 0;
     first = 0;
-    func_0814186C(&first, data_03003860, 0x01000100);
+    CpuSet(&first, gPaletteBuffer, 0x01000100);
     second = 0;
-    func_0814186C(&second, data_03003860 + 0x100, 0x01000100);
+    CpuSet(&second, gPaletteBuffer + 0x100, 0x01000100);
     func_0804CA44();
-    if (func_0800395C())
-        func_08003934(3);
+    if (HasGameModeBelow())
+        PopGameModeAt(3);
     else
-        func_080038C8(1);
+        SetGameMode(1);
 }

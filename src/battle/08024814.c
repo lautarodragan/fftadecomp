@@ -21,7 +21,7 @@ struct Input08024814 {
     u16 buttons;
 };
 
-extern struct Input08024814 g_state_0200F390;
+extern struct Input08024814 gTitleResult;
 extern void func_08025174(struct Object08024814 *object);
 extern void func_08024AD8(struct Object08024814 *object);
 
@@ -33,7 +33,7 @@ void func_08024814(struct Object08024814 *object)
     if (object->state == 3) {
         func_08025174(object);
     } else if (object->state != 4) {
-        if (g_state_0200F390.buttons & 0xF0) {
+        if (gTitleResult.buttons & 0xF0) {
             object->state = 1;
             func_08024AD8(object);
         }

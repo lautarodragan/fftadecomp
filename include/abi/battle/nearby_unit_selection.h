@@ -27,7 +27,7 @@ extern u32 ReadScaledEquipmentValue(u8 *);
 extern void PrepareNodeObject(struct SelectionNode *);
 extern void StartNodeObject(struct SelectionNode *);
 extern void ApplySelectedNode(void *, u8, struct SelectionNode *);
-extern u32 IsObjectReady(void *);
+extern u32 IsPathSearchDone(void *);
 extern void ReleaseCandidateArray(void *);
 
 typedef char CheckNodeSize[(sizeof(struct SelectionNode)==64)?1:-1];

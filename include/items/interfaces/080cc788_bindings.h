@@ -6,5 +6,5 @@ typedef char ItemChoiceDefinitionSize[sizeof(struct ItemChoiceDefinition)==32?1:
 typedef char ItemChoiceEnabledOffset[(u32)&((struct ItemChoiceDefinition*)0)->enabled==24?1:-1];
 extern const struct ItemChoiceDefinition gRandomChoiceDefinitions[];
 extern u16 gRandomMissionItemChoices[5];
-extern u32 NextRandom15(void);
-extern s32 MissionItemSignedRemainder(s32,s32);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32,s32);

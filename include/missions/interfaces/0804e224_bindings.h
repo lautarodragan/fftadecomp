@@ -21,5 +21,5 @@ typedef char InventoryChoiceSlotsOffset[((u32)&((struct InventoryChoiceOwner*)0)
 typedef char InventoryChoiceContentOffset[((u32)&((struct InventoryChoiceOwner*)0)->content_ids == 0x524) ? 1 : -1];
 typedef char InventoryChoiceSelectionOffset[((u32)&((struct InventoryChoiceState*)0)->selection == 6) ? 1 : -1];
 typedef char InventoryChoiceModeOffset[((u32)&((struct InventoryChoiceState*)0)->mode == 8) ? 1 : -1];
-extern struct InventoryChoiceState *GetInventoryChoiceState(void *task);
+extern struct InventoryChoiceState *GetTaskData(void *task);
 extern const u16 gInventoryFixedContentIds[];

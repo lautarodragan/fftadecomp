@@ -2,10 +2,6 @@
 .thumb
 .global ApplyDefinitionRecordCurrentValue
 .thumb_set ApplyDefinitionRecordCurrentValue, 0x080de10d
-.global CopyOrFillFastWords
-.thumb_set CopyOrFillFastWords, 0x08141869
-.global CopyOrFillHalfwords
-.thumb_set CopyOrFillHalfwords, 0x0814186d
 .global CreateDefinitionRecordMotion
 .thumb_set CreateDefinitionRecordMotion, 0x080de4b1
 .global CreateDefinitionRecordTask
@@ -14,8 +10,6 @@
 .thumb_set CreateDefinitionStageTask, 0x080dfd8d
 .global CreateProjectedDefinitionEffect
 .thumb_set CreateProjectedDefinitionEffect, 0x080d6099
-.global CreateTaskInCurrentGroup
-.thumb_set CreateTaskInCurrentGroup, 0x08005b6d
 .global DefinitionStageChild
 .thumb_set DefinitionStageChild, 0x080e0cc5
 .global PollAndReleaseDefinitionChild

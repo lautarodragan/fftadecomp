@@ -3,7 +3,7 @@ typedef signed char s8;
 typedef signed int s32;
 extern const s8 gSelectedRecordStatTable[];
 extern u32 GetListIndex(void*,s32);
-extern const u8 *ResolveSelectedRecordControl(u32);
+extern const u8 *GetTaskData(u32);
 extern void DrawSelectedRecordStat(u32,u32,u32,u32);
 
 void RenderSelectedRecordSignedStats(u8 *panel) __asm__("RemainingCore48_00068548");
@@ -36,7 +36,7 @@ void RenderSelectedRecordSignedStats(u8 *panel)
  DrawSelectedRecordStat(88,128,3,(u16)stats[19]);
  DrawSelectedRecordStat(88,140,3,(u16)stats[20]);
  {
-  if(((ResolveSelectedRecordControl(*(u32*)(panel+16))[9])&1)==0){
+  if(((GetTaskData(*(u32*)(panel+16))[9])&1)==0){
    DrawSelectedRecordStat(168,88,1,(u16)stats[22]);
    DrawSelectedRecordStat(168,100,1,(u16)stats[23]);
    DrawSelectedRecordStat(216,100,2,(u16)stats[21]);

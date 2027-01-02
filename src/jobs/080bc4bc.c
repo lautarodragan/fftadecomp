@@ -27,7 +27,7 @@ typedef struct {
 
 typedef void (*ClearBuffer080BC4BC)(void *destination, u32 size);
 
-extern ClearBuffer080BC4BC const g_callbacks_0836D4B8[];
+extern ClearBuffer080BC4BC const gClearBytes[];
 extern void *func_08022840(u32 size);
 extern void func_08022854(void *object);
 extern s32 func_08099CDC(Context080BC4BC *context, Entry080BC4BC **entries);
@@ -43,7 +43,7 @@ void func_080BC4BC(State080BC4BC *state, Context080BC4BC *context)
     s32 count;
     s32 index;
 
-    g_callbacks_0836D4B8[0](state, sizeof(*state));
+    gClearBytes[0](state, sizeof(*state));
     entries = func_08022840(13 * sizeof(*entries));
     state->context = context;
     count = func_08099CDC(context, entries);

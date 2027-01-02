@@ -38,6 +38,7 @@ COLUMNS = ["kind", "address", "name", "old", "file", "confidence", "evidence"]
 KINDS = {"function": r"[A-Z][A-Za-z0-9]*(_[A-Za-z0-9]+)*",
          "data": r"g[A-Z][A-Za-z0-9]*(_[A-Za-z0-9]+)*",
          "local": r"[A-Za-z_]\w*"}
+LIBRARY = r"[A-Za-z_]\w*"                     # evidence begins with "Public name"
 CONFIDENCE = ("sure", "likely", "guess")
 STAGED = ("src", "include", "asm", "config", "tools")
 # Prose that describes the current tree. Dated reports and provenance stay as written.
@@ -82,7 +83,8 @@ def check_rows(rows, tree):
         if r["kind"] not in KINDS:
             no("kind must be " + ", ".join(KINDS))
             continue
-        if not re.fullmatch(KINDS[r["kind"]], r["name"]):
+        form = LIBRARY if r["evidence"].startswith("Public name") else KINDS[r["kind"]]
+        if not re.fullmatch(form, r["name"]):
             no(f"not a valid {r['kind']} name (docs/naming.md)")
         if r["confidence"] not in CONFIDENCE:
             no("confidence must be " + ", ".join(CONFIDENCE))

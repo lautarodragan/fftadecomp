@@ -58,7 +58,7 @@ typedef struct {
 typedef struct PathState08126FCC PathState08126FCC;
 typedef void (*BufferInitializer08126FCC)(void *, u32);
 
-extern BufferInitializer08126FCC g_callbacks_0836D4B8[];
+extern BufferInitializer08126FCC gClearBytes[];
 extern void *func_08125578(u8 selector);
 extern void *func_08096D7C(void);
 extern void *func_08099560(void *context, void *record);
@@ -114,7 +114,7 @@ u32 func_08126FCC(void *task, Descriptor08126FCC *descriptor,
             payload->count = joined_count(descriptor->list_selector,
                                           payload->list_count);
             payload->coordinates = func_08121B64(payload->count * 4);
-            g_callbacks_0836D4B8[0](payload->coordinates, payload->count * 4);
+            gClearBytes[0](payload->coordinates, payload->count * 4);
             func_08126ED8(payload->coordinates, descriptor->list_selector,
                           payload->list_count, payload->reverse);
         }

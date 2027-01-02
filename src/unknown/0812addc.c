@@ -13,7 +13,7 @@ typedef struct {
 } NameState;
 
 extern const u8 data_083A8306[];
-extern void func_08001CF0(const void *, s32, s32, u8, u8, u8, u8,
+extern void DrawFrontSprite(const void *, s32, s32, u8, u8, u8, u8,
                           u8, u32, u8, u32);
 extern u32 GetGlyphWidth(u16 glyph);
 
@@ -24,7 +24,7 @@ void func_0812ADDC(NameState *state, s16 x, s16 y)
     u16 advance = 0;
 
     for (; i < 9; i++) {
-        func_08001CF0(data_083A8306, x + advance, y, 0, 0, 0, 0, 0,
+        DrawFrontSprite(data_083A8306, x + advance, y, 0, 0, 0, 0, 0,
                       i * 4, 0, 0);
         {
         const u8 *name = state->name;

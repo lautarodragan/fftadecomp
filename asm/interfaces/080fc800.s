@@ -10,8 +10,6 @@
 .set BurstResourceData, 0x084f6bc8
 .global CheckSourceStage
 .thumb_set CheckSourceStage, 0x080d8859
-.global CopyBytes
-.thumb_set CopyBytes, 0x081443fd
 .global CreateActorReadySequence
 .thumb_set CreateActorReadySequence, 0x080ddf69
 .global CreateDefinitionPaletteTask

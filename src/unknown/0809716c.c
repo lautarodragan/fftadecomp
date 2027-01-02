@@ -35,7 +35,7 @@ struct BattleContext {
 struct ActorSearch { struct ActorUnit *unit; u32 unaccessed_word; struct BattleActor *found; };
 
 extern void WalkActorList(void *, void *, struct ActorSearch *);
-extern void *AllocateActorStorage(void *, u32);
+extern void *AllocateMemory(void *, u32);
 extern void ClearActorStorage(void *, u32, void *);
 extern u32 ChooseActorIndex(struct BattleContext *);
 extern void AppendActorToList(void *, struct BattleActor *);
@@ -53,7 +53,7 @@ struct BattleActor *FindOrCreatePrimaryBattleActor(struct BattleContext *context
     actor = search.found;
     if (actor == 0) {
         u32 association_flag;
-        actor = AllocateActorStorage(context->pool, 132);
+        actor = AllocateMemory(context->pool, 132);
         ClearActorStorage(actor, 132, *(void **)ADDRESS_0836D4B8);
         actor->unit = unit;
         actor->index_key = ChooseActorIndex(context);

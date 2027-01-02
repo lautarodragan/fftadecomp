@@ -51,14 +51,14 @@ extern const u8 data_083A6C10[];
 extern void func_080D35D8(void);
 extern void *func_080DC1E8(void *, u8, u8, u8, void *, void *, void *);
 extern void *func_080DBA5C(void *);
-extern u32 func_08003A74(u32 packed);
-extern u32 func_08003A80(u32 packed);
-extern void func_080034B8(u16 control, u8 layer);
-extern u16 func_080035A8(u8 layer);
+extern u32 GetMapBaseBits(u32 packed);
+extern u32 GetTileBaseBits(u32 packed);
+extern void SetBackgroundControl(u16 control, u8 layer);
+extern u16 GetBackgroundDisplayBit(u8 layer);
 extern void MapToScreen(s16 x, s16 y, s16 *first, s16 *second);
 extern void func_080DC224(void *, s16, s16, s16 *, s16 *);
-extern void func_08003508(s16, u8);
-extern void func_08003558(s16, u8);
+extern void SetBackgroundScrollX(s16, u8);
+extern void SetBackgroundScrollY(s16, u8);
 extern void func_080DBDC8(void *, s16 *, s16 *);
 extern void func_080E0608(Motion0811C2E8 *, s16, s16, s16);
 extern void func_080E064C(Motion0811C2E8 *);
@@ -93,14 +93,14 @@ int func_0811C2E8(void *owner, Command0811C2E8 *command, State0811C2E8 *state)
         state->task = func_080DBA5C(state->task);
         if (state->task)
             break;
-        func_080034B8(func_08003A74(0x06005000) | func_08003A80(0x06008000), 3);
-        g_control_flags_03000940.display |= func_080035A8(3);
+        SetBackgroundControl(GetMapBaseBits(0x06005000) | GetTileBaseBits(0x06008000), 3);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(3);
         MapToScreen(data_083A6C18[state->index].x,
             data_083A6C18[state->index].y, &x, &y);
         func_080DC224(state->object, x, y, &x, &y);
         y += 8;
-        func_08003508(x, 3);
-        func_08003558(y, 3);
+        SetBackgroundScrollX(x, 3);
+        SetBackgroundScrollY(y, 3);
         func_080DBDC8(state->object, &state->x, &state->y);
         func_080DC224(state->object, state->x, state->y, &target_x, &target_y);
         func_080E0608(&state->first, x, target_x, 90);
@@ -115,8 +115,8 @@ int func_0811C2E8(void *owner, Command0811C2E8 *command, State0811C2E8 *state)
             break;
         func_080E064C(&state->first);
         func_080E064C(&state->second);
-        func_08003508(state->first.current, 3);
-        func_08003558(state->second.current, 3);
+        SetBackgroundScrollX(state->first.current, 3);
+        SetBackgroundScrollY(state->second.current, 3);
         if (func_080E0690(&state->first)) {
             state->timer = 40;
             command->phase++;
@@ -128,7 +128,7 @@ int func_0811C2E8(void *owner, Command0811C2E8 *command, State0811C2E8 *state)
         state->effect = func_080D3F08(state->effect);
         if (state->effect)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(3);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
         func_080D4020();
         func_080DBEB4(state->object, 1);
         command->phase = 2;

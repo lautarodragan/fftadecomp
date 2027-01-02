@@ -15,38 +15,38 @@
     ((void (*)(void *, const void *, u32))(*(u32 *)FFTA_SAVE_TRANSACTION_ADDRESS_0836D4BC))(destination, source, size)
 
 #define SaveCall_CA1BC ResolveContextRecordTextPointer
-#define SaveCall_14186C BiosCpuSet
-#define SaveCall_1452F4 PrepareRomRestartB
-#define SaveCall_145798 PrepareRomRestartA
-#define SaveCall_1443FC RetailCopyBytes
+#define SaveCall_14186C CpuSet
+#define SaveCall_1452F4 m4aMPlayAllStop
+#define SaveCall_145798 m4aSoundVSyncOff
+#define SaveCall_1443FC memcpy
 #define SaveCall_121B64 EntityHelper_08121B64
 #define SaveCall_121B78 EntityHelper_08121B78
 #define SaveCall_1174C StartDialog
 #define SaveCall_11860 UpdateDialog
-#define SaveCall_141540 PlayNameEditorSound
+#define SaveCall_141540 PlaySound
 #define SaveCall_13364 ContinueDialog
 #define SaveCall_11B30 ChangeDialogText
 
-u32 ReadDecodedGameImage(u8 slot, u8 *image);
-u32 WriteEncodedGameImage(u8 slot, u8 *image);
+u32 LoadGame(u8 slot, u8 *image);
+u32 SaveGame(u8 slot, u8 *image);
 void PrepareTransitionGameImage(void);
-void PrepareGameImageHeader(u8 slot, u8 *image);
+void FillSaveHeader(u8 slot, u8 *image);
 
 u32 SaveCall_CA0F8(const u8 *record);
 u32 SaveCall_CA1BC(const u8 *record);
 u32 SaveCall_CA150(const u8 *record);
 u32 SaveCall_CA1F0(const u8 *record);
-u32 SaveCall_13B57C(u8 slot, u8 *image);
-u32 SaveCall_13B2A8(u8 slot, u8 *image);
-void SaveCall_13BC7C(u8 slot);
+u32 ReadSaveSlot(u8 slot, u8 *image);
+u32 WriteSaveSlot(u8 slot, u8 *image);
+void EraseSave(u8 slot);
 u8 SaveCall_C95D8(u16 flag, const u8 *image);
 void SaveCall_C960C(u16 flag, u16 value, u8 *image);
 void SaveCall_12C030(u8 *state, u8 *record);
 void SaveCall_14186C(const void *source, void *destination, u32 control);
 void SaveCall_1452F4(void);
 void SaveCall_145798(void);
-void SaveCall_1457FC(void);
-void SaveCall_33C8(u32 mode);
+void m4aSoundVSyncOn(void);
+void WaitForVBlanks(u32 mode);
 void SaveCall_1443FC(void *destination, const void *source, u32 size);
 u8 *SaveCall_121B64(u32 kind);
 void SaveCall_121B78(u8 *window);
@@ -59,7 +59,7 @@ void SaveCall_141540(u32 sound);
 void SaveCall_13364(void);
 void SaveCall_11B30(u32 mode, u32 message);
 void SaveCall_231C0(void);
-u32 SaveCall_13B9F8(u8 *image);
-u32 SaveCall_13BA5C(u8 *image, u8 selector);
+u32 CountCompletedMissions(u8 *image);
+u32 GetSavedPlace(u8 *image, u8 selector);
 
 #endif

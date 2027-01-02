@@ -23,7 +23,7 @@ typedef struct SequenceContext {
 } SequenceContext;
 
 extern void InitializeSequenceRamp(SequenceRamp *, s32, s32, s32);
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 
 struct SequenceEntry {
     u16 duration;

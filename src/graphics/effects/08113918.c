@@ -50,12 +50,12 @@ extern void func_080D49FC(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void func_0800BC90(u32 a, u32 b, u32 c);
 extern void func_0800BD24(u32 a, u32 b);
 extern void func_0800BC4C(u32 a, u32 b);
-extern u16 func_080035A8(u8 index);
-extern u8 func_080035D0(u8 index);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern u16 GetBackgroundDisplayBit(u8 index);
+extern u8 GetFirstBlendTargetBit(u8 index);
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                          void *descriptor, void *parent);
 extern void GetMapPixelBounds(Bounds08113918 *out);
-extern s32 func_08141870(s32 numerator, s32 denominator);
+extern s32 Div(s32 numerator, s32 denominator);
 extern u32 func_0800C148(void *object);
 extern void func_0800C224(void *object);
 extern void *func_0800B394(u32 a, const u8 *b, const u8 *c, u8 d, u8 e);
@@ -64,7 +64,7 @@ extern void func_0800BED8(void *object, u32 value);
 extern void func_0800BF04(void *object, u8 a, u8 b);
 extern void *func_080E051C(void *object);
 extern void func_0800C1C8(u32 value);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_080D7220(const void *resource, u32 a, u32 b, u32 c, u32 d, u32 e);
 
 u32 func_08113918(void *task, Descriptor08113918 *descriptor,
@@ -106,18 +106,18 @@ u32 func_08113918(void *task, Descriptor08113918 *descriptor,
             payload->unknown_02 = 4;
             payload->unknown_04 = 0x13;
             payload->timer = 1;
-            g_control_flags_03000940.display |= func_080035A8(3);
-            g_control_flags_03000940.win0h_hi = 0;
-            g_control_flags_03000940.win0h_lo = 0xF0;
-            g_control_flags_03000940.win0v_hi = 0;
-            g_control_flags_03000940.win0v_lo = 0xA0;
-            g_control_flags_03000940.winin_lo = 0x3F;
-            g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(1);
-            g_control_flags_03000940.display |= 0x2000;
-            payload->child = func_08005B6C((TaskCallback)func_081137BC, 0x5C, desc, task);
+            gDisplayRegisters.display |= GetBackgroundDisplayBit(3);
+            gDisplayRegisters.win0h_hi = 0;
+            gDisplayRegisters.win0h_lo = 0xF0;
+            gDisplayRegisters.win0v_hi = 0;
+            gDisplayRegisters.win0v_lo = 0xA0;
+            gDisplayRegisters.winin_lo = 0x3F;
+            gDisplayRegisters.winout_lo = 0x3F & ~GetFirstBlendTargetBit(1);
+            gDisplayRegisters.display |= 0x2000;
+            payload->child = CreateTask((TaskCallback)func_081137BC, 0x5C, desc, task);
             GetMapPixelBounds(&bounds);
-            func_08141870((s16)((bounds.width >> 1) + bounds.unknown_00[0]), 3);
-            payload->limit = ((s16)func_08141870(bounds.height >> 1, 3) + 0x30 >> 3) + 1;
+            Div((s16)((bounds.width >> 1) + bounds.unknown_00[0]), 3);
+            payload->limit = ((s16)Div(bounds.height >> 1, 3) + 0x30 >> 3) + 1;
             if (payload->limit > 0x11)
                 payload->limit = 0x11;
             descriptor->phase++;
@@ -131,7 +131,7 @@ u32 func_08113918(void *task, Descriptor08113918 *descriptor,
                 payload->count++;
             }
         }
-        g_control_flags_03000940.win0v_lo = -0x60 - (payload->count << 3);
+        gDisplayRegisters.win0v_lo = -0x60 - (payload->count << 3);
         if (--payload->timer == 0) {
             payload->timer = 5;
             header = data_088F1310;
@@ -166,7 +166,7 @@ u32 func_08113918(void *task, Descriptor08113918 *descriptor,
                 }
             }
         }
-        g_control_flags_03000940.win0v_lo = -0x60 - (payload->count << 3);
+        gDisplayRegisters.win0v_lo = -0x60 - (payload->count << 3);
         if (all) {
             payload->effect = func_080D3F08(payload->effect);
             if (payload->effect == 0) {
@@ -175,12 +175,12 @@ u32 func_08113918(void *task, Descriptor08113918 *descriptor,
                     func_0800C1C8(1);
                     RemoveSprite(*payload->handle);
                     *payload->handle = 0;
-                    g_control_flags_03000940.display &= ~func_080035A8(1);
-                    g_control_flags_03000940.display &= ~func_080035A8(3);
-                    g_control_flags_03000940.display &= 0xDFFF;
-                    g_control_flags_03000940.bldcnt_lo = 0;
+                    gDisplayRegisters.display &= ~GetBackgroundDisplayBit(1);
+                    gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
+                    gDisplayRegisters.display &= 0xDFFF;
+                    gDisplayRegisters.bldcnt_lo = 0;
                     clear = 0;
-                    func_0814186C(&clear, data_03003920, 0x01000010);
+                    CpuSet(&clear, data_03003920, 0x01000010);
                     func_080D7220(data_088F5F08, 0, 2, 0, 0, 0);
                     descriptor->phase = 2;
                 }

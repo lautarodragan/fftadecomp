@@ -82,7 +82,7 @@ extern void *func_080DCFE4(void *, const void *, u8, u16, u16, void *, u16);
 extern u8 func_080DE1F0(void *);
 extern void *func_080D3F08(void *);
 extern void *func_080D4774(void *);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void *func_080D6134(void *);
 
 u32 func_080F830C(void *task, Descriptor080F830C *descriptor,
@@ -189,7 +189,7 @@ u32 func_080F830C(void *task, Descriptor080F830C *descriptor,
         payload->first_child = func_080D4774(payload->first_child);
         if (payload->first_child != 0)
             break;
-        *(u16 *)ADDRESS_03000940 &= ~func_080035A8(2);
+        *(u16 *)ADDRESS_03000940 &= ~GetBackgroundDisplayBit(2);
         payload->second_child = func_080D4774(payload->second_child);
         if (payload->second_child != 0)
             break;

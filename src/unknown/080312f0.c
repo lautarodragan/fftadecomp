@@ -23,14 +23,14 @@ typedef unsigned int dword;
 extern u8 data_02003CB0[];
 extern const u8 data_083AD5F8[];
 extern u8 data_06008A40[];
-extern void func_0800543C(void *, const void *);
-extern void func_0814186C(const void *, void *, u32);
+extern void DecompressLz(void *, const void *);
+extern void CpuSet(const void *, void *, u32);
 
 /* 0x0803131C..0x08031348: 44 bytes, 13 instructions. */
 void f_target(void)
 {
     u8 *buffer = data_02003CB0;
 
-    func_0800543C(buffer, data_083AD5F8);
-    func_0814186C(buffer, data_06008A40, 0x630);
+    DecompressLz(buffer, data_083AD5F8);
+    CpuSet(buffer, data_06008A40, 0x630);
 }

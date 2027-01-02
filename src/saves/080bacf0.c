@@ -31,7 +31,7 @@ typedef struct {
 
 typedef void (*BufferInitializer)(void *destination, u32 size);
 
-extern BufferInitializer g_callbacks_0836D4B8[];
+extern BufferInitializer gClearBytes[];
 extern void func_080C156C(void *scene, Subject *subject, MapEntry *entry,
                          u8 *first, u8 *second, u8 *third);
 extern u8 func_080C95A8(u16 index);
@@ -45,7 +45,7 @@ static inline void commit_field(FieldContext *context)
 void func_080BACF0(FieldContext *context, Subject *subject, MapEntry *entry,
                   void *details, u8 mode)
 {
-    g_callbacks_0836D4B8[0](context, sizeof(*context));
+    gClearBytes[0](context, sizeof(*context));
     context->subject = subject;
     context->entry = entry;
     context->details = details;

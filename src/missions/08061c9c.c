@@ -47,8 +47,8 @@ typedef void (*CacheBufferCopier)(void *destination, const void *source,
 
 extern TextCacheOwner *gTextCacheOwner __asm__("data_0200F450");
 extern KeyedTextCache gTextContext;
-extern CacheBufferInitializer gTextCacheClearCallbacks[] __asm__("g_callbacks_0836D4B8");
-extern CacheBufferCopier gTextCacheCopyMemory __asm__("data_0836D4BC");
+extern CacheBufferInitializer gClearBytes[];
+extern CacheBufferCopier gCopyBytes;
 extern s32 CompareNullTerminatedText(const u8 *first, const u8 *second) __asm__("func_08061BFC");
 extern void RenormalizeTextCacheAges(void) __asm__("func_08061C30");
 
@@ -82,7 +82,7 @@ TextCacheEntry *AcquireKeyedTextCacheEntry(void)
         if (!entry->status) {
             gTextContext.selected = i;
             gTextContext.keys[i] = request->key;
-            gTextCacheCopyMemory(entry, request->text, 0x14);
+            gCopyBytes(entry, request->text, 0x14);
             entry->status = request->status;
             entry->age = 0xFF;
             request->ready = 1;
@@ -96,10 +96,10 @@ TextCacheEntry *AcquireKeyedTextCacheEntry(void)
         }
     }
 
-    gTextCacheClearCallbacks[0](oldest, sizeof(*oldest));
+    gClearBytes[0](oldest, sizeof(*oldest));
     gTextContext.keys[selected] = request->key;
     gTextContext.selected = selected;
-    gTextCacheCopyMemory(oldest, request->text, 0x14);
+    gCopyBytes(oldest, request->text, 0x14);
     oldest->status = request->status;
     oldest->age = 0xFF;
     request->ready = 1;

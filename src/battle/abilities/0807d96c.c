@@ -32,7 +32,7 @@ extern const void *gTexts[];
 extern const struct PackedAbility gPacked[];
 extern const struct Ability *gAbilityBanks[];
 extern const u8 gLayout[];
-extern void *CopySnapshot(void *, const void *, u32);
+extern void *memcpy(void *, const void *, u32);
 extern u8 CollectPrimary(struct Unit *, u8 *);
 extern u8 CollectCategory(struct Unit *, u8 *, u8);
 extern u32 AbilityStatus(u8, u8);
@@ -75,7 +75,7 @@ u32 CoreScene34_0007D96C(int category, u8 unused, struct List *list)
     gContext->category = category;
     count = 0;
     rows[count].description = 0;
-    CopySnapshot(gContext->snapshot, gContext->unit, 264);
+    memcpy(gContext->snapshot, gContext->unit, 264);
     if (category == 1) {
         length = CollectPrimary(gContext->unit, choices);
         for (index = 0; index < length; index++) {

@@ -45,11 +45,11 @@ typedef struct {
     SavedControl08125FA8 saved_control;
 } State08125FA8;
 
-extern u8 data_030008B0[];
-extern u8 data_03000990[];
+extern u8 gBackground2[];
+extern u8 gBackground3[];
 extern void *func_08121B64(u32 size);
 extern void func_08121B78(u8 *object);
-extern void *func_081443FC(void *, const void *, u32);
+extern void *memcpy(void *, const void *, u32);
 extern void StartDialog(void *, u32, u32, void *, void *, u32, u32,
                           u32, u32, u32);
 extern void SetDialogConfirmKeys(u16);
@@ -65,14 +65,14 @@ u32 func_08125FA8(void *task, Request08125FA8 *request, State08125FA8 *state)
         }
         break;
     case 0: {
-        __typeof__(g_control_flags_03000940) *control;
+        __typeof__(gDisplayRegisters) *control;
 
         state->owner = request->owner;
         state->kind = request->kind;
         state->variant = request->variant;
         state->timer = 0;
-        control = &g_control_flags_03000940;
-        func_081443FC(&state->saved_control, control, 0x50);
+        control = &gDisplayRegisters;
+        memcpy(&state->saved_control, control, 0x50);
         control->display |= 0xC00;
         control->bldcnt_lo &= ~0x1C;
         break;
@@ -81,13 +81,13 @@ u32 func_08125FA8(void *task, Request08125FA8 *request, State08125FA8 *state)
         state->window = func_08121B64(0xA04);
         switch (state->kind) {
         case 1:
-            StartDialog(state->window, 1, state->variant, data_030008B0,
-                          data_03000990, 2, 2, 24, 4, 0x3A0);
+            StartDialog(state->window, 1, state->variant, gBackground2,
+                          gBackground3, 2, 2, 24, 4, 0x3A0);
             SetDialogConfirmKeys(2);
             break;
         case 2:
-            StartDialog(state->window, 2, state->variant, data_030008B0,
-                          data_03000990, 2, 2, 24, 0, 0x3A0);
+            StartDialog(state->window, 2, state->variant, gBackground2,
+                          gBackground3, 2, 2, 24, 0, 0x3A0);
             SetDialogConfirmKeys(2);
             break;
         }
@@ -105,8 +105,8 @@ u32 func_08125FA8(void *task, Request08125FA8 *request, State08125FA8 *state)
         request->phase = 0x103;
         break;
     case 0x103:
-        g_control_flags_03000940.display = state->saved_control.display;
-        g_control_flags_03000940.bldcnt_lo = state->saved_control.bldcnt_lo;
+        gDisplayRegisters.display = state->saved_control.display;
+        gDisplayRegisters.bldcnt_lo = state->saved_control.bldcnt_lo;
         state->owner->complete = 1;
         request->phase = 3;
         break;

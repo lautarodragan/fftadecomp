@@ -59,8 +59,8 @@ extern void SetSpriteDoubleSize(void *object, u8 value);
 extern void SetSpriteFlipX(void *object, u8 value);
 extern void SetSpriteFlipY(void *object, u8 value);
 extern void SetSpriteScale(void *object, s16 scale_x, s16 scale_y, u16 angle);
-extern u32 func_080035D0(u8);
-extern u32 func_080035A8(u8);
+extern u32 GetFirstBlendTargetBit(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void func_080107D4(void *, s16, s16, s16);
 extern void func_080D5F74(void **, u16);
 
@@ -147,9 +147,9 @@ u32 func_08117B9C(void *task, Descriptor08117B9C *descriptor,
             }
         }
         func_080D7220(data_088F46CC, 1, 3, 0, 0, 0);
-        g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(2);
-        g_control_flags_03000940.winout_hi = 0x3F & ~func_080035D0(3);
-        g_control_flags_03000940.display |= 0x8000;
+        gDisplayRegisters.winout_lo = 0x3F & ~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.winout_hi = 0x3F & ~GetFirstBlendTargetBit(3);
+        gDisplayRegisters.display |= 0x8000;
         payload->timer = 10;
         descriptor->phase++;
         break;
@@ -198,8 +198,8 @@ u32 func_08117B9C(void *task, Descriptor08117B9C *descriptor,
 #endif
         if (payload->timer > 0x95) {
             func_080D5F74(payload->objects, 24);
-            g_control_flags_03000940.display &= 0x7FFF;
-            g_control_flags_03000940.display &= ~func_080035A8(2);
+            gDisplayRegisters.display &= 0x7FFF;
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
             descriptor->phase++;
         }
         break;
@@ -218,8 +218,8 @@ u32 func_08117B9C(void *task, Descriptor08117B9C *descriptor,
         payload->timeline = func_080D3F08(payload->timeline);
         if (payload->timeline != 0)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(3);
-        g_control_flags_03000940.bldcnt_lo = 0;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
+        gDisplayRegisters.bldcnt_lo = 0;
         descriptor->phase = 2;
         break;
     }

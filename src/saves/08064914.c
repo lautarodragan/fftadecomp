@@ -3,7 +3,7 @@
 struct Selection {u16 state;u16 depth;u16 stack[32];void *window;u8 gap[9];u8 pending;u8 rejected;};
 extern struct Selection *gSelection;
 extern void ResetSelectionWindow(void *);
-extern void PlaySelectionFeedback(u16);
+extern void PlayMusic(u16);
 
 
 void AdvanceSelectionWindowResponse(void)
@@ -11,7 +11,7 @@ void AdvanceSelectionWindowResponse(void)
     struct Selection *selection;
     u16 previous_depth, previous;
     ResetSelectionWindow(gSelection->window);
-    PlaySelectionFeedback(15);
+    PlayMusic(15);
     selection = gSelection;
     if (!selection->rejected) {
         selection->state = 68;

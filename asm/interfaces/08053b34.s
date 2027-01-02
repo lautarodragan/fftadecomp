@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global NativeRowBufferWorkspace
-.set NativeRowBufferWorkspace, 0x030008b0
 .global NativeWidgetLabelPointer
 .set NativeWidgetLabelPointer, 0x083937f8
 .global RetailCall_0802979c

@@ -3,8 +3,8 @@ typedef signed short s16;
 typedef signed int s32;
 
 extern u32 UnsignedDivide(u32 dividend, u32 divisor);
-extern u32 NextRandom15(void);
-extern s32 SignedModulo(s32 dividend, s32 divisor);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32 dividend, s32 divisor);
 extern const u16 gBucketRandomHalfwords[10][20];
 
 /* The source byte selects a capped group of five before the random cell. */
@@ -19,8 +19,8 @@ u16 SelectBucketRandomHalfword(u32 source_value)
     if (bucket > 9)
         bucket = 9;
     table = gBucketRandomHalfwords;
-    random_value = (s16)NextRandom15();
-    cell_index = SignedModulo(random_value, 20);
+    random_value = (s16)NextRandom();
+    cell_index = __modsi3(random_value, 20);
     byte_offset = (s32)cell_index * 2;
     byte_offset += (u32)bucket * 40;
     return *(const u16 *)((const u8 *)table + byte_offset);

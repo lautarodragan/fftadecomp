@@ -88,10 +88,10 @@ typedef struct {
 extern Context *g_state_03002810;
 extern ResourceData g_state_02000000;
 extern Selection gTextContext;
-extern KeyState data_03000000;
+extern KeyState gKeys;
 extern DisplayState data_030009E0;
-extern u8 data_03000990[];
-extern u8 data_030008B0[];
+extern u8 gBackground3[];
+extern u8 gBackground2[];
 extern u16 data_02003CB0[];
 extern u16 data_06010980[];
 extern const u8 data_083AF504[];
@@ -103,15 +103,15 @@ extern u8 data_0201F489;
 extern void *func_080D2DE0(u16 id);
 extern void func_0803131C(void);
 extern void func_080312F0(void);
-extern void func_0800543C(void *destination, const void *source);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void DecompressLz(void *destination, const void *source);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void StartDialog(void *window, s32 id, u8 selection, void *first,
                           void *second, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
 extern u16 UpdateDialog(void);
-extern void func_08141540(s32 sound);
+extern void PlaySound(s32 sound);
 extern void ContinueDialog(void);
 extern void ChangeDialogText(s32 id, u8 selection);
-extern void func_08001F34(const void *image, s32 x, s32 y, s32 a3, s32 a4,
+extern void DrawSprite(const void *image, s32 x, s32 y, s32 a3, s32 a4,
                           s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10);
 
 void func_0803CA18(s32 index)
@@ -138,8 +138,8 @@ void func_0803CA18(s32 index)
         gTextContext.field_12 = 2;
         func_0803131C();
         g_state_03002810->fields.field_674 = 0;
-        func_0800543C(buffer, data_083AF504);
-        func_0814186C(buffer, data_06010980, 0x100);
+        DecompressLz(buffer, data_083AF504);
+        CpuSet(buffer, data_06010980, 0x100);
         {
             Context *context = g_state_03002810;
             s32 offset = index * 0xCC;
@@ -152,7 +152,7 @@ void func_0803CA18(s32 index)
         }
     case 1:
         StartDialog(g_state_03002810->fields.window, 9, gTextContext.selection,
-                      data_03000990, data_030008B0, 2, 1, 24, 16, 203);
+                      gBackground3, gBackground2, 2, 1, 24, 16, 203);
         g_state_03002810->tasks.entries[index].state = 2;
         break;
     case 2:
@@ -170,11 +170,11 @@ void func_0803CA18(s32 index)
         break;
     case 3:
         {
-            u16 keys = data_03000000.pressed;
+            u16 keys = gKeys.pressed;
             u16 previous = keys & 0x20;
 
             if (previous != 0) {
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 if (gTextContext.selection == 0)
                     gTextContext.selection = 3;
                 else
@@ -190,7 +190,7 @@ void func_0803CA18(s32 index)
                 next_state = 2;
                 goto update_state;
             } else if (keys & 0x10) {
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 if (gTextContext.selection == 3)
                     gTextContext.selection = 0;
                 else
@@ -210,9 +210,9 @@ void func_0803CA18(s32 index)
 
                 accept &= keys;
                 if (accept)
-                    func_08141540(0x64);
+                    PlaySound(0x64);
                 else
-                    func_08141540(0x68);
+                    PlaySound(0x68);
                 ContinueDialog();
                 data_0201F489 = 0;
                 {
@@ -232,7 +232,7 @@ void func_0803CA18(s32 index)
         break;
     case 0xFD:
         if (UpdateDialog() != 0) {
-            func_08141540(0x69);
+            PlaySound(0x69);
             {
             Context *context = g_state_03002810;
             s32 offset = index * 0xCC;
@@ -266,8 +266,8 @@ update_state:
     if (data_0201F489 != 0) {
         s32 offset = (data_0201F489 - 1) >> 2;
 
-        func_08001F34(data_08391A5C, 17 - offset, 6, 0, 0, 0, 0, 0, 0, 2, 1);
-        func_08001F34(data_08391A64, 206 + offset, 6, 0, 0, 0, 0, 0, 0, 2, 1);
+        DrawSprite(data_08391A5C, 17 - offset, 6, 0, 0, 0, 0, 0, 0, 2, 1);
+        DrawSprite(data_08391A64, 206 + offset, 6, 0, 0, 0, 0, 0, 0, 2, 1);
         if (data_0201F489++ > 18)
             data_0201F489 = 1;
     }

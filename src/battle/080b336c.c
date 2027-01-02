@@ -28,8 +28,8 @@ extern void *GetTransferHandle(void *);
 extern void SetTransferHandleRange(void *,u16,u16);
 extern const void *GetDirectionalTransfer(s16,s16,s16,s16);
 extern void *AllocateTransferBuffer(u32);
-extern int ExtractTransferFrame(const void *,void *,u16,u16);
-extern void QueueActorTransfer(void *,const void *,void *,u16);
+extern int DecodeDictionaryEntries(const void *,void *,u16,u16);
+extern void QueueDmaCopy32(void *,const void *,void *,u16);
 extern int CollectTransferTargets(void *,struct TargetNode **);
 extern u16 GetTargetHandleWord(void *);
 
@@ -58,8 +58,8 @@ void PrepareBattleActorTransfer(struct BattleTransfer *root)
     sources[1]=GetDirectionalTransfer(root->actor->x+48,root->actor->z,root->actor->x,root->actor->z);
     root->owned_buffer=AllocateTransferBuffer(512);
     for(index=0;index<4;index++)
-        ExtractTransferFrame(sources[index],root->owned_buffer+128*index,angle,1);
-    QueueActorTransfer((u8 *)root+0x1560,root->owned_buffer,
+        DecodeDictionaryEntries(sources[index],root->owned_buffer+128*index,angle,1);
+    QueueDmaCopy32((u8 *)root+0x1560,root->owned_buffer,
                        (void *)(0x06010000+((u32)root->range<<5)),128);
     root->target_count=CollectTransferTargets(*(void **)((u8 *)root->context+128),root->targets);
     for(index=0;index<root->target_count;index++)

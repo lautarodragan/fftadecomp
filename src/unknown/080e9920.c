@@ -1,5 +1,5 @@
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 
 typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *record;u32 parameter;u8 unknown0c[8];s16 definition;u16 variant;u8 unknown18[4];};
@@ -17,7 +17,7 @@ extern void FinishDefinitionSequence(void);
 extern TaskNode *PollDefinitionEffectTask(TaskNode *);
 extern u32 QueryDefinitionTargets(void *,u16,u16,TaskNode *);
 extern void PlaceDefinitionResource(const void *,u32,u32,s32,s32,u32);
-extern u16 ReadDisplayHighMaskWord(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern TaskNode *CreateDefinitionPaletteTask(const void *,TaskNode *);
 extern TaskNode *CreateFlaggedDefinitionPaletteTask(const void *,TaskNode *,u16);
 extern TaskNode *CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
@@ -25,7 +25,7 @@ extern TaskNode *CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
 extern u32 PollDefinitionTaskArray(TaskNode **,u16);
 /* Physical caller word is the already zero-extended byte; callee retains LOW8 consumption. */
 extern void *GetDefinitionTargetRecord(void *,u32);
-extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode *CreateTask(const void *,u16,const void *,TaskNode *);
 extern u32 TestEquipmentRecordFlag7(const void *);
 extern TaskNode *PollDefinitionAuxiliary(TaskNode *);
 extern u32 PollDefinitionPaletteArray(TaskNode **,u16);
@@ -82,7 +82,7 @@ s32 AdvanceAuthoredVariantTargetRecordSequence(TaskNode *parent,struct SequenceE
   break;
  case 257:
   PlaceDefinitionResource(gModelResource,0,2,120,96,0);
-  SHADOW.display|=ReadDisplayHighMaskWord(2);
+  SHADOW.display|=GetBackgroundDisplayBit(2);
   work->palettes[0]=CreateDefinitionPaletteTask(gPalette0,parent);
   work->palettes[1]=CreateDefinitionPaletteTask(gPalette1,parent);
   work->palettes[2]=CreateDefinitionPaletteTask(gPalette2,parent);
@@ -105,7 +105,7 @@ s32 AdvanceAuthoredVariantTargetRecordSequence(TaskNode *parent,struct SequenceE
   child.direct=work->direct;
   if(work->direct!=0) child.record=work->records[work->ordinal];
   else child.record=GetDefinitionTargetRecord(work->owner,work->ordinal);
-  work->children[slot]=CreateDefinitionTask(gChildEntry,36,&child,parent);
+  work->children[slot]=CreateTask(gChildEntry,36,&child,parent);
   work->delay=50;
   if(work->direct==0 && (u8)TestEquipmentRecordFlag7(child.record)==0) work->delay-=10;
   work->ordinal++;
@@ -118,9 +118,9 @@ s32 AdvanceAuthoredVariantTargetRecordSequence(TaskNode *parent,struct SequenceE
   if((u8)PollDefinitionPaletteArray(work->palettes,3)==0) break;
   work->flagged_palette=PollDefinitionPalette(work->flagged_palette);
   if(work->flagged_palette!=0) break;
-  SHADOW.display&=~ReadDisplayHighMaskWord(2);
+  SHADOW.display&=~GetBackgroundDisplayBit(2);
   if((u8)PollDefinitionTaskArray(work->children,2)==0) break;
-  SHADOW.display&=~ReadDisplayHighMaskWord(2);
+  SHADOW.display&=~GetBackgroundDisplayBit(2);
   event->phase=2;
   break;
  }

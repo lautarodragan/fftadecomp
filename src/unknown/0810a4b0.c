@@ -6,7 +6,7 @@ typedef struct {u16 ordinal;u8 count,flag,variant,opaque5[7];void *child,*actor;
 extern u32 GetTargetCount(void*) asm("GetTargetCount");
 extern void Cleanup(void) asm("Cleanup");
 extern void *PollChild(void*) asm("PollChild");
-extern void *CreateCallback(void*,u32,const void*,void*) asm("CreateCallback");
+extern void *CreateTask(void*,u32,const void*,void*);
 s32 OriginalAuthoredAction_0010A4B0(void *parent,Event *event,Work *work)
 {
  Event child_event;
@@ -33,7 +33,7 @@ s32 OriginalAuthoredAction_0010A4B0(void *parent,Event *event,Work *work)
    if(work->ordinal==0)child_event.variant=0;
    child_event.actor=work->actor;
    child_event.ordinal=work->ordinal;
-   work->child=CreateCallback((void*)ADDRESS_080EFAB1,44,&child_event,parent);
+   work->child=CreateTask((void*)ADDRESS_080EFAB1,44,&child_event,parent);
   }
   break;
  }

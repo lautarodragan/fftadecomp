@@ -23,7 +23,7 @@ typedef struct {
 
 extern Group0800C268 g_records_02009000[];
 extern void *data_02008FF8;
-extern void func_08007170(void *owner, u8 *object);
+extern void FreeMemory(void *owner, u8 *object);
 
 static inline s32 is_active(Node0800C268 *node)
 {
@@ -44,7 +44,7 @@ void *func_0800C268(void *object)
             g_records_02009000[node->group].head = next;
         if (next != 0)
             next->previous = previous;
-        func_08007170(data_02008FF8, (u8 *)node);
+        FreeMemory(data_02008FF8, (u8 *)node);
         return 0;
     }
     return object;

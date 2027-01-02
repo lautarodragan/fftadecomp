@@ -3,15 +3,15 @@ typedef signed int s32;
 typedef struct NativeLayerWorkspace {u8 unknown00[16];u8 *buffer;} NativeLayerWorkspace;
 struct MenuHead { u8 unknown_00[10]; u16 offset; u8 first; u8 second; u8 third; };
 typedef void (*NativeDescriptorCopyFunction)(u8 *,const u8 *,s32);
-extern NativeDescriptorCopyFunction NativeDescriptorCopy;
+extern NativeDescriptorCopyFunction gCopyBytes;
 extern u8 NativeMenuAssetScratch[];
 extern const u8 NativeMenuAssetBank[];
 extern const u8 NativeMenuDescriptorTemplate[];
-extern NativeLayerWorkspace NativeMenuLayer;
-extern u32 DecodeNativeMenuAsset(void *,const void *) asm("RetailCall_0800543c");
-extern void CopyNativeMenuHalfwords(const void *,void *,u32) asm("RetailCall_0814186c");
+extern NativeLayerWorkspace gBackground2;
+extern u32 DecompressLz(void *,const void *);
+extern void CpuSet(const void *,void *,u32);
 extern u16 SizeWindowForText(void *);
-extern void *AllocateNativeMenuBlock(u32) asm("RetailCall_08005b28");
+extern void *AllocateTaskMemory(u32);
 extern void InitializeWindowOnDefaultLayers(void *,u8,u8,u8,u8,u16,u16,u16,u8);
 extern void SaveWindowBackground(void *,void *);
 extern void ClearTextTiles(void *,u16);
@@ -21,17 +21,17 @@ void InitializeNativeDescriptorMenu(u8 *context)
     u8 *descriptor=context+24;
     u8 *window=context+40;
     u8 *asset=NativeMenuAssetScratch;
-    DecodeNativeMenuAsset(asset,NativeMenuAssetBank);
-    CopyNativeMenuHalfwords(asset+6272,NativeMenuLayer.buffer+17920,496);
+    DecompressLz(asset,NativeMenuAssetBank);
+    CpuSet(asset+6272,gBackground2.buffer+17920,496);
     asset += 5888;
-    CopyNativeMenuHalfwords(asset,NativeMenuLayer.buffer+18912,32);
-    NativeDescriptorCopy(descriptor,NativeMenuDescriptorTemplate,16);
+    CpuSet(asset,gBackground2.buffer+18912,32);
+    gCopyBytes(descriptor,NativeMenuDescriptorTemplate,16);
     SizeWindowForText(descriptor);
-    *(void **)(context+188)=AllocateNativeMenuBlock(468);
+    *(void **)(context+188)=AllocateTaskMemory(468);
     InitializeWindowOnDefaultLayers(window,descriptor[0],descriptor[1],descriptor[2],descriptor[3],
         *(u16 *)(descriptor+6),13,3,11);
     SaveWindowBackground(window,context+192);
-    ClearTextTiles(NativeMenuLayer.buffer+
+    ClearTextTiles(gBackground2.buffer+
         (((u32)*(u16 *)(descriptor+14)+256)<<5),104);
     {
         struct MenuHead *head=(struct MenuHead *)context;

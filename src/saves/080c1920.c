@@ -5,7 +5,7 @@ extern u8 ReadSaveByte(unsigned key);
 extern u8 CoreFrontier_0009AA10(void *object);
 extern u8 BattleDependency_00133BC4(void *unit);
 extern void *CoreFrontier_000970E8(void *owner, void *unit);
-extern u8 contextFlags;
+extern u8 gLink;
 
 
 int ContextPassesRelatedUnitRule(struct Context *context)
@@ -24,7 +24,7 @@ check_related:
             goto denied;
         else
             goto allowed;
-    } else if (contextFlags & 8)
+    } else if (gLink & 8)
         goto allowed;
 denied:
     return 0;

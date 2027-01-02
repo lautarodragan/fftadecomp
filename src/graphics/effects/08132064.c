@@ -19,12 +19,12 @@ typedef struct {
     u16 flags;
 } FlaggedObject;
 
-extern BufferCopier data_0836D4BC[];
+extern BufferCopier gCopyBytes[];
 extern const u8 data_083A8C0C[];
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 
 /* Complete [0x08132064, 0x081320E8): 132 bytes, pool words at 0x081320E0 and
- * 0x081320E4 (data_0836D4BC, data_083A8C0C).
+ * 0x081320E4 (gCopyBytes, data_083A8C0C).
  */
 void EffectCallback_00132064(FlaggedObject *object)
 {
@@ -34,17 +34,17 @@ void EffectCallback_00132064(FlaggedObject *object)
 
     if (object->flags & 0x10)
         return;
-    data_0836D4BC[0](table, data_083A8C0C, 8);
+    gCopyBytes[0](table, data_083A8C0C, 8);
     count = 8;
     /* Both exits are in the ROM: cmp r6, #8; bgt at 0x081320CA and
      * cmp r5, #0; bne at 0x081320CE. */
     for (i = 1; i <= 8 && count != 0; i++, count--) {
-        s32 index = (s16)func_08002804() % count;
+        s32 index = (s16)NextRandom() % count;
         s32 rest;
 
         object->unit->order[i] = table[index];
         rest = count - index - 1;
         if (rest != 0)
-            data_0836D4BC[0](&table[index], &table[index + 1], rest);
+            gCopyBytes[0](&table[index], &table[index + 1], rest);
     }
 }

@@ -3,7 +3,7 @@
 
 #include "ffta/unsigned_types.h"
 struct InputSnapshot { u16 held; volatile u16 pressed; };
-extern struct InputSnapshot gInputSnapshot;
+extern struct InputSnapshot gKeys;
 
 struct StreamContext {
     u8 unaccessed0[8];
@@ -22,7 +22,7 @@ void UpdateDialogText(void)
     struct StreamContext **stream_slot = (struct StreamContext **)ADDRESS_0200918C;
     goto advance;
 check_input:
-    input = &gInputSnapshot;
+    input = &gKeys;
     if (input->pressed & 3)
         skip = 1;
     if ((*stream_slot)->yield_requested == 1 || skip == 0)

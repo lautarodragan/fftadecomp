@@ -33,7 +33,7 @@ typedef struct {
 
 extern u8 data_030027A4;
 extern u16 data_030027F0;
-extern DisplayState08031698 data_03000EA0;
+extern DisplayState08031698 gInterrupts;
 
 void func_08031698(void)
 {
@@ -41,5 +41,5 @@ void func_08031698(void)
     data_030027F0 = 0x1346;
     // plausible: the slot holds func_08031624 with the Thumb bit set
     ((DisplayCallbacks08031698 *)ADDRESS_030008D0)->callback_10 = ADDRESS_08031625;
-    data_03000EA0.flags_06 |= 4;
+    gInterrupts.flags_06 |= 4;
 }

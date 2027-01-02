@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 struct MenuPanelContext { void *parent; void *opaque4; void *panels[2]; u8 flags[2]; };
 extern struct MenuPanelContext *gMenuContext;
-extern u8 *GetPanelData(void *);
+extern u8 *GetTaskData(void *);
 
 unsigned QueryMenuCompletion(void)
 {
@@ -13,7 +13,7 @@ unsigned QueryMenuCompletion(void)
         struct MenuPanelContext *context=gMenuContext;
         void *handle=context->panels[i];
         if(handle!=0) {
-            if(GetPanelData(handle)[2]!=0) ++busy;
+            if(GetTaskData(handle)[2]!=0) ++busy;
             ++registered;
         } else missing_flags+=context->flags[i];
     }

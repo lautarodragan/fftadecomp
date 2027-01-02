@@ -23,7 +23,7 @@ extern struct JobMenuDisplays gNativeJobMenuDisplays;
 extern void *ConfigureNativeJobMenuWindow(u32,u8,u32,u32,u8*,u8*,u8*,u8*,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32) asm("RetailCall_0808a268");
 extern u16 *ResolveNativeJobMenuTilemap(u32,u32,u32,u32) asm("RetailCall_0808b8e4");
 extern void FillNativeJobMenuPairedRows(u32,u16*,u16,u16) asm("RetailCall_0808b858");
-extern void CopyNativeJobMenuHalfwords(const void*,void*,u32) asm("RetailCall_0814186c");
+extern void CpuSet(const void*,void*,u32);
 extern void WriteNativeJobMenuTilePairs(u32,u16*,u16,u16,u16) asm("RetailCall_0808b7c0");
 void InitializeNativeJobMenuWindow(u32) asm("CoreScene34_00085678");
 void InitializeNativeJobMenuWindow(u32 configuration)
@@ -45,6 +45,6 @@ void InitializeNativeJobMenuWindow(u32 configuration)
     gNativeJobMenuDisplays.field_379=2;
     FillNativeJobMenuPairedRows(4,ResolveNativeJobMenuTilemap(4,1,0,0),0,12);
     zero=0;
-    CopyNativeJobMenuHalfwords(&zero,(void *)0x0600B4E0,0x010002C0);
+    CpuSet(&zero,(void *)0x0600B4E0,0x010002C0);
     WriteNativeJobMenuTilePairs(4,ResolveNativeJobMenuTilemap(4,1,0,0),423,12,0xC000);
 }

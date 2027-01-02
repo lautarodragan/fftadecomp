@@ -19,7 +19,7 @@ typedef struct {
     u8 palette;
 } State0806F6AC;
 
-extern s32 func_08142950(s32 numerator, s32 denominator);
+extern s32 __modsi3(s32 numerator, s32 denominator);
 extern void func_0802ACA0(u16 *entries, u16 first, u8 second, u16 count);
 
 /* Complete [0x0806F6AC, 0x0806F7B8): 268 bytes, 129 instructions. */
@@ -27,7 +27,7 @@ void func_0806F6AC(State0806F6AC *state, u8 position, u8 selection, u8 palette)
 {
     u8 width = state->width;
     u16 start = width * position * 2;
-    u16 tile = width * func_08142950(selection, state->selection_count + 1) * 2;
+    u16 tile = width * __modsi3(selection, state->selection_count + 1) * 2;
     u16 cursor = start;
     u16 i = 0;
 

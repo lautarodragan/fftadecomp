@@ -12,12 +12,12 @@ struct TaskData080D6194 {
     u8 flags;
 };
 
-extern struct TaskData080D6194 *func_08005BFC(void *task);
+extern struct TaskData080D6194 *GetTaskData(void *task);
 
 /* Complete [0x080D6194, 0x080D61BA): 38 bytes, 18 instructions. */
 void func_080D6194(void *task, u8 enabled)
 {
-    struct TaskData080D6194 *data = func_08005BFC(task);
+    struct TaskData080D6194 *data = GetTaskData(task);
 
     if (enabled)
         data->flags |= 2;

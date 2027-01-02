@@ -4,8 +4,6 @@
 .thumb_set ActorPoint, 0x080dbda1
 .global Coordinates
 .thumb_set Coordinates, 0x080d6099
-.global Copy
-.thumb_set Copy, 0x081443fd
 .global Path
 .thumb_set Path, 0x080d62cd
 .global Poll

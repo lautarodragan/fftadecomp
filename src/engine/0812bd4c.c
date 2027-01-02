@@ -70,22 +70,22 @@ extern const Graphic0812BD4C data_083A832C[];
 extern const u8 data_08A1BEDC[];
 extern u8 data_03003960[];
 extern u8 data_06008A40[];
-extern BufferCopier0812BD4C const data_0836D4BC[];
-extern Background0812BD4C data_03000990;
-extern InputState data_03000000;
+extern BufferCopier0812BD4C const gCopyBytes[];
+extern Background0812BD4C gBackground3;
+extern InputState gKeys;
 
 extern const u8 *func_080CBABC(u32 index);
-extern void func_08000ADC(void *entry, const void *source, void *destination,
+extern void QueueDmaCopy32(void *entry, const void *source, void *destination,
                          u16 words);
-extern void func_08000BAC(void *request, u32 source, void *destination,
+extern void QueueDmaCopyRows16(void *request, u32 source, void *destination,
                          u16 width, u16 height, u16 source_stride,
                          u16 destination_stride);
-extern void func_08007620(Ramp0812BD4C *ramp, s16 first, s16 second,
+extern void InitializeLine16(Ramp0812BD4C *ramp, s16 first, s16 second,
                           s16 target, s16 duration);
-extern void func_080076F4(Ramp0812BD4C *ramp);
-extern u32 func_08007894(const Ramp0812BD4C *ramp);
-extern void *func_081443FC(void *destination, const void *source, u32 size);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void StepLine16(Ramp0812BD4C *ramp);
+extern u32 IsLineDone16(const Ramp0812BD4C *ramp);
+extern void *memcpy(void *destination, const void *source, u32 size);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 u32 func_0812BD4C(void *task, Descriptor0812BD4C *descriptor,
                   Payload0812BD4C *payload)
@@ -109,7 +109,7 @@ u32 func_0812BD4C(void *task, Descriptor0812BD4C *descriptor,
             payload->delay = 2;
         if (payload->hold < 2)
             payload->hold = 2;
-        func_081443FC(&payload->saved, &g_control_flags_03000940, 0x50);
+        memcpy(&payload->saved, &gDisplayRegisters, 0x50);
         break;
     }
     case 1:
@@ -120,21 +120,21 @@ u32 func_0812BD4C(void *task, Descriptor0812BD4C *descriptor,
         s32 step;
         s32 i;
 
-        data_0836D4BC[0](data_03003960, func_080CBABC(0x19), 0x20);
+        gCopyBytes[0](data_03003960, func_080CBABC(0x19), 0x20);
         graphic = data_08A1BEDC + payload->graphic->offset;
         destination = data_06008A40;
         step = payload->graphic->size >> 2;
         for (i = 0; i < 4; i++) {
-            func_08000ADC(payload->transfers[i], graphic, destination,
+            QueueDmaCopy32(payload->transfers[i], graphic, destination,
                           step >> 2);
             graphic += step;
             destination += step;
         }
-        g_control_flags_03000940.display |= 0x800;
-        g_control_flags_03000940.bldcnt_lo = 0x48;
-        g_control_flags_03000940.bldcnt_hi = 0x33;
-        g_control_flags_03000940.bldalpha_lo = 0;
-        g_control_flags_03000940.bldalpha_hi = 0x10;
+        gDisplayRegisters.display |= 0x800;
+        gDisplayRegisters.bldcnt_lo = 0x48;
+        gDisplayRegisters.bldcnt_hi = 0x33;
+        gDisplayRegisters.bldalpha_lo = 0;
+        gDisplayRegisters.bldalpha_hi = 0x10;
         descriptor->phase = 0x101;
         break;
     }
@@ -142,31 +142,31 @@ u32 func_0812BD4C(void *task, Descriptor0812BD4C *descriptor,
         if (payload->delay != 0)
             payload->delay--;
         if (payload->delay == 1)
-            func_08000BAC(payload->window, payload->graphic->source,
-                          data_03000990.screen, 0x1E, 0x14, 0x3C, 0x40);
+            QueueDmaCopyRows16(payload->window, payload->graphic->source,
+                          gBackground3.screen, 0x1E, 0x14, 0x3C, 0x40);
         if (payload->delay == 0) {
-            func_08007620(&payload->ramp, 0, 0, 0x10, payload->fade_in);
+            InitializeLine16(&payload->ramp, 0, 0, 0x10, payload->fade_in);
             payload->next_phase = 0x103;
             descriptor->phase = 0x102;
         }
         break;
     case 0x102:
     case 0x104:
-        if (func_08007894(&payload->ramp)) {
+        if (IsLineDone16(&payload->ramp)) {
             descriptor->phase = payload->next_phase;
         } else {
-            func_080076F4(&payload->ramp);
-            g_control_flags_03000940.bldalpha_lo = payload->ramp.value;
-            g_control_flags_03000940.bldalpha_hi = 0x10 - payload->ramp.value;
+            StepLine16(&payload->ramp);
+            gDisplayRegisters.bldalpha_lo = payload->ramp.value;
+            gDisplayRegisters.bldalpha_hi = 0x10 - payload->ramp.value;
         }
         break;
     case 0x105:
-        if (data_03000000.pressed & 1)
+        if (gKeys.pressed & 1)
             descriptor->phase = 0x104;
         break;
     case 0x103:
         if (payload->hold == 0 || --payload->hold == 0) {
-            func_08007620(&payload->ramp, 0x10, 0, 0, payload->fade_out);
+            InitializeLine16(&payload->ramp, 0x10, 0, 0, payload->fade_out);
             payload->next_phase = 0x106;
             if (payload->index == 0x10)
                 descriptor->phase = 0x105;
@@ -176,19 +176,19 @@ u32 func_0812BD4C(void *task, Descriptor0812BD4C *descriptor,
         break;
     case 0x106: {
         /* CpuFill16(0, screen, 0x500), the SDK's fill written out: vu16
-         * as volatile u16, CpuSet as func_0814186C and 0x01000280 as
+         * as volatile u16, CpuSet as CpuSet and 0x01000280 as
          * CPU_SET_16BIT | CPU_SET_SRC_FIXED | 0x280.  The slot's address is
          * formed at 0x0812BFAE, before the zero at 0x0812BFB0, as for a
          * volatile temporary. */
         {
             volatile u16 tmp = 0;
-            func_0814186C((void *)&tmp, data_03000990.screen, 0x01000280);
+            CpuSet((void *)&tmp, gBackground3.screen, 0x01000280);
         }
-        g_control_flags_03000940.display = payload->saved.display;
-        g_control_flags_03000940.bldcnt_lo = payload->saved.bldcnt_lo;
-        g_control_flags_03000940.bldcnt_hi = payload->saved.bldcnt_hi;
-        g_control_flags_03000940.bldalpha_lo = payload->saved.bldalpha_lo;
-        g_control_flags_03000940.bldalpha_hi = payload->saved.bldalpha_hi;
+        gDisplayRegisters.display = payload->saved.display;
+        gDisplayRegisters.bldcnt_lo = payload->saved.bldcnt_lo;
+        gDisplayRegisters.bldcnt_hi = payload->saved.bldcnt_hi;
+        gDisplayRegisters.bldalpha_lo = payload->saved.bldalpha_lo;
+        gDisplayRegisters.bldalpha_hi = payload->saved.bldalpha_hi;
         if (payload->notify != 0)
             payload->target->active = 1;
         descriptor->phase = 3;

@@ -89,7 +89,7 @@ typedef struct {
 typedef void (*BufferCopier080AADBC)(void *destination, const void *source,
                                     u32 size);
 
-extern BufferCopier080AADBC const data_0836D4BC[];
+extern BufferCopier080AADBC const gCopyBytes[];
 extern const Sprite data_08394568;
 
 extern void func_080A9B00(Debris *debris);
@@ -97,13 +97,13 @@ extern void func_0809D66C(s8 direction, s8 *x, s8 *z);
 extern void func_0809836C(Actor *actor, u16 animation, s8 direction, u16 command);
 extern s32 func_08099C34(Actor *actor);
 extern u32 func_08099C64(const Actor *actor);
-extern void func_08141520(u16 sound);
-extern void func_08141570(s32 player, u16 song);
+extern void PlaySoundOnOwnPlayer(u16 sound);
+extern void PlaySoundOn(s32 player, u16 song);
 extern void func_080A92E4(u16 mode, s16 x, s16 y, s16 z, u32 effect);
 extern void func_080A7EC4(u16 command);
 extern void func_0809A570(Actor *actor, u32 clear, u32 set);
 extern void func_080A8390(s8 first, s8 second, s8 *left, s8 *right);
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 extern int abs(int value);
 extern void func_080E2C00(const void *effect, s16 x, s16 y, s16 z, u8 argument, u8 status);
 extern u8 func_080A9E6C(State *state, s32 distance);
@@ -154,7 +154,7 @@ u32 func_080AADBC(State *state, Actor *target, u32 unused, const void *effect)
                 if (state->mode == 0) {
                     if (i != 0) {
                         func_080A92E4(0, target->x, target->y, target->z, 0x15);
-                        func_08141570(2, 0x8D);
+                        PlaySoundOn(2, 0x8D);
                     }
                 } else {
                     func_080A7EC4(state->animation);
@@ -165,9 +165,9 @@ u32 func_080AADBC(State *state, Actor *target, u32 unused, const void *effect)
                         func_0809A570(target, 0, 0x200);
                     if (right)
                         func_0809A570(target, 0, 0x400);
-                    state->effect_x = (s16)func_08002804() % 17 + target->x - 16;
-                    state->effect_y = (s16)((s16)func_08002804() % 17 + 4) + target->y;
-                    state->effect_z = (s16)func_08002804() % 17 + target->z - 16;
+                    state->effect_x = (s16)NextRandom() % 17 + target->x - 16;
+                    state->effect_y = (s16)((s16)NextRandom() % 17 + 4) + target->y;
+                    state->effect_z = (s16)NextRandom() % 17 + target->z - 16;
                     state->effect_flag = 0;
                     state->effect_flag2 = 0;
                     func_080E2C00(effect, state->effect_x, state->effect_y, state->effect_z,
@@ -219,7 +219,7 @@ u32 func_080AADBC(State *state, Actor *target, u32 unused, const void *effect)
         state->motion.velocity = 0x800;
         state->actor->y = state->motion.height >> 8;
         func_0809836C(state->actor, 7, state->direction, state->animation);
-        data_0836D4BC[0](&state->sprite, &data_08394568, sizeof(state->sprite));
+        gCopyBytes[0](&state->sprite, &data_08394568, sizeof(state->sprite));
         /* The ROM forms the entry's address before the loop
          * (0x080AB0F2) and patches its tile after it. */
         oam = state->sprite.oam;
@@ -238,7 +238,7 @@ u32 func_080AADBC(State *state, Actor *target, u32 unused, const void *effect)
         Motion *motion = &state->motion;
 
         if (event == 0) {
-            func_08141520(0x7F);
+            PlaySoundOnOwnPlayer(0x7F);
             state->flags |= 0xC;
             for (i = 0; i < 2; i++) {
                 state->debris[i].x = state->actor->x;
@@ -246,7 +246,7 @@ u32 func_080AADBC(State *state, Actor *target, u32 unused, const void *effect)
                 state->debris[i].z = state->actor->z;
                 state->debris[i].motion.destination = 0;
                 state->debris[i].motion.velocity =
-                    (((s16)((s16)func_08002804() % 7) + 3) * i + 3) << 8;
+                    (((s16)((s16)NextRandom() % 7) + 3) * i + 3) << 8;
                 if (state->step_x)
                     state->debris[i].motion.height = abs(target->x - state->actor->x) << 8;
                 else

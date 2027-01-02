@@ -19,9 +19,9 @@ typedef struct TransferState {
 } TransferState;
 
 extern TransferState gMapGrid;
-extern u16 data_03003860;
+extern u16 gPaletteBuffer;
 extern u16 gBackdropColors[161];
-extern void func_0814186C(const void *source, void *destination, u32 count);
+extern void CpuSet(const void *source, void *destination, u32 count);
 
 /* 0801DCB8..0801DD00: 72 bytes, 29 instructions. */
 void SetBackdropColors(const u16 *source)
@@ -31,9 +31,9 @@ void SetBackdropColors(const u16 *source)
     if (gMapGrid.enabled) {
         gMapGrid.pending = 1;
         gMapGrid.source = source;
-        data_03003860 = source[0];
+        gPaletteBuffer = source[0];
     } else {
-        func_0814186C(source, gBackdropColors, 161);
+        CpuSet(source, gBackdropColors, 161);
         gBackdropColors[160] = gBackdropColors[0];
     }
 }

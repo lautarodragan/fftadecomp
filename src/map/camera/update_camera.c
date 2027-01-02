@@ -23,8 +23,8 @@ struct CoordinateStatePrefix {
 typedef char CurveSize[sizeof(struct CoordinateCurve)==44?1:-1];
 typedef char StateSize[sizeof(struct CoordinateStatePrefix)==148?1:-1];
 extern struct CoordinateStatePrefix gMapView;
-extern void AdvanceCoordinateCurve(struct CoordinateCurve *);
-extern u32 IsCoordinateCurveComplete(const struct CoordinateCurve *);
+extern void StepLine(struct CoordinateCurve *);
+extern u32 IsLineDone(const struct CoordinateCurve *);
 extern void UpdateEasedCamera(void);
 extern void SetCamera(int,s16);
 void UpdateCamera(void)
@@ -35,14 +35,14 @@ void UpdateCamera(void)
         } else {
             struct CoordinateCurve *curve_x = &gMapView.curves[0];
             struct CoordinateCurve *curve_y;
-            AdvanceCoordinateCurve(curve_x);
+            StepLine(curve_x);
             curve_y = &gMapView.curves[1];
-            AdvanceCoordinateCurve(curve_y);
+            StepLine(curve_y);
             /* Native uses the genuine low-half X view, but reads Y as a word. */
             SetCamera(curve_x->from_x.halves.low,
                                   (s16)curve_y->from_x.word);
-            if (IsCoordinateCurveComplete(curve_x)) {
-                if (IsCoordinateCurveComplete(curve_y))
+            if (IsLineDone(curve_x)) {
+                if (IsLineDone(curve_y))
                     gMapView.active = 0;
             }
         }

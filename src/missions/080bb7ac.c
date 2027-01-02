@@ -78,8 +78,8 @@ typedef struct WeightedActorPresentation {
 typedef void (*BufferInitializer)(void *destination, u32 size);
 typedef void (*BufferFiller)(void *destination, u32 size, u32 value);
 
-extern BufferInitializer const gWeightedPresentationClearCallbacks[] __asm__("g_callbacks_0836D4B8");
-extern BufferFiller const gWeightedPresentationFillCallbacks[] __asm__("data_0836D4C0");
+extern BufferInitializer const gClearBytes[];
+extern BufferFiller const gFillBytes[];
 extern u8 gWeightedPresentationFillTarget[] __asm__("data_03003B20");
 
 extern void BeginBattleActionWorkspace(void) __asm__("func_080A9270");
@@ -93,7 +93,7 @@ extern u32 PollBattleCoordinateTransition(void) __asm__("func_08096F7C");
 extern s32 ChooseBattleDisplacementDirection(s8 dx, s8 dz) __asm__("func_0809D6BC");
 extern void ApplyActorVisualOperation(WeightedPresentationActorView *node, u16 action, s8 direction,
                           u16 item) __asm__("func_0809836C");
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern void RegisterBattleWorkspaceEffectAtCoordinates(u16 mode, s16 x, s16 y, s16 z, u32 effect) __asm__("func_080A92E4");
 extern void WriteGameFlag(u16 bit_index, u16 enabled) __asm__("func_080C9574");
 /* Both return a u8 here, where src/080BB4F8.c and src/080BB424.c return u32
@@ -151,7 +151,7 @@ s32 StepWeightedActorPresentation(WeightedActorPresentation *state)
         BattleWorkspaceHook();
         /* 13 entries of 6 motion_records each. */
         state->motion_records = AllocateGlobalPoolBytes(WEIGHTED_PRESENTATION_ALLOCATION_BYTES);
-        gWeightedPresentationClearCallbacks[0](state->motion_records, WEIGHTED_PRESENTATION_ALLOCATION_BYTES);
+        gClearBytes[0](state->motion_records, WEIGHTED_PRESENTATION_ALLOCATION_BYTES);
         state->phase = WEIGHTED_PRESENTATION_FOCUS_SOURCE;
         break;
     case WEIGHTED_PRESENTATION_FOCUS_ENTRY:
@@ -178,11 +178,11 @@ s32 StepWeightedActorPresentation(WeightedActorPresentation *state)
                       ChooseBattleDisplacementDirection((target->x >> 5) - (source_actor->x >> 5),
                                     (target->z >> 5) - (source_actor->z >> 5)),
                       0);
-        g_control_flags_03000940.bldcnt_lo = 0x40;
-        g_control_flags_03000940.bldcnt_hi = 0x3F;
-        g_control_flags_03000940.bldalpha_lo = 10;
-        g_control_flags_03000940.bldalpha_hi = 16;
-        gWeightedPresentationFillCallbacks[0](gWeightedPresentationFillTarget, 0x20, 0xFF);
+        gDisplayRegisters.bldcnt_lo = 0x40;
+        gDisplayRegisters.bldcnt_hi = 0x3F;
+        gDisplayRegisters.bldalpha_lo = 10;
+        gDisplayRegisters.bldalpha_hi = 16;
+        gFillBytes[0](gWeightedPresentationFillTarget, 0x20, 0xFF);
         for (i = 0; i < state->entry_count; i++) {
             for (j = 0; j < WEIGHTED_PRESENTATION_MOTIONS_PER_ENTRY; j++)
                 state->motion_count += InitializeWeightedActorMotionRecord(
@@ -195,7 +195,7 @@ s32 StepWeightedActorPresentation(WeightedActorPresentation *state)
         state->phase = WEIGHTED_PRESENTATION_FOCUS_ENTRY;
         PushWeightedPresentationState(state);
         state->phase = WEIGHTED_PRESENTATION_WAIT_SOURCE_DELAY;
-        func_08141520(0x98);
+        PlaySoundOnOwnPlayer(0x98);
         break;
     }
     case WEIGHTED_PRESENTATION_WAIT_SOURCE_DELAY:
@@ -215,7 +215,7 @@ s32 StepWeightedActorPresentation(WeightedActorPresentation *state)
         break;
     case WEIGHTED_PRESENTATION_WAIT_ENTRY_DELAY:
         if (++state->timer > 89) {
-            func_08141520(0x1F6);
+            PlaySoundOnOwnPlayer(0x1F6);
             if (++state->selected_entry >= state->entry_count) {
                 state->phase = WEIGHTED_PRESENTATION_APPLY_AND_CLEANUP;
                 PushWeightedPresentationState(state);
@@ -232,8 +232,8 @@ s32 StepWeightedActorPresentation(WeightedActorPresentation *state)
             PopWeightedPresentationState(state);
         break;
     case WEIGHTED_PRESENTATION_APPLY_AND_CLEANUP:
-        g_control_flags_03000940.bldcnt_lo = 0;
-        g_control_flags_03000940.bldcnt_hi = 0;
+        gDisplayRegisters.bldcnt_lo = 0;
+        gDisplayRegisters.bldcnt_hi = 0;
         EndBattleActionWorkspace();
         ReleaseGlobalPoolAllocation(state->motion_records);
         state->motion_count = 0;

@@ -38,7 +38,7 @@ typedef struct {
     void *record_task;
 } State;
 
-extern u16 data_03003860[][16];
+extern u16 gPaletteBuffer[][16];
 extern const u8 data_083A6B04[];
 extern const u8 data_083A6B1C[];
 extern const u8 data_088F46CC[];
@@ -58,8 +58,8 @@ extern void func_080E064C(Motion *);
 extern void func_080DAC80(void *, s16, s16, u16, u16);
 extern void MapToScreen(s16, s16, s16 *, s16 *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
-extern u16 func_080035D0(u8);
-extern u32 func_080035A8(u8);
+extern u16 GetFirstBlendTargetBit(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void func_080DBED4(u32, u32, u32, void *);
 
 u32 func_0811B888(void *owner, Event *event, State *s)
@@ -69,7 +69,7 @@ u32 func_0811B888(void *owner, Event *event, State *s)
     switch (event->phase) {
     case 0:
         s->startup = func_080D7A70(data_083A6B04, 2, owner);
-        data_03003860[6][1] = 0x396D;
+        gPaletteBuffer[6][1] = 0x396D;
         break;
     case 1:
         func_080D35D8();
@@ -83,18 +83,18 @@ u32 func_0811B888(void *owner, Event *event, State *s)
         bar = s->bar;
         bar[0] = func_080DAB84(1, 0, 0, owner);
         bar[1] = func_080DAB84(0, 0, 0, owner);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 0xa0;
-        g_control_flags_03000940.win1h_hi = 0;
-        g_control_flags_03000940.win1h_lo = 0;
-        g_control_flags_03000940.win1v_hi = 0;
-        g_control_flags_03000940.win1v_lo = 0xa0;
-        g_control_flags_03000940.winin_lo = 0x3f & ~func_080035D0(2);
-        g_control_flags_03000940.winin_hi = 0x3f;
-        g_control_flags_03000940.winout_lo = 0x3f & ~func_080035D0(2);
-        g_control_flags_03000940.display |= 0x6000;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 0xa0;
+        gDisplayRegisters.win1h_hi = 0;
+        gDisplayRegisters.win1h_lo = 0;
+        gDisplayRegisters.win1v_hi = 0;
+        gDisplayRegisters.win1v_lo = 0xa0;
+        gDisplayRegisters.winin_lo = 0x3f & ~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.winin_hi = 0x3f;
+        gDisplayRegisters.winout_lo = 0x3f & ~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.display |= 0x6000;
         func_080D9BA8(bar[0], 1);
         func_080D9BA8(bar[1], 1);
         func_080E0608(&s->first, 0, 0x78, 0x28);
@@ -120,9 +120,9 @@ u32 func_0811B888(void *owner, Event *event, State *s)
         s->timeline = func_080D3F08(s->timeline);
         if (s->timeline != 0)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
-        g_control_flags_03000940.display &= 0x9fff;
-        g_control_flags_03000940.bldcnt_lo = 0;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+        gDisplayRegisters.display &= 0x9fff;
+        gDisplayRegisters.bldcnt_lo = 0;
         func_080DBED4(0, 0, 0, 0);
         event->phase++;
         break;

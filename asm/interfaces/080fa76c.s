@@ -30,7 +30,3 @@
 .set data_0839CA4A, 0x0839ca4a
 .global data_0894D9E4
 .set data_0894D9E4, 0x0894d9e4
-.global func_080032F8
-.thumb_set func_080032F8, 0x080032f9
-.global func_08141864
-.thumb_set func_08141864, 0x08141865

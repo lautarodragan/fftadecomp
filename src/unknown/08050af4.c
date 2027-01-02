@@ -1,7 +1,7 @@
 #include "ffta/unsigned_types.h"
 typedef signed short s16;
 extern u32 GetLastListIndex(void*);
-extern void PlayMenuSound(u32) asm("RetailCall_08141540");
+extern void PlaySound(u32);
 extern void RefreshPage(void*) asm("RetailCall_0804f948");
 void MoveMenuPage(u8 *context,u8 direction) asm("CoreRegion_00050AF4");
 void MoveMenuPage(u8 *context,u8 direction) {
@@ -26,6 +26,6 @@ void MoveMenuPage(u8 *context,u8 direction) {
  }
  if(oldtop!=top || view[17]!=selection) {
   destination[0]=top;destination[1]=selection;
-  PlayMenuSound(109);RefreshPage(context);
+  PlaySound(109);RefreshPage(context);
  }
 }

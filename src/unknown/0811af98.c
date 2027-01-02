@@ -43,7 +43,7 @@ typedef struct {
     u8 unknown_00[12];
 } Rectangle0811AF98;
 
-extern u16 data_03003860[][16];
+extern u16 gPaletteBuffer[][16];
 extern const u8 data_083A688C[];
 extern const u8 data_088F46CC[];
 extern const u8 data_083A6988[];
@@ -67,7 +67,7 @@ extern void MapToScreen(s16, s16, s16 *, s16 *);
 extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
 extern void SetSpriteObjectMode(void *, u8);
-extern u16 func_080035D0(u8);
+extern u16 GetFirstBlendTargetBit(u8);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080D3F08(void *);
 extern void ClearMapRectangle(const Rectangle0811AF98 *, u8);
@@ -75,7 +75,7 @@ extern void RequestMapRedraw(void);
 extern void *RemoveSpriteIfFinished(void *);
 extern void *func_080D4774(void *);
 extern void *func_080D6134(void *);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 
 u32 func_0811AF98(void *task, Descriptor0811AF98 *descriptor,
                   Payload0811AF98 *payload)
@@ -84,7 +84,7 @@ u32 func_0811AF98(void *task, Descriptor0811AF98 *descriptor,
     case 0:
         payload->index = descriptor->kind - 0x6B;
         payload->startup = func_080D7A70(data_083A688C, 5, task);
-        data_03003860[6][1] = 0x7FFF;
+        gPaletteBuffer[6][1] = 0x7FFF;
         break;
     case 1:
         func_080D35D8();
@@ -107,9 +107,9 @@ u32 func_0811AF98(void *task, Descriptor0811AF98 *descriptor,
                                         payload->x, payload->y, 0x34C,
                                         0, 0, 0);
         SetSpriteObjectMode(payload->sprite, 2);
-        g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(2);
-        g_control_flags_03000940.winout_hi = 0x3F;
-        g_control_flags_03000940.display |= 0x8000;
+        gDisplayRegisters.winout_lo = 0x3F & ~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.winout_hi = 0x3F;
+        gDisplayRegisters.display |= 0x8000;
         payload->record_task = func_080DFD8C(data_083A699C, 1, 4, 0x40, task);
         descriptor->phase++;
         break;
@@ -139,9 +139,9 @@ u32 func_0811AF98(void *task, Descriptor0811AF98 *descriptor,
         payload->window = func_080D6134(payload->window);
         if (payload->window != 0)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
-        g_control_flags_03000940.display &= 0x7FFF;
-        g_control_flags_03000940.bldcnt_lo = 0;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+        gDisplayRegisters.display &= 0x7FFF;
+        gDisplayRegisters.bldcnt_lo = 0;
         descriptor->phase = 2;
         break;
     }

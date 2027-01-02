@@ -26,7 +26,7 @@ typedef struct {
 } ScanlineContext;
 
 extern void *func_08022840(u32 size);
-extern void func_08000D48(u32 channel, const void *source, void *destination,
+extern void StartHBlankDma(u32 channel, const void *source, void *destination,
                          u32 control);
 
 /* An inlined copy of func_08092084 (src/08092084.c), as src/080901A8.c
@@ -46,12 +46,12 @@ ScanlineContext *func_080920F8(s32 channel)
     s32 i;
 
     context = func_08022840(sizeof(*context));
-    g_callbacks_0836D4B8[0](context, sizeof(*context));
+    gClearBytes[0](context, sizeof(*context));
     scanlines = func_08022840(sizeof(*scanlines));
     scanlines->channel = channel;
     context->scanlines = scanlines;
-    g_control_flags_03000940.bldalpha_lo = 0;
-    g_control_flags_03000940.bldalpha_hi = 16;
+    gDisplayRegisters.bldalpha_lo = 0;
+    gDisplayRegisters.bldalpha_hi = 16;
 
     /* The ROM loads the loop-invariant 16 (0x08092138) before the 0
      * (0x0809213A), so EVB is set before EVA.  Literal arguments are
@@ -63,7 +63,7 @@ ScanlineContext *func_080920F8(s32 channel)
         inlined_08092084((u8 *)context->scanlines, i, eva, evb);
     }
 
-    func_08000D48(context->scanlines->channel, context->scanlines,
+    StartHBlankDma(context->scanlines->channel, context->scanlines,
                   (void *)0x04000052, 0x20400001);
     context->mode = 0;
     return context;

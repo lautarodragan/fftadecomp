@@ -27,7 +27,7 @@ typedef struct {
 } Tilemap0808A830;
 
 extern Tilemap0808A830 data_030009E0[];
-extern void func_08000E40(u16 value, void *destination, u16 count);
+extern void DmaFill16(u16 value, void *destination, u16 count);
 
 /* 0x0808A830..0x0808A8C0: 144 bytes, 68 instructions. */
 void func_0808A830(u32 index)
@@ -43,9 +43,9 @@ void func_0808A830(u32 index)
     s32 height = data_030009E0[index].current.bottom - y;
 
     while (height != 0) {
-        func_08000E40(value, first_destination, width);
+        DmaFill16(value, first_destination, width);
         first_destination += 32;
-        func_08000E40(value, second_destination, width);
+        DmaFill16(value, second_destination, width);
         second_destination += 32;
         height--;
     }

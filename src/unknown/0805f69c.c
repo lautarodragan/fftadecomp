@@ -3,8 +3,8 @@ typedef signed char s8;
 typedef struct {u16 kind;u8 untouched[26];} EventPacket;
 extern u8 *gOwner ;
 extern u32 GetListIndex(void *,int) ;
-extern u8 *GetChildData(void *) ;
-extern void SendChildEvent(void *,const EventPacket *) ;
+extern u8 *GetTaskData(void *) ;
+extern void SendTaskEvent(void *,const EventPacket *) ;
 void PublishSelectedMenuContent(u8 *object) ;
 void PublishSelectedMenuContent(u8 *object) {
  EventPacket packet;
@@ -18,8 +18,8 @@ void PublishSelectedMenuContent(u8 *object) {
  owner+=offset;
 
  content=*(void **)owner;
- child=GetChildData(*(void **)(object+12));
+ child=GetTaskData(*(void **)(object+12));
  *(void **)(child+0x108c)=content;
  packet.kind=258;
- SendChildEvent(*(void **)(object+12),&packet);
+ SendTaskEvent(*(void **)(object+12),&packet);
 }

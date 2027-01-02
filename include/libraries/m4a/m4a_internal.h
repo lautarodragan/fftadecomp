@@ -366,7 +366,7 @@ extern void *gMPlayJumpTable[];
 extern struct MixerSource gCgbChans[];
 
 extern const struct MusicPlayer gMPlayTable[NUM_MUSIC_PLAYERS_STATIC];
-extern const struct Song gSongTable[];
+extern const struct Song gSongs[];
 extern const XcmdFunc gXcmdTable[];
 
 extern const u8 gClockTable[];
@@ -388,7 +388,7 @@ u32 umul3232H32(u32 multiplier, u32 multiplicand);
 void SoundMain(void);
 void SoundMainBTM(void *ptr);
 void TrackStop(struct MP2KPlayerState *player, struct MP2KTrack *track);
-void MP2KPlayerMain(struct MP2KPlayerState *);
+void MPlayMain(struct MP2KPlayerState *);
 
 void ClearChain(struct MixerSource *chan);
 void MP2KClearChain(struct MixerSource *chan);
@@ -444,7 +444,7 @@ void MP2K_event_tune(struct MP2KPlayerState *, struct MP2KTrack *);
 void MP2K_event_port(struct MP2KPlayerState *, struct MP2KTrack *);
 void MP2K_event_xcmd(struct MP2KPlayerState *, struct MP2KTrack *);
 void MP2K_event_endtie(struct MP2KPlayerState *, struct MP2KTrack *);
-void MP2K_event_nxx(u8 clock, struct MP2KPlayerState *, struct MP2KTrack *);
+void ply_note(u8 clock, struct MP2KPlayerState *, struct MP2KTrack *);
 
 // extended sound command handler functions
 void MP2K_event_xxx(struct MP2KPlayerState *, struct MP2KTrack *);

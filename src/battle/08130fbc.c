@@ -8,10 +8,10 @@ u32 ActionDependency_00130FBC(void)
       (u8)InitialStateGate(prefix->target) != 0)
    return 0;
  }
- if ((u8)ChargeStateGate(BattleState.current.target) != 0)
+ if ((u8)ChargeStateGate(gTitleResult.current.target) != 0)
   return 0;
  {
-  EffectContext *current = &BattleState.current;
+  EffectContext *current = &gTitleResult.current;
   u32 result;
   if (current->actor == 0 || current->target == 0)
    result = 0;

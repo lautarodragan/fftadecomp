@@ -58,7 +58,7 @@ extern const u8 data_0839E358[];
 extern const u8 data_0839E388[];
 extern const u16 data_0839E39C[];
 extern const u16 data_0839E3A2[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080DD748(void *, s16 *, s16 *, int);
 extern s8 func_080DBC88(void *);
@@ -74,7 +74,7 @@ extern void func_080D615C(void *, s16, s16, s16);
 extern u8 func_080E0690(struct InterpolationState *);
 extern void *func_080D6134(void *);
 extern void *func_080D3F08(void *);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D4774(void *);
 
 /* Target: complete [0x080FF2C4, 0x080FF5C8), 772 bytes:
@@ -159,8 +159,8 @@ u32 func_080FF2C4(void *task, struct Descriptor *descriptor, struct Payload *pay
         if (payload->resource_task != 0)
             break;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         payload->effect_task = func_080D4774(payload->effect_task);
         if (payload->effect_task == 0)

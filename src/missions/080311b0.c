@@ -19,14 +19,14 @@ typedef struct {
     u32 unknown_00;
     void *allocation;
 } SceneDisplayAuxiliarySlotView;
-extern u8 gSceneDisplayArenaStorage[] __asm__("g_state_0200F390");
+extern u8 gTitleResult[];
 extern void *gSceneDisplayArenaPool __asm__("data_0200F38C");
 extern CompactSceneDisplayWorkspace *gSceneDisplayWorkspace __asm__("g_state_03002810");
 extern SceneDisplayAuxiliarySlotView gSceneDisplayAuxiliarySlot __asm__("data_03000E30");
-extern void *InitializePool(void *, u32) __asm__("func_080070C8");
-extern void *AllocatePoolBytes(void *, u32) __asm__("func_08007138");
-extern void GetPoolAllocationSize(void *, void *) __asm__("func_0800717C");
-extern void BiosCpuSet(const void *, void *, u32) __asm__("func_0814186C");
+extern void *InitializeHeap(void *, u32);
+extern void *AllocateMemory(void *, u32);
+extern void GetAllocationSize(void *, void *);
+extern void CpuSet(const void *, void *, u32);
 void InitializeCompactSceneDisplayWorkspace(void) __asm__("func_080311B0");
 void InitializeCompactSceneDisplayWorkspace(void)
 {
@@ -35,32 +35,32 @@ void InitializeCompactSceneDisplayWorkspace(void)
     void **pool;
     CompactSceneDisplayWorkspace **state;
     SceneDisplayAuxiliarySlotView *other;
-    gSceneDisplayArenaPool = InitializePool(gSceneDisplayArenaStorage, 0xB880);
+    gSceneDisplayArenaPool = InitializeHeap(gTitleResult, 0xB880);
     pool = &gSceneDisplayArenaPool;
     state = &gSceneDisplayWorkspace;
-    buffer_98 = AllocatePoolBytes(*pool, 0x7570);
+    buffer_98 = AllocateMemory(*pool, 0x7570);
     *state = buffer_98;
     {
         u16 *source = &first;
         *source = 0;
-        BiosCpuSet(source, buffer_98, 0x01003AB8);
+        CpuSet(source, buffer_98, 0x01003AB8);
     }
     (*state)->pool = (u32)*pool;
-    buffer_98 = AllocatePoolBytes(*pool, 0x1840);
+    buffer_98 = AllocateMemory(*pool, 0x1840);
     (*state)->buffer_98 = buffer_98;
     {
         u16 *source = &second;
         *source = 0;
-        BiosCpuSet(source, buffer_98, 0x01000C20);
+        CpuSet(source, buffer_98, 0x01000C20);
     }
-    buffer_98 = AllocatePoolBytes(*pool, 0x740);
+    buffer_98 = AllocateMemory(*pool, 0x740);
     other = &gSceneDisplayAuxiliarySlot;
     other->allocation = buffer_98;
     {
         u16 *source = &third;
         *source = 0;
-        BiosCpuSet(source, buffer_98, 0x010003A0);
+        CpuSet(source, buffer_98, 0x010003A0);
     }
-    (*state)->buffer_c08 = AllocatePoolBytes(*pool, 0xF68);
-    GetPoolAllocationSize((void *)(*state)->pool, (*state)->buffer_98);
+    (*state)->buffer_c08 = AllocateMemory(*pool, 0xF68);
+    GetAllocationSize((void *)(*state)->pool, (*state)->buffer_98);
 }

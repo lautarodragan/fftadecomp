@@ -26,7 +26,7 @@ typedef char CheckPayloadSize[(sizeof(Payload) == 52) ? 1 : -1];
 typedef char CheckMotionSize[(sizeof(Motion) == 36) ? 1 : -1];
 extern void GetCamera(s16 *x, s16 *y);
 extern u32 RetailCall_08128708(Motion *motion);
-extern u16 RetailCall_08141860(s16 horizontal, s16 vertical);
+extern u16 ArcTan2(s16 horizontal, s16 vertical);
 static inline void ReadMotionPosition(Motion *motion)
 {
  s16 x, y;
@@ -57,7 +57,7 @@ static inline void StartMotion(Motion *motion, s32 x, s32 y, s32 divisor)
   motion->span = dx;
  else
   motion->span = dy;
- motion->angle = RetailCall_08141860(dx >> 8, dy >> 8) >> 8;
+ motion->angle = ArcTan2(dx >> 8, dy >> 8) >> 8;
  motion->speed = 256;
 }
 

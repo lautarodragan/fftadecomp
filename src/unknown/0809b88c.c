@@ -195,8 +195,8 @@ typedef struct {
     record_u16 heights[32];
 } RecordHeights;
 
-extern volatile record_u8 data_03000940[];
-#define SceneFade (data_03000940[76])
+extern volatile record_u8 gDisplayRegisters[];
+#define SceneFade (gDisplayRegisters[76])
 
 record_u32 AdvanceBattleSceneRecordProgression(void *record)
 {
@@ -356,7 +356,7 @@ record_u32 AdvanceBattleSceneRecordProgression(void *record)
         case 20:
             if (SceneFade <= 15) {
                 if (SceneFade == 0)
-                    RetailCall_08141520(144);
+                    PlaySoundOnOwnPlayer(144);
                 SceneFade++;
             } else {
                 Progression(record)->state = 21;
@@ -393,7 +393,7 @@ record_u32 AdvanceBattleSceneRecordProgression(void *record)
             break;
         case 2:
             workspace = RecordWorkspace;
-            if (RetailCall_08007c84((record_u8 *)workspace + 328,
+            if (StepPathSmoothing((record_u8 *)workspace + 328,
                     (record_u8 *)workspace + 0x464,
                     (record_u8 *)workspace + 0xc64) != 0)
                 break;

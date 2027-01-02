@@ -10,10 +10,6 @@
 .thumb_set ConfigureBlend, 0x080d3f85
 .global ConfigureScript
 .thumb_set ConfigureScript, 0x080d47a1
-.global CpuSet
-.thumb_set CpuSet, 0x0814186d
-.global Mask
-.thumb_set Mask, 0x080035a9
 .global Model
 .thumb_set Model, 0x080d7221
 .global PollAll

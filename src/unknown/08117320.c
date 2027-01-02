@@ -39,7 +39,7 @@ extern u32 ReadDefinitionTargetCount(void *);
 extern void *GetActorNestedRecord(void *);
 extern void SetNestedRecordCurrentValue(void *,u16);
 extern void SelectActorFlag256(void *,u8);
-extern TaskNode *CreateOppositePhaseChild(TaskCallback,u16,const u32 *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const u32 *,TaskNode *);
 extern TaskNode *CreateSequenceStage(const void *,u8,u16,u16,TaskNode *);
 extern TaskNode *PollAndReleaseChild(TaskNode *);
 extern TaskNode *CreateSelectorTask(u32,void *,TaskNode *);
@@ -99,7 +99,7 @@ s32 AdvanceAuthoredTargetSequence(TaskNode *parent,struct TargetSequenceEvent *e
             SetNestedRecordCurrentValue(work->record,36);
             SelectActorFlag256(work->record,1);
             first_event[1]=(u32)work->record;
-            work->first_child=CreateOppositePhaseChild((TaskCallback)RunInitialRecordChild,
+            work->first_child=CreateTask((TaskCallback)RunInitialRecordChild,
                                                        52,first_event,parent);
             work->sequence=CreateSequenceStage(gTargetSequenceStage,1,4,0,parent);
             ++event->phase;
@@ -138,7 +138,7 @@ s32 AdvanceAuthoredTargetSequence(TaskNode *parent,struct TargetSequenceEvent *e
             target_event.delay=event_index;
             target_event.record=GetDefinitionTarget(work->actor,ordinal);
             target_event.actor=work->actor;
-            child=CreateOppositePhaseChild((TaskCallback)RunDirectionalTargetChild,
+            child=CreateTask((TaskCallback)RunDirectionalTargetChild,
                                             28,(const u32 *)&target_event,parent);
             /* The original index is an arbitrary byte. Four is the later poll
              * count, not a proven dynamic bound: do not clamp the original index. */

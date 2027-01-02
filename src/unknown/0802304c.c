@@ -3,20 +3,20 @@ struct TransitionEvent {u8 unknown0[8];u8 active;};
 struct TransitionGroup {u8 unknown0[12];struct TransitionEvent *event;};
 struct TransitionTimer {u8 unknown0[2];u8 mode;u8 unknown3[285];u16 active,duration;};
 extern struct TransitionGroup gTransitionGroup;
-extern struct TransitionTimer gTransitionTimer;
+extern struct TransitionTimer gLink;
 extern u8 ReadMenuMode(u16);
 extern void UpdateMenuTransition(void);
-extern void TriggerMenuTransition(void);
+extern void StopLink(void);
 void PollMenuTransitionTimer(void)
 {
  u32 mode=ReadMenuMode(13);
  if(mode==1) {
   UpdateMenuTransition();
   if(gTransitionGroup.event->active) {
-   if(gTransitionTimer.active || (gTransitionTimer.duration>60 && gTransitionTimer.mode!=3)) {
-    TriggerMenuTransition();
-    gTransitionTimer.active=mode;
-    gTransitionTimer.duration=300;
+   if(gLink.active || (gLink.duration>60 && gLink.mode!=3)) {
+    StopLink();
+    gLink.active=mode;
+    gLink.duration=300;
    }
   }
  }

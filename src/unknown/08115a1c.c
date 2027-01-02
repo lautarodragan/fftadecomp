@@ -12,7 +12,7 @@
 // the 8-pixel rows below it (out of 160, less offset) exceed the row limit.
 
 extern void GetMapPixelBounds(s16 *out);
-extern s32 func_08141870(s32 numerator, s32 denominator);
+extern s32 Div(s32 numerator, s32 denominator);
 
 void func_08115A1C(u32 unused, u16 offset, u16 rows, s16 *x_out, s16 *y_out)
 {
@@ -25,9 +25,9 @@ void func_08115A1C(u32 unused, u16 offset, u16 rows, s16 *x_out, s16 *y_out)
     s32 edge;
 
     GetMapPixelBounds(bounds);
-    x = func_08141870((u16)bounds[4] >> 1, 3);
-    y = func_08141870((u16)bounds[5] >> 1, 3);
-    third = func_08141870((u16)bounds[5], 3);
+    x = Div((u16)bounds[4] >> 1, 3);
+    y = Div((u16)bounds[5] >> 1, 3);
+    third = Div((u16)bounds[5], 3);
     limit = third >> 3;
     if (third & 7)
         limit++;

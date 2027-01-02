@@ -12,10 +12,6 @@
 .set ActionObjectsVariant, 0x0894ace0
 .global ActionTransitionSequences
 .set ActionTransitionSequences, 0x083a17b8
-.global RetailCall_080035a8
-.thumb_set RetailCall_080035a8, 0x080035a9
-.global RetailCall_08005b6c
-.thumb_set RetailCall_08005b6c, 0x08005b6d
 .global RetailCall_080d38b4
 .thumb_set RetailCall_080d38b4, 0x080d38b5
 .global RetailCall_080d3e9c

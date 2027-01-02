@@ -50,7 +50,7 @@ extern MenuContext *g_state_03002810;
 extern RenderObject data_030009E0[];
 extern u8 data_0201F48A;
 extern u8 data_0201F48B;
-extern void func_08141540(u32 sound);
+extern void PlaySound(u32 sound);
 extern void func_08035844(u32 mode);
 extern s32 func_0803D320(void *source);
 extern void func_0803D3DC(void);
@@ -65,7 +65,7 @@ void func_0803D550(s32 slot)
     switch (g_state_03002810->slots[slot].state) {
     case 0: {
         s32 count;
-        func_08141540(100);
+        PlaySound(100);
         g_state_03002810->window->flag_20 = 0;
         g_state_03002810->window->flag_40 = 0;
         func_08035844(0);
@@ -103,7 +103,7 @@ void func_0803D550(s32 slot)
             g_state_03002810->slots[slot].state = 0xff;
         } else {
             if (g_state_03002810->slots[slot].buttons & 1) {
-                func_08141540(100);
+                PlaySound(100);
                 g_state_03002810->mode = 0;
                 data_0201F48A = 4;
                 {
@@ -115,7 +115,7 @@ void func_0803D550(s32 slot)
                 data_0201F48B = 0xff;
                 g_state_03002810->slots[slot].state = 2;
             } else if (g_state_03002810->slots[slot].buttons & 2) {
-                func_08141540(104);
+                PlaySound(104);
                 g_state_03002810->mode = 0;
                 data_0201F48A = 4;
                 {

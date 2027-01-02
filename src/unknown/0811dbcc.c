@@ -10,7 +10,7 @@ struct CoordinatePhaseWork {
     void *resource_a,*resource_b,*prelude,*overlay;
     struct EffectChannel channel;
 };
-extern u16 gDisplayFlags;
+extern u16 gDisplayRegisters;
 extern const u8 gActorPrelude[],gFirstProgram[],gFirstResource[],gFirstPositioned[],gSceneOverlay[],gSecondProgram[],gSecondResourceA[],gSecondResourceB[],gSecondPositioned[];
 extern void ReadActorCoordinates(void*,s16*,s16*) asm("RetailCall_080DBDC8");
 extern void *StartScenePrelude(const void*,u32,void*) asm("RetailCall_080D7A70");
@@ -27,7 +27,7 @@ extern void *PollEffectResource(void*) asm("RetailCall_080D3F08");
 extern void *PollPositionedSequence(void*) asm("RetailCall_080D6134");
 extern u8 IsEffectChannelFinished(struct EffectChannel*) asm("RetailCall_080E0690");
 extern void *StartSecondaryResource(const void*,void*) asm("RetailCall_080D4704");
-extern u32 ReadLayerDisableMask(u32) asm("RetailCall_080035A8");
+extern u32 GetBackgroundDisplayBit(u32);
 extern void SetActorPhaseFlag(void*,u32) asm("RetailCall_080DBEB4");
 extern void *PollSecondaryResource(void*) asm("RetailCall_080D4774");
 typedef char WorkSize[(sizeof(struct CoordinatePhaseWork)==72)?1:-1];
@@ -79,8 +79,8 @@ u32 AdvanceTwoCoordinatePhases(void *owner,struct SceneContext *context,struct C
     }
     case 258:
         if(work->timer==60) {
-            u32 mask=ReadLayerDisableMask(3);
-            gDisplayFlags&=~mask;
+            u32 mask=GetBackgroundDisplayBit(3);
+            gDisplayRegisters&=~mask;
         }
         if(work->timer && !--work->timer) {
             SetActorPhaseFlag(work->actor_a,1);
@@ -93,8 +93,8 @@ u32 AdvanceTwoCoordinatePhases(void *owner,struct SceneContext *context,struct C
         work->positioned=PollPositionedSequence(work->positioned);
         if(work->positioned) break;
         {
-            u32 mask=ReadLayerDisableMask(2);
-            gDisplayFlags&=~mask;
+            u32 mask=GetBackgroundDisplayBit(2);
+            gDisplayRegisters&=~mask;
         }
         context->state=2;
         break;

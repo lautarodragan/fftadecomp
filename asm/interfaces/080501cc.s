@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_08000bac
-.thumb_set RetailCall_08000bac, 0x08000bad
 .global RetailCall_0804ca8c
 .thumb_set RetailCall_0804ca8c, 0x0804ca8d
 .global RetailCall_0804fd24

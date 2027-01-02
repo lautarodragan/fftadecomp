@@ -47,7 +47,7 @@ extern State0803172C *g_state_03002810;
 extern Display0803172C g_state_02002C10;
 extern const u8 data_08391E40[];
 extern Modes0803172C data_030009E0;
-extern Table data_03002720, data_03000880;
+extern Table data_03002720, gVBlankRoutines;
 extern u32 data_030009B0[];
 extern u8 data_03000EC8[];
 extern void *data_0200F38C;
@@ -58,11 +58,11 @@ extern void func_08031698(void);
 extern void func_08031714(void);
 extern void func_080316D0(void);
 extern void func_08031264(void);
-extern void func_08006A7C(void *, u32 *, u8 *, u8);
-extern void func_080069F4(void *, u8);
-extern void func_08006B8C(Table *, u8);
-extern void func_08006B5C(void *);
-extern void func_0800718C(void *);
+extern void InitializeRoutines(void *, u32 *, u8 *, u8);
+extern void RunRoutines(void *, u8);
+extern void RemoveRoutine(Table *, u8);
+extern void DisposeRoutines(void *);
+extern void DisposeHeap(void *);
 extern void func_0803155C(u8, u8 *);
 extern void func_0808B288(u8, u8 *);
 extern void func_08035174(u8, u8 *);
@@ -87,10 +87,10 @@ void func_0803172C(u8 index, u8 *phase)
         g_state_03002810->display->first = 0x78;
         g_state_03002810->display->second = 0xD8;
         g_state_03002810->display->third = 0x9C;
-        func_08006A7C(&data_03002720, data_030009B0, data_03000EC8, 5);
+        InitializeRoutines(&data_03002720, data_030009B0, data_03000EC8, 5);
         func_08031698();
-        func_08006ADC(&data_03000880, 0, (u32)func_0803155C);
-        func_08006ADC(&data_03000880, 1, (u32)func_0808B288);
+        SetRoutine(&gVBlankRoutines, 0, (u32)func_0803155C);
+        SetRoutine(&gVBlankRoutines, 1, (u32)func_0808B288);
         *phase = 2;
         break;
     case 2:
@@ -99,24 +99,24 @@ void func_0803172C(u8 index, u8 *phase)
         g_state_03002810->display->position_a = 0;
         g_state_03002810->display->position_b = 0;
         g_state_03002810->busy = 0;
-        func_08006ADC(&data_03002720, 0, (u32)func_08035174);
+        SetRoutine(&data_03002720, 0, (u32)func_08035174);
         g_state_03002810->phase = 0xB;
         *phase = 0xB;
         break;
     case 0xB:
-        func_080069F4(&data_03002720, 5);
+        RunRoutines(&data_03002720, 5);
         *phase = g_state_03002810->phase;
         break;
     case 0xFD:
-        func_08006B8C(&data_03000880, 0);
-        func_08006B8C(&data_03000880, 1);
+        RemoveRoutine(&gVBlankRoutines, 0);
+        RemoveRoutine(&gVBlankRoutines, 1);
         *phase = 0xFE;
         break;
     case 0xFE:
         func_080316D0();
-        func_08006B5C(&data_03002720);
+        DisposeRoutines(&data_03002720);
         func_08031264();
-        func_0800718C(data_0200F38C);
+        DisposeHeap(data_0200F38C);
         *phase = 0xFF;
         break;
     case 0xFF:

@@ -40,7 +40,7 @@ extern const u8 data_083A0390[];
 extern const u8 data_088F469C[];
 extern const u8 data_08948C38[];
 extern const u8 data_0894D690[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern u32 func_080E03F8(void *object, const void *resource, u32 kind,
                         u32 value, u32 flags, void *context);
@@ -63,7 +63,7 @@ extern u32 func_080D4704(const void *resource, void *context);
 extern u32 func_080D3E9C(const void *resource, void *context);
 extern u32 func_080D3F08(u32 effect);
 extern u32 func_080D4774(u32 effect);
-extern u32 func_080035A8(u32 index);
+extern u32 GetBackgroundDisplayBit(u32 index);
 extern u32 func_080D6134(u32 particle);
 extern u32 func_080DBA5C(u32 effect);
 
@@ -130,10 +130,10 @@ u32 func_081062C4(void *context, EffectCommand *command, EffectState *state)
         state->effect = func_080D4774(state->effect);
         if (state->effect)
             break;
-        mask = func_080035A8(2);
-        flags = g_control_flags_03000940;
+        mask = GetBackgroundDisplayBit(2);
+        flags = gDisplayRegisters;
         flags &= ~mask;
-        g_control_flags_03000940 = flags;
+        gDisplayRegisters = flags;
         state->particle = func_080D6134(state->particle);
         if (state->particle)
             break;

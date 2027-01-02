@@ -30,8 +30,8 @@ extern const u8 IndexedInitialCounts[],IndexedPositionedIds[],IndexedSecondaryPa
 extern const void *IndexedInitialResources[],*IndexedPositionedSequences[],*IndexedResourceDescriptors[];
 extern const void *IndexedSequences[],*IndexedSecondarySequences[];
 extern const u16 IndexedResourceValues[],IndexedStageParameters[];
-extern void (*IndexedStageInitializer)(void *,u32);
-extern u16 IndexedDisplayFlags;
+extern void (*gClearBytes)(void *,u32);
+extern u16 gDisplayRegisters;
 extern TaskNode *CreateIndexedInitial(void *,const void *,u8,u8,const s16 *,TaskNode *);
 extern TaskNode *PollIndexedInitial(TaskNode *);
 extern u32 CountIndexedTargets(void *,u8);
@@ -41,7 +41,7 @@ extern u32 ReadIndexedProjectedActorFlag(const void *);
 extern TaskNode *CreateIndexedPositioned(int,int,int,u8,u32,void *,const void *,TaskNode *);
 extern void ConfigureIndexedResourceCoordinates(u8,u8,u16,s16,s16);
 extern void *CreateIndexedResource(u8,const void *,u16,u8);
-extern u32 IndexedDisplayMask(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern TaskNode *CreateIndexedSequence(const void *,TaskNode *);
 extern TaskNode *CreateIndexedSecondary(void *,const void *,u32,u32,u32,TaskNode *,u32);
 extern TaskNode *CreateIndexedStage(const void *,u8,u16,u16,TaskNode *);
@@ -72,7 +72,7 @@ u32 AdvanceIndexedActorResourceSequence(TaskNode *task,struct IndexedSequenceEve
         initial_source=IndexedInitialResources;
         work->initial=CreateIndexedInitial(work->record,
             *(const void **)((u32)initial_source+(u32)work->index*4),count,1,0,task);
-        IndexedStageInitializer(&work->stage_data,8);
+        gClearBytes(&work->stage_data,8);
         stage_source=IndexedStageParameters;
         work->stage_data.parameter=*(const u16 *)((u32)stage_source+(u32)work->index*2);
         break;
@@ -109,10 +109,10 @@ u32 AdvanceIndexedActorResourceSequence(TaskNode *task,struct IndexedSequenceEve
         value_source=IndexedResourceValues;
         resource_value=*(const u16 *)((u32)value_source+resource_index*2);
         work->resource=CreateIndexedResource(0,descriptor,resource_value,6);
-        mask=IndexedDisplayMask(2);
-        control=IndexedDisplayFlags;
+        mask=GetBackgroundDisplayBit(2);
+        control=gDisplayRegisters;
         control|=mask;
-        IndexedDisplayFlags=control;
+        gDisplayRegisters=control;
         sequence_source=IndexedSequences;
         work->sequence=CreateIndexedSequence(
             *(const void **)((u32)sequence_source+(u32)work->index*4),task);
@@ -133,8 +133,8 @@ u32 AdvanceIndexedActorResourceSequence(TaskNode *task,struct IndexedSequenceEve
         if(work->sequence!=0) break;
         work->resource=PollIndexedResource(work->resource,0);
         if(work->resource!=0) break;
-        mask=IndexedDisplayMask(2);
-        IndexedDisplayFlags&=~mask;
+        mask=GetBackgroundDisplayBit(2);
+        gDisplayRegisters&=~mask;
         work->positioned=PollIndexedPositioned(work->positioned);
         if(work->positioned!=0) break;
         work->secondary=PollIndexedSecondary(work->secondary);

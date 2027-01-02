@@ -24,7 +24,7 @@ typedef struct MapMarkerUpdateStateView {
 } MapMarkerUpdateStateView;
 
 extern u16 MarkerPaletteCycleColors[] __asm__("data_03003BA4");
-extern void (*MarkerPaletteCopyCallbackView)(void *destination, const void *source, u32 length) __asm__("data_0836D4BC");
+extern void (*gCopyBytes)(void *destination, const void *source, u32 length);
 extern void UpdateMarkerObjectCoordinates(void *object, u32 x, u32 y, u32 z) __asm__("func_0808EFCC");
 
 /* A separate view from the creator's 164-byte object-entry array. Keep the
@@ -48,7 +48,7 @@ void UpdateMapMarkerObjectsAndPaletteCycle(MapMarkerUpdateStateView *state)
         u16 *values = MarkerPaletteCycleColors;
         u16 first_color = values[0];
 
-        MarkerPaletteCopyCallbackView(values, values + 1, MARKER_PALETTE_ROTATION_COPY_BYTES);
+        gCopyBytes(values, values + 1, MARKER_PALETTE_ROTATION_COPY_BYTES);
         values[MARKER_PALETTE_LAST_COLOR] = first_color;
         state->counter = 0;
     }

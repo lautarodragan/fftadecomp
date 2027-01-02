@@ -6,12 +6,12 @@ extern const u8 *const NativeAbilityLabelTexts[];
 extern u8 *NativeUnitTaskContext;
 extern void *AllocateNativeUnitLabel(u32) asm("RetailCall_08022840");
 extern void ReleaseNativeUnitLabel(void *) asm("RetailCall_08022854");
-extern void CopyNativeUnitLabelHalfwords(const void *,void *,u32) asm("RetailCall_0814186c");
+extern void CpuSet(const void *,void *,u32);
 extern u32 ReadNativeUnitLabelField(const void *,u8) asm("RetailCall_080c7ea4");
 extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
 extern void ArrangeNativeUnitLabelTiles(u8 *,const u8 *) asm("RetailCall_0802baf8");
 extern struct NativeCopyRequest *TakeNativeUnitLabelRequest(void) asm("RetailCall_0802ba08");
-extern void QueueNativeUnitLabelCopy(struct NativeCopyRequest *,u32,u32,u16) asm("RetailCall_08000adc");
+extern void QueueDmaCopy32(struct NativeCopyRequest *,u32,u32,u16);
 void UpdateNativeUnitAbilityLabel(u8 *) asm("TaskConstructor45_0002C034");
 void UpdateNativeUnitAbilityLabel(u8 *descriptor)
 {
@@ -22,7 +22,7 @@ void UpdateNativeUnitAbilityLabel(u8 *descriptor)
     u8 *output;
     zero_address=&zero;
     *zero_address=0;
-    CopyNativeUnitLabelHalfwords(zero_address,scratch,0x01000180);
+    CpuSet(zero_address,scratch,0x01000180);
     if (*(u16 *)(descriptor+16)&2) {
         const struct NativeAbilityLabelEntry *list;
         list=NativeAbilityLabelLists[ReadNativeUnitLabelField(*(void **)(descriptor+12),3)];
@@ -35,5 +35,5 @@ void UpdateNativeUnitAbilityLabel(u8 *descriptor)
     output=descriptor+40;
     ArrangeNativeUnitLabelTiles(output,scratch);
     ReleaseNativeUnitLabel(scratch);
-    QueueNativeUnitLabelCopy(TakeNativeUnitLabelRequest(),(u32)output,0x06014500,192);
+    QueueDmaCopy32(TakeNativeUnitLabelRequest(),(u32)output,0x06014500,192);
 }

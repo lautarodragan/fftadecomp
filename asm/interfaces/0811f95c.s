@@ -1,11 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_08000a98
-.thumb_set RetailCall_08000a98, 0x08000a99
-.global RetailCall_08000adc
-.thumb_set RetailCall_08000adc, 0x08000add
-.global RetailCall_080035a8
-.thumb_set RetailCall_080035a8, 0x080035a9
 .global RetailCall_0800bd7c
 .thumb_set RetailCall_0800bd7c, 0x0800bd7d
 .global RetailCall_0800bdf8
@@ -32,12 +26,8 @@
 .thumb_set RetailCall_080d5cc0, 0x080d5cc1
 .global RetailCall_080d74e0
 .thumb_set RetailCall_080d74e0, 0x080d74e1
-.global RetailCall_0814186c
-.thumb_set RetailCall_0814186c, 0x0814186d
 .global StageBackgrounds
 .set StageBackgrounds, 0x083a775c
-.global StageDisplayFlags
-.set StageDisplayFlags, 0x03000940
 .global StageScales
 .set StageScales, 0x083a77e0
 .global StageSequencesA

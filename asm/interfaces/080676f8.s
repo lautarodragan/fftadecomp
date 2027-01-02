@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global display
-.set display, 0x030008b0
 .global extra
 .thumb_set extra, 0x080675a1
 .global row_content

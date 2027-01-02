@@ -27,14 +27,14 @@ typedef struct {
 } TextRecord;
 
 typedef void (*BufferInitializer)(void *, u32);
-extern BufferInitializer g_callbacks_0836D4B8[];
+extern BufferInitializer gClearBytes[];
 extern u16 GetTilemapIndex(u8 x, u8 y, u8 width);
 
 void InitializeList(TextRecord *record, u16 *source, const void *content,
                    u8 x, u8 y, u8 width, u8 height, u8 pitch,
                    u16 first, u8 setting, u16 second)
 {
-    g_callbacks_0836D4B8[0](record, sizeof(*record));
+    gClearBytes[0](record, sizeof(*record));
     record->x = x;
     record->y = y;
     record->cursor = source + GetTilemapIndex(x, y, pitch);

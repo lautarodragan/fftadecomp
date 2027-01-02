@@ -109,13 +109,13 @@ typedef void (*BufferInitializer0809ED38)(void *destination, u32 size);
 typedef void (*BufferCopier0809ED38)(void *destination, const void *source,
                                      u32 size);
 
-extern Mode0809ED38 data_030028A0;
-extern InputState0809ED38 g_state_0200F390;
+extern Mode0809ED38 gLink;
+extern InputState0809ED38 gTitleResult;
 extern ActionState0809ED38 data_0200F3F0;
-extern BufferInitializer0809ED38 g_callbacks_0836D4B8[];
-extern BufferCopier0809ED38 data_0836D4BC[];
+extern BufferInitializer0809ED38 gClearBytes[];
+extern BufferCopier0809ED38 gCopyBytes[];
 
-extern u32 *func_08002830(void);
+extern u32 *GetRandomSeed(void);
 extern s32 func_08025464(void);
 extern void func_08025688(u16 identifier, u16 value, const void *argument);
 extern void func_08029514(void);
@@ -167,7 +167,7 @@ extern s16 CalculateRandomizedUnitValue(const void *object) __asm__("func_081303
 extern u8 func_08130FBC(void);
 extern s32 func_08131B20(void);
 extern void func_0813388C(void);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 
 /* The two halves of the state stack: push_state as in src/0809EA60.c, and
  * pop_state, whose one shared copy is the tail at 0x0809F56A-0x0809F582. */
@@ -186,7 +186,7 @@ static inline void pop_state(Sequence0809ED38 *sequence)
 static inline void start_action(Action0809ED38 *action,
                                 Subject0809ED38 *subject)
 {
-    g_callbacks_0836D4B8[0](action, sizeof(*action));
+    gClearBytes[0](action, sizeof(*action));
     action->subject = subject;
 }
 
@@ -231,7 +231,7 @@ u32 StepBattleEffectSequence(Context0809ED38 *context)
     switch (context->sequence.current) {
     case 0x28:
         func_080C73C4(context->link, &context->timestamp, 4,
-                      !(data_030028A0.flags & 8));
+                      !(gLink.flags & 8));
         context->sequence.current = 0x29;
         break;
     case 0x29:
@@ -352,7 +352,7 @@ u32 StepBattleEffectSequence(Context0809ED38 *context)
         context->sequence.current = 0x1C;
         break;
     case 0x1C:
-        if (++context->timer > 15 && (g_state_0200F390.filtered_pressed & 3))
+        if (++context->timer > 15 && (gTitleResult.filtered_pressed & 3))
             context->timer = 120;
         func_08025464();
         if (context->timer > 119) {
@@ -437,7 +437,7 @@ u32 StepBattleEffectSequence(Context0809ED38 *context)
         context->task = func_080D3508(0x15D, 0, (u32)context->source);
         context->source->unit->hp =
             ReadUnitField(context->source->unit, 0x14) >> 1;
-        func_08141520(0x8F);
+        PlaySoundOnOwnPlayer(0x8F);
         context->sequence.current = 9;
         push_state(&context->sequence);
         context->sequence.current = 0x19;
@@ -491,9 +491,9 @@ u32 StepBattleEffectSequence(Context0809ED38 *context)
         }
         context->delay = 0x20;
         if (func_080C95A8(0xD))
-            *func_08002830() = context->timestamp;
+            *GetRandomSeed() = context->timestamp;
         context->recovery = -CalculateRandomizedUnitValue(context->source->unit);
-        context->timestamp = *func_08002830();
+        context->timestamp = *GetRandomSeed();
         context->source->unit->hp -= context->recovery;
         if (ReadUnitField(context->source->unit, 0x13) >
             ReadUnitField(context->source->unit, 0x14))
@@ -552,9 +552,9 @@ u32 StepBattleEffectSequence(Context0809ED38 *context)
         }
         context->delay = 0x20;
         if (func_080C95A8(0xD))
-            *func_08002830() = context->timestamp;
+            *GetRandomSeed() = context->timestamp;
         context->damage = CalculateEighthMaxHpRandomDamage(context->source->unit);
-        context->timestamp = *func_08002830();
+        context->timestamp = *GetRandomSeed();
         hp = context->source->unit->hp - context->damage;
         if (hp <= 0)
             hp = 0;
@@ -562,7 +562,7 @@ u32 StepBattleEffectSequence(Context0809ED38 *context)
         func_080A92E4(context->damage, context->source->x,
                       context->source->y + 0x30, context->source->z, 0);
         func_0809836C(context->source, 5, context->source->unit->direction, 0);
-        func_08141520(0x89);
+        PlaySoundOnOwnPlayer(0x89);
         context->sequence.current = BATTLE_EFFECT_WAIT_DELAY;
         break;
     }
@@ -609,10 +609,10 @@ u32 StepBattleEffectSequence(Context0809ED38 *context)
                 entry->state |= 0x4000;
                 if (i < 2)
                     data_0200F3F0.damage[i] = damage;
-                data_0836D4BC[0](&data_0200F3F0.status, &entry->status,
+                gCopyBytes[0](&data_0200F3F0.status, &entry->status,
                                  sizeof(entry->status));
                 func_0813388C();
-                data_0836D4BC[0](&entry->status, &data_0200F3F0.status,
+                gCopyBytes[0](&entry->status, &data_0200F3F0.status,
                                  sizeof(entry->status));
             }
         }

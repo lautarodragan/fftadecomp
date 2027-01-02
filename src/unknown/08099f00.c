@@ -3,7 +3,7 @@ struct BattleRecord {
     u8 unknown_000[60];
     u8 *transient_object;
 };
-extern void ClearBattleObjectTransientState(u8 *object);
+extern void RestartPathSearch(u8 *object);
 
 
 /* Reuse the existing object's clear operation with the observed full pointer. */
@@ -11,5 +11,5 @@ void ClearBattleRecordTransientState(struct BattleRecord *record)
     __asm__("CoreFrontier_00099F00");
 void ClearBattleRecordTransientState(struct BattleRecord *record)
 {
-    ClearBattleObjectTransientState(record->transient_object);
+    RestartPathSearch(record->transient_object);
 }

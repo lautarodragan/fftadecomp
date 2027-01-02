@@ -59,9 +59,9 @@ typedef u32 TaskCallback0811872C(void *, void *, void *);
 extern const u8 data_083A6068[];
 extern const u8 data_083A60A4[];
 extern const u8 data_083A60B8[];
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 extern TaskCallback0811872C func_0811836C, func_08118500, func_08118590;
-extern void *func_08005B6C(TaskCallback0811872C *callback, u16 payload_size,
+extern void *CreateTask(TaskCallback0811872C *callback, u16 payload_size,
                            void *descriptor, void *parent);
 extern void *func_080E03F8(void *object, const void *resource, u32 kind,
                            u32 value, u32 flags, void *context);
@@ -94,7 +94,7 @@ u32 func_0811872C(void *task, Event0811872C *event, State0811872C *s)
         if (s->mode)
             kind = 0;
         s->loading = func_080E03F8(s->actor, data_083A6068, kind, 1, 0, task);
-        data_03003860[0x71] = 0x39CE;
+        gPaletteBuffer[0x71] = 0x39CE;
         break;
     }
     case 1:
@@ -124,7 +124,7 @@ u32 func_0811872C(void *task, Event0811872C *event, State0811872C *s)
         for (i = 0; i < s->count; i++) {
             request.ready = &s->ready[i];
             request.slot = i;
-            s->children[i] = func_08005B6C(func_0811836C, 0x1C, &request, task);
+            s->children[i] = CreateTask(func_0811836C, 0x1C, &request, task);
         }
         event->phase++;
         break;
@@ -132,8 +132,8 @@ u32 func_0811872C(void *task, Event0811872C *event, State0811872C *s)
         if (s->ready[s->count - 1]) {
             banner.actor = s->actor;
             banner.ready = s->ready;
-            s->banner = func_08005B6C(func_08118500, 0x14, &banner, task);
-            s->glow = func_08005B6C(func_08118590, 0x3C, &banner, task);
+            s->banner = CreateTask(func_08118500, 0x14, &banner, task);
+            s->glow = CreateTask(func_08118590, 0x3C, &banner, task);
             s->overlay = func_080DFD8C(data_083A60B8, 2, 4, 0, task);
             event->phase++;
         }

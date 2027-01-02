@@ -1,5 +1,5 @@
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 
 typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *owner;u8 unknown08[12];u16 definition,variant;u8 unknown18[4];};
@@ -13,14 +13,14 @@ extern void PlaceDefinitionResource(const void *,u32,u32,s32,s32,u32);
 extern TaskNode * CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
 extern TaskNode * CreateDefinitionPaletteTask(const void *,TaskNode *);
 extern TaskNode * CreateDefinitionControlTask(u8,u16,u16,u16,const void *,TaskNode *);
-extern TaskNode * CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode * CreateTask(const void *,u16,const void *,TaskNode *);
 extern TaskNode * CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
 extern void ClearRelatedRecordFlags(void *);
 extern TaskNode * PollDefinitionAuxiliary(TaskNode *);
 extern TaskNode * PollDefinitionPalette(TaskNode *);
 extern void BeginDefinitionControlRelease(TaskNode *);
-extern u32 ReadDisplayHighMaskWord(u8);
-extern void RemoveCurrentGroupTask(TaskNode *);
+extern u32 GetBackgroundDisplayBit(u8);
+extern void DestroyTask(TaskNode *);
 extern void RemoveDefinitionControlTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern TaskNode * CreateActionEffectChild(void *,u8,TaskNode *);
@@ -59,8 +59,8 @@ s32 AdvanceAuthoredPairedChildOwnerFlags(TaskNode *parent,struct SequenceEvent *
   work->fade=PollDefinitionFadeTask(work->fade);
   if(work->fade!=0) break;
   work->stage=CreateDefinitionStageTask(gStageSequence,2,4,0,parent);
-  work->child=CreateDefinitionTask(gFirstChildEntry,20,child_event,parent);
-  work->second_child=CreateDefinitionTask(gSecondChildEntry,728,child_event,parent);
+  work->child=CreateTask(gFirstChildEntry,20,child_event,parent);
+  work->second_child=CreateTask(gSecondChildEntry,728,child_event,parent);
   work->timer=120;
   ++event->phase;
   break;
@@ -76,10 +76,10 @@ s32 AdvanceAuthoredPairedChildOwnerFlags(TaskNode *parent,struct SequenceEvent *
  case 259:
   if(work->timer!=0) {
    if(--work->timer==0) {
-    SHADOW.display&=~ReadDisplayHighMaskWord(3);
-    RemoveCurrentGroupTask(work->child);
+    SHADOW.display&=~GetBackgroundDisplayBit(3);
+    DestroyTask(work->child);
     work->child=0;
-    RemoveCurrentGroupTask(work->second_child);
+    DestroyTask(work->second_child);
     work->second_child=0;
     work->fade=CreateDefinitionFadeTask(0,30,parent);
     ClearRelatedRecordFlags(work->owner);

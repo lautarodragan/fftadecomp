@@ -11,7 +11,7 @@
 typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;
 typedef struct{u16 state,pad;void *actor;void **reference;}Event;
 typedef struct{u16 counter,x,y,pad;void *actor;void **reference;void *coord1,*node1,*coord2,*node2,*coord3,*nodes[7],*background,*sequence,*extra;}Work;
-extern void Position(void*,u16*,u16*);extern void Background(const void*,u32,u32,int,int,u32);extern void *CreateBackground(const void*,void*);extern void *Coordinates(int,int,u32,u32,u32,void*,const void*,void*);extern void *Extra(const void*,u32,u32,u32,void*);extern u32 Signal(void*);extern void ClearSignal(void*);extern void *PollCoord(void*);extern void *Sequence(const void*,void*);extern void *PollBackground(void*);extern u32 LayerMask(u32);extern void ClearBackground(void);extern void *Poll(void*);extern void *PollSequence(void*);
+extern void Position(void*,u16*,u16*);extern void Background(const void*,u32,u32,int,int,u32);extern void *CreateBackground(const void*,void*);extern void *Coordinates(int,int,u32,u32,u32,void*,const void*,void*);extern void *Extra(const void*,u32,u32,u32,void*);extern u32 Signal(void*);extern void ClearSignal(void*);extern void *PollCoord(void*);extern void *Sequence(const void*,void*);extern void *PollBackground(void*);extern u32 GetBackgroundDisplayBit(u32);extern void ClearBackground(void);extern void *Poll(void*);extern void *PollSequence(void*);
 u32 RemainingBand43_0011D8A4(void *task,Event *event,Work *work){
 switch(event->state){
 case 0:work->actor=event->actor;work->reference=event->reference;Position(work->actor,&work->x,&work->y);break;
@@ -34,7 +34,7 @@ case 258:
 case 259:
  work->background=PollBackground(work->background);if(work->background)break;
  work->coord3=PollCoord(work->coord3);if(work->coord3)break;
- {u32 mask=LayerMask(2);*(u16*)ADDRESS_03000940&=~mask;}
+ {u32 mask=GetBackgroundDisplayBit(2);*(u16*)ADDRESS_03000940&=~mask;}
  ClearBackground();
  {void *value=Poll(*work->reference);*work->reference=value;if(value)break;}
  work->sequence=PollSequence(work->sequence);if(work->sequence)break;

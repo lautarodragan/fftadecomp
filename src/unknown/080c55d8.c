@@ -24,17 +24,17 @@ typedef struct {
     u16 busy;
 } AnimationContext;
 
-extern AnimationContext data_030028A0;
+extern AnimationContext gLink;
 extern const u8 data_08419BE0[];
 extern u8 data_06013800[];
-extern void func_08000A98(void *sprite, const void *image, void *destination,
+extern void QueueDmaCopy16(void *sprite, const void *image, void *destination,
                          u32 size);
 
 void func_080C55D8(Animation *animation)
 {
     switch (animation->state) {
     case 1:
-        func_08000A98(animation->sprite, data_08419BE0, data_06013800, 0x40);
+        QueueDmaCopy16(animation->sprite, data_08419BE0, data_06013800, 0x40);
         animation->flags |= 8;
         animation->state = 2;
         break;
@@ -44,7 +44,7 @@ void func_080C55D8(Animation *animation)
             animation->flags &= ~8;
             animation->flags |= 1;
         }
-        if (data_030028A0.busy == 0 && data_030028A0.mode == 3) {
+        if (gLink.busy == 0 && gLink.mode == 3) {
             if (animation->ticks <= 5) {
                 animation->ticks++;
             } else {

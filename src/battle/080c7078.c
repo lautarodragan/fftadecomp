@@ -48,12 +48,12 @@ typedef struct {
 } SystemState;
 
 extern InputState data_02015738;
-extern SystemState data_030028A0;
+extern SystemState gLink;
 extern const char gAiCommandDataRequest[] __asm__("data_08149A70");
 extern const char gAiCommandDataAcknowledgement[] __asm__("data_08149A7C");
-extern void ResetLinkExchangeBuffers(void) __asm__("func_08005028");
-extern s32 AdvanceLinkStringHandshake(const char *first, const char *second) __asm__("func_08003B1C");
-extern s32 PollLinkPortStability(void) __asm__("func_08004D68");
+extern void ResetLinkPhrase(void);
+extern s32 ExchangeLinkPhrase(const char *first, const char *second);
+extern s32 IsCableAlive(void);
 extern void InitializeLinkCommandQueue(CommandQueue080C5D60 *queue, void *context,
                          u16 width, u8 mode) __asm__("func_080C5D60");
 extern u8 PollLinkCommandQueue(void *context) __asm__("func_080C5F94");
@@ -63,12 +63,12 @@ static inline u8 IsAiCommandExchangeBlocked(void)
 {
     if (data_02015738.flags & 0x40) {
         if (data_02015738.flags & 0x80)
-            return PollLinkPortStability() != 1;
+            return IsCableAlive() != 1;
         return 0;
     }
     if (((data_02015738.flags & 0x20) || data_02015738.count > 13) &&
-        (data_030028A0.busy != 0 ||
-         (data_030028A0.mode != 3 && data_030028A0.ticks > 16)))
+        (gLink.busy != 0 ||
+         (gLink.mode != 3 && gLink.ticks > 16)))
         return 1;
     if (data_02015738.flags & 8)
         return 1;
@@ -97,11 +97,11 @@ u8 StepAiCommandDataExchange(State080C7078 *state, u8 mode)
 
     switch (state->phase) {
     case AI_EXCHANGE_RESET_LINK:
-        ResetLinkExchangeBuffers();
+        ResetLinkPhrase();
         state->phase = AI_EXCHANGE_WAIT_DATA_HANDSHAKE;
         break;
     case AI_EXCHANGE_WAIT_DATA_HANDSHAKE:
-        if (AdvanceLinkStringHandshake(gAiCommandDataRequest, gAiCommandDataAcknowledgement))
+        if (ExchangeLinkPhrase(gAiCommandDataRequest, gAiCommandDataAcknowledgement))
             state->phase = AI_EXCHANGE_INITIALIZE_QUEUE;
         break;
     case AI_EXCHANGE_INITIALIZE_QUEUE:

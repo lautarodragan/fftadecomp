@@ -52,9 +52,9 @@ extern u8 func_080DD580(void *);
 extern u8 func_080DD670(void *, u8);
 extern void *func_080DD478(void *);
 extern u32 func_080C7EA4(void *, u32);
-extern s32 func_08141874(s32, s32);
+extern s32 Mod(s32, s32);
 extern void *func_080DD214(void *, u8, u8, void *);
-extern void *func_08005B6C(Callback080EFAB0, u16, Command080EFAB0 *, void *);
+extern void *CreateTask(Callback080EFAB0, u16, Command080EFAB0 *, void *);
 extern void *func_080E051C(void *);
 extern void *func_080DBA5C(void *);
 extern u32 func_080EF484(void *, Command080EFAB0 *, void *);
@@ -118,7 +118,7 @@ u32 OriginalAuthoredAction_000EFAB0(void *task, Command080EFAB0 *command, State0
         effect_mode = 0;
         if (func_080DD580(state->target) == 0) {
             if (state->variant == 1
-                && func_08141874((u16)func_080C7EA4(
+                && Mod((u16)func_080C7EA4(
                        func_080DD478(state->coordinate_result), 6), 5)) {
                 state->effect_child = func_080DD214(state->coordinate_result,
                                                     4, 0, task);
@@ -133,14 +133,14 @@ u32 OriginalAuthoredAction_000EFAB0(void *task, Command080EFAB0 *command, State0
         }
         descriptor.selector = state->x;
         descriptor.flags = state->y;
-        state->first_child = func_08005B6C(func_080EF484, 0x24, &descriptor, task);
+        state->first_child = CreateTask(func_080EF484, 0x24, &descriptor, task);
         if (effect_mode != 2) {
             descriptor.object = state->target;
-            state->second_child = func_08005B6C(func_080EF638, 0x2c,
+            state->second_child = CreateTask(func_080EF638, 0x2c,
                                                 &descriptor, task);
         }
         descriptor.object = state->target;
-        state->third_child = func_08005B6C(func_080EF970, 0x28, &descriptor, task);
+        state->third_child = CreateTask(func_080EF970, 0x28, &descriptor, task);
         command->state++;
         break;
     }

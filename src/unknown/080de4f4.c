@@ -14,7 +14,7 @@ struct DefinitionSequenceStartup {
 };
 typedef char StartupMustBe24Bytes[
     sizeof(struct DefinitionSequenceStartup)==24?1:-1];
-extern TaskNode *CreateTaskInCurrentGroup(TaskCallback,u16,const u32 *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const u32 *,TaskNode *);
 extern void DefinitionSequenceCallback(TaskNode *,u16 *,void *);
 TaskNode *CreateDefinitionSequenceTask(void *actor, u8 count, u8 *completion,
     const struct MotionRecord *sequence, u16 unused_flags, u16 delay,
@@ -30,5 +30,5 @@ TaskNode *CreateDefinitionSequenceTask(void *actor, u8 count, u8 *completion,
     /* The native producer leaves flags/state/parameter and other event bytes
      * unassigned. The unused fifth argument does not initialize flags. */
     event[1] = (u32)&startup;
-    return CreateTaskInCurrentGroup(DefinitionSequenceCallback,44,event,parent);
+    return CreateTask(DefinitionSequenceCallback,44,event,parent);
 }

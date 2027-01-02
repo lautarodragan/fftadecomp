@@ -13,11 +13,11 @@ typedef struct {
     u16 value;
 } TaskRecord;
 
-extern TaskRecord *func_08005BFC(void *task);
+extern TaskRecord *GetTaskData(void *task);
 
 void func_080D47DC(void *task, u16 value)
 {
-    TaskRecord *record = func_08005BFC(task);
+    TaskRecord *record = GetTaskData(task);
     u16 previous = record->value;
     u16 replacement = (previous & 0xF) | (value << 4);
 

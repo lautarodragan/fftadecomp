@@ -1,5 +1,5 @@
 typedef unsigned char u8;
 extern u8 *gMenuCommitContext;
-extern void PlayMenuCommit(unsigned);
+extern void PlaySound(unsigned);
 
-void CommitMenuInput(u8 *state) {PlayMenuCommit(100); *state=200; gMenuCommitContext[0x1d44]=254;}
+void CommitMenuInput(u8 *state) {PlaySound(100); *state=200; gMenuCommitContext[0x1d44]=254;}

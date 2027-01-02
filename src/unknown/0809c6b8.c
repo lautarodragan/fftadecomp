@@ -21,8 +21,8 @@ typedef struct {
 
 extern u8 IsMapCell(u8, u8);
 extern u8 GetCellHeight(u8, u8);
-extern u32 func_08002804(void);
-extern s32 func_08142950(s32, s32);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32, s32);
 
 static inline s32 height_at(s8 x, s8 y)
 {
@@ -50,7 +50,7 @@ void func_0809C6B8(u8 selector, Record0809C6B8 *record, u32 value)
         second -= height;
         if (first == second || (first >= 0 && second >= 0) ||
             (first < 0 && second < 0)) {
-            if ((s16)func_08142950((s16)func_08002804(), 101) <= 50) {
+            if ((s16)__modsi3((s16)NextRandom(), 101) <= 50) {
                 record->value_10 = value;
                 record->direction = 3;
             } else {
@@ -73,7 +73,7 @@ void func_0809C6B8(u8 selector, Record0809C6B8 *record, u32 value)
         second -= height;
         if (first == second || (first >= 0 && second >= 0) ||
             (first < 0 && second < 0)) {
-            if ((s16)func_08142950((s16)func_08002804(), 101) <= 50) {
+            if ((s16)__modsi3((s16)NextRandom(), 101) <= 50) {
                 record->value_0E = value;
                 record->direction = 1;
             } else {

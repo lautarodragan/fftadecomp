@@ -21,7 +21,7 @@ typedef struct {
 
 void *func_0800C614(const struct Object0800C614 *object);
 void func_0800C64C(Struct0800C64C *object);
-void func_0814186C(const void *source, void *destination, u32 control);
+void CpuSet(const void *source, void *destination, u32 control);
 
 void func_0800D95C(void *object, u8 mode, u8 row, u8 column, u8 count,
                    u16 value)
@@ -41,6 +41,6 @@ void func_0800D95C(void *object, u8 mode, u8 row, u8 column, u8 count,
         break;
     }
     fill = value;
-    func_0814186C(&fill, destination + column, 0x01000000 | count);
+    CpuSet(&fill, destination + column, 0x01000000 | count);
     func_0800C64C(object);
 }

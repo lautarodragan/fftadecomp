@@ -12,11 +12,11 @@ extern void func_0804D91C(u32, u32, u32, u32);
 
 void func_08050D50(void)
 {
-    g_control_flags_03000940.winin_hi = 0x13;
-    g_control_flags_03000940.win1h_hi = 0;
-    g_control_flags_03000940.win1v_hi = 8;
-    g_control_flags_03000940.win1h_lo = 0xF0;
-    g_control_flags_03000940.win1v_lo = 0x18;
-    g_control_flags_03000940.display |= 0x4000;
+    gDisplayRegisters.winin_hi = 0x13;
+    gDisplayRegisters.win1h_hi = 0;
+    gDisplayRegisters.win1v_hi = 8;
+    gDisplayRegisters.win1h_lo = 0xF0;
+    gDisplayRegisters.win1v_lo = 0x18;
+    gDisplayRegisters.display |= 0x4000;
     func_0804D91C(2, 2, 26, 6);
 }

@@ -33,13 +33,13 @@ typedef struct {
 } SlideState;
 
 extern RequestNode data_0200F47C;
-extern TransferState data_030008B0;
+extern TransferState gBackground2;
 extern void func_08022854(u8 *object);
-extern void func_08000B20(RequestNode *entry, u16 first, u32 second, u16 count);
+extern void QueueDmaFill16(RequestNode *entry, u16 first, u32 second, u16 count);
 
 static inline void ResetTiles(void)
 {
-    func_08000B20(&data_0200F47C, 0, data_030008B0.destination, 0x400);
+    QueueDmaFill16(&data_0200F47C, 0, gBackground2.destination, 0x400);
 }
 
 u32 func_08091BB0(SlideState *state)
@@ -51,7 +51,7 @@ u32 func_08091BB0(SlideState *state)
         state->phase = 1;
         break;
     case 1:
-        g_control_flags_03000940.bg2hofs = 0xFFC0;
+        gDisplayRegisters.bg2hofs = 0xFFC0;
         state->offset = -0x40;
         state->leaving = 0;
         state->timer = 0x20;
@@ -97,13 +97,13 @@ u32 func_08091BB0(SlideState *state)
             weight = -weight;
         }
         first = (0x40 - weight) / 4;
-        g_control_flags_03000940.bldalpha_lo = first;
+        gDisplayRegisters.bldalpha_lo = first;
         other = state->offset;
         if (other < 0) {
             other = -other;
         }
-        g_control_flags_03000940.bldalpha_hi = 0x10 - (0x40 - other) / 4;
-        g_control_flags_03000940.bg2hofs = state->offset;
+        gDisplayRegisters.bldalpha_hi = 0x10 - (0x40 - other) / 4;
+        gDisplayRegisters.bg2hofs = state->offset;
         break;
     }
     case 4:
@@ -121,7 +121,7 @@ u32 func_08091BB0(SlideState *state)
         state->phase = 6;
         break;
     case 5:
-        g_control_flags_03000940.bg2hofs = 0;
+        gDisplayRegisters.bg2hofs = 0;
         ResetTiles();
         state->phase = state->stack[--state->depth];
         break;

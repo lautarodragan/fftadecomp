@@ -40,7 +40,7 @@ typedef struct {
 extern LinkState *g_state_03002810;
 extern const u8 data_08391CA4[];
 extern u8 func_080363C0(u8 identifier, const u8 *map);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* Complete owner: 0x0803AD08..0x0803AE80, 376 bytes. */
 u32 func_0803AD08(u32 entry, u8 *indices, u8 *values)
@@ -52,9 +52,9 @@ u32 func_0803AD08(u32 entry, u8 *indices, u8 *values)
     u16 clear_indices = 0;
     u16 clear_values;
 
-    func_0814186C(&clear_indices, indices, 0x01000002);
+    CpuSet(&clear_indices, indices, 0x01000002);
     clear_values = 0;
-    func_0814186C(&clear_values, values, 0x01000002);
+    CpuSet(&clear_values, values, 0x01000002);
     record = g_state_03002810->map->entries[entry].record - 1;
 
     link = g_state_03002810->records[record].second0;

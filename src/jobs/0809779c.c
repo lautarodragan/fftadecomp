@@ -11,7 +11,7 @@ extern u32 DivideUnsigned(u32, u32);
 extern u32 TestStatus12(const void *);
 extern u32 UnitField27HasBit15(const void *);
 /* The caller supplies eight words; the selected grid implementation consumes seven. */
-extern void SetGridCell(void *, s16, s16, u8, u16, u8, u8, u32);
+extern void SetPathCell(void *, s16, s16, u8, u16, u8, u8, u32);
 
 
 /* Mark the actor's unit position when the observed equipment/status gates allow it. */
@@ -32,7 +32,7 @@ u32 MarkActorGridCell(BattleActor *actor, GridSelection *selection)
         if ((u8)actor_side == (u8)selected_side)
             return 1;
     }
-    SetGridCell(selection->grid, actor->unit->grid_x, actor->unit->grid_y,
+    SetPathCell(selection->grid, actor->unit->grid_x, actor->unit->grid_y,
                 0, 0, 1, 0, 0);
     return 1;
 }

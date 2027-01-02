@@ -33,7 +33,7 @@ extern void ResetSequenceDisplay(void);
 extern struct TaskNode *PollDefinitionEffect(struct TaskNode *);
 extern struct TaskNode *CreateSequenceTimer(u8, u16, struct TaskNode *);
 extern struct TaskNode *PollSequenceTimer(struct TaskNode *);
-extern struct TaskNode *CreateSequenceChild(SequenceCallback, u16,
+extern struct TaskNode *CreateTask(SequenceCallback, u16,
                                            const struct SequenceEvent *,
                                            struct TaskNode *);
 extern u32 AdvanceFirstSequenceChild(struct TaskNode *, struct SequenceEvent *, void *);
@@ -90,7 +90,7 @@ u32 AdvanceAuthoredSequenceParent(struct TaskNode *parent,
         work->timer = PollSequenceTimer(work->timer);
         if (work->timer != 0)
             break;
-        work->first_child = CreateSequenceChild(AdvanceFirstSequenceChild, 20,
+        work->first_child = CreateTask(AdvanceFirstSequenceChild, 20,
                                                 &first_event, parent);
         ++event->state;
         break;
@@ -99,7 +99,7 @@ u32 AdvanceAuthoredSequenceParent(struct TaskNode *parent,
         if (work->first_child != 0)
             break;
         second_event.record = work->record;
-        work->second_child = CreateSequenceChild(AdvanceSecondSequenceChild, 488,
+        work->second_child = CreateTask(AdvanceSecondSequenceChild, 488,
                                                  &second_event, parent);
         ++event->state;
         /* The newly created second child is polled in this invocation. */
@@ -112,7 +112,7 @@ u32 AdvanceAuthoredSequenceParent(struct TaskNode *parent,
         third_event.x = work->x;
         third_event.y = work->y;
         third_event.record = work->record;
-        work->third_child = CreateSequenceChild(AdvanceThirdSequenceChild, 344,
+        work->third_child = CreateTask(AdvanceThirdSequenceChild, 344,
                                                 &third_event, parent);
         ++event->state;
         break;

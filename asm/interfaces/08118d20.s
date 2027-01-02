@@ -2,14 +2,10 @@
 .thumb
 .global AllocateSequenceBuffer
 .thumb_set AllocateSequenceBuffer, 0x0800a655
-.global BeginSavedRangeTransition
-.thumb_set BeginSavedRangeTransition, 0x08147d2d
 .global CleanupDefinitionInputs
 .thumb_set CleanupDefinitionInputs, 0x080d38b5
 .global CreateNestedRecordTask
 .thumb_set CreateNestedRecordTask, 0x080de4b1
-.global CreateOppositePhaseChild
-.thumb_set CreateOppositePhaseChild, 0x08005b6d
 .global CreatePaletteTask
 .thumb_set CreatePaletteTask, 0x080d4705
 .global CreateRecordMotionTask
@@ -28,8 +24,6 @@
 .thumb_set GetDefinitionTargetComponent, 0x080dd4b5
 .global GetDefinitionValues
 .thumb_set GetDefinitionValues, 0x080d3905
-.global MapDefinitionValues
-.thumb_set MapDefinitionValues, 0x08148319
 .global PollAndReleaseChild
 .thumb_set PollAndReleaseChild, 0x080e051d
 .global PollAndReleaseMotion
@@ -46,8 +40,6 @@
 .thumb_set ReadOptionalTargetObject, 0x080dd4c5
 .global RefreshDefinitionTarget
 .thumb_set RefreshDefinitionTarget, 0x080de269
-.global ReleaseCompletedRangeRequest
-.thumb_set ReleaseCompletedRangeRequest, 0x081484cd
 .global RunFirstStageChild
 .thumb_set RunFirstStageChild, 0x08118a09
 .global RunFourthStageChild

@@ -34,8 +34,8 @@ typedef struct {
 
 extern ObjectSlots data_02009148;
 extern void *data_02009140;
-extern BufferInitializer const g_callbacks_0836D4B8[];
-extern void *func_08007138(void *owner, u32 bytes);
+extern BufferInitializer const gClearBytes[];
+extern void *AllocateMemory(void *owner, u32 bytes);
 
 ScanlineTask *func_0800C3CC(ObjectCallback callback, u16 payload_bytes,
                           u16 element_size, u16 *destination)
@@ -62,8 +62,8 @@ ScanlineTask *func_0800C3CC(ObjectCallback callback, u16 payload_bytes,
     }
     total_bytes += buffer_bytes * 2;
 
-    task = func_08007138(data_02009140, total_bytes);
-    g_callbacks_0836D4B8[0](task, total_bytes);
+    task = AllocateMemory(data_02009140, total_bytes);
+    gClearBytes[0](task, total_bytes);
     task->callback = callback;
     task->destination = destination;
     task->payload_bytes = payload_bytes;

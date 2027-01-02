@@ -16,8 +16,6 @@
 .thumb_set CreateThreeStageProjected, 0x080d6099
 .global CreateThreeStageStages
 .thumb_set CreateThreeStageStages, 0x080d4871
-.global CreateThreeStageTask
-.thumb_set CreateThreeStageTask, 0x08005b6d
 .global GetThreeStageActorMode
 .thumb_set GetThreeStageActorMode, 0x080dbc89
 .global GetThreeStageTarget

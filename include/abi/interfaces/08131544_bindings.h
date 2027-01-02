@@ -47,9 +47,9 @@ u32 EffectTargetGateC8298(void *unit);
 u32 EffectTargetGateCDCEC(void *unit);
 #define EffectTargetGateCDA4C BattleCalculationCall_080CDA4C
 u32 EffectTargetGateCDA4C(void *unit);
-#define EffectNextRandom NextRandom15
+#define EffectNextRandom NextRandom
 u32 EffectNextRandom(void);
-#define EffectSignedRemainder RetailCall_08142950
+#define EffectSignedRemainder __modsi3
 s32 EffectSignedRemainder(s32 numerator, s32 denominator);
 #define EffectSignedDivide DivideSignedValues
 s32 EffectSignedDivide(s32 numerator, s32 denominator);

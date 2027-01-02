@@ -15,13 +15,13 @@ extern void FinishDefinitionSequence(void);
 extern TaskNode *PollDefinitionEffectTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern void *GetDefinitionResourceBuffer(void);
-extern void TransferDefinitionResource(const void *,u32,void *,u32);
+extern void QueueDmaFill32(const void *,u32,void *,u32);
 extern void CopyPaletteGroups(const void *,u32,u32,u32,u32);
-extern void MergeDisplayControlByte(u8);
+extern void SetDisplayMode(u8);
 extern u32 PollDefinitionTaskArray(TaskNode **,u16);
 extern void *GetDefinitionTargetRecord(void *,u8);
-extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
-extern u32 ReadDisplayHighMaskWord(u8);
+extern TaskNode *CreateTask(const void *,u16,const void *,TaskNode *);
+extern u32 GetBackgroundDisplayBit(u8);
 extern const u8 gOpeningSequence[],gPalette01[],gPalette2[],gChildEntry[];
 
 s32 AdvanceAuthoredFlaggedPaletteTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000E921C");
@@ -52,14 +52,14 @@ s32 AdvanceAuthoredFlaggedPaletteTargetSequence(TaskNode *parent,struct Sequence
   /* Real full returned NULL survives all target/resource/palette calls. */
   count=CountDefinitionTargets(work->actor,0);work->count=count;
   if((u8)count==0){event->phase=2;break;}
-  TransferDefinitionResource(GetDefinitionResourceBuffer(),0,(void *)0x0600ffc0,16);
+  QueueDmaFill32(GetDefinitionResourceBuffer(),0,(void *)0x0600ffc0,16);
   if(work->flag==0) {
    CopyPaletteGroups(gPalette01,6,0,1,1);
    CopyPaletteGroups(gPalette01,7,1,1,1);
    CopyPaletteGroups(gPalette2,8,1,2,1);
   }
   work->delay=1;work->ordinal=(u32)opening;
-  MergeDisplayControlByte(1);
+  SetDisplayMode(1);
   ++event->phase;
   break;
  }
@@ -74,7 +74,7 @@ s32 AdvanceAuthoredFlaggedPaletteTargetSequence(TaskNode *parent,struct Sequence
   slot=((0U-pointer_snapshot)|pointer_snapshot)>>31;
   child.flag=work->flag;child.ordinal=work->ordinal;
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
-  created=CreateDefinitionTask(gChildEntry,44,&child,parent);
+  created=CreateTask(gChildEntry,44,&child,parent);
   offset=slot<<2;
   *(TaskNode **)((u8 *)children+offset)=created;
   work->delay=62;
@@ -86,7 +86,7 @@ s32 AdvanceAuthoredFlaggedPaletteTargetSequence(TaskNode *parent,struct Sequence
  }
  case 258:
   if((u8)PollDefinitionTaskArray(work->children,2)!=0) {
-   u32 mask=ReadDisplayHighMaskWord(2);
+   u32 mask=GetBackgroundDisplayBit(2);
    u16 *display=(u16 *)ADDRESS_03000940;
    u16 value=*display;value&=~mask;*display=value;
    event->phase=2;

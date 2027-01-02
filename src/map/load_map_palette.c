@@ -17,16 +17,16 @@ struct CompressedHeader0801A320 {
 } __attribute__((packed));
 
 extern u16 gMapGrid;
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 extern const struct PackedRecord0801A320 gMapResources[];
-extern void (*const data_0836D4BC)(void *destination, const void *source, u32 length);
+extern void (*const gCopyBytes)(void *destination, const void *source, u32 length);
 extern const u16 data_08427A04[];
 extern const u16 data_0842CC80[];
 extern void GetMapPaletteRange(u8 *first, u8 *second);
 extern u32 GetMapPaletteSet(void);
-extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08141890(const void *source, void *destination);
-extern void func_0800543C(void *destination, const void *source);
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern void LZ77UnCompWram(const void *source, void *destination);
+extern void DecompressLz(void *destination, const void *source);
 
 void LoadMapPalette(void)
 {
@@ -37,16 +37,16 @@ void LoadMapPalette(void)
 
         GetMapPaletteRange(&first, &count);
         zero = 0;
-        func_0814186C(&zero, data_03003860, 0x01000000 | (count << 4));
+        CpuSet(&zero, gPaletteBuffer, 0x01000000 | (count << 4));
     } else {
-        u16 saved = data_03003860[0];
+        u16 saved = gPaletteBuffer[0];
         u8 first;
         u8 count;
         u8 *destination;
         u8 mode;
 
         GetMapPaletteRange(&first, &count);
-        destination = (u8 *)data_03003860 + first * 32;
+        destination = (u8 *)gPaletteBuffer + first * 32;
         mode = GetMapPaletteSet();
         if (mode == 0) {
             const struct CompressedHeader0801A320 *header =
@@ -55,19 +55,19 @@ void LoadMapPalette(void)
             const u8 *data = header->data;
 
             if (header->type == 0x10)
-                func_08141890(header, destination);
+                LZ77UnCompWram(header, destination);
             else
-                data_0836D4BC(destination, data, header->size);
+                gCopyBytes(destination, data, header->size);
         } else {
             u8 index = gMapResources[gMapGrid].palette_index;
 
             if (mode == 1)
-                func_0800543C(destination,
+                DecompressLz(destination,
                               (const u8 *)data_08427A04 + data_08427A04[index]);
             else
-                func_0800543C(destination,
+                DecompressLz(destination,
                               (const u8 *)data_0842CC80 + data_0842CC80[index]);
         }
-        data_03003860[0] = saved;
+        gPaletteBuffer[0] = saved;
     }
 }

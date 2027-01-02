@@ -4,8 +4,6 @@
 .thumb_set CleanupDefinitionInputs, 0x080d38b5
 .global CreateNestedRecordTask
 .thumb_set CreateNestedRecordTask, 0x080de4b1
-.global CreateOppositePhaseChild
-.thumb_set CreateOppositePhaseChild, 0x08005b6d
 .global CreateSequenceStage
 .thumb_set CreateSequenceStage, 0x080dfd8d
 .global GetActorNestedRecord

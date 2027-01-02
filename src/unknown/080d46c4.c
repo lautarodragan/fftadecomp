@@ -15,7 +15,7 @@ typedef struct {
 } PackedRows;
 
 typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
-extern BufferCopier const data_0836D4BC[];
+extern BufferCopier const gCopyBytes[];
 
 void func_080D46C4(const PackedRows *rows, u8 row, u8 column, u8 count,
                    void *destination)
@@ -26,5 +26,5 @@ void func_080D46C4(const PackedRows *rows, u8 row, u8 column, u8 count,
     for (index = 0; index < row; index++)
         source += rows->width;
     source += column;
-    data_0836D4BC[0](destination, source, count * sizeof(u16));
+    gCopyBytes[0](destination, source, count * sizeof(u16));
 }

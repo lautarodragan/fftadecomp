@@ -49,8 +49,8 @@ typedef char WorkSize[sizeof(struct LayeredTargetWork)==92?1:-1];
 extern const u8 gOpening[],gSpecialPalette[],gLayerResource[],gOpeningStage[];
 extern const u8 gTargetResource[],gPaletteSequence[];
 extern const struct TargetMotionRecord gTargetMotions[];
-extern struct SequenceDisplayShadow gDisplayShadow;
-extern struct SequenceLayerContext gLayerContext;
+extern struct SequenceDisplayShadow gDisplayRegisters;
+extern struct SequenceLayerContext gPaletteBuffer;
 extern TaskNode *CreateDefinitionEffectTask(void *,const void *,u8,u8,const s16 *,TaskNode *);
 extern void CleanupDefinitionInputs(void);
 extern TaskNode *PollDefinitionEffect(TaskNode *);
@@ -65,7 +65,7 @@ extern void LoadLayerResource(const void *,u8,u8,s16,s32,u32,u8);
 extern TaskNode *CreateDefinitionObject(u8,u8,u8,TaskNode *);
 extern void InitializeRamp(struct SequenceRamp *,u16,u16,u16);
 extern void GetMapBackgrounds(u8 *,u8 *);
-extern u32 ReadLowDisplayMask(u8);
+extern u32 GetFirstBlendTargetBit(u8);
 extern TaskNode *CreateSequenceStage(const void *,u8,u16,u16,TaskNode *);
 extern u32 IsRampComplete(const struct SequenceRamp *);
 extern void AdvanceRamp(struct SequenceRamp *);
@@ -79,7 +79,7 @@ extern TaskNode *CreatePaletteSequence(const void *,TaskNode *);
 extern u32 PollResourceArray(void **,u16);
 extern TaskNode *CreateLayerExit(void *,u8,u16,TaskNode *);
 extern void ClearDefinitionObject(TaskNode *);
-extern u32 ReadHighDisplayMask(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern TaskNode *CreateTargetMotion(void *,const struct TargetMotionRecord *,u8,u16,u32,TaskNode *,u32);
 extern TaskNode *PollPaletteSequence(TaskNode *);
 extern TaskNode *PollRecordContinuation(TaskNode *);
@@ -141,7 +141,7 @@ s32 AdvanceAuthoredLayeredTargetSequence(TaskNode *parent,struct LayeredTargetEv
         work->target=GetDefinitionTarget(work->input_actor,0);
         work->actor=ProjectTargetActor(work->target,&work->x,&work->y,0);
         work->layer=CreateActorLayer(work->actor,(void *)0x0600f9c0,(void *)0x06005000,0,parent);
-        if(work->special==1) gLayerContext.field194=22;
+        if(work->special==1) gPaletteBuffer.field194=22;
         layer_resource=gLayerResource;
         /* The actual resource address is defined before the preserved zero. */
         zero=0;
@@ -149,16 +149,16 @@ s32 AdvanceAuthoredLayeredTargetSequence(TaskNode *parent,struct LayeredTargetEv
         work->object=CreateDefinitionObject(0,0,0,parent);
         InitializeRamp(&work->ramp,0,24,32);
         GetMapBackgrounds(&first,&second);
-        shadow=&gDisplayShadow;
+        shadow=&gDisplayRegisters;
         shadow->byte59=zero;
         shadow->byte58=zero;
         shadow->byte63=zero;
         shadow->byte62=160;
-        masks=ReadLowDisplayMask(first);
-        masks|=ReadLowDisplayMask(second);
+        masks=GetFirstBlendTargetBit(first);
+        masks|=GetFirstBlendTargetBit(second);
         available=63;
         shadow->byte66=available&~masks;
-        shadow->byte68=available&~ReadLowDisplayMask(2);
+        shadow->byte68=available&~GetFirstBlendTargetBit(2);
         shadow->control|=0x2000;
         work->sequence=CreateSequenceStage(gOpeningStage,1,4,0,parent);
         ++event->phase;
@@ -200,11 +200,11 @@ s32 AdvanceAuthoredLayeredTargetSequence(TaskNode *parent,struct LayeredTargetEv
                                                      (u16)((s16)ramp->value>>1));
             UpdateDefinitionObject(work->object);
             if((u8)IsRampComplete(ramp)!=0) {
-                u32 mask=ReadHighDisplayMask(2);
-                u32 control=gDisplayShadow.control;
+                u32 mask=GetBackgroundDisplayBit(2);
+                u32 control=gDisplayRegisters.control;
                 control&=~mask;
                 control&=0xdfff;
-                gDisplayShadow.control=control;
+                gDisplayRegisters.control=control;
             }
             break;
         }

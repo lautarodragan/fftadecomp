@@ -47,8 +47,8 @@ typedef struct {
 extern Context08040F38 *g_state_03002810;
 extern u8 data_030027A4;
 extern u8 data_02003CB0[];
-extern u8 data_03000990[];
-extern u8 data_030008B0[];
+extern u8 gBackground3[];
+extern u8 gBackground2[];
 extern void func_08085450(u32, void *, void *, int);
 extern void func_08040628(u32, void *, void *, u8, u8);
 extern void func_08040E30(u32);
@@ -105,7 +105,7 @@ u32 func_08040F38(u32 index, u16 mask)
         g_state_03002810->saved = data_030027A4;
         func_08031708(0x3f);
         OpenHelpDialog(data_02003CB0, g_state_03002810->entries[index].key,
-                     data_03000990, data_030008B0);
+                     gBackground3, gBackground2);
         SetDialogCursorTile(-0x120);
         g_state_03002810->entries[index].phase = 11;
         break;

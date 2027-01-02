@@ -37,7 +37,7 @@ u32 AdvanceHandshakeActorSequence(TaskNode *parent,HandshakeEvent *event,Handsha
   child_event.selector=work->variant;
   child_event.source=work->source;
   child_event.signal=&work->signal;
-  work->handshake=CreateOppositePhaseTask(HandshakeActorCallback,412,&child_event,parent);
+  work->handshake=CreateTask(HandshakeActorCallback,412,&child_event,parent);
   event->state++;
   break;
  }
@@ -62,10 +62,10 @@ u32 AdvanceHandshakeActorSequence(TaskNode *parent,HandshakeEvent *event,Handsha
   /* Coordinates are freshly read after the positioned-task call. */
   ConfigureDefinitionCoordinates(0,2,0,(s16)work->x,(s16)work->y);
   work->resource=CreateDefinitionResource(0,DisplayResource,964,6);
-  mask=ReadDisplayHighBitMask(2);
-  flags=DisplayShadowControl;
+  mask=GetBackgroundDisplayBit(2);
+  flags=gDisplayRegisters;
   flags|=mask;
-  DisplayShadowControl=flags;
+  gDisplayRegisters=flags;
   work->authored=CreateAuthoredSequence(AuthoredSequence,parent);
   work->target_sequence=CreateTargetSequence(work->target,TargetSequenceData,12,90,10,parent,90);
   work->secondary=CreateSecondarySequence(SecondaryImpactData,1,4,0,parent);
@@ -81,10 +81,10 @@ u32 AdvanceHandshakeActorSequence(TaskNode *parent,HandshakeEvent *event,Handsha
   resource=PollDefinitionResource(work->resource,0);
   work->resource=resource;
   if(resource!=0) break;
-  mask=ReadDisplayHighBitMask(2);
-  flags=DisplayShadowControl;
+  mask=GetBackgroundDisplayBit(2);
+  flags=gDisplayRegisters;
   flags&=~mask;
-  DisplayShadowControl=flags;
+  gDisplayRegisters=flags;
   child=PollAndReleaseChild(work->handshake);
   work->handshake=child;
   if(child!=0) break;

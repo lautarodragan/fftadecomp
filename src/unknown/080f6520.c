@@ -51,7 +51,7 @@ struct DescriptorActionWork {
 typedef char DescriptorEventMustBe28[sizeof(struct DescriptorActionEvent)==28?1:-1];
 typedef char DescriptorWorkMustBe96[sizeof(struct DescriptorActionWork)==96?1:-1];
 typedef char DescriptorModeMustBe2[sizeof(union DescriptorActionMode)==2?1:-1];
-extern u16 DescriptorDisplayFlags;
+extern u16 gDisplayRegisters;
 extern TaskNode *CreateDescriptorInitial(void *,const void *,u8,u8,const s16 *,TaskNode *);
 extern void CleanupDescriptorInputs(void);
 extern TaskNode *PollDescriptorInitial(TaskNode *);
@@ -66,7 +66,7 @@ extern TaskNode *CreateDescriptorSequence(const void *,TaskNode *);
 extern TaskNode *CreateDescriptorTimedSequence(const void *,TaskNode *,u16);
 extern TaskNode *CreateDescriptorControlSequence(const void *,TaskNode *);
 extern u32 PollDescriptorSequenceArray(TaskNode **,u8);
-extern u32 DescriptorDisplayFlagMask(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void PositionDescriptorDisplay(u8,u8,u8,s32,s32);
 extern TaskNode *CreateDescriptorDisplayEffect(u8,const void *,u16,u8);
 extern TaskNode *CreateDescriptorProjected(s32,s32,s32,u32,u32,void *,const void *,TaskNode *);
@@ -79,7 +79,7 @@ extern u32 AuthorizeDescriptorTargets(void *,u8,u16,TaskNode *);
 extern u32 PollDescriptorChildren(TaskNode **,u8);
 extern void *GetDescriptorTarget(void *,u8);
 extern u32 DescriptorTargetChild(TaskNode *,struct DescriptorActionEvent *,void *);
-extern TaskNode *CreateDescriptorTask(u32 (*)(TaskNode *,struct DescriptorActionEvent *,void *),u32,struct DescriptorActionEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct DescriptorActionEvent *,void *),u32,struct DescriptorActionEvent *,TaskNode *);
 extern TaskNode *PollDescriptorMotion(TaskNode *);
 extern void FinishDescriptorActor(void *,u8);
 
@@ -163,19 +163,19 @@ u32 AdvanceDescriptorActorTargetSequence(TaskNode *task,struct DescriptorActionE
         if((u8)PollDescriptorSequenceArray(work->sequences,2)==0) break;
         {
             u32 mask;
-            mask=DescriptorDisplayFlagMask(2);
-            DescriptorDisplayFlags&=~mask;
+            mask=GetBackgroundDisplayBit(2);
+            gDisplayRegisters&=~mask;
         }
         PositionDescriptorDisplay(0,2,0,work->x,work->y);
         work->display_effect=CreateDescriptorDisplayEffect(0,(const void *)ADDRESS_088EF6CC,684,7);
         {
             u32 mask;
             u32 control;
-            mask=DescriptorDisplayFlagMask(2);
-            control=DescriptorDisplayFlags;
+            mask=GetBackgroundDisplayBit(2);
+            control=gDisplayRegisters;
             /* Original OR consumes the fresh halfword as its working value. */
             control|=mask;
-            DescriptorDisplayFlags=control;
+            gDisplayRegisters=control;
         }
         work->sequences[0]=CreateDescriptorSequence((const void *)ADDRESS_0894A0E8,task);
         work->sequences[1]=CreateDescriptorTimedSequence((const void *)ADDRESS_0894AAB0,task,26);
@@ -202,8 +202,8 @@ u32 AdvanceDescriptorActorTargetSequence(TaskNode *task,struct DescriptorActionE
         if(work->display_effect!=0) break;
         {
             u32 mask;
-            mask=DescriptorDisplayFlagMask(2);
-            DescriptorDisplayFlags&=~mask;
+            mask=GetBackgroundDisplayBit(2);
+            gDisplayRegisters&=~mask;
         }
         work->sequence=PollDescriptorControlSequence(work->sequence);
         if(work->sequence!=0) break;
@@ -238,7 +238,7 @@ u32 AdvanceDescriptorActorTargetSequence(TaskNode *task,struct DescriptorActionE
         if(work->delay!=0) break;
         child_event.descriptor=work->timer_ordinal;
         child_event.record=GetDescriptorTarget(work->record,(u8)work->timer_ordinal);
-        child=CreateDescriptorTask(DescriptorTargetChild,20,&child_event,task);
+        child=CreateTask(DescriptorTargetChild,20,&child_event,task);
         byte_offset=(u32)work->timer_ordinal<<2;
         destination=(TaskNode **)((u8 *)children+byte_offset);
         *destination=child;

@@ -40,7 +40,7 @@ typedef struct {
     u8  *flags;
 } Table;
 
-void func_08006ADC(Table *t, u8 index, u32 value);
+void SetRoutine(Table *t, u8 index, u32 value);
 
 /* 0x0801CD4C - 26 bytes + literal pool - MATCH.
  * NB: keep the 0x02007F10 address in a variable in the function body - as a
@@ -173,14 +173,14 @@ typedef struct {
 
 
 
-u8 *func_080070C8(u8 *storage, u32 byte_count);
+u8 *InitializeHeap(u8 *storage, u32 byte_count);
 void func_0800C2C0(u8 *owner);
 void func_0800C6CC(u8 *owner);
 void InitializeSprites(u8 *owner);
 
 void func_0800A5F8(u8 *storage, u32 byte_count)
 {
-    *(u8 **)ADDRESS_02008FF4 = func_080070C8(storage, byte_count);
+    *(u8 **)ADDRESS_02008FF4 = InitializeHeap(storage, byte_count);
     func_0800C2C0(*(u8 **)ADDRESS_02008FF4);
     func_0800C6CC(*(u8 **)ADDRESS_02008FF4);
     InitializeSprites(*(u8 **)ADDRESS_02008FF4);

@@ -66,7 +66,7 @@ extern const u8 data_0839E9CC[];
 extern const u8 data_0839E9FC[];
 extern const u8 data_0839E9E4[];
 extern const u8 data_0839EA04[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void func_080D38B4(void);
@@ -90,7 +90,7 @@ extern void func_080107D4(void *, s16, s16, u16);
 extern void func_080D7468(const Position *, u8, s16, s16);
 extern void *func_080D3F08(void *);
 extern void *func_080D4774(void *);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern u8 func_080DD580(void *);
 extern u16 func_080DD6F4(const void *);
 extern void func_080DE10C(void *, u16);
@@ -193,8 +193,8 @@ u32 func_081009A8(void *task, Descriptor081009A8 *descriptor,
         if (payload->first_child != 0)
             break;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         payload->property = func_080DD580(payload->actor_object);
         if (payload->property != 0) {

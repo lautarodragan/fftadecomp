@@ -8,8 +8,6 @@
 .set WaitForFlashWrite, 0x0200f368
 .global ProgramFlashSector
 .set ProgramFlashSector, 0x0200f36c
-.global gFlash
-.set gFlash, 0x0200f370
 .global gFlashNumRemainingBytes
 .set gFlashNumRemainingBytes, 0x0200f374
 .global EraseFlashChip

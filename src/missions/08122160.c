@@ -4,7 +4,7 @@ struct SceneCommand {u8 unknown00[4];u16 actor_id;u8 state;};
 struct TransitionState {u8 scene;u8 phase;u8 unknown02[0x92];u16 flags;u16 mode;};
 struct SaveImage {u8 unknown00[0x2c78];void *reward_slot;u8 unknown2c7c[0x3b1c - 0x2c7c];u8 reward[0x108];u32 result_flags;u16 result_count;u8 result_index;};
 struct ResultRecord {u8 unknown00[7];u8 enabled;u8 unknown08[4];};
-extern struct TransitionState transition;
+extern struct TransitionState gTitleResult;
 extern struct SaveImage live_save;
 extern const struct ResultRecord result_records[];
 extern u8 *active_reward;
@@ -26,19 +26,19 @@ u32 AdvanceSceneCommandTransition(struct SceneCommand *command)
         command->state=2;
         break;
     case 2:
-        if(!(transition.flags&2)) {
+        if(!(gTitleResult.flags&2)) {
             FinishSceneEntityTransition_081258AC();
             return 0x100;
         }
         break;
     case 3:
         ResetSceneEntityTransition_081256C8();
-        transition.flags&=0xff7f;
-        transition.flags&=0xfffe;
-        transition.flags|=8;
+        gTitleResult.flags&=0xff7f;
+        gTitleResult.flags&=0xfffe;
+        gTitleResult.flags|=8;
         if(live_save.result_count==0)
-            transition.flags|=16;
-        transition.mode=1;
+            gTitleResult.flags|=16;
+        gTitleResult.mode=1;
         command->state=4;
         break;
     case 5:
@@ -46,26 +46,26 @@ u32 AdvanceSceneCommandTransition(struct SceneCommand *command)
         u32 result_offset;
         const struct ResultRecord *result;
         ResetSceneEntityTransition_081256C8();
-        transition.flags&=0xff7f;
-        transition.flags&=0xfffe;
-        transition.flags|=8;
+        gTitleResult.flags&=0xff7f;
+        gTitleResult.flags&=0xfffe;
+        gTitleResult.flags|=8;
         if(live_save.result_count==0)
-            transition.flags|=16;
+            gTitleResult.flags|=16;
         result_offset=(u32)live_save.result_index*sizeof(struct ResultRecord);
         result=(const struct ResultRecord *)((const u8 *)result_records+result_offset);
         if(result->enabled || (live_save.result_flags&4)) {
-            transition.phase=0;
-            transition.mode=3;
+            gTitleResult.phase=0;
+            gTitleResult.mode=3;
         } else {
-            transition.mode=2;
+            gTitleResult.mode=2;
         }
         command->state=6;
         }
         break;
     case 4:
     case 6:
-        if(!(transition.flags&8)) {
-            transition.flags|=1;
+        if(!(gTitleResult.flags&8)) {
+            gTitleResult.flags|=1;
             return 0x100;
         }
         break;
@@ -86,12 +86,12 @@ u32 AdvanceSceneCommandTransition(struct SceneCommand *command)
             active_reward=reward;
             SetGameFlag(74,1);
             ApplySceneState(4,16);
-            transition.scene=27;
+            gTitleResult.scene=27;
             command->state=8;
         }
         break;
     case 8:
-        if(transition.scene==32) {
+        if(gTitleResult.scene==32) {
             SetGameFlag(74,0);
             return 0x100;
         }

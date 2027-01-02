@@ -5,7 +5,7 @@ extern u8 NativeDualPanelLayouts[];
 extern const u8 NativeDualPanelUpperMap[];
 extern const u8 NativeDualPanelLowerMap[];
 extern void *ConfigureNativeDualPanel(u32,u8,u32,u32,u8 *,u8 *,u8 *,u8 *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32) asm("RetailCall_0808a268");
-extern void TransferNativeDualPanelHalfwords(const void *,void *,u32) asm("RetailCall_0814186c");
+extern void CpuSet(const void *,void *,u32);
 extern u16 *ResolveNativeDualPanelCell(u32,u32,u32,u32) asm("RetailCall_0808b8e4");
 extern void WriteNativeDualPanelTilePairs(u32,u16 *,u16,u16,u16) asm("RetailCall_0808b7c0");
 void InitializeNativeDualResourcePanels(void) asm("CoreScene34_000735E0");
@@ -42,8 +42,8 @@ void InitializeNativeDualResourcePanels(void)
     layout_state[201]=2;
     layout_state[202]=18;
     layout_state[203]=9;
-    TransferNativeDualPanelHalfwords(NativeDualPanelUpperMap,*(void **)(layout_state+180),126);
-    TransferNativeDualPanelHalfwords(NativeDualPanelLowerMap,*(void **)(layout_state+176),126);
+    CpuSet(NativeDualPanelUpperMap,*(void **)(layout_state+180),126);
+    CpuSet(NativeDualPanelLowerMap,*(void **)(layout_state+176),126);
     tiles=ResolveNativeDualPanelCell(2,1,6,0);
     WriteNativeDualPanelTilePairs(2,tiles,0x177,12,0xc000);
     second_root_cell=root_cell;
@@ -58,5 +58,5 @@ void InitializeNativeDualResourcePanels(void)
     layout_state[357]=0;
     zero_address=&zero;
     *zero_address=0;
-    TransferNativeDualPanelHalfwords(&zero,*(void **)(layout_state+328),0x0100000f);
+    CpuSet(&zero,*(void **)(layout_state+328),0x0100000f);
 }

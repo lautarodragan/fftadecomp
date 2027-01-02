@@ -3,7 +3,7 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 extern u8 *gMenuRoot;
-extern u8 gDisplay[];
+extern u8 gBackground2[];
 /* Native item definition: 32-byte row, name H0 and detail H6. */
 struct RecordDefinition { u16 name; u8 unknown02[4]; u16 detail; u8 unknown08[24]; };
 typedef char record_stride[sizeof(struct RecordDefinition)==32?1:-1];
@@ -12,8 +12,8 @@ extern struct RecordDefinition gRecords[];
 extern const void *gNames[];
 extern void DecodeIcon(void *,u32);
 extern u32 GetListIndex(void *,int);
-extern int SignedRemainder(int,int);
-extern void CopyTiles(const void *,void *,u32);
+extern int __modsi3(int,int);
+extern void CpuSet(const void *,void *,u32);
 extern void DrawTextLine(void *,void *,const void *,u32,u32);
 extern u32 GetTextWidthInTiles(const void *);
 extern void ClearTextTiles(void *,u32);
@@ -24,7 +24,7 @@ extern u32 RecordDetail(u32,u32);
 extern const void *gSpecialLabel;
 extern void SetRowPalette(void *,u32,u32,u32);
 struct DisplayBuffers { u8 unknown00[16]; u8 *pixels; };
-#define DISPLAY_BUFFERS ((struct DisplayBuffers *)gDisplay)
+#define DISPLAY_BUFFERS ((struct DisplayBuffers *)gBackground2)
 #define TEXT_CONTEXT (gMenuRoot+0x39f4)
 
 void RenderRecordDetailRow(u8 *panel,u16 record_id,u8 value_a,u8 value_b,u8 mode,u16 row,u8 style)
@@ -37,9 +37,9 @@ void RenderRecordDetailRow(u8 *panel,u16 record_id,u8 value_a,u8 value_b,u8 mode
 
  DecodeIcon(icon,record_id);
  selected=GetListIndex(panel,(s8)row);
- tile=SignedRemainder(selected,panel[22]+1)*panel[21]*2;
+ tile=__modsi3(selected,panel[22]+1)*panel[21]*2;
  buffer=DISPLAY_BUFFERS->pixels+32*(tile+*(u16 *)(panel+28));
- CopyTiles(icon,buffer,64);
+ CpuSet(icon,buffer,64);
  DrawTextLine(TEXT_CONTEXT,buffer+128,gNames[gRecords[record_id].name],style,1);
  used=GetTextWidthInTiles(gNames[gRecords[record_id].name])+2;
  ClearTextTiles(buffer+64*used,(u16)(2*(13-used)));

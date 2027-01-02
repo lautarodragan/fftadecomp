@@ -38,21 +38,21 @@ typedef struct {
     s32 y;
 } AffineTransform;
 
-extern u16 data_03003860;
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern u16 gPaletteBuffer;
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void StopBackdrop(void);
 extern void *func_080D3AF8(void);
-extern void func_08000A98(void *record, const void *source, void *destination,
+extern void QueueDmaCopy16(void *record, const void *source, void *destination,
                           u32 count);
-extern void func_08003620(u8 value);
-extern u32 func_08003A74(u32 packed);
-extern u32 func_08003A80(u32 packed);
-extern void func_080034B8(u16 control, u8 layer);
-extern void func_08141864(const AffineSource *source,
+extern void SetDisplayMode(u8 value);
+extern u32 GetMapBaseBits(u32 packed);
+extern u32 GetTileBaseBits(u32 packed);
+extern void SetBackgroundControl(u16 control, u8 layer);
+extern void BgAffineSet(const AffineSource *source,
                           AffineTransform *destination, u32 count);
-extern void func_080032F8(const AffineTransform *transform, u8 layer);
+extern void SetBackgroundMatrix(const AffineTransform *transform, u8 layer);
 extern void GetMapBackgrounds(u8 *first, u8 *second);
-extern u16 func_080035D0(u8);
+extern u16 GetFirstBlendTargetBit(u8);
 
 int func_081102F4(void *unused, Event *event, Work *work)
 {
@@ -65,28 +65,28 @@ int func_081102F4(void *unused, Event *event, Work *work)
         u16 fill;
         u16 *source = &fill;
         *source = 0xFFFF;
-        func_0814186C(source, work->second, 0x01000200);
+        CpuSet(source, work->second, 0x01000200);
         break;
     }
     case 1:
         break;
     case 0x100:
         StopBackdrop();
-        data_03003860 = 0;
-        func_08000A98(func_080D3AF8(), (void *)0x06005000, work, 0x100);
+        gPaletteBuffer = 0;
+        QueueDmaCopy16(func_080D3AF8(), (void *)0x06005000, work, 0x100);
         event->state++;
         break;
     case 0x101: {
         u8 i;
 
         for (i = 0; i < 16; i++)
-            func_0814186C(work->first[i], work->second[i], 6);
+            CpuSet(work->first[i], work->second[i], 6);
         event->state++;
         break;
     }
     case 0x102:
-        func_08000A98(func_080D3AF8(), work->second, (void *)0x06005000, 0x200);
-        func_08000A98(func_080D3AF8(), work->second, (void *)0x06005400, 0x200);
+        QueueDmaCopy16(func_080D3AF8(), work->second, (void *)0x06005000, 0x200);
+        QueueDmaCopy16(func_080D3AF8(), work->second, (void *)0x06005400, 0x200);
         event->state++;
         break;
     case 0x103: {
@@ -96,11 +96,11 @@ int func_081102F4(void *unused, Event *event, Work *work)
         u8 second;
         u32 control;
 
-        func_08000A98(func_080D3AF8(), work->second, (void *)0x06005800, 0x200);
-        func_08000A98(func_080D3AF8(), work->second, (void *)0x06005C00, 0x200);
-        func_08003620(1);
-        control = func_08003A74(0x06005000);
-        func_080034B8((u16)func_08003A80(0x0600C000) | 0x8000 | control | 0x80, 2);
+        QueueDmaCopy16(func_080D3AF8(), work->second, (void *)0x06005800, 0x200);
+        QueueDmaCopy16(func_080D3AF8(), work->second, (void *)0x06005C00, 0x200);
+        SetDisplayMode(1);
+        control = GetMapBaseBits(0x06005000);
+        SetBackgroundControl((u16)GetTileBaseBits(0x0600C000) | 0x8000 | control | 0x80, 2);
         source.origin_x = 0x3000;
         source.origin_y = 0x3000;
         source.display_x = 0x78;
@@ -108,14 +108,14 @@ int func_081102F4(void *unused, Event *event, Work *work)
         source.scale_x = 0x100;
         source.scale_y = 0x100;
         source.angle = 0;
-        func_08141864(&source, &transform, 1);
-        func_080032F8(&transform, 2);
-        g_control_flags_03000940.bldcnt_lo = 0x84;
-        g_control_flags_03000940.bldy_lo = 0x10;
+        BgAffineSet(&source, &transform, 1);
+        SetBackgroundMatrix(&transform, 2);
+        gDisplayRegisters.bldcnt_lo = 0x84;
+        gDisplayRegisters.bldy_lo = 0x10;
         GetMapBackgrounds(&first, &second);
-        g_control_flags_03000940.winin_lo =
-            0x3F & ~(func_080035D0(first) | func_080035D0(second));
-        g_control_flags_03000940.winout_lo = 0x10;
+        gDisplayRegisters.winin_lo =
+            0x3F & ~(GetFirstBlendTargetBit(first) | GetFirstBlendTargetBit(second));
+        gDisplayRegisters.winout_lo = 0x10;
         event->state++;
         break;
     }

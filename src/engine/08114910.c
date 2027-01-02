@@ -45,7 +45,7 @@ extern const u8 data_083A399C[];
  * script data_083A39CE (src/081151A0.c) follows it. */
 extern const s16 data_083A39A6[];
 extern const u8 data_08505FA4[];
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 
 extern void func_080E0608(struct InterpolationState *, s16, s16, s16);
 extern void func_080E064C(struct InterpolationState *);
@@ -66,7 +66,7 @@ extern void SetSpriteDoubleSize(void *, u8);
 extern void SetSpriteScale(void *, s16, s16, u16);
 extern void *func_080D3904(void);
 extern void SetBackdropColors(const u16 *);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void *func_080D9B64(void *);
 
 /* Builds the colour table of phase 0 again and starts the task that shows
@@ -90,7 +90,7 @@ static inline void *start_gradient(u16 *gradient, void *parent)
         gradient[i] = red.current | (green.current << 5)
             | (blue.current << 10);
     }
-    data_03003860[0x71] = 0;
+    gPaletteBuffer[0x71] = 0;
     return func_080D9B18(0x71, gradient, parent);
 }
 
@@ -124,13 +124,13 @@ u32 func_08114910(void *task, struct Descriptor *descriptor,
         func_080E0608(&payload->first_y, y, y + 56, 20);
         func_080E0608(&payload->second_x, 240, 352, 20);
         func_080E0608(&payload->second_y, 160, 216, 20);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 120;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 160;
-        g_control_flags_03000940.winin_lo = 0x2f;
-        g_control_flags_03000940.winout_lo = 0x3f;
-        g_control_flags_03000940.display |= 0x2000;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 120;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 160;
+        gDisplayRegisters.winin_lo = 0x2f;
+        gDisplayRegisters.winout_lo = 0x3f;
+        gDisplayRegisters.display |= 0x2000;
         descriptor->phase++;
         break;
     }
@@ -146,13 +146,13 @@ u32 func_08114910(void *task, struct Descriptor *descriptor,
         if (func_080E0690(&payload->first_x)) {
             void *gradient_task;
 
-            g_control_flags_03000940.display &= 0xdfff;
+            gDisplayRegisters.display &= 0xdfff;
             RemoveSprite(*payload->first);
             *payload->first = 0;
             RemoveSprite(*payload->second);
             *payload->second = 0;
             func_080D7220(data_088F46CC, 1, 3, 0, 0, 0);
-            data_03003860[0x71] = 0x65c9;
+            gPaletteBuffer[0x71] = 0x65c9;
             gradient_task = start_gradient(payload->gradient, task);
             /* The task is stored after this call (0x08114BB4-0x08114BC2). */
             func_080D9BA8(gradient_task, 1);
@@ -168,7 +168,7 @@ u32 func_08114910(void *task, struct Descriptor *descriptor,
         payload->script = func_080D3F08(payload->script);
         if (payload->script)
             break;
-        g_control_flags_03000940.bldcnt_lo = 0;
+        gDisplayRegisters.bldcnt_lo = 0;
         descriptor->phase++;
         break;
     case 0x103:
@@ -228,7 +228,7 @@ u32 func_08114910(void *task, struct Descriptor *descriptor,
         payload->script = func_080D3F08(payload->script);
         if (payload->script)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(3);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
         descriptor->phase++;
         break;
     case 0x108:

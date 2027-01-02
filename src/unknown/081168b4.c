@@ -1,5 +1,5 @@
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 
 typedef struct TaskNode TaskNode;typedef void (*TaskCallback)(TaskNode *,void *,void *);
 struct SequenceEvent {u16 phase,unknown02;void *owner;u8 unknown08[12];s16 definition;u16 variant;u8 unknown18[4];};
@@ -15,9 +15,9 @@ extern void ConfigureDefinitionRecordResource(const void *,u8,u8,s32,u32,u32);
 extern TaskNode * CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
 extern TaskNode * CreateDefinitionPaletteTask(const void *,TaskNode *);
 extern TaskNode * CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
-extern TaskNode * CreateTaskInCurrentGroup(TaskCallback,u16,const void *,TaskNode *);
+extern TaskNode * CreateTask(TaskCallback,u16,const void *,TaskNode *);
 extern TaskNode * PollDefinitionAuxiliary(TaskNode *);
-extern u32 ReadDisplayHighMaskWord(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern TaskNode * PollDefinitionPalette(TaskNode *);
 extern TaskNode * PollAndReleaseDefinitionChild(TaskNode *);
 extern void * GetDefinitionTargetRecord(void *,u32);
@@ -66,13 +66,13 @@ s32 AdvanceAuthoredIteratedTargetMotionSequence(TaskNode *parent,struct Sequence
   break;
  case 257:
   if(--work->timer!=0) break;
-  work->child=CreateTaskInCurrentGroup(AdvanceUninitializedPartialChild,364,&partial,parent);
+  work->child=CreateTask(AdvanceUninitializedPartialChild,364,&partial,parent);
   ++event->phase;
   break;
  case 258:
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);
   if(work->auxiliary!=0) break;
-  SHADOW.display&=~ReadDisplayHighMaskWord(2);
+  SHADOW.display&=~GetBackgroundDisplayBit(2);
   work->palette=PollDefinitionPalette(work->palette);
   if(work->palette!=0) break;
   work->child=PollAndReleaseDefinitionChild(work->child);

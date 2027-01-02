@@ -19,11 +19,11 @@ struct UnitTaskContext {
 };
 typedef void (*MemoryCopy)(void *, const void *, u32);
 extern struct UnitTaskContext *gUnitTaskContext;
-extern MemoryCopy gMemoryCopy;
-extern u8 gUnitTaskPalettes[][32];
+extern MemoryCopy gCopyBytes;
+extern u8 gSpritePalette[][32];
 extern u16 ReadUnitRecordPropertyAndSlot(const struct BattleUnit *, u8 *);
 extern const u16 *GetUnitPalette(u8);
-extern void TransformPalette(const u16 *, u16 *, u16, u16);
+extern void ScaleColors(const u16 *, u16 *, u16, u16);
 extern struct Record *CreateOrRefreshRecord(struct RecordGroup *, struct Record *, u32, u32, u32, u32, u32);
 extern void SetRecordGroupCoordinates(struct RecordGroup *, u16, u16);
 typedef char RecordStateSize[sizeof(struct RecordState) == 24 ? 1 : -1];
@@ -41,15 +41,15 @@ void RefreshUnitTaskRecord(struct BattleUnit *unit)
     if (unit->flags & 1) {
         const u16 *source = GetUnitPalette(state->palette_selector);
         palette = root->palette;
-        TransformPalette(source, palette, 16, 153);
+        ScaleColors(source, palette, 16, 153);
         /* Retail keeps the initialized palette ordinal in R1 through its byte store. */
         palette_index = 9;
         state->palette_selector = palette_index;
         /* The observed callback-cell address precedes the independent offset shift. */
-        copy_slot = &gMemoryCopy;
+        copy_slot = &gCopyBytes;
         /* The same R1 then holds the byte offset before the destination base load. */
         palette_index <<= 5;
-        destination = (u8 *)gUnitTaskPalettes;
+        destination = (u8 *)gSpritePalette;
         destination += palette_index;
         (*copy_slot)(destination, palette, 32);
     }

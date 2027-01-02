@@ -14,5 +14,3 @@
 .set data_0894CBA8, 0x0894cba8
 .global data_0894DDF0
 .set data_0894DDF0, 0x0894ddf0
-.global func_080035D0
-.thumb_set func_080035D0, 0x080035d1

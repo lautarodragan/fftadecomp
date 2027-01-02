@@ -20,7 +20,7 @@ typedef struct Motion08128708 {
 } Motion08128708;
 
 extern s32 func_081426B8(s32 numerator, s32 denominator);
-extern void func_08007AD0(Motion08128708 *state);
+extern void StepHoming(Motion08128708 *state);
 extern void SetCamera(s16 x, s16 y);
 
 /* Complete target [0x08128708, 0x081287C2), 186 bytes. */
@@ -77,7 +77,7 @@ u32 func_08128708(Motion08128708 *state)
             state->speed = 0x100;
     }
 
-    func_08007AD0(state);
+    StepHoming(state);
     x = state->current_x >> 8;
     y = state->current_y >> 8;
     SetCamera(x, y);

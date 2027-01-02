@@ -5,7 +5,7 @@ extern void GetRecordGrid(void *, s16 *, s16 *) asm("RetailCall_080d8b5c");
 extern u32 GetCellHeight(u32, u32);
 extern void CellToWorld(int, u32, int, s16 *, s16 *, s16 *);
 extern void WorldToScreen(int, int, int, s16 *, s16 *);
-extern void *CreateCallback(void *, u32, Event *, void *) asm("RetailCall_08005b6c");
+extern void *CreateTask(void *, u32, Event *, void *);
 extern u8 SequenceCallback[] asm("SequenceCallback");
 void *RemainingBand43_000EEE50(void *record, u8 mode, void *parent)
 {
@@ -22,5 +22,5 @@ void *RemainingBand43_000EEE50(void *record, u8 mode, void *parent)
     event.y = screen_y;
     event.mode = mode;
     event.record = record;
-    return CreateCallback(SequenceCallback, 28, &event, parent);
+    return CreateTask(SequenceCallback, 28, &event, parent);
 }

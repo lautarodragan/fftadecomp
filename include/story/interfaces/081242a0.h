@@ -4,7 +4,7 @@ struct Unit {u8 prefix[40];u16 flags;u8 middle[204],x,y,z,previous_x,previous_y,
 struct Actor {struct Unit *unit;u8 prefix[44];u32 flags;};
 struct SpecialRef {u32 unknown;struct Unit *unit;};
 extern const u8 *gTemplateTables[];extern const struct Template gDefaultTemplate;extern struct Unit gUnitPool[24];
-extern void (*gCopyTemplate)(void*,const void*,u32);
+extern void (*gCopyBytes)(void*,const void*,u32);
 extern struct Unit *NFindSpecial(u8),*NFindUnit(u8),*NFindEmpty(u8);
 extern struct SpecialRef *NSpecialRef(u8);
 extern void NConstruct(struct Unit*,const struct Template*,u8),NFinishActor(struct Actor*,u8,u8);

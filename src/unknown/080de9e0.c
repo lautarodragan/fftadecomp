@@ -57,7 +57,7 @@ extern const u8 data_084FF71C[];
 extern const u8 data_08395608[];
 extern const u8 data_08395610[];
 
-extern void *func_081443FC(void *destination, const void *source, u32 bytes);
+extern void *memcpy(void *destination, const void *source, u32 bytes);
 extern s8 func_080DBC88(void *object);
 extern void func_080DE10C(void *object, u16 command);
 extern u32 func_080DD71C(void *object);
@@ -81,7 +81,7 @@ u32 func_080DE9E0(void *task, Command080DE9E0 *command, State080DE9E0 *state)
 
     switch (command->state) {
     case 0:
-        func_081443FC(values, data_08149B74, sizeof(values));
+        memcpy(values, data_08149B74, sizeof(values));
         params = command->params;
         state->object = params->source;
         state->target = params->target;

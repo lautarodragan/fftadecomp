@@ -21,11 +21,11 @@ extern State0801B6C8 gMapView;
 
 extern u16 *GetMapTilemap(u8 layer);
 extern u16 *GetFrontCells(u8 layer);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 static inline void Fill16(const u16 *source, void *destination, u32 size)
 {
-    func_0814186C(source, destination, 0x01000000 | (size / 2));
+    CpuSet(source, destination, 0x01000000 | (size / 2));
 }
 
 void ClearMapTilemap(void)

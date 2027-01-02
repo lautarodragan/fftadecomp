@@ -37,7 +37,7 @@ extern void *func_0808A268(s32 index, u8 mode,
     void *first_buffer, void *second_buffer, u8 x, u8 y, u8 width, u8 height,
     u8 source_x, u8 source_y, u8 source_width, u8 source_height,
     u8 stride, u8 rows);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void DrawWindowBorder(u16 *destination, u8 width, u8 height, u16 flags,
     u8 stride, u16 tile, u8 palette);
 extern void FillWindow(u16 *destination, u8 width, u8 height, u16 flags,
@@ -55,7 +55,7 @@ extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
     u16 fill; \
     u16 *source = &fill; \
     *source = 0; \
-    func_0814186C(source, (destination), 0x01000134); \
+    CpuSet(source, (destination), 0x01000134); \
 } while (0)
 
 void func_08034FFC(void)
@@ -84,5 +84,5 @@ void func_08034FFC(void)
     func_08035678(0xc03e, func_0808B8E4(4, 1, 1, 1),
         LoadWindowLabelTiles(buffer, 0x3e, 23), 1);
     graphics_zero = 0;
-    func_0814186C(&graphics_zero, data_06009960, 0x01000d00);
+    CpuSet(&graphics_zero, data_06009960, 0x01000d00);
 }

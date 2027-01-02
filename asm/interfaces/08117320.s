@@ -4,8 +4,6 @@
 .thumb_set CleanupDefinitionInputs, 0x080d38b5
 .global CreateDefinitionEffectTask
 .thumb_set CreateDefinitionEffectTask, 0x080e03f9
-.global CreateOppositePhaseChild
-.thumb_set CreateOppositePhaseChild, 0x08005b6d
 .global CreateSelectorTask
 .thumb_set CreateSelectorTask, 0x080f2e41
 .global CreateSequenceStage

@@ -72,10 +72,10 @@ extern u8 AdvanceActorPlanarPositionTowardDestination(RepeatedActorImpactState *
 extern s32 ReadPreferredActorHandleValue(ImpactSequenceActorView *actor) __asm__("func_08099C34");
 extern void UpdateBattlePendingHandleFlags(ImpactSequenceActorView *actor, u32 clear, u32 set) __asm__("func_0809A570");
 extern void CompareBattleDirectionPair(s8 first, s8 second, s8 *first_direction_flag, s8 *second_direction_flag) __asm__("func_080A8390");
-extern u32 NextRandom15(void) __asm__("func_08002804");
-extern s32 SignedModulo(s32 dividend, s32 divisor) __asm__("func_08142950");
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32 dividend, s32 divisor);
 extern void AdmitProjectedBattleEffect(void *effect, s16 x, s16 y, s16 z, u8 argument, u8 status) __asm__("func_080E2C00");
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern s32 ReadContentUnitCoordinateValue(ImpactSequenceActorView *actor, s8 x, s8 z) __asm__("func_08099C1C");
 extern u32 PollBattleRecordHandles(const ImpactSequenceActorView *actor) __asm__("func_08099C64");
 
@@ -129,7 +129,7 @@ u32 StepRepeatedActorImpactSequence(RepeatedActorImpactState *state, ImpactSeque
         target->y = state->target_motion.height_q8 >> 8;
         AdvanceActorPlanarPositionTowardDestination(state, 4);
         if (ReadPreferredActorHandleValue(state->actor) == 0) {
-            func_08141520(0x80);
+            PlaySoundOnOwnPlayer(0x80);
             ApplyActorVisualOperation(target, 5, target->direction, 0);
             UpdateBattlePendingHandleFlags(target, 0, 0x8000);
             CompareBattleDirectionPair(state->actor->direction, target->direction, &first_direction_flag, &second_direction_flag);
@@ -137,9 +137,9 @@ u32 StepRepeatedActorImpactSequence(RepeatedActorImpactState *state, ImpactSeque
                 UpdateBattlePendingHandleFlags(target, 0, 0x200);
             if (second_direction_flag != 0)
                 UpdateBattlePendingHandleFlags(target, 0, 0x400);
-            state->effect_x = target->x + SignedModulo((s16)NextRandom15(), 33) - 16;
-            state->effect_y = target->y + SignedModulo((s16)NextRandom15(), 33);
-            state->effect_z = target->z + SignedModulo((s16)NextRandom15(), 33) - 16;
+            state->effect_x = target->x + __modsi3((s16)NextRandom(), 33) - 16;
+            state->effect_y = target->y + __modsi3((s16)NextRandom(), 33);
+            state->effect_z = target->z + __modsi3((s16)NextRandom(), 33) - 16;
             state->effect_parameter_a = 1;
             state->effect_parameter_b = 0;
             AdmitProjectedBattleEffect(effect, state->effect_x, state->effect_y, state->effect_z,
@@ -225,7 +225,7 @@ u32 StepRepeatedActorImpactSequence(RepeatedActorImpactState *state, ImpactSeque
             state->effect_parameter_b = 0;
             AdmitProjectedBattleEffect(effect, state->effect_x, state->effect_y, state->effect_z,
                           state->effect_parameter_a, state->effect_parameter_b);
-            func_08141520(0x89);
+            PlaySoundOnOwnPlayer(0x89);
             state->counter = target_moving;
         }
         target->y = state->target_motion.height_q8 >> 8;

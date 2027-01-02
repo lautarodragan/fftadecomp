@@ -1,9 +1,5 @@
 .syntax unified
 .thumb
-.global BattleObjectIndexOffset
-.thumb_set BattleObjectIndexOffset, 0x0814913d
-.global ClearFirstWord
-.thumb_set ClearFirstWord, 0x0800718d
 .global CollectBattleUnitRecordAddresses
 .thumb_set CollectBattleUnitRecordAddresses, 0x08099cdd
 .global ComputeBattleRecordPoolBytes

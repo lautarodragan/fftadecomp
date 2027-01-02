@@ -42,8 +42,8 @@ extern const Event080ED044 g_events_083992F8[];
 extern void func_080D5F74(void **slots, u16 count);
 extern void *func_080D5CC0(const void *resource, u16 kind, s16 x, s16 y,
                          s16 depth, u8 a6, u8 a7, u8 a8);
-extern s16 func_08007A60(u8 angle);
-extern s32 func_08007A4C(u8 angle);
+extern s16 Cos(u8 angle);
+extern s32 Sin(u8 angle);
 extern void func_080107D4(void *object, s16 x, s16 y, s16 z);
 extern void SetSpriteOamPriority(void *object, u8 value);
 extern void RemoveSprite(void *object);
@@ -115,9 +115,9 @@ u32 func_080ED044(void *task, Descriptor080ED044 *descriptor,
             payload->motion[i].ordinate += events[i].ordinate_step;
             angle = payload->motion[i].angle >> 8;
             ordinate = (payload->motion[i].ordinate >> 8) + events[i].y;
-            x = Scale080ED044(func_08007A60(angle), events[i].x_amplitude);
+            x = Scale080ED044(Cos(angle), events[i].x_amplitude);
             x += events[i].x;
-            y = Scale080ED044(func_08007A4C(angle), events[i].y_amplitude);
+            y = Scale080ED044(Sin(angle), events[i].y_amplitude);
             y += ordinate;
             if (events[i].flag == 0 && (u16)ordinate < 160)
                 x -= payload->offsets[ordinate];

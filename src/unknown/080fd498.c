@@ -53,7 +53,7 @@ typedef struct {
     Interpolation080FD498 vertical;
 } Payload080FD498;
 
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);
@@ -75,7 +75,7 @@ extern void func_080D7468(const void *, u8, s32, s32);
 extern void *func_080D4774(void *);
 extern void *func_080FDEBC(void *);
 extern void *func_080D3F08(void *);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D9B64(void *);
 extern void *func_080D6134(void *);
 extern void *func_080DBA5C(void *);
@@ -168,8 +168,8 @@ u32 func_080FD498(void *task, Descriptor080FD498 *descriptor,
         if (payload->first_task != 0)
             break;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         payload->display = func_080D9B64(payload->display);
         if (payload->display != 0)

@@ -13,7 +13,7 @@ extern TaskNode *PollDefinitionEffectTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern u32 PollDefinitionTaskArray(TaskNode **,u16);
 extern void *GetDefinitionTargetRecord(void *,u8);
-extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode *CreateTask(const void *,u16,const void *,TaskNode *);
 extern const void *const gOpeningSequences[];
 extern const u8 gOpeningCounts[],gChildEntry[];
 
@@ -61,7 +61,7 @@ s32 AdvanceAuthoredPairedTargetSequence(TaskNode *parent,struct SequenceEvent *e
   slot=((0U-pointer_snapshot)|pointer_snapshot)>>31;
   child.style=work->style;child.ordinal=work->ordinal;
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
-  created=CreateDefinitionTask(gChildEntry,44,&child,parent);
+  created=CreateTask(gChildEntry,44,&child,parent);
   slot_offset=slot<<2;
   slot_address=(u32)children+slot_offset;
   *(TaskNode **)slot_address=created;

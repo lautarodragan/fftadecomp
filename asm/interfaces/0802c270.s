@@ -10,10 +10,6 @@
 .thumb_set NextRequest, 0x0802ba09
 .global QueryCounts
 .thumb_set QueryCounts, 0x0802ba41
-.global QueueCopy32
-.thumb_set QueueCopy32, 0x08000add
-.global QueueFill32
-.thumb_set QueueFill32, 0x08000b69
 .global Split
 .thumb_set Split, 0x0802beb1
 .global TemplateCopy

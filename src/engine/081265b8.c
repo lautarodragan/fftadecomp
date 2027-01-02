@@ -27,16 +27,16 @@ typedef struct {
 typedef struct PaletteTransition PaletteTransition;
 typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
-extern BufferCopier data_0836D4BC[];
-extern u16 data_03003A60[];
+extern BufferCopier gCopyBytes[];
+extern u16 gSpritePalette[];
 extern u16 func_08022238(void *object, u8 *output);
 extern PaletteSlot *func_08121C98(u8 index);
-extern void func_0814835C(u16 *destination, u16 value, u16 count);
-extern void func_08148104(const u16 *source, u16 *destination, u16 count,
+extern void FillColors(u16 *destination, u16 value, u16 count);
+extern void ScaleColors(const u16 *source, u16 *destination, u16 count,
                           u16 level);
-extern PaletteTransition *func_08147A7C(u16 start, u16 count, u16 duration);
-extern PaletteTransition *func_08147AD0(u16 start, u16 count, u16 duration);
-extern PaletteTransition *func_08147D2C(u16 start, u16 count, u16 duration,
+extern PaletteTransition *FadePaletteToBlack(u16 start, u16 count, u16 duration);
+extern PaletteTransition *FadePaletteToWhite(u16 start, u16 count, u16 duration);
+extern PaletteTransition *FadePaletteToColors(u16 start, u16 count, u16 duration,
                                         const u16 *source);
 
 /* An inlined copy of the claim loop in func_08126764 (src/08126764.c): the
@@ -70,36 +70,36 @@ PaletteTransition *func_081265B8(PaletteState *state)
     source = output;
 
     if (state->from == 0 && state->to == 100) {
-        u16 *target = &data_03003A60[state->palette * 16];
-        data_0836D4BC[0](state->colors, &data_03003A60[source * 16],
+        u16 *target = &gSpritePalette[state->palette * 16];
+        gCopyBytes[0](state->colors, &gSpritePalette[source * 16],
                          sizeof(state->colors));
-        func_0814835C(target, 0, 16);
-        return func_08147D2C(state->palette * 16 + 0x100, 16, state->duration,
+        FillColors(target, 0, 16);
+        return FadePaletteToColors(state->palette * 16 + 0x100, 16, state->duration,
                              state->colors);
     } else if (state->from == 100 && state->to == 0) {
-        data_0836D4BC[0](&data_03003A60[state->palette * 16],
-                         &data_03003A60[source * 16], sizeof(state->colors));
-        return func_08147A7C(state->palette * 16 + 0x100, 16, state->duration);
+        gCopyBytes[0](&gSpritePalette[state->palette * 16],
+                         &gSpritePalette[source * 16], sizeof(state->colors));
+        return FadePaletteToBlack(state->palette * 16 + 0x100, 16, state->duration);
     } else if (state->from == 100 && state->to == 200) {
-        data_0836D4BC[0](&data_03003A60[state->palette * 16],
-                         &data_03003A60[source * 16], sizeof(state->colors));
-        return func_08147AD0(state->palette * 16 + 0x100, 16, state->duration);
+        gCopyBytes[0](&gSpritePalette[state->palette * 16],
+                         &gSpritePalette[source * 16], sizeof(state->colors));
+        return FadePaletteToWhite(state->palette * 16 + 0x100, 16, state->duration);
     } else if (state->from == 200 && state->to == 100) {
-        u16 *target = &data_03003A60[state->palette * 16];
-        data_0836D4BC[0](state->colors, &data_03003A60[source * 16],
+        u16 *target = &gSpritePalette[state->palette * 16];
+        gCopyBytes[0](state->colors, &gSpritePalette[source * 16],
                          sizeof(state->colors));
-        func_0814835C(target, 0x7FFF, 16);
-        return func_08147D2C(state->palette * 16 + 0x100, 16, state->duration,
+        FillColors(target, 0x7FFF, 16);
+        return FadePaletteToColors(state->palette * 16 + 0x100, 16, state->duration,
                              state->colors);
     } else {
         /* Unsigned quotients: bl __udivsi3 (func_08142AB0) at 0x081266C4
          * and 0x081266E2. */
-        func_08148104(&data_03003A60[source * 16],
-                      &data_03003A60[state->palette * 16], 16,
+        ScaleColors(&gSpritePalette[source * 16],
+                      &gSpritePalette[state->palette * 16], 16,
                       (state->from << 8) / 100u);
-        func_08148104(&data_03003A60[source * 16], state->colors, 16,
+        ScaleColors(&gSpritePalette[source * 16], state->colors, 16,
                       (state->to << 8) / 100u);
-        return func_08147D2C(state->palette * 16 + 0x100, 16, state->duration,
+        return FadePaletteToColors(state->palette * 16 + 0x100, 16, state->duration,
                              state->colors);
     }
 }

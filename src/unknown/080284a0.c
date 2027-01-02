@@ -2,7 +2,7 @@
 extern u8 *ContextCell;
 extern u32 GetLastListIndex(u8 *);
 extern u32 GetListIndex(u8 *,int);
-extern void Call_08141540(u32);
+extern void PlaySound(u32);
 extern void Call_08025DC8(u8 *,u32);
 
 void TaskConstructor45_000284A0(u8 *request,u32 input_direction)
@@ -36,7 +36,7 @@ void TaskConstructor45_000284A0(u8 *request,u32 input_direction)
  if((u32)old_base!=base || control[17]!=row) {
    cell[0]=base;
    cell[1]=row;
-   Call_08141540(109);
+   PlaySound(109);
    Call_08025DC8(request,0);
    if(ContextCell[4]==2) {
      u32 index=GetListIndex(widget,(s8)row);

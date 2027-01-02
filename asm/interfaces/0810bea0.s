@@ -20,5 +20,3 @@
 .set data_083A22D8, 0x083a22d8
 .global func_0810BB70
 .thumb_set func_0810BB70, 0x0810bb71
-.global memcpy
-.thumb_set memcpy, 0x081443fd

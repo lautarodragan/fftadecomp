@@ -46,8 +46,8 @@ typedef struct {
 } ViewportState;
 
 extern ViewportState gMapView;
-extern u16 func_08141898(u32 value);
-extern void func_080075CC(LineState *state, s32 x, s32 y, s32 end_x, s32 end_y);
+extern u16 Sqrt(u32 value);
+extern void InitializeLine(LineState *state, s32 x, s32 y, s32 end_x, s32 end_y);
 
 /* Complete target: [0x0801BB94, 0x0801BC94), 256 bytes. */
 u8 MoveCameraEased(u16 x, u16 y, u8 mode, u8 effect, u8 option)
@@ -69,7 +69,7 @@ u8 MoveCameraEased(u16 x, u16 y, u8 mode, u8 effect, u8 option)
     target_y = y;
     delta_x = target_x - state->focus_x;
     delta_y = target_y - state->focus_y;
-    distance = func_08141898((delta_x * delta_x + delta_y * delta_y) << 8);
+    distance = Sqrt((delta_x * delta_x + delta_y * delta_y) << 8);
     duration = distance >> 4;
 
     transition->target_x = x;
@@ -81,8 +81,8 @@ u8 MoveCameraEased(u16 x, u16 y, u8 mode, u8 effect, u8 option)
     transition->midpoint = distance >> 5;
     transition->elapsed = 0;
 
-    func_080075CC(&transition->horizontal, state->focus_x, 0, target_x, duration);
-    func_080075CC(&transition->vertical, state->focus_y, 0, target_y, duration);
+    InitializeLine(&transition->horizontal, state->focus_x, 0, target_x, duration);
+    InitializeLine(&transition->vertical, state->focus_y, 0, target_y, duration);
     transition->active = 1;
     transition->moving = 1;
     return 1;

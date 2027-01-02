@@ -27,9 +27,9 @@ extern const ResourceRecord gMapResources[];
 extern const u16 data_08427A04[];
 extern const u16 data_0842CC80[];
 
-extern void func_08141890(const void *source, void *destination);
-extern void func_0814186C(const void *source, void *destination, u32 control);
-extern u32 func_0800543C(void *destination, const void *source);
+extern void LZ77UnCompWram(const void *source, void *destination);
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern u32 DecompressLz(void *destination, const void *source);
 
 /* An inlined copy of GetMapPaletteSet (src/0801AE9C.c). */
 static inline u8 inlined_0801AE9C(void)
@@ -58,15 +58,15 @@ void CopyMapPalette(s16 index, void *destination)
         const void *payload = header + 1;
 
         if (header->type == 0x10)
-            func_08141890(header, destination);
+            LZ77UnCompWram(header, destination);
         else
-            func_0814186C(payload, destination, (header->size >> 1) & 0x1FFFFF);
+            CpuSet(payload, destination, (header->size >> 1) & 0x1FFFFF);
     } else {
         u8 variant = gMapResources[index].variant;
 
         if (mode == 1)
-            func_0800543C(destination, (const u8 *)data_08427A04 + data_08427A04[variant]);
+            DecompressLz(destination, (const u8 *)data_08427A04 + data_08427A04[variant]);
         else
-            func_0800543C(destination, (const u8 *)data_0842CC80 + data_0842CC80[variant]);
+            DecompressLz(destination, (const u8 *)data_0842CC80 + data_0842CC80[variant]);
     }
 }

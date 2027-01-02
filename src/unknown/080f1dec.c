@@ -23,7 +23,7 @@ typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 
 extern TaskCallback const data_0839A59C[];
 extern const u16 data_0839A5BC[];
-void *func_08005B6C(TaskCallback callback, u16 payload_size,
+void *CreateTask(TaskCallback callback, u16 payload_size,
                   void *descriptor, void *parent);
 
 void *func_080F1DEC(u8 index, void *owner, void *parent)
@@ -31,6 +31,6 @@ void *func_080F1DEC(u8 index, void *owner, void *parent)
     SchedulerDescriptor080F1DEC descriptor;
 
     descriptor.owner = owner;
-    return func_08005B6C(data_0839A59C[index], data_0839A5BC[index],
+    return CreateTask(data_0839A59C[index], data_0839A5BC[index],
                          &descriptor, parent);
 }

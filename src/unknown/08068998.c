@@ -66,10 +66,10 @@ typedef struct {
 } TileState08068998;
 
 extern u8 data_02003CB0[];
-extern TileState08068998 data_030008B0;
+extern TileState08068998 gBackground2;
 extern u8 func_080C8D14(u16 item, GrantedAbilities *out);
 extern void func_080CB9E0(void *object, u32 value);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u32 func_080CBA14(u8 index);
 extern void func_0802AB64(TileRun08068998 *, u16, u16, u8, u8, u16, u8);
 extern void func_0802AC14(MenuState08068998 *, u16 *, u8, u8, u8);
@@ -98,7 +98,7 @@ void func_08068998(Context08068998 *context)
                 break;
             }
             func_080CB9E0(data_02003CB0, context->abilities.entries[index].sources[frame]);
-            func_0814186C(data_02003CB0, data_030008B0.tiles + tile * 32, 0x80);
+            CpuSet(data_02003CB0, gBackground2.tiles + tile * 32, 0x80);
             palette = func_080CBA14(context->abilities.entries[index].sources[frame]);
             func_0802AB64(run, width * 7 + 1 + index * 4 * width, tile, width, 4,
                           palette, 0);

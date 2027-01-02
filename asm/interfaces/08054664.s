@@ -22,10 +22,6 @@
 .thumb_set NOpenListWindow, 0x0802a1fd
 .global ReleaseServedPrisoners
 .thumb_set ReleaseServedPrisoners, 0x080ccca1
-.global NRegisterTask
-.thumb_set NRegisterTask, 0x08006add
-.global NResetTasks
-.thumb_set NResetTasks, 0x08006b5d
 .global NSetControllerEnabled
 .thumb_set NSetControllerEnabled, 0x0802b591
 .global NSetControllerMode
@@ -40,18 +36,12 @@
 .thumb_set NSetRegion, 0x0802a371
 .global NSetupRegion
 .thumb_set NSetupRegion, 0x0802a4b5
-.global gKeys
-.set gKeys, 0x03000000
 .global gMessageBytes
 .set gMessageBytes, 0x0852a13e
 .global gMessageMap
 .set gMessageMap, 0x08393808
 .global gRoot
 .set gRoot, 0x0200f428
-.global gSurfaceA
-.set gSurfaceA, 0x030008b0
-.global gSurfaceB
-.set gSurfaceB, 0x03000990
 .global gTextTable
 .set gTextTable, 0x085567f0
 .global gTextureSource

@@ -8,8 +8,8 @@ extern const struct AbilityProperty gAbilityProperties[];
 extern u8 UnitPredicate_000C8298(const void *unit);
 extern const struct AbilityEntry *GetAbilityListEntry(u8 list, u8 slot);
 extern u8 CheckAbilityState(const u8 *flags, u16 ability_id);
-extern s16 ReadRandomValue(void);
-extern s16 EvaluateRandomValue(s16 value, int bound);
+extern s16 NextRandom(void);
+extern s16 __modsi3(s16 value, int bound);
 
 
 int ReadBoundedAbilityRuleValue(const struct UnitView *unit, u32 unused, u32 options)
@@ -29,7 +29,7 @@ int ReadBoundedAbilityRuleValue(const struct UnitView *unit, u32 unused, u32 opt
     chance = ((const struct AbilityProperty *)((const u8 *)gAbilityProperties + property_offset))->chance;
     options &= 4;
     if (options)
-        chance += EvaluateRandomValue(ReadRandomValue(), 15);
+        chance += __modsi3(NextRandom(), 15);
     if (chance < 0)
         chance = 0;
     if (chance > 100)

@@ -10,8 +10,6 @@
 .thumb_set CreateDefinitionEffect, 0x080e03f9
 .global CreateRecordEffect
 .thumb_set CreateRecordEffect, 0x08115ae5
-.global CreateSequenceChild
-.thumb_set CreateSequenceChild, 0x08005b6d
 .global CreateSequenceTimer
 .thumb_set CreateSequenceTimer, 0x080dfd69
 .global PollDefinitionEffect

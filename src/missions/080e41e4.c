@@ -63,7 +63,7 @@ extern const u8 data_08396A2C[];
 extern const void *data_08396A24[];
 extern const struct PaletteRows080D45D0 data_088EA7F0;
 extern const u8 data_088ED538[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 extern const u8 data_08948D48[];
 extern const u8 data_0894D69C[];
 extern const u8 data_08396AC8[];
@@ -85,11 +85,11 @@ extern void func_080D45D0(const struct PaletteRows080D45D0 *, u8, u8, u8, u8);
 extern u8 func_080D8858(void *, u16);
 extern struct Child080DD4A4 *func_080DD4A4(struct Group080DD4A4 *, u8);
 extern struct PositionSourceLink *func_080DD748(struct PositionSourceLink *, s16 *, s16 *, s16 *);
-extern void func_080075CC(LineState *, s32, s32, s32, s32);
+extern void InitializeLine(LineState *, s32, s32, s32, s32);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
 extern void func_0800BDA4(void *, u8);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D4704(const void *, void *);
 extern void *func_080D3E9C(const void *, void *);
 extern void func_080D3F84(void *, u8, u8);
@@ -97,8 +97,8 @@ extern u8 func_080DD684(const void *, u8);
 extern void *func_080DF90C(void *, u32, void *);
 extern void *func_080DCFE4(void *, const void *, u8, u16, u16, void *, u16);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
-extern u32 func_08007880(const void *);
-extern void func_080076A0(LineState *);
+extern u32 IsLineDone(const void *);
+extern void StepLine(LineState *);
 extern void *func_080D3F08(void *);
 extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *);
 /* Observed signed coordinate view; the defining helper uses their low halves. */
@@ -162,15 +162,15 @@ u32 func_080E41E4(void *task, Descriptor *descriptor, Payload *payload)
         object = func_080DD4A4((struct Group080DD4A4 *)payload->actor, 0);
         payload->coordinate_result = (Struct080DBD5C *)func_080DD748(
             (struct PositionSourceLink *)object, &payload->x, &payload->y, 0);
-        func_080075CC(&payload->motion, payload->y - 40, 0, payload->y - 16, 71);
+        InitializeLine(&payload->motion, payload->y - 40, 0, payload->y - 16, 71);
         func_080D49FC(0, 2, 0, payload->x, (s16)payload->motion.x);
         payload->sprite = func_080D4B64(0, data_088ED538, 0x3E3, 6);
         func_0800BDA4(payload->sprite, 1);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         payload->auxiliary = func_080D4704(data_08948D48, task);
         payload->script = func_080D3E9C(data_0894D69C, task);
@@ -192,8 +192,8 @@ u32 func_080E41E4(void *task, Descriptor *descriptor, Payload *payload)
         descriptor->phase++;
         break;
     case 0x101:
-        if (func_08007880(&payload->motion) == 0) {
-            func_080076A0(&payload->motion);
+        if (IsLineDone(&payload->motion) == 0) {
+            StepLine(&payload->motion);
             func_0800BC08(0, payload->x, (s16)payload->motion.x);
         }
         payload->script = func_080D3F08(payload->script);
@@ -224,8 +224,8 @@ u32 func_080E41E4(void *task, Descriptor *descriptor, Payload *payload)
         func_080D4D14(payload->sprite, 0);
         payload->sprite = 0;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         func_080D7220(data_088F46F0, 1, 3, payload->x, payload->y, 0);
         if (payload->kind != 2)
@@ -250,8 +250,8 @@ u32 func_080E41E4(void *task, Descriptor *descriptor, Payload *payload)
         if (payload->timed_child != 0)
             break;
         {
-            u32 mask = func_080035A8(3);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(3);
+            gDisplayRegisters &= ~mask;
         }
         descriptor->phase++;
         break;

@@ -34,11 +34,11 @@ typedef struct {
     const SequenceEvent *events;
 } SequencePayload;
 
-void DispatchEnabledDefinition(u16 value) __asm__("func_08141520");
-void StartSequencePlayerSong(s32 player_id, u16 song_id) __asm__("func_08141570");
+void PlaySoundOnOwnPlayer(u16 value);
+void PlaySoundOn(s32 player_id, u16 song_id);
 void FadeSequencePlayerIn(u8 channel, u16 duration) __asm__("func_080DFE74");
 void FadeSequencePlayerOut(u8 channel, u16 duration) __asm__("func_080DFE28");
-void StopSequencePlayer(u16 channel) __asm__("func_0814164C");
+void StopSound(u16 channel);
 
 /* 0x080DFB0C - 416 bytes, including the middle and trailing literal
  * pools.
@@ -112,7 +112,7 @@ u32 StepTimedAudioCommandSequence(void *task, SequenceDescriptor *descriptor,
                         kind = payload->events[scan_index].commands[slot] & AUDIO_SEQUENCE_COMMAND_KIND_MASK;
                         if (kind == AUDIO_SEQUENCE_PLAY_SONG || channel != 0) {
                             if (channel == 0) {
-                                DispatchEnabledDefinition(value);
+                                PlaySoundOnOwnPlayer(value);
                             } else if (kind != AUDIO_SEQUENCE_PLAY_SONG) {
                                 switch (kind) {
                                 case AUDIO_SEQUENCE_FADE_IN:
@@ -126,11 +126,11 @@ u32 StepTimedAudioCommandSequence(void *task, SequenceDescriptor *descriptor,
                                     FadeSequencePlayerOut(channel, value);
                                     break;
                                 case AUDIO_SEQUENCE_STOP:
-                                    StopSequencePlayer(channel);
+                                    StopSound(channel);
                                     break;
                                 }
                             } else {
-                                StartSequencePlayerSong(channel, value);
+                                PlaySoundOn(channel, value);
                             }
                         }
                     }

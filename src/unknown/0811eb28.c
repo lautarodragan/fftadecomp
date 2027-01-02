@@ -26,7 +26,7 @@ extern void func_080D8A98(u16 *first_output, u16 *second_output);
 extern void GetMapPriorities(u8 *first, u8 *second);
 extern void func_080D74E0(u8 first, u8 second, u8 third, s16 x, s16 y,
                           void *first_buffer, void *second_buffer);
-extern u16 func_080035A8(u8 index);
+extern u16 GetBackgroundDisplayBit(u8 index);
 
 u32 func_0811EB28(void *task, Descriptor0811EB28 *descriptor,
                   Payload0811EB28 *payload)
@@ -55,8 +55,8 @@ u32 func_0811EB28(void *task, Descriptor0811EB28 *descriptor,
             GetMapPriorities(&first, &second);
             func_080D74E0(2, 0, second, x, y, (void *)0x06000000, data_06005800);
             func_080D74E0(3, 0, first, x, y, (void *)0x06000000, data_06005000);
-            g_control_flags_03000940.display |= func_080035A8(2);
-            g_control_flags_03000940.display |= func_080035A8(3);
+            gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
+            gDisplayRegisters.display |= GetBackgroundDisplayBit(3);
             descriptor->phase = 2;
         }
         break;

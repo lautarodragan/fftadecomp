@@ -1,7 +1,7 @@
 #include "ffta/unsigned_types.h"
 
 extern void SetSceneRuntimeModeField(u32 value, u32 byte_mask);
-extern void DispatchSceneCommandPayload(u32 mode, u32 packed_payload);
+extern void PlaySoundOn(u32 mode, u32 packed_payload);
 
 /* Opcode 0x4c configures a mode field, dispatches its packed payload, and clears the selection. */
 u32 ConfigureAndApplySceneCommandFromBytes(u16 *scene_context,
@@ -12,7 +12,7 @@ u32 ConfigureAndApplySceneCommandFromBytes(u16 *scene_context,
 
     if (mode == 0xff) {
         SetSceneRuntimeModeField(0x6400, 2);
-        DispatchSceneCommandPayload(1, packed_payload);
+        PlaySoundOn(1, packed_payload);
     } else {
         switch (mode) {
         case 2:
@@ -24,7 +24,7 @@ u32 ConfigureAndApplySceneCommandFromBytes(u16 *scene_context,
             SetSceneRuntimeModeField(0x640000, 4);
             break;
         }
-        DispatchSceneCommandPayload(mode, packed_payload);
+        PlaySoundOn(mode, packed_payload);
     }
 
     scene_context[2] = 0;

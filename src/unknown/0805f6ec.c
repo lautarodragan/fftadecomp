@@ -18,7 +18,7 @@ enum {
 
 typedef char PreviewEventSize[sizeof(PreviewEvent) == 28 ? 1 : -1];
 
-extern u32 InvokeTaskCallback(TaskNode *node, void *event);
+extern u32 SendTaskEvent(TaskNode *node, void *event);
 
 void CoreRegion30_0005F6EC(MissionMenuPanel *panel)
     ;
@@ -29,5 +29,5 @@ void CoreRegion30_0005F6EC(MissionMenuPanel *panel)
 
     /* The close branch uses only the phase halfword. */
     event.phase = PREVIEW_CLOSE;
-    InvokeTaskCallback(panel->preview_task, &event);
+    SendTaskEvent(panel->preview_task, &event);
 }

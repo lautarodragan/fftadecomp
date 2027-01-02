@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global AttachAbilityChoiceCallback
-.thumb_set AttachAbilityChoiceCallback, 0x08006add
 .global BeginAbilityWindowOperation
 .thumb_set BeginAbilityWindowOperation, 0x0808a605
 .global PrepareAbilityCategory

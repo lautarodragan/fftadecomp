@@ -16,7 +16,7 @@
 /* 0x08000000; tier 2 */
 extern u8 data_08000000[];
 /* 0x080000FC; tier 2 */
-extern u8 data_080000FC[];
+extern u8 intr_main[];
 /* 0x0800023C; tier 2 */
 extern u8 data_0800023C[];
 /* 0x08149510; tier 2 */

@@ -12,10 +12,10 @@ typedef struct {
     void *object;
 } ObjectState;
 
-extern ObjectState *func_08005BFC(void *object);
+extern ObjectState *GetTaskData(void *object);
 extern void *func_0800C614(void *object);
 
 void *func_080D9A14(void *object)
 {
-    return func_0800C614(func_08005BFC(object)->object);
+    return func_0800C614(GetTaskData(object)->object);
 }

@@ -9,25 +9,25 @@ struct NativeShopWindowShadow {
     u8 unknown69[5];
     volatile u8 byte74,byte75,byte76,byte77;
 };
-extern struct NativeShopWindowShadow gNativeShopWindowShadow;
+extern struct NativeShopWindowShadow gDisplayRegisters;
 
 void ResetNativeShopWindowShadow(void) __asm__("SceneTaskDependency_0002A534");
 void ResetNativeShopWindowShadow(void)
 {
-    gNativeShopWindowShadow.byte68 = 0;
-    gNativeShopWindowShadow.byte66 = 0;
-    gNativeShopWindowShadow.byte75 = 0;
-    gNativeShopWindowShadow.byte74 = gNativeShopWindowShadow.byte75;
-    gNativeShopWindowShadow.byte77 = 0;
-    gNativeShopWindowShadow.byte76 = gNativeShopWindowShadow.byte77;
-    gNativeShopWindowShadow.byte63 = 0;
-    gNativeShopWindowShadow.byte59 = gNativeShopWindowShadow.byte63;
-    gNativeShopWindowShadow.byte62 = 0;
-    gNativeShopWindowShadow.byte58 = gNativeShopWindowShadow.byte62;
-    gNativeShopWindowShadow.byte65 = 0;
-    gNativeShopWindowShadow.byte61 = gNativeShopWindowShadow.byte65;
-    gNativeShopWindowShadow.byte64 = 0;
-    gNativeShopWindowShadow.byte60 = gNativeShopWindowShadow.byte64;
-    gNativeShopWindowShadow.control &= 0xDFFF;
-    gNativeShopWindowShadow.control &= 0xBFFF;
+    gDisplayRegisters.byte68 = 0;
+    gDisplayRegisters.byte66 = 0;
+    gDisplayRegisters.byte75 = 0;
+    gDisplayRegisters.byte74 = gDisplayRegisters.byte75;
+    gDisplayRegisters.byte77 = 0;
+    gDisplayRegisters.byte76 = gDisplayRegisters.byte77;
+    gDisplayRegisters.byte63 = 0;
+    gDisplayRegisters.byte59 = gDisplayRegisters.byte63;
+    gDisplayRegisters.byte62 = 0;
+    gDisplayRegisters.byte58 = gDisplayRegisters.byte62;
+    gDisplayRegisters.byte65 = 0;
+    gDisplayRegisters.byte61 = gDisplayRegisters.byte65;
+    gDisplayRegisters.byte64 = 0;
+    gDisplayRegisters.byte60 = gDisplayRegisters.byte64;
+    gDisplayRegisters.control &= 0xDFFF;
+    gDisplayRegisters.control &= 0xBFFF;
 }

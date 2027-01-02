@@ -32,12 +32,12 @@ typedef struct {
     s16 index;
 } ObjectInfo;
 
-extern u8 g_state_0200F390;
+extern u8 gTitleResult;
 extern u32 func_08122ABC(CommandState *state);
 extern void *func_08121D0C(u32 index);
-extern ObjectInfo *func_08005BFC(void *object);
+extern ObjectInfo *GetTaskData(void *object);
 extern u32 func_08122160(CommandState *state);
-extern void func_08005C04(void *context, Command *command);
+extern void SendTaskEvent(void *context, Command *command);
 extern u8 func_080D37F8(void);
 extern u8 func_080D37C4(void);
 extern u32 func_08121DBC(void);
@@ -49,7 +49,7 @@ extern u32 func_08121E1C(void);
 extern u8 func_080C74B4(void);
 extern void func_080C7548(u32 value);
 extern void func_08124CE8(void);
-extern void func_08004C40(void);
+extern void StopLink(void);
 
 static inline u8 matching_actor_exists(u8 filter)
 {
@@ -59,7 +59,7 @@ static inline u8 matching_actor_exists(u8 filter)
         if (object != 0) {
             if (filter == 0xFF)
                 return 1;
-            if (func_08005BFC(object)->index == filter)
+            if (GetTaskData(object)->index == filter)
                 return 1;
         }
     }
@@ -95,7 +95,7 @@ u32 func_08121FB8(void *context, Command *command, CommandState *state)
         break;
     }
     case 0x112:
-        if (g_state_0200F390 == 14)
+        if (gTitleResult == 14)
             command->state = 0x100;
         break;
     case 0x113:
@@ -113,7 +113,7 @@ u32 func_08121FB8(void *context, Command *command, CommandState *state)
         if (state->ready == 1) {
             state->ready = 0;
             command->state = 0x100;
-            func_08005C04(context, command);
+            SendTaskEvent(context, command);
         }
         break;
     case 0x116:
@@ -150,7 +150,7 @@ u32 func_08121FB8(void *context, Command *command, CommandState *state)
     }
     case 0x11B:
         if (state->timer == 0 || --state->timer == 0) {
-            func_08004C40();
+            StopLink();
             command->state = 0x100;
         }
         break;

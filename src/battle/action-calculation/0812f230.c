@@ -1,7 +1,7 @@
 /* Method-local interface declarations from the frozen build. */
 #include "ffta/unsigned_types.h"
 struct ActionState { u8 prefix[12]; u16 first_id; u16 second_id; u8 gap[16]; u16 preserved_first; u16 preserved_second; u16 gap2; u16 flags; u8 counter; u8 gap3[3]; const u8 *data; const u32 *handler; };
-extern const u32 gClearMemory;
+extern const u32 gClearBytes;
 extern const u32 gActionHandlers[];
 extern void CallR2Trampoline(void *destination, u32 size, u32 routine);
 extern const u8 *ReadActionData(u16 id, u32 selector);
@@ -13,7 +13,7 @@ void InitializePreservedActionState(struct ActionState *state, u16 first_id, u16
     u32 offset;
     saved[0] = state->preserved_first;
     saved[1] = state->preserved_second;
-    CallR2Trampoline(state, 52, gClearMemory);
+    CallR2Trampoline(state, 52, gClearBytes);
     state->preserved_first = saved[0];
     state->preserved_second = saved[1];
     state->flags = mode ? 0 : 128;

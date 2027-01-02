@@ -14,7 +14,7 @@ extern TaskNode *PollDefinitionEffectTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern u32 PollDefinitionTaskArray(TaskNode **,u16);
 extern void *GetDefinitionTargetRecord(void *,u8);
-extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode *CreateTask(const void *,u16,const void *,TaskNode *);
 extern const u8 gOpeningSequence[],gChildEntry[];
 
 s32 AdvanceAuthoredOrdinalTargetSequence(TaskNode *,struct SequenceEvent *,struct SequenceWork *) __asm__("OriginalActionCallback_000EA2D8");
@@ -57,7 +57,7 @@ s32 AdvanceAuthoredOrdinalTargetSequence(TaskNode *parent,struct SequenceEvent *
   /* This site snapshots the ordinal before the opaque target lookup. */
   child.ordinal=work->ordinal;
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
-  created=CreateDefinitionTask(gChildEntry,44,&child,parent);
+  created=CreateTask(gChildEntry,44,&child,parent);
   /* Only after the child call does the live slot become a byte displacement. */
   offset=slot<<2;
   /* Actual low-register memory address retains the array root first. */

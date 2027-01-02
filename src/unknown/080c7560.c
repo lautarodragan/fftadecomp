@@ -36,20 +36,20 @@ typedef struct {
 } SystemState;
 
 extern InputState data_02015738;
-extern SystemState data_030028A0;
-extern s32 func_08004D68(void);
+extern SystemState gLink;
+extern s32 IsCableAlive(void);
 extern u8 f_080C69C8(void *context);
 
 static inline u8 input_blocked(void)
 {
     if (data_02015738.flags & 0x00000040) {
         if (data_02015738.flags & 0x00000080)
-            return func_08004D68() != 1;
+            return IsCableAlive() != 1;
         return 0;
     }
     if (((data_02015738.flags & 0x00000020) || data_02015738.count > 13) &&
-        (data_030028A0.busy != 0 ||
-         (data_030028A0.mode != 3 && data_030028A0.ticks > 16)))
+        (gLink.busy != 0 ||
+         (gLink.mode != 3 && gLink.ticks > 16)))
         return 1;
     if (data_02015738.flags & 8)
         return 1;

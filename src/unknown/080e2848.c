@@ -25,14 +25,14 @@ typedef struct {
     void *child;
 } TransitionState080E2848;
 
-extern void *func_08005BFC(void *task);
+extern void *GetTaskData(void *task);
 extern void func_080D3EFC(void *task);
-extern void func_08005BA8(void *task, u16 value);
+extern void SetTaskState(void *task, u16 value);
 
 /* Complete [0x080E2848, 0x080E28A8): 96 bytes, including the literal pool. */
 void func_080E2848(void *task, const TransitionParameters080E2848 *parameters)
 {
-    TransitionState080E2848 *state = func_08005BFC(task);
+    TransitionState080E2848 *state = GetTaskData(task);
 
     if (state->child != 0) {
         func_080D3EFC(state->child);
@@ -44,8 +44,8 @@ void func_080E2848(void *task, const TransitionParameters080E2848 *parameters)
     state->level = parameters->level;
     if (state->level > 16)
         state->level = 16;
-    func_08005BA8(task, 0x100);
-    g_control_flags_03000940.bldcnt_lo = 0;
-    g_control_flags_03000940.bldy_lo = 0;
+    SetTaskState(task, 0x100);
+    gDisplayRegisters.bldcnt_lo = 0;
+    gDisplayRegisters.bldy_lo = 0;
     state->active = 1;
 }

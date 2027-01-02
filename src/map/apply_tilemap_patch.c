@@ -21,7 +21,7 @@ typedef struct {
 
 extern ResourceState gMapView;
 extern u8 data_02003CB0[];
-extern void func_08141890(const void *source, void *destination);
+extern void LZ77UnCompWram(const void *source, void *destination);
 extern void *WriteTilemapRuns(const void *source, void *relocation_base, u8 flags,
                          u32 mode, u32 x, u32 y, u32 attributes, u32 size);
 
@@ -57,7 +57,7 @@ u32 ApplyTilemapPatch(const s32 *resource, u16 index)
     if (resource[index]) {
         source = (const u8 *)resource + resource[index];
         if (*source) {
-            func_08141890(source, data_02003CB0);
+            LZ77UnCompWram(source, data_02003CB0);
             source = data_02003CB0;
         } else {
             source += 4;

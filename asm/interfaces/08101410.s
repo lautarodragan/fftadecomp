@@ -4,8 +4,6 @@
 .thumb_set CleanupRequestInputs, 0x080d38b5
 .global CountRequestTargets
 .thumb_set CountRequestTargets, 0x080d8859
-.global CreateRequestChild
-.thumb_set CreateRequestChild, 0x08005b6d
 .global CreateRequestInitial
 .thumb_set CreateRequestInitial, 0x080e03f9
 .global CreateRequestPositioned

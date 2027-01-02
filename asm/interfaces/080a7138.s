@@ -4,8 +4,8 @@
 .thumb_set AdvanceUnitGrowth, 0x080c9b8d
 .global Allocate
 .thumb_set Allocate, 0x08022841
-.global ClearMemory
-.set ClearMemory, 0x0836d4b8
+.global gClearBytes
+.set gClearBytes, 0x0836d4b8
 .global GatherProgress
 .thumb_set GatherProgress, 0x080a7041
 .global ReadUnitField

@@ -36,7 +36,7 @@ typedef char command_selector_20[(OFFSET_OF(EffectCommand,selector)==20)?1:-1];
 typedef char effect_x_4[(OFFSET_OF(RecordEffectState,x)==4)?1:-1];
 typedef char effect_binding_16[(OFFSET_OF(RecordEffectState,projection_binding)==16)?1:-1];
 typedef char effect_timed_40[(OFFSET_OF(RecordEffectState,timed_effect)==40)?1:-1];
-extern DisplayShadowPrefix gDisplayShadow;
+extern DisplayShadowPrefix gDisplayRegisters;
 extern const void *const InitialPalettes[];
 extern const void *const IntroPalettes[];
 extern const void *const EmissionDefinitions[];
@@ -54,7 +54,7 @@ extern Task *CreateIntroPalette(const void *,Task *,u32);
 extern void EmitDefinition(const void *,u32,u32,s32,s32,u32);
 extern Task *CreatePalette(const void *,Task *);
 extern Task *CreateAuxiliary(const void *,Task *);
-extern u32 DisplayMask(u32);
+extern u32 GetBackgroundDisplayBit(u32);
 extern Task *CreateTimedEffect(const void *,u32,u32,u32,Task *);
 extern Task *PollProjection(Task *);
 extern Task *PollPalette(Task *);
@@ -124,12 +124,12 @@ u32 SequenceRecordEffect(Task *parent, EffectCommand *command,
         instance->palette = CreatePalette(PaletteSequence, parent);
         instance->auxiliary = CreateAuxiliary(AuxiliarySequence, parent);
         {
-            u32 mask = DisplayMask(2);
-            u32 display = gDisplayShadow.control;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u32 display = gDisplayRegisters.control;
             /* Native R1 is the loaded shadow and destructive OR result, not
              * the helper mask in R0. Both definitions exist in readable C. */
             display |= mask;
-            gDisplayShadow.control = display;
+            gDisplayRegisters.control = display;
         }
         flag_bit = instance->flags & 1;
         mode = 8;
@@ -155,7 +155,7 @@ u32 SequenceRecordEffect(Task *parent, EffectCommand *command,
         if (instance->palette != 0)
             break;
         if (palette_was_present != 0)
-            gDisplayShadow.control &= ~DisplayMask(2);
+            gDisplayRegisters.control &= ~GetBackgroundDisplayBit(2);
         instance->auxiliary = PollAuxiliary(instance->auxiliary);
         if (instance->auxiliary != 0)
             break;

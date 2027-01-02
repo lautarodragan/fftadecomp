@@ -11,7 +11,7 @@ struct ActorParameterEvent {
 typedef char ActorParameterEventMustBe28Bytes[
     sizeof(struct ActorParameterEvent) == 28 ? 1 : -1];
 
-extern TaskNode *CreateTaskInCurrentGroup(TaskCallback, u16, const u32 *, TaskNode *);
+extern TaskNode *CreateTask(TaskCallback, u16, const u32 *, TaskNode *);
 extern void ActorParameterCallback(TaskNode *, u16 *, void *);
 
 TaskNode *RemainingBand43_000DF8E8(void *actor, u8 selector, u16 parameter,
@@ -21,6 +21,6 @@ TaskNode *RemainingBand43_000DF8E8(void *actor, u8 selector, u16 parameter,
     event.actor = actor;
     event.parameter = parameter;
     event.selector = selector;
-    return CreateTaskInCurrentGroup(ActorParameterCallback, 20,
+    return CreateTask(ActorParameterCallback, 20,
                                     (const u32 *)&event, parent);
 }

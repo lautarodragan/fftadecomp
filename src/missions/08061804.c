@@ -65,7 +65,7 @@ typedef struct {
 
 extern CommandState *data_0200F450;
 extern Cache08061804 gTextContext;
-extern Control08061804 g_state_0200F390;
+extern Control08061804 gTitleResult;
 extern Global08061804 g_state_02000000;
 extern void (*data_08393918[])(void);
 extern void func_080C9574(u16 index, u16 enabled);
@@ -99,7 +99,7 @@ u8 func_08061804(void)
         CommandState *state = data_0200F450;
 
         state->flags &= ~0x10;
-        g_state_0200F390.flags &= ~0x100;
+        gTitleResult.flags &= ~0x100;
         state->entry = &gTextContext.entries[gTextContext.selected];
         gTextContext.current = state->entry;
         if (gTextContext.flags & 1) {

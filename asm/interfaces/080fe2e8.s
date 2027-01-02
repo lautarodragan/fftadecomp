@@ -10,8 +10,6 @@
 .thumb_set CountSequenceTargets, 0x080dd495
 .global CreateInitialSequence
 .thumb_set CreateInitialSequence, 0x080e03f9
-.global CreateOppositePhaseTask
-.thumb_set CreateOppositePhaseTask, 0x08005b6d
 .global CreateReadySequence
 .thumb_set CreateReadySequence, 0x080de4b1
 .global CreateSecondarySequence
@@ -32,8 +30,6 @@
 .thumb_set PollSpecialTargetSequence, 0x080dba5d
 .global ReadActorSignedDirection
 .thumb_set ReadActorSignedDirection, 0x080dbc89
-.global ReadDriverWork
-.thumb_set ReadDriverWork, 0x08005bfd
 .global ReadFallbackPosition
 .thumb_set ReadFallbackPosition, 0x080d8b7d
 .global ReadModelPhysicalPosition
@@ -50,16 +46,12 @@
 .thumb_set ReadTargetModel, 0x080dd4b5
 .global ReadTargetPosition
 .thumb_set ReadTargetPosition, 0x080dbd5d
-.global ReadTaskState
-.thumb_set ReadTaskState, 0x08005bad
 .global ResolveSourceModel
 .thumb_set ResolveSourceModel, 0x080dd47d
 .global SecondarySequenceData
 .set SecondarySequenceData, 0x0839d8b8
 .global SetActorSequenceState
 .thumb_set SetActorSequenceState, 0x080de10d
-.global SetTaskState
-.thumb_set SetTaskState, 0x08005ba9
 .global StopDriverChannel
 .thumb_set StopDriverChannel, 0x080d5c21
 .global TargetFollowupCallback

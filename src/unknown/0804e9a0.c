@@ -12,12 +12,12 @@ typedef struct {
     u16 value;
 } TaskData;
 
-extern TaskData *func_08005BFC(void *task);
+extern TaskData *GetTaskData(void *task);
 
 /* 0804E9A0..0804E9AE: 14 bytes. */
 void func_0804E9A0(void *task)
 {
-    TaskData *data = func_08005BFC(task);
+    TaskData *data = GetTaskData(task);
 
     data->value = 0x80;
 }

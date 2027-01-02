@@ -2,7 +2,7 @@
 /* 0x0802D7A0 CompactActiveLaws */
 #include "laws/functions.h"
 
-extern void (*gCopyBytes[])(void *destination, const void *source, u32 size) __asm__("data_0836D4BC");
+extern void (*gCopyBytes[])(void *destination, const void *source, u32 size);
 
 /* Moves the laws behind a free slot one place forward, until the first
  * CountActiveLaws() slots are filled. */

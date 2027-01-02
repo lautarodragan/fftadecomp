@@ -13,7 +13,7 @@ extern void StandardChoiceCallback(TaskNode *, u16 *, void *);
 extern void Mode4ChoiceCallback(TaskNode *, u16 *, void *);
 extern void Mode9Or10ChoiceCallback(TaskNode *, u16 *, void *);
 extern void Mode11ChoiceCallback(TaskNode *, u16 *, void *);
-extern TaskNode *CreateChoiceTask(TaskGroup *, TaskCallback, u32, const u32 *, TaskNode *);
+extern TaskNode *CreateTaskIn(TaskGroup *, TaskCallback, u32, const u32 *, TaskNode *);
 
 TaskNode *RemainingCore48_00064FA0(u8 mode)
 {
@@ -22,16 +22,16 @@ TaskNode *RemainingCore48_00064FA0(u8 mode)
     switch (mode) {
     case 9:
     case 10:
-        return CreateChoiceTask(*gChoiceOwner, Mode9Or10ChoiceCallback, 52,
+        return CreateTaskIn(*gChoiceOwner, Mode9Or10ChoiceCallback, 52,
                                 (const u32 *)&event, 0);
     case 11:
-        return CreateChoiceTask(*gChoiceOwner, Mode11ChoiceCallback, 16,
+        return CreateTaskIn(*gChoiceOwner, Mode11ChoiceCallback, 16,
                                 (const u32 *)&event, 0);
     case 4:
-        return CreateChoiceTask(*gChoiceOwner, Mode4ChoiceCallback, 220,
+        return CreateTaskIn(*gChoiceOwner, Mode4ChoiceCallback, 220,
                                 (const u32 *)&event, 0);
     default:
-        return CreateChoiceTask(*gChoiceOwner, StandardChoiceCallback, 220,
+        return CreateTaskIn(*gChoiceOwner, StandardChoiceCallback, 220,
                                 (const u32 *)&event, 0);
     }
 }

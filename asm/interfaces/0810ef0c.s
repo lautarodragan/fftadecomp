@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global data_03003860
-.set data_03003860, 0x03003860
 .global data_03003862
 .set data_03003862, 0x03003862
 .global data_06007000
@@ -36,16 +34,6 @@
 .set data_0894D97C, 0x0894d97c
 .global data_0894DB94
 .set data_0894DB94, 0x0894db94
-.global func_08003508
-.thumb_set func_08003508, 0x08003509
-.global func_08003558
-.thumb_set func_08003558, 0x08003559
-.global func_080035A8
-.thumb_set func_080035A8, 0x080035a9
-.global func_080035D0
-.thumb_set func_080035D0, 0x080035d1
-.global func_08005B6C
-.thumb_set func_08005B6C, 0x08005b6d
 .global func_080107D4
 .thumb_set func_080107D4, 0x080107d5
 .global GetMapPixelBounds
@@ -104,9 +92,3 @@
 .thumb_set func_080E0690, 0x080e0691
 .global func_0810EC04
 .thumb_set func_0810EC04, 0x0810ec05
-.global func_0814186C
-.thumb_set func_0814186C, 0x0814186d
-.global g_control_flags_03000940
-.set g_control_flags_03000940, 0x03000940
-.global memcpy
-.thumb_set memcpy, 0x081443fd

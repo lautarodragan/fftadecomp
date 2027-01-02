@@ -2,10 +2,10 @@
 .thumb
 .global ApplyUnitJob
 .thumb_set ApplyUnitJob, 0x080c8c25
-.global BattleStateDependency_00005318
-.thumb_set BattleStateDependency_00005318, 0x08005319
-.global BiosCpuSet
-.thumb_set BiosCpuSet, 0x0814186d
+.global DecodeDictionaryEntries
+.thumb_set DecodeDictionaryEntries, 0x08005319
+.global CpuSet
+.thumb_set CpuSet, 0x0814186d
 .global OriginalGameState
 .set OriginalGameState, 0x02000000
 .global PortraitVariantRows08087C5C
@@ -14,8 +14,8 @@
 .thumb_set ReadUnitRecordPropertyAndSlot, 0x08022239
 .global ThresholdRows08087C5C
 .set ThresholdRows08087C5C, 0x085273d8
-.global UnitAreaInitializers
-.set UnitAreaInitializers, 0x0836d4b8
+.global gClearBytes
+.set gClearBytes, 0x0836d4b8
 .global UnitField01AboveOne
 .thumb_set UnitField01AboveOne, 0x080c817d
 .global __modsi3

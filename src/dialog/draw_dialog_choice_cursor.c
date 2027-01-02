@@ -25,7 +25,7 @@ struct Context08013060 {
 extern struct Context08013060 *gDialog;
 extern const u8 data_0836D62C[];
 extern const u8 data_0851BA5A[];
-extern void func_08001CF0(const u8 *, u32, u16, u32,
+extern void DrawFrontSprite(const u8 *, u32, u16, u32,
                           u32, u32, u32, u32, s32, u32, u32);
 
 /* Target: [0x08013060, 0x08013108), 168 bytes, 76 instructions. */
@@ -38,7 +38,7 @@ void DrawDialogChoiceCursor(void)
                 gDialog->phase = 0;
             gDialog->timer = 0;
         }
-        func_08001CF0(data_0851BA5A,
+        DrawFrontSprite(data_0851BA5A,
                        gDialog->stride * (gDialog->count + 11) +
                            gDialog->first_offset,
                        gDialog->second_offset, 0, 0, 0, 0, 0,

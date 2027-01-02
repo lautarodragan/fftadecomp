@@ -4,7 +4,7 @@ typedef unsigned short u16;
 struct UnitRecord {void *unit;};
 struct EffectRecord {struct UnitRecord *record;u8 gap[8];u16 flags;u8 tail[30];};
 struct State {struct UnitRecord *record;u8 gap[12];u16 first;u16 second;u8 gap2[12];struct EffectRecord effects[15];u8 gap3[12];u8 count;};
-extern u8 gContext[];
+extern u8 gTitleResult[];
 extern void *gTargets[2];
 extern void PrepareEffects(u16,u16,u8);
 extern u8 Check8240(void *);
@@ -31,8 +31,8 @@ void AppendFirstQualifyingEffectRecord(struct State *state, void *context, u8 op
         } while (index < count);
     }
     PrepareEffects(state->first,state->second,option);
-    if (Check8240(state->record->unit)) gContext[132] = ReadA740(context);
-    else gContext[132] = ReadA77C(context);
+    if (Check8240(state->record->unit)) gTitleResult[132] = ReadA740(context);
+    else gTitleResult[132] = ReadA77C(context);
     for (index = 0; index <= 2; index++) {
         gTargets[1] = gTargets[0] = state->record->unit;
         SelectEffect(index);

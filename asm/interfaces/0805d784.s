@@ -26,7 +26,3 @@
 .set gDefinitionChoiceContext, 0x0200f448
 .global gDefinitionChoiceSave
 .set gDefinitionChoiceSave, 0x02000000
-.global gDefinitionDisplay
-.set gDefinitionDisplay, 0x030008b0
-.global gDefinitionSecondaryDisplay
-.set gDefinitionSecondaryDisplay, 0x03000990

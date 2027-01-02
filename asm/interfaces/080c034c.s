@@ -2,8 +2,6 @@
 .thumb
 .global CheckSelectionMode
 .thumb_set CheckSelectionMode, 0x080c1b2d
-.global ClearSelectionBytes
-.set ClearSelectionBytes, 0x0836d4b8
 .global FindRelatedActor
 .thumb_set FindRelatedActor, 0x080970e9
 .global HasSelectionAbility

@@ -13,15 +13,15 @@ enum PoolField { FREE_HEAD=0, FREE_MEDIAN=2, FREE_COUNT=4, CAPACITY_WORDS=6 };
 enum NodeField { PHYSICAL_PREVIOUS=0, PHYSICAL_NEXT=2, STATE_TAG=4,
                  SIZE_WORDS=6, FREE_PREVIOUS=8, FREE_NEXT=10 };
 enum NodeTag { FREE_TAG=0x7370, ALLOCATED_TAG=0x616c };
-extern void (*const gClearMemory)(void *, u32);
-extern void FindIndexedTreeNeighbors(void *, u32, u8 **, u8 **);
-extern void RecoveredInitializeIndexedTreeFreeHead(void *);
-void DetachFreePoolBlock_08006DA0(u8 *, u8 *);
-void InsertFreePoolBlock_08006E28(u8 *, u8 *);
-u8 *AllocatePoolBlockWords_08006EC0(u8 *, u32);
-void CoalesceReleasedPoolBlock_08006FCC(u8 *, u8 *);
-u8 *InitializePool_080070C8(u8 *, u32);
-void *Allocate_08007138(void *, u32);
-void Free_08007170(void *, void *);
-u32 GetPoolAllocationSize_0800717C(u32, const u8 *);
+extern void (*const gClearBytes)(void *, u32);
+extern void FindFreeBlockBySize(void *, u32, u8 **, u8 **);
+extern void FindMiddleFreeBlock(void *);
+void UnlinkFreeBlock(u8 *, u8 *);
+void LinkFreeBlock(u8 *, u8 *);
+u8 *AllocateBlock(u8 *, u32);
+void ReleaseBlock(u8 *, u8 *);
+u8 *InitializeHeap(u8 *, u32);
+void *AllocateMemory(void *, u32);
+void FreeMemory(void *, void *);
+u32 GetAllocationSize(u32, const u8 *);
 #endif

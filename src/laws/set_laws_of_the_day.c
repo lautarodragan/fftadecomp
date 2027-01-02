@@ -3,7 +3,7 @@
 #include "laws/functions.h"
 #include "missions/mission_ids.h"
 
-extern void (*const gClearBytes[])(void *destination, u32 size) __asm__("g_callbacks_0836D4B8");
+extern void (*const gClearBytes[])(void *destination, u32 size);
 extern u8 GetGameFlag(u16 flag) __asm__("func_080C9540");
 
 /* The story allows a second and a third law. */

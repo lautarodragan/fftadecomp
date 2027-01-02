@@ -35,7 +35,7 @@ extern void UpdateScrollArrowFlags(void *control);
 extern void func_080686F4(MenuContext *context);
 extern void CloseWindow(void *state, u8 selection);
 extern void func_08066EA0(MenuContext *context);
-extern u8 func_080098F4(MenuCallback callback, MenuContext *context);
+extern u8 StartVBlankJob(MenuCallback callback, MenuContext *context);
 
 void func_08068954(MenuContext *context)
 {
@@ -47,5 +47,5 @@ void func_08068954(MenuContext *context)
         UpdateScrollArrowFlags(control);
     func_080686F4(context);
     CloseWindow(context->update_state, settings->selection);
-    context->handle = func_080098F4(func_08066EA0, context);
+    context->handle = StartVBlankJob(func_08066EA0, context);
 }

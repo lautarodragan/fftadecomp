@@ -60,14 +60,14 @@ extern const u8 data_0839C758[];
 extern const u8 data_0839C7B4[];
 extern const u8 data_0839C7D8[];
 extern const u8 data_0839C7E0[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);
 extern u8 func_080D3B54(void *);
 extern int func_080F9B14(void *, Descriptor080FA384 *, void *);
-extern void *func_08005B6C(int (*)(void *, Descriptor080FA384 *, void *),
+extern void *CreateTask(int (*)(void *, Descriptor080FA384 *, void *),
                            u16, Descriptor080FA384 *, void *);
 extern u8 func_080D8858(void *, u16);
 extern void *func_080DD4A4(void *, u8);
@@ -75,7 +75,7 @@ extern void *func_080DD748(void *, s16 *, s16 *, u32);
 extern u8 func_080DD73C(void *);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080D4724(const void *, void *, u8);
 extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *);
@@ -128,7 +128,7 @@ u32 func_080FA384(void *task, Command080FA384 *command, State080FA384 *state)
         next.object = state->input;
         next.ready = &state->ready;
         next.flag = state->flag;
-        state->task = func_08005B6C(func_080F9B14, 0x1DC, &next, task);
+        state->task = CreateTask(func_080F9B14, 0x1DC, &next, task);
         command->state++;
         break;
     case 0x101:
@@ -149,10 +149,10 @@ u32 func_080FA384(void *task, Command080FA384 *command, State080FA384 *state)
             func_080D49FC(0, 2, 0, state->x, state->y);
             state->sprite = func_080D4B64(0, data_088ECD18, 0x39F, 6);
             {
-                u32 mask = func_080035A8(2);
-                u16 flags = g_control_flags_03000940;
+                u32 mask = GetBackgroundDisplayBit(2);
+                u16 flags = gDisplayRegisters;
                 flags |= mask;
-                g_control_flags_03000940 = flags;
+                gDisplayRegisters = flags;
             }
             state->effect = func_080D3E9C(data_0894D5E8, task);
             state->effect2 = func_080D4724(data_08949F18, task, 4);
@@ -182,10 +182,10 @@ u32 func_080FA384(void *task, Command080FA384 *command, State080FA384 *state)
         if (state->sprite)
             break;
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags &= ~mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         state->effect = func_080D3F08(state->effect);
         if (state->effect)

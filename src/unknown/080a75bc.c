@@ -40,7 +40,7 @@ extern void func_08025688(u16 operation, u16 parameter, void *data);
 extern u8 func_0812F0E4(const Unit080A75BC *unit, s8 x, s8 z);
 extern u8 func_080CD6A8(const void *unit);
 extern s32 func_08025464(void);
-extern void func_08141570(s32 player, u16 song);
+extern void PlaySoundOn(s32 player, u16 song);
 extern void func_0809A298(Node080A75BC *node, u16 value, s8 layer);
 extern u32 func_08099C64(const Node080A75BC *node);
 extern void func_0809836C(Node080A75BC *node, u16 value, s8 layer, u16 mode);
@@ -93,7 +93,7 @@ u8 func_080A75BC(Context080A75BC *context, u16 buttons)
             if (entry->operation == 18 && !(context->flags & 0x40)) {
                 if (!(context->flags & 0x80)) {
                     Node080A75BC *node;
-                    func_08141570(1, 0x88);
+                    PlaySoundOn(1, 0x88);
                     node = context->entries[context->selected].node;
                     func_0809A298(node, 24, node->layer);
                     context->flags |= 0x80;

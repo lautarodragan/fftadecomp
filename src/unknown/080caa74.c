@@ -11,8 +11,8 @@ typedef struct {
 } State080CAA74;
 
 extern State080CAA74 g_state_020021A0;
-extern void (*data_0836D4BC)(void *destination, const void *source, u32 size);
-extern void (*g_callbacks_0836D4B8[])(void *destination, u32 size);
+extern void (*gCopyBytes)(void *destination, const void *source, u32 size);
+extern void (*gClearBytes[])(void *destination, u32 size);
 
 /* Complete [0x080CAA74, 0x080CAB22): 174 bytes, 73 instructions.
  */
@@ -37,9 +37,9 @@ s32 func_080CAA74(void)
         if (state->entries[i].active == 0) {
             s32 next_holes = holes + 1;
 
-            data_0836D4BC(&state->entries[i], &state->entries[i + 1],
+            gCopyBytes(&state->entries[i], &state->entries[i + 1],
                           (64 - (i + next_holes)) * sizeof(state->entries[0]));
-            g_callbacks_0836D4B8[0](&state->entries[64 - next_holes],
+            gClearBytes[0](&state->entries[64 - next_holes],
                                     sizeof(state->entries[0]));
             holes = next_holes;
         } else {

@@ -72,7 +72,7 @@ extern const u8 data_0894BE84[];
 extern const u8 data_0894BEAC[];
 extern const u8 data_0894D69C[];
 
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void *func_080E05DC(void *);
 extern void *func_080DDF68(void *, void **, u16, u8, u8 *, const void *,
@@ -86,7 +86,7 @@ extern void *func_080D4704(const void *, void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern u8 func_080D48DC(void **, u16);
 extern void *func_080D3F08(void *);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void func_080DE3BC(void *, u8);
 extern void func_080DBA50(void *);
 extern void *func_080DE4F4(void *, u8, u8 *, const void *, u16, u16, void *);
@@ -106,7 +106,7 @@ s32 func_080FDB98(void *task, Descriptor080FDB98 *descriptor,
         payload->result = descriptor->result;
         payload->variant = descriptor->variant;
         payload->option = descriptor->option;
-        func_0814186C(data_03003920, payload->saved, 0x10);
+        CpuSet(data_03003920, payload->saved, 0x10);
         payload->intro_task = func_080E03F8(payload->actor, data_0839D7E4,
                                             2, 7, 0, task);
         *payload->result = 0;
@@ -162,8 +162,8 @@ s32 func_080FDB98(void *task, Descriptor080FDB98 *descriptor,
         payload->flash_task = func_080D3F08(payload->flash_task);
         if (payload->flash_task)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(3);
-        func_0814186C(payload->saved, data_03003920, 0x10);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
+        CpuSet(payload->saved, data_03003920, 0x10);
         func_080DE3BC(payload->object, 0);
         func_080DBA50(payload->motion_task);
         payload->motion_task = func_080DE4F4(payload->object, 1,

@@ -3,10 +3,10 @@ typedef unsigned int u32;
 struct MenuSelectionContinuation {u8 *state;u32 next_state;u32 selection;};
 struct MenuSelectionContext {u8 unknown0[0x1d44];u8 selection;};
 extern struct MenuSelectionContext *gMenuSelectionContext;
-extern void PlayMenuSound(u32);
+extern void PlaySound(u32);
 void CommitMenuSelection(struct MenuSelectionContinuation *request)
 {
- PlayMenuSound(105);
+ PlaySound(105);
  *request->state=request->next_state;
  gMenuSelectionContext->selection=request->selection;
 }

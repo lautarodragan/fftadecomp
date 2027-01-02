@@ -20,7 +20,7 @@ typedef struct {
 } TileRenderer;
 
 extern TileRenderer data_030009E0[];
-extern void func_08000E40(u16 value, u16 *destination, u16 count);
+extern void DmaFill16(u16 value, u16 *destination, u16 count);
 
 void func_0808A8C0(u32 index)
 {
@@ -34,9 +34,9 @@ void func_0808A8C0(u32 index)
     s32 height = data_030009E0[index].bottom - y;
 
     while (height != 0) {
-        func_08000E40(value, first, width);
+        DmaFill16(value, first, width);
         first += 32;
-        func_08000E40(value, second, width);
+        DmaFill16(value, second, width);
         second += 32;
         height--;
     }

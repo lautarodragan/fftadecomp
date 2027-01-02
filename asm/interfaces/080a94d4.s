@@ -2,5 +2,3 @@
 .thumb
 .global AdvanceBattlePositionRecord
 .thumb_set AdvanceBattlePositionRecord, 0x080a901d
-.global AppendTransformedSpritesToOamBank48
-.thumb_set AppendTransformedSpritesToOamBank48, 0x08001cf1

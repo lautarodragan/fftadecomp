@@ -98,7 +98,7 @@ typedef struct {
 extern MenuContext0803BAE8 *g_state_03002810;
 extern TileWindow0803BAE8 data_030009E0[];
 extern TileStorage0803BAE8 data_03002740;
-extern KeyState0803BAE8 data_03000000;
+extern KeyState0803BAE8 gKeys;
 extern Display0803BAE8 data_03000E30;
 extern u8 data_02003CB0[];
 extern u8 data_0201F480;
@@ -115,7 +115,7 @@ extern TileWindow0803BAE8 *func_0808A268(u32 index, u8 mode,
     u8 x, u8 y, u8 width, u8 height,
     u8 source_x, u8 source_y, u8 source_width, u8 source_height,
     u8 stride, u8 rows);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_08037C84(u32 slot, void *resource, u32 renderer, u32 column,
                          u32 row, u8 mode, u32 kind, u32 enabled);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
@@ -127,7 +127,7 @@ extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
 extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
 extern void func_0803D290(void);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 extern void DrawTextLine(void *context, void *tiles, const void *text,
                           u32 mode, u32 spacing);
 extern void func_0808B7C0(s32 index, u16 *destination, u16 tile,
@@ -187,7 +187,7 @@ void func_0803BAE8(u32 index)
         data_030009E0[4].field_4A = 16;
         data_030009E0[4].field_4B = 7;
         clear = 0;
-        func_0814186C(&clear, data_06009960, 0x01001400);
+        CpuSet(&clear, data_06009960, 0x01001400);
         func_08037C84(index, g_state_03002810->slots[index].source,
                       4, 0, 0, 0, 0, 0);
         func_0808B950(func_0808B8E4(4, 1, 0, 4), 0xC050,
@@ -206,7 +206,7 @@ void func_0803BAE8(u32 index)
         if (found) {
             g_state_03002810->slots[index].state = 5;
         } else {
-            func_08141540(0x65);
+            PlaySound(0x65);
             DrawTextLine(g_state_03002810->text_state, data_06009DE0,
                           data_085668B0[39], 0, 1);
             func_0808B7C0(4, func_0808B8E4(4, 1, 1, 5), 0xEB, 16, 0xC000);
@@ -223,11 +223,11 @@ void func_0803BAE8(u32 index)
         break;
     }
     case 1:
-        if (data_03000000.pressed & 3) {
-            if (data_03000000.pressed & 1)
-                func_08141540(100);
+        if (gKeys.pressed & 3) {
+            if (gKeys.pressed & 1)
+                PlaySound(100);
             else
-                func_08141540(0x69);
+                PlaySound(0x69);
             func_0804C7A0(data_03000E30.entries, 3);
             g_state_03002810->slots[index].state = 0xFD;
             data_030009E0[4].status = 3;
@@ -239,7 +239,7 @@ void func_0803BAE8(u32 index)
         u16 clear;
 
         clear = 0;
-        func_0814186C(&clear, data_06009960, 0x01001400);
+        CpuSet(&clear, data_06009960, 0x01001400);
         func_0803D290();
         func_08042148(index);
         func_08035678(0xC03E, func_0808B8E4(4, 1, 1, 1),
@@ -277,7 +277,7 @@ void func_0803BAE8(u32 index)
             g_state_03002810->slots[index].state = 0xFF;
         } else if (g_state_03002810->slots[index].buttons & 1) {
             data_030009E0[4].visible = 0;
-            func_08141540(100);
+            PlaySound(100);
             func_0804C7A0(data_03000E30.entries, 3);
             /* As in case 0, the status offset is applied at the store
              * (0x0803C01E-0x0803C026).  Unlike case 0, the index byte is
@@ -301,7 +301,7 @@ void func_0803BAE8(u32 index)
             }
         } else if (g_state_03002810->slots[index].buttons & 2) {
             data_030009E0[4].visible = 0;
-            func_08141540(0x69);
+            PlaySound(0x69);
             func_0804C7A0(data_03000E30.entries, 3);
             g_state_03002810->slots[index].state = 0xFD;
             data_030009E0[4].status = 3;

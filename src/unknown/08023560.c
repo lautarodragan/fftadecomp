@@ -43,14 +43,14 @@ typedef struct {
 
 typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
-extern MenuState g_state_0200F390;
+extern MenuState gTitleResult;
 extern ResourceState gTextContext;
 extern const ResourceEntry data_0855187C[];
 extern const void *g_table_085567F0[];
 extern const u8 data_08497418[];
-extern BufferCopier data_0836D4BC[];
-extern TilemapSurface data_030008B0;
-extern TilemapSurface data_03000990;
+extern BufferCopier gCopyBytes[];
+extern TilemapSurface gBackground2;
+extern TilemapSurface gBackground3;
 extern void func_0802542C(u8 sound);
 extern s32 func_08025464(void);
 extern s32 func_080254A0(void);
@@ -83,10 +83,10 @@ extern void *func_0802B70C(Unit *unit, u32 flags);
    including the literal pools and the sixteen-entry jump table at 0x0802358C. */
 u32 func_08023560(void)
 {
-    switch (g_state_0200F390.mode) {
+    switch (gTitleResult.mode) {
     case 0:
-        func_0802542C(g_state_0200F390.sound);
-        g_state_0200F390.mode = 1;
+        func_0802542C(gTitleResult.sound);
+        gTitleResult.mode = 1;
         break;
     case 1:
         {
@@ -96,76 +96,76 @@ u32 func_08023560(void)
                 s16 choice;
 
                 if (result < 0) {
-                    g_state_0200F390.phase = 0x80;
-                    g_state_0200F390.active = 0;
+                    gTitleResult.phase = 0x80;
+                    gTitleResult.active = 0;
                     return 1;
                 }
                 choice = func_080254A0();
-                g_state_0200F390.saved_selection = g_state_0200F390.selection;
-                g_state_0200F390.saved_sound = g_state_0200F390.sound;
+                gTitleResult.saved_selection = gTitleResult.selection;
+                gTitleResult.saved_sound = gTitleResult.sound;
                 switch (choice) {
                 case 0x109:
-                    g_state_0200F390.sound = 0xE;
-                    g_state_0200F390.selection = 0x15;
-                    g_state_0200F390.message = 0x30;
+                    gTitleResult.sound = 0xE;
+                    gTitleResult.selection = 0x15;
+                    gTitleResult.message = 0x30;
                     break;
                 case 0x94:
                 case 0xD3:
-                    g_state_0200F390.sound = 0xD;
-                    g_state_0200F390.selection = 0x14;
-                    g_state_0200F390.message = (choice == 0x94) ? 0x2B : 0x2C;
+                    gTitleResult.sound = 0xD;
+                    gTitleResult.selection = 0x14;
+                    gTitleResult.message = (choice == 0x94) ? 0x2B : 0x2C;
                     break;
                 case 0x21:
-                    g_state_0200F390.sound = 0xF;
-                    g_state_0200F390.selection = 0x16;
-                    g_state_0200F390.flags |= 0x20;
-                    if (g_state_0200F390.flags & 0x40) {
+                    gTitleResult.sound = 0xF;
+                    gTitleResult.selection = 0x16;
+                    gTitleResult.flags |= 0x20;
+                    if (gTitleResult.flags & 0x40) {
                         const ResourceEntry *entry =
                             &data_0855187C[gTextContext.index];
 
                         gTextContext.resource = g_table_085567F0[entry->id];
-                        g_state_0200F390.message = 0x2E;
+                        gTitleResult.message = 0x2E;
                     } else {
                         gTextContext.resource = 0;
-                        g_state_0200F390.message = 0x2D;
+                        gTitleResult.message = 0x2D;
                     }
                     break;
                 default:
-                    g_state_0200F390.phase = 0;
-                    g_state_0200F390.active = 0;
+                    gTitleResult.phase = 0;
+                    gTitleResult.active = 0;
                     return 1;
                 }
                 func_080A9548();
                 func_0802D704(func_0802D72C(1));
-                g_state_0200F390.action = 5;
-                g_state_0200F390.mode = 4;
+                gTitleResult.action = 5;
+                gTitleResult.mode = 4;
             }
         }
         break;
     case 2:
-        if (g_state_0200F390.timer != 0) {
-            g_state_0200F390.timer--;
-            if (g_state_0200F390.timer != 0)
+        if (gTitleResult.timer != 0) {
+            gTitleResult.timer--;
+            if (gTitleResult.timer != 0)
                 break;
         }
-        g_state_0200F390.mode = g_state_0200F390.action;
+        gTitleResult.mode = gTitleResult.action;
         break;
     case 3:
         if (func_0802B880(func_0802D72C(1)) & 2)
-            g_state_0200F390.mode = g_state_0200F390.action;
+            gTitleResult.mode = gTitleResult.action;
         break;
     case 4:
         if ((func_0802B880(func_0802D72C(1)) & 3) == 3)
-            g_state_0200F390.mode = g_state_0200F390.action;
+            gTitleResult.mode = gTitleResult.action;
         break;
     case 5:
-        g_state_0200F390.timer = 4;
-        g_state_0200F390.action = 6;
-        g_state_0200F390.mode = 2;
+        gTitleResult.timer = 4;
+        gTitleResult.action = 6;
+        gTitleResult.mode = 2;
         break;
     case 6:
-        func_0802542C(g_state_0200F390.sound);
-        g_state_0200F390.mode = 8;
+        func_0802542C(gTitleResult.sound);
+        gTitleResult.mode = 8;
         break;
     case 8:
         {
@@ -173,75 +173,75 @@ u32 func_08023560(void)
             u8 *text;
             u8 *message;
 
-            g_state_0200F390.object = object;
+            gTitleResult.object = object;
             text = object + 0x3D8;
             message = object + 0x458;
             LoadText(message, data_08497418, text,
-                          g_state_0200F390.message, 0, 0);
+                          gTitleResult.message, 0, 0);
             gTextContext.argument = gTextContext.resource;
             WriteTextSpace(text, (0xC0 - (u8)MeasureTextWidth(message)) >> 1);
-            data_0836D4BC[0](text + 3, message, 0xFD);
-            InitializeCaption(g_state_0200F390.object, text,
-                          &data_030008B0, &data_03000990, 0xE0);
+            gCopyBytes[0](text + 3, message, 0xFD);
+            InitializeCaption(gTitleResult.object, text,
+                          &gBackground2, &gBackground3, 0xE0);
             ShowCaption(-1, 1, 0xFFFF, 0x18, 0, gTextContext.resource);
             func_0802A2C0(2, 1, 0x1A, 2);
-            g_state_0200F390.action = 7;
-            g_state_0200F390.mode = 0xA;
+            gTitleResult.action = 7;
+            gTitleResult.mode = 0xA;
         }
         break;
     case 7:
         if (func_080C95A8(13) == 1)
-            g_state_0200F390.timer = 4;
+            gTitleResult.timer = 4;
         else
-            g_state_0200F390.timer = 2;
-        g_state_0200F390.action = 0xB;
-        g_state_0200F390.mode = 2;
+            gTitleResult.timer = 2;
+        gTitleResult.action = 0xB;
+        gTitleResult.mode = 2;
         break;
     case 10:
         if (UpdateCaption())
-            g_state_0200F390.mode = g_state_0200F390.action;
+            gTitleResult.mode = gTitleResult.action;
         break;
     case 11:
         if ((gTextContext.choice = func_08025464()) != 0) {
             CloseCaption();
-            g_state_0200F390.action = 9;
-            g_state_0200F390.mode = 0xA;
+            gTitleResult.action = 9;
+            gTitleResult.mode = 0xA;
         }
         break;
     case 9:
         if (func_080C95A8(13) == 1)
-            g_state_0200F390.timer = 4;
+            gTitleResult.timer = 4;
         else
-            g_state_0200F390.timer = 2;
-        ClearTilemapRectangle(data_03000990.tilemap + 0x22, 0x1A, 2, 0, 0x20);
-        ClearTilemapRectangle(data_030008B0.tilemap + 0x22, 0x1A, 2, 0, 0x20);
-        g_state_0200F390.action = 0xC;
-        g_state_0200F390.mode = 2;
+            gTitleResult.timer = 2;
+        ClearTilemapRectangle(gBackground3.tilemap + 0x22, 0x1A, 2, 0, 0x20);
+        ClearTilemapRectangle(gBackground2.tilemap + 0x22, 0x1A, 2, 0, 0x20);
+        gTitleResult.action = 0xC;
+        gTitleResult.mode = 2;
         break;
     case 12:
         {
             s16 choice = gTextContext.choice;
 
             func_0802A2C0(0, 0, 0, 0);
-            func_08022854(g_state_0200F390.object);
-            g_state_0200F390.object = 0;
-            if (g_state_0200F390.selection == 0x16
-                && !(g_state_0200F390.flags & 0x40))
+            func_08022854(gTitleResult.object);
+            gTitleResult.object = 0;
+            if (gTitleResult.selection == 0x16
+                && !(gTitleResult.flags & 0x40))
                 gTextContext.index = func_080294D8();
             if (choice >= 0) {
-                g_state_0200F390.phase = 0;
-                g_state_0200F390.active = 0;
-                g_state_0200F390.mode = 0xF;
+                gTitleResult.phase = 0;
+                gTitleResult.active = 0;
+                gTitleResult.mode = 0xF;
             } else {
                 func_080A9528();
                 func_0802B70C((Unit *)func_080294FC(), 0);
-                g_state_0200F390.phase = 2;
-                g_state_0200F390.flags &= ~0x20;
-                g_state_0200F390.flags &= ~0x40;
-                g_state_0200F390.selection = g_state_0200F390.saved_selection;
-                g_state_0200F390.sound = g_state_0200F390.saved_sound;
-                g_state_0200F390.action = 0xF;
-                g_state_0200F390.mode = 3;
+                gTitleResult.phase = 2;
+                gTitleResult.flags &= ~0x20;
+                gTitleResult.flags &= ~0x40;
+                gTitleResult.selection = gTitleResult.saved_selection;
+                gTitleResult.sound = gTitleResult.saved_sound;
+                gTitleResult.action = 0xF;
+                gTitleResult.mode = 3;
             }
         }
         break;

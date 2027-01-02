@@ -41,7 +41,7 @@ typedef struct {
 typedef void (*CopyBuffer0811584C)(void *destination, const void *source,
                                  u32 size);
 
-extern CopyBuffer0811584C const data_0836D4BC[];
+extern CopyBuffer0811584C const gCopyBytes[];
 extern const EffectSettings0811584C data_083A3D20;
 extern u8 func_080D8858(void *actor, u16 index);
 extern void *func_080DD4B4(void *actor, u8 index);
@@ -64,7 +64,7 @@ u32 func_0811584C(void *task, Descriptor0811584C *descriptor,
         payload->count = func_080D8858(payload->actor, 0);
         if (!payload->count)
             break;
-        data_0836D4BC[0](&payload->settings, &data_083A3D20,
+        gCopyBytes[0](&payload->settings, &data_083A3D20,
                          sizeof(payload->settings));
         switch (payload->variant) {
         case 0:

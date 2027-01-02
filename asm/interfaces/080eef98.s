@@ -14,10 +14,6 @@
 .thumb_set CreateLayer, 0x080d4b65
 .global CreateScript
 .thumb_set CreateScript, 0x080d3e9d
-.global DisplayControl
-.set DisplayControl, 0x03000940
-.global LayerMask
-.thumb_set LayerMask, 0x080035a9
 .global PollAnimation
 .thumb_set PollAnimation, 0x080d6135
 .global PollChild

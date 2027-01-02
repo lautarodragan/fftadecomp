@@ -10,8 +10,6 @@
 .thumb_set CreateTransitionInitial, 0x080e03f9
 .global CreateTransitionStage
 .thumb_set CreateTransitionStage, 0x080dfd8d
-.global CreateTransitionTask
-.thumb_set CreateTransitionTask, 0x08005b6d
 .global DestroyTransitionActorSequence
 .thumb_set DestroyTransitionActorSequence, 0x080dba51
 .global IsTransitionActorFinished

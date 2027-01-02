@@ -13,6 +13,8 @@ remain as links to those topics. You do not need to read every document.
 | Build completed sources and check one final ROM | [Build guide](build-completed-sources.md) |
 | Name or rename something; find what a name was called before | [Names](naming.md), [plan](naming-plan.md) |
 | How the laws work | [Laws](laws.md) |
+| What runs every frame: tasks, keys, game flags, fades, sound | [Engine](engine.md) |
+| How saves work | [Saves](saves.md) |
 | Make or build a mod | [Modding](modding.md) |
 | Compare two ROMs in an emulator | [Comparison tool](../tools/emulator/README.md) |
 | Build a modified ROM: edit or grow functions | [Movable-code build](shiftable-build.md) |

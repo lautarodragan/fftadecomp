@@ -20,7 +20,7 @@ typedef struct {
     ListContext *list;
 } Owner;
 
-extern void (*const g_callbacks_0836D4B8[])(void *destination, u32 size);
+extern void (*const gClearBytes[])(void *destination, u32 size);
 extern u8 func_08098BB0(EntityHolder *value, StepState *argument);
 extern u32 func_0809ABE8(ListNode *node, void *payload);
 extern void func_080C7CC0(ListContext *list,
@@ -32,7 +32,7 @@ u8 func_0809A800(Owner *owner)
     VisitorContext visitor;
     StepState state;
 
-    g_callbacks_0836D4B8[0](&state, sizeof(state));
+    gClearBytes[0](&state, sizeof(state));
     state.flags |= 1;
     {
         u8 (*callback)(EntityHolder *, StepState *) = func_08098BB0;

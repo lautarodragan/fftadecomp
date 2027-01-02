@@ -6,10 +6,10 @@ typedef struct {
 } GraphicsState;
 
 typedef void (*MenuCallback)(void *);
-extern GraphicsState data_030008B0;
+extern GraphicsState gBackground2;
 extern u8 data_0600C000[];
 extern u16 func_080CC7F8(MenuEntry *output, u8 selector);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern void InitializeMenuListForWindow(void *, const void *, u16, u16);
 extern void InitializeMenuCursors(void *, MenuCallback, MenuCallback);
 extern void DrawListCursor(void *);
@@ -32,10 +32,10 @@ void func_0805BE68(u8 position, u8 row)
     data_0200F428->count = func_080CC7F8(data_0200F428->entries, 5);
     list = &data_0200F428->list;
     fill = 0;
-    func_0814186C(&fill, list->source,
+    CpuSet(&fill, list->source,
                   0x01000000 | (list->rows * list->columns * 2));
     InitializeMenuListForWindow(data_0200F428->window, data_0200F428->content,
-                  (data_0600C000 - data_030008B0.tiles) / 32,
+                  (data_0600C000 - gBackground2.tiles) / 32,
                   data_0200F428->count);
     list->position = position;
     count = data_0200F428->count <= 4 ? data_0200F428->count : 4;

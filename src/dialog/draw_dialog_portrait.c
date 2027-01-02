@@ -15,7 +15,7 @@ struct NativeTextAttachmentContext {
     const u8 *resolved_reference;
 };
 extern struct NativeTextAttachmentContext *gDialog;
-extern void DrawNativeTextAttachment(const u8 *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
+extern void DrawSprite(const u8 *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
 
 void DrawDialogPortrait(void);
 void DrawDialogPortrait(void)
@@ -24,7 +24,7 @@ void DrawDialogPortrait(void)
     if (context != 0 && context->active > 1 && (context->status & 0x100)) {
         const u8 *reference = context->resolved_reference;
         if (reference != 0)
-            DrawNativeTextAttachment(reference,context->x,context->y,0,
+            DrawSprite(reference,context->x,context->y,0,
                                      0,1,1u & ~(context->control >> 4),0,
                                      context->phase >> 5,0,0);
     }

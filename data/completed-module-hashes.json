@@ -9,91 +9,91 @@
       "sha256": "97c2140bfddb85d1c8c67f4d0992e53bdabfe8fb670bb118ff8712c1cedae905"
     },
     {
-      "name": "func_08000254",
+      "name": "AgbMain",
       "rom_offset": 596,
       "original_bytes": 484,
       "sha256": "e84f93244f2501c7cc9eb093e6d57747a601a98cbb1396a5c1432203a280aca9"
     },
     {
-      "name": "RunInitialTaskGroups",
+      "name": "RunVBlankRoutines",
       "rom_offset": 1080,
       "original_bytes": 40,
       "sha256": "3860c274d2154280b42a2d0627e71092a57dea9ae7c1159de17453b7338b9e28"
     },
     {
-      "name": "InitializeRuntimeState",
+      "name": "UpdateFrame",
       "rom_offset": 1120,
       "original_bytes": 80,
       "sha256": "a45b5c91a123208bc6f72c3abb06ed2480139315ae57e635eaef02817351d859"
     },
     {
-      "name": "func_080004B0",
+      "name": "OnVBlank",
       "rom_offset": 1200,
       "original_bytes": 124,
       "sha256": "895b06643d776f57dbbece8b3ebef57b7220ff39d75c5e6f952aa3937f0c0e0e"
     },
     {
-      "name": "InitializeTaskDescriptors",
+      "name": "InitializeRoutineLists",
       "rom_offset": 1324,
       "original_bytes": 96,
       "sha256": "526aff1de874ca626e4c6573ec3e0c4a41c20ab21776d0123760a63733fdbd5f"
     },
     {
-      "name": "func_0800058C",
+      "name": "InstallInterruptCode",
       "rom_offset": 1420,
       "original_bytes": 64,
       "sha256": "e7dda1ce75b71aace6b92947f718adf007ddff63575616bb7eea953ba84cb95a"
     },
     {
-      "name": "func_080005CC",
+      "name": "EnableInterrupts",
       "rom_offset": 1484,
       "original_bytes": 162,
       "sha256": "768a785c62e04884c918eec66c61a7bbb785eddf533a89798dc81451227e6b02"
     },
     {
-      "name": "InitDisplayDefaults",
+      "name": "InitializeKeyRepeat",
       "rom_offset": 1648,
       "original_bytes": 96,
       "sha256": "a1abde860165f6b35b98065337e222fbec31ed252be74556544042ad8a769faf"
     },
     {
-      "name": "SuspendDisplayRegisters",
+      "name": "BeginVBlankTransfers",
       "rom_offset": 1744,
       "original_bytes": 72,
       "sha256": "6ab71600f529e9c050a98bc9d25b6c3132635bf15fd6f41cf11d71d49a6b9011"
     },
     {
-      "name": "ApplyDisplayRegistersDma",
+      "name": "UploadDisplayRegisters",
       "rom_offset": 1816,
       "original_bytes": 112,
       "sha256": "d85bea0cb703a088cb7a895f53f83fe423cb279c46c69070b3a3b7db0f4c37bf"
     },
     {
-      "name": "RestoreDisplayRegisters",
+      "name": "EndVBlankTransfers",
       "rom_offset": 1928,
       "original_bytes": 64,
       "sha256": "9f67d1db61518f5ac3f68d24755a6db70328beda2907e7b797c80d9ec5bc7a81"
     },
     {
-      "name": "ProcessDmaQueue",
+      "name": "RunDmaQueue",
       "rom_offset": 1992,
       "original_bytes": 280,
       "sha256": "85975a83bdbca72cadba18bce08ad4c1f616b17d400789ec7ef7e1d10634661f"
     },
     {
-      "name": "func_080008E0",
+      "name": "UpdateHBlankDmas",
       "rom_offset": 2272,
       "original_bytes": 204,
       "sha256": "08e98c62b17f375f553d9c4d65df8879d9a9e6421c6ea703ccac5df0d4ed9859"
     },
     {
-      "name": "TryStageDmaTransfer",
+      "name": "StartHBlankDmaOnFreeChannel",
       "rom_offset": 2476,
       "original_bytes": 156,
       "sha256": "44c9d06c56fdb3f8fb450903538f8bbb1ea0760c36a8391607942c3a117a4255"
     },
     {
-      "name": "InitializeDmaChannels",
+      "name": "InitializeDma",
       "rom_offset": 2632,
       "original_bytes": 80,
       "sha256": "f7e0adf705bdb290f1f485bf042fd38742463d486995ec3a6a80292fbe23121d"
@@ -105,7 +105,7 @@
       "sha256": "412573ce6cb9376cec39167fda5ce8b9cde9de371237b45f3048bec89a3a4373"
     },
     {
-      "name": "StopCompletedDmaChannels",
+      "name": "StopHBlankDmasForVBlank",
       "rom_offset": 3336,
       "original_bytes": 64,
       "sha256": "54d51125dd563be37ebe2c475fac7d6a696b2ff11eec134bf713edda6f7d5610"
@@ -117,13 +117,13 @@
       "sha256": "4a35cc604d78be22f82e9df60a37fc6a57c993a55cf39bd9d815152e531afb8a"
     },
     {
-      "name": "TryStartDmaFill32",
+      "name": "DmaFill32",
       "rom_offset": 3516,
       "original_bytes": 132,
       "sha256": "1dc4fd67d097048f042e5e2c79c257003e8a775b647330c68f84c8224b42b258"
     },
     {
-      "name": "TryStartDmaFill16",
+      "name": "DmaFill16",
       "rom_offset": 3648,
       "original_bytes": 136,
       "sha256": "933e8893fb6251fc54e1648188f8a6aa1cbc27b61eea72d3173e2381053eda67"
@@ -135,229 +135,229 @@
       "sha256": "41f8fa124f637be485e0ccc3ddb831e81352949d0652cc4ccb355a845bde3f94"
     },
     {
-      "name": "ParityUpstream_080012BC",
+      "name": "UploadSprites",
       "rom_offset": 4796,
       "original_bytes": 524,
       "sha256": "9b66e36f26b094d61539c4790834bd83d102e90433cf5b7e443c268cabbf8c64"
     },
     {
-      "name": "func_080014C8",
+      "name": "AppendSpriteParts",
       "rom_offset": 5320,
       "original_bytes": 524,
       "sha256": "6be04b5192e1a3e6776819aa834b155911206bc53444ba3bde476d7b2b14063f"
     },
     {
-      "name": "func_080016D4",
+      "name": "AppendSpritePartsPlain",
       "rom_offset": 5844,
       "original_bytes": 460,
       "sha256": "d883a53ce5bc4c3b4dd08bf37fddef575da1c3cae2c6d30886fbbbc9976eaac6"
     },
     {
-      "name": "func_080018A0",
+      "name": "DrawScaledSprite",
       "rom_offset": 6304,
       "original_bytes": 796,
       "sha256": "d2faf191b334f119a02ea3e146d67431580db260c64c8a78b02424e31a791418"
     },
     {
-      "name": "GetOamBank48Index",
+      "name": "GetFrontSpriteCount",
       "rom_offset": 7100,
       "original_bytes": 24,
       "sha256": "b428dd141c43a6d0cec2b93b633bfa1770a5a675f3e8f22d0c11b0cd38d2fd50"
     },
     {
-      "name": "GetOamBank32Index",
+      "name": "GetUpperSpriteCount",
       "rom_offset": 7124,
       "original_bytes": 24,
       "sha256": "24468f7c8cea83f96c5ade0265118983567ee513d7b1bfe7176877c4e3791f56"
     },
     {
-      "name": "GetOamBank128Index",
+      "name": "GetSpriteCount",
       "rom_offset": 7148,
       "original_bytes": 24,
       "sha256": "3939c675b686bfedeba6c4faa1735bd6d93eac12fa300732276312d086302c83"
     },
     {
-      "name": "GetOamBank16Index",
+      "name": "GetBackSpriteCount",
       "rom_offset": 7172,
       "original_bytes": 24,
       "sha256": "eabb563ae89a78971578cab21cd584d6ace624ec96c4a07d0e638e74e89d62c1"
     },
     {
-      "name": "SetOamBank48Index",
+      "name": "SetFrontSpriteCount",
       "rom_offset": 7196,
       "original_bytes": 24,
       "sha256": "1b42ca8d17e313cd635fcce3c8bd34360169255abfea9f6f70f75151461921fa"
     },
     {
-      "name": "SetOamBank32Index",
+      "name": "SetUpperSpriteCount",
       "rom_offset": 7220,
       "original_bytes": 24,
       "sha256": "c721217b8ff40cbe494fb6cf9be56665601ad8c6303a2aeaae2afd3c24798014"
     },
     {
-      "name": "SetOamBank128Index",
+      "name": "SetSpriteCount",
       "rom_offset": 7244,
       "original_bytes": 24,
       "sha256": "647bed9feaeb4e1bb6be56dc44dc513b274eda40259a7e81e232639ea5238530"
     },
     {
-      "name": "SetOamBank16Index",
+      "name": "SetBackSpriteCount",
       "rom_offset": 7268,
       "original_bytes": 24,
       "sha256": "0287fce9eb062fdf958f43ed44c042d3e7eee5cb14187328c1364edb7cd295b6"
     },
     {
-      "name": "GetOamBank48Buffer",
+      "name": "GetFrontSprites",
       "rom_offset": 7292,
       "original_bytes": 24,
       "sha256": "b36cbc8e2999ba64b215236c6d75bf31ad093afd20b5b5abfee6112b56d29447"
     },
     {
-      "name": "GetOamBank32Buffer",
+      "name": "GetUpperSprites",
       "rom_offset": 7316,
       "original_bytes": 20,
       "sha256": "47d3246545cbff601699f393bd7b8f36e889e9b33d838f3ad43fa25d643f9434"
     },
     {
-      "name": "GetOamBank128Buffer",
+      "name": "GetSprites",
       "rom_offset": 7336,
       "original_bytes": 20,
       "sha256": "c9e00c6bb6abbff5e444ea4ece9aa36ab55d7df022b47f50442cc43171d4703d"
     },
     {
-      "name": "GetOamBank16Buffer",
+      "name": "GetBackSprites",
       "rom_offset": 7356,
       "original_bytes": 20,
       "sha256": "418664222df9cc8183b8fdab9ed773c4ba3ecb7d4c8d9ff6b077227a2d0f89f0"
     },
     {
-      "name": "ToggleOamBank128",
+      "name": "SwapSpriteBuffers",
       "rom_offset": 7376,
       "original_bytes": 16,
       "sha256": "0e9ec1883da36a70d35618f539b42a58265af17f628ce1f28cf282527273eb86"
     },
     {
-      "name": "ToggleSharedOamBank",
+      "name": "SwapLateSpriteBuffers",
       "rom_offset": 7392,
       "original_bytes": 16,
       "sha256": "bc24f77095e4959fbde0a77d8b7b69788a140052455ee8f5634d20c5ea0f5fad"
     },
     {
-      "name": "func_08001CF0",
+      "name": "DrawFrontSprite",
       "rom_offset": 7408,
       "original_bytes": 188,
       "sha256": "3ac2e89d27240ab18174606212bcf002401f2febfe37c760e4a6f0e1e3731440"
     },
     {
-      "name": "func_08001DAC",
+      "name": "DrawFrontSpritePlain",
       "rom_offset": 7596,
       "original_bytes": 108,
       "sha256": "8e580596a1ae62565b86f40c24d7d84c7cf6f827213d9b1ddf264070a456cded"
     },
     {
-      "name": "func_08001E18",
+      "name": "DrawUpperSprite",
       "rom_offset": 7704,
       "original_bytes": 184,
       "sha256": "0a2d23d7b5debdfd6bee9a802e7eddb2e9702cdf87cdae37522ee1f413948b2e"
     },
     {
-      "name": "func_08001ED0",
+      "name": "DrawUpperSpritePlain",
       "rom_offset": 7888,
       "original_bytes": 100,
       "sha256": "86863a954b37f6e650a737026e58f83acda84f522ae9ab2040d5662606fac18f"
     },
     {
-      "name": "func_08001F34",
+      "name": "DrawSprite",
       "rom_offset": 7988,
       "original_bytes": 184,
       "sha256": "51a631a1cae5b63743c5d7317cf4ea7c298ad70432b0022955496b3c4c966219"
     },
     {
-      "name": "func_08001FEC",
+      "name": "DrawSpritePlain",
       "rom_offset": 8172,
       "original_bytes": 100,
       "sha256": "11e6c689b6f935e90d39282239df60f86526df81480607ce4a4da82e4c1e776c"
     },
     {
-      "name": "func_08002050",
+      "name": "DrawBackSprite",
       "rom_offset": 8272,
       "original_bytes": 184,
       "sha256": "2ea135239e3c16e4f7914514e0a19a07a553871bd96a2e8a45f9b1505b327073"
     },
     {
-      "name": "func_08002108",
+      "name": "DrawBackSpritePlain",
       "rom_offset": 8456,
       "original_bytes": 100,
       "sha256": "65115f172ae85cc1ef353e01b9a57e99f6382778f7717bf0f611827eca8aedb8"
     },
     {
-      "name": "ParityUpstream_0800216C",
+      "name": "ResetOnRequest",
       "rom_offset": 8556,
       "original_bytes": 176,
       "sha256": "2e09b30ddb32e0f6f1ff5aa21c83fb6eacaa7b9db13a62c9583e89fdb466e70c"
     },
     {
-      "name": "IsolatedCore57_0000221C",
+      "name": "ReadKeys",
       "rom_offset": 8732,
       "original_bytes": 436,
       "sha256": "beb55ec80931c8d7cacd3c861bb07545947858cae707d6558e92d8f3e5fc20f6"
     },
     {
-      "name": "sub_080023D0",
+      "name": "CancelKeyRepeat",
       "rom_offset": 9168,
       "original_bytes": 26,
       "sha256": "521200934b721fe23c86357c84868f5b12b5860a10d8c7bf266ba3a9eef8b3d8"
     },
     {
-      "name": "Remaining38_000023EC",
+      "name": "CopyCodeToRam",
       "rom_offset": 9196,
       "original_bytes": 148,
       "sha256": "1ac7739106d3d917c40f7895e3ae75cf19381ee3a7b84b98519f728d12d5eb74"
     },
     {
-      "name": "func_08002480",
+      "name": "CopyCodeToRamAligned",
       "rom_offset": 9344,
       "original_bytes": 164,
       "sha256": "c44c419822a4d662c2fc04ebf1ba4a3238327e3c7d0393d56c147dd7d39d8ac6"
     },
     {
-      "name": "Remaining38_00002524",
+      "name": "QuickSort",
       "rom_offset": 9508,
       "original_bytes": 492,
       "sha256": "ebc51fb56b415b6af07d9fbe6b245164b0b702508dbf327b44aa30767f2d142a"
     },
     {
-      "name": "func_08002710",
+      "name": "ClearMemoryAtBoot",
       "rom_offset": 10000,
       "original_bytes": 88,
       "sha256": "62739675d57afabfbf8dd443b4d34ecf7fd5306e6b347e52bcec135403f74261"
     },
     {
-      "name": "UpstreamEntry_002768",
+      "name": "ClearWorkMemory",
       "rom_offset": 10088,
       "original_bytes": 80,
       "sha256": "6e9dc4c6a9f37a50fb532938d3c1d4e5bd2eb08e1e45744ec654f057d08dd718"
     },
     {
-      "name": "func_080027B8",
+      "name": "SumBytes",
       "rom_offset": 10168,
       "original_bytes": 44,
       "sha256": "4202a4dd5b8d8c5888eaf616422e58c555f3225213fe8544c5e0195ba5ca27df"
     },
     {
-      "name": "InitializeFourRecordHeaders",
+      "name": "ClearCodeBuffer",
       "rom_offset": 10212,
       "original_bytes": 22,
       "sha256": "d7874a84355fd8aaca8dc6018628446f722f30da240a937fb0bdd95d4d894703"
     },
     {
-      "name": "ParityUpstream_080027FC",
+      "name": "IgnoreInterrupt",
       "rom_offset": 10236,
       "original_bytes": 2,
       "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
     },
     {
-      "name": "func_08002800",
+      "name": "UpdateNoMode",
       "rom_offset": 10240,
       "original_bytes": 2,
       "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
@@ -369,397 +369,397 @@
       "sha256": "d18cae0ee04765eaa97b8e9eb80e1dfa817c1a77415611b8fa9ef53f11054d51"
     },
     {
-      "name": "RandomCenteredRange",
+      "name": "RandomSpread",
       "rom_offset": 10296,
       "original_bytes": 144,
       "sha256": "f9a8db934fe6e84db2f51e305e27749510af7cdb9d56292637c6c7ca3711281e"
     },
     {
-      "name": "func_080028C8",
+      "name": "SortArray",
       "rom_offset": 10440,
       "original_bytes": 26,
       "sha256": "3b20802578271d41d0f370c2afbe6ea23c8e8af5b1914fef4808033e50b49b90"
     },
     {
-      "name": "ParseSignedDecimalAscii",
+      "name": "ParseDecimal",
       "rom_offset": 10468,
       "original_bytes": 108,
       "sha256": "bb60b587481e4a8064db886835aed09c83a03c977ed14add5edb0933661cd27c"
     },
     {
-      "name": "ParseSignedDecimalUtf16",
+      "name": "ParseWideDecimal",
       "rom_offset": 10576,
       "original_bytes": 124,
       "sha256": "da6f63017fc7710503bd0888675e20e836b54562f0696f1ade1d022634fb5866"
     },
     {
-      "name": "func_080029CC",
+      "name": "CompareStringsLimited",
       "rom_offset": 10700,
       "original_bytes": 60,
       "sha256": "3d367a0b30f9dda8a9f9fe61891a0946d6f73d7f5e1c5fc4d82ccd2964e21eec"
     },
     {
-      "name": "IsAsciiAlphanumeric",
+      "name": "IsAlphanumeric",
       "rom_offset": 10760,
       "original_bytes": 52,
       "sha256": "8ea6962d86e209e96bc428887d453d68a6beb6af063a15433c7cdbd5c23c4fa9"
     },
     {
-      "name": "IsAsciiLetter",
+      "name": "IsAlphabetic",
       "rom_offset": 10812,
       "original_bytes": 40,
       "sha256": "d43f95eb2728f752229d1f26f9ea81816daaa7c93e16a17380a29e87f1ceea56"
     },
     {
-      "name": "IsAsciiSevenBit",
+      "name": "IsAscii",
       "rom_offset": 10852,
       "original_bytes": 18,
       "sha256": "736b5500e456c9e3dacf0d7b77675435dc68493a7ae6cd5cba4d59c28f6a30f8"
     },
     {
-      "name": "IsAsciiControlOrDelete",
+      "name": "IsControlCharacter",
       "rom_offset": 10872,
       "original_bytes": 24,
       "sha256": "2a3e6bbf692a111e518caa1d70792e6c8fc2b33c1dbec8bb10f6739fad28135e"
     },
     {
-      "name": "IsAsciiDigit",
+      "name": "IsDigit",
       "rom_offset": 10896,
       "original_bytes": 26,
       "sha256": "af05e9e29aac2a8defd74453057cfa9b2ab3c1172d3848efa2aad35741bdc874"
     },
     {
-      "name": "IsAsciiLowercase",
+      "name": "IsLowerCase",
       "rom_offset": 10924,
       "original_bytes": 26,
       "sha256": "3c6e029e8c5e528132b800c1a522864209c3d2c3e9af4d839fddf5b1e0e12460"
     },
     {
-      "name": "IsAsciiPrintable",
+      "name": "IsPrintable",
       "rom_offset": 10952,
       "original_bytes": 26,
       "sha256": "8002d0677423b0c814ff6ceef962fadffbff09007b6dcd256449eec56462ced4"
     },
     {
-      "name": "IsAsciiNonLetterNonControl",
+      "name": "IsPunctuation",
       "rom_offset": 10980,
       "original_bytes": 68,
       "sha256": "265d98b6b1d6ac355706d1876a1f69368ac31d478dcc8042ff96bc33480c7584"
     },
     {
-      "name": "IsAsciiWhitespace",
+      "name": "IsWhitespace",
       "rom_offset": 11048,
       "original_bytes": 36,
       "sha256": "28ae284ce2368479edfb9f0358316de82348cdb55f9b3a5ad7d42361bce04ad9"
     },
     {
-      "name": "IsAsciiUppercase",
+      "name": "IsUpperCase",
       "rom_offset": 11084,
       "original_bytes": 26,
       "sha256": "eb981df28429ccbdd981b8dc6e69a713b7592ebc0df3fdcbabfae0cf3f7926a0"
     },
     {
-      "name": "AppendAsciiString",
+      "name": "AppendString",
       "rom_offset": 11112,
       "original_bytes": 40,
       "sha256": "30085dc3f8fec24dce985519ee183014f1db52aaa6050ed58bed2d00bb0c1fe7"
     },
     {
-      "name": "AppendUtf16String",
+      "name": "AppendWideString",
       "rom_offset": 11152,
       "original_bytes": 40,
       "sha256": "c32410947b4dffcd37c5b6a914b923bff879a471771f51bedb34ef4c8b678cd0"
     },
     {
-      "name": "CompareUtf16Strings",
+      "name": "CompareWideStrings",
       "rom_offset": 11192,
       "original_bytes": 38,
       "sha256": "fd3c22a172e5405cd860731789a1efbb7cc0d49302544e3a363a502e11c18c7c"
     },
     {
-      "name": "CopyAsciiToTaggedUtf16",
+      "name": "WidenString",
       "rom_offset": 11232,
       "original_bytes": 38,
       "sha256": "b837d896d4abe51a1c04d5e0e3c644d65ca61d57dda80a7161305da6991ac64a"
     },
     {
-      "name": "CopyAsciiToTaggedUtf16WithExtraNul",
+      "name": "WidenStringDoubleEnd",
       "rom_offset": 11272,
       "original_bytes": 46,
       "sha256": "9b6c50ad712f8fb7004887efa8d64ed384d10850ee26864d1620c2d881b18a34"
     },
     {
-      "name": "CopyUtf16String",
+      "name": "CopyWideString",
       "rom_offset": 11320,
       "original_bytes": 22,
       "sha256": "81d01ed06233c291f855ecdf0b03c1982947f8efb867505aa7ce655eeb760c01"
     },
     {
-      "name": "Utf16StringLength",
+      "name": "GetWideStringLength",
       "rom_offset": 11344,
       "original_bytes": 28,
       "sha256": "320c1f8581aa419b7daef8c86295a9ccaa1ea1e6e0c2c6841da0b6a6b45a4d8e"
     },
     {
-      "name": "func_08002C6C",
+      "name": "AppendWideStringLimited",
       "rom_offset": 11372,
       "original_bytes": 68,
       "sha256": "947c073fc4998e3c9c1aecdb58294c41bd949a8c608f385697d6b6854484c149"
     },
     {
-      "name": "func_08002CB0",
+      "name": "CompareWideStringsLimited",
       "rom_offset": 11440,
       "original_bytes": 84,
       "sha256": "de30fa5ed9507efd333288a27d2bf826c454a3d5ddd989bef305fce88697ea1c"
     },
     {
-      "name": "func_08002D04",
+      "name": "CopyWideStringPadded",
       "rom_offset": 11524,
       "original_bytes": 92,
       "sha256": "50ec33c4671487d20847fecd63ef71e57f3d2ccbd90c05dd349f421a2a4d4518"
     },
     {
-      "name": "ToAsciiLowercase",
+      "name": "ToLowerCase",
       "rom_offset": 11616,
       "original_bytes": 34,
       "sha256": "f966ef2c4d95d4150886eb3cb43d95f1bd6da2a3302882595300001a0d361d04"
     },
     {
-      "name": "ToAsciiUppercase",
+      "name": "ToUpperCase",
       "rom_offset": 11652,
       "original_bytes": 32,
       "sha256": "dc230b6d094f8920f02b49525f9171996babdf545c8cac5a6957b24421ef0d9a"
     },
     {
-      "name": "CopySwappedBytePairs",
+      "name": "SwapBytePairs",
       "rom_offset": 11684,
       "original_bytes": 68,
       "sha256": "ea864049f0a1488f15f8c4ea968d393ef43d01a05d84d4533de52de5835e5159"
     },
     {
-      "name": "FormatSignedDecimalAscii6",
+      "name": "FormatDecimal",
       "rom_offset": 11752,
       "original_bytes": 100,
       "sha256": "aac22e277c350c1af5d4f085c1a61fa93e755a0d201e65340d6a07b935963bd9"
     },
     {
-      "name": "ParityUpstream_08002E4C",
+      "name": "FormatWideDecimal",
       "rom_offset": 11852,
       "original_bytes": 126,
       "sha256": "bc946c25f081349684538cc0dd24d47517255aa7bb355755d1a788acd5bbff3d"
     },
     {
-      "name": "FormatSignedDecimalAsciiWidth",
+      "name": "FormatDecimalWidth",
       "rom_offset": 11980,
       "original_bytes": 104,
       "sha256": "043be04926232fc77b1c3b5c9e62561a93369b813fb4725ed9030f8eb71d5392"
     },
     {
-      "name": "FormatSignedDecimalUtf16TaggedWidth",
+      "name": "FormatWideDecimalWidth",
       "rom_offset": 12084,
       "original_bytes": 132,
       "sha256": "aa47981b5e1443d9a0a147e5f6afc6e77bf284b09e1a24ad3c32ae79ba12f69d"
     },
     {
-      "name": "FormatUnsignedDecimalAscii6",
+      "name": "FormatUnsignedDecimal",
       "rom_offset": 12216,
       "original_bytes": 92,
       "sha256": "d8908bda5f32ef9bd7499b902b915a5061bf9d008074dad7a3b04eda1d6598e6"
     },
     {
-      "name": "FormatUnsignedDecimalUtf16Tagged6",
+      "name": "FormatWideUnsignedDecimal",
       "rom_offset": 12308,
       "original_bytes": 116,
       "sha256": "d1d0f4eda51930a83e06f5385fea408c523af7e0abd8499873c60fc75ecc36a2"
     },
     {
-      "name": "func_08003088",
+      "name": "FormatOctal",
       "rom_offset": 12424,
       "original_bytes": 80,
       "sha256": "3e627597cad42c9e16a5e55bffee05e6bd6e127ad877cd101384274cb7967adb"
     },
     {
-      "name": "func_080030D8",
+      "name": "FormatWideOctal",
       "rom_offset": 12504,
       "original_bytes": 92,
       "sha256": "a5d108c1f4d8388cb48c9884f1f9c23c6aacf37710572e9494f2a2b1f496e149"
     },
     {
-      "name": "FormatUnsignedHexAscii6",
+      "name": "FormatHex",
       "rom_offset": 12596,
       "original_bytes": 84,
       "sha256": "b6b664c3b7945b463e0ca588f3b215e0dd1c0f7c3e9d4df2bfe3bb9a4ab4888c"
     },
     {
-      "name": "FormatUnsignedHexUtf16Tagged6",
+      "name": "FormatWideHex",
       "rom_offset": 12680,
       "original_bytes": 96,
       "sha256": "fdef86bd6453dd23d81514821d9f4f14311ad1e01352c95d6f0830ff7794ba07"
     },
     {
-      "name": "FormatUnsignedHexAsciiWidth",
+      "name": "FormatHexWidth",
       "rom_offset": 12776,
       "original_bytes": 82,
       "sha256": "95455a887eabfe7b28912573d4b6bdde5efaf650bbd6797536702a816f1c62e7"
     },
     {
-      "name": "func_0800323C",
+      "name": "InitializeBackgrounds",
       "rom_offset": 12860,
       "original_bytes": 116,
       "sha256": "06938ad1e9dff2091a225e93a927d3c80289346d9cf42b1a6875c4c5d423efd0"
     },
     {
-      "name": "InitializeDisplayRegisterShadow",
+      "name": "InitializeDisplayRegisters",
       "rom_offset": 12976,
       "original_bytes": 72,
       "sha256": "5ca0c6e2724bc1e451d71f5f6d88c18c7b817f0025ecf083b6ee84eadae1143b"
     },
     {
-      "name": "SetDisplayShadowBank",
+      "name": "SetBackgroundMatrix",
       "rom_offset": 13048,
       "original_bytes": 132,
       "sha256": "24cb3e69565f5a99799733d552c5f97286a17b561eceb888915aba1567cf0e39"
     },
     {
-      "name": "InitializeDisplayControlDefaults",
+      "name": "BlankScreenAtBoot",
       "rom_offset": 13180,
       "original_bytes": 28,
       "sha256": "51663ac3c323a5dabecd97f5e5730ddaf37b5e3ce39870ebe6a6ae106e1f00ce"
     },
     {
-      "name": "func_08003398",
+      "name": "WaitForVBlank",
       "rom_offset": 13208,
       "original_bytes": 48,
       "sha256": "bf00d35117f9614be9da5f6d9134cf48035b7dd9757725928330550544c48e72"
     },
     {
-      "name": "WaitForVBlankEdges",
+      "name": "WaitForVBlanks",
       "rom_offset": 13256,
       "original_bytes": 72,
       "sha256": "6f359292715045f9f1b7750ef8a9f2de6523bb94f7037dfafdca9efaab69cb39"
     },
     {
-      "name": "ClearVideoMemoryAndOam",
+      "name": "ClearVideoMemory",
       "rom_offset": 13328,
       "original_bytes": 68,
       "sha256": "5096078770373f44c3578272f48dc089139544b4458ab03aace3c0b30362418b"
     },
     {
-      "name": "ResetOamAndAffineMatrices",
+      "name": "HideAllSprites",
       "rom_offset": 13396,
       "original_bytes": 100,
       "sha256": "db4f295ebf15c9aa2bb8c77857b0ba98250e41bcf2a198e300fc131ae882bf73"
     },
     {
-      "name": "SetDisplayShadowGroupA",
+      "name": "SetBackgroundControl",
       "rom_offset": 13496,
       "original_bytes": 80,
       "sha256": "c9e8e5ed60da3d9ea9b4d9fce40acdf0508b5fabfffeb51ffcab8458f7337e7f"
     },
     {
-      "name": "SetDisplayShadowGroupB",
+      "name": "SetBackgroundScrollX",
       "rom_offset": 13576,
       "original_bytes": 80,
       "sha256": "2107397443a33172265639cac6eac314b0936cb3828fdc66755f366892a8063d"
     },
     {
-      "name": "SetDisplayShadowGroupC",
+      "name": "SetBackgroundScrollY",
       "rom_offset": 13656,
       "original_bytes": 80,
       "sha256": "26b9dce4d2fd9b7749ffb96ff9fc9c4f0db88b61cf473147f292c19b7d976d16"
     },
     {
-      "name": "GetDisplayShadowHighBitMask",
+      "name": "GetBackgroundDisplayBit",
       "rom_offset": 13736,
       "original_bytes": 40,
       "sha256": "99b9c2aceea23bba27b88e49cff2b608c4513c8c547b757e18fbe5470482063e"
     },
     {
-      "name": "GetDisplayShadowLowBitMaskA",
+      "name": "GetFirstBlendTargetBit",
       "rom_offset": 13776,
       "original_bytes": 40,
       "sha256": "d8043d071e9b2179cd8f27f01569e9d94d70b5e84a946d5bcdb5324cbe6368d1"
     },
     {
-      "name": "GetDisplayShadowLowBitMaskB",
+      "name": "GetFirstBlendTargetBit2",
       "rom_offset": 13816,
       "original_bytes": 40,
       "sha256": "8bf975634010302e1a186fa4ac79dd787f22c03b8d347bacf94d4894c31bc568"
     },
     {
-      "name": "MergeDisplayShadowControlByte",
+      "name": "SetDisplayMode",
       "rom_offset": 13856,
       "original_bytes": 28,
       "sha256": "6ce8e3bccf36c6d5442318288b7ff9b41537d805199e0f62254bb93983436e9a"
     },
     {
-      "name": "ResetDisplayShadowControlBytes",
+      "name": "BlackenScreen",
       "rom_offset": 13884,
       "original_bytes": 36,
       "sha256": "6b95453a94f8c6961b47f8c147d219c1d04efaf1b3471dd1af65c525dc0f987b"
     },
     {
-      "name": "CoreGlobal36_00003660",
+      "name": "UpdateGameMode",
       "rom_offset": 13920,
       "original_bytes": 552,
       "sha256": "0503392c291c0c665ffb48a0210988a9747b91eb83fef94b55ff9c09ccac9590"
     },
     {
-      "name": "ResetDisplayStateList",
+      "name": "ResetGameModeStack",
       "rom_offset": 14472,
       "original_bytes": 64,
       "sha256": "0d82be4bae751837ebe956a50d0d86bc5b60ec3b8f2d37ca6c96a4fe417b1bac"
     },
     {
-      "name": "SetDisplayStateValueWithHighBit",
+      "name": "SetGameMode",
       "rom_offset": 14536,
       "original_bytes": 32,
       "sha256": "fe9881bfcfe357a1583b858c830158c3dcf7b91e74bb965e2c34dd95fb9ef81f"
     },
     {
-      "name": "SetDisplayStateValue",
+      "name": "PushGameMode",
       "rom_offset": 14568,
       "original_bytes": 24,
       "sha256": "adc2e6dc182e690b658bcec2d85cb851bc583e086458ee59eba86ab04bdc4487"
     },
     {
-      "name": "SetDisplayStateFlagAndValue",
+      "name": "PushGameModeAt",
       "rom_offset": 14592,
       "original_bytes": 24,
       "sha256": "0d0a4defd836e6789cb52989d1bf534427848566a38c25495e3ff1a332995bd4"
     },
     {
-      "name": "ClearDisplayStateValue",
+      "name": "PopGameMode",
       "rom_offset": 14616,
       "original_bytes": 28,
       "sha256": "8586e3750f4e83f7326b352da7abd2d8b0066da3fdbabd5f627aa07560bc1505"
     },
     {
-      "name": "SetDisplayStateFlagAndClearValue",
+      "name": "PopGameModeAt",
       "rom_offset": 14644,
       "original_bytes": 28,
       "sha256": "91a4145aecee399753f92f760f16e27dca365bb68751442de970099eb9123542"
     },
     {
-      "name": "GetDisplayStateResult",
+      "name": "GetGameMode",
       "rom_offset": 14672,
       "original_bytes": 12,
       "sha256": "c625da6ea6234d7a9f3119a7b37d2e75714224aad2f974c932155fec7b53a442"
     },
     {
-      "name": "IsDisplayStatePointerActive",
+      "name": "HasGameModeBelow",
       "rom_offset": 14684,
       "original_bytes": 32,
       "sha256": "8affeb5abf785db3874765617153afc9efdda2585049087f613c7eedcd397d18"
     },
     {
-      "name": "func_0800397C",
+      "name": "SetGameModeStackToBattle",
       "rom_offset": 14716,
       "original_bytes": 108,
       "sha256": "9dad23578b1220ef4980a9122e9b34779b39886fda2a4394105014111cc6114f"
     },
     {
-      "name": "SetDisplayStateFlagAndValueWithHighBit",
+      "name": "SetGameModeAt",
       "rom_offset": 14824,
       "original_bytes": 32,
       "sha256": "c9d5affd351e7895d0ca0dd492487e44645d91d27d3e25bb0b7defd2a1e0e8ef"
@@ -771,295 +771,295 @@
       "sha256": "f9a952619b128f3eb96cda82e49daf5653fb1486d755c0aefdaa51878aeee656"
     },
     {
-      "name": "ParityUpstream_08003A6C",
+      "name": "GetPaletteOfAddress",
       "rom_offset": 14956,
       "original_bytes": 8,
       "sha256": "6d1407683932ffc8dad9b16c65fe5bb476a49c079e9981b41a30c8cdfb48a42a"
     },
     {
-      "name": "CoreFrontier_00003A74",
+      "name": "GetMapBaseBits",
       "rom_offset": 14964,
       "original_bytes": 12,
       "sha256": "3b1aeec0511c5632bc6fd36fa18207b28f4cff9833a35d9ef85455f2923b471f"
     },
     {
-      "name": "CoreFrontier_00003A80",
+      "name": "GetTileBaseBits",
       "rom_offset": 14976,
       "original_bytes": 8,
       "sha256": "a6accc38a41c9e607075dec6d589ae41e7248d05949ececa68d5b75e8ceff8fc"
     },
     {
-      "name": "ParityUpstream_08003A88",
+      "name": "TileToByteOffset",
       "rom_offset": 14984,
       "original_bytes": 6,
       "sha256": "d6191b6b2ddecc6dfc397286b4bb47f4f65a00654c9d599e55b70eac18fc026b"
     },
     {
-      "name": "ParityUpstream_08003A90",
+      "name": "ByteOffsetToTile",
       "rom_offset": 14992,
       "original_bytes": 6,
       "sha256": "610d729ca9a85bdcc74c119ea7e313db0654822daa786295956cbe0e0c505ebd"
     },
     {
-      "name": "CoreGlobal36_00003A98",
+      "name": "StartLink",
       "rom_offset": 15000,
       "original_bytes": 132,
       "sha256": "98f77b6266154a18c08d0f0219f7451a2adf5b4a2f09ccc7dbb45cb7d22735dd"
     },
     {
-      "name": "ParityUpstream_08003B1C",
+      "name": "ExchangeLinkPhrase",
       "rom_offset": 15132,
       "original_bytes": 516,
       "sha256": "b30e7f49109b0cebe068c3e99dd1a3bdb102d33b66ac7cd8299bedc9a2f653d7"
     },
     {
-      "name": "CoreFrontier_00003D20",
+      "name": "SendLinkData",
       "rom_offset": 15648,
       "original_bytes": 122,
       "sha256": "efd3570f649dd44629259f26aaa6e73d2424c68674a98b6ead3bd2d84a9def24"
     },
     {
-      "name": "CoreFrontier_00003D9C",
+      "name": "SwapLinkData",
       "rom_offset": 15772,
       "original_bytes": 236,
       "sha256": "8c5ba036cb434daac3f4f40940663a4abdf115309137624c4aa5f6f42515364c"
     },
     {
-      "name": "Remaining38_00003E88",
+      "name": "SendLinkMessage",
       "rom_offset": 16008,
       "original_bytes": 136,
       "sha256": "65922cc303e542ca1f25c1b58511f0e5bc68b0eefdb4066cf9bf9ad195630f6a"
     },
     {
-      "name": "func_08003F10",
+      "name": "UpdateLink",
       "rom_offset": 16144,
       "original_bytes": 2992,
       "sha256": "8bc78062a15e1f5b108aba05aaace4d356caae1fa8a5610c45676c46f3d633c0"
     },
     {
-      "name": "UpstreamEntry_004AC0",
+      "name": "InitializeLinkAtBoot",
       "rom_offset": 19136,
       "original_bytes": 220,
       "sha256": "48241a7ab88b564ca7ebd41cfb6e15e71213e551cd47de425d2a724164e8e134"
     },
     {
-      "name": "CoreGlobal36_00004B9C",
+      "name": "InitializeLink",
       "rom_offset": 19356,
       "original_bytes": 164,
       "sha256": "71b9dac2de1c7652130b238b589fa743202a4ac41fbd54c47e8fd630adce625a"
     },
     {
-      "name": "SceneActionDependency_00004C40",
+      "name": "StopLink",
       "rom_offset": 19520,
       "original_bytes": 148,
       "sha256": "dc709785fb5cdbcbf8001a34afd6ca19233dc5eae8a68d456e02a741546cafc7"
     },
     {
-      "name": "CoreFrontier_00004CD4",
+      "name": "StartCableCheck",
       "rom_offset": 19668,
       "original_bytes": 148,
       "sha256": "0efa37ae5bb3e4b521e156798ea6e832a758c8fe8b18e9a48604bc0d79a18013"
     },
     {
-      "name": "CoreFrontier_00004D68",
+      "name": "IsCableAlive",
       "rom_offset": 19816,
       "original_bytes": 166,
       "sha256": "87140ce84964969c01541c2a593eb5a4b16d796bcc8e59b69ae1fab8fe3d1fd6"
     },
     {
-      "name": "Source52_00004E10",
+      "name": "ExchangePackets",
       "rom_offset": 19984,
       "original_bytes": 184,
       "sha256": "3ab4d4ee8a9faf76cfe2bd1b6b62b2d86b73484a6e55e8b3edb6d59cdc17a3fb"
     },
     {
-      "name": "Source52_00004EC8",
+      "name": "PreparePacket",
       "rom_offset": 20168,
       "original_bytes": 108,
       "sha256": "0059b03ec7680f9ea962f4202df04d2f8a7030ba1848090d7794c828c0f8d16d"
     },
     {
-      "name": "Source52_00004F34",
+      "name": "ReadPackets",
       "rom_offset": 20276,
       "original_bytes": 192,
       "sha256": "7d1ceb851419f34ec87229549d6b9ca42dd3cb4cdd03b591369732e3e637ab86"
     },
     {
-      "name": "func_08004FF4",
+      "name": "IsLinkMessage",
       "rom_offset": 20468,
       "original_bytes": 52,
       "sha256": "bb92925f734df3d6388efeef64396023fb2a6a8bc0c0d13a03e20d7e3caced5c"
     },
     {
-      "name": "CoreFrontier_00005028",
+      "name": "ResetLinkPhrase",
       "rom_offset": 20520,
       "original_bytes": 96,
       "sha256": "6e505c6faa5d7c567c0bea21150159098d314e5a8e79484f690d23dd55d95502"
     },
     {
-      "name": "CoreFrontier_000051C4",
+      "name": "DecodeDictionaryEntry",
       "rom_offset": 20932,
       "original_bytes": 340,
       "sha256": "1afa2852712652f49790f372379027db64585c1ba112118f2d6ec1c6a9d1768d"
     },
     {
-      "name": "BattleStateDependency_00005318",
+      "name": "DecodeDictionaryEntries",
       "rom_offset": 21272,
       "original_bytes": 188,
       "sha256": "a07f4430fc44968f569aef82b6965333cae3aea17fd2e45d1b937a261676f92d"
     },
     {
-      "name": "func_080053D4",
+      "name": "CountDictionaryEntries",
       "rom_offset": 21460,
       "original_bytes": 50,
       "sha256": "098dba60b397d8344dd4c633ef4e22f672a88c9d688ab00800754ddc88ae954a"
     },
     {
-      "name": "func_08005408",
+      "name": "AppendDecodedByte",
       "rom_offset": 21512,
       "original_bytes": 28,
       "sha256": "ddfe757da4fd7f8241c1a638f0f3e859ca8cb0fd1fd69fa2daa5f579ae865429"
     },
     {
-      "name": "func_08005424",
+      "name": "ReadBigEndianWord",
       "rom_offset": 21540,
       "original_bytes": 24,
       "sha256": "3f3a288f9bff9f711665366312fcce6ec373cdfab2469e3c8bca3a8361f6315d"
     },
     {
-      "name": "CoreFrontier_0000543C",
+      "name": "DecompressLz",
       "rom_offset": 21564,
       "original_bytes": 1104,
       "sha256": "2d487373bfff89d618ed64d7d989c92bfed7ddbe1a8d9a435366ee96e9cda690"
     },
     {
-      "name": "CoreDependency29_0000588C",
+      "name": "GetDecompressedSize",
       "rom_offset": 22668,
       "original_bytes": 24,
       "sha256": "3f3a288f9bff9f711665366312fcce6ec373cdfab2469e3c8bca3a8361f6315d"
     },
     {
-      "name": "ParityUpstream_080058A4",
+      "name": "DestroyTaskIn",
       "rom_offset": 22692,
       "original_bytes": 176,
       "sha256": "166de15e21ac827dafd7511f418ab5e381d7d8d9b47925ed4372e1ba53ca4072"
     },
     {
-      "name": "ParityUpstream_08005954",
+      "name": "CreateTaskIn",
       "rom_offset": 22868,
       "original_bytes": 206,
       "sha256": "4e3fba4f8cb6ee77b2d0251866e2f85338ab5550832ce8fc0807b3835b0c677e"
     },
     {
-      "name": "ParityUpstream_08005A24",
+      "name": "UpdateTasks",
       "rom_offset": 23076,
       "original_bytes": 218,
       "sha256": "92a60c7b7568e688bda0434c5efc4945c67b84c3d73a03bb7f2a51fdb5f99187"
     },
     {
-      "name": "CoreFrontier_00005B00",
+      "name": "AllocateTaskMemoryIn",
       "rom_offset": 23296,
       "original_bytes": 12,
       "sha256": "6497d9172e0409a12a362af8b07a9b1141d3d1eb396d80573c66988744890e80"
     },
     {
-      "name": "CoreFrontier_00005B0C",
+      "name": "FreeTaskMemoryIn",
       "rom_offset": 23308,
       "original_bytes": 12,
       "sha256": "3d8ce4319ed64d0dfda18c4a5bf6045a36c4eff82636784bb0e5293a058cf471"
     },
     {
-      "name": "SceneActionDependency_00005B18",
+      "name": "DestroyFirstTask",
       "rom_offset": 23320,
       "original_bytes": 16,
       "sha256": "8d118f29504fc5a36a5d3f75787df391301f80b998915410608319fa4697f252"
     },
     {
-      "name": "CoreDependency29_00005B28",
+      "name": "AllocateTaskMemory",
       "rom_offset": 23336,
       "original_bytes": 24,
       "sha256": "ba04646db5270381ed1163725929afbf1af7d9702d082ec8b0c891ed2d56b3f3"
     },
     {
-      "name": "CoreDependency29_00005B40",
+      "name": "FreeTaskMemory",
       "rom_offset": 23360,
       "original_bytes": 24,
       "sha256": "a7a21da660f85430985b854170b0379f3bc57f12fcee59a5df253093ba8a8bba"
     },
     {
-      "name": "CoreDependency29_00005B58",
+      "name": "DestroyTask",
       "rom_offset": 23384,
       "original_bytes": 20,
       "sha256": "a35add21d3068d5ef1fce128f82d09d97ea89ecd73c01d52fe87de8d8436c58e"
     },
     {
-      "name": "Remaining38_00005B6C",
+      "name": "CreateTask",
       "rom_offset": 23404,
       "original_bytes": 60,
       "sha256": "c6a20896e48a2d20f9a4e9d59b780095f5e082b65619a2a96cee0ebc26e8c475"
     },
     {
-      "name": "CoreFrontier_00005BA8",
+      "name": "SetTaskState",
       "rom_offset": 23464,
       "original_bytes": 4,
       "sha256": "98f1c11b5f60e8c9786a72a2eaca0528d6cb5ffd96e66ae56c2e959ae609b6e7"
     },
     {
-      "name": "CoreFrontier_00005BAC",
+      "name": "GetTaskState",
       "rom_offset": 23468,
       "original_bytes": 4,
       "sha256": "a3aec2db08f9dff817ff49a773a2c515a21d498befadad4a5ff339a10efe0eaa"
     },
     {
-      "name": "sub_08005BB0",
+      "name": "IsTaskDone",
       "rom_offset": 23472,
       "original_bytes": 18,
       "sha256": "eb0de4c1e026adcf94d7a3a01375f645095b1bf0742ebe3c0fa72b9286bd0cb5"
     },
     {
-      "name": "Upstream351_08005BC4",
+      "name": "CountTaskChildren",
       "rom_offset": 23492,
       "original_bytes": 24,
       "sha256": "b4785174947ea1846c4563a3f4d09fdb7e17da61fe3bd55710191857bf1ff701"
     },
     {
-      "name": "UpstreamEntry_005BDC",
+      "name": "GetTaskChild",
       "rom_offset": 23516,
       "original_bytes": 28,
       "sha256": "a2c5cdffd618ac8542b57a4a2652b2211e7c858b346ca4dc3eb8dcb9582ebbb3"
     },
     {
-      "name": "TaskConstructor45_00005BF8",
+      "name": "GetTaskParent",
       "rom_offset": 23544,
       "original_bytes": 4,
       "sha256": "d19fad8501266b846fb3ccebe743c2dbfc819ce1d06e3660d17a537a9eb0439f"
     },
     {
-      "name": "SceneActionDependency_00005BFC",
+      "name": "GetTaskData",
       "rom_offset": 23548,
       "original_bytes": 4,
       "sha256": "f405d9773c7102b97b617a0b190d7c5a83a856a9a19141afc2d18f8882c1fda0"
     },
     {
-      "name": "Source52_00005C00",
+      "name": "GetTaskCallback",
       "rom_offset": 23552,
       "original_bytes": 4,
       "sha256": "a89b85f8bccd76763270edbe8d4a9000e557118189ef0a663b750b93593d16da"
     },
     {
-      "name": "SceneActionDependency_00005C04",
+      "name": "SendTaskEvent",
       "rom_offset": 23556,
       "original_bytes": 16,
       "sha256": "140cfd4d8c659306d8d24c83d477ff967fe5e03fcdb916f09b51d50e3d78f87b"
     },
     {
-      "name": "SceneActionDependency_00005C14",
+      "name": "CreateTaskList",
       "rom_offset": 23572,
       "original_bytes": 30,
       "sha256": "caccd91ce3241962205e03a6cd4b6b51a3b584a42e73622787c0741cd62e17c2"
     },
     {
-      "name": "SceneActionDependency_00005C34",
+      "name": "DestroyTaskList",
       "rom_offset": 23604,
       "original_bytes": 24,
       "sha256": "7fee90067f24b703cb2863e6902edb735918a714b93b6a93e56e198be17072a0"
@@ -1077,253 +1077,253 @@
       "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
     },
     {
-      "name": "ExpandStreamChunk_08005C54",
+      "name": "QueueVideoCopyChunk",
       "rom_offset": 23636,
       "original_bytes": 550,
       "sha256": "31a747d5b87d24da832d609ee4acd5f0d9f816e347b6d0b4e5e50f446e7b21ab"
     },
     {
-      "name": "FillStreamChunk_08005E7C",
+      "name": "QueueVideoFillChunk",
       "rom_offset": 24188,
       "original_bytes": 124,
       "sha256": "6f396214c8ed286c45ab3d9d9d9b9e57785e1a6704c49b01a243f25ad0fec60c"
     },
     {
-      "name": "ParityUpstream_08005EF8",
+      "name": "UpdateVideoCopyTask",
       "rom_offset": 24312,
       "original_bytes": 204,
       "sha256": "70fc1af6b37822811745b4ebaf478769b3eccd55f9b990d6b7ba530d388fd678"
     },
     {
-      "name": "CopyTileMatrix_08005FC4",
+      "name": "CopyTileMap",
       "rom_offset": 24516,
       "original_bytes": 584,
       "sha256": "892d21741d74b2e4f33e22b6ab5190c95abe3c09f75beeadacf1f1e4b8199382"
     },
     {
-      "name": "MapTransferCallback_0800620C",
+      "name": "UpdateTileMapTask",
       "rom_offset": 25100,
       "original_bytes": 1086,
       "sha256": "58a903fe68a78b1d8541362fe720839cbc5784a99f486e44e71e4a889ecb6d75"
     },
     {
-      "name": "UpstreamEntry_00664C",
+      "name": "UpdateBlendFadeTask",
       "rom_offset": 26188,
       "original_bytes": 212,
       "sha256": "18022186202b4e95605547d9e486002bbff5eca0a7202cad74799bb973997a79"
     },
     {
-      "name": "ParityUpstream_08006720",
+      "name": "UpdateBlendKeyframesTask",
       "rom_offset": 26400,
       "original_bytes": 344,
       "sha256": "ef57997e8064759e162a95d674db181d793a6e610f334d9f427ef382394709a9"
     },
     {
-      "name": "CreateStreamTransfer_08006878",
+      "name": "CreateVideoCopyTask",
       "rom_offset": 26744,
       "original_bytes": 52,
       "sha256": "4d0a5fb1e3d398787b7035080b6f48e46d0e96cef0dab67c1e5ffcaf563bd106"
     },
     {
-      "name": "Upstream351_080068AC",
+      "name": "SetVideoCopyChunkSize",
       "rom_offset": 26796,
       "original_bytes": 40,
       "sha256": "c7cdc9d2f73db32f63cbfb78427985a6af9cc1d7ab0b004fe6da00b7cce22992"
     },
     {
-      "name": "CreateMapTransfer_080068D4",
+      "name": "CreateTileMapTask",
       "rom_offset": 26836,
       "original_bytes": 48,
       "sha256": "f53a50ad7bef2d5b51d53f8e2119aa73411b4746d5db4fd03f396c724597b8ec"
     },
     {
-      "name": "Upstream351_08006904",
+      "name": "SetTileMapTaskFill",
       "rom_offset": 26884,
       "original_bytes": 28,
       "sha256": "deb6713105606bb39345b21515c24eb36c573189b721218b31f1a1e88cc8aef0"
     },
     {
-      "name": "UpstreamEntry_006920",
+      "name": "CreateBlendKeyframesTask",
       "rom_offset": 26912,
       "original_bytes": 32,
       "sha256": "ec2443a344d0b3540835eb651fb1ab8b2c995ce107350eb905f42581472dc7ff"
     },
     {
-      "name": "Upstream351_08006940",
+      "name": "SetBlendKeyframesLoop",
       "rom_offset": 26944,
       "original_bytes": 18,
       "sha256": "6057fc888b873c9d8468953cf44a984a0fbc8c8ee4acd84e5207fec0df0a5cb0"
     },
     {
-      "name": "Upstream351_08006954",
+      "name": "RestartBlendKeyframes",
       "rom_offset": 26964,
       "original_bytes": 28,
       "sha256": "f9e66c75b9596fdac8f9e83f5da6166f97555233ef298bce1c3c93b522d9722b"
     },
     {
-      "name": "UpstreamEntry_006970",
+      "name": "CreateBlendFadeTask",
       "rom_offset": 26992,
       "original_bytes": 64,
       "sha256": "4757a486ac2df50543c5f1a8b29988674feb3b9c30f0124d6439a0cc618036ae"
     },
     {
-      "name": "UpstreamEntry_0069B0",
+      "name": "CreateBlendFadeTaskFromCurrent",
       "rom_offset": 27056,
       "original_bytes": 68,
       "sha256": "7a23867cc9a12f6f318f282c82e24838df5bf48c1c6dc56f4df3d324a4bc4704"
     },
     {
-      "name": "RecoveredRunTaskGroup",
+      "name": "RunRoutines",
       "rom_offset": 27124,
       "original_bytes": 136,
       "sha256": "870059083b005c705d9ed3a284ac753f0cb32cb52f1110640bd37b4b31d8e726"
     },
     {
-      "name": "ConfigureTaskGroup",
+      "name": "InitializeRoutines",
       "rom_offset": 27260,
       "original_bytes": 60,
       "sha256": "877bd60e35bf7d06ab032e5c96a33ebdb416480ba6ede87050d91f229136bb03"
     },
     {
-      "name": "RecoveredSetCurrentTaskCallback",
+      "name": "ReplaceCurrentRoutine",
       "rom_offset": 27320,
       "original_bytes": 34,
       "sha256": "73baf49dd6426ff89f6aabf367486729b53d94cf1cb7624a4d732e24d9c6518b"
     },
     {
-      "name": "AttachTaskCallback",
+      "name": "SetRoutine",
       "rom_offset": 27356,
       "original_bytes": 28,
       "sha256": "adfcb3744861f340a5e92fd533d4d2906eae4c1878541e53f574283adcc0814e"
     },
     {
-      "name": "sub_08006AF8",
+      "name": "SetRoutineAtStep",
       "rom_offset": 27384,
       "original_bytes": 26,
       "sha256": "f6eadf47b02db91b84275720c4f86f3961e096385b432f4d5ba175d5136a87e7"
     },
     {
-      "name": "RecoveredAddTaskCallback",
+      "name": "AddRoutine",
       "rom_offset": 27412,
       "original_bytes": 70,
       "sha256": "b5ed88d2c395159c2d340b4929318e4e93c977497a849cc0f80eb0cbbe97ad83"
     },
     {
-      "name": "RecoveredResetTaskGroup",
+      "name": "DisposeRoutines",
       "rom_offset": 27484,
       "original_bytes": 48,
       "sha256": "a804d3fc158acf53b59d29bf9263fb2adc263756d79b5b27b4eb32292bcee55a"
     },
     {
-      "name": "RecoveredClearTaskCallback",
+      "name": "RemoveRoutine",
       "rom_offset": 27532,
       "original_bytes": 14,
       "sha256": "1e1303d92e8eef9f765c7662abb33c5d661f2cee725a3213e3b88557efe2256e"
     },
     {
-      "name": "sub_08006B9C",
+      "name": "RemoveCurrentRoutine",
       "rom_offset": 27548,
       "original_bytes": 24,
       "sha256": "2e0e72b3d1020ccfb6b2177c7d09331425c010fe5f463525b2c42671a3504623"
     },
     {
-      "name": "RecoveredClearTaskGroup",
+      "name": "RemoveAllRoutines",
       "rom_offset": 27572,
       "original_bytes": 42,
       "sha256": "301816c89f6af67b75db4f96176038f0e66bfb64aca255816d44ff4b7dcd6a74"
     },
     {
-      "name": "RecoveredSetTaskCallbackHighBit",
+      "name": "PauseRoutine",
       "rom_offset": 27616,
       "original_bytes": 34,
       "sha256": "8ce265776c86f852c9c0df2fbb146713728f1f7c9c7aa473d99d78719371bdcd"
     },
     {
-      "name": "RecoveredSetCurrentTaskCallbackHighBit",
+      "name": "PauseCurrentRoutine",
       "rom_offset": 27652,
       "original_bytes": 32,
       "sha256": "33999ca313023d26635d7fc11811a9bf18d31424f34747ce7a8cf60cad6b4172"
     },
     {
-      "name": "RecoveredClearTaskCallbackHighBit",
+      "name": "ResumeRoutine",
       "rom_offset": 27684,
       "original_bytes": 36,
       "sha256": "0ee2020254fe5dd2ef83ee2662dc7004ec6e5d7b7d9f3e3afd1f7a5c585827df"
     },
     {
-      "name": "RecoveredClearCurrentTaskCallbackHighBit",
+      "name": "ResumeCurrentRoutine",
       "rom_offset": 27720,
       "original_bytes": 36,
       "sha256": "5604c64f950b78e0867627481c8d58ff27d01cf5b135b753b888cfa93755b197"
     },
     {
-      "name": "RecoveredSetCurrentTaskSlotState",
+      "name": "SetCurrentRoutineStep",
       "rom_offset": 27756,
       "original_bytes": 26,
       "sha256": "89ff3b6866873f52d4ce92458c77c33a940e2b6b6601d4116098280b7935b172"
     },
     {
-      "name": "FindIndexedTreeNeighbors",
+      "name": "FindFreeBlockBySize",
       "rom_offset": 27784,
       "original_bytes": 174,
       "sha256": "7753b4551e4d959c458be6fb052231a28bdd00592aa2a47c75f066aeb2de5dd5"
     },
     {
-      "name": "ParityUpstream_08006D38",
+      "name": "FindMiddleFreeBlock",
       "rom_offset": 27960,
       "original_bytes": 102,
       "sha256": "ebb75817e6e49a104d4d7562559c89ddc557fad028fc27e7b58bb62aa017566b"
     },
     {
-      "name": "DetachFreePoolBlock_08006DA0",
+      "name": "UnlinkFreeBlock",
       "rom_offset": 28064,
       "original_bytes": 134,
       "sha256": "52ccddd712513cc0c943490a0be055ad763ddc048fcd42af45a2e191bbb86384"
     },
     {
-      "name": "InsertFreePoolBlock_08006E28",
+      "name": "LinkFreeBlock",
       "rom_offset": 28200,
       "original_bytes": 150,
       "sha256": "d7d37063b367add1fa0a31c1c1f7f89482d89a4168b56c001ac521d53dba530b"
     },
     {
-      "name": "AllocatePoolBlockWords_08006EC0",
+      "name": "AllocateBlock",
       "rom_offset": 28352,
       "original_bytes": 266,
       "sha256": "ce1efcfe278bbb02f1e96f0943f5be3fa8feef032f2bb456893e67bbd3b33b00"
     },
     {
-      "name": "CoalesceReleasedPoolBlock_08006FCC",
+      "name": "ReleaseBlock",
       "rom_offset": 28620,
       "original_bytes": 252,
       "sha256": "1c178b498423212776ef0bf27836958dee9899b97b44059e586aa70bbf414d26"
     },
     {
-      "name": "InitializePool_080070C8",
+      "name": "InitializeHeap",
       "rom_offset": 28872,
       "original_bytes": 112,
       "sha256": "35f111b2b660201921f661a3b04ffa329d46a3e76736e8d912a2203164b01d93"
     },
     {
-      "name": "Allocate_08007138",
+      "name": "AllocateMemory",
       "rom_offset": 28984,
       "original_bytes": 54,
       "sha256": "41bb84543d24c53f9292d190bc5e895370602a394d7b1db5169b21fcfa6f027f"
     },
     {
-      "name": "Free_08007170",
+      "name": "FreeMemory",
       "rom_offset": 29040,
       "original_bytes": 12,
       "sha256": "d4c4ef6651a1e11e3311b32b146dfc880c9fe0518ba2b55a0c274b892ef066a3"
     },
     {
-      "name": "GetPoolAllocationSize_0800717C",
+      "name": "GetAllocationSize",
       "rom_offset": 29052,
       "original_bytes": 16,
       "sha256": "c795a79cde8891c1fe3c3ac0d879b0299be7d8dfd073a393c17c8eac8bc7c3c3"
     },
     {
-      "name": "SceneActionDependency_0000718C",
+      "name": "DisposeHeap",
       "rom_offset": 29068,
       "original_bytes": 20,
       "sha256": "e2282056fb7629c1349bf86ea51de56439b4bd6d9deb682033476d4260d2683d"
@@ -1341,517 +1341,517 @@
       "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
     },
     {
-      "name": "FindIndexedArchiveRecord",
+      "name": "GetArchiveEntry",
       "rom_offset": 29096,
       "original_bytes": 60,
       "sha256": "e61c113e1ddd9be27536e3781a4b1eb87951872793b24a44fc5a70033c9a98fb"
     },
     {
-      "name": "GetIndexedArchiveEntryCount",
+      "name": "CountArchiveEntries",
       "rom_offset": 29156,
       "original_bytes": 4,
       "sha256": "be448c2838fb7e3f61ed8e19e2e0cc2ceaefbb8f17028d289719471cbb5233c3"
     },
     {
-      "name": "UpstreamEntry_0071E8",
+      "name": "SinDegrees",
       "rom_offset": 29160,
       "original_bytes": 76,
       "sha256": "b9755d10f269f53300df435c0746d0591bc410b0c7bcb335a7c16adccecf2bca"
     },
     {
-      "name": "func_08007234",
+      "name": "MultiplyHigh16",
       "rom_offset": 29236,
       "original_bytes": 14,
       "sha256": "b5e2ad1b420a16a62279f48101905122c94aa2cef38c6f5940d4502ffab3d5ee"
     },
     {
-      "name": "Upstream351_08007244",
+      "name": "DivideFixed16",
       "rom_offset": 29252,
       "original_bytes": 20,
       "sha256": "a08dd0b82dc050fe038c41551abf760e472b447e076f8966db0f6aa39d11bfab"
     },
     {
-      "name": "Upstream351_08007258",
+      "name": "ReciprocalFixed16",
       "rom_offset": 29272,
       "original_bytes": 24,
       "sha256": "8e7123aaa2259f88ecc28d8debaa35a2d3cc2cc5179690c327352294be73f744"
     },
     {
-      "name": "func_08007270",
+      "name": "SolveSpline",
       "rom_offset": 29296,
       "original_bytes": 556,
       "sha256": "5a076910631267a0107f308fef694ddd6ad9d264a497282e798290807c63914e"
     },
     {
-      "name": "func_0800749C",
+      "name": "EvaluateSpline",
       "rom_offset": 29852,
       "original_bytes": 304,
       "sha256": "d23412133d20980b21682f6d73d88b333980223be714dcc255755e3094191b89"
     },
     {
-      "name": "CoreFrontier_000075CC",
+      "name": "InitializeLine",
       "rom_offset": 30156,
       "original_bytes": 82,
       "sha256": "fabe74ee62782a4aa7c19892051162aa8cbddac5933389fe36101ee650f6ae80"
     },
     {
-      "name": "CoreFrontier_00007620",
+      "name": "InitializeLine16",
       "rom_offset": 30240,
       "original_bytes": 126,
       "sha256": "ad6e8bbf75a6d483335b1e7e917d199bebee0711402c1c4e10c69b4e8a61215b"
     },
     {
-      "name": "CoreDependency29_000076A0",
+      "name": "StepLine",
       "rom_offset": 30368,
       "original_bytes": 84,
       "sha256": "2d9d439311772de3361680e4b4b19685e89ef56f32e9772d01334dcb9f942383"
     },
     {
-      "name": "CoreDependency29_000076F4",
+      "name": "StepLine16",
       "rom_offset": 30452,
       "original_bytes": 136,
       "sha256": "f5d817eb9cbea96e6fda920f2a22ff2d20c6fc5857f9883f704f37481a5ec676"
     },
     {
-      "name": "func_0800777C",
+      "name": "AdvanceLine",
       "rom_offset": 30588,
       "original_bytes": 104,
       "sha256": "f3b37b864e9bbf91bfa3ececc2d181acf4c821c633afc7580b1f768d1cf5b6be"
     },
     {
-      "name": "func_080077E4",
+      "name": "AdvanceLine16",
       "rom_offset": 30692,
       "original_bytes": 154,
       "sha256": "7f0b20c90802b372949aef71b7b532d82c70fd3ba26d95523181c3d2500dd68b"
     },
     {
-      "name": "sub_08007880",
+      "name": "IsLineDone",
       "rom_offset": 30848,
       "original_bytes": 18,
       "sha256": "6910f725526c99f9f6057873874f34209091f84111ff9ac11530fe7c7e2387c9"
     },
     {
-      "name": "sub_08007894",
+      "name": "IsLineDone16",
       "rom_offset": 30868,
       "original_bytes": 20,
       "sha256": "9195828928e6510162be3c6ac5f0e90734ae6d02707088eb445ec13bfef5f426"
     },
     {
-      "name": "ParityUpstream_080078A8",
+      "name": "ListLinePoints",
       "rom_offset": 30888,
       "original_bytes": 420,
       "sha256": "55835a86406e179d761181659ae19138965a4eb7f352745d05b3bf8d74e4a137"
     },
     {
-      "name": "CoreFrontier_00007A4C",
+      "name": "Sin",
       "rom_offset": 31308,
       "original_bytes": 20,
       "sha256": "a3061421a198238073e66a8241975b55ea2ebc4c83d64c14437abc16d96d79c4"
     },
     {
-      "name": "CoreFrontier_00007A60",
+      "name": "Cos",
       "rom_offset": 31328,
       "original_bytes": 20,
       "sha256": "b5bb895bca98839354ac2ac9c3f9ccc0b82fb32d94047523d081ea694d3b1c6b"
     },
     {
-      "name": "Upstream351_08007A74",
+      "name": "CosDegrees",
       "rom_offset": 31348,
       "original_bytes": 24,
       "sha256": "2e02e6b793eee84ae7157c5a4f0b02138ade01b8e5ab8411d3edfc1408825fee"
     },
     {
-      "name": "UpstreamEntry_007A8C",
+      "name": "TanDegrees",
       "rom_offset": 31372,
       "original_bytes": 54,
       "sha256": "a31bd351a3dac4c8b343fb8323bfb2484a6fc507f735e9ede3347b908008575e"
     },
     {
-      "name": "ParityUpstream_08007AC4",
+      "name": "GetLineRemaining",
       "rom_offset": 31428,
       "original_bytes": 4,
       "sha256": "9f475318def928ce0a04ec0355c1cc1fcd3eb9988096b7ce5252c129d1fd1ec8"
     },
     {
-      "name": "ParityUpstream_08007AC8",
+      "name": "GetLineRemaining16",
       "rom_offset": 31432,
       "original_bytes": 6,
       "sha256": "8e3abe86eb5961527409f5e0f73a568c00f3161d1e3ebaf4412fe9e7982f4cd6"
     },
     {
-      "name": "CoreFrontier_00007AD0",
+      "name": "StepHoming",
       "rom_offset": 31440,
       "original_bytes": 160,
       "sha256": "95f477d485e0c14e133a9a121d308cbb8fe6359cf6ef8b6dccb80ef9f047870a"
     },
     {
-      "name": "CoreContinuation_00007B70",
+      "name": "StartPathSmoothing",
       "rom_offset": 31600,
       "original_bytes": 274,
       "sha256": "5b97dde70c1101e45e745dcd78827d7ab981b2f401aae54e6e9fc4f65e4c1bdf"
     },
     {
-      "name": "CoreStateDirect_00007C84",
+      "name": "StepPathSmoothing",
       "rom_offset": 31876,
       "original_bytes": 790,
       "sha256": "14268a064aa1f5f462c753c7c61471aa47daa011d15c9c1dec9fbc3167739256"
     },
     {
-      "name": "ParityUpstream_08007F9C",
+      "name": "BuildFixedSpline",
       "rom_offset": 32668,
       "original_bytes": 848,
       "sha256": "5420efe130f4c359f16c4d1dc13cd4f1de3002069b1f57f8f2fb2313b9ed85aa"
     },
     {
-      "name": "Upstream351_080082EC",
+      "name": "StartFixedSplineSampling",
       "rom_offset": 33516,
       "original_bytes": 106,
       "sha256": "156815ce4bb16acab2a0ade1dab51deee88519f76bdc5aa709adfe04879e42f7"
     },
     {
-      "name": "UpstreamEntry_008358",
+      "name": "StepFixedSplineSampling",
       "rom_offset": 33624,
       "original_bytes": 296,
       "sha256": "6bec81d78eec02bbb30186e31ed52154d4ef54730011744bdf2ef761f239fd09"
     },
     {
-      "name": "CoreContinuation_00008480",
+      "name": "SolveFixedSpline",
       "rom_offset": 33920,
       "original_bytes": 590,
       "sha256": "fcce05c7af3445b6cbeabf467dbb617f220c7a10133645f58abed096a62b724e"
     },
     {
-      "name": "CoreContinuation_000086D0",
+      "name": "EvaluateFixedSpline",
       "rom_offset": 34512,
       "original_bytes": 328,
       "sha256": "934f8fb11562dfab77b1e78b8d92b218257ecf727bb246a82af276474ee2092a"
     },
     {
-      "name": "CoreFrontier_00008818",
+      "name": "StartOptions",
       "rom_offset": 34840,
       "original_bytes": 104,
       "sha256": "6e9f5f03c12c617e5d80f643f8d96cc8b8a47337e8bc4cd949dacb597e95571a"
     },
     {
-      "name": "CoreFrontier_00008880",
+      "name": "UpdateOptions",
       "rom_offset": 34944,
       "original_bytes": 88,
       "sha256": "d49ad2e4a0be7e09a2ce215424f7069c461108f97a345646c4737b6e8052d4d3"
     },
     {
-      "name": "CoreFrontier_000088D8",
+      "name": "LoadOptionValues",
       "rom_offset": 35032,
       "original_bytes": 96,
       "sha256": "76b972312e971596c8477862ba6e87ea5e32462767af6f6c3224f126a03463fb"
     },
     {
-      "name": "CoreFrontier_00008938",
+      "name": "CloseOptions",
       "rom_offset": 35128,
       "original_bytes": 28,
       "sha256": "81f5a2395d9d01e79f84fab2d64e36e6bf53018789ece48bf1ab7c41911fa736"
     },
     {
-      "name": "CoreFrontier_00008954",
+      "name": "UpdateOptionsMenu",
       "rom_offset": 35156,
       "original_bytes": 1018,
       "sha256": "6a7163dfd150e8a3fb1feb24d5352047ca4dd77bdaa870264193921be5ffdfa6"
     },
     {
-      "name": "CoreFrontier_00008D50",
+      "name": "OpenOptionsWindow",
       "rom_offset": 36176,
       "original_bytes": 172,
       "sha256": "2706eb110de8e96c549cbb116d8015c8c8b834dcb76996cebeb9f88dcb93454a"
     },
     {
-      "name": "func_08008DFC",
+      "name": "StepOptionsWindowOpening",
       "rom_offset": 36348,
       "original_bytes": 124,
       "sha256": "6fcf1f29d0174931918c3a8a2d7a8ca3d50a6e1efafb433142387da6748e3371"
     },
     {
-      "name": "Buffer55_00008E78",
+      "name": "StepOptionsWindowClosing",
       "rom_offset": 36472,
       "original_bytes": 28,
       "sha256": "7507d0d0a8b4d02f310a4b99472bd2a8cb5fbb0f970a54a3e913b1484b9a6e1f"
     },
     {
-      "name": "CoreFrontier_00008E94",
+      "name": "DrawOptionsMenu",
       "rom_offset": 36500,
       "original_bytes": 256,
       "sha256": "82f7bc8e7e8c65153fbad75d3edd37f7273837b9867f1bc3cffe930149be5f28"
     },
     {
-      "name": "CoreFrontier_00008F94",
+      "name": "DrawOptionRow",
       "rom_offset": 36756,
       "original_bytes": 156,
       "sha256": "df5378ff4e62c240b08261ad55bc34b6edecddf4340ca6e531e7a5d5175ec0dc"
     },
     {
-      "name": "CoreFrontier_00009030",
+      "name": "DrawOptionValue",
       "rom_offset": 36912,
       "original_bytes": 272,
       "sha256": "52fe5e61ac7bd2bf41a11a1e5fcf6e0e8fba01084cfd622fdd45ae4c71f16899"
     },
     {
-      "name": "CoreFrontier_00009140",
+      "name": "HandleOptionsKeys",
       "rom_offset": 37184,
       "original_bytes": 316,
       "sha256": "c8495ae33bc775df99e279ee380bae35561276a81a416c4fa729825c691e86e4"
     },
     {
-      "name": "CoreFrontier_0000927C",
+      "name": "MoveOptionsCursor",
       "rom_offset": 37500,
       "original_bytes": 278,
       "sha256": "e77cb4e2e1b2a768b74abc6659527d14f2da4b7a2e7460827967007dc155643e"
     },
     {
-      "name": "CoreFrontier_00009394",
+      "name": "ScrollOptions",
       "rom_offset": 37780,
       "original_bytes": 126,
       "sha256": "dd05564191773d4c70294fe1beb7d2676a068c8673e1b49188c055418ab82b7c"
     },
     {
-      "name": "CoreFrontier_00009414",
+      "name": "DrawOptionHelp",
       "rom_offset": 37908,
       "original_bytes": 168,
       "sha256": "94efaee8572a876488f163fde8743b28f88e3aa3210cb6f6b42dde0537acec65"
     },
     {
-      "name": "CoreFrontier_000094BC",
+      "name": "GetOrChangeOption",
       "rom_offset": 38076,
       "original_bytes": 500,
       "sha256": "09172e5e5c7be4834e9268c23e8771138be76a325e565fd48a4345abb45c42cf"
     },
     {
-      "name": "CoreFrontier_000096B0",
+      "name": "AreBytesDifferent",
       "rom_offset": 38576,
       "original_bytes": 46,
       "sha256": "784322c7e94d191f368a15a34b4e6f5ffe964b81f9aa7bfaab432e2acdb7abab"
     },
     {
-      "name": "IsolatedCore57_000096E0",
+      "name": "ShowOptionsQuestionWindow",
       "rom_offset": 38624,
       "original_bytes": 72,
       "sha256": "d14229832fd38956937f43ff0af0381455e7bbf15aab6395d6f8c4739e5eaead"
     },
     {
-      "name": "IsolatedCore57_00009728",
+      "name": "HideOptionsQuestionWindow",
       "rom_offset": 38696,
       "original_bytes": 52,
       "sha256": "3fe67716dd601cc5ae7591cdc162c723620ac024e6243995d05093a72605a0b8"
     },
     {
-      "name": "CoreFrontier_0000975C",
+      "name": "StartOptionsOnMenuLayers",
       "rom_offset": 38748,
       "original_bytes": 32,
       "sha256": "c2d83f30833f4ce8d82fd9528c20bfd19527dd321d626b0f4e0bb1821b2ee5f9"
     },
     {
-      "name": "OriginalGameplayInitialization_0000977C",
+      "name": "InitializeGame",
       "rom_offset": 38780,
       "original_bytes": 268,
       "sha256": "44bf25879e0e8b0f6ec13a0fbcf6b17362995c521d01f8c61a97b0d50514f0bc"
     },
     {
-      "name": "func_08009888",
+      "name": "ResetPlayTime",
       "rom_offset": 39048,
       "original_bytes": 60,
       "sha256": "95513bedaf3eb0ddcd76820cdd1c985ac48038e109172aa94e5eb9d6eaca4ce2"
     },
     {
-      "name": "IsolatedCore57_000098C4",
+      "name": "UpdateVBlankJobs",
       "rom_offset": 39108,
       "original_bytes": 48,
       "sha256": "32e9973b756175fbdc22d024499e8898891d3f8eea63b80f33b855e81909db80"
     },
     {
-      "name": "CoreFrontier_000098F4",
+      "name": "StartVBlankJob",
       "rom_offset": 39156,
       "original_bytes": 44,
       "sha256": "4e34740247679c9b4155bc20fc3617459318249d8a4cbe735e80c2b52725de57"
     },
     {
-      "name": "CoreFrontier_00009920",
+      "name": "SetCursorSpeed",
       "rom_offset": 39200,
       "original_bytes": 68,
       "sha256": "ca579f16dff10a91b28d5ac4e7c42a06ddaed7d48ab0702f9005da0624d1471c"
     },
     {
-      "name": "Remaining38_00009964",
+      "name": "StartVBlankJobs",
       "rom_offset": 39268,
       "original_bytes": 44,
       "sha256": "8210762f921abf4124c2568d81934f1ef2c4d16ca3805e132a07a817df74121c"
     },
     {
-      "name": "Remaining38_00009990",
+      "name": "StopVBlankJobs",
       "rom_offset": 39312,
       "original_bytes": 20,
       "sha256": "fa09c05003ae38343fdd712773ff0eacf479ba1b7fefce405f01bb69506de9db"
     },
     {
-      "name": "sub_080099A4",
+      "name": "IsVBlankJobDone",
       "rom_offset": 39332,
       "original_bytes": 32,
       "sha256": "33319daaae89f4756a3d93c753df636ae48c132cddf487efe59fdca3e317dc5b"
     },
     {
-      "name": "OriginalSceneDefaults_000099C4",
+      "name": "SetDefaultNames",
       "rom_offset": 39364,
       "original_bytes": 80,
       "sha256": "100eb70ca5a02e529c149b5080cbe2727dfb025a1ca9322ce801e3d1e667fec3"
     },
     {
-      "name": "SceneActionDependency_00009A14",
+      "name": "GetStorySceneInfo",
       "rom_offset": 39444,
       "original_bytes": 16,
       "sha256": "2a771e44553d183a4f3bf961309d9363e724943b0ab617e1fa3f2b8a7c05ecc7"
     },
     {
-      "name": "Remaining38_00009A24",
+      "name": "GetStoryTextBank",
       "rom_offset": 39460,
       "original_bytes": 108,
       "sha256": "51c15c8554122b08df7097d5a76139c7993b3dbea7fe292e9ca76ab6803c061d"
     },
     {
-      "name": "Remaining38_00009A90",
+      "name": "GetStoryTextNumber",
       "rom_offset": 39568,
       "original_bytes": 108,
       "sha256": "71eba587ffa7e94e2f88c4db43216deac8011d49ec79d21cd361a02d30593b3d"
     },
     {
-      "name": "func_08009AFC",
+      "name": "QueueStoryScene",
       "rom_offset": 39676,
       "original_bytes": 262,
       "sha256": "005dbe6a3b7b6a06c5e772f613f1a741b448c35683cc9f9d219efa7a9ecf173f"
     },
     {
-      "name": "CoreFrontier_00009C04",
+      "name": "SetCurrentMission",
       "rom_offset": 39940,
       "original_bytes": 20,
       "sha256": "73ecf7868c33e5355b3cc88e580760c4843822e1fca044ad81aceeff1b4c99ed"
     },
     {
-      "name": "SceneRegisteredRoot_00009C18",
+      "name": "StartSceneOfMission",
       "rom_offset": 39960,
       "original_bytes": 124,
       "sha256": "d4e2022451f5b14fd007420cf34d58850a408c18ff37aa9aa30f3ca4b5dc3e24"
     },
     {
-      "name": "CoreFrontier_00009C94",
+      "name": "CheckLeaderKnockedOut",
       "rom_offset": 40084,
       "original_bytes": 76,
       "sha256": "8c29c4e9f6dcc3f20fc5d0445d83e57a4b217e7701f2a1ae12397a894d960ea3"
     },
     {
-      "name": "CoreFrontier_00009CE0",
+      "name": "CheckMainCharacters",
       "rom_offset": 40160,
       "original_bytes": 240,
       "sha256": "b681b71a9be13ebda14b73da4913e5b7146dc8199568a8d00f08f083cf8031a5"
     },
     {
-      "name": "CoreFrontier_00009DD0",
+      "name": "CheckSpecialGameOver",
       "rom_offset": 40400,
       "original_bytes": 204,
       "sha256": "17dec186143230fffd29aaa7d9b7cdad096af746201c392cf9458c1f715b74cb"
     },
     {
-      "name": "CoreFrontier_00009E9C",
+      "name": "ResolveBattleResult",
       "rom_offset": 40604,
       "original_bytes": 286,
       "sha256": "f3c502dcc924cd219ffaf747fef0df7dbf15cfac902c8339f40505b127cca316"
     },
     {
-      "name": "GetContentFlag21F",
+      "name": "IsStorySceneRunning_Maybe",
       "rom_offset": 40892,
       "original_bytes": 20,
       "sha256": "cd425991a850aebb2a8936e094440e5ffde3b04f1d36d65b1016c5405c14a5a1"
     },
     {
-      "name": "CopySaveHalfword2194To2192AndSetFlag21F",
+      "name": "StartQueuedStoryScene",
       "rom_offset": 40912,
       "original_bytes": 40,
       "sha256": "065c6bf162da87830a96e06a0f323f5c19ad9487574b90dac6ce025b5a70695a"
     },
     {
-      "name": "Registered39_00009FF8",
+      "name": "EndStoryScene_Maybe",
       "rom_offset": 40952,
       "original_bytes": 32,
       "sha256": "6c7d5e9b14d29dd837c9229a71c97bb21f0b0a70df8bee46c46ac2d09bb0087a"
     },
     {
-      "name": "ReadCurrentContentIndex",
+      "name": "GetCurrentMission",
       "rom_offset": 40984,
       "original_bytes": 12,
       "sha256": "f86750e7716be290dacf23dfb292784243003709380c2b8d5d09031c553b27d6"
     },
     {
-      "name": "ReadContentIndexOrFallback",
+      "name": "GetCurrentMissionOrVariant",
       "rom_offset": 40996,
       "original_bytes": 28,
       "sha256": "8ea37cc91e4be6ea64df2b1ef6b414d0d150e70afe38725c2abf01a6212960dd"
     },
     {
-      "name": "CoreDependency29_0000A040",
+      "name": "StartSceneOfMissionInRegion_Maybe",
       "rom_offset": 41024,
       "original_bytes": 44,
       "sha256": "7e93dc01b6e8d7f2d3641576fdca83f92a0a718bafe4e9f8f6137eb7dfa8bcd0"
     },
     {
-      "name": "CoreFrontier_0000A06C",
+      "name": "RunBattleEvents",
       "rom_offset": 41068,
       "original_bytes": 72,
       "sha256": "8bffd854f68587c7092de54ac86dc018ef9053cf271dccf1d163a0b983e40857"
     },
     {
-      "name": "CoreFrontier_0000A0B4",
+      "name": "BeginBattleEvents",
       "rom_offset": 41140,
       "original_bytes": 2,
       "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
     },
     {
-      "name": "CoreFrontier_0000A0B8",
+      "name": "RunBattleEventScript",
       "rom_offset": 41144,
       "original_bytes": 84,
       "sha256": "bbdb53ca74c6a7ab5763941bcc6258365c6a39ce07bdc7d0e2028d2b58825948"
     },
     {
-      "name": "CoreFrontier_0000A10C",
+      "name": "StartBattleEventScript",
       "rom_offset": 41228,
       "original_bytes": 72,
       "sha256": "3f825d66666240dd79019672b3ce72d7c20ca97f8da9898f8a5b008e450d9289"
     },
     {
-      "name": "CoreFrontier_0000A154",
+      "name": "RunBattleEventCommands",
       "rom_offset": 41300,
       "original_bytes": 84,
       "sha256": "de7ef581374fcae826b006104c6b280dbbfd0896625b354e22ccee475f3e8041"
     },
     {
-      "name": "func_0800A1A8",
+      "name": "BattleEventEnd",
       "rom_offset": 41384,
       "original_bytes": 2,
       "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
     },
     {
-      "name": "IsolatedCore57_0000A1AC",
+      "name": "BattleEventJump",
       "rom_offset": 41388,
       "original_bytes": 16,
       "sha256": "969e34cad98345e358154d98d4847aa9510a429b1d259273b8d4a3cea7a14a77"
     },
     {
-      "name": "IsolatedCore57_0000A1BC",
+      "name": "BattleEventSetFlag",
       "rom_offset": 41404,
       "original_bytes": 20,
       "sha256": "111d963912332301c1c30fdba1381b2658d9a894bfaaa9f5853b835f5e37db30"
     },
     {
-      "name": "OriginalOpcode309_0000A1D0",
+      "name": "BattleEventSetValue",
       "rom_offset": 41424,
       "original_bytes": 20,
       "sha256": "7a3a9569e5e41c626b3acbec3a346fcaaec8b6f60b3df5eef0b31be059f54920"
     },
     {
-      "name": "IsolatedCore57_0000A1E4",
+      "name": "BattleEventJumpIfFlag",
       "rom_offset": 41444,
       "original_bytes": 44,
       "sha256": "205c44985e1faead4f97bc8ab02d6fc5b1642dee9ed26dd7a48691b4771696d2"
@@ -31401,331 +31401,331 @@
       "sha256": "5701cbef1d6c4e849af1d8fd49ad6001b6040d8a001edc4d514b4039c54b75d0"
     },
     {
-      "name": "Registered39_00136028",
+      "name": "StepTitleAnimation",
       "rom_offset": 1269800,
       "original_bytes": 92,
       "sha256": "7c85d2b1d3ccb0660010a45cff7f1d600012dd246d782633e8b0f2ce700fbd65"
     },
     {
-      "name": "Registered39_00136084",
+      "name": "UpdateTitleScreen",
       "rom_offset": 1269892,
       "original_bytes": 1204,
       "sha256": "95cfdb7450b411f05e5814bb7bdf1768a90c187f886e5daffc410579fc470ce1"
     },
     {
-      "name": "func_08136538",
+      "name": "UpdateTitleLetters",
       "rom_offset": 1271096,
       "original_bytes": 816,
       "sha256": "61536bdb3952fef837182c5fa68d8d94c0d4b61f2b38fdf2a21b7102cc9e091a"
     },
     {
-      "name": "Registered39_00136868",
+      "name": "StepTitleLetter",
       "rom_offset": 1271912,
       "original_bytes": 220,
       "sha256": "1a69fcff7b2c05e4970293437221ce09007d3eb10f55ef7661efd7adf4ec1653"
     },
     {
-      "name": "Registered39_00136944",
+      "name": "DrawTitleLetter",
       "rom_offset": 1272132,
       "original_bytes": 108,
       "sha256": "92311cada05d03e6eb1ec04128a48d2b6bf8efc653bd731ea9e679c0f895b139"
     },
     {
-      "name": "Registered39_001369B0",
+      "name": "InterpolateTitle",
       "rom_offset": 1272240,
       "original_bytes": 60,
       "sha256": "103ef25ea2de0dc4315d85606344722f48e2272894cd06b1caa597a12a6bed3a"
     },
     {
-      "name": "Registered39_001369EC",
+      "name": "SlowTitleFade",
       "rom_offset": 1272300,
       "original_bytes": 34,
       "sha256": "99549fe3cbeab04bfe3576f8199f76f9e7741e3bf85ddaea7ee2bcaaecb4cd05"
     },
     {
-      "name": "Registered39_00136A10",
+      "name": "UpdateTitleMenu",
       "rom_offset": 1272336,
       "original_bytes": 988,
       "sha256": "87a70ea2ff9b20120fcb4d56480d9df2f362bd0760dc15c17d4a708fc6c261c1"
     },
     {
-      "name": "Registered39_00136DEC",
+      "name": "UpdatePushStart",
       "rom_offset": 1273324,
       "original_bytes": 596,
       "sha256": "dbe60292434b259fabbe9131766bbcdd8a1375001aa0487a72ec96fbaa4247f9"
     },
     {
-      "name": "Registered39_00137040",
+      "name": "StepTitleMenuOpening",
       "rom_offset": 1273920,
       "original_bytes": 338,
       "sha256": "06b494d16ef35738febc3dd31b1a477beda896964a8ea83683683cec006f87e6"
     },
     {
-      "name": "Registered39_00137194",
+      "name": "InterpolateSine",
       "rom_offset": 1274260,
       "original_bytes": 72,
       "sha256": "581a58ddef7d83b201844830443f5893007519a4740d0c573b7c948a6de71ac4"
     },
     {
-      "name": "func_081371DC",
+      "name": "UpdateTitleFlyers",
       "rom_offset": 1274332,
       "original_bytes": 766,
       "sha256": "706ac10a9f007c7a461e4008134de949c9646e19ed6680350009f604e8edee06"
     },
     {
-      "name": "Registered39_001374DC",
+      "name": "StepTitleFlyer",
       "rom_offset": 1275100,
       "original_bytes": 664,
       "sha256": "40a4c281caa1432fa69db330d2d1215dfad9f46291033aaf68eeaab06c02ad69"
     },
     {
-      "name": "func_08137774",
+      "name": "ResetFlyerColors",
       "rom_offset": 1275764,
       "original_bytes": 8,
       "sha256": "a1ae2d79b6f5a452166c625810f1e341deb2c75f45e01a57bf145eaf473c9639"
     },
     {
-      "name": "func_0813777C",
+      "name": "StartFlyerColors",
       "rom_offset": 1275772,
       "original_bytes": 224,
       "sha256": "c7d87b109ae8f7923a729f783fe6513d3f761a6459ed7ccadab0ae30bff89713"
     },
     {
-      "name": "Registered39_0013785C",
+      "name": "StepFlyerColors",
       "rom_offset": 1275996,
       "original_bytes": 144,
       "sha256": "9aeade1515e8043c070a1306d3b217f297b4e48f1a68b7965fe44c00e79c08a8"
     },
     {
-      "name": "func_081378EC",
+      "name": "StopFlyerColors",
       "rom_offset": 1276140,
       "original_bytes": 30,
       "sha256": "f5101eb066d05bea325c3e40658a6fc61ab1173acd6d5e8ecf5215aa273a529e"
     },
     {
-      "name": "Registered39_0013790C",
+      "name": "RestartFlyerColors",
       "rom_offset": 1276172,
       "original_bytes": 188,
       "sha256": "bc4fb13cf8d243ccbec444081bd20194e1a1f3f40b8c792acb3aa58a125a719b"
     },
     {
-      "name": "Registered39_001379C8",
+      "name": "StopAllFlyerColors",
       "rom_offset": 1276360,
       "original_bytes": 38,
       "sha256": "41c43e1ab3a1ba93e786e4022abb016fff48e4c9cc8751b08d6fcb85be624071"
     },
     {
-      "name": "Registered39_001379F0",
+      "name": "BlendTitle",
       "rom_offset": 1276400,
       "original_bytes": 140,
       "sha256": "18dc62416494803f23cb4d314443970912726a69c1452d95e7330a6aa814275b"
     },
     {
-      "name": "func_08137A7C",
+      "name": "SetTitleRandomSeed",
       "rom_offset": 1276540,
       "original_bytes": 4,
       "sha256": "2dfc0b1aa366cb21c91a53e3e7c6250cbe05f92e0e0c93af813fe14fcaa80522"
     },
     {
-      "name": "Registered39_00137A80",
+      "name": "NextTitleRandom",
       "rom_offset": 1276544,
       "original_bytes": 28,
       "sha256": "3367fc67a665b8823d6c12c44b1b0d8d866b535dfe9d48768824b72678a1cde9"
     },
     {
-      "name": "func_08137A9C",
+      "name": "InitializeTitleHeap",
       "rom_offset": 1276572,
       "original_bytes": 52,
       "sha256": "b1e422973164bc165e1e414bb16282362acde30a453c78bb04a4c7eabbedcb82"
     },
     {
-      "name": "func_08137AD0",
+      "name": "DisposeTitleHeap",
       "rom_offset": 1276624,
       "original_bytes": 28,
       "sha256": "bb3799d2cc6d3038ad6244dcc7d5ef20d9bcc6f4b29d7a9feed276523b12332b"
     },
     {
-      "name": "CoreGlobal36_00137AEC",
+      "name": "AllocateTitleMemory",
       "rom_offset": 1276652,
       "original_bytes": 20,
       "sha256": "22913a95a16c77a558f54ea237f38ac119867f4f5286d6f39de8a2270d4c8e72"
     },
     {
-      "name": "CoreGlobal36_00137B00",
+      "name": "FreeTitleMemory",
       "rom_offset": 1276672,
       "original_bytes": 20,
       "sha256": "163d04257aa2d6bb9e905312e688f4d783dfff6f68cd28a4e752324f80c029ef"
     },
     {
-      "name": "Registered39_00137B14",
+      "name": "GetLoadScreenOrigin",
       "rom_offset": 1276692,
       "original_bytes": 12,
       "sha256": "9726bc4c78b64e0df53025985b1d194f3fb48cae08502aff9fb3f96a08431b8b"
     },
     {
-      "name": "CoreGlobal36_00137B20",
+      "name": "SetSaveScreenWork",
       "rom_offset": 1276704,
       "original_bytes": 48,
       "sha256": "b432d103aa09f8c22f43d89be85dba40ec6294905ba6f5945e807f07b115ecb9"
     },
     {
-      "name": "Remaining38_00137B50",
+      "name": "InitializeSaveScreenWindows",
       "rom_offset": 1276752,
       "original_bytes": 248,
       "sha256": "767f1010c5ad6c0147c41ba235efc0e48788d09be4d80441bd364062765023a5"
     },
     {
-      "name": "func_08137C48",
+      "name": "CloseSaveScreen",
       "rom_offset": 1277000,
       "original_bytes": 4,
       "sha256": "a7ddd513d149ea16fdd4db3f82267f83087aeaddd06b5dde5468adb704205fc4"
     },
     {
-      "name": "Remaining38_00137C4C",
+      "name": "LoadSaveScreenPalette",
       "rom_offset": 1277004,
       "original_bytes": 120,
       "sha256": "7e70f84c3b5c165d0ea49b814674cde6d570ff60594a6f9078d30f4985a3e6a3"
     },
     {
-      "name": "Remaining38_00137CC4",
+      "name": "InitializeSaveScreenDisplay",
       "rom_offset": 1277124,
       "original_bytes": 512,
       "sha256": "84fe7512ff4cf7e79397e10fdc3a0b37badb49cfe7ea60937951a7fac9065aca"
     },
     {
-      "name": "Remaining38_00137EC4",
+      "name": "LoadSaveScreenGraphics",
       "rom_offset": 1277636,
       "original_bytes": 336,
       "sha256": "342716fa2cec1e0e2a87d042aed25434c39eb381e756e911eb12a4ebb07e07bf"
     },
     {
-      "name": "func_08138014",
+      "name": "FillSaveScreenPattern",
       "rom_offset": 1277972,
       "original_bytes": 146,
       "sha256": "898ed9c42c37510e52dc2a10c7059c4f744ab471cc19c8eb428ccb5007391280"
     },
     {
-      "name": "Remaining38_001380A8",
+      "name": "DrawSaveScreenBackground",
       "rom_offset": 1278120,
       "original_bytes": 16,
       "sha256": "b2cbff92fd6e0976b469eb2b4cf64d70a48e78e892c22ce6cfce3c0436f8b12e"
     },
     {
-      "name": "Remaining38_001380B8",
+      "name": "DrawLoadScreenMenu",
       "rom_offset": 1278136,
       "original_bytes": 460,
       "sha256": "fc080954abd1806b90af4e9c1fa2d608141beac98e6d344701d5a9a67d23755a"
     },
     {
-      "name": "Remaining38_00138284",
+      "name": "DrawSaveScreenMessageWindow",
       "rom_offset": 1278596,
       "original_bytes": 208,
       "sha256": "bb007d6ada635e94b25d3dbb8796f4ed2c4d485baa9c49b695857f558f57b76d"
     },
     {
-      "name": "Remaining38_00138354",
+      "name": "DrawSaveScreenMessage",
       "rom_offset": 1278804,
       "original_bytes": 72,
       "sha256": "dff396ee5bc95ba1eff82bee6f27500607e463aa15e712edb1339f086a6067dc"
     },
     {
-      "name": "Remaining38_0013839C",
+      "name": "FadeSaveScreen",
       "rom_offset": 1278876,
       "original_bytes": 276,
       "sha256": "20fe364d9d8cc18054d7f984daca9084472f79dd5881cc0fa7fb331f64f0362c"
     },
     {
-      "name": "Remaining38_001384B0",
+      "name": "DrawFirstSaveWindow",
       "rom_offset": 1279152,
       "original_bytes": 284,
       "sha256": "5bf5009c13c60539626715dcfd53465de62faa4bd2dab7f846ef3e8cea5819b0"
     },
     {
-      "name": "Remaining38_001385CC",
+      "name": "PlaceSaveWindowTexts",
       "rom_offset": 1279436,
       "original_bytes": 238,
       "sha256": "505d915bc3bae9a29df492ba7f042d1df94c1a3002e27e2db8b8264b044a4f8a"
     },
     {
-      "name": "Remaining38_001386BC",
+      "name": "DrawSaveInfo",
       "rom_offset": 1279676,
       "original_bytes": 896,
       "sha256": "71c79a4cc4fa8ce0ba38979d525942d9339b7c9fe76bdae84da233d51a75eca7"
     },
     {
-      "name": "Remaining38_00138A3C",
+      "name": "DrawSecondSaveWindow",
       "rom_offset": 1280572,
       "original_bytes": 272,
       "sha256": "aac3ff54c3875a062bb1ddcb66f327f7642af00e5179bb905e52f92bb2aa930e"
     },
     {
-      "name": "Remaining38_00138B4C",
+      "name": "DrawSuspendSaveWindow",
       "rom_offset": 1280844,
       "original_bytes": 532,
       "sha256": "9cd23f15abcb3fbfbfad9778c548f6e2e1c7f551e19595561ed0881ec64516fe"
     },
     {
-      "name": "func_08138D60",
+      "name": "FindReadableSaves",
       "rom_offset": 1281376,
       "original_bytes": 68,
       "sha256": "1e1783b564d82005913c4d792a1ab3f0e4aa83c050f14e51bf81335b1c67bf1e"
     },
     {
-      "name": "Remaining38_00138DA4",
+      "name": "HighlightSave",
       "rom_offset": 1281444,
       "original_bytes": 220,
       "sha256": "652a976ac8a0bae963d71bc8d4b30e65edadc8b980573ee40575169b6016ee9f"
     },
     {
-      "name": "Remaining38_00138E80",
+      "name": "HighlightLoadRow",
       "rom_offset": 1281664,
       "original_bytes": 124,
       "sha256": "01f07ea8d8670b326ba8944cff9d1ae810c75109170e26326cc83f1d30b24b9d"
     },
     {
-      "name": "CoreGlobal36_00138EFC",
+      "name": "UpdateSaveScreen",
       "rom_offset": 1281788,
       "original_bytes": 3444,
       "sha256": "207cdb9874b17cb2c8315d219a994d537401b752ef0bbb5fd3a77a46e70abce5"
     },
     {
-      "name": "CoreGlobal36_00139C70",
+      "name": "UpdateLoadScreen",
       "rom_offset": 1285232,
       "original_bytes": 4480,
       "sha256": "15e51213635b34ea0841f8b59c193b20c1c78ac84e6bc88411da2cae0dd8800e"
     },
     {
-      "name": "CoreFrontier_0013ADF0",
+      "name": "UpdateCrc32",
       "rom_offset": 1289712,
       "original_bytes": 64,
       "sha256": "e065d02a59eaa041777df097a3551a7afe61352029377480041ce032008cda80"
     },
     {
-      "name": "CoreFrontier_0013AE30",
+      "name": "FindSaves",
       "rom_offset": 1289776,
       "original_bytes": 360,
       "sha256": "3adfe552b6feb4db54301f1df72a189220e360f05db84fa3710b17af6df2e7ea"
     },
     {
-      "name": "CoreFrontier_0013AF98",
+      "name": "ListSectorsForSave",
       "rom_offset": 1290136,
       "original_bytes": 200,
       "sha256": "25a31e9abe9701c6d7645933b1480b605d2c17b56a0c96f489a51b52cc50b2e0"
     },
     {
-      "name": "CoreDependency29_0013B060",
+      "name": "ListSectorsOfSave",
       "rom_offset": 1290336,
       "original_bytes": 72,
       "sha256": "41926b00cd7c55d8161478f076b15f9274cbc91d5bf5bedc497a367b8685798c"
     },
     {
-      "name": "UpstreamEntry_13B0A8",
+      "name": "FindNameNumber",
       "rom_offset": 1290408,
       "original_bytes": 44,
       "sha256": "9b72a57ae1fffad9cfa439662d154a5a3385bde66672b35a96a9399556064891"
     },
     {
-      "name": "func_0813B0D4",
+      "name": "SaveGame",
       "rom_offset": 1290452,
       "original_bytes": 468,
       "sha256": "7ee4f5afe54a38fdff5ec862cc7f753d3d93ae666d87e89b2c2c19eab3dd6622"
@@ -31737,805 +31737,805 @@
       "sha256": "dd9b9faa5f4552b0ca7d6d8ca7ed31bc995b68b9aaff4f4870b12e5d765c443a"
     },
     {
-      "name": "func_0813B480",
+      "name": "LoadGame",
       "rom_offset": 1291392,
       "original_bytes": 252,
       "sha256": "db4c54b4fabc016c5d14b78ec393e556d669204cc40e9fb9558d3930f4c76718"
     },
     {
-      "name": "CoreDependency29_0013B57C",
+      "name": "ReadSaveSlot",
       "rom_offset": 1291644,
       "original_bytes": 282,
       "sha256": "5c72778a55e18ad6ed1dc52d7ec66f90772d1d3a27518393de455c0249070cb5"
     },
     {
-      "name": "UpstreamEntry_13B698",
+      "name": "GetLastSaveSlot",
       "rom_offset": 1291928,
       "original_bytes": 12,
       "sha256": "7b6e8e4a6f774e4a8a3805fc71dc5f26d242f89e745353e715b95208dc254ed5"
     },
     {
-      "name": "Remaining38_0013B6A4",
+      "name": "DrawSaveScreenSprites",
       "rom_offset": 1291940,
       "original_bytes": 788,
       "sha256": "8c35b5059472d40026f628f7fa2c73a8a99425cd179a2f58e9effcb5af163c55"
     },
     {
-      "name": "CoreDependency29_0013B9B8",
+      "name": "HasSavedItem17F_Maybe",
       "rom_offset": 1292728,
       "original_bytes": 64,
       "sha256": "f7121d720ad5222f62eda27a92e40e2ee5b8418b232cd63579698492d5d8b9ec"
     },
     {
-      "name": "func_0813B9F8",
+      "name": "CountCompletedMissions",
       "rom_offset": 1292792,
       "original_bytes": 100,
       "sha256": "90ac34e1ca27928142b2720c527187d50923922dd166e7a3b72fdf0049d8ca15"
     },
     {
-      "name": "CoreFrontier_0013BA5C",
+      "name": "GetSavedPlace",
       "rom_offset": 1292892,
       "original_bytes": 168,
       "sha256": "136647f5979baba9167ed8f7dcbcd74f4d8b5fb1970de4b4323f0694c517c419"
     },
     {
-      "name": "CoreFrontier_0013BB04",
+      "name": "FillSaveHeader",
       "rom_offset": 1293060,
       "original_bytes": 180,
       "sha256": "dfc4574ea8222e742f51996685ace6350a66b120397a7ea4df24f6361c67b3ce"
     },
     {
-      "name": "func_0813BBB8",
+      "name": "CountPlayTime",
       "rom_offset": 1293240,
       "original_bytes": 120,
       "sha256": "0c48a7c3518763d2b515b232c92ec724807d4a1260ef10c8dfe56a5bae573eef"
     },
     {
-      "name": "CoreDependency29_0013BC30",
+      "name": "EraseAllSaves",
       "rom_offset": 1293360,
       "original_bytes": 76,
       "sha256": "260b4451d685b5e321d86beffbb57e195fc3df7301ffbf5e593bf456975edd4c"
     },
     {
-      "name": "CoreFrontier_0013BC7C",
+      "name": "EraseSave",
       "rom_offset": 1293436,
       "original_bytes": 104,
       "sha256": "6ebdc7ad4dd8270bb4f657e2e8a1a2e4920bee60c32919de60e7a49ce33b3a73"
     },
     {
-      "name": "Registered39_0013BCE4",
+      "name": "GetExistingSaves",
       "rom_offset": 1293540,
       "original_bytes": 12,
       "sha256": "b80901c82d8f1afa34d5626e69cc5aecdbe91c5d38fbe49bcaa4a1249dbc3926"
     },
     {
-      "name": "func_0813BCF0",
+      "name": "UpdateLogoScreen",
       "rom_offset": 1293552,
       "original_bytes": 224,
       "sha256": "b305ddaaaf6c5b41f741e78e139387a82a738ff43e388f17dcf7dce9ed5c0158"
     },
     {
-      "name": "CoreGlobal36_0013BDD0",
+      "name": "InitializeLogoDisplay",
       "rom_offset": 1293776,
       "original_bytes": 284,
       "sha256": "fc91ac0d9c28b8c90f0cfffb2fbd88e094bcd6f38af2d24c360ccc0dfb488ca7"
     },
     {
-      "name": "CoreGlobal36_0013BEEC",
+      "name": "LoadLogoGraphics",
       "rom_offset": 1294060,
       "original_bytes": 112,
       "sha256": "984ab3cd19d86db95f346c57d9c15d212263283d2fa089a5bbf7d896f87004f7"
     },
     {
-      "name": "CoreGlobal36_0013BF5C",
+      "name": "UpdateOpening",
       "rom_offset": 1294172,
       "original_bytes": 264,
       "sha256": "77c9ec600fc4cd22cf148c0f06c745876adcd9e1f8764b52b43eac9b2953b067"
     },
     {
-      "name": "func_0813C064",
+      "name": "InitializeOpeningHeap",
       "rom_offset": 1294436,
       "original_bytes": 68,
       "sha256": "f6f5bce916c1fbe1d12ac21221cb581cc07a0a8626541cd88077150c210c3bf1"
     },
     {
-      "name": "func_0813C0A8",
+      "name": "DisposeOpeningHeap",
       "rom_offset": 1294504,
       "original_bytes": 28,
       "sha256": "ff0f3e19d555e34a6d54a48345724629004b5fb36a3c825367767a7794663c68"
     },
     {
-      "name": "func_0813C0C4",
+      "name": "AllocateOpeningMemory",
       "rom_offset": 1294532,
       "original_bytes": 20,
       "sha256": "02b1aa5523e6863c1588372e0372b2df269594bf09d61ef532d8cce5a006f6e2"
     },
     {
-      "name": "func_0813C0D8",
+      "name": "FreeOpeningMemory",
       "rom_offset": 1294552,
       "original_bytes": 20,
       "sha256": "d97deab82175e91009a907afea0895980451acf7eeb2d2db2a665b55a6596d13"
     },
     {
-      "name": "CoreRegistered40_0013C0EC",
+      "name": "UpdateSnowOpening",
       "rom_offset": 1294572,
       "original_bytes": 5044,
       "sha256": "0eb163daab454acc480f985e70e441fbf2cc5d989308ee83b1b3666961c6d7a7"
     },
     {
-      "name": "func_0813D4A0",
+      "name": "StartOpeningActor",
       "rom_offset": 1299616,
       "original_bytes": 120,
       "sha256": "de9b0a38c87d001ae82acfb4a0f7117e51ff5a4d6af9edb14133dbe8b815751f"
     },
     {
-      "name": "CoreRegistered40_0013D518",
+      "name": "UpdateOpeningActors",
       "rom_offset": 1299736,
       "original_bytes": 392,
       "sha256": "98e7c0ba27737d924c4fc3251145588f76b13b89952339da8c268f7dbd9a20ff"
     },
     {
-      "name": "CoreRegistered40_0013D6A0",
+      "name": "UpdateOpeningTitles",
       "rom_offset": 1300128,
       "original_bytes": 1116,
       "sha256": "a4905ddc7528aa5834ac0012c63a329b63be980af212a3f0ee0b3634b0361d9c"
     },
     {
-      "name": "func_0813DAFC",
+      "name": "SlowOpeningFade",
       "rom_offset": 1301244,
       "original_bytes": 54,
       "sha256": "7ae89d4eafef56cb705f5a5c170229d5dd7a357b794e929122eddf9b4ef300fb"
     },
     {
-      "name": "func_0813DB34",
+      "name": "UpdateOpeningEnd",
       "rom_offset": 1301300,
       "original_bytes": 14,
       "sha256": "e2ddd67d8d59a950faa24afc2b2157d05335d4f9e8732ad8c86e37dfd8ffe1f2"
     },
     {
-      "name": "func_0813DB44",
+      "name": "StepOpeningWindow",
       "rom_offset": 1301316,
       "original_bytes": 246,
       "sha256": "23f99d85f3ea59e03cbeecfca0dc2747e1854a1e7d011e456071b72bd6822f76"
     },
     {
-      "name": "CoreRegistered40_0013DC3C",
+      "name": "SetOpeningWindow",
       "rom_offset": 1301564,
       "original_bytes": 284,
       "sha256": "c6b54342708db133bd353037cdb4341b5e4e454964ff0de1ad27476cb01fd364"
     },
     {
-      "name": "CoreRegistered40_0013DD58",
+      "name": "ScrollOpeningBackground",
       "rom_offset": 1301848,
       "original_bytes": 224,
       "sha256": "56dd794e9495e6ef27f91222349ed1eb37616030cb8e1a6f26cfb9903e34f4c7"
     },
     {
-      "name": "CoreRegistered40_0013DE38",
+      "name": "BlendBetweenLines",
       "rom_offset": 1302072,
       "original_bytes": 292,
       "sha256": "bb9f17d6293a3614826dec378021c8cad5d07f2cb5fd2a4d1a97733bd47e51a5"
     },
     {
-      "name": "CoreRegistered40_0013DF5C",
+      "name": "StartOpeningAnimation",
       "rom_offset": 1302364,
       "original_bytes": 212,
       "sha256": "f4834f70593b895d7f69d6a8ddadc6e4a808a2b5ec52d9e29c02c5a777f793c6"
     },
     {
-      "name": "func_0813E030",
+      "name": "StepOpeningAnimation",
       "rom_offset": 1302576,
       "original_bytes": 428,
       "sha256": "4f0773426f127d65e0c6a25c7ea2010d3e1c0aecc3f83f7f4a5d49216bc8356d"
     },
     {
-      "name": "func_0813E1DC",
+      "name": "FillWithSnow",
       "rom_offset": 1303004,
       "original_bytes": 362,
       "sha256": "93f40d7037cc7e33fefeb7d0708406cc6919e5b0bc0f67ae56894ad4582b562b"
     },
     {
-      "name": "CoreRegistered40_0013E348",
+      "name": "UpdateSnow",
       "rom_offset": 1303368,
       "original_bytes": 1032,
       "sha256": "ef5331ddcc6ce70c1af5a3496f7ba468840819e3433e61c83a5721b934715f81"
     },
     {
-      "name": "CoreRegistered40_0013E750",
+      "name": "StartSnowflakeSwing",
       "rom_offset": 1304400,
       "original_bytes": 82,
       "sha256": "51b52667117ef9b7ef622622574f991bbcf515157dd0a8d884dd3d4923fc8040"
     },
     {
-      "name": "CoreRegistered40_0013E7A4",
+      "name": "MoveSnowflake",
       "rom_offset": 1304484,
       "original_bytes": 342,
       "sha256": "6b48b70f5cf15c559c11d28ab74740b8c785b67b72f878e1f1bcc4f540940bc4"
     },
     {
-      "name": "CoreRegistered40_0013E8FC",
+      "name": "MoveLoneSnowflake",
       "rom_offset": 1304828,
       "original_bytes": 246,
       "sha256": "d14f207d2e3c8e88d72cbc728bb7f7c5c22be0a3b97612e9b3a889c3c7c1e835"
     },
     {
-      "name": "func_0813E9F4",
+      "name": "StartOpeningGlow",
       "rom_offset": 1305076,
       "original_bytes": 224,
       "sha256": "c521a555ba70b77a07ee70df2b62ae13a14dc0dba2b4c0b4f5e3a4ef6c089ef0"
     },
     {
-      "name": "CoreRegistered40_0013EAD4",
+      "name": "StepOpeningGlow",
       "rom_offset": 1305300,
       "original_bytes": 144,
       "sha256": "f991667ac0416c7f2ff4c5f7f824159bcb09e2a5c51407610b1fd806e5fa1122"
     },
     {
-      "name": "CoreRegistered40_0013EB64",
+      "name": "StepOpeningBrightness",
       "rom_offset": 1305444,
       "original_bytes": 78,
       "sha256": "6a61302edf15018a7d8f02bab1092805a96e533b98dbbf1dcff4101047217694"
     },
     {
-      "name": "func_0813EBB4",
+      "name": "CopyRectangle",
       "rom_offset": 1305524,
       "original_bytes": 12,
       "sha256": "c1cc068c8cbde4ed2654915da3ec9e397d5961a4d98c5723232b2e3efd12b523"
     },
     {
-      "name": "func_0813EBC0",
+      "name": "InitializeOpeningWindow",
       "rom_offset": 1305536,
       "original_bytes": 68,
       "sha256": "333e0554edf9d009b08dd3b0621ca2a8b9c6ab2ca62b53acdf1d93257eae48a8"
     },
     {
-      "name": "func_0813EC04",
+      "name": "MoveOpeningWindow",
       "rom_offset": 1305604,
       "original_bytes": 34,
       "sha256": "8ddf0f385a6b2aaed92f69e8b0e09173cac1ee0dabc72b32346cda52d18c43c7"
     },
     {
-      "name": "func_0813EC28",
+      "name": "ShowOpeningWindow",
       "rom_offset": 1305640,
       "original_bytes": 50,
       "sha256": "02eae4b3a6f955598289b6e6489ac0b10e240240c8e21bff8090df1a4adb58da"
     },
     {
-      "name": "func_0813EC5C",
+      "name": "SetOpeningWindowState",
       "rom_offset": 1305692,
       "original_bytes": 4,
       "sha256": "f16d30c1f52f08e29bf33a73401e962e5244983e9a527123af31043d0a2a539e"
     },
     {
-      "name": "func_0813EC60",
+      "name": "GetOpeningWindowState",
       "rom_offset": 1305696,
       "original_bytes": 4,
       "sha256": "50941f1f9b2ba5a78100ac5d334c0bef76dae542fb3d41350de7764900b02d0a"
     },
     {
-      "name": "func_0813EC64",
+      "name": "GetOpeningWindow",
       "rom_offset": 1305700,
       "original_bytes": 14,
       "sha256": "c52695d4e45658cb366d160e26d971d4a8a2df619e1b46c95014b9437b87ff5c"
     },
     {
-      "name": "UpstreamEntry_13EC74",
+      "name": "BlendIn",
       "rom_offset": 1305716,
       "original_bytes": 80,
       "sha256": "3de6bda946cb3c904d4875a366928ca2f99649e41ea594412b2187c1e31c595d"
     },
     {
-      "name": "UpstreamEntry_13ECC4",
+      "name": "BlendOut",
       "rom_offset": 1305796,
       "original_bytes": 80,
       "sha256": "b31a9b0ecf4327d3311c5b26928c30a39856262a326cba652b2be0c6725642d2"
     },
     {
-      "name": "CoreRegistered40_0013ED14",
+      "name": "BlendBetween",
       "rom_offset": 1305876,
       "original_bytes": 140,
       "sha256": "9eeec9c6d2883b2b473a885fff5e1e0dc0af038ba521b716c7b9a85c34fdbbc8"
     },
     {
-      "name": "CoreRegistered40_0013EDA0",
+      "name": "SetDisplayControlBelowLine",
       "rom_offset": 1306016,
       "original_bytes": 92,
       "sha256": "077eb1a177614c8c91a530c5be1b6328646a4dce4f13e197453d724d25dd53a2"
     },
     {
-      "name": "func_0813EDFC",
+      "name": "IsOpeningAnimationDone",
       "rom_offset": 1306108,
       "original_bytes": 26,
       "sha256": "0766812ef9b1a6746364830d260b55980b26fd4e0e615594dd7d15ef15331006"
     },
     {
-      "name": "func_0813EE18",
+      "name": "SetOpeningAnimationLoop",
       "rom_offset": 1306136,
       "original_bytes": 6,
       "sha256": "7bed0eba551153a22dba578c9e05de0cf4a6cb757bab41ad2ff6ca2026a12f7c"
     },
     {
-      "name": "func_0813EE20",
+      "name": "InitializeSnow",
       "rom_offset": 1306144,
       "original_bytes": 216,
       "sha256": "b852db53535f07f42a02f9f10279997a26f989df628b35e505c6ac9e5f2ea3a6"
     },
     {
-      "name": "CoreRegistered40_0013EEF8",
+      "name": "StartSnow",
       "rom_offset": 1306360,
       "original_bytes": 52,
       "sha256": "b8d775de6667675df254bbf5d0f5a9d4ca900b189e3a1cff9c6b760e2b0d2148"
     },
     {
-      "name": "func_0813EF2C",
+      "name": "SetSnowSwing",
       "rom_offset": 1306412,
       "original_bytes": 4,
       "sha256": "ee4a0e736a651182c61024a309ffb2f0787f1fd6220fbfd118599a3bcf1e6db4"
     },
     {
-      "name": "func_0813EF30",
+      "name": "GetSnowDrawMode",
       "rom_offset": 1306416,
       "original_bytes": 4,
       "sha256": "f62bba7fd54e2156e0f029d158b0ab03fb1a734f302a070aedf6405fb0db87b6"
     },
     {
-      "name": "func_0813EF34",
+      "name": "SetSnowDrawMode",
       "rom_offset": 1306420,
       "original_bytes": 4,
       "sha256": "d33fbaca513f5367964a3b3e5e36c6e303ef186e1b02e62aa55ee76ae4483ef5"
     },
     {
-      "name": "func_0813EF38",
+      "name": "SetSnowRegion",
       "rom_offset": 1306424,
       "original_bytes": 20,
       "sha256": "e8cf452eaf3ee1c527720aef2ab3ea449ecbea36c7c3e9ded66b3e29c6a54c7f"
     },
     {
-      "name": "CoreRegistered40_0013EF4C",
+      "name": "StartSnowflakeAtTop",
       "rom_offset": 1306444,
       "original_bytes": 142,
       "sha256": "f0c70315ccebc4a3a16187e2347e29c7dc841344cd65d9535fd034f72323de3d"
     },
     {
-      "name": "func_0813EFDC",
+      "name": "StartSnowflakeAt",
       "rom_offset": 1306588,
       "original_bytes": 162,
       "sha256": "512868f95655660e09efbeb6ab1f58c0866d75f859742028361e3adc2087814a"
     },
     {
-      "name": "CoreRegistered40_0013F080",
+      "name": "StartSnowflakeInside",
       "rom_offset": 1306752,
       "original_bytes": 164,
       "sha256": "064dde4dc6eb1d463827b089dece93773cc41406ed52234226225174a9495fe6"
     },
     {
-      "name": "func_0813F124",
+      "name": "ResetOpeningGlow",
       "rom_offset": 1306916,
       "original_bytes": 8,
       "sha256": "a1ae2d79b6f5a452166c625810f1e341deb2c75f45e01a57bf145eaf473c9639"
     },
     {
-      "name": "func_0813F12C",
+      "name": "StopOpeningGlow",
       "rom_offset": 1306924,
       "original_bytes": 6,
       "sha256": "8fb5ab71b040bed6249e97e544b9d2c6233732ad711f66220d03432a884c3f50"
     },
     {
-      "name": "func_0813F134",
+      "name": "ResetOpeningBrightness",
       "rom_offset": 1306932,
       "original_bytes": 6,
       "sha256": "1f94cf67151aaee7e79beb3cda980fe360d438636596d68ebfd4166bc8447e84"
     },
     {
-      "name": "func_0813F13C",
+      "name": "SetOpeningBrightnessState",
       "rom_offset": 1306940,
       "original_bytes": 4,
       "sha256": "f16d30c1f52f08e29bf33a73401e962e5244983e9a527123af31043d0a2a539e"
     },
     {
-      "name": "CoreRegistered40_0013F140",
+      "name": "StartOpeningBrightness",
       "rom_offset": 1306944,
       "original_bytes": 92,
       "sha256": "8ce2f5539aa5cdfb9c554f374d973e8618115a6cb52f8df6519c1b7896653282"
     },
     {
-      "name": "CoreRegistered40_0013F19C",
+      "name": "InterpolateOpening",
       "rom_offset": 1307036,
       "original_bytes": 60,
       "sha256": "01bdda3d581c7aba69e8a1cb63b4ba9d3df1147f25259394d0962729cfbdd760"
     },
     {
-      "name": "CoreRegistered40_0013F1D8",
+      "name": "SetSnowflakeShape",
       "rom_offset": 1307096,
       "original_bytes": 84,
       "sha256": "3e3008f32cdd378627bd1758c23c3ecda8c186db2e2d132f8cd022ddecfb98dd"
     },
     {
-      "name": "CoreRegistered40_0013F22C",
+      "name": "InitializeOpeningDisplay",
       "rom_offset": 1307180,
       "original_bytes": 524,
       "sha256": "2ddff1d75be9f058df510766bb83d550f75463412c5dc5bf3e42f57e2ff7907f"
     },
     {
-      "name": "CoreRegistered40_0013F438",
+      "name": "InitializeOpeningPictures",
       "rom_offset": 1307704,
       "original_bytes": 460,
       "sha256": "702079ac1e4304a4c7f944909e3b1fbcc73a9d88e213338977f2efb804ebe2d7"
     },
     {
-      "name": "CoreRegistered40_0013F604",
+      "name": "LoadOpeningTown",
       "rom_offset": 1308164,
       "original_bytes": 400,
       "sha256": "0905a620cee15956f17881b2e9e942fb68698836248024421e2595b88dade6f2"
     },
     {
-      "name": "CoreRegistered40_0013F794",
+      "name": "LoadOpeningPicture1",
       "rom_offset": 1308564,
       "original_bytes": 260,
       "sha256": "507e648b70b04f9b173f5899bd28cc8d74ac88d04c3470c372fd27677982a324"
     },
     {
-      "name": "CoreRegistered40_0013F898",
+      "name": "LoadOpeningPicture2",
       "rom_offset": 1308824,
       "original_bytes": 156,
       "sha256": "5d8a08c1e621a5fefe68b803e6718a965b7fb9390553fc36c62078d455bc8573"
     },
     {
-      "name": "CoreRegistered40_0013F934",
+      "name": "LoadOpeningPicture3",
       "rom_offset": 1308980,
       "original_bytes": 196,
       "sha256": "21b36fafcd0296fdb748bb24c29a5c7e880cfe5fbe86246bad5eea39d6acb91a"
     },
     {
-      "name": "CoreRegistered40_0013F9F8",
+      "name": "LoadOpeningPicture4",
       "rom_offset": 1309176,
       "original_bytes": 168,
       "sha256": "efb7bbbe8bd98d4332d26cf7a82a3433e57433970a90711ffb302de4e6c06655"
     },
     {
-      "name": "CoreRegistered40_0013FAA0",
+      "name": "FrameOpeningPicture",
       "rom_offset": 1309344,
       "original_bytes": 108,
       "sha256": "2a87628521dd03505564e397b4486cfdd4e4d27ad0fef0a80818617c235b320f"
     },
     {
-      "name": "func_0813FB0C",
+      "name": "CopyOpeningMap",
       "rom_offset": 1309452,
       "original_bytes": 92,
       "sha256": "c045e7c01ec5eff5b05f629956617fb44e3f085dde04c23690e716136d981e58"
     },
     {
-      "name": "CoreRegistered40_0013FB68",
+      "name": "ClearPaletteColor",
       "rom_offset": 1309544,
       "original_bytes": 20,
       "sha256": "d2f165324eee7d0a9871f711c26e71ff8d706a502aa44151180c2424b609c085"
     },
     {
-      "name": "CoreRegistered40_0013FB7C",
+      "name": "FillTile",
       "rom_offset": 1309564,
       "original_bytes": 52,
       "sha256": "585dc636e5909a017f203bb33ab50bb540cbafef6a90fe6c04c693d9591d57d6"
     },
     {
-      "name": "CoreRegistered40_0013FBB0",
+      "name": "FillOpeningMap",
       "rom_offset": 1309616,
       "original_bytes": 36,
       "sha256": "5041978882fa74b40c44ab755c9da9bdc74c026d1b5ef8fceb02b79fc50b3592"
     },
     {
-      "name": "func_0813FBD4",
+      "name": "ClearOpeningMapRectangle",
       "rom_offset": 1309652,
       "original_bytes": 80,
       "sha256": "d2a9798e9bb49ed2ea7e4da5d122ab810fe772682182f1ede0d1062d23413e2f"
     },
     {
-      "name": "CoreRegistered40_0013FC24",
+      "name": "ShowOpeningTown",
       "rom_offset": 1309732,
       "original_bytes": 104,
       "sha256": "69d0cea45de0162412e6d23efe6c45912113139705dcb0348493517cf5d47724"
     },
     {
-      "name": "CoreRegistered40_0013FC8C",
+      "name": "LoadOpeningTownSecondHalf_Maybe",
       "rom_offset": 1309836,
       "original_bytes": 100,
       "sha256": "fc2c2dd778f1efb89763c95b2d7d839644be4da3662fbcff58b144ec0d6676c1"
     },
     {
-      "name": "CoreRegistered40_0013FCF0",
+      "name": "LoadOpeningPicture5",
       "rom_offset": 1309936,
       "original_bytes": 136,
       "sha256": "6c73caa1a8d7674f977117a92bc2aca47858eb4178ca52e2326d6102e25abda1"
     },
     {
-      "name": "Source52_0013FD78",
+      "name": "InitializeSlidesDisplay",
       "rom_offset": 1310072,
       "original_bytes": 336,
       "sha256": "24dbc3b86d878d5fc1e337eb5bae74d51cebbabe76b5cc0e11edbe8c8e28e0af"
     },
     {
-      "name": "UpstreamEntry_13FEC8",
+      "name": "InitializeZoomDisplay",
       "rom_offset": 1310408,
       "original_bytes": 328,
       "sha256": "d23003a2e6555522e11dfb16d581b894fa5703050fc18a025313c26e14cea0b5"
     },
     {
-      "name": "UpstreamEntry_140010",
+      "name": "InitializeStripDisplay",
       "rom_offset": 1310736,
       "original_bytes": 268,
       "sha256": "b5df740a31f1ac1ef22c419f7dc42fba87b14528d419c08ec9ca26088703f6b0"
     },
     {
-      "name": "Registered39_0014011C",
+      "name": "UpdateOpeningSlides",
       "rom_offset": 1311004,
       "original_bytes": 164,
       "sha256": "1a3c9be95f300b13de390d4ada803c20d28725912fe7d0e2f02281c7d6b0efef"
     },
     {
-      "name": "ParityUpstream_081401C0",
+      "name": "UpdateRisingLights",
       "rom_offset": 1311168,
       "original_bytes": 336,
       "sha256": "b290bca6a3d0a5655911e916fb675afb62f0fda152c5c695eb3b539350ecb33f"
     },
     {
-      "name": "CoreLibrary42_00140310",
+      "name": "UpdateSlideLogo_Maybe",
       "rom_offset": 1311504,
       "original_bytes": 806,
       "sha256": "1f4740efa09c055e94f5f1853ce1224fea43358d35b94b1cb141a009b306a51b"
     },
     {
-      "name": "UpstreamEntry_140638",
+      "name": "UpdateSlideFrames",
       "rom_offset": 1312312,
       "original_bytes": 890,
       "sha256": "19d128fa3b461f5c7477d25820bbcc58ef89d9299ea566483452cbdbd42379e1"
     },
     {
-      "name": "UpstreamEntry_1409B4",
+      "name": "SetBackground2Matrix",
       "rom_offset": 1313204,
       "original_bytes": 108,
       "sha256": "6940bd08d430f5dc55246f92a5c97b8433722dfe24b209a21766f74faaabd304"
     },
     {
-      "name": "func_08140A20",
+      "name": "MoveZoomParticle",
       "rom_offset": 1313312,
       "original_bytes": 148,
       "sha256": "c4c8487eef5f56a443926ecfdd55ea6d54517e0dca69453c2b62436a8d9331a8"
     },
     {
-      "name": "UpstreamEntry_140AB4",
+      "name": "StartZoomParticle",
       "rom_offset": 1313460,
       "original_bytes": 248,
       "sha256": "c2e42b8c9d395238bdb7890e7fed4a1087b5decfeafa2c7a5895b05216569458"
     },
     {
-      "name": "ParityUpstream_08140BAC",
+      "name": "UpdateSlideZoom",
       "rom_offset": 1313708,
       "original_bytes": 780,
       "sha256": "8ce0c0d45db3a42cb42e5fb06e0428f65a7b68d925d6c8e0440061ea464093a7"
     },
     {
-      "name": "func_08140EB8",
+      "name": "UpdateSlideStrip",
       "rom_offset": 1314488,
       "original_bytes": 1118,
       "sha256": "98aa61c0b4b61c73b0161462ef13da1ea243ee43b7938184202bec80d749a8c9"
     },
     {
-      "name": "CoreLibrary42_00141318",
+      "name": "RunSlides",
       "rom_offset": 1315608,
       "original_bytes": 224,
       "sha256": "a9080b7e9522cf51e1033b96b8eb2b5b42424e445b01fe1d492495382d1dd940"
     },
     {
-      "name": "CoreLibrary42_001413F8",
+      "name": "CreateSlides",
       "rom_offset": 1315832,
       "original_bytes": 68,
       "sha256": "bb09060a4d0002d4122e0d3d734d356aa14f90b776adf84c9c70344cd877892a"
     },
     {
-      "name": "CoreLibrary42_0014143C",
+      "name": "UpdateSlides",
       "rom_offset": 1315900,
       "original_bytes": 56,
       "sha256": "3bf742485a525a80c34af7a161ff2234e2688482cfe214999a203bfe143653f4"
     },
     {
-      "name": "func_08141474",
+      "name": "FreeSlides",
       "rom_offset": 1315956,
       "original_bytes": 10,
       "sha256": "8b749b1d192013020b67b23028d8d7a3dc27bd4785e6f45e20fe1d47fc01a5e7"
     },
     {
-      "name": "func_08141480",
+      "name": "SwapSlideBackgrounds",
       "rom_offset": 1315968,
       "original_bytes": 60,
       "sha256": "ae6b9ed42acedc6ef4329909bf4b8cda25f662503db6aba1ff657332b7956e21"
     },
     {
-      "name": "CoreLibrary42_001414BC",
+      "name": "InitializeSound",
       "rom_offset": 1316028,
       "original_bytes": 52,
       "sha256": "e47073f82e19b6e661aa549ca92b6ce4ebad0b40a48d323a0c9581bc15935014"
     },
     {
-      "name": "func_081414F0",
+      "name": "IsMusicEnabled",
       "rom_offset": 1316080,
       "original_bytes": 16,
       "sha256": "b71e2d88b3a9f36bfaf66ccc7890883b3a4a8c9ccaf89b25db50be8f09aff73e"
     },
     {
-      "name": "CoreLibrary42_00141500",
+      "name": "AreSoundEffectsEnabled",
       "rom_offset": 1316096,
       "original_bytes": 20,
       "sha256": "01e37fa933a57a60568b56c471bcfa4324e93867ed37e57e3fe1e18fc612e235"
     },
     {
-      "name": "func_08141514",
+      "name": "SetSoundEnabled",
       "rom_offset": 1316116,
       "original_bytes": 12,
       "sha256": "bcb0a7bcc4714c729133fff9f3c703f3ef1a30d63f24532ef280f3f43136df22"
     },
     {
-      "name": "BattleRuntimeDependency_00141520",
+      "name": "PlaySoundOnOwnPlayer",
       "rom_offset": 1316128,
       "original_bytes": 32,
       "sha256": "c2b406f78415f76592f68bce51e60bab1b65fd59b4e9f503b3be1a76031f90b1"
     },
     {
-      "name": "SceneTaskDependency_00141540",
+      "name": "PlaySound",
       "rom_offset": 1316160,
       "original_bytes": 48,
       "sha256": "ae829a9b62403fdccfb19b50495328e9c1616eac2d3985c3ef1df00123fe8832"
     },
     {
-      "name": "BattleRuntimeDependency_00141570",
+      "name": "PlaySoundOn",
       "rom_offset": 1316208,
       "original_bytes": 80,
       "sha256": "ca2cd542a8e8b61d23f85e52a0fe9d7ba19fffaf8dd6acbb59fee2709456644c"
     },
     {
-      "name": "func_081415C0",
+      "name": "SetSoundVolume",
       "rom_offset": 1316288,
       "original_bytes": 96,
       "sha256": "c221333b4f7f6a72e177207690d4cb60209e96af50100d4e35886d782240a25b"
     },
     {
-      "name": "func_08141620",
+      "name": "StopAllSounds",
       "rom_offset": 1316384,
       "original_bytes": 44,
       "sha256": "570925e956789bb4f82cdc2f9fcec8d14f35ddcb80475d8e7a9d65ea51a02b4b"
     },
     {
-      "name": "func_0814164C",
+      "name": "StopSound",
       "rom_offset": 1316428,
       "original_bytes": 64,
       "sha256": "21332e5fe48b74dc4faf235b4c3eb1a6a0c55a62c173618e7ae23cc898109015"
     },
     {
-      "name": "func_0814168C",
+      "name": "IsSoundPlaying",
       "rom_offset": 1316492,
       "original_bytes": 70,
       "sha256": "2199d6ebd0051fae57afac59b26c2d620f7463ad7abf628144e934ac2d878146"
     },
     {
-      "name": "func_081416D4",
+      "name": "GetMusicPlayer",
       "rom_offset": 1316564,
       "original_bytes": 8,
       "sha256": "d56a508bb4dfacd870341b4391258d5067d3bfd93921eabef43413f20bc6e4ca"
     },
     {
-      "name": "CoreFrontier_001416DC",
+      "name": "PlayMusic",
       "rom_offset": 1316572,
       "original_bytes": 44,
       "sha256": "039be573782689d2591ca4c135efb83bd7d7bda5be7027d1cd779aaed1e99275"
     },
     {
-      "name": "CoreDependency29_00141708",
+      "name": "StopMusic",
       "rom_offset": 1316616,
       "original_bytes": 32,
       "sha256": "192ca4be33051e696c65ac60e5339bc50cd8a8dedff7ddcf520b8b7e1540b003"
     },
     {
-      "name": "func_08141728",
+      "name": "ContinueMusic",
       "rom_offset": 1316648,
       "original_bytes": 32,
       "sha256": "538f69af487b026b4e78bcefe69dcdf2068c16abf72ee813965901cc18ea1efc"
     },
     {
-      "name": "CoreFrontier_00141748",
+      "name": "FadeOutMusic",
       "rom_offset": 1316680,
       "original_bytes": 56,
       "sha256": "5805664cbfd3fa0398f7799ab954b74d58acb3bbab651b08e9fe260885dddf47"
     },
     {
-      "name": "func_08141780",
+      "name": "SetMusicVolume",
       "rom_offset": 1316736,
       "original_bytes": 104,
       "sha256": "7d172a7cfb5be69ba6f22a3abb058205a7003d9c6bb3dea912cfd0357a8ff0d0"
     },
     {
-      "name": "CoreDependency29_001417E8",
+      "name": "GetPlayingMusic",
       "rom_offset": 1316840,
       "original_bytes": 36,
       "sha256": "a92a6e89eb4267f8123fda879adaabf086728af4f8a42c8bd1c93b4d62a15237"
     },
     {
-      "name": "CoreDependency29_0014180C",
+      "name": "IsMusicPlaying",
       "rom_offset": 1316876,
       "original_bytes": 44,
       "sha256": "2c0620e16b7558455acb6ae00a053833dc7fdd90fb3393a480c6259e8287841b"
     },
     {
-      "name": "func_08141838",
+      "name": "IsMusicPaused",
       "rom_offset": 1316920,
       "original_bytes": 38,
       "sha256": "37e8ad00f14bb95c4ca0a7c126f5d1a3980627f9968cb6a6f3bbe384268a6000"
     },
     {
-      "name": "BiosSwi0A_08141860",
+      "name": "ArcTan2",
       "rom_offset": 1316960,
       "original_bytes": 4,
       "sha256": "d0c2ec82c5f5d65a013e773fd2f3eb012f5930f37efbf594d8e08b2afd3c3154"
     },
     {
-      "name": "BiosSwi0E_08141864",
+      "name": "BgAffineSet",
       "rom_offset": 1316964,
       "original_bytes": 4,
       "sha256": "7db5376a9255b6f3b335a2a0553165e6f8fb14695e62f9b3797fb876191ee72a"
     },
     {
-      "name": "BiosSwi0C_08141868",
+      "name": "CpuFastSet",
       "rom_offset": 1316968,
       "original_bytes": 4,
       "sha256": "dedc152a89df8aadc9dc9526881c29e92f681504cf9bf438bbac1c6362fd9b42"
     },
     {
-      "name": "BiosCpuSet",
+      "name": "CpuSet",
       "rom_offset": 1316972,
       "original_bytes": 4,
       "sha256": "07967ebdc3979cd4fd4de37fd22b3e6de8965b00dae4ac5585577c9709839652"
     },
     {
-      "name": "BiosSwi06_08141870",
+      "name": "Div",
       "rom_offset": 1316976,
       "original_bytes": 4,
       "sha256": "8e93a1720c694e06005b83e2dbaf36a800649ab8948fc4e15efa39309f4c5ce6"
     },
     {
-      "name": "BiosSwi06ReturnR1_08141874",
+      "name": "Mod",
       "rom_offset": 1316980,
       "original_bytes": 6,
       "sha256": "1c50ce564627611b05bf22725884549a8a49d2df0edebd4b2026c00366e8c0d1"
     },
     {
-      "name": "BiosSwi07ReturnR1_0814187C",
+      "name": "ModArm",
       "rom_offset": 1316988,
       "original_bytes": 6,
       "sha256": "830adaf1669e0ba029f2c6d4a13693468d1d6ac999f34bdc0ce736b31f4a54fc"
     },
     {
-      "name": "BiosSwi04WithR2Zero_08141884",
+      "name": "IntrWait",
       "rom_offset": 1316996,
       "original_bytes": 6,
       "sha256": "3dd4eebc40bd87cc0de55467f8599cb95247e48c37de8164fa34085d2c6d35ba"
     },
     {
-      "name": "BiosSwi12_0814188C",
+      "name": "LZ77UnCompVram",
       "rom_offset": 1317004,
       "original_bytes": 4,
       "sha256": "4f32a5a0727704ed8cc1e46af9875d484bb379b73cdd4ae15086deeb7426b8a0"
     },
     {
-      "name": "BiosSwi11_08141890",
+      "name": "LZ77UnCompWram",
       "rom_offset": 1317008,
       "original_bytes": 4,
       "sha256": "ec6d14bbc6d782be7f74aa1a98008404ecc1d3324187a7989458b17708869e80"
     },
     {
-      "name": "BiosSwi0F_08141894",
+      "name": "ObjAffineSet",
       "rom_offset": 1317012,
       "original_bytes": 4,
       "sha256": "9f004ab9239029bc7e051e24763751da64c47109e542f1d19f241ac89ceccb39"
     },
     {
-      "name": "BiosSwi08_08141898",
+      "name": "Sqrt",
       "rom_offset": 1317016,
       "original_bytes": 4,
       "sha256": "de4a71d0d630472b454682d19fb9bad740be092c8543ac383d1aab54f492cff4"
@@ -32565,7 +32565,7 @@
       "sha256": "ff87b44a9a488bbef794279cec9d28851f43df370c51e0dfac310b0aa8438142"
     },
     {
-      "name": "func_0814220C",
+      "name": "__ashldi3",
       "rom_offset": 1319436,
       "original_bytes": 54,
       "sha256": "6a654c08094c50c91ace78cf2bf460ef7235fea0abafb0357b970163ff1faa52"
@@ -32601,55 +32601,55 @@
       "sha256": "80b13b14c17b297e6c92a50aeddcacdffbe951729bcb1290e205055950655884"
     },
     {
-      "name": "CompilerDivideZeroHook",
+      "name": "__div0",
       "rom_offset": 1320780,
       "original_bytes": 2,
       "sha256": "abd49ec8111be1f55319f91a44d26daaf5abd7567c169a61abf6c0b031d4b31c"
     },
     {
-      "name": "func_08142750",
+      "name": "__fixdfdi",
       "rom_offset": 1320784,
       "original_bytes": 58,
       "sha256": "b8e82d37490093b2ecb7ac17675393d0d25178247f72a4c1415025b4e93c8f8e"
     },
     {
-      "name": "func_0814278C",
+      "name": "__fixunsdfdi",
       "rom_offset": 1320844,
       "original_bytes": 214,
       "sha256": "f73dcb3cef4b4139a1a556d79f806d5157e9c5ec9148782cdbb5c8d1194eb436"
     },
     {
-      "name": "ParityUpstream_08142864",
+      "name": "__fixunsdfsi",
       "rom_offset": 1321060,
       "original_bytes": 72,
       "sha256": "fd5184d8b27f51a2488233b7489aedd3be4912345a47329f6e54feb91c872fd1"
     },
     {
-      "name": "CoreLibrary42_001428AC",
+      "name": "__fixunssfsi",
       "rom_offset": 1321132,
       "original_bytes": 56,
       "sha256": "829913a602873567de7f3d182be10fffa86ef45d8ed742b1b4517152402b96a9"
     },
     {
-      "name": "ParityUpstream_081428E4",
+      "name": "__floatdidf",
       "rom_offset": 1321188,
       "original_bytes": 108,
       "sha256": "a6d6bb1e52f8722074d02e2636c989190539cb12779065909bc2bb61093fe399"
     },
     {
-      "name": "SignedModulo",
+      "name": "__modsi3",
       "rom_offset": 1321296,
       "original_bytes": 208,
       "sha256": "483399079ed641894695fdec5aee03dbd83922a22a826bc10166dace8b12a188"
     },
     {
-      "name": "func_08142A20",
+      "name": "__muldi3",
       "rom_offset": 1321504,
       "original_bytes": 116,
       "sha256": "f642a6a21668da428cbb8304f9710064aca75ff16130add649b86ff4b9e73be3"
     },
     {
-      "name": "func_08142A94",
+      "name": "__negdi2",
       "rom_offset": 1321620,
       "original_bytes": 26,
       "sha256": "6a893c98dc95046692905bc7c4609ee1326b78480597733620dcea235536e4b2"
@@ -32685,37 +32685,37 @@
       "sha256": "c50838aadd193e8e629b4854861c6b675502968522e1baa6aa722e884e7a02a0"
     },
     {
-      "name": "func_08144378",
+      "name": "__lshrdi3",
       "rom_offset": 1327992,
       "original_bytes": 54,
       "sha256": "a2d91a60b907f40dd3bafc448e79c2c4630ba7000195bb54f0f4b26e4e9d9faa"
     },
     {
-      "name": "func_081443B0",
+      "name": "memcmp",
       "rom_offset": 1328048,
       "original_bytes": 76,
       "sha256": "4828c2792170a6e62ee6c484ca865379ee664f50a8487a46afbac0bd7dd7636c"
     },
     {
-      "name": "CoreFrontier_001443FC",
+      "name": "memcpy",
       "rom_offset": 1328124,
       "original_bytes": 98,
       "sha256": "aa822d873bad381a62e3c3e07b06003a41beea59bc3edc791f7e316eb08b7ebb"
     },
     {
-      "name": "CoreDependency29_00144460",
+      "name": "memset",
       "rom_offset": 1328224,
       "original_bytes": 86,
       "sha256": "89a6b022753b5647e75d676b778d904c2be75729cb640b694ef988edba747aa2"
     },
     {
-      "name": "CoreDependency29_001444B8",
+      "name": "strlen",
       "rom_offset": 1328312,
       "original_bytes": 70,
       "sha256": "e7cc29f69fbd6905cc26b5beb1ff80773d34d719b6c344f68afc534da4d53445"
     },
     {
-      "name": "MultiplyUnsignedHighWord",
+      "name": "umul3232H32",
       "rom_offset": 1328384,
       "original_bytes": 16,
       "sha256": "1addb8be644cbaa9421a91f6cd6d91407907e9c92320f56ae49804b98fc29a81"
@@ -32727,127 +32727,127 @@
       "sha256": "9d958b9ac8a181246f320f33da9e10242ef470d60103f48dd520af6b680783c3"
     },
     {
-      "name": "Library42Clear64Bytes",
+      "name": "SoundMainBTM",
       "rom_offset": 1329348,
       "original_bytes": 24,
       "sha256": "5419bd3c98ab164d43e875108e63059c0cbf03bd8f21994049aecff5588fd52b"
     },
     {
-      "name": "CoreLibrary42_001448DC",
+      "name": "RealClearChain",
       "rom_offset": 1329372,
       "original_bytes": 32,
       "sha256": "c3d23903d0b87a7b19fcd84aa0234c674e3014a9a2835853727defeaad3422dc"
     },
     {
-      "name": "CoreLibrary42_001448FC",
+      "name": "MP2K_event_fine",
       "rom_offset": 1329404,
       "original_bytes": 46,
       "sha256": "49e914d35ce8968142045997aa487942f1fb4df4e80872b9ecfd2d4608fa8ed4"
     },
     {
-      "name": "AudioDispatchCopyAndReadHelpers",
+      "name": "MPlayJumpTableCopy",
       "rom_offset": 1329452,
       "original_bytes": 62,
       "sha256": "be6af983d7a94c2fa20f07fa032b53d29b4d2f1ccf4a5a329483f03d536ded8a"
     },
     {
-      "name": "CoreLibrary42_0014496C",
+      "name": "MP2K_event_goto",
       "rom_offset": 1329516,
       "original_bytes": 32,
       "sha256": "b4c137a9f8b801e7515565fbc485668d66b21ef58290b1d063fc3714543789df"
     },
     {
-      "name": "AudioDispatchTailWrapper",
+      "name": "MP2K_event_patt",
       "rom_offset": 1329548,
       "original_bytes": 26,
       "sha256": "fe24bd249877601e9cbeb96dd62edb2b1e5d24a3abe6dc020b2136b80fa40856"
     },
     {
-      "name": "CoreLibrary42_001449A8",
+      "name": "MP2K_event_pend",
       "rom_offset": 1329576,
       "original_bytes": 20,
       "sha256": "ef262893b794449af48fcfa195da908bfb53beaa56c74bcf0b4da5ca3747a84b"
     },
     {
-      "name": "AudioDispatchSharedFrameWrapper",
+      "name": "MP2K_event_rept",
       "rom_offset": 1329596,
       "original_bytes": 46,
       "sha256": "669e321a01141436b68e67958aa0c618c515d34ba30f63ffc995233e9608ff3b"
     },
     {
-      "name": "CoreLibrary42_001449EC",
+      "name": "MP2K_event_prio",
       "rom_offset": 1329644,
       "original_bytes": 10,
       "sha256": "32925e4466ad6e031954fb683033ddb8288f6b20cc94905e0880214dd8631edf"
     },
     {
-      "name": "CoreLibrary42_001449F8",
+      "name": "MP2K_event_tempo",
       "rom_offset": 1329656,
       "original_bytes": 20,
       "sha256": "2abfa6f07745a554cfcf025d33b9610f0aa334209ef5a71d68a9da327a15a761"
     },
     {
-      "name": "CoreLibrary42_00144A0C",
+      "name": "MP2K_event_keysh",
       "rom_offset": 1329676,
       "original_bytes": 18,
       "sha256": "b24929e50f097935778cb91761d2c26d52d6fd4f96ad45c8848e430ca6431f70"
     },
     {
-      "name": "CoreLibrary42_00144A20",
+      "name": "MP2K_event_voice",
       "rom_offset": 1329696,
       "original_bytes": 46,
       "sha256": "044d0a4560fe47e556e3da12bf7ea87d0dc0188520653647c687b0c04391770e"
     },
     {
-      "name": "CoreLibrary42_00144A50",
+      "name": "MP2K_event_vol",
       "rom_offset": 1329744,
       "original_bytes": 18,
       "sha256": "11defa40b26dd10d50fa96d8d32342e53b9a1cefa69eefe025293140837d551c"
     },
     {
-      "name": "CoreLibrary42_00144A64",
+      "name": "MP2K_event_pan",
       "rom_offset": 1329764,
       "original_bytes": 20,
       "sha256": "68a4e0b54f0eb4c2b49158921dd7ddf4d04c225ecf84df794ec351e30680d6db"
     },
     {
-      "name": "CoreLibrary42_00144A78",
+      "name": "MP2K_event_bend",
       "rom_offset": 1329784,
       "original_bytes": 20,
       "sha256": "a03c6e7fde99f32f9aae42d4efaa7411d29c388c83abe3cca4bc1b9defffb126"
     },
     {
-      "name": "CoreLibrary42_00144A8C",
+      "name": "MP2K_event_bendr",
       "rom_offset": 1329804,
       "original_bytes": 18,
       "sha256": "4ed7e5641406532ef3ff993fdd13cd62356807f6f2a4e3384b3766f55d217596"
     },
     {
-      "name": "CoreLibrary42_00144AA0",
+      "name": "MP2K_event_lfodl",
       "rom_offset": 1329824,
       "original_bytes": 10,
       "sha256": "9d6235bbb05b5eb5cc1efce75cbd43503d66438bce90de23056cddf8bf1ad41a"
     },
     {
-      "name": "CoreLibrary42_00144AAC",
+      "name": "MP2K_event_modt",
       "rom_offset": 1329836,
       "original_bytes": 24,
       "sha256": "c734d511a1b0ea4d505481fc760e8dbdcc7d0e3c3c3b601d08d15a6e7c8e2012"
     },
     {
-      "name": "CoreLibrary42_00144AC4",
+      "name": "MP2K_event_tune",
       "rom_offset": 1329860,
       "original_bytes": 20,
       "sha256": "4e96fbb359b181f6b7735b9f7a21a7a020589d161c418add086baf01f2bba781"
     },
     {
-      "name": "CoreLibrary42_00144AD8",
+      "name": "MP2K_event_port",
       "rom_offset": 1329880,
       "original_bytes": 24,
       "sha256": "3d9067b73920a3d56ed65fd9885a2c9182b5882ede1c618c0c3b279f669e3feb"
     },
     {
-      "name": "Library42AudioDmaUpdate",
+      "name": "m4aSoundVSync",
       "rom_offset": 1329904,
       "original_bytes": 60,
       "sha256": "5e7622d6abce963758619b7ca6e60fae50ea5677d8590b39b031e2027f349797"
@@ -32859,7 +32859,7 @@
       "sha256": "5f12b402b9b956162c1674bdc9063f2d1dcca4104ffe82f673604aba803294c8"
     },
     {
-      "name": "CoreLibrary42_00144DD8",
+      "name": "ChnVolSetAsm",
       "rom_offset": 1330648,
       "original_bytes": 48,
       "sha256": "04988bf8e911a12b477d9aafa24342b68e83960a06796e555869cc67b24bd4d2"
@@ -32871,31 +32871,31 @@
       "sha256": "714a01b18d134b27d7dfce89cd3df71c478b73b7fb42c0bf6c5d2ab17a818fe2"
     },
     {
-      "name": "AudioChannelReleaseCallback",
+      "name": "MP2K_event_endtie",
       "rom_offset": 1331208,
       "original_bytes": 64,
       "sha256": "3e069790b65fccbf8336f5eea85d29e3fbc9fc91a2d6dcd363df78663584ad9d"
     },
     {
-      "name": "CoreLibrary42_00145048",
+      "name": "clear_modM",
       "rom_offset": 1331272,
       "original_bytes": 26,
       "sha256": "2520cbe759e30a49acc9769675f4dad70f7513d26dfe90e4c80f6d885cab3a94"
     },
     {
-      "name": "CoreLibrary42_00145064",
+      "name": "ld_r3_tp_adr_i",
       "rom_offset": 1331300,
       "original_bytes": 10,
       "sha256": "69ccce333a4aaad2f933b7b08a4ea555f66a0a3f2e43f0c4c42ac907334bb51c"
     },
     {
-      "name": "CoreLibrary42_00145070",
+      "name": "MP2K_event_lfos",
       "rom_offset": 1331312,
       "original_bytes": 18,
       "sha256": "1b358d97d45e5b7fbb55e123d8ed45900d32110bb836f0734aff4ec69de05582"
     },
     {
-      "name": "CoreLibrary42_00145084",
+      "name": "MP2K_event_mod",
       "rom_offset": 1331332,
       "original_bytes": 18,
       "sha256": "8eedd3703e7dcd47ea7d7a040bd1ee2a65de573b0da29399688bd1dc711282db"
@@ -32907,475 +32907,475 @@
       "sha256": "eb1dabb1596575e3beec4fded0c77337efbd1ffd8e67a885d26f601a316bb85e"
     },
     {
-      "name": "CoreLibrary42_001465E8",
+      "name": "StepPaletteFade",
       "rom_offset": 1336808,
       "original_bytes": 636,
       "sha256": "d9a4a4fce21053fde896f1b7955d94526cbdb61bd939f349c26ca606de58195b"
     },
     {
-      "name": "CoreLibrary42_00146864",
+      "name": "StepPaletteRotation",
       "rom_offset": 1337444,
       "original_bytes": 842,
       "sha256": "f315953777ebe92523de6f93e71c29276bf329cc34e390dfd3bf3290480cf02d"
     },
     {
-      "name": "func_08146BB0",
+      "name": "StepPaletteScroll",
       "rom_offset": 1338288,
       "original_bytes": 220,
       "sha256": "5e311ddb94b306b5d2582b3c443e2b997c6cc5e0bdb5505aa6527d316f65f233"
     },
     {
-      "name": "func_08146C8C",
+      "name": "StepPaletteFrames",
       "rom_offset": 1338508,
       "original_bytes": 172,
       "sha256": "63c2f26ea4c6a4ce79cab5b3871c89580b78e991b2154aa544b937717c6f399b"
     },
     {
-      "name": "func_08146D38",
+      "name": "StepPaletteSequence",
       "rom_offset": 1338680,
       "original_bytes": 144,
       "sha256": "6900b02127c11e3ca16fa74771408f3a96aa19b4c8ba281c5626c301d7b8c543"
     },
     {
-      "name": "CoreLibrary42_00146DC8",
+      "name": "StopPaletteEffectsInRange",
       "rom_offset": 1338824,
       "original_bytes": 138,
       "sha256": "ae276a4ab91cf0aeb2edfe2754ab1fe8308dc2a500c5a74743e7954e704b24b2"
     },
     {
-      "name": "CoreLibrary42_00146E54",
+      "name": "AddPaletteFade",
       "rom_offset": 1338964,
       "original_bytes": 356,
       "sha256": "89bb3697d39866cbc90ff564ae47c95f390ad586bc60c64ec4368a56e38b0940"
     },
     {
-      "name": "func_08146FB8",
+      "name": "AddPaletteRotation",
       "rom_offset": 1339320,
       "original_bytes": 176,
       "sha256": "b7be698d0807a6ea5956a5ba31f3ac4833e3372357516b75bdab4a152258830b"
     },
     {
-      "name": "func_08147068",
+      "name": "AddPaletteScroll",
       "rom_offset": 1339496,
       "original_bytes": 188,
       "sha256": "e80def105eb467d59836689c72b42ac34657005ea05b0a5ec330aa9914b9fd5e"
     },
     {
-      "name": "UpstreamEntry_147124",
+      "name": "AddPaletteFrames",
       "rom_offset": 1339684,
       "original_bytes": 188,
       "sha256": "96c3e1416428f74dbbc10777d222a03412689d635aec48bdb2b36f14db246618"
     },
     {
-      "name": "func_081471E0",
+      "name": "AddPaletteSequence",
       "rom_offset": 1339872,
       "original_bytes": 168,
       "sha256": "7f806435022cf2d6b921a1ab134ca0250ebd0a7580a6a1ae7b5f9aceb9ef7beb"
     },
     {
-      "name": "func_08147288",
+      "name": "UpdatePaletteEffects",
       "rom_offset": 1340040,
       "original_bytes": 148,
       "sha256": "4035c588f51b727bae6f618a9c6372bd555b37288513d7926347f6511b2acb53"
     },
     {
-      "name": "CoreLibrary42_0014731C",
+      "name": "FadePaletteByScale",
       "rom_offset": 1340188,
       "original_bytes": 200,
       "sha256": "6bfa1e4a9cf767b3b3310c519fb00a774a359c5a8b78e64abd9e5f0c95ef3080"
     },
     {
-      "name": "CoreFrontier_001473E4",
+      "name": "FadePaletteByScales",
       "rom_offset": 1340388,
       "original_bytes": 216,
       "sha256": "7594ed0d02412e92a19ee35ef84da1f24214c1b283fafc6913e0733ee9460d13"
     },
     {
-      "name": "UpstreamEntry_1474BC",
+      "name": "FadeToScaledColors",
       "rom_offset": 1340604,
       "original_bytes": 232,
       "sha256": "994222da52a40324b710c89918ebb1e8606f32ca039e6c1eb84587045cd3463b"
     },
     {
-      "name": "CoreLibrary42_001475A4",
+      "name": "AddToPalette",
       "rom_offset": 1340836,
       "original_bytes": 424,
       "sha256": "632f0ced2c1ba670df8b27d3da9e7c5dd58f0f9aa326348b4c583065858aa4e8"
     },
     {
-      "name": "CoreLibrary42_0014774C",
+      "name": "MakeSepiaColors",
       "rom_offset": 1341260,
       "original_bytes": 144,
       "sha256": "b7bcd7fa2e2c2c909344bacf4b93f81ff48a2731d4c789fd25b4f0f83e51edfb"
     },
     {
-      "name": "func_081477DC",
+      "name": "GetGrayOfColor",
       "rom_offset": 1341404,
       "original_bytes": 82,
       "sha256": "6d11b34a266a2635c722e3f70e8d5cbb027bfaf57c24aaa92173afb1e56620af"
     },
     {
-      "name": "CoreLibrary42_00147830",
+      "name": "MixColors",
       "rom_offset": 1341488,
       "original_bytes": 172,
       "sha256": "79870cb187c40f152b9902a3f01d906d66a49dfe2dbd3de698f0cae9618a0b18"
     },
     {
-      "name": "func_081478DC",
+      "name": "LightenColor",
       "rom_offset": 1341660,
       "original_bytes": 124,
       "sha256": "d3c4fae2ec817303d1d345684018668de7a66349b180379d7c0262e440492ce8"
     },
     {
-      "name": "func_08147958",
+      "name": "DarkenColor",
       "rom_offset": 1341784,
       "original_bytes": 130,
       "sha256": "98312510a1bc78922614639ce6ea2735a66a0378cdb4c011ffe491527277d315"
     },
     {
-      "name": "func_081479DC",
+      "name": "InitializePaletteEffects",
       "rom_offset": 1341916,
       "original_bytes": 80,
       "sha256": "598af876b471bca9f449f072f50250714d7051b25e487fc0f9cf9b68663ef5b5"
     },
     {
-      "name": "func_08147A2C",
+      "name": "DisposePaletteEffects",
       "rom_offset": 1341996,
       "original_bytes": 24,
       "sha256": "63ba2d11ba7b94b78a37aacadaea4f35f6ac50db5af0afe0eef2896be7ed1dc9"
     },
     {
-      "name": "CoreLibrary42_00147A44",
+      "name": "UploadPalette",
       "rom_offset": 1342020,
       "original_bytes": 56,
       "sha256": "5c5a6c1ebf1ad40b2b6cffa5a814609808a6f9138615c7225078e1a0e97ff489"
     },
     {
-      "name": "CoreDependency29_00147A7C",
+      "name": "FadePaletteToBlack",
       "rom_offset": 1342076,
       "original_bytes": 84,
       "sha256": "c511d61a9211f2919941e776d9456b457e0369abd4c9f6f1de85bda84dd74e63"
     },
     {
-      "name": "CoreDependency29_00147AD0",
+      "name": "FadePaletteToWhite",
       "rom_offset": 1342160,
       "original_bytes": 88,
       "sha256": "8fd80098645c1a147acb037e433eca50cad2f6ad1c2894cb399b725a39591727"
     },
     {
-      "name": "CoreLibrary42_00147B28",
+      "name": "FadePaletteToGray",
       "rom_offset": 1342248,
       "original_bytes": 124,
       "sha256": "61e4b5826125411c7970edf800625512c68b6be9a49f151687d0041a30e5e081"
     },
     {
-      "name": "CoreLibrary42_00147BA4",
+      "name": "FadePaletteToSepia",
       "rom_offset": 1342372,
       "original_bytes": 136,
       "sha256": "668f95b60028b5a5163052214ff7c23478edfae5928c6e08b0079411a3d08b98"
     },
     {
-      "name": "CoreLibrary42_00147C2C",
+      "name": "FadePaletteToTint",
       "rom_offset": 1342508,
       "original_bytes": 148,
       "sha256": "d54778cde6d8f6f099b0d2e7dc1b78f1251944aafec9c8f63395c39a2bfe74ac"
     },
     {
-      "name": "CoreLibrary42_00147CC0",
+      "name": "FadePaletteToColor",
       "rom_offset": 1342656,
       "original_bytes": 108,
       "sha256": "aa583c157716fb5364b8c4318e9d748a42c1a280085a3b022edb5bcb4c7f13d4"
     },
     {
-      "name": "CoreFrontier_00147D2C",
+      "name": "FadePaletteToColors",
       "rom_offset": 1342764,
       "original_bytes": 104,
       "sha256": "d5ff1280d27daf8bc4ba85d65a62e451c6194674ca0fc88d3a1d74be3c68afa1"
     },
     {
-      "name": "CoreLibrary42_00147D94",
+      "name": "FadePaletteToMix",
       "rom_offset": 1342868,
       "original_bytes": 148,
       "sha256": "3da56740032ba8767c1d84a3728f372e6e871b4046f81cc285314d39764f743c"
     },
     {
-      "name": "Imported_08147E28_20261030",
+      "name": "FadeToMixedColors",
       "rom_offset": 1343016,
       "original_bytes": 160,
       "sha256": "40e55cb795c51725bcbada370ec2f40fcd84419c6ac41da2a8a2f956e96e65ef"
     },
     {
-      "name": "CoreLibrary42_00147EC8",
+      "name": "FadePaletteLighter",
       "rom_offset": 1343176,
       "original_bytes": 136,
       "sha256": "fd1b74fe2f4d813ebf9936cd9be1c9bd9f2628ff35c38c36e8bacac8ab5ef4f8"
     },
     {
-      "name": "CoreLibrary42_00147F50",
+      "name": "FadePaletteDarker",
       "rom_offset": 1343312,
       "original_bytes": 136,
       "sha256": "78151bd7682c94903464b69aaa4574735ae70586408c269628b15c54486ac760"
     },
     {
-      "name": "CoreFrontier_00147FD8",
+      "name": "StartPaletteRotation",
       "rom_offset": 1343448,
       "original_bytes": 92,
       "sha256": "6144e54fdee6786495020ccfc4bcb32bb6054c251b49946ad0f10f45ba3cc1a6"
     },
     {
-      "name": "CoreLibrary42_00148034",
+      "name": "StartPaletteScroll",
       "rom_offset": 1343540,
       "original_bytes": 80,
       "sha256": "36c511d032603997061f497293582e39d562e02894dd93f2808a3510d531c414"
     },
     {
-      "name": "UpstreamEntry_148084",
+      "name": "StartPaletteFrames",
       "rom_offset": 1343620,
       "original_bytes": 64,
       "sha256": "137ce3e6165274a698c35dd69cc5d9510656b311b7d50cbf3748a46320c5570d"
     },
     {
-      "name": "UpstreamEntry_1480C4",
+      "name": "StartPaletteSequence",
       "rom_offset": 1343684,
       "original_bytes": 64,
       "sha256": "5fb71a5cfd9edd16625d2aa5d664ccf844f4609aabaebaea1a3bbd72d791e6bf"
     },
     {
-      "name": "func_08148104",
+      "name": "ScaleColors",
       "rom_offset": 1343748,
       "original_bytes": 70,
       "sha256": "833c638929e574f7f7d3c64a5fe8cf7ec1ab83317c7be0a0ce535d735fb747e1"
     },
     {
-      "name": "func_0814814C",
+      "name": "ScaleColorsRgb",
       "rom_offset": 1343820,
       "original_bytes": 94,
       "sha256": "7c18562740c16c4463ee3186633f2da456b94fa9bd796a8218d80bab4c366b61"
     },
     {
-      "name": "func_081481AC",
+      "name": "MakeGrayColors",
       "rom_offset": 1343916,
       "original_bytes": 104,
       "sha256": "78da703257d77b8e77b7b0a963983c6f5970587bd0baa294ebef18bb07d9f7ad"
     },
     {
-      "name": "func_08148214",
+      "name": "TintColors",
       "rom_offset": 1344020,
       "original_bytes": 94,
       "sha256": "dd0d291f9f42ffc5f570bc5a0504a9be9c9e5f25f814b35484600f58f62ddacf"
     },
     {
-      "name": "func_08148274",
+      "name": "MixColorArray",
       "rom_offset": 1344116,
       "original_bytes": 94,
       "sha256": "77578b96e7777cc5897cb9786576649242f1a711001f86bc8f1d8ad071f60d12"
     },
     {
-      "name": "func_081482D4",
+      "name": "LightenColors",
       "rom_offset": 1344212,
       "original_bytes": 66,
       "sha256": "81cc1a8ead97ce30e09fe20ec7b26b7f41ebabe8ad2f298528792fcd4c10cb3b"
     },
     {
-      "name": "func_08148318",
+      "name": "DarkenColors",
       "rom_offset": 1344280,
       "original_bytes": 66,
       "sha256": "e29da362bad3db6467e5f9b543cacca5925e205bc82d1952761077502cf00776"
     },
     {
-      "name": "func_0814835C",
+      "name": "FillColors",
       "rom_offset": 1344348,
       "original_bytes": 40,
       "sha256": "2cb42e006df902f2b77dd882e42fc102823d846c5131f2dbfdb0f7da3358d404"
     },
     {
-      "name": "CoreLibrary42_00148384",
+      "name": "ScaleColor",
       "rom_offset": 1344388,
       "original_bytes": 104,
       "sha256": "085c32dc2f53c7f77fa8fd970d16517819720a0a30969c0e59ae2b005eed0a2e"
     },
     {
-      "name": "CoreLibrary42_001483EC",
+      "name": "TintColor",
       "rom_offset": 1344492,
       "original_bytes": 128,
       "sha256": "2b71a6f14806aa24c33633a4e499c84ef5e37ad1e757ed2f72f99606032ebedb"
     },
     {
-      "name": "Registered39_0014846C",
+      "name": "IsPaletteEffect",
       "rom_offset": 1344620,
       "original_bytes": 44,
       "sha256": "33354cb4293285b3d74f35df9241fd89603b74f58090753e511c8a2528068e04"
     },
     {
-      "name": "CoreFrontier_00148498",
+      "name": "StopPaletteEffect",
       "rom_offset": 1344664,
       "original_bytes": 52,
       "sha256": "a5a77ec905da05d97efb82f55d91c2d7d28fda68a023a087810422bcc5cf1542"
     },
     {
-      "name": "CoreFrontier_001484CC",
+      "name": "FreeFinishedPaletteEffect",
       "rom_offset": 1344716,
       "original_bytes": 76,
       "sha256": "8bd375f442aca67c3b8b1e1d379ca3a9d1e087dd485512964c238f8e86cab153"
     },
     {
-      "name": "func_08148518",
+      "name": "PausePaletteEffect",
       "rom_offset": 1344792,
       "original_bytes": 18,
       "sha256": "ac937ddb861d1bfd44da72c11370e6cf428947fe8f9ca5049ae2fec559368083"
     },
     {
-      "name": "func_0814852C",
+      "name": "ResumePaletteEffect",
       "rom_offset": 1344812,
       "original_bytes": 18,
       "sha256": "b8695f37c4678ca24e0f44ebefb638adbd6782e6df8d7037d1c73877c5eaacc5"
     },
     {
-      "name": "func_08148540",
+      "name": "StopAllPaletteEffects",
       "rom_offset": 1344832,
       "original_bytes": 72,
       "sha256": "f8eb301ee75a659917df187292be7eba4d91e82632d7888dd64a756a56387b21"
     },
     {
-      "name": "func_08148588",
+      "name": "PauseAllPaletteEffects",
       "rom_offset": 1344904,
       "original_bytes": 36,
       "sha256": "621879da48ba5ebcbbbcb0cae4e1ad2f844ea3a48a0ab1e9971ac5da9adf93a7"
     },
     {
-      "name": "func_081485AC",
+      "name": "ResumeAllPaletteEffects",
       "rom_offset": 1344940,
       "original_bytes": 36,
       "sha256": "3c1c74699ea34f5f2fcc73abf8bd6c9260ea57b7466841785216260a292fd1d4"
     },
     {
-      "name": "func_081485D0",
+      "name": "GetPaletteEffectState",
       "rom_offset": 1344976,
       "original_bytes": 4,
       "sha256": "1c12c5c8ed673f4bf4306b046be164b2b946e87c391044609d4379f3c960a009"
     },
     {
-      "name": "sub_081485D4",
+      "name": "IsPaletteEffectFinished",
       "rom_offset": 1344980,
       "original_bytes": 18,
       "sha256": "6834455ea9467d9e13f4a63bb70fd55dfad3f773e4d00f9d696c839ce07ab685"
     },
     {
-      "name": "func_081485E8",
+      "name": "GetPaletteEffectKind",
       "rom_offset": 1345000,
       "original_bytes": 22,
       "sha256": "01b13a8c1f80e1b12c25a8d44629c9f43be1a492541889532d39438983e4e9f9"
     },
     {
-      "name": "func_08148600",
+      "name": "FreePaletteEffectWhenDone",
       "rom_offset": 1345024,
       "original_bytes": 10,
       "sha256": "02a9bf9cf29d526c703ae07fe5f90b6251b0d1b39a3b0323d1ae7db47970053e"
     },
     {
-      "name": "func_0814860C",
+      "name": "SetPaletteRotationDurations",
       "rom_offset": 1345036,
       "original_bytes": 32,
       "sha256": "3b56c56581f0654fff8ec132f19f1f2ab31ac091b3caca7676572bcbd135ae46"
     },
     {
-      "name": "UpstreamEntry_14862C",
+      "name": "SetPaletteRotationDistance",
       "rom_offset": 1345068,
       "original_bytes": 16,
       "sha256": "41ec5d793676a9c528f310e0c963ce33f525f8eb808abf9ffcfca66affce80ef"
     },
     {
-      "name": "func_0814863C",
+      "name": "SetPaletteEffectDurations",
       "rom_offset": 1345084,
       "original_bytes": 72,
       "sha256": "ae553edc8551eb20386331f843c7f366bbe557f3430814feb9a06c6f8ae04cc2"
     },
     {
-      "name": "func_08148684",
+      "name": "SetPaletteFadeWithBackdrop",
       "rom_offset": 1345156,
       "original_bytes": 36,
       "sha256": "34254f88734701c96f06dc209742fc524305d5c09fb1716c022ecdbff3f45f01"
     },
     {
-      "name": "func_081486A8",
+      "name": "SetPaletteEffectLoop",
       "rom_offset": 1345192,
       "original_bytes": 30,
       "sha256": "2d3a4715fca7057842c5e8c68ced307d0bf4c62bce6e2ab6ea1e2c9176a395e5"
     },
     {
-      "name": "Registered39_001486C8",
+      "name": "SetPaletteFadeHalfSpeed",
       "rom_offset": 1345224,
       "original_bytes": 60,
       "sha256": "2ffaf4445f0a44d8fc8bb72d9edb82b2b4161847d61a623216deac9164728166"
     },
     {
-      "name": "CoreLibrary42_00148704",
+      "name": "SetPaletteFadePhases",
       "rom_offset": 1345284,
       "original_bytes": 52,
       "sha256": "edf19775ab52d8baf7d582e65949e9c0a442fd7a02c982226e7cdeb0fc00c4b4"
     },
     {
-      "name": "CoreLibrary42_00148738",
+      "name": "GetPaletteEffect",
       "rom_offset": 1345336,
       "original_bytes": 2,
       "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
     },
     {
-      "name": "CoreLibrary42_0014873C",
+      "name": "GetPaletteEffectHandle",
       "rom_offset": 1345340,
       "original_bytes": 2,
       "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
     },
     {
-      "name": "CoreLibrary42_00148740",
+      "name": "StepPaletteFadeAtSpeed",
       "rom_offset": 1345344,
       "original_bytes": 72,
       "sha256": "87056e169aa2d1c26feb4ec92c4ae61e3ab951dcb53eeee6b87a619ea757d330"
     },
     {
-      "name": "func_08148788",
+      "name": "SetPathCellFromMap",
       "rom_offset": 1345416,
       "original_bytes": 166,
       "sha256": "327f512bf29c1afaabfc122295fee14899175d97f2eea68fcdb116501d915a19"
     },
     {
-      "name": "CoreLibrary42_00148830",
+      "name": "ResetPathSearchQueue",
       "rom_offset": 1345584,
       "original_bytes": 48,
       "sha256": "3e6ce418abc496ebf446552e3f59b174665fbf1fb34a8530de3852b420fb29bf"
     },
     {
-      "name": "CoreFrontier_00148860",
+      "name": "QueuePathSearch",
       "rom_offset": 1345632,
       "original_bytes": 178,
       "sha256": "b32d8e98e4968ccb4b9e9d52766ad7c0cb4342757ea14207c01bc9c33a3c346a"
     },
     {
-      "name": "CoreFrontier_00148914",
+      "name": "RunQueuedPathSearches",
       "rom_offset": 1345812,
       "original_bytes": 242,
       "sha256": "d373974fcb4a036be57f1cd67c844163c5f1e26d3a3c2c69e4023e166e824b86"
     },
     {
-      "name": "func_08148A08",
+      "name": "IgnorePathSearch",
       "rom_offset": 1346056,
       "original_bytes": 2,
       "sha256": "c7dfbb7d02759eacb64dbc916c1bb6f21eabaff1c1032ea5c9176abf7fd28df8"
     },
     {
-      "name": "TraceBattlePathSegment",
+      "name": "TracePath",
       "rom_offset": 1346060,
       "original_bytes": 140,
       "sha256": "7458142da4b7b42a4301a0ffdb3f8142bdacf6a2691d040b747624aff7c5e594"
     },
     {
-      "name": "ParityUpstream_08148A98",
+      "name": "SplitLongPathSteps",
       "rom_offset": 1346200,
       "original_bytes": 198,
       "sha256": "1146164b6e42e6c4f5c69157f38e9fa0a2c197ab064663fcbac50dadcf77e057"
     },
     {
-      "name": "CoreLibrary42_00148B60",
+      "name": "StepPathSearch",
       "rom_offset": 1346400,
       "original_bytes": 1488,
       "sha256": "8db0c7cecd28352409179887122d5fe4632fdb729a3213a1e8889517c07091e2"
@@ -33387,73 +33387,73 @@
       "sha256": "4fd1985826eb23f378373a2c0c6b5f5cf92b42998780ce40565667f8973a7fdf"
     },
     {
-      "name": "InitializeBattleObjectStatePool",
+      "name": "InitializePathSearches",
       "rom_offset": 1347916,
       "original_bytes": 72,
       "sha256": "10fd8ac2c2575a0eb915fcfd3335cc66f28159fff8b0f59a44d4a7c7c0118325"
     },
     {
-      "name": "SetBattleGridCellFlag",
+      "name": "SetPathCellBlocked",
       "rom_offset": 1347988,
       "original_bytes": 44,
       "sha256": "6fe4865867b535f34d90b43904e6d7bad64a5df282ad3577f41f1b418f2d9bed"
     },
     {
-      "name": "InitializeBattleGridCell",
+      "name": "SetPathCell",
       "rom_offset": 1348032,
       "original_bytes": 112,
       "sha256": "305574d4aba4fff7343bb4f95606fab1e204c90d325017fce61d7b71c9de6c79"
     },
     {
-      "name": "SetBattleObjectAuxiliaryBytes",
+      "name": "SetPathSearchLimits",
       "rom_offset": 1348144,
       "original_bytes": 56,
       "sha256": "59e1398068273a8d76deb09b33d919faabe393a773217e3421d65f8fbbb41c82"
     },
     {
-      "name": "ClearActiveBattleObjectTransientState",
+      "name": "RestartPathSearchIfStarted",
       "rom_offset": 1348200,
       "original_bytes": 64,
       "sha256": "86ab06039ab12b625b86bfdccf3a40534a393b8b4a40e3344ec4b8c24dccfbe5"
     },
     {
-      "name": "ClearBattleObjectTransientState",
+      "name": "RestartPathSearch",
       "rom_offset": 1348264,
       "original_bytes": 40,
       "sha256": "5daf78a90318c1b4fa195e24649b67edb1ade271adefa1c54dc7d051b7bd1dec"
     },
     {
-      "name": "TraceBattlePathUntilCellType15",
+      "name": "GetPath",
       "rom_offset": 1348304,
       "original_bytes": 152,
       "sha256": "839a0ac5089654dcfd36f73cf9fdb2333bf0991eed217fc4fe0f53579355ffe2"
     },
     {
-      "name": "IsBattleObjectStateFour",
+      "name": "IsPathSearchDone",
       "rom_offset": 1348456,
       "original_bytes": 28,
       "sha256": "59a55d5ff53cbd7842e3dcf3dd0d3a7ef0fe5d9d0af191146eb8a6830a8661e1"
     },
     {
-      "name": "GetBattleCoordinateOccupant",
+      "name": "IsSquareReachable",
       "rom_offset": 1348484,
       "original_bytes": 38,
       "sha256": "4605e25324720df73f41cd669ff500cc0ec069a6e28ff348c882526833bf076f"
     },
     {
-      "name": "GetBattleCoordinateValue",
+      "name": "GetPathCost",
       "rom_offset": 1348524,
       "original_bytes": 20,
       "sha256": "3c1186528daad4a759110ad03bc369281d0496ddd17d6059e37159cfd8afa1e3"
     },
     {
-      "name": "SelectAvailableBattleObject",
+      "name": "AllocatePathSearch",
       "rom_offset": 1348544,
       "original_bytes": 92,
       "sha256": "69277120696654f8d7f0adade94ac879f5e77cd321fb9279779b6e5cdd62d677"
     },
     {
-      "name": "ClearBattleObjectStateFlag",
+      "name": "FreePathSearch",
       "rom_offset": 1348636,
       "original_bytes": 16,
       "sha256": "062ed50a457e582693d70157a954f4dcb76d72f285d9cec316be20e8b0437e26"
@@ -33465,37 +33465,37 @@
       "sha256": "ce26dd719323641c1c4cbfa501368306ce6e31e193dabce7e84c7067f7590130"
     },
     {
-      "name": "Embedded42_00A38D24",
+      "name": "ResolveObjectPriorities",
       "rom_offset": 10718500,
       "original_bytes": 378,
       "sha256": "3b42afcc86b8884b9a3cee6a4020c8bd572ca944a0d045a08c4e8fbd9acdde60"
     },
     {
-      "name": "Embedded42_00A38EA0",
+      "name": "IsSpriteOnScreen",
       "rom_offset": 10718880,
       "original_bytes": 296,
       "sha256": "1e988998a21067596046e2b303da1ad9b6924c18146f396ce0bf5f6e038433c7"
     },
     {
-      "name": "Embedded42_00A38FC8",
+      "name": "GetSpritePartBounds",
       "rom_offset": 10719176,
       "original_bytes": 300,
       "sha256": "dc63f6339d2ef8544bb75d43bd3c8fa20deaf956246455ce3711906f62bf76a4"
     },
     {
-      "name": "TaskOrderComparison",
+      "name": "IsObjectBehind",
       "rom_offset": 10719476,
       "original_bytes": 104,
       "sha256": "164b436920e03fe2d4230cf06ed45e11d9840478c760e2f4f21cfabd440bde11"
     },
     {
-      "name": "ParityUpstream_08A3915C",
+      "name": "DrawSpriteWithPriorities",
       "rom_offset": 10719580,
       "original_bytes": 764,
       "sha256": "ce5416f21676ea64415b11aa832634fddd97e304b2d6ae29bb0a5e42828a1afc"
     },
     {
-      "name": "Embedded42_00A39458",
+      "name": "AppendMappedSpriteParts",
       "rom_offset": 10720344,
       "original_bytes": 672,
       "sha256": "f9b0df02f105c9e072c2b59665bc643bcd2433bc3b2a783acb1c6cfff696a2f0"
@@ -33531,13 +33531,13 @@
       "sha256": "6515cdef1ed8aa656d53d81b6200b25eb3a3519175620327cd77f616abe6442b"
     },
     {
-      "name": "Embedded42_00A39774",
+      "name": "InsertObjectByDepth",
       "rom_offset": 10721140,
       "original_bytes": 98,
       "sha256": "b21c0578abfdaf9a34a159866c02dc1bea9358135ead84cc03969398fe32590b"
     },
     {
-      "name": "Embedded42_00A397D8",
+      "name": "DrawMappedSprite",
       "rom_offset": 10721240,
       "original_bytes": 172,
       "sha256": "52ab02d39a6fbf6800eaeb287db80a05be160c8b999f534300eeeff1ceff6056"
@@ -33567,86 +33567,86 @@
       "sha256": "e61d6928eb8039a1fa6795a6d8f15d31a6c9dd7a69f754ff0008375fc65ab265"
     },
     {
-      "name": "UpstreamEntry_FE1638",
+      "name": "GetShiftedRegister",
       "rom_offset": 16651832,
       "original_bytes": 306,
       "sha256": "4bc5020c90c1576f7a450b3d732a65e1ef45694210e1f382c84385f7d4db5fa8"
     },
     {
-      "name": "DebugMonitorPlantStep_FE176C",
+      "name": "PlantStepBreakpoint",
       "rom_offset": 16652140,
       "original_bytes": 164,
       "sha256": "90f9c2737d63793109d017ce5e367c9eb800cd78a5a5cfb73c63272de274a039"
     },
     {
-      "name": "DebugMonitorCondition_FE1810",
+      "name": "IsConditionMet",
       "rom_offset": 16652304,
       "original_bytes": 224,
       "sha256": "dc5b00a78aec3ace0c2b4f2aadb4901106be69841e15506ab5b0a3d7949fcb7a"
     },
     {
-      "name": "UpstreamEntry_FE18F0",
+      "name": "GetNextThumbAddress",
       "rom_offset": 16652528,
       "original_bytes": 530,
       "sha256": "dafff538ab600b03109e62e1c0af803882cbdffcdca40fbad0a8ac8127eaa624"
     },
     {
-      "name": "DebugMonitorNextPc_FE1B04",
+      "name": "GetNextArmAddress",
       "rom_offset": 16653060,
       "original_bytes": 964,
       "sha256": "a107315d7171c1eca2e71189f8813ffc3bbb688217bc4d59bd701cb30a610e31"
     },
     {
-      "name": "DebugMonitorStep_FE1EC8",
+      "name": "PlantNextStep",
       "rom_offset": 16654024,
       "original_bytes": 60,
       "sha256": "479ab8fad29798790b2854f761ee96897aa7ed50f6b60eee68b22ae48b33dc66"
     },
     {
-      "name": "UpstreamEntry_FE1F04",
+      "name": "HandleStepBreakpoint",
       "rom_offset": 16654084,
       "original_bytes": 200,
       "sha256": "b62ddbccc9b5e0127b4d51b31beb0d48f0712658bf3aa1da4e93cd8768a15144"
     },
     {
-      "name": "DebugMonitorEndStep_FE1FCC",
+      "name": "EndStep",
       "rom_offset": 16654284,
       "original_bytes": 44,
       "sha256": "cbc18044d106e7063247dac15b27f62ed3c0c81a85a0639ef22b97ed294e3b63"
     },
     {
-      "name": "DebugMonitorFlashProbe_FE211C",
+      "name": "DetectFlashCartridge",
       "rom_offset": 16654620,
       "original_bytes": 308,
       "sha256": "20cf26d8a1904e7ccaaea1961109ae836698dceee79f0f15615bdc9ccf9562dd"
     },
     {
-      "name": "DebugMonitorFlashErase_FE2250",
+      "name": "EraseFlashCartridgeBottomBoot",
       "rom_offset": 16654928,
       "original_bytes": 302,
       "sha256": "881f79151966c21e3bcebe263e0b303588306313a04dd6151d5e156990ec5b27"
     },
     {
-      "name": "DebugMonitorFlashErase_FE2380",
+      "name": "EraseFlashCartridgeTopBoot",
       "rom_offset": 16655232,
       "original_bytes": 308,
       "sha256": "6d6aca18e7721e945dba95c18005d6470f6a8c2ded36bf81b7319f65ccdc644a"
     },
     {
-      "name": "DebugMonitorFill_FE24B4",
+      "name": "FillMonitorMemory",
       "rom_offset": 16655540,
       "original_bytes": 352,
       "sha256": "bc7c53bbcc70180d26bfda03549183ec4770150dd89fa5839afad83f4caf48d1"
     },
     {
-      "name": "UpstreamEntry_FE2614",
+      "name": "EraseFlashCartridge",
       "rom_offset": 16655892,
       "original_bytes": 34,
       "sha256": "777288cb21c4ca06f8b9df0e61ee49329532534f1e3f1e122373ad9e4b8354a1"
     }
   ],
-  "module_set_sha256": "13bd9077baa924431ac0b85f21bbc6422627d3d1ec1f6039ccb4c777221a54ae",
-  "function_table_sha256": "bccdaf733aeef499c06eeeb0100fed91f4729cff30d88d6a0948c4cc8e44bfc1",
+  "module_set_sha256": "c7d7fa2bcf4a7e8c7770d0ff3c9025a363dc10983dbff1c1a6a2b42da7acec18",
+  "function_table_sha256": "e1c8e35f1002a03f8aeddecc58a27c2c9439c25706d0a4c9573bc6ba50c128d7",
   "function_range_count": 5893,
   "provenance": "Regenerated from the integrated build that folded the December 3 reconstruction snapshot into the master selection."
 }

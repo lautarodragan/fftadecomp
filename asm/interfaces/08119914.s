@@ -52,8 +52,6 @@
 .thumb_set ProjectTargetActor, 0x080dd749
 .global QueryActorAvailability
 .thumb_set QueryActorAvailability, 0x080d3b55
-.global ReadDisplayMask
-.thumb_set ReadDisplayMask, 0x080035a9
 .global ReadRecordDirection
 .thumb_set ReadRecordDirection, 0x080dbc89
 .global RemoveTaskBranch
@@ -70,8 +68,6 @@
 .set gCoordinateResource, 0x088f58e0
 .global gDirectionOffsets
 .set gDirectionOffsets, 0x08149f78
-.global gDisplayShadow
-.set gDisplayShadow, 0x03000940
 .global gLatePalette
 .set gLatePalette, 0x0894abf0
 .global gOpening

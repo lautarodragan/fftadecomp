@@ -80,7 +80,7 @@ typedef struct {
 extern State0807F168 *data_03002818;
 extern Table data_03002730;
 extern Display0807F168 data_03000E30;
-extern InputState0807F168 data_03000000;
+extern InputState0807F168 gKeys;
 extern TileRenderer0807F168 data_030009E0[];
 extern Unit0807F168 *data_030027F4;
 extern u32 data_030027D4;
@@ -88,8 +88,8 @@ extern u8 data_02003CB0[];
 extern u8 data_06014300[];
 extern u8 data_0894EAF4[];
 extern u8 data_0894EB80[];
-extern u8 data_03000990[];
-extern u8 data_03000E80[];
+extern u8 gBackground3[];
+extern u8 gBackground1[];
 /* 0x0200F242..0x0200F245 are named by this function's literal pools only. */
 extern u8 data_0200F242;
 extern u8 data_0200F243;
@@ -108,14 +108,14 @@ extern const u8 *func_080CB808(Unit0807F168 *unit);
 extern u8 *func_080CB868(u8 *buffer, Unit0807F168 *unit);
 extern void func_080CB8D4(void *object, u8 index);
 extern const u8 *func_080CB928(Unit0807F168 *unit);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u8 func_080C8240(void *data);
 extern u16 func_080C9314(const void *data);
 extern void OpenHelpDialog(void *context, u16 value, void *first, void *second);
 extern u16 UpdateDialog(void);
 extern void func_0808A604(u8, u8);
 extern void func_080748AC(void *state);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 extern void func_08087554(u8 period, u8 phase);
 extern void func_0807F7B4(u32, u8 *);
 
@@ -172,7 +172,7 @@ void func_0807F168(u32 index, u8 *state)
         data_03002818->field_1d09 |= 1;
         resource = func_080CB808(data_03002818->unit);
         func_080CB868(buffer, data_03002818->unit);
-        func_0814186C(buffer, data_06014300, ((u32)resource << 10) >> 11);
+        CpuSet(buffer, data_06014300, ((u32)resource << 10) >> 11);
         if (func_080C8240(data_03002818->unit))
             func_080CB8D4((u8 *)data_03002818 + 0x2E8,
                           func_080CB7C0(data_03002818->unit, 0));
@@ -200,7 +200,7 @@ void func_0807F168(u32 index, u8 *state)
         data_03002818->saved_mode = data_03002818->mode;
         data_03002818->counter = 0;
         data_03002818->mode = 3;
-        OpenHelpDialog(data_02003CB0, value, data_03000990, data_03000E80);
+        OpenHelpDialog(data_02003CB0, value, gBackground3, gBackground1);
         *state = 27;
         break;
     case 27:
@@ -212,17 +212,17 @@ void func_0807F168(u32 index, u8 *state)
             data_03002818->timer = 15;
             *state = 28;
         }
-        data_03000000.held = 0;
-        data_03000000.pressed = 0;
+        gKeys.held = 0;
+        gKeys.pressed = 0;
         break;
     case 28:
-        data_03000000.held = 0;
-        data_03000000.repeated = 0;
-        data_03000000.pressed = 0;
+        gKeys.held = 0;
+        gKeys.repeated = 0;
+        gKeys.pressed = 0;
         if (data_03002818->timer != 0) {
             data_03002818->timer--;
-            data_03000000.held = 0;
-            data_03000000.pressed = 0;
+            gKeys.held = 0;
+            gKeys.pressed = 0;
         } else {
             *state = 2;
         }
@@ -252,9 +252,9 @@ void func_0807F168(u32 index, u8 *state)
         func_0808A604(2, 3);
         data_03002818->timer = (data_03002818->timer + 1) % 240;
         if (data_03002818->step == 4)
-            func_08141540(0x8e);
+            PlaySound(0x8e);
         if (--data_03002818->step == 0) {
-            func_08006ADC(&data_03002730, 2, (u32)func_0807F7B4);
+            SetRoutine(&data_03002730, 2, (u32)func_0807F7B4);
             *state = data_0200F242;
             data_0200F242 = data_0200F243;
         }

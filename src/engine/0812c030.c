@@ -72,7 +72,7 @@ typedef struct {
 } ItemListState;
 
 extern const ItemMetadata g_table_0855AE4C[];
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
+extern void (*gClearBytes[])(void *, u32);
 
 void func_0812C030(ItemListState *state, Item *item)
 {
@@ -119,6 +119,6 @@ void func_0812C030(ItemListState *state, Item *item)
         record->secondary = 1;
         record->id = 0;
         if (record->primary)
-            g_callbacks_0836D4B8[0](record, sizeof(*record));
+            gClearBytes[0](record, sizeof(*record));
     }
 }

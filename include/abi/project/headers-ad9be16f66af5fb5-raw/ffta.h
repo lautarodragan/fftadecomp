@@ -43,7 +43,7 @@ extern u32 EnumerateLocationNeighbors(u32 location,u8 *output);
 extern u32 FindLocationRoute(u32 start,u32 target,u8 *route);
 extern u32 AreLocationsAdjacent(u32 first,u32 second);
 extern u32 ResolveAssociatedLocation(u32 index);
-extern u32 NextRandom15(void);
+extern u32 NextRandom(void);
 extern u32 UnsignedRemainder(u32 dividend,u32 divisor);
 
 typedef char AssociationSize[sizeof(AssociationIndex)==2?1:-1];

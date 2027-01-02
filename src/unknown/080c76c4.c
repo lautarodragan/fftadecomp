@@ -33,25 +33,25 @@ typedef void (*BufferCopier080C76C4)(void *destination,
                                     const void *source, u32 size);
 
 extern InputState080C76C4 data_02015738;
-extern SystemState080C76C4 data_030028A0;
+extern SystemState080C76C4 gLink;
 extern State080C76C4 data_020158B0;
 extern u8 data_02015960[];
 extern GlobalState080C76C4 g_state_02000000;
-extern BufferCopier080C76C4 const data_0836D4BC[];
+extern BufferCopier080C76C4 const gCopyBytes[];
 
-extern s32 func_08004D68(void);
+extern s32 IsCableAlive(void);
 extern u8 func_080C5F94(void *context);
 
 static inline u8 input_blocked(void)
 {
     if (data_02015738.flags & 0x40) {
         if (data_02015738.flags & 0x80)
-            return func_08004D68() != 1;
+            return IsCableAlive() != 1;
         return 0;
     }
     if (((data_02015738.flags & 0x20) || data_02015738.count > 13) &&
-        (data_030028A0.busy != 0 ||
-         (data_030028A0.mode != 3 && data_030028A0.ticks > 16)))
+        (gLink.busy != 0 ||
+         (gLink.mode != 3 && gLink.ticks > 16)))
         return 1;
     if (data_02015738.flags & 8)
         return 1;
@@ -74,7 +74,7 @@ u8 func_080C76C4(void)
     if (result == 0) {
         g_state_02000000.unknown_3C32 = data_02015960[0];
         g_state_02000000.unknown_3C33 = data_02015960[1];
-        data_0836D4BC[0](g_state_02000000.unknown_3C34, data_02015960 + 2, 8);
+        gCopyBytes[0](g_state_02000000.unknown_3C34, data_02015960 + 2, 8);
     }
     return result;
 }

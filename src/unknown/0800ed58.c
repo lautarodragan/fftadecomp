@@ -9,7 +9,7 @@ typedef struct {
 } CircleSpan;
 
 extern u8 data_02009160;
-extern s32 func_08141870(s32 numerator, s32 denominator);
+extern s32 Div(s32 numerator, s32 denominator);
 extern void func_0800E878(s16 center_x, s16 center_y, u16 radius,
                           CircleSpan *spans, u8 clip, u8 side);
 
@@ -29,10 +29,10 @@ static inline void fill_wide_ellipse(s16 center_x, s16 center_y,
         s16 row;
 
         if (x != previous_x) {
-            scaled_x = func_08141870(x * radius_y, radius_x);
+            scaled_x = Div(x * radius_y, radius_x);
             previous_x = x;
         }
-        scaled_y = func_08141870(y * radius_y, radius_x);
+        scaled_y = Div(y * radius_y, radius_x);
 
         left = center_x - x;
         right = center_x + x + data_02009160;
@@ -87,10 +87,10 @@ static inline void fill_tall_ellipse(s16 center_x, s16 center_y,
         s16 row;
 
         if (y != previous_y) {
-            scaled_y = func_08141870(y * radius_x, radius_y);
+            scaled_y = Div(y * radius_x, radius_y);
             previous_y = y;
         }
-        scaled_x = func_08141870(x * radius_x, radius_y);
+        scaled_x = Div(x * radius_x, radius_y);
 
         left = center_x - scaled_y;
         right = center_x + scaled_y + data_02009160;

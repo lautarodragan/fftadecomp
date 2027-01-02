@@ -42,9 +42,9 @@ extern const u8 data_08149DF3[];
 extern const u8 data_08149DF6[];
 extern const u8 data_08149DF9[];
 
-extern void *func_081443FC(void *destination, const void *source, u32 bytes);
-extern u16 func_08141860(s16 horizontal, s16 vertical);
-extern u32 func_08141898(u32 value);
+extern void *memcpy(void *destination, const void *source, u32 bytes);
+extern u16 ArcTan2(s16 horizontal, s16 vertical);
+extern u32 Sqrt(u32 value);
 extern void *func_080D5DD4(const void *header, int index, int x, int y,
                            int height, int mode, int palette);
 extern void SetSpriteRepeatCount(void *object, int value);
@@ -88,18 +88,18 @@ int func_081031AC(void *owner, Descriptor *d, State *s)
     case 0x100:
         dx = s->to.x - s->from.x;
         dy = s->to.y - s->from.y;
-        s->direction = func_08141860(dx, dy) >> 12;
+        s->direction = ArcTan2(dx, dy) >> 12;
         s->sprite = func_080D5DD4(data_08502A10, 0xd, s->from.x, s->from.y, 0x393, 6, 0);
         SetSpriteRepeatCount(s->sprite, -1);
         SetSpriteVisible(s->sprite, 0);
         d->phase++;
         break;
     case 0x101:
-        func_081443FC(option_01, data_08149DF0, sizeof(option_01));
-        func_081443FC(limit, data_08149DF3, sizeof(limit));
-        func_081443FC(base, data_08149DF6, sizeof(base));
-        func_081443FC(cap, data_08149DF9, sizeof(cap));
-        distance = (u16)func_08141898(((s->to.x - s->from.x) * (s->to.x - s->from.x) +
+        memcpy(option_01, data_08149DF0, sizeof(option_01));
+        memcpy(limit, data_08149DF3, sizeof(limit));
+        memcpy(base, data_08149DF6, sizeof(base));
+        memcpy(cap, data_08149DF9, sizeof(cap));
+        distance = (u16)Sqrt(((s->to.x - s->from.x) * (s->to.x - s->from.x) +
                                        (s->to.y - s->from.y) * (s->to.y - s->from.y)) << 8) >> 4;
         if (distance > limit[s->index])
             v = base[s->index];

@@ -40,7 +40,7 @@ extern struct TaskSystem gTaskSystem;
 extern struct KeyState gKeys;
 extern u8 gResumeState,gWaitWindow,gEntryCount;
 extern const u8 gCategoryTypes[];
-extern void *CopyCategoryTypes(void*,const void*,u32);
+extern void *memcpy(void*,const void*,u32);
 extern void DrawAbilityList(int);
 extern u32 BuildAbilityList(int,u8,void*);
 extern const u16 *GetWindowText(int,int,int,int);
@@ -50,7 +50,7 @@ extern void RefreshAbilityPreview(void),ActivatePane(void*),HidePane(void*);
 extern void SetWindowState(int,u16);
 extern u32 PollAbilitySelection(int,u16),RecalculateUnitByte8(const struct Unit*);
 extern void PlaySound(u16);
-extern void SetChildTask(struct TaskSystem*,u8,void(*)(void*,u8*),u8);
+extern void SetRoutineAtStep(struct TaskSystem*,u8,void(*)(void*,u8*),u8);
 extern void AbilityChildPrimary(void*,u8*),AbilityChildOther(void*,u8*);
 extern void ResetUnitPreview(int),LoadUnitPreview(struct Unit*),RefreshPane(void*,int);
 
@@ -84,7 +84,7 @@ extern void ResetUnitPreview(int),LoadUnitPreview(struct Unit*),RefreshPane(void
 void AdvanceAbilityAssignmentSelection(void *unused,u8 *state)
 {
     u8 category_types[4];
-    CopyCategoryTypes(category_types,gCategoryTypes,4);
+    memcpy(category_types,gCategoryTypes,4);
     switch (*state) {
     case 0: {
         int row,remaining;
@@ -179,8 +179,8 @@ void AdvanceAbilityAssignmentSelection(void *unused,u8 *state)
     case 8:
         if (gAbilityContext->filter==1) {
             gAbilityContext->filter=1;
-            SetChildTask(&gTaskSystem,7,AbilityChildPrimary,2);
-        } else SetChildTask(&gTaskSystem,7,AbilityChildOther,2);
+            SetRoutineAtStep(&gTaskSystem,7,AbilityChildPrimary,2);
+        } else SetRoutineAtStep(&gTaskSystem,7,AbilityChildOther,2);
         *state=16;
         break;
     case 16:

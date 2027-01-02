@@ -19,6 +19,6 @@ struct TurnRosterView {
 typedef char TurnUnitSize[(sizeof(struct TurnUnit)==264)?1:-1];
 typedef char TurnRecordsOffset[((u32)&((struct TurnContext*)0)->records==0xd6c)?1:-1];
 typedef char TurnRosterOffset[((u32)&((struct TurnRosterView*)0)->roster==0xe18)?1:-1];
-extern void (*const gTurnContextClear)(u8*,s32);
-extern void (*volatile const gTurnUnitCopy)(u8*,const u8*,s32);
+extern void (*const gClearBytes)(u8*,s32);
+extern void (*volatile const gCopyBytes)(u8*,const u8*,s32);
 extern s32 CollectTurnUnitRecords(const void*,struct TurnUnitRecord**);

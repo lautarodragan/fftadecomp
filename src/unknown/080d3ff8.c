@@ -12,11 +12,11 @@ typedef struct {
     u8 flags;
 } State;
 
-extern State *func_08005BFC(void *object);
+extern State *GetTaskData(void *object);
 
 void func_080D3FF8(void *object, u8 enabled)
 {
-    State *state = func_08005BFC(object);
+    State *state = GetTaskData(object);
 
     if (enabled)
         state->flags |= 0x80;

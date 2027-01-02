@@ -13,8 +13,8 @@ typedef struct {
 } Position0806F1EC;
 
 struct Tilemap0806F1EC;
-extern struct Tilemap0806F1EC data_030008B0;
-extern struct Tilemap0806F1EC data_03000990;
+extern struct Tilemap0806F1EC gBackground2;
+extern struct Tilemap0806F1EC gBackground3;
 extern void func_0802B2E8(struct Tilemap0806F1EC *, u8 x, u8 y,
                           u8 width, u8 height);
 extern void func_0806F050(Position0806F1EC *, s32 x, s32 y);
@@ -36,9 +36,9 @@ u32 func_0806F1EC(Position0806F1EC *position, s8 target)
             position->x = target;
         if (position->x > 0) {
             start = previous < 0 ? 0 : previous;
-            func_0802B2E8(&data_030008B0, start, position->y,
+            func_0802B2E8(&gBackground2, start, position->y,
                           position->x - start, 8);
-            func_0802B2E8(&data_03000990, start, position->y,
+            func_0802B2E8(&gBackground3, start, position->y,
                           position->x - start, 8);
         }
     } else {
@@ -50,8 +50,8 @@ u32 func_0806F1EC(Position0806F1EC *position, s8 target)
         left = start - 14;
         previous -= left;
         if (previous > 0) {
-            func_0802B2E8(&data_030008B0, start, position->y, previous, 8);
-            func_0802B2E8(&data_03000990, start, position->y, previous, 8);
+            func_0802B2E8(&gBackground2, start, position->y, previous, 8);
+            func_0802B2E8(&gBackground3, start, position->y, previous, 8);
         }
     }
     func_0806F050(position, position->x, position->y);

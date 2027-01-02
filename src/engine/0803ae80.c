@@ -175,7 +175,7 @@ extern TileWindow0803AE80 *func_0808A268(u32 index, u8 mode,
     u8 x, u8 y, u8 width, u8 height,
     u8 source_x, u8 source_y, u8 source_width, u8 source_height,
     u8 stride, u8 rows);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_08037C84(u32 slot, void *resource, u32 renderer, u32 column,
                          u32 row, u8 mode, u32 kind, u32 enabled);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
@@ -186,7 +186,7 @@ extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
 extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 extern void DrawTextLine(void *context, void *tiles, const void *text,
                           u32 mode, u32 spacing);
 extern void func_0808B7C0(s32 index, u16 *destination, u16 tile,
@@ -200,8 +200,8 @@ extern void func_080359E4(s32 index, u8 value);
 extern u32 func_080421A4(u32 index);
 extern void func_080358B0(u32 enabled);
 extern void func_08035844(u32 enabled);
-extern void func_081416DC(u16 value);
-extern void func_0800A040(Record0803AE80 *record);
+extern void PlayMusic(u16 value);
+extern void StartSceneOfMissionInRegion_Maybe(Record0803AE80 *record);
 
 void func_0803AE80(u32 index)
 {
@@ -230,12 +230,12 @@ void func_0803AE80(u32 index)
         if (!func_0803D034(g_state_03002810->slots[index].source,
                            &data_0201F47F)) {
             if (!g_state_03002810->window->flag_8E_08)
-                func_08141540(0x6A);
+                PlaySound(0x6A);
             g_state_03002810->slots[index].state = 8;
             break;
         }
         func_08035844(0);
-        func_08141540(100);
+        PlaySound(100);
         data_030009E0[4].visible = 0;
         g_state_03002810->active[index] = 0;
         g_state_03002810->window->flag_20 = 0;
@@ -253,7 +253,7 @@ void func_0803AE80(u32 index)
         data_030009E0[4].field_4A = 16;
         data_030009E0[4].field_4B = 7;
         clear = 0;
-        func_0814186C(&clear, data_06009960, 0x01001400);
+        CpuSet(&clear, data_06009960, 0x01001400);
         /* The text is looked up before the first argument is formed
          * (0x0803B072-0x0803B088), so it is a local, as src/0803D290.c
          * writes the same draw. */
@@ -282,7 +282,7 @@ void func_0803AE80(u32 index)
         u16 clear;
 
         clear = 0;
-        func_0814186C(&clear, data_06009960, 0x01001400);
+        CpuSet(&clear, data_06009960, 0x01001400);
         icon_slot = 0;
         text = g_table_08526680[g_state_03002810->window->name + 0x2CD];
         DrawTextLine(g_state_03002810->text_state, data_060099E0, text, 0, 1);
@@ -303,7 +303,7 @@ void func_0803AE80(u32 index)
             g_state_03002810->slots[index].result = 6;
             g_state_03002810->slots[index].state = 0xFF;
         } else if (g_state_03002810->slots[index].buttons & 1) {
-            func_08141540(100);
+            PlaySound(100);
             data_030009E0[4].visible = 0;
             switch (g_state_03002810->slots[index].kind) {
             case 3:
@@ -364,7 +364,7 @@ void func_0803AE80(u32 index)
                 metadata = &g_table_0855AE4C[g_state_03002810->window->item_id];
                 g_state_03002810->window->field_A9 = 2;
                 g_state_03002810->window->mode = 2;
-                func_081416DC(10);
+                PlayMusic(10);
                 g_state_03002810->field_7E9 = 0;
                 g_state_03002810->window->field_66 = 0;
                 g_state_03002810->window->field_1C = g_state_03002810->window->field_1A;
@@ -372,7 +372,7 @@ void func_0803AE80(u32 index)
                 g_state_03002810->window->field_A4 = metadata->unknown_45;
                 g_state_02000000.field_3C28 = g_state_03002810->window->item_id;
                 g_state_02000000.field_3C2A = metadata->unknown_45;
-                func_0800A040(&g_table_08563A70[g_state_03002810->window->field_A4]);
+                StartSceneOfMissionInRegion_Maybe(&g_table_08563A70[g_state_03002810->window->field_A4]);
                 for (i = 0; i < 16; i++)
                     g_state_03002810->window->items[i] = 0;
                 data_030009E0[4].status = 3;
@@ -404,7 +404,7 @@ void func_0803AE80(u32 index)
                 metadata = &g_table_0855AE4C[g_state_03002810->window->item_id];
                 g_state_03002810->window->field_A9 = 2;
                 g_state_03002810->window->mode = 2;
-                func_081416DC(10);
+                PlayMusic(10);
                 g_state_03002810->field_7E9 = 0;
                 g_state_03002810->window->field_66 = 0;
                 g_state_03002810->window->field_1C = g_state_03002810->window->field_1A;
@@ -412,7 +412,7 @@ void func_0803AE80(u32 index)
                 g_state_03002810->window->field_A4 = metadata->unknown_45;
                 g_state_02000000.field_3C28 = g_state_03002810->window->item_id;
                 g_state_02000000.field_3C2A = metadata->unknown_45;
-                func_0800A040(&g_table_08563A70[g_state_03002810->window->field_A4]);
+                StartSceneOfMissionInRegion_Maybe(&g_table_08563A70[g_state_03002810->window->field_A4]);
                 for (i = 0; i < 16; i++)
                     g_state_03002810->window->items[i] = 0;
                 data_030009E0[4].status = 3;
@@ -434,7 +434,7 @@ void func_0803AE80(u32 index)
             }
         } else if (g_state_03002810->slots[index].buttons & 2) {
             data_030009E0[4].visible = 0;
-            func_08141540(0x69);
+            PlaySound(0x69);
             g_state_03002810->slots[index].kind = 0;
             func_0804C7A0(data_03000E30.entries, 3);
             g_state_03002810->slots[index].state = 0xFD;

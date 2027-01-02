@@ -61,7 +61,7 @@ typedef struct {
 extern const ItemRecord g_table_0851D180[];
 extern const ItemAbilities g_table_08520080[];
 
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_0802AB64(TileWindow *state, u16 index, u16 value, u8 offset,
     u8 count, u16 tag, u8 flag);
 extern u8 func_080C8D14(u16 item, GrantedAbilities *out);
@@ -92,7 +92,7 @@ void CoreRegion_0006FB50(Panel *panel, u16 item)
     base = panel->window.first_tile;
     width = panel->width;
     clear = 0;
-    func_0814186C(&clear, &panel->tiles[39], 0x0100001A);
+    CpuSet(&clear, &panel->tiles[39], 0x0100001A);
     func_0802AB64(&panel->window, width + 1, base, width, 12, 0, 1);
     row_value = base + width * 2;
     icon_value = base + width * 8;
@@ -149,7 +149,7 @@ void CoreRegion_0006FB50(Panel *panel, u16 item)
     if (count < 3) {
         u16 zero = 0;
 
-        func_0814186C(&zero, &panel->tiles[65 + count * 52],
+        CpuSet(&zero, &panel->tiles[65 + count * 52],
             0x01000000 | (((0x34 << (3 - count)) / 2) & 0x1FFFFF));
     }
 }

@@ -1,3 +1,4 @@
+/* 0x08141E30 WaitForFlashWrite512K_Common */
 /* agb_flash_512k.o of the AGB flash library, [0x08141D9C, 0x08141EB8).
  * Bodies follow SAT-R/sa2 393357f src/lib/agb_flash/agb_flash_512k.c; see
  * include/libraries/flash/agb_flash.h for provenance.  gSetup512KInfos

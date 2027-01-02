@@ -55,10 +55,10 @@ typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
 extern MenuContext *data_0200F428;
 extern MenuUnitTable g_state_02000000;
-extern TileGrid data_030008B0;
-extern TileGrid data_03000990;
-extern InputState data_03000000;
-extern BufferCopier data_0836D4BC[];
+extern TileGrid gBackground2;
+extern TileGrid gBackground3;
+extern InputState gKeys;
+extern BufferCopier gCopyBytes[];
 extern const u8 data_0839380E[];
 
 extern u8 func_0802B548(u8 *window);
@@ -72,15 +72,15 @@ extern void func_08057B90(u8 channel, u16 *buffer, u8 split, u16 first,
 extern void func_0805862C(void *context, u8 *tiles, u8 value);
 extern void func_080586E0(u16 *entries);
 extern void func_0805868C(s16 *tiles, u16 firstTile);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
+extern void DrawSprite(const void *source, s32 x, s32 y, u8 variant,
                           u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
                           u32 value, u8 mode, const void *transform);
 extern void func_080D2E60(void);
 extern void func_08057C88(void);
-extern void func_08141540(u16 sound);
+extern void PlaySound(u16 sound);
 extern void func_08029E48(void *graphics, void *source, const u16 *scratch,
                           s16 column, s16 row, u8 enabled);
-extern void func_08000D90(u32 handle);
+extern void StopHBlankDma(u32 handle);
 extern void UpdatePardonScreen(u8 index, u8 *state);
 
 /* Complete target: [0x08057578, 0x08057B90), 1560 bytes, 599 instructions. */
@@ -106,30 +106,30 @@ void func_08057578(u8 index, u8 *state)
         break;
     case 1:
         if (func_0802B548(data_0200F428->window) == 0) {
-            func_0802B2E8(&data_030008B0, 20, 17, 10, 3);
-            func_0802B2E8(&data_03000990, 20, 17, 10, 3);
-            data_0836D4BC[0](data_0200F428->saved_control, &g_control_flags_03000940,
-                             sizeof(g_control_flags_03000940));
+            func_0802B2E8(&gBackground2, 20, 17, 10, 3);
+            func_0802B2E8(&gBackground3, 20, 17, 10, 3);
+            gCopyBytes[0](data_0200F428->saved_control, &gDisplayRegisters,
+                             sizeof(gDisplayRegisters));
             *state = 20;
         }
         break;
     case 20:
-        g_control_flags_03000940.display |= 0x6000;
-        g_control_flags_03000940.winin_hi = 0x3F;
-        g_control_flags_03000940.winin_lo = 0;
-        g_control_flags_03000940.winout_lo = 0;
-        g_control_flags_03000940.bldcnt_lo = 0xD3;
+        gDisplayRegisters.display |= 0x6000;
+        gDisplayRegisters.winin_hi = 0x3F;
+        gDisplayRegisters.winin_lo = 0;
+        gDisplayRegisters.winout_lo = 0;
+        gDisplayRegisters.bldcnt_lo = 0xD3;
         func_08057B90(3, data_0200F428->blend_lines, 135, 0xD3, 0xC3);
-        g_control_flags_03000940.bldy_lo = 0;
-        g_control_flags_03000940.win1h_hi = 0;
-        g_control_flags_03000940.win1h_lo = 240;
-        g_control_flags_03000940.win1v_hi = 0;
-        g_control_flags_03000940.win1v_lo = 160;
+        gDisplayRegisters.bldy_lo = 0;
+        gDisplayRegisters.win1h_hi = 0;
+        gDisplayRegisters.win1h_lo = 240;
+        gDisplayRegisters.win1v_hi = 0;
+        gDisplayRegisters.win1v_lo = 160;
         *state = 21;
         break;
     case 21:
-        g_control_flags_03000940.bldy_lo++;
-        if (g_control_flags_03000940.bldy_lo == 9)
+        gDisplayRegisters.bldy_lo++;
+        if (gDisplayRegisters.bldy_lo == 9)
             *state = 100;
         break;
     case 100:
@@ -141,15 +141,15 @@ void func_08057578(u8 index, u8 *state)
         break;
     case 101:
         data_0200F428->panel_x--;
-        func_0802B4A8(&data_030008B0, (s8)data_0200F428->panel_x, 17,
+        func_0802B4A8(&gBackground2, (s8)data_0200F428->panel_x, 17,
                       data_0200F428->front_tiles, 10, 2);
-        func_0802B4A8(&data_03000990, (s8)data_0200F428->panel_x, 17,
+        func_0802B4A8(&gBackground3, (s8)data_0200F428->panel_x, 17,
                       data_0200F428->back_tiles, 10, 2);
         if (data_0200F428->panel_x <= 20) {
             *state = 120;
             data_0200F428->timer = 0;
         }
-        func_08001F34(data_0839380E, data_0200F428->panel_x * 8, 136, 0, 0, 0, 0, 0,
+        DrawSprite(data_0839380E, data_0200F428->panel_x * 8, 136, 0, 0, 0, 0, 0,
                       (g_state_02000000.coarse - 1) * 12, 0, 0);
         break;
     case 120:
@@ -164,47 +164,47 @@ void func_08057578(u8 index, u8 *state)
             func_080D2E60();
             func_08057C88();
             func_0805862C(data_0200F428->text_state, (u8 *)0x06009CE0, g_state_02000000.fine);
-            func_08141540(0x68);
+            PlaySound(0x68);
         }
-        func_08001F34(data_0839380E, data_0200F428->panel_x * 8, 136, 0, 0, 0, 0, 0,
+        DrawSprite(data_0839380E, data_0200F428->panel_x * 8, 136, 0, 0, 0, 0, 0,
                       (g_state_02000000.coarse - 1) * 12, 0, 0);
         break;
     case 140:
         data_0200F428->panel_x++;
-        func_0802B2E8(&data_030008B0, 20, 17, data_0200F428->panel_x - 20, 4);
-        func_0802B2E8(&data_03000990, 20, 17, data_0200F428->panel_x - 20, 4);
-        func_0802B4A8(&data_030008B0, (s8)data_0200F428->panel_x, 17,
+        func_0802B2E8(&gBackground2, 20, 17, data_0200F428->panel_x - 20, 4);
+        func_0802B2E8(&gBackground3, 20, 17, data_0200F428->panel_x - 20, 4);
+        func_0802B4A8(&gBackground2, (s8)data_0200F428->panel_x, 17,
                       data_0200F428->front_tiles, 10, 2);
-        func_0802B4A8(&data_03000990, (s8)data_0200F428->panel_x, 17,
+        func_0802B4A8(&gBackground3, (s8)data_0200F428->panel_x, 17,
                       data_0200F428->back_tiles, 10, 2);
         if (data_0200F428->panel_x > 31)
             *state = 200;
-        func_08001F34(data_0839380E, data_0200F428->panel_x * 8, 136, 0, 0, 0, 0, 0,
+        DrawSprite(data_0839380E, data_0200F428->panel_x * 8, 136, 0, 0, 0, 0, 0,
                       (g_state_02000000.coarse - 1) * 12, 0, 0);
         break;
     case 200:
-        g_control_flags_03000940.bldy_lo--;
-        if (g_control_flags_03000940.bldy_lo == 0) {
+        gDisplayRegisters.bldy_lo--;
+        if (gDisplayRegisters.bldy_lo == 0) {
             g_state_02000000.records[data_0200F428->unit_index].field_102 = 0;
             g_state_02000000.records[data_0200F428->unit_index].field_103 = 0;
             g_state_02000000.records[data_0200F428->unit_index].field_F0 = 0;
             g_state_02000000.records[data_0200F428->unit_index].field_28 &= ~0x10;
             g_state_02000000.records[data_0200F428->unit_index].field_28 &= ~0x08;
-            data_0836D4BC[0](&g_control_flags_03000940, data_0200F428->saved_control,
-                             sizeof(g_control_flags_03000940));
-            func_08029E48(&data_030008B0, &data_03000990, 0, 20, 17, 1);
+            gCopyBytes[0](&gDisplayRegisters, data_0200F428->saved_control,
+                             sizeof(gDisplayRegisters));
+            func_08029E48(&gBackground2, &gBackground3, 0, 20, 17, 1);
             func_0802B53C(data_0200F428->window, 1);
             func_0802B554(data_0200F428->window, 0x6A);
             *state = 220;
-            func_08000D90(3);
+            StopHBlankDma(3);
         }
         break;
     case 220:
-        if (func_0802B548(data_0200F428->window) == 5 && (data_03000000.pressed & 1))
+        if (func_0802B548(data_0200F428->window) == 5 && (gKeys.pressed & 1))
             *state = 0xFF;
         break;
     case 0xFF:
-        func_08006ADC(&data_0200F428->runner, 0, (u32)UpdatePardonScreen);
+        SetRoutine(&data_0200F428->runner, 0, (u32)UpdatePardonScreen);
         break;
     }
 }

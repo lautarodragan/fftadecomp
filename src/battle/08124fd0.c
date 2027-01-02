@@ -39,7 +39,7 @@ typedef void (*SceneCueBufferInitializer)(void *destination, u32 size);
 
 extern SceneCueUnitRecord gSceneCueUnitRoster[SCENE_CUE_ROSTER_COUNT] __asm__("g_state_02000080");
 extern const SceneActorCueBinding gSceneActorCueBindings[] __asm__("data_083A8194");
-extern SceneCueBufferInitializer const gSceneCueClearCallbacks[] __asm__("g_callbacks_0836D4B8");
+extern SceneCueBufferInitializer const gClearBytes[];
 extern SceneCueActorPrefix **GetSceneActorScratchList(void) __asm__("func_08121DF8");
 extern SceneCueUnitRecord *ResolveSceneUnitByEncodedId(u8 selector) __asm__("func_08121CB4");
 extern SceneCueUnitRecord *FindUnitPoolRecordById(u8 unit_id) __asm__("func_080C83CC");
@@ -88,7 +88,7 @@ void StartIndexedSceneActorTask(u16 index)
     s32 total;
     s32 i;
 
-    gSceneCueClearCallbacks[0](actors, SCENE_CUE_ACTOR_LIST_BYTES);
+    gClearBytes[0](actors, SCENE_CUE_ACTOR_LIST_BYTES);
     index += SCENE_CUE_DEFINITION_BASE;
     switch (cue->binding_kind) {
     case SCENE_CUE_NO_ARGUMENTS:
@@ -112,7 +112,7 @@ void StartIndexedSceneActorTask(u16 index)
         unit = ResolveSceneCueUnit(cue->selectors[0]);
         actors[count++] = FindPrimaryBattleActor(GetContentConsumerContext(), unit);
         actor_list = AllocateSceneTaskBytes(SCENE_CUE_ACTOR_LIST_BYTES);
-        gSceneCueClearCallbacks[0](actor_list, SCENE_CUE_ACTOR_LIST_BYTES);
+        gClearBytes[0](actor_list, SCENE_CUE_ACTOR_LIST_BYTES);
         total = CollectBattleUnitRecordAddresses(GetContentConsumerContext(), actor_list);
         for (i = 0; i < total; i++) {
             if (actor_list[i] == 0 || actor_list[i] == actors[0])

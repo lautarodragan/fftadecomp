@@ -54,8 +54,8 @@ extern u8 func_080D8858(void *, u16);
 extern void *func_080DD4A4(void *, u8);
 extern void *func_080DD748(void *, s16 *, s16 *, u32);
 extern void func_080D73AC(const void *, u8, u8, s16, s16, u8);
-extern u16 func_080035A8(u8);
-extern void func_08003620(u8);
+extern u16 GetBackgroundDisplayBit(u8);
+extern void SetDisplayMode(u8);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080D4724(const void *, void *, u16);
 extern void *func_080DCFE4(void *, const void *, u8, s16, s16, void *, s16);
@@ -127,8 +127,8 @@ u32 func_080FBC1C(void *task, Descriptor080FBC1C *descriptor,
             &payload->x, &payload->y, 0);
         func_080D73AC((const void *)ADDRESS_088F5AFC, 0, 2,
             payload->x, payload->y, busy);
-        *(u16 *)ADDRESS_03000940 |= func_080035A8(2);
-        func_08003620(1);
+        *(u16 *)ADDRESS_03000940 |= GetBackgroundDisplayBit(2);
+        SetDisplayMode(1);
         payload->record_child = func_080D3E9C((const void *)ADDRESS_0894DA80, task);
         payload->timed_child = func_080D4724((const void *)ADDRESS_0894848C, task, 120);
         payload->effect_child = func_080DCFE4(actor_object,
@@ -148,7 +148,7 @@ u32 func_080FBC1C(void *task, Descriptor080FBC1C *descriptor,
             data_0839D014[payload->counter], 0);
         if (++payload->counter <= 59)
             break;
-        *(u16 *)ADDRESS_03000940 &= ~func_080035A8(2);
+        *(u16 *)ADDRESS_03000940 &= ~GetBackgroundDisplayBit(2);
         descriptor->phase++;
         break;
     case 0x105:
@@ -160,7 +160,7 @@ u32 func_080FBC1C(void *task, Descriptor080FBC1C *descriptor,
         payload->record_child = func_080D3F08(payload->record_child);
         if (payload->record_child != 0)
             break;
-        func_08003620(0);
+        SetDisplayMode(0);
         payload->effect_child = func_080DBA5C(payload->effect_child);
         if (payload->effect_child == 0)
             descriptor->phase = 2;

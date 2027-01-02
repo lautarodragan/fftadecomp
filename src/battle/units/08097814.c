@@ -46,7 +46,7 @@ extern s32 MarkActorGridCell(Unit08097814 *node, Pair08097814 *pair) __asm__("fu
 extern u8 IsMapCell(u8 x, u8 y);
 extern u8 GetCellHeight(u8 x, u8 y);
 extern u8 GetCellFlags(u8 x, u8 y);
-extern void SetPathGridCell(void *, s16, s16, u32, u32, u32, u32, u32) __asm__("func_081491C0");
+extern void SetPathCell(void *, s16, s16, u32, u32, u32, u32, u32);
 
 static inline void MarkOtherActorPathCells(Unit08097814 *unit, Pair08097814 *pair)
 {
@@ -99,33 +99,33 @@ void ConfigureUnitPathGridForPosition(void *context, u16 x, u16 y, void *argumen
     row = y;
     if (IsMapCell(column, row) == 0) {
         if (unit->object->movement_mode == 3)
-            SetPathGridCell(context, x, y, 1, 0, 1, 0, 0);
+            SetPathCell(context, x, y, 1, 0, 1, 0, 0);
         else
-            SetPathGridCell(context, x, y, 0, 0, 1, 0, 0);
+            SetPathCell(context, x, y, 0, 0, 1, 0, 0);
         return;
     }
 
     height = GetCellHeight(column, row);
     terrain = GetCellFlags(column, row);
     if (((terrain & 1) && (u8)(unit->object->movement_mode - 2) > 1) || (u8)(terrain & 8)) {
-        SetPathGridCell(context, x, y, 0, 0, 1, 0, 0);
+        SetPathCell(context, x, y, 0, 0, 1, 0, 0);
         return;
     }
     if (terrain & 2) {
         switch (unit->object->terrain_movement_mode) {
         case 2:
-            SetPathGridCell(context, x, y, 1, height - 1, 0, 0, 0);
+            SetPathCell(context, x, y, 1, height - 1, 0, 0, 0);
             return;
         case 3:
         case 4:
             break;
         default:
-            SetPathGridCell(context, x, y, 1, height, 1, 0, 0);
+            SetPathCell(context, x, y, 1, height, 1, 0, 0);
             return;
         }
     }
     if ((terrain & 4) && unit->object->terrain_movement_mode != 4)
-        SetPathGridCell(context, x, y, 1, height, 1, 0, 0);
+        SetPathCell(context, x, y, 1, height, 1, 0, 0);
     else
-        SetPathGridCell(context, x, y, 1, height, 0, 0, 0);
+        SetPathCell(context, x, y, 1, height, 0, 0, 0);
 }

@@ -42,7 +42,7 @@ extern void func_080A0BB8(Motion080A12FC *motion, int start_x, int start_z,
 extern u32 func_080A0DEC(Motion080A12FC *motion, Actor080A12FC *source, s32 index,
     u32 scale, Actor080A12FC **found, u32 filter, int reversed);
 extern u8 func_080C8240(Unit080A12FC *unit);
-extern u16 func_08002804(void);
+extern u16 NextRandom(void);
 
 static inline void FindRangeEndpoint(int origin_x, int origin_y, s16 target_x,
     s16 target_y, int range, int *last_x, int *last_y)
@@ -154,7 +154,7 @@ u32 CoreClosure31_000A12FC(Motion080A12FC *motion, Actor080A12FC *source,
             else if (func_080C8240(target->unit) == func_080C8240(found[1]->unit))
                 selection = 1;
             else
-                selection = (s16)func_08002804() % 2;
+                selection = (s16)NextRandom() % 2;
         }
     }
     *result_out = results[selection];

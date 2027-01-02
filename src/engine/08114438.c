@@ -30,7 +30,7 @@ struct Payload {
     void *script;
     void *auxiliary;
     /* Polled in phase 0x104 (0x08114830) and never assigned here.  The task
-     * allocator zero-fills the payload (func_08005954), so func_080D4774
+     * allocator zero-fills the payload (CreateTaskIn), so func_080D4774
      * receives a null task. */
     void *unknown_28;
     void *top;
@@ -57,7 +57,7 @@ extern const u8 data_088F15DC[];
 extern const u8 data_088F46CC[];
 extern const u8 data_0894D69C[];
 extern const u8 data_0894BF40[];
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 extern u8 data_06005800[];
 
 extern void SetSpritePaused(void *, u8);
@@ -72,8 +72,8 @@ extern u8 func_080E0690(struct InterpolationState *);
 extern void func_080DABC4(void *, s16, s16, s16, s16, u8);
 extern void func_080DADFC(void *);
 extern void func_080DAC40(void *, u16, u16, u16);
-extern u16 func_080035D0(u8);
-extern u16 func_080035A8(u8);
+extern u16 GetFirstBlendTargetBit(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void func_080D3EFC(void *);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
@@ -93,7 +93,7 @@ extern void *func_080D4774(void *);
 extern void *func_080D3F08(void *);
 extern void func_080D4D14(void *, u8);
 extern void *func_080D3AF8(void);
-extern void func_08000B20(void *, u16, u32, u16);
+extern void QueueDmaFill16(void *, u16, u32, u16);
 extern void *func_080D6134(void *);
 extern void *func_080D9B64(void *);
 
@@ -122,18 +122,18 @@ u32 func_08114438(void *task, struct Descriptor *descriptor,
         payload->bottom = func_080DAB84(0, 0, 0, task);
         func_080D9BA8(payload->top, 1);
         func_080D9BA8(payload->bottom, 1);
-        g_control_flags_03000940.winin_lo = 0x3f;
-        g_control_flags_03000940.winin_hi = 0x3f;
-        g_control_flags_03000940.winout_lo = 0x1f;
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 0xff;
-        g_control_flags_03000940.win1h_hi = 0;
-        g_control_flags_03000940.win1h_lo = 0;
-        g_control_flags_03000940.win1v_hi = 0;
-        g_control_flags_03000940.win1v_lo = 0xff;
-        g_control_flags_03000940.display |= 0x6000;
+        gDisplayRegisters.winin_lo = 0x3f;
+        gDisplayRegisters.winin_hi = 0x3f;
+        gDisplayRegisters.winout_lo = 0x1f;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 0xff;
+        gDisplayRegisters.win1h_hi = 0;
+        gDisplayRegisters.win1h_lo = 0;
+        gDisplayRegisters.win1v_hi = 0;
+        gDisplayRegisters.win1v_lo = 0xff;
+        gDisplayRegisters.display |= 0x6000;
         payload->script = func_080D3E9C(data_0894DBDC, task);
         func_080E0608(&payload->open_offset, 12, 0, 4);
         func_080E0608(&payload->open_width, 40, 12, 4);
@@ -149,14 +149,14 @@ u32 func_08114438(void *task, struct Descriptor *descriptor,
         func_080E064C(&payload->open_offset);
         func_080E064C(&payload->open_width);
         if (++payload->counter > 5) {
-            g_control_flags_03000940.winin_lo = 0x3f & ~func_080035D0(3);
-            g_control_flags_03000940.winin_hi = 0x3f;
-            g_control_flags_03000940.winout_lo = 0x3f & ~func_080035D0(3);
+            gDisplayRegisters.winin_lo = 0x3f & ~GetFirstBlendTargetBit(3);
+            gDisplayRegisters.winin_hi = 0x3f;
+            gDisplayRegisters.winout_lo = 0x3f & ~GetFirstBlendTargetBit(3);
             func_080DADFC(payload->top);
             func_080DADFC(payload->bottom);
             func_080D3EFC(payload->script);
             payload->script = 0;
-            g_control_flags_03000940.bldcnt_lo = 0;
+            gDisplayRegisters.bldcnt_lo = 0;
             descriptor->phase++;
         }
         break;
@@ -164,13 +164,13 @@ u32 func_08114438(void *task, struct Descriptor *descriptor,
         func_080D49FC(0, 2, 0, 170, 74);
         payload->sprite = func_080D4B64(0, data_088F15DC, 0x381, 6);
         func_0800BDA4(payload->sprite, 1);
-        g_control_flags_03000940.display |= func_080035A8(2);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
         func_080E0608(&payload->top_width, 5, 40, 20);
         func_080E0608(&payload->top_height, 10, 80, 20);
         func_080E0608(&payload->bottom_width, 4, 40, 12);
         func_080E0608(&payload->bottom_height, 8, 80, 12);
         func_080D7220(data_088F46CC, 1, 3, 0, 0, 0);
-        data_03003860[0x71] = 0x7fff;
+        gPaletteBuffer[0x71] = 0x7fff;
         payload->script = func_080D3E9C(data_0894D69C, task);
         func_080D3F84(payload->script, 12, 0xff);
         payload->auxiliary = func_080D4704(data_0894BF40, task);
@@ -211,8 +211,8 @@ u32 func_08114438(void *task, struct Descriptor *descriptor,
         if (payload->unknown_28)
             break;
         if (func_080E0690(&payload->top_width)) {
-            g_control_flags_03000940.display &= ~func_080035A8(3);
-            g_control_flags_03000940.display &= 0x9fff;
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
+            gDisplayRegisters.display &= 0x9fff;
             descriptor->phase++;
         }
         break;
@@ -226,9 +226,9 @@ u32 func_08114438(void *task, struct Descriptor *descriptor,
             break;
         func_080D4D14(payload->sprite, 0);
         payload->sprite = 0;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
-        g_control_flags_03000940.bldcnt_lo = 0;
-        func_08000B20(func_080D3AF8(), 0x7380, (u32)data_06005800, 0x400);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+        gDisplayRegisters.bldcnt_lo = 0;
+        QueueDmaFill16(func_080D3AF8(), 0x7380, (u32)data_06005800, 0x400);
         descriptor->phase++;
         break;
     case 0x106:

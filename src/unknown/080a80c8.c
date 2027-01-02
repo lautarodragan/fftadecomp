@@ -30,7 +30,7 @@ typedef struct {
 
 typedef void (*BufferInitializer)(void *destination, u32 size);
 
-extern BufferInitializer g_callbacks_0836D4B8[];
+extern BufferInitializer gClearBytes[];
 extern void func_0809D8C4(void *object);
 extern void func_080A8990(void *object);
 extern void func_080A53E4(EffectSequence080A80C8 *sequence);
@@ -61,7 +61,7 @@ void func_080A80C8(EffectState080A80C8 *state)
         }
     }
     end_sequences(state);
-    g_callbacks_0836D4B8[0](state, 0x3498);
+    gClearBytes[0](state, 0x3498);
     func_08022854(state);
     func_0802D714();
 }

@@ -11,5 +11,5 @@ void ReleaseManagedTaskWorkBuffer(void *buffer) __asm__("CoreConsumer_0008F7CC")
 void ReleaseManagedTaskWorkBuffer(void *buffer)
 {
     (*(ClearWorkBufferBytes *)ADDRESS_0836D4B8)(buffer, 364);
-    Free_08007170(*(void **)ADDRESS_0200F458, buffer);
+    FreeMemory(*(void **)ADDRESS_0200F458, buffer);
 }

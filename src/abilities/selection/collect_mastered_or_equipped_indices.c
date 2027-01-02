@@ -1,7 +1,7 @@
 /* Upstream: shubshub/fftadecomp aac1e1343862fc1cfc96148120ca2c6e1336334b, Parked/080CCFB8/080CCFB8.c.
  * Complete local native verification; no independent-authorship claim or additional license grant. */
 // 0x080CCFB8 - 306 bytes: 206 of code, 2 of padding, a 12-byte literal pool
-// (g_table_0851BA84, g_callbacks_0836D4B8, g_table_08520080) and 86 more
+// (g_table_0851BA84, gClearBytes, g_table_08520080) and 86 more
 // bytes of code, ending at 0x080CD0EA.
 //
 // Collects indices of the requested ability type that are mastered
@@ -41,7 +41,7 @@ typedef struct {
 } Unit;
 
 extern const AbilityTypeView *const g_table_0851BA84[];
-extern BufferInitializer const g_callbacks_0836D4B8[];
+extern BufferInitializer const gClearBytes[];
 extern const ItemAbilitySet g_table_08520080[];
 
 extern s32 ReadUnitField(const void *unit, u32 selector) __asm__("func_080C7EA4");
@@ -76,7 +76,7 @@ u8 CollectMasteredOrEquippedAbilityIndicesByType(Unit *unit, u8 *list, u8 abilit
 
     row = g_table_0851BA84[ReadUnitField(unit, 3)];
     row++;
-    g_callbacks_0836D4B8[0](found, sizeof(found));
+    gClearBytes[0](found, sizeof(found));
 
     count = 0;
     for (i = 0; i <= 4; i++) {

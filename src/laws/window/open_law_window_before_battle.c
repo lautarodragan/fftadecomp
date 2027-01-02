@@ -2,10 +2,10 @@
 #include "laws/functions.h"
 #include "laws/law_window.h"
 
-extern void (*const ClearPairContextCell)(void *destination, u32 size);
+extern void (*const gClearBytes)(void *destination, u32 size);
 extern void *AllocatePairContext_08022840(u32 size);
 extern void SetCursorSprite(LawWindowSprite *sprite, const void *image, s16 x, s16 y);
-extern void RequestPairService_08141540(u32 sound);
+extern void PlaySound(u32 sound);
 extern void LoadLawWindowGraphics(u32 before_battle);
 extern const u8 PairAssetA[], PairAssetB[], PairAssetC[];
 
@@ -20,7 +20,7 @@ void OpenLawWindowBeforeBattle(void)
     CompactLawCards();
     allocation = AllocatePairContext_08022840(7168);
     gLawWindow = allocation;
-    ClearPairContextCell(allocation, sizeof(LawWindow));
+    gClearBytes(allocation, sizeof(LawWindow));
     window = gLawWindow;
     game = &gGame;
     window->rows = game->battle.law_slots - 1;
@@ -43,7 +43,7 @@ void OpenLawWindowBeforeBattle(void)
             (s16)cursor_x, (s16)(cursor_y * 8));
     }
     gLawWindow->unknown_1254 = 160;
-    RequestPairService_08141540(101);
+    PlaySound(101);
     LoadLawWindowGraphics(1);
     gLawWindow->state = 0;
 }

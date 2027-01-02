@@ -10,7 +10,7 @@ TaskNode *CreateNativeMenuPayloadTask(u32 payload)
     u32 event[7];
 
     event[1] = payload;
-    return CreateTaskNode_08005954(*(TaskGroup **)gNativeMenuRoot,
+    return CreateTaskIn(*(TaskGroup **)gNativeMenuRoot,
                                   NativeMenuPayloadTaskCallback,
                                   0x1098, event, (TaskNode *)0);
 }

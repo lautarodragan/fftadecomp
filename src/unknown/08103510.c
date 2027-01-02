@@ -28,7 +28,7 @@ typedef char PayloadSize72[sizeof(struct LegPayload)==72?1:-1];
 typedef char EventSize28[sizeof(struct LegEvent)==28?1:-1];
 typedef char PointSize8[sizeof(struct Point3)==8?1:-1];
 typedef char EndOffset60[(u32)&((struct LegPayload*)0)->end_x==60?1:-1];
-extern u32 GetDeltaAngle(s16,s16);
+extern u32 ArcTan2(s16,s16);
 /* Full register arguments at these sites; the retained creator consumes LOW16/8. */
 extern void *CreateLegResource(const void*,u32,s32,s32,u32,u32,u32);
 extern void SetSpriteFlipX(void*,u8);
@@ -70,7 +70,7 @@ u32 AdvanceAbility222Leg(struct Task *task,struct LegEvent *event,struct LegPayl
     case 256: {
         s32 delta_x=leg->end_x-leg->start_x;
         s32 delta_y=leg->end_y-leg->start_y;
-        u32 angle=GetDeltaAngle((s16)delta_x,(s16)delta_y);
+        u32 angle=ArcTan2((s16)delta_x,(s16)delta_y);
         leg->direction=(u16)angle>>12;
         leg->primary=CreateLegResource(gLegPrimaryDefinition,0,(s16)leg->start_x,
                                       (s16)leg->start_y,915,6,0);

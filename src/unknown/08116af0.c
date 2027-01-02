@@ -11,12 +11,12 @@ extern u32 ReadDefinitionTargetRowCount(const void *);
 extern void ReadDefinitionOwnerCoordinates(void *,u16 *,u16 *);
 extern void ConfigureDefinitionResourceCoordinates(u8,u8,u16,s16,s16);
 extern void * CreateDefinitionResource(u8,const void *,u16,u8);
-extern u32 ReadDisplayHighMaskWord(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern TaskNode * CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
 extern TaskNode * CreateDefinitionPaletteTask(const void *,TaskNode *);
 extern TaskNode * CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
 extern u32 StartDefinitionOwnerResponse(void *,u16,u16,TaskNode *);
-extern TaskNode * CreateTaskInCurrentGroup(TaskCallback,u16,const void *,TaskNode *);
+extern TaskNode * CreateTask(TaskCallback,u16,const void *,TaskNode *);
 extern void * PollAndReleaseDefinitionResource(void *,u8);
 extern TaskNode * PollDefinitionAuxiliary(TaskNode *);
 extern TaskNode * PollDefinitionPalette(TaskNode *);
@@ -57,7 +57,7 @@ s32 AdvanceAuthoredCountedNestedDefinitionSequence(TaskNode *input_parent,struct
   ReadDefinitionOwnerCoordinates(work->owner,(u16 *)&work->x,(u16 *)&work->y);
   ConfigureDefinitionResourceCoordinates(0,2,0,work->x,work->y);
   work->resource=CreateDefinitionResource(0,gResourceRecord,800,6);
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
+  mask=GetBackgroundDisplayBit(2);shadow=(u16 *)ADDRESS_03000940;
   previous=*shadow;
   previous|=mask;*shadow=previous;
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
@@ -75,14 +75,14 @@ s32 AdvanceAuthoredCountedNestedDefinitionSequence(TaskNode *input_parent,struct
   zero=(u16)next;if(zero!=0)break;
   partial.definition=316;partial.variant=work->variant;partial.owner=work->owner;
   partial.zero=zero;partial.one=1;
-  work->child=CreateTaskInCurrentGroup(AdvanceNestedDefinitionChild,20,&partial,parent);
+  work->child=CreateTask(AdvanceNestedDefinitionChild,20,&partial,parent);
   ++event->phase;break;
  }
  case 259:{
   u32 mask;u16 *shadow;
   u32 previous;
   work->resource=PollAndReleaseDefinitionResource(work->resource,0);if(work->resource!=0)break;
-  mask=ReadDisplayHighMaskWord(2);shadow=(u16 *)ADDRESS_03000940;
+  mask=GetBackgroundDisplayBit(2);shadow=(u16 *)ADDRESS_03000940;
   previous=*shadow;*shadow=previous&~mask;
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);if(work->auxiliary!=0)break;
   work->palette=PollDefinitionPalette(work->palette);if(work->palette!=0)break;

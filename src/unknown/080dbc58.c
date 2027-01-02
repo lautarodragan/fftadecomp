@@ -58,7 +58,7 @@ typedef struct {
     u8  *flags;
 } Table;
 
-void func_08006ADC(Table *t, u8 index, u32 value);
+void SetRoutine(Table *t, u8 index, u32 value);
 
 /* 0x0801CD4C - 26 bytes + literal pool - MATCH.
  * NB: keep the 0x02007F10 address in a variable in the function body - as a
@@ -198,7 +198,7 @@ typedef struct {
 /* Stores the byte at +0x1E of the object and returns the one that was there. */
 extern u32 func_08099C14(void *object, u32 value);
 /* The BIOS CpuSet (svc 0x0B): source, destination, control. */
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 u8 func_080DBC58(void *object, u32 value) {
     u8 index = (u8)value;
@@ -206,6 +206,6 @@ u8 func_080DBC58(void *object, u32 value) {
     u8 *source = ((Record32 *)ADDRESS_03003A60)[previous].data;
     u8 *destination = ((Record32 *)ADDRESS_03003A60)[index].data;
 
-    func_0814186C(source, destination, 0x10);
+    CpuSet(source, destination, 0x10);
     return previous;
 }

@@ -12,7 +12,7 @@ struct StridedRowsContext {
     struct StridedRows rows;
 };
 
-extern void BiosCpuSet(const void *source, void *destination, u32 control) __asm__("RetailCall_0814186c");
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 enum {
     ROW_COUNT = 8,
@@ -33,7 +33,7 @@ void ClearEightStridedHalfwordRows(struct StridedRowsContext *context)
     for (row = 0; row < ROW_COUNT; row++) {
         volatile u16 zero = 0;
 
-        BiosCpuSet((const void *)&zero, destination, rows->halfword_count | CPU_SET_SOURCE_FIXED);
+        CpuSet((const void *)&zero, destination, rows->halfword_count | CPU_SET_SOURCE_FIXED);
         destination += ROW_STRIDE;
     }
 }

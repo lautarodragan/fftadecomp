@@ -6,8 +6,6 @@
 .thumb_set CleanupDirectionInputs, 0x080d38b5
 .global ConfigureDirectionRecord
 .thumb_set ConfigureDirectionRecord, 0x080dbffd
-.global CopyDirectionTable
-.thumb_set CopyDirectionTable, 0x081443fd
 .global CountDirectionTargets
 .thumb_set CountDirectionTargets, 0x080d8859
 .global CreateDirectionActorSequence

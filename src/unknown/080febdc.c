@@ -3,7 +3,7 @@
 typedef unsigned char u8;typedef unsigned short u16;typedef signed short s16;typedef unsigned int u32;
 typedef struct{u16 state,pad;void *actor1,*actor2,*record;u32 unused;u16 flag;}Event;
 typedef struct{s16 timer;u8 flag,pad;s16 xs[60],ys[60];void *path,*actor1,*actor2,*record,*sprite,*sprites[3],*nodes[3],*coord,*sequence,*request;}Work;
-extern void ActorPoint(void*,u16*,u16*,u16*);extern void Position(void*,u16*,u16*);extern void *Path(void**,u16*,u16*,u32,u32,u32,s16*,s16*,u32,void*);extern void *Sprite(const void*,u32,int,int,u32,u32,u32);extern void SetSpriteRepeatCount(void*,u32);extern void *Sequence(const void*,void*);extern void StartPath(void*);extern void *Copy(void*,const void*,u32);extern void *PollPath(void*);extern void RemoveSprite(void*);extern void *Coordinates(int,int,u32,u32,u32,void*,const void*,void*);extern void *Request(void*,const void*,u32,u32,u32,void*,u32);extern void *PollSequence(void*);extern u32 PollSprites(void**,u32);extern void *PollCoord(void*);extern void *Poll(void*);
+extern void ActorPoint(void*,u16*,u16*,u16*);extern void Position(void*,u16*,u16*);extern void *Path(void**,u16*,u16*,u32,u32,u32,s16*,s16*,u32,void*);extern void *Sprite(const void*,u32,int,int,u32,u32,u32);extern void SetSpriteRepeatCount(void*,u32);extern void *Sequence(const void*,void*);extern void StartPath(void*);extern void *memcpy(void*,const void*,u32);extern void *PollPath(void*);extern void RemoveSprite(void*);extern void *Coordinates(int,int,u32,u32,u32,void*,const void*,void*);extern void *Request(void*,const void*,u32,u32,u32,void*,u32);extern void *PollSequence(void*);extern u32 PollSprites(void**,u32);extern void *PollCoord(void*);extern void *Poll(void*);
 u32 RemainingBand43_000FEBDC(void *task,Event *event,Work *work){struct{u16 z0,z1;u8 markers[3];u16 targetx,targety;u16 start[2],end[2];} local;
 switch(event->state){
 case 0:work->actor1=event->actor1;work->actor2=event->actor2;work->record=event->record;work->flag=event->flag;work->timer=62;break;
@@ -16,7 +16,7 @@ case 257:
  work->sprite=Sprite((const void *)data_084FBA40,2,work->xs[0],work->ys[0],929,6,0);SetSpriteRepeatCount(work->sprite,1);
  work->sequence=Sequence((const void *)data_08949ADC,task);StartPath(work->path);work->timer=remaining;event->state++;}break;
 case 258:
- {u8 i;;Copy(local.markers,(const void *)data_08149DCC,3);for(i=0;i<3;i++){if(work->timer==local.markers[i])work->sprites[i]=Sprite((const void *)data_084FBA40,3,work->xs[work->timer],work->ys[work->timer],929,6,0);}}
+ {u8 i;;memcpy(local.markers,(const void *)data_08149DCC,3);for(i=0;i<3;i++){if(work->timer==local.markers[i])work->sprites[i]=Sprite((const void *)data_084FBA40,3,work->xs[work->timer],work->ys[work->timer],929,6,0);}}
  work->timer++;
  work->path=PollPath(work->path);if(work->path)break;
  {void *finished=work->path;RemoveSprite(work->sprite);work->sprite=finished;}

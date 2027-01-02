@@ -45,9 +45,9 @@ extern const u8 data_083A37D0[];
 extern u8 data_03003920[];
 extern void *func_080D5CC0(const void *, u16, s16, s16, s16, u8, u8, u8);
 extern void SetSpriteObjectMode(void *, u8);
-extern u16 func_080035D0(u8);
-extern u16 func_080035A8(u8);
-extern void func_0814186C(const void *, void *, u32);
+extern u16 GetFirstBlendTargetBit(u8);
+extern u16 GetBackgroundDisplayBit(u8);
+extern void CpuSet(const void *, void *, u32);
 extern void func_080D7220(const void *, u8, u8, u16, u16, u16);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080D3F08(void *);
@@ -69,14 +69,14 @@ u32 func_0811360C(void *task, Descriptor0811360C *descriptor,
         payload->value = descriptor->value;
         payload->sprite = func_080D5CC0(data_085055D0, 1, 120, 112, 664, 6, 1, 0);
         SetSpriteObjectMode(payload->sprite, 2);
-        g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(2);
-        g_control_flags_03000940.winout_hi = 0x3F;
-        g_control_flags_03000940.display |= 0x8000;
+        gDisplayRegisters.winout_lo = 0x3F & ~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.winout_hi = 0x3F;
+        gDisplayRegisters.display |= 0x8000;
         {
             /* CpuFill16(0, data_03003920, 0x20) */
             u16 zero = 0;
 
-            func_0814186C(&zero, data_03003920, 0x01000010);
+            CpuSet(&zero, data_03003920, 0x01000010);
         }
         break;
     case 0x100:
@@ -106,9 +106,9 @@ u32 func_0811360C(void *task, Descriptor0811360C *descriptor,
         if (!payload->timeline) {
             RemoveSprite(payload->sprite);
             payload->sprite = 0;
-            g_control_flags_03000940.display &= ~func_080035A8(2);
-            g_control_flags_03000940.display &= 0x7FFF;
-            g_control_flags_03000940.bldcnt_lo = 0;
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+            gDisplayRegisters.display &= 0x7FFF;
+            gDisplayRegisters.bldcnt_lo = 0;
             descriptor->phase = 2;
         }
         break;

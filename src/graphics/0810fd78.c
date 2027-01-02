@@ -65,9 +65,9 @@ extern u16 data_03003B20[];
 
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080D3F08(void *);
-extern void func_0814186C(const void *, void *, u32);
-extern u32 func_080035D0(u8);
-extern u32 func_080035A8(u8);
+extern void CpuSet(const void *, void *, u32);
+extern u32 GetFirstBlendTargetBit(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u8);
@@ -89,18 +89,18 @@ u32 func_0810FD78(void *task, Descriptor *descriptor, Payload *payload)
         payload->status = descriptor->status;
         *payload->status = 0;
         payload->blend_task = func_080D3E9C(data_083A2ED2, task);
-        g_control_flags_03000940.win0h_hi = 0x44;
-        g_control_flags_03000940.win0h_lo = 0xAC;
+        gDisplayRegisters.win0h_hi = 0x44;
+        gDisplayRegisters.win0h_lo = 0xAC;
         {
             /* CpuFill16: one halfword source for all 16 transfers. */
             volatile u16 fill = 0x7FFF;
-            func_0814186C((const void *)&fill, data_03003920, 0x01000010);
+            CpuSet((const void *)&fill, data_03003920, 0x01000010);
         }
-        g_control_flags_03000940.winin_lo = 0x3F;
-        g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(2);
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 0xFF;
-        g_control_flags_03000940.display |= 0x2000;
+        gDisplayRegisters.winin_lo = 0x3F;
+        gDisplayRegisters.winout_lo = 0x3F & ~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 0xFF;
+        gDisplayRegisters.display |= 0x2000;
         func_080D7220(data_088F46CC, 0, 2, 0, 0, 0);
         payload->record_task = func_080DFD8C(data_083A2EE8, 1, 4, 0, task);
         break;
@@ -113,7 +113,7 @@ u32 func_0810FD78(void *task, Descriptor *descriptor, Payload *payload)
             break;
         {
             volatile u16 fill = 0x7FFF;
-            func_0814186C((const void *)&fill, data_03003B20, 0x01000010);
+            CpuSet((const void *)&fill, data_03003B20, 0x01000010);
         }
         payload->x = 120;
         payload->y = -8;
@@ -136,18 +136,18 @@ u32 func_0810FD78(void *task, Descriptor *descriptor, Payload *payload)
         } else {
             if (!func_080E0690(&payload->window)) {
                 func_080E064C(&payload->window);
-                g_control_flags_03000940.win0h_hi = 0x78 - payload->window.current;
-                g_control_flags_03000940.win0h_lo = payload->window.current + 0x78;
+                gDisplayRegisters.win0h_hi = 0x78 - payload->window.current;
+                gDisplayRegisters.win0h_lo = payload->window.current + 0x78;
                 if (func_080E0690(&payload->window)) {
                     /* The zero source at sp+0x14 (address formed at
                      * 0x0810FF8A) compiles the same with or without the
                      * SDK's volatile, unlike the two 0x7FFF fills above. */
                     u16 fill = 0;
 
-                    func_0814186C(&fill, data_03003920, 0x01000010);
-                    g_control_flags_03000940.bldcnt_lo = 0;
-                    g_control_flags_03000940.display &= ~0x2000;
-                    g_control_flags_03000940.display &= ~func_080035A8(2);
+                    CpuSet(&fill, data_03003920, 0x01000010);
+                    gDisplayRegisters.bldcnt_lo = 0;
+                    gDisplayRegisters.display &= ~0x2000;
+                    gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
                     payload->second_layer_task =
                         func_080D4704(data_0894A8E4, task);
                 }

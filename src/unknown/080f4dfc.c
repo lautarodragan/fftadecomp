@@ -26,7 +26,7 @@ extern u32 BuildNeighborCells(u8,u8,struct ActionCell *,u8,u8,u16);
 extern void *FindRecordAtCell(s8,s8);
 extern void RefreshRecordDirection(void *);
 extern u32 ReadCellEligibility(struct ActionCell *);
-extern TaskNode *CreateActionTask(void *,u16,const u32 *,TaskNode *);
+extern TaskNode *CreateTask(void *,u16,const u32 *,TaskNode *);
 extern TaskNode *CreatePaletteTask(const void *,TaskNode *,u16);
 extern u32 PollDefinitionGroup(TaskNode **,u16);
 extern TaskNode *PollActorTask(TaskNode *);
@@ -96,10 +96,10 @@ s32 AdvanceAuthoredAdjacentRecordSequence(TaskNode *parent,struct AdjacentEvent 
   ordinal=0;
   do {
    struct ActionCell *cell=&work->cells[ordinal];
-   if((u8)ReadCellEligibility(cell)!=0){child_event.ordinal=ordinal;child_event.input=cell;work->cell_tasks[ordinal]=CreateActionTask((void *)CellActionCallback,24,(const u32 *)&child_event,parent);}
+   if((u8)ReadCellEligibility(cell)!=0){child_event.ordinal=ordinal;child_event.input=cell;work->cell_tasks[ordinal]=CreateTask((void *)CellActionCallback,24,(const u32 *)&child_event,parent);}
    ++ordinal;
   }while(ordinal<=3);
-  if(work->mode!=0){child_event.input=work->record;work->actor_task=CreateActionTask((void *)ActorActionCallback,48,(const u32 *)&child_event,parent);}
+  if(work->mode!=0){child_event.input=work->record;work->actor_task=CreateTask((void *)ActorActionCallback,48,(const u32 *)&child_event,parent);}
   work->palette=CreatePaletteTask(gPalette,parent,0);
   ++event->phase;break;
  }

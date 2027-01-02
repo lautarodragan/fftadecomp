@@ -1,6 +1,6 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern void FillNativeHalfwords(const void *,void *,u32) asm("RetailCall_0814186c");
+extern void CpuSet(const void *,void *,u32);
 extern u32 UnsignedDecimalRemainder(u32,u32) asm("RetailCall_08142b28");
 extern u32 UnsignedDecimalQuotient(u32,u32) asm("RetailCall_08142ab0");
 void FormatNativeDecimalTiles(u16 *,u32,u32,u32) asm("CoreRegion_00035A68");
@@ -16,7 +16,7 @@ void FormatNativeDecimalTiles(u16 *output,u32 width_in,u32 value_in,u32 tile_bas
     tile_base = (u16)tile_base_in;
     zero_slot = &zero;
     *zero_slot = 0;
-    FillNativeHalfwords(&zero,output,0x01000000 | width);
+    CpuSet(&zero,output,0x01000000 | width);
     remaining = width;
     output += width;
     output--;

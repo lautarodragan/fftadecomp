@@ -53,8 +53,8 @@ typedef char EnabledOffset[(FIELD_OFFSET(MissionTextContext, enabled) == 180) ? 
 extern const u8 *gFixedTextPointers[];
 extern MissionTextContext gTextContext;
 extern u8 gEwramTextState[];
-extern const u8 *LookupCodeText(u32 code);
-extern u32 RemapCode(u32 code);
+extern const u8 *GetStoryTextBank(u32 code);
+extern u32 GetStoryTextNumber(u32 code);
 extern u32 GetMissionProperty(u32 mission_id, u32 selector);
 extern u32 ReadSaveByte(u32 selector);
 extern u32 CanUseCurrentContent(u32 kind);
@@ -86,15 +86,15 @@ const u8 *SetUpDialogKind(TextContext *output, u32 selector_arg,
         break;
     case 3: case 4: case 5:
         if (selector == 3) {
-            text = LookupCodeText(*code);
-            mapped_code = RemapCode(*code);
+            text = GetStoryTextBank(*code);
+            mapped_code = GetStoryTextNumber(*code);
             *code = mapped_code;
             output->format = 32;
             output->mode = 128;
             output->variant = 1;
         } else if (selector == 5) {
-            text = LookupCodeText(*code);
-            mapped_code = RemapCode(*code);
+            text = GetStoryTextBank(*code);
+            mapped_code = GetStoryTextNumber(*code);
             *code = mapped_code;
             output->format = 4096;
         } else {

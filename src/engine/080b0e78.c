@@ -104,9 +104,9 @@ extern void func_0809A570(Actor *actor, u32 clear, u32 set);
 extern void func_0809A09C(Actor *actor);
 extern void func_0809A298(Actor *actor, u16 value, s8 adjustment);
 extern void func_080A8390(s8 first, s8 second, s8 *left, s8 *right);
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 extern void func_080E2C00(void *effect, s16 x, s16 y, s16 z, u8 argument, u8 status);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern s32 func_08099C1C(Actor *actor, s8 x, s8 z);
 extern u32 func_080A83A4(const Position *source, u32 value_08, u32 value_0E,
                          u32 value_0A, u32 value_0C);
@@ -142,9 +142,9 @@ u32 func_080B0E78(State *state, Actor *target, void *task, void *effect)
             func_0809A570(target, 0, 0x8000);
             state->flags |= 0x10;
             func_080A7EC4(state->commands[state->command]);
-            state->effect_x = target->x + (s16)func_08002804() % 41 - 20;
-            state->effect_y = target->y + (s16)func_08002804() % 41;
-            state->effect_z = target->z + (s16)func_08002804() % 41 - 20;
+            state->effect_x = target->x + (s16)NextRandom() % 41 - 20;
+            state->effect_y = target->y + (s16)NextRandom() % 41;
+            state->effect_z = target->z + (s16)NextRandom() % 41 - 20;
             state->effect_flag = 1;
             state->effect_flag2 = 1;
             func_080E2C00(effect, state->effect_x, state->effect_y, state->effect_z,
@@ -189,7 +189,7 @@ u32 func_080B0E78(State *state, Actor *target, void *task, void *effect)
             state->effect_x = target->x - state->step_x * 16;
             /* src/080AE7D8.c's spelling of this step: the ROM adds 8 to the
              * remainder (0x080B11FA) before it adds target->y (0x080B11FC). */
-            state->effect_y = (s16)((s16)func_08002804() % 9 + 8) + target->y;
+            state->effect_y = (s16)((s16)NextRandom() % 9 + 8) + target->y;
             state->effect_z = target->z - state->step_z * 16;
             state->effect_flag = 0;
             state->effect_flag2 = 0;
@@ -245,7 +245,7 @@ u32 func_080B0E78(State *state, Actor *target, void *task, void *effect)
         } else {
             s32 i;
 
-            func_08141520(0x91);
+            PlaySoundOnOwnPlayer(0x91);
             func_0809A298(state->actor, 0x38, state->direction);
             func_0809A570(state->actor, 0, 0x100);
             /* src/080ACC24.c's text: the ROM sign-extends each step before
@@ -292,7 +292,7 @@ u32 func_080B0E78(State *state, Actor *target, void *task, void *effect)
             state->motion.velocity = 0x1000;
             state->destination_x = (((target->x >> 5) + state->step_x) << 5) + 16;
             state->destination_z = (((target->z >> 5) + state->step_z) << 5) + 16;
-            func_08141520(0x91);
+            PlaySoundOnOwnPlayer(0x91);
             state->effect_x = state->actor->x;
             state->effect_y = state->actor->y;
             state->effect_z = state->actor->z;
@@ -374,7 +374,7 @@ u32 func_080B0E78(State *state, Actor *target, void *task, void *effect)
             state->effect_flag2 = 1;
             func_080E2C00(effect, state->effect_x, state->effect_y, state->effect_z,
                           state->effect_flag, state->effect_flag2);
-            func_08141520(0xFD);
+            PlaySoundOnOwnPlayer(0xFD);
             func_0809836C(target, 5, target->direction, 0);
             func_080A8390(state->actor->direction, target->direction, &left, &right);
             if (left != 0)
@@ -412,7 +412,7 @@ u32 func_080B0E78(State *state, Actor *target, void *task, void *effect)
         target->y = state->motion.height >> 8;
         if (!moving && state->phase == 8) {
             state->phase = 9;
-            func_08141520(0x89);
+            PlaySoundOnOwnPlayer(0x89);
             func_0809836C(target, 5, target->direction, 0);
             state->effect_x = target->x;
             state->effect_y = target->y;

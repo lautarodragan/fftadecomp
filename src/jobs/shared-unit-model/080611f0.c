@@ -2,7 +2,7 @@
 #include "ffta/unsigned_types.h"
 struct Unit {u8 gap[4];u8 active;u8 gap2[2];u8 job;u8 tail[256];};
 extern struct Unit gUnits[];
-extern u32 gClearRoutine;
+extern u32 gClearBytes;
 extern u8 gTextContext[];
 extern void ClearTrampoline(void *,int,u32);
 extern int ReadProperty(u16,int);
@@ -20,7 +20,7 @@ u8 CollectPropertyEligibleUnitPointers(u16 property_id, struct Unit **output, u8
     int count;
     int index;
     struct Unit *unit;
-    ClearTrampoline(output,92,gClearRoutine);
+    ClearTrampoline(output,92,gClearBytes);
     group = ReadProperty(property_id,48);
     FillUnitIndices(gTextContext[20],indices);
     count = 0;

@@ -18,7 +18,7 @@ struct AcquisitionContext {
 };
 typedef char option_list_storage_offset[
     ((u32)&((struct AcquisitionOptionList *)0)->record_storage == 560) ? 1 : -1];
-extern void CopyAcquisitionListTemplate(const void *source, void *destination,
+extern void CpuSet(const void *source, void *destination,
                                       u32 control);
 extern void AppendDefaultAcquisitionOptions(u32 *count, u32 selector,
                                            void *records);
@@ -34,7 +34,7 @@ u32 BuildAcquisitionOptionList(struct AcquisitionOptionList *list,
     void *records;
     const void *list_template = (const void *)data_083918C4;
     u32 selector = 0;
-    CopyAcquisitionListTemplate(list_template, list, 14);
+    CpuSet(list_template, list, 14);
     records = list->record_storage;
     list->records = records;
     count = selector;

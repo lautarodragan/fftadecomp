@@ -29,7 +29,7 @@ typedef struct {
 } MenuState08055DC4;
 
 extern MenuState08055DC4 *data_0200F428;
-extern u16 data_03000000;
+extern u16 gKeys;
 extern u8 func_0805871C(MenuWindow08055DC4 *, u8);
 extern void func_08057CDC(MenuWindow08055DC4 *, void *, u8, u32, u32);
 extern void func_08058104(MenuWindow08055DC4 *, u8, u8, u8, u16);
@@ -40,14 +40,14 @@ void func_08055DC4(void)
     MenuCursor08055DC4 *cursor = &data_0200F428->cursor;
     u8 row = cursor->row;
 
-    if (data_03000000 & 0x40) {
+    if (gKeys & 0x40) {
         row--;
         row = func_0805871C(window, row);
         window->position--;
         func_08057CDC(window, data_0200F428->content,
                       data_0200F428->unitIds[row], 0, 0);
         func_08058104(window, data_0200F428->unitIds[row], 0, 0, 0x40);
-    } else if (data_03000000 & 0x80) {
+    } else if (gKeys & 0x80) {
         row++;
         row = func_0805871C(window, row);
         window->position++;

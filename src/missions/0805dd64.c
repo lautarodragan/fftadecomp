@@ -3,7 +3,7 @@ void ReleaseBothMissionItemReservations(void) __asm__("CoreFrontier_0005DD64");
 void ReleaseBothMissionItemReservations(void)
 {
     s32 index;
-    gMissionReservationClear(gMissionReservations->mission->reserved_items, 2);
+    gClearBytes(gMissionReservations->mission->reserved_items, 2);
     index = 0;
     do {
         struct MissionReservationRecord *record =

@@ -55,8 +55,8 @@ extern void *func_080DD748(void *, s16 *, s16 *, u32);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void *func_080D6098(s16, s16, u8, u8, u8, void *, const void *, void *);
 extern void func_080D61E4(void *, u8);
-extern u16 func_080035D0(u8);
-extern u32 func_080035A8(u8);
+extern u16 GetFirstBlendTargetBit(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D4704(const void *, void *);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080DCFE4(void *, const void *, u8, u16, u16, void *, u16);
@@ -102,9 +102,9 @@ u32 func_0810AC28(void *task, Descriptor0810AC28 *descriptor,
         payload->effect_child = func_080D6098(payload->x, payload->y, 0, 1,
             2, payload->unknown_10, data_083A1CF0, task);
         func_080D61E4(payload->effect_child, 1);
-        g_control_flags_03000940.winout_lo = 63 & ~func_080035D0(3);
-        g_control_flags_03000940.winout_hi = 63;
-        g_control_flags_03000940.display |= 0x8000;
+        gDisplayRegisters.winout_lo = 63 & ~GetFirstBlendTargetBit(3);
+        gDisplayRegisters.winout_hi = 63;
+        gDisplayRegisters.display |= 0x8000;
         payload->first_child = func_080D4704(data_0894CBA8, task);
         payload->second_child = func_080D3E9C(data_0894DDF0, task);
         payload->record_child = func_080DCFE4(actor_object, data_083A1D20,
@@ -119,8 +119,8 @@ u32 func_0810AC28(void *task, Descriptor0810AC28 *descriptor,
         payload->first_child = func_080D4774(payload->first_child);
         if (payload->first_child != 0)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(3);
-        g_control_flags_03000940.display &= 0x7fff;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
+        gDisplayRegisters.display &= 0x7fff;
         if (payload->effect_child != 0) {
             func_080D6128(payload->effect_child);
             payload->effect_child = 0;

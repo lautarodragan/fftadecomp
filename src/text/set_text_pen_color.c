@@ -13,7 +13,7 @@ typedef struct PaletteState080137C0 {
 } PaletteState080137C0;
 
 extern u16 GetTextColor(u8 selection);
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 extern u16 data_0500018C;
 
 /* Complete [0x080137C0, 0x080137FE): 62 bytes, 25 instructions. */
@@ -23,7 +23,7 @@ void SetTextPenColor(PaletteState080137C0 *state, u8 selection)
         state->mode = 3;
         if (selection <= 4) {
             u16 color = GetTextColor(selection);
-            data_03003860[0xC6] = color;
+            gPaletteBuffer[0xC6] = color;
             data_0500018C = color;
         }
     } else {

@@ -24,8 +24,8 @@ typedef struct {
 } State08081B24;
 
 extern u16 CountVisibleListRows(State08081B24 *state);
-extern s32 func_08142950(s32 value, s32 divisor);
-extern void func_0814186C(const void *source, void *destination, u32 count);
+extern s32 __modsi3(s32 value, s32 divisor);
+extern void CpuSet(const void *source, void *destination, u32 count);
 
 /* Complete target [0x08081B24,0x08081BEC),200 bytes.
  */
@@ -63,8 +63,8 @@ void func_08081B24(void *unknown, State08081B24 *state)
     if (count != 0) {
         transfer_count = width;
         do {
-        frame = func_08142950(frame, state->unknown_17 * 2);
-        func_0814186C(state->unknown_0C + frame * width,
+        frame = __modsi3(frame, state->unknown_17 * 2);
+        CpuSet(state->unknown_0C + frame * width,
                      destination, transfer_count & 0x1FFFFF);
         destination += state->unknown_1E;
         count--;

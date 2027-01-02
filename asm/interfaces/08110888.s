@@ -20,8 +20,6 @@
 .set data_0894D994, 0x0894d994
 .global data_0894E8A4
 .set data_0894E8A4, 0x0894e8a4
-.global func_080035D0
-.thumb_set func_080035D0, 0x080035d1
 .global func_080D3EC0
 .thumb_set func_080D3EC0, 0x080d3ec1
 .global func_080D99C0

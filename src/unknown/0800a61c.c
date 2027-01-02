@@ -7,13 +7,13 @@
 void ReleaseSprites(void);
 void func_0800C70C(void);
 void func_0800C2FC(void);
-void func_0800718C(void *owner);
+void DisposeHeap(void *owner);
 
 void func_0800A61C(void)
 {
     ReleaseSprites();
     func_0800C70C();
     func_0800C2FC();
-    func_0800718C(*(void **)ADDRESS_02008FF4);
+    DisposeHeap(*(void **)ADDRESS_02008FF4);
     *(void **)ADDRESS_02008FF4 = 0;
 }

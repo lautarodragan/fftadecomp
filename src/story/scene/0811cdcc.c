@@ -13,7 +13,7 @@ struct MultiActorScene {
     void *prelude,*window;struct SceneRamp ramp;void *overlay;
 };
 struct SceneDisplay {u16 control;u8 unknown02[64];volatile u8 byte66:8;u8 unknown67;volatile u8 byte68;u8 unknown69[5];volatile u8 byte74,byte75,byte76,byte77;};
-extern struct SceneDisplay gSceneDisplay;
+extern struct SceneDisplay gDisplayRegisters;
 extern const u8 gSceneResource[],gSceneOverlay[],gActorDelays[];
 extern void SceneStageCallback(void) asm("SceneStageCallbackSymbol");
 extern void SceneActorCallback(void) asm("SceneActorCallbackSymbol");
@@ -21,12 +21,12 @@ extern void *ResolveSceneRecord(u32) asm("RetailCall_080DD34C");
 extern void SetActorSequence(void*,u32) asm("RetailCall_080DE10C");
 extern void SetSceneResource(const void*,u32,u32,u32,u32) asm("RetailCall_080D45D0");
 extern void ResumeScene(void) asm("RetailCall_080D35D8");
-extern void *CreateSceneTask(void(*)(void),u32,const struct SceneEvent*,void*) asm("RetailCall_08005B6C");
+extern void *CreateTask(void(*)(void),u32,const struct SceneEvent*,void*);
 extern void *PollSceneTask(void*) asm("RetailCall_080E051C");
 extern void *StartScenePrelude(u8,void*) asm("RetailCall_0811ECD0");
 extern void *PollScenePrelude(void*) asm("RetailCall_0811ED14");
 extern void *CreateSceneWindow(void*) asm("RetailCall_0811EC30");
-extern u32 WindowMask(u32) asm("RetailCall_080035F8");
+extern u32 GetFirstBlendTargetBit2(u32);
 extern void ChangeRecordFlag(void*,u8) asm("RetailCall_080DBEB4");
 extern void SetActorWindowState(void*,u32,u32) asm("RetailCall_080DD7B0");
 extern void CollectActorPlanes(void**,u8*,u8) asm("RetailCall_0811CC9C");
@@ -36,12 +36,12 @@ extern void AdvanceRamp(struct SceneRamp*) asm("RetailCall_080E064C");
 extern void ApplySceneWindow(void*,u32,u32,u16) asm("RetailCall_080DAC40");
 extern u8 RampDone(struct SceneRamp*) asm("RetailCall_080E0690");
 extern void GetMapBackgrounds(u8*,u8*);
-extern u32 LayerWindowMask(u32) asm("RetailCall_080035D0");
+extern u32 GetFirstBlendTargetBit(u32);
 extern void PrepareSceneWindowEnd(void*) asm("RetailCall_080DADFC");
-extern void CopySceneBytes(void*,const void*,u32) asm("RetailCall_081443FC");
+extern void memcpy(void*,const void*,u32);
 extern u8 PollSceneTasks(void**,u32) asm("RetailCall_080E0570");
 extern void PrepareSceneActor(void*) asm("RetailCall_080DE390");
-extern u32 SceneLayerMask(u32) asm("RetailCall_080035A8");
+extern u32 GetBackgroundDisplayBit(u32);
 extern void *DeleteSceneWindow(void*) asm("RetailCall_080D9B64");
 typedef char WorkSize[(sizeof(struct MultiActorScene)==120)?1:-1];
 typedef char EventSize[(sizeof(struct SceneEvent)==28)?1:-1];
@@ -78,7 +78,7 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
         stage_event.parameter22=0x402;
         stage_event.parameter24=386+work->variant;
         stage_event.record=work->primary;
-        work->stage=CreateSceneTask(SceneStageCallback,40,&stage_event,owner);
+        work->stage=CreateTask(SceneStageCallback,40,&stage_event,owner);
         context->state++;
         break;
     }
@@ -93,11 +93,11 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
         work->prelude=PollScenePrelude(work->prelude);
         if(work->prelude) break;
         work->window=CreateSceneWindow(owner);
-        gSceneDisplay.byte66&=0xDF;
-        gSceneDisplay.byte74=0;
-        gSceneDisplay.byte75=63&~(WindowMask(2)|WindowMask(3));
-        gSceneDisplay.byte76=0;
-        gSceneDisplay.byte77=16;
+        gDisplayRegisters.byte66&=0xDF;
+        gDisplayRegisters.byte74=0;
+        gDisplayRegisters.byte75=63&~(GetFirstBlendTargetBit2(2)|GetFirstBlendTargetBit2(3));
+        gDisplayRegisters.byte76=0;
+        gDisplayRegisters.byte77=16;
         for(index=0;index<work->count;index++) {
             ChangeRecordFlag(work->actors[index],1);
             SetActorWindowState(work->actors[index],1,1);
@@ -116,14 +116,14 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
         if(!RampDone(&work->ramp)) break;
         GetMapBackgrounds(&layer_a,&layer_b);
         {
-            u32 mask_a=LayerWindowMask(2);
-            u32 mask_b=LayerWindowMask(3);
-            gSceneDisplay.byte66=63&~(mask_a|mask_b|32);
+            u32 mask_a=GetFirstBlendTargetBit(2);
+            u32 mask_b=GetFirstBlendTargetBit(3);
+            gDisplayRegisters.byte66=63&~(mask_a|mask_b|32);
         }
         {
-            u32 mask_a=LayerWindowMask(layer_a);
-            u32 mask_b=LayerWindowMask(layer_b);
-            gSceneDisplay.byte68=63&~(mask_a|mask_b);
+            u32 mask_a=GetFirstBlendTargetBit(layer_a);
+            u32 mask_b=GetFirstBlendTargetBit(layer_b);
+            gDisplayRegisters.byte68=63&~(mask_a|mask_b);
         }
         PrepareSceneWindowEnd(work->window);
         for(index=0;index<work->count;index++)
@@ -136,7 +136,7 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
     case 260: {
         u8 delays[8];
         struct SceneEvent actor_event;
-        CopySceneBytes(delays,gActorDelays,8);
+        memcpy(delays,gActorDelays,8);
         if(work->delay && --work->delay) break;
         PollSceneTasks(work->tasks,2);
         if(work->next<work->count && work->counter==work->threshold) {
@@ -146,7 +146,7 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
             actor_event.parameter20=work->planes[work->next];
             actor_event.parameter22=slot+10;
             actor_event.record=work->actors[work->next];
-            work->tasks[slot]=CreateSceneTask(SceneActorCallback,12,&actor_event,owner);
+            work->tasks[slot]=CreateTask(SceneActorCallback,12,&actor_event,owner);
             work->threshold+=delays[work->next];
             work->next++;
         }
@@ -154,9 +154,9 @@ u32 AdvanceMultiActorScene(void *owner,struct SceneContext *context,struct Multi
         work->counter++;
         ApplySceneWindow(work->window,120,56,work->ramp.value);
         if(!RampDone(&work->ramp) || work->next<work->count) break;
-        gSceneDisplay.control&=~SceneLayerMask(2);
-        gSceneDisplay.control&=~SceneLayerMask(3);
-        gSceneDisplay.control&=0xDFFF;
+        gDisplayRegisters.control&=~GetBackgroundDisplayBit(2);
+        gDisplayRegisters.control&=~GetBackgroundDisplayBit(3);
+        gDisplayRegisters.control&=0xDFFF;
         context->state++;
         break;
     }

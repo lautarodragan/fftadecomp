@@ -5,7 +5,7 @@ struct Event {u16 state;u8 unused2[2];void *record,*action;u8 unused12[8];u16 mo
 struct Work {u8 mode,direction;u16 delay;s16 x,y;void *actor,*record,*object;struct Task *effect;void *action;};
 typedef char WorkSize[sizeof(struct Work)==28?1:-1];
 extern void *ResolveRecordPosition(void*,s16*,s16*,u32);
-extern void *CopyMemory(void*,const void*,u32);
+extern void *memcpy(void*,const void*,u32);
 extern void ReadActionPosition(void*,s16*,s16*);
 extern void ProjectActor(void*,s16*,s16*,s16*);
 extern void *CreatePositionedObject(const void*,u16,s16,s16,u16,u8,u8,u8);
@@ -31,8 +31,8 @@ u32 AdvanceDirectionalTargetEffect(struct Task *task,struct Event *event,struct 
         break;
     case 1:break;
     case 256:
-        CopyMemory(frames,gDirectionFrames,4);
-        CopyMemory(animations,gDirectionAnimations,4);
+        memcpy(frames,gDirectionFrames,4);
+        memcpy(animations,gDirectionAnimations,4);
         work->delay--;
         if(work->delay!=0)break;
         ReadActionPosition(work->action,&source_x,&source_y);

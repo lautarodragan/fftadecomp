@@ -2,11 +2,5 @@
 .thumb
 .global NativeDefaultRowCatalog
 .set NativeDefaultRowCatalog, 0x085567f0
-.global NativeDefaultRowClear
-.set NativeDefaultRowClear, 0x0836d4b8
-.global NativeDefaultRowLayer
-.set NativeDefaultRowLayer, 0x030008b0
 .global NativeDefaultRowScratch
 .set NativeDefaultRowScratch, 0x02004270
-.global RetailCall_08000adc
-.thumb_set RetailCall_08000adc, 0x08000add

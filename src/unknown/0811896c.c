@@ -3,7 +3,7 @@ typedef struct Event {u16 phase,unknown2;void *record;u32 word8,word12,word16;u1
 typedef struct Work {u8 selector,unknown1;u16 id;u8 mode,unknown5[3];void *child,*record;u32 unknown16;} Work;
 typedef u32 (*Callback)(void*,Event*,void*);
 void RetailCall_080d38b4(void);
-void *RetailCall_08005b6c(Callback,u16,const Event*,void*);
+void *CreateTask(Callback,u16,const Event*,void*);
 void *RetailCall_080e051c(void*);
 extern Callback gAuthoredCallbacks[5];
 extern const u16 gAuthoredPayloadSizes[5];
@@ -30,7 +30,7 @@ s32 OriginalActionCallback_0011896C(void *parent,Event *event,Work *work)
         child_event.word12=0;
         callback=gAuthoredCallbacks[work->selector];
         size=gAuthoredPayloadSizes[work->selector];
-        work->child=RetailCall_08005b6c(callback,size,&child_event,parent);
+        work->child=CreateTask(callback,size,&child_event,parent);
         event->phase++;
         break;
     }

@@ -65,9 +65,9 @@ extern u8 func_080A9E6C(State *state, s32 distance);
 extern s32 func_08099C34(Actor *actor);
 extern void func_0809A570(Actor *actor, u32 clear, u32 set);
 extern void func_0809A09C(Actor *actor);
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 extern void func_080E2C00(void *effect, s16 x, s16 y, s16 z, u8 argument, u8 status);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern s32 func_08099C1C(Actor *actor, s8 x, s8 z);
 
 u32 func_080AFF70(State *state, Actor *target, void *task, void *effect)
@@ -103,7 +103,7 @@ u32 func_080AFF70(State *state, Actor *target, void *task, void *effect)
         Motion *motion;
 
         if (func_08099C34(state->actor) == 0) {
-            func_08141520(0xEB);
+            PlaySoundOnOwnPlayer(0xEB);
             func_0809A570(state->actor, 0, 0x100);
             state->timer = 0;
             state->effect_x = state->actor->x - state->step_x * 32;
@@ -157,14 +157,14 @@ u32 func_080AFF70(State *state, Actor *target, void *task, void *effect)
             x -= (state->timer * 32 + 16) * state->step_x;
             z -= (state->timer * 32 + 16) * state->step_z;
             state->timer++;
-            y += (s16)func_08002804() % 0x41 - 0x18;
+            y += (s16)NextRandom() % 0x41 - 0x18;
             state->flags |= 0x10;
-            func_08141520(0xD4);
+            PlaySoundOnOwnPlayer(0xD4);
             state->effect_x = x;
             state->effect_y = y;
             state->effect_z = z;
             state->effect_flag = 0;
-            state->effect_flag2 = (s16)func_08002804() % 6;
+            state->effect_flag2 = (s16)NextRandom() % 6;
             func_080E2C00(effect, state->effect_x, state->effect_y, state->effect_z,
                           state->effect_flag, state->effect_flag2);
             if (state->timer > 3) {
@@ -177,7 +177,7 @@ u32 func_080AFF70(State *state, Actor *target, void *task, void *effect)
         if (state->timer < 0x28) {
             state->timer++;
         } else {
-            func_08141520(0x151);
+            PlaySoundOnOwnPlayer(0x151);
             func_0809836C(target, 5, target->direction, 0);
             func_0809A570(target, 0, 0x8000);
             state->effect_x = target->x;
@@ -223,7 +223,7 @@ u32 func_080AFF70(State *state, Actor *target, void *task, void *effect)
         }
         target->y = state->motion.height >> 8;
         if (!moving) {
-            func_08141520(0x89);
+            PlaySoundOnOwnPlayer(0x89);
             func_0809836C(target, 5, target->direction, 0);
             state->effect_x = target->x;
             state->effect_y = target->y;

@@ -28,8 +28,8 @@ typedef struct {
 
 extern u8 g_state_02000000[];
 extern const u32 g_table_085680DC[];
-u32 func_08002804(void);
-s32 func_08142950(s32 numerator, s32 denominator);
+u32 NextRandom(void);
+s32 __modsi3(s32 numerator, s32 denominator);
 
 /* Complete [0x080C9E00, 0x080C9ED8): 216 bytes. */
 void func_080C9E00(void *object)
@@ -53,7 +53,7 @@ void func_080C9E00(void *object)
             base = 0;
             count = 310;
         }
-        value = g_table_085680DC[base + func_08142950((s16)func_08002804(), count)];
+        value = g_table_085680DC[base + __modsi3((s16)NextRandom(), count)];
         for (index = 0; index < 24; index++) {
             if (((SceneState *)g_state_02000000)->first[index].value == value)
                 break;

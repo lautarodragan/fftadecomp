@@ -1,6 +1,6 @@
 #include "story/context/interfaces/08121bdc_scene_context_abi.h"
 extern u32 ReadSceneHandleSlot(u32 slot);
-extern u32 HandleRecordBaseFromToken(u32 handle);
+extern u32 GetTaskData(u32 handle);
 
 
 u32 HasSceneHandle(u32 handle_id_argument)
@@ -16,7 +16,7 @@ u32 HasSceneHandle(u32 handle_id_argument)
             continue;
         if (requested_id == 0xffu)
             return 1;
-        record = HandleRecordBaseFromToken(handle);
+        record = GetTaskData(handle);
         record_id = *(s16 *)(u32)(record + 2u);
         if (record_id == requested_id)
             return 1;

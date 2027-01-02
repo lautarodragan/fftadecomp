@@ -22,7 +22,7 @@ struct SampleBuffer {
 };
 
 typedef char SampleBufferStride[sizeof(struct SampleBuffer) == 28 ? 1 : -1];
-extern s32 RetailCall_08007a4c(u32 index);
+extern s32 Sin(u32 index);
 
 struct Halfword {
     volatile u8 low : 8;
@@ -40,9 +40,9 @@ static inline void WriteSample(u8 *destination, u32 low, u32 high)
     if ((wave).amplitudes == 0) { \
         gain = (amplitude); \
         if (gain != 0) \
-            sample = (u16)((s16)RetailCall_08007a4c(phase) * gain >> 8); \
+            sample = (u16)((s16)Sin(phase) * gain >> 8); \
     } else if ((wave).amplitudes[index] != 0) { \
-        sample = (u16)((s16)RetailCall_08007a4c(phase) * (wave).amplitudes[index] >> 8); \
+        sample = (u16)((s16)Sin(phase) * (wave).amplitudes[index] >> 8); \
     } \
 }
 

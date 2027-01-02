@@ -16,8 +16,6 @@
 .thumb_set CreateRecordEffect, 0x080dcfe5
 .global CreateTimedEffect
 .thumb_set CreateTimedEffect, 0x080dfd8d
-.global DisplayMask
-.thumb_set DisplayMask, 0x080035a9
 .global EmissionDefinitions
 .set EmissionDefinitions, 0x08396ce4
 .global EmitDefinition
@@ -42,5 +40,3 @@
 .set ProjectionDefinition, 0x08396cc4
 .global TimedDefinitions
 .set TimedDefinitions, 0x08396d04
-.global gDisplayShadow
-.set gDisplayShadow, 0x03000940

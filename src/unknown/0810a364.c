@@ -51,7 +51,7 @@ extern u8 func_080E0570(void **, u32);
 extern void *func_080DD4A4(void *, u8);
 extern u32 func_0810A134(void *, void *, void *);
 extern u32 func_0810A2A4(void *, void *, void *);
-extern void *func_08005B6C(u32 (*)(void *, void *, void *), u32,
+extern void *CreateTask(u32 (*)(void *, void *, void *), u32,
                            Params0810A364 *, void *);
 
 u32 func_0810A364(void *task, Descriptor0810A364 *descriptor,
@@ -86,7 +86,7 @@ u32 func_0810A364(void *task, Descriptor0810A364 *descriptor,
             descriptor->phase = 2;
             break;
         }
-        state->handle = func_08005B6C(func_0810A134, 0x4c, &first, task);
+        state->handle = CreateTask(func_0810A134, 0x4c, &first, task);
         state->timer = 0x3c;
         descriptor->phase++;
         break;
@@ -99,7 +99,7 @@ u32 func_0810A364(void *task, Descriptor0810A364 *descriptor,
         position = state->handles[0] != 0;
         params.index = state->index;
         params.resource = func_080DD4A4(state->actor, state->index);
-        state->handles[position] = func_08005B6C(func_0810A2A4, 0x28, &params, task);
+        state->handles[position] = CreateTask(func_0810A2A4, 0x28, &params, task);
         state->timer = 0x28;
         state->index++;
         if (state->index == state->count)

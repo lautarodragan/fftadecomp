@@ -1,0 +1,75 @@
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: 6b07e0a673d4ac15c5c45abb51cefd2b6be73f94
+ * Original file: src/08006EC0.c
+ * Original SHA-256: f2bbd70cb5d77dfc07e6ff9496ada2ee820734d41961f7e542cca5e2daa80351
+ * Authorship: upstream contributors; original notices retained.
+ * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
+ */
+#include "abi/upstream/shubshub/ffta.h"
+
+// Complete target [0x08006EC0, 0x08006FCA): 266 bytes, 127 instructions.
+
+enum { POOL_HEADER_WORDS = 3, POOL_FREE_TAG = 0x7370,
+       POOL_ALLOCATED_TAG = 0x616C };
+
+typedef struct {
+    u16 previous_index, next_index, state_tag, size_words;
+    u16 free_previous_index, free_next_index;
+} __attribute__((packed)) Block08006EC0;
+
+typedef void (*BufferInitializer08006EC0)(void *destination, u32 size);
+
+extern BufferInitializer08006EC0 const gClearBytes[];
+
+extern void FindFreeBlockBySize(u8 *owner, u16 size, Block08006EC0 **before,
+                          Block08006EC0 **selected);
+extern void UnlinkFreeBlock(void *owner, void *block);
+extern void LinkFreeBlock(void *owner, void *block);
+
+static inline Block08006EC0 *decode_offset08006EC0(u8 *owner, u16 value)
+{
+    return value ? (Block08006EC0 *)(owner + value * 4) : 0;
+}
+
+static inline u32 encode_offset08006EC0(u8 *owner, Block08006EC0 *block)
+{
+    return (u16)((u32)((u8 *)block - owner) >> 2);
+}
+
+Block08006EC0 *AllocateBlock(u8 *owner, u16 payload_words);
+
+Block08006EC0 *AllocateBlock(u8 *owner, u16 payload_words)
+{
+    Block08006EC0 *before;
+    Block08006EC0 *found;
+    Block08006EC0 *block;
+    Block08006EC0 *split;
+    Block08006EC0 *next;
+    u16 remain;
+
+    FindFreeBlockBySize(owner, payload_words, &before, &found);
+    block = found;
+    if (block == 0)
+        return 0;
+    UnlinkFreeBlock(owner, block);
+    remain = block->size_words - payload_words;
+    block->size_words = payload_words + POOL_HEADER_WORDS;
+    block->state_tag = POOL_ALLOCATED_TAG;
+    if (remain > POOL_HEADER_WORDS) {
+        split = (Block08006EC0 *)((u8 *)block + block->size_words * 4);
+        gClearBytes[0](split, sizeof(*split));
+        split->state_tag = POOL_FREE_TAG;
+        split->size_words = remain - POOL_HEADER_WORDS;
+        split->previous_index = encode_offset08006EC0(owner, block);
+        split->next_index = block->next_index;
+        block->next_index = encode_offset08006EC0(owner, split);
+        next = decode_offset08006EC0(owner, split->next_index);
+        if (next)
+            next->previous_index = encode_offset08006EC0(owner, split);
+        LinkFreeBlock(owner, split);
+    } else {
+        block->size_words += remain;
+    }
+    return block;
+}

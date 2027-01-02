@@ -14,7 +14,7 @@ struct ChoicePayload {
     u8 mode;
 };
 typedef void (*CopyChoiceBytes)(void *, const void *, u32);
-extern struct ChoicePayload *GetChoicePayload(TaskNode *);
+extern struct ChoicePayload *GetTaskData(TaskNode *);
 
 #define COPY_CHOICE_BYTES (*(CopyChoiceBytes *)ADDRESS_0836D4BC)
 /* Application menu result codec. The narrow unsigned decrement is preserved
@@ -25,7 +25,7 @@ u32 RemainingCore48_00065060(TaskNode *task)
 {
     struct ChoicePayload *payload;
     u16 index;
-    payload = GetChoicePayload(task);
+    payload = GetTaskData(task);
     index = payload->one_based_selection - 1;
     switch (payload->mode) {
     case 3:

@@ -28,10 +28,6 @@
 .thumb_set C5C3D4, 0x0805c3d5
 .global C5C520
 .thumb_set C5C520, 0x0805c521
-.global C6ADC
-.thumb_set C6ADC, 0x08006add
-.global C6B8C
-.thumb_set C6B8C, 0x08006b8d
 .global CC9540
 .thumb_set CC9540, 0x080c9541
 .global CC9574
@@ -50,12 +46,6 @@
 .set gChoiceCommands, 0x0852a13e
 .global gChoiceOrder
 .set gChoiceOrder, 0x08393828
-.global gFontWorkspace
-.set gFontWorkspace, 0x030008b0
-.global gKeyRecord
-.set gKeyRecord, 0x03000000
-.global gSceneGraphicBytes_03000990
-.set gSceneGraphicBytes_03000990, 0x03000990
 .global gSceneNames
 .set gSceneNames, 0x085567f0
 .global gSceneRootSlot_0200F428

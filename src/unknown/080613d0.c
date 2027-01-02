@@ -12,12 +12,12 @@ typedef struct {
     u16 *tilemap;
 } Graphics080613D0;
 
-extern Graphics080613D0 data_030008B0;
+extern Graphics080613D0 gBackground2;
 
 /* Complete [0x080613D0, 0x0806144C): 124 bytes including literals. */
 void func_080613D0(void)
 {
-    u16 *tilemap = data_030008B0.tilemap;
+    u16 *tilemap = gBackground2.tilemap;
     u16 *row = tilemap + 0x153;
 
     row[0] = 0xd069;

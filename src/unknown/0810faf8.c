@@ -25,7 +25,7 @@ struct TransitionWork {
 
 extern void ShowMapLayers(void *);
 extern void GetMapBackgrounds(u8 *, u8 *);
-extern u16 GetDisplayMask(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void SetCamera(s16, s16);
 extern void RequestMapRedraw(void);
 extern u32 ReadRecordView(void *);
@@ -53,8 +53,8 @@ u32 AdvanceAuthoredTransitionSequence(struct TaskNode *parent,
         work->record = event->record;
         ShowMapLayers(work->record);
         GetMapBackgrounds(&first_index, &second_index);
-        DISPLAY_CONTROL_SHADOW |= GetDisplayMask(first_index);
-        DISPLAY_CONTROL_SHADOW |= GetDisplayMask(second_index);
+        DISPLAY_CONTROL_SHADOW |= GetBackgroundDisplayBit(first_index);
+        DISPLAY_CONTROL_SHADOW |= GetBackgroundDisplayBit(second_index);
         work->countdown = 30;
         break;
     case 256:
@@ -79,7 +79,7 @@ u32 AdvanceAuthoredTransitionSequence(struct TaskNode *parent,
         work->definition = PollSequenceDefinition(work->definition);
         if (work->definition != 0)
             break;
-        DISPLAY_CONTROL_SHADOW &= ~GetDisplayMask(3);
+        DISPLAY_CONTROL_SHADOW &= ~GetBackgroundDisplayBit(3);
         event->state = 2;
         break;
     }

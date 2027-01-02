@@ -28,7 +28,7 @@ typedef struct AlternateBgEffectPayload {
     void *stage_task;
 } AlternateBgEffectPayload;
 
-extern u16 EffectPaletteBanks[][16] __asm__("data_03003860");
+extern u16 gPaletteBuffer[][16];
 extern const u8 BackgroundPositionDefinition[] __asm__("data_088F46F0");
 extern const u8 VariantZeroPaletteSequence[] __asm__("data_08949F68");
 extern const u8 OtherVariantPaletteSequence[] __asm__("data_0894CE14");
@@ -38,7 +38,7 @@ extern const u8 BackgroundStageSequence[] __asm__("data_083A2CFC");
 extern const u8 VariantActorScripts[][20] __asm__("data_083A2CC0");
 
 extern void *ProjectActorWithDefaultTransition(void *, s16 *, s16 *, s16 *) __asm__("func_080DD748");
-extern void BiosCpuSet(const void *, void *, u32) __asm__("func_0814186C");
+extern void CpuSet(const void *, void *, u32);
 extern void ConfigureBackgroundLayerFromPosition(const void *, u8, u8, s16, s16, u16) __asm__("func_080D7220");
 extern void *CreatePaletteResourceTask(const void *, void *) __asm__("func_080D4704");
 extern void SetPaletteResourceTaskBank(void *, u16) __asm__("func_080D47DC");
@@ -50,7 +50,7 @@ extern u8 ActorHasNegativeFlaggedValue(const void *) __asm__("func_080DD5EC");
 
 extern void *ReleaseCompletedBlendTask(void *) __asm__("func_080D3F08");
 extern void *ReleaseCompletedPaletteResourceTask(void *) __asm__("func_080D4774");
-extern u32 GetBackgroundEnableMask(u8) __asm__("func_080035A8");
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *ReleaseCompletedPositionTask(void *) __asm__("func_080D6134");
 extern void *ReleaseCompletedActorScriptTask(void *) __asm__("func_080DBA5C");
 
@@ -78,7 +78,7 @@ u32 RunAlternateBgActorEffectTask(void *task, AlternateBgEffectDescriptor *descr
                                           &payload->y, 0);
         {
             u16 fill = 0;
-            BiosCpuSet(&fill, EffectPaletteBanks[payload->palette_bank], 0x01000010);
+            CpuSet(&fill, gPaletteBuffer[payload->palette_bank], 0x01000010);
         }
         break;
     }
@@ -118,8 +118,8 @@ u32 RunAlternateBgActorEffectTask(void *task, AlternateBgEffectDescriptor *descr
         if (payload->palette_resource_task)
             break;
         if (had_palette_resource_task) {
-            u32 mask = GetBackgroundEnableMask(payload->background_layer);
-            g_control_flags_03000940.display &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(payload->background_layer);
+            gDisplayRegisters.display &= ~mask;
         }
         payload->position_task = ReleaseCompletedPositionTask(payload->position_task);
         if (!payload->position_task)

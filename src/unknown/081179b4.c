@@ -2,12 +2,12 @@
 #define ADDRESS_0894D69C 0x0894D69C
 
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 typedef struct {u16 value,opaque[5];} Curve;
 typedef struct {u16 counter,pad;u32 untouched;void *script;Curve firstCurve,secondCurve;void *first,*second;} SequenceWork;
 extern void SetupScene(const void *,u32,u32,u32,u32,u32) __asm__("SetupScene");
-extern u32 ChannelMask(u32) __asm__("ChannelMask");
-extern u32 LayerMask(u32) __asm__("LayerMask");
+extern u32 GetFirstBlendTargetBit(u32);
+extern u32 GetBackgroundDisplayBit(u32);
 extern void InitCurve(Curve *,s32,s32,u32) __asm__("InitCurve");
 extern void TickCurve(Curve *) __asm__("TickCurve");
 extern u32 CurveDone(Curve *) __asm__("CurveDone");
@@ -24,9 +24,9 @@ u32 RemainingBand43_001179B4(void *parent,u16 *event,SequenceWork *work)
         break;
     case 256:
         SetupScene((const void *)ADDRESS_088F46CC,0,2,0,0,0);
-        SHADOW.winin_lo=63&~ChannelMask(2);
+        SHADOW.winin_lo=63&~GetFirstBlendTargetBit(2);
         SHADOW.winin_hi=63;
-        SHADOW.winout_lo=63&~ChannelMask(2);
+        SHADOW.winout_lo=63&~GetFirstBlendTargetBit(2);
         SHADOW.win0h_hi=0;
         SHADOW.win0h_lo=0;
         SHADOW.win0v_hi=0;
@@ -55,7 +55,7 @@ u32 RemainingBand43_001179B4(void *parent,u16 *event,SequenceWork *work)
         if((u8)CurveDone(&work->firstCurve) && (u8)CurveDone(&work->secondCurve)) {
             SHADOW.bldcnt_lo=0;
             SHADOW.display&=0x9FFF;
-            SHADOW.display&=~LayerMask(2);
+            SHADOW.display&=~GetBackgroundDisplayBit(2);
             ++*event;
         }
         break;

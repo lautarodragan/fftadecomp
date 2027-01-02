@@ -11,12 +11,12 @@ struct NativeTextRuntime {
 extern const u8 NativeGlyphBitmaps[];
 extern const u8 gGlyphWidths[];
 extern struct NativeTextRuntime gTextContext;
-extern NativeGlyphCopy NativeGlyphCopySlot;
+extern NativeGlyphCopy gCopyBytes;
 
 u32 LoadGlyph(void *destination, s16 glyph_index)
 {
     const u8 *glyph = NativeGlyphBitmaps + glyph_index * 128;
-    NativeGlyphCopy copy = NativeGlyphCopySlot;
+    NativeGlyphCopy copy = gCopyBytes;
     copy(destination, glyph, 128);
     if (gTextContext.fixed_width_mode != 0)
         return 16;

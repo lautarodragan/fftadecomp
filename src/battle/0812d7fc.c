@@ -24,7 +24,7 @@ extern const WeightedRuleEntry gWeightedBattleRules8494[] __asm__("data_083A8494
 extern s32 ComputeBattleRuleComplement(const BattleUnitPositionView *, const BattleUnitPositionView *, s8, s8,
                          s8, s8, s8, s32) __asm__("func_0812D1DC");
 extern s32 EvaluatePrimaryEquipmentBattleValue(const BattleUnitPositionView *, const BattleUnitPositionView *, u32, u32) __asm__("func_0812C8DC");
-extern s16 NextRandom15(void) __asm__("func_08002804");
+extern s16 NextRandom(void);
 
 static inline s32 compute_rule_complement(const BattleUnitPositionView *source, const BattleUnitPositionView *target, s32 rule)
 {
@@ -50,7 +50,7 @@ s32 EvaluateWeightedBattleRule8494WithFallback(const BattleUnitPositionView *sou
         total += compute_rule_complement(source, target, 0x1B);
         return total / 4;
     }
-    roll = (s16)(NextRandom15() % 101);
+    roll = (s16)(NextRandom() % 101);
     for (i = 0; ; i++) {
         if (i > 3) {
             *rule = -1;

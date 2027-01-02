@@ -37,7 +37,7 @@ extern const u8 data_088EF35C[];
 extern const u8 data_0894D900[];
 extern const u8 data_08949D30[];
 extern const u8 data_08395ED8[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void func_080D38B4(void);
 extern void *func_080D7A70(const void *descriptor, u32 mode, void *parent);
@@ -45,7 +45,7 @@ extern void *func_080D7ABC(void *delay);
 extern void func_080DBDC8(u32 entity, s16 *x, s16 *y);
 extern void func_080D49FC(u32 index, u32 mode, u32 value, s16 x, s16 y);
 extern void *func_080D4B64(u32 index, const void *asset, u32 id, u32 priority);
-extern u32 func_080035A8(u32 index);
+extern u32 GetBackgroundDisplayBit(u32 index);
 extern void func_080E0608(Motion *motion, s16 start, s16 end, u32 duration);
 extern void func_080E064C(Motion *motion);
 extern void *func_080D3E9C(const void *descriptor, void *parent);
@@ -84,8 +84,8 @@ u32 func_080E2E24(void *task, EffectCommand *command, EffectState *state)
         func_080DBDC8(state->entity, &state->x, &state->y);
         func_080D49FC(0, 2, 0, state->x, (s16)(state->y - 0x10));
         state->effect = func_080D4B64(0, data_088EF35C, 0x3E6, 6);
-        mask = func_080035A8(2);
-        control_flags = &g_control_flags_03000940;
+        mask = GetBackgroundDisplayBit(2);
+        control_flags = &gDisplayRegisters;
         flags = *control_flags;
         *control_flags = flags | mask;
         func_080E0608(&state->motion, (s16)(state->y - 0x10),
@@ -105,8 +105,8 @@ u32 func_080E2E24(void *task, EffectCommand *command, EffectState *state)
         if (state->effect) {
             break;
         }
-        mask = func_080035A8(2);
-        control_flags = &g_control_flags_03000940;
+        mask = GetBackgroundDisplayBit(2);
+        control_flags = &gDisplayRegisters;
         flags = *control_flags;
         *control_flags = flags & ~mask;
         state->animation = func_080D3F08(state->animation);

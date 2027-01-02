@@ -21,7 +21,7 @@ struct MissionSaveView { u8 unknown0[0x219e]; u16 active_mission; };
 extern struct MissionSelectionContext *gMissionSelection;
 extern struct MissionSaveView gMissionSave;
 extern u8 gSceneActive;
-extern u8 gRuntimeInterface[];
+extern u8 gBackground2[];
 extern const u8 gMissionTitle[], gMissionSubtitle[];
 extern void (*gMissionClear)(void *,u32);
 extern void *AllocateMissionContext(u32);

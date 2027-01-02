@@ -53,11 +53,11 @@ struct GraphicsTransferWork {
 };
 
 extern struct Scheduler *GraphicsTransferScheduler __asm__("data_0200F430");
-extern void *AllocateSchedulerTransferScratch(struct Scheduler *scheduler, u32 size) __asm__("func_08005B00");
-extern void FreeSchedulerTransferScratch(struct Scheduler *scheduler, void *allocation) __asm__("func_08005B0C");
+extern void *AllocateTaskMemoryIn(struct Scheduler *scheduler, u32 size);
+extern void FreeTaskMemoryIn(struct Scheduler *scheduler, void *allocation);
 extern void *AllocateGraphicsTransferOutput(u32 size) __asm__("func_0800A654");
 extern void FreeGraphicsTransferOutput(void *allocation) __asm__("func_0800A668");
-extern void BiosCpuFastSet(const void *source, void *destination, u32 control) __asm__("func_08141868");
+extern void CpuFastSet(const void *source, void *destination, u32 control);
 extern u8 DecodeGraphicsTransferSource(struct GraphicsTransferWork *effect) __asm__("func_080D758C");
 extern u8 PrepareGraphicsTransferOutput(struct GraphicsTransferWork *effect) __asm__("func_080D7798");
 extern u8 SubmitGraphicsTransferEntryChunk(struct GraphicsTransferWork *effect) __asm__("func_080D7864");
@@ -81,7 +81,7 @@ int UpdateGraphicsResourceTransferBatch(struct Task *task, struct GraphicsTransf
     case GRAPHICS_BATCH_INITIALIZE:
         effect->entries = request->data;
         effect->entry_count = request->entry_count;
-        effect->scratch_buffer = AllocateSchedulerTransferScratch(GraphicsTransferScheduler, GRAPHICS_TRANSFER_SCRATCH_BYTES);
+        effect->scratch_buffer = AllocateTaskMemoryIn(GraphicsTransferScheduler, GRAPHICS_TRANSFER_SCRATCH_BYTES);
         effect->output_buffer = AllocateGraphicsTransferOutput(GRAPHICS_TRANSFER_OUTPUT_BYTES);
         break;
     case GRAPHICS_BATCH_NOOP_EVENT:
@@ -99,17 +99,17 @@ int UpdateGraphicsResourceTransferBatch(struct Task *task, struct GraphicsTransf
             switch (entry->kind) {
             case GRAPHICS_TRANSFER_PATTERN_WITH_MODE: {
                 fill_sources.word_03ff = GRAPHICS_TRANSFER_CLEAR_TILE_PAIR;
-                BiosCpuFastSet(&fill_sources.word_03ff, effect->output_buffer, GRAPHICS_TRANSFER_FILL_CONTROL);
+                CpuFastSet(&fill_sources.word_03ff, effect->output_buffer, GRAPHICS_TRANSFER_FILL_CONTROL);
                 break;
             }
             case GRAPHICS_TRANSFER_PATTERN: {
                 fill_sources.word_ffff = 0xFFFFFFFF;
-                BiosCpuFastSet(&fill_sources.word_ffff, effect->output_buffer, GRAPHICS_TRANSFER_FILL_CONTROL);
+                CpuFastSet(&fill_sources.word_ffff, effect->output_buffer, GRAPHICS_TRANSFER_FILL_CONTROL);
                 break;
             }
             default: {
                 fill_sources.word_zero = 0;
-                BiosCpuFastSet(&fill_sources.word_zero, effect->output_buffer, GRAPHICS_TRANSFER_FILL_CONTROL);
+                CpuFastSet(&fill_sources.word_zero, effect->output_buffer, GRAPHICS_TRANSFER_FILL_CONTROL);
                 break;
             }
             }
@@ -138,7 +138,7 @@ int UpdateGraphicsResourceTransferBatch(struct Task *task, struct GraphicsTransf
         break;
     case GRAPHICS_BATCH_WAIT_AND_RELEASE:
         if (--effect->release_delay == 0) {
-            FreeSchedulerTransferScratch(GraphicsTransferScheduler, effect->scratch_buffer);
+            FreeTaskMemoryIn(GraphicsTransferScheduler, effect->scratch_buffer);
             effect->scratch_buffer = 0;
             FreeGraphicsTransferOutput(effect->output_buffer);
             effect->output_buffer = 0;

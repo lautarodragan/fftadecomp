@@ -2,7 +2,7 @@
 
 extern u8 *MenuResponseWorkspace;
 extern u32 ReadMenuResponseState(const void *state);
-extern void RequestMenuResponseDefinition(u32 index);
+extern void PlaySound(u32 index);
 
 static inline void SetState(void *state, u8 value)
 {
@@ -12,11 +12,11 @@ static inline void SetState(void *state, u8 value)
 static inline void UpdateFromMenuResponse(u8 *controller_state)
 {
     if ((u8)ReadMenuResponseState(MenuResponseWorkspace + 0x1a88) == 4) {
-        RequestMenuResponseDefinition(100);
+        PlaySound(100);
         SetState(controller_state, 60);
         MenuResponseWorkspace[0x446c] = 23;
     } else if ((u8)ReadMenuResponseState(MenuResponseWorkspace + 0x1a88) == 1) {
-        RequestMenuResponseDefinition(104);
+        PlaySound(104);
         SetState(controller_state, 62);
         MenuResponseWorkspace[0x446c] = 23;
     }

@@ -28,11 +28,11 @@ typedef struct {
     u16 field_08;
 } Blend0804DDCC;
 
-extern Layer0804DDCC data_03000990;
+extern Layer0804DDCC gBackground3;
 extern Blend0804DDCC *func_0804CAB0(void);
 extern void *func_0804CA8C(void);
-extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08000B20(void *request, u32 value, void *destination, u32 count);
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern void QueueDmaFill16(void *request, u32 value, void *destination, u32 count);
 
 void func_0804DDCC(u8 fade_in, u16 speed)
 {
@@ -42,9 +42,9 @@ void func_0804DDCC(u8 fade_in, u16 speed)
 
     source = &fill;
     *source = 0x1111;
-    func_0814186C(source, data_03000990.tiles + 0x7FE0, 0x01000010);
-    func_08000B20(func_0804CA8C(), 0xC3FF, data_03000990.map,
-                  data_03000990.width * data_03000990.height);
+    CpuSet(source, gBackground3.tiles + 0x7FE0, 0x01000010);
+    QueueDmaFill16(func_0804CA8C(), 0xC3FF, gBackground3.map,
+                  gBackground3.width * gBackground3.height);
     blend->field_08 = 0;
     blend->field_00 = 0;
     if (fade_in) {
@@ -62,8 +62,8 @@ void func_0804DDCC(u8 fade_in, u16 speed)
         blend->field_06 = 0x10;
         blend->field_07 = 0;
     }
-    g_control_flags_03000940.bldcnt_lo = 0x48;
-    g_control_flags_03000940.bldcnt_hi = 0x33;
-    g_control_flags_03000940.bldalpha_lo = blend->field_02;
-    g_control_flags_03000940.bldalpha_hi = blend->field_03;
+    gDisplayRegisters.bldcnt_lo = 0x48;
+    gDisplayRegisters.bldcnt_hi = 0x33;
+    gDisplayRegisters.bldalpha_lo = blend->field_02;
+    gDisplayRegisters.bldalpha_hi = blend->field_03;
 }

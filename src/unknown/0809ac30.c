@@ -20,7 +20,7 @@ typedef struct {
 } OwnerContext;
 
 extern u8 func_080C8240(void *entity);
-extern void func_081492A8(void *handle);
+extern void RestartPathSearch(void *handle);
 
 /* 0x0809AC30..0x0809AC6C: 60 bytes. */
 s32 func_0809AC30(EntityOwner *owner, const OwnerContext *context)
@@ -29,7 +29,7 @@ s32 func_0809AC30(EntityOwner *owner, const OwnerContext *context)
         if ((owner->flags & 1)
             || func_080C8240(owner->entity)
                 != func_080C8240(context->owner->entity))
-            func_081492A8(owner->handle);
+            RestartPathSearch(owner->handle);
     }
     return 1;
 }

@@ -3,7 +3,7 @@
 extern void ProcessSceneCommandWithMode(u32 *scene_context,
                                         const u8 *command,
                                         u32 mode);
-extern u8 gSceneRuntimeBase[];
+extern u8 gTitleResult[];
 
 /*
  * The retail handler checks a global scene halfword before dispatching this
@@ -11,7 +11,7 @@ extern u8 gSceneRuntimeBase[];
  */
 u32 ProcessSceneCommandWhenStateAllows(u32 *scene_context, const u8 *command)
 {
-    u8 *runtime_base = gSceneRuntimeBase;
+    u8 *runtime_base = gTitleResult;
     volatile u16 *scene_runtime_state;
 
     /* Retain the base-plus-offset load used by the retail Thumb routine. */

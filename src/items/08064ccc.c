@@ -13,11 +13,11 @@ union ControllerState {
 struct SceneStatus {u8 unknown00[5]; u8 active;};
 extern struct LiveSave live_save;
 extern union ControllerState *controller;
-extern struct SceneStatus scene_status;
-extern u8 graphics_context[], palette_context[];
+extern struct SceneStatus gSystem;
+extern u8 gBackground2[], gBackground3[];
 extern void ReleaseOwnedBuffer(void *);
 extern void WriteSaveByte(u16,u8);
-extern void ResetSceneHardware(void);
+extern void StopLink(void);
 extern void *Allocate(u32);
 extern void StartDialog(void *,u8,u16,void *,void *,u16,u16,u8,u8,u16);
 extern void SetDialogConfirmKeys(u16);
@@ -38,7 +38,7 @@ typedef char LiveSaveStorage[(sizeof(struct LiveSave)==0x3c2c)?1:-1];
 void ResetSelectionAndCreateDisplay(void)
 {
     void *buffer;
-    scene_status.active=1;
+    gSystem.active=1;
     live_save.field3c24=0;
     live_save.field219e=0;
     live_save.field3c28=0;
@@ -49,10 +49,10 @@ void ResetSelectionAndCreateDisplay(void)
     }
     ReleaseOwnedBuffer((u8 *)controller+108);
     WriteSaveByte(13,0);
-    ResetSceneHardware();
+    StopLink();
     buffer=Allocate(0xa04);
     controller->display.buffer=buffer;
-    StartDialog(buffer,1,12,graphics_context,palette_context,2,2,24,4,928);
+    StartDialog(buffer,1,12,gBackground2,gBackground3,2,2,24,4,928);
     SetDialogConfirmKeys(2);
     SetSceneDisplayBounds(2,2,26,6);
     controller->navigation.depth=1;

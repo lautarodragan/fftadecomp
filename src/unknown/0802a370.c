@@ -11,19 +11,19 @@
 void func_0802A370(u8 x, u8 y, u8 width, u8 height)
 {
     if (x == 0 && y == 0 && width == 0 && height == 0) {
-        g_control_flags_03000940.display &= 0xBFFF;
-        g_control_flags_03000940.win1h_hi = 0;
-        g_control_flags_03000940.win1v_hi = 0;
-        g_control_flags_03000940.win1h_lo = 0;
-        g_control_flags_03000940.win1v_lo = 0;
-        g_control_flags_03000940.winin_hi = 0;
+        gDisplayRegisters.display &= 0xBFFF;
+        gDisplayRegisters.win1h_hi = 0;
+        gDisplayRegisters.win1v_hi = 0;
+        gDisplayRegisters.win1h_lo = 0;
+        gDisplayRegisters.win1v_lo = 0;
+        gDisplayRegisters.winin_hi = 0;
     } else {
-        g_control_flags_03000940.winout_lo = 0x3F;
-        g_control_flags_03000940.winin_hi = 0x1F;
-        g_control_flags_03000940.win1h_hi = x * 8;
-        g_control_flags_03000940.win1v_hi = y * 8;
-        g_control_flags_03000940.win1h_lo = (x + width) * 8;
-        g_control_flags_03000940.win1v_lo = (y + height) * 8;
-        g_control_flags_03000940.display |= 0x4000;
+        gDisplayRegisters.winout_lo = 0x3F;
+        gDisplayRegisters.winin_hi = 0x1F;
+        gDisplayRegisters.win1h_hi = x * 8;
+        gDisplayRegisters.win1v_hi = y * 8;
+        gDisplayRegisters.win1h_lo = (x + width) * 8;
+        gDisplayRegisters.win1v_lo = (y + height) * 8;
+        gDisplayRegisters.display |= 0x4000;
     }
 }

@@ -99,7 +99,7 @@ extern const s8 data_08394581[4];
 extern u8 func_080D3878(const void *task);
 extern void func_080E2848(void *task, const Transition *parameters);
 extern void func_080A9B00(Trail *trail);
-extern void func_08007AD0(Homing *homing);
+extern void StepHoming(Homing *homing);
 extern void func_0809D66C(s8 direction, s8 *x, s8 *z);
 extern void func_0809836C(Actor *actor, u16 animation, s8 direction, u16 command);
 extern u8 func_080A9E6C(State *state, s32 distance);
@@ -107,9 +107,9 @@ extern s32 func_08099C34(Actor *actor);
 extern void func_0809A570(Actor *actor, u32 clear, u32 set);
 extern void func_0809A09C(Actor *actor);
 extern void func_080A8390(s8 first, s8 second, s8 *left, s8 *right);
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 extern void func_080E2C00(void *effect, s16 x, s16 y, s16 z, u8 argument, u8 status);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern s32 func_08099C1C(Actor *actor, s8 x, s8 z);
 extern u16 func_08021C8C(const void *object);
 extern u32 func_08021E60(const void *object);
@@ -155,7 +155,7 @@ u32 func_080B0510(State *state, Actor *target, void *task, void *effect)
             state->trail.homing.turn_percent = 102;
         state->heading = (state->heading + data_08394581[state->direction]) & 15;
         func_080A9B00(&state->trail);
-        func_08007AD0(&state->trail.homing);
+        StepHoming(&state->trail.homing);
         state->trail.y = state->trail.homing.current_y >> 8;
         if (state->trail.axis & 2)
             state->trail.x = state->trail.homing.current_x >> 8;
@@ -167,9 +167,9 @@ u32 func_080B0510(State *state, Actor *target, void *task, void *effect)
             func_0809A570(target, 0, 0x8000);
             state->flags |= 0x10;
             state->motion.velocity = 0x100;
-            state->effect_x = target->x + (s16)func_08002804() % 41 - 20;
-            state->effect_y = target->y + (s16)func_08002804() % 41;
-            state->effect_z = target->z + (s16)func_08002804() % 41 - 20;
+            state->effect_x = target->x + (s16)NextRandom() % 41 - 20;
+            state->effect_y = target->y + (s16)NextRandom() % 41;
+            state->effect_z = target->z + (s16)NextRandom() % 41 - 20;
             state->effect_flag = 1;
             state->effect_flag2 = 1;
             func_080E2C00(effect, state->effect_x, state->effect_y, state->effect_z,
@@ -204,15 +204,15 @@ u32 func_080B0510(State *state, Actor *target, void *task, void *effect)
             func_0809A570(target, 0, 0x200);
         if (right != 0)
             func_0809A570(target, 0, 0x400);
-        state->effect_x = target->x + (s16)func_08002804() % 41 - 20;
-        state->effect_y = target->y + (s16)func_08002804() % 41;
-        state->effect_z = target->z + (s16)func_08002804() % 41 - 20;
+        state->effect_x = target->x + (s16)NextRandom() % 41 - 20;
+        state->effect_y = target->y + (s16)NextRandom() % 41;
+        state->effect_z = target->z + (s16)NextRandom() % 41 - 20;
         state->effect_flag = 1;
         state->effect_flag2 = 1;
         func_080E2C00(effect, state->effect_x, state->effect_y, state->effect_z,
                       state->effect_flag, state->effect_flag2);
         state->flags |= 0x10;
-        func_08141520(0x89);
+        PlaySoundOnOwnPlayer(0x89);
         state->motion.destination =
             func_08099C1C(target, target->x >> 5, target->z >> 5) << 12;
         state->motion.height = target->y << 8;
@@ -270,13 +270,13 @@ u32 func_080B0510(State *state, Actor *target, void *task, void *effect)
         }
         state->trail.homing.speed = 1;
         state->trail.homing.turn_percent = 100;
-        func_08007AD0(&state->trail.homing);
+        StepHoming(&state->trail.homing);
         state->trail.homing.turn_percent = 5;
         state->trail.homing.speed = 0xC00;
         state->heading = 0;
         func_08021DE4(state->attachment, 0x40, 0x100);
         func_0809A570(state->actor, 0, 0x100);
-        func_08141520(0x122);
+        PlaySoundOnOwnPlayer(0x122);
         state->flags |= 0xC;
         state->phase = 3;
         break;
@@ -348,7 +348,7 @@ u32 func_080B0510(State *state, Actor *target, void *task, void *effect)
             }
             state->flags |= 0xC;
             state->phase = 3;
-            func_08141520(0xDF);
+            PlaySoundOnOwnPlayer(0xDF);
         }
         break;
     }
@@ -367,7 +367,7 @@ u32 func_080B0510(State *state, Actor *target, void *task, void *effect)
         }
         target->y = state->motion.height >> 8;
         if (!moving) {
-            func_08141520(0x89);
+            PlaySoundOnOwnPlayer(0x89);
             state->actor->attachment = state->attachment;
             func_0809A09C(state->actor);
             func_0809836C(target, 5, target->direction, 0);

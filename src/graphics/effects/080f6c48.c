@@ -67,7 +67,7 @@ extern const u8 PairPaletteSequence1[] __asm__("data_0894848C");
 extern const VariantPairScriptEntryView PairEffectScriptEntries[] __asm__("data_0839BA28");
 extern const u8 PairEffectStageSequence[] __asm__("data_0839BA60");
 
-extern void *CopyPairEffectTableBytes(void *destination, const void *source, u32 bytes) __asm__("func_081443FC");
+extern void *memcpy(void *destination, const void *source, u32 bytes);
 extern void *ResolvePairEffectPositionSignedOutputsView(void *, s16 *, s16 *, s16 *) __asm__("func_080DD748");
 extern u8 ReadPairEffectPositionFlag15ByteView(void *) __asm__("func_080DD73C");
 extern void RequestPairEffectCameraAdjustmentVoidView(void *) __asm__("func_080DB838");
@@ -114,13 +114,13 @@ u32 RunVariantObjectPairEffectTask(void *task, VariantPairEffectDescriptorView *
     case 1:
         break;
     case PAIR_EFFECT_PHASE_SPAWN:
-        CopyPairEffectTableBytes(first_a, PairObjectIndexTableA, sizeof(first_a));
-        CopyPairEffectTableBytes(first_b, PairObjectIndexTableB, sizeof(first_b));
+        memcpy(first_a, PairObjectIndexTableA, sizeof(first_a));
+        memcpy(first_b, PairObjectIndexTableB, sizeof(first_b));
         first[0] = first_a;
         first[1] = first_b;
-        CopyPairEffectTableBytes(option_values, PairObjectOptionValues, sizeof(option_values));
-        CopyPairEffectTableBytes(second_a, PairObjectSecondarySettingTable, sizeof(second_a));
-        CopyPairEffectTableBytes(second_b, PairObjectIndexTableA, sizeof(second_b));
+        memcpy(option_values, PairObjectOptionValues, sizeof(option_values));
+        memcpy(second_a, PairObjectSecondarySettingTable, sizeof(second_a));
+        memcpy(second_b, PairObjectIndexTableA, sizeof(second_b));
         second[0] = second_a;
         second[1] = second_b;
         for (i = 0; i < PAIR_EFFECT_OBJECT_COUNT; i++) {

@@ -23,14 +23,14 @@ void func_08126430(State08126430 *state)
     s32 direction;
     u8 level;
 
-    g_control_flags_03000940.bldcnt_lo = 0x3F;
+    gDisplayRegisters.bldcnt_lo = 0x3F;
     direction = state->direction;
     if (direction < 0)
         direction = -direction;
     if (direction <= 1)
-        g_control_flags_03000940.bldcnt_lo |= 0x80;
+        gDisplayRegisters.bldcnt_lo |= 0x80;
     else
-        g_control_flags_03000940.bldcnt_lo |= 0xC0;
+        gDisplayRegisters.bldcnt_lo |= 0xC0;
     level = func_08121E3C();
     if (state->direction > 0) {
         if (level == 0)
@@ -40,6 +40,6 @@ void func_08126430(State08126430 *state)
             level = 0;
     }
     func_08121E30(level);
-    state->brightness = (g_control_flags_03000940.bldy_lo = ((100 - level) * 16) / 100);
-    g_control_flags_03000940.bldcnt_hi = 0;
+    state->brightness = (gDisplayRegisters.bldy_lo = ((100 - level) * 16) / 100);
+    gDisplayRegisters.bldcnt_hi = 0;
 }

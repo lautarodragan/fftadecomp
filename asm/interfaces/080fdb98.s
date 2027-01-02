@@ -14,8 +14,6 @@
 .thumb_set CancelActorTask, 0x080dba51
 .global ConfigureScript
 .thumb_set ConfigureScript, 0x080d3f85
-.global CpuSet
-.thumb_set CpuSet, 0x0814186d
 .global CreateActorContinuation
 .thumb_set CreateActorContinuation, 0x080de4f5
 .global CreateActorEffect
@@ -28,8 +26,6 @@
 .thumb_set CreateInitial, 0x080e03f9
 .global CreateScript
 .thumb_set CreateScript, 0x080d3e9d
-.global DisplayShadow
-.set DisplayShadow, 0x03000940
 .global FirstActorSequence
 .set FirstActorSequence, 0x0839d7fc
 .global FirstContinuation
@@ -38,8 +34,6 @@
 .set Import_080FDB98_PaletteHalfwords, 0x03003920
 .global InitialSequence
 .set InitialSequence, 0x0839d7e4
-.global LayerMask
-.thumb_set LayerMask, 0x080035a9
 .global PlaceResource
 .thumb_set PlaceResource, 0x080d7221
 .global PollInitial

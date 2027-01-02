@@ -10,8 +10,8 @@ typedef struct {
     u16 flags;              /* 0x10: only asked, 0x100: no effect */
 } EffectContext;
 
-extern u32 RandomWord(void) __asm__("IP03_RandomWord");
-extern s32 SignedRemainder(s32, s32) __asm__("IT03_SignedRemainder");
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32, s32);
 extern u32 ReadSaveByte(u32 index) __asm__("IP03_ReadProgressionField");
 
 /* A yellow card for a law in force, chosen at random. */
@@ -32,8 +32,8 @@ void EffectGiveYellowCard(EffectContext *context)
     }
     context->unit->flags |= UNIT_FLAG_YELLOW_CARD;
     unit_id = context->unit->violation_id;
-    slot = (s16)RandomWord();
-    slot = SignedRemainder(slot, *law_count);
+    slot = (s16)NextRandom();
+    slot = __modsi3(slot, *law_count);
     RecordLawViolation(unit_id, (u8)game->battle.laws[slot], 0);
     if (context->unit->yellow_cards <= 8) {
         if ((u8)ReadSaveByte(13) != 1)

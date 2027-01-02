@@ -26,12 +26,12 @@ struct BattleTransitionShadow {
     volatile u8 enable, mask, level, fade;
 };
 typedef void (*SetTransitionObjectFields)(void *, u32, u32, u32, u32, u32);
-extern struct BattleTransitionShadow TransitionShadow;
+extern struct BattleTransitionShadow gDisplayRegisters;
 extern SetTransitionObjectFields TransitionObjectFields;
 extern void StartTransitionCoordinates(s32, s32, s32);
 extern u32 PollTransitionCoordinates(void);
 extern void ApplyTransitionNodeOperation(struct BattleTransitionNode *, u32, s32, u32);
-extern void PlayTransitionSound(u32);
+extern void PlaySoundOnOwnPlayer(u32);
 extern void SetTransitionNodeDuration(struct BattleTransitionNode *, u32, u32);
 extern void *CreateTransitionEffect(u32);
 extern u8 PollTransitionEffect(void *);
@@ -51,10 +51,10 @@ u32 AdvanceBattleActorTransition(struct BattleActorTransition *state)
         goto pop_continuation;
     case 2:
         /* agbcc volatile-byte stores already emit the original read-before-store. */
-        TransitionShadow.enable = 64;
-        TransitionShadow.mask = 63;
-        TransitionShadow.level = 0;
-        TransitionShadow.fade = 16;
+        gDisplayRegisters.enable = 64;
+        gDisplayRegisters.mask = 63;
+        gDisplayRegisters.level = 0;
+        gDisplayRegisters.fade = 16;
         state->counter = 0;
         ApplyTransitionNodeOperation(state->node, 3, 0, 0);
         {
@@ -64,7 +64,7 @@ u32 AdvanceBattleActorTransition(struct BattleActorTransition *state)
             node->y += 80;
         }
         TransitionObjectFields(state->node->object, 1, 0, 0, 0, 0);
-        PlayTransitionSound(200);
+        PlaySoundOnOwnPlayer(200);
         state->selector = 3;
         break;
     case 3:
@@ -76,15 +76,15 @@ u32 AdvanceBattleActorTransition(struct BattleActorTransition *state)
             state->counter++;
             if ((s16)state->counter > 1) {
                 state->counter = 0;
-                if (TransitionShadow.level <= 15) {
-                    u32 level = TransitionShadow.level + 1;
-                    TransitionShadow.level = level;
-                } else if (TransitionShadow.fade != 0) {
-                    u32 fade = TransitionShadow.fade - 1;
-                    TransitionShadow.fade = fade;
+                if (gDisplayRegisters.level <= 15) {
+                    u32 level = gDisplayRegisters.level + 1;
+                    gDisplayRegisters.level = level;
+                } else if (gDisplayRegisters.fade != 0) {
+                    u32 fade = gDisplayRegisters.fade - 1;
+                    gDisplayRegisters.fade = fade;
                 } else {
                     TransitionObjectFields(state->node->object, 0, 0, 0, 0, 0);
-                    TransitionShadow.enable = 0;
+                    gDisplayRegisters.enable = 0;
                     shadow_complete = 1;
                 }
             }
@@ -143,7 +143,7 @@ u32 AdvanceBattleActorTransition(struct BattleActorTransition *state)
     case 5:
         state->counter++;
         if ((s16)state->counter > 3) {
-            PlayTransitionSound(135);
+            PlaySoundOnOwnPlayer(135);
             SetTransitionNodeDuration(state->node, 60, 0);
             state->selector = 8;
             state->continuation[state->depth++] = 8;

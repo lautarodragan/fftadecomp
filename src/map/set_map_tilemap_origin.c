@@ -18,8 +18,8 @@ typedef struct LayerState {
 } LayerState;
 
 extern LayerState gMapView;
-extern void func_08003508(s16 coordinate, u8 layer);
-extern void func_08003558(s16 coordinate, u8 layer);
+extern void SetBackgroundScrollX(s16 coordinate, u8 layer);
+extern void SetBackgroundScrollY(s16 coordinate, u8 layer);
 extern void RequestMapRedraw(void);
 
 /* 0801E58C..0801E5E0: 84 bytes, 34 instructions. */
@@ -32,9 +32,9 @@ void SetMapTilemapOrigin(s16 x, s16 y)
     gMapView.offset_y = y * 8;
     relative_x = gMapView.x - gMapView.offset_x;
     relative_y = gMapView.y - gMapView.offset_y;
-    func_08003508(relative_x, gMapView.first_layer);
-    func_08003558(relative_y, gMapView.first_layer);
-    func_08003508(relative_x, gMapView.second_layer);
-    func_08003558(relative_y, gMapView.second_layer);
+    SetBackgroundScrollX(relative_x, gMapView.first_layer);
+    SetBackgroundScrollY(relative_y, gMapView.first_layer);
+    SetBackgroundScrollX(relative_x, gMapView.second_layer);
+    SetBackgroundScrollY(relative_y, gMapView.second_layer);
     RequestMapRedraw();
 }

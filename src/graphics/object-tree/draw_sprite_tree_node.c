@@ -24,12 +24,10 @@ typedef struct {
     u8 flag_7, flag_8, offset, mode;
 } DrawArguments;
 
-extern void DrawScaledSpriteImage(const void *, s32, s32, u8, u8, u8,
-                                  u32, u8, u32, s16, s16, u16, u8)
-    __asm__("func_080018A0");
-extern void DrawSpriteImage(const void *, s32, s32, u8, u8, u8,
-                            u8, u8, u32, u8, const void *)
-    __asm__("func_08001F34");
+extern void DrawScaledSprite(const void *, s32, s32, u8, u8, u8,
+                                  u32, u8, u32, s16, s16, u16, u8);
+extern void DrawSprite(const void *, s32, s32, u8, u8, u8,
+                            u8, u8, u32, u8, const void *);
 
 /* Position and scale are also exposed by 08021D48 and 08021D14. */
 static inline void ReadSpriteTreeDrawPosition(const SpriteTreeDrawNodeView *node, s16 *x, s16 *y)
@@ -73,11 +71,11 @@ void DrawSpriteTreeNode(SpriteTreeDrawNodeView *node, void *argument)
             ReadSpriteTreeDrawScale(node, &scale_x, &scale_y);
             tile = node->tile;
             parameter = node->parameter;
-            DrawScaledSpriteImage(node->image, args->x + x, args->y + y,
+            DrawScaledSprite(node->image, args->x + x, args->y + y,
                           0, 0, 0, tile, 0, parameter,
                           (s16)scale_x, (s16)scale_y, 0, 0);
         } else {
-            DrawSpriteImage(node->image, args->x + x, args->y + y,
+            DrawSprite(node->image, args->x + x, args->y + y,
                           args->variant, args->flip_x, args->flip_y,
                           ((node->flags & 8) != 0) ^ ((node->flags & 0x20) != 0) ^
                               args->flag_7,

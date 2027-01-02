@@ -48,7 +48,7 @@ extern const u8 data_08396144[];
 extern const u8 data_088F2BF0[];
 extern const u8 data_0894D69C[];
 extern const u8 data_0894CC1C[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080DD47C(void *object);
 extern void func_080D38B4(void);
@@ -57,7 +57,7 @@ extern void *func_080D7ABC(void *startup);
 extern void func_080DBDC8(void *unit, s16 *x, s16 *y);
 extern void func_080D49FC(u8 kind, u8 mode, u16 option, s16 x, s16 y);
 extern void *func_080D4B64(u8 kind, const void *data, u16 value, u8 mode);
-extern u32 func_080035A8(u8 layer);
+extern u32 GetBackgroundDisplayBit(u8 layer);
 extern void *func_080D3E9C(const void *data, void *parent);
 extern void *func_080D4704(const void *data, void *parent);
 extern void *func_080DFD8C(const void *data, u32 mode, u32 count, u32 option,
@@ -103,11 +103,11 @@ u32 func_080E35CC(void *object, EffectTask *task, EffectState *state)
         func_080D49FC(0, 2, 0, state->x, state->y);
         state->display = func_080D4B64(0, data_088F2BF0, 0x379, 6);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
 
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         state->script = func_080D3E9C(data_0894D69C, object);
         state->auxiliary = func_080D4704(data_0894CC1C, object);
@@ -146,11 +146,11 @@ u32 func_080E35CC(void *object, EffectTask *task, EffectState *state)
         if (state->display)
             break;
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
 
             flags &= ~mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         state->auxiliary = func_080D4774(state->auxiliary);
         if (state->auxiliary == 0)

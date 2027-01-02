@@ -17,7 +17,7 @@ struct BattlePositionRecord {
     u8 flags;
 };
 extern void AdvanceBattlePositionRecord(struct BattlePositionRecord *, s32, s32);
-extern void AppendTransformedSpritesToOamBank48(const u8 *, u32, u32, u32,
+extern void DrawFrontSprite(const u8 *, u32, u32, u32,
                                                u32, u32, u32, u32,
                                                u32, u32, u32);
 
@@ -38,7 +38,7 @@ void AdvanceAndDrawBattlePositionRecord(void)
     if ((record->flags & 1) != 0) {
         u32 priority_offset = record->unknown_003;
         const u8 *sprite_list = (const u8 *)ADDRESS_0839454C;
-        AppendTransformedSpritesToOamBank48(sprite_list,
+        DrawFrontSprite(sprite_list,
                                             (s16)record->current_x,
                                             (s16)record->current_y,
                                             0, 0, 0, 0, 0, 0,

@@ -11,13 +11,13 @@ struct BattlePhaseRecord {
     u16 continuation_selectors[34];
 };
 typedef char RecordViewIs84Bytes[sizeof(struct BattlePhaseRecord) == 84 ? 1 : -1];
-extern MemoryRoutine const gClearBytesRoutine;
+extern MemoryRoutine const gClearBytes;
 extern void CallMemoryRoutine(void *, u32, MemoryRoutine);
 
 
 void InitializeBattlePhaseRecord(struct BattlePhaseRecord *record, void *source, u16 value)
 {
-    MemoryRoutine const *routine_cell = &gClearBytesRoutine;
+    MemoryRoutine const *routine_cell = &gClearBytes;
     CallMemoryRoutine(record, 84, *routine_cell);
     record->source = source;
     record->value = value;

@@ -9,10 +9,10 @@ extern struct ActionRoot *ActionRootCell;
 extern u8 ActionScratch[], ActionPalette[];
 extern const u8 *const ActionWordBank[];
 struct ActionCoordinates;
-extern CopyBytes ActionCopyCell;
-extern void (*ActionClearCell)(void *, u32);
+extern CopyBytes gCopyBytes;
+extern void (*gClearBytes)(void *, u32);
 extern const u8 *GetActionPalette_080CBABC(u32);
-extern void QueueActionDma_08000ADC(void *, u32, u32, u16);
+extern void QueueDmaCopy32(void *, u32, u32, u16);
 extern u16 WriteTextSpace(u8 *, s8);
 extern u16 CopyText(u8 *, const u8 *);
 extern u32 DrawTextLine(void *, u32, const u8 *, u32, u32);
@@ -44,7 +44,7 @@ struct ActionObject {
         scratch += (buffer_bytes); \
     } while (0)
 #define CLEAR_TILES(tiles) { \
-        void (**clear)(void *, u32) = &ActionClearCell; \
+        void (**clear)(void *, u32) = &gClearBytes; \
         (*clear)((tiles), 512); \
     }
 
@@ -56,7 +56,7 @@ static inline void ReorderText(u8 *output, const u8 *tiles)
 
 static inline void QueueDma(void *request, u32 source, u32 vram, u16 count)
 {
-    QueueActionDma_08000ADC(request, source, vram, count);
+    QueueDmaCopy32(request, source, vram, count);
 }
 
 void TaskConstructor45_000280F4(struct ActionObject *object)
@@ -72,7 +72,7 @@ void TaskConstructor45_000280F4(struct ActionObject *object)
     struct ActionPositions *positions;
 
     {
-        CopyBytes *cell = &ActionCopyCell;
+        CopyBytes *cell = &gCopyBytes;
         const u8 *palette = GetActionPalette_080CBABC(0);
         CopyBytes copy = *cell;
 

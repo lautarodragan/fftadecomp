@@ -16,9 +16,9 @@ typedef struct {
 
 extern State0801E204 gMapView;
 extern void SetMapTilemapSize(u8 index);
-extern u16 func_08003A74(u32 packed);
-extern u16 func_08003A80(u32 packed);
-extern void func_080034B8(u16 control, u8 layer);
+extern u16 GetMapBaseBits(u32 packed);
+extern u16 GetTileBaseBits(u32 packed);
+extern void SetBackgroundControl(u16 control, u8 layer);
 
 /* Target [0801E204, 0801E2A4), 160 bytes, 67 instructions.
  *
@@ -68,8 +68,8 @@ void SetUpMapLayers(void)
     inlined_0801E54C(1, 0);
     inlined_0801E558(2, 3);
     SetMapTilemapSize(1);
-    func_080034B8(func_08003A74(0x06007000) | func_08003A80(0x06000000) | 2, 1);
-    func_080034B8(func_08003A74(0x06006000) | func_08003A80(0x06000000) | 3, 0);
+    SetBackgroundControl(GetMapBaseBits(0x06007000) | GetTileBaseBits(0x06000000) | 2, 1);
+    SetBackgroundControl(GetMapBaseBits(0x06006000) | GetTileBaseBits(0x06000000) | 3, 0);
     inlined_0801E564(0x06000000, 0x06007000, 0x06006000);
     inlined_0801E574(0, 8);
     inlined_0801E580(0);

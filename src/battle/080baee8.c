@@ -85,14 +85,14 @@ typedef struct {
     u16 filtered_pressed;
 } BattleInteractionInputState;
 
-extern BattleInteractionInputState g_state_0200F390;
+extern BattleInteractionInputState gTitleResult;
 
 extern void func_08022854(u8 *object);
 extern void *func_08022840(u32 size);
 extern void func_0809836C(void *object, u16 action, s8 value, u16 option);
 extern void BeginBattleCoordinateTransition(s16 x, s16 y, s16 z) __asm__("func_08096F3C");
 extern u32 PollBattleCoordinateTransition(void) __asm__("func_08096F7C");
-extern void func_08141520(u16 value);
+extern void PlaySoundOnOwnPlayer(u16 value);
 extern int CollectBattleCoordinateCandidates(void *context, u8 query_first, u8 query_second, u8 query_third, int fourth) __asm__("func_0809A604");
 extern void func_0809A664(void *state, u8 value);
 extern s32 func_080C7EA4(const void *object, u32 selector);
@@ -164,7 +164,7 @@ u32 StepBattleActorInteractionSequence(BattleActorInteractionSequence *context)
     case INTERACTION_START_ACTOR_VISUAL7:
         func_0809836C(context->actor, 7, context->actor->direction, 0);
         context->timer = 0;
-        func_08141520(0x87);
+        PlaySoundOnOwnPlayer(0x87);
         context->state = INTERACTION_WAIT_ACTOR_VISUAL7_DELAY;
         break;
     case INTERACTION_WAIT_ACTOR_VISUAL7_DELAY:
@@ -213,7 +213,7 @@ u32 StepBattleActorInteractionSequence(BattleActorInteractionSequence *context)
                                     (context->target_actor->z >> 5) - (context->actor->z >> 5)), 0);
         context->timer = 0;
         context->visual_action = 13;
-        func_08141520(0x88);
+        PlaySoundOnOwnPlayer(0x88);
         context->state = INTERACTION_WAIT_DIRECTED_ACTOR_VISUAL;
         break;
     case INTERACTION_WAIT_DIRECTED_ACTOR_VISUAL:
@@ -228,7 +228,7 @@ u32 StepBattleActorInteractionSequence(BattleActorInteractionSequence *context)
         func_0809836C(context->target_actor, 5,
                       ChooseBattleDisplacementDirection((context->actor->x >> 5) - (context->target_actor->x >> 5),
                                     (context->actor->z >> 5) - (context->target_actor->z >> 5)), 0);
-        func_08141520(0x89);
+        PlaySoundOnOwnPlayer(0x89);
         context->state = INTERACTION_WAIT_TARGET_VISUAL5;
         break;
     case INTERACTION_WAIT_TARGET_VISUAL5:
@@ -251,7 +251,7 @@ u32 StepBattleActorInteractionSequence(BattleActorInteractionSequence *context)
         break;
     case INTERACTION_HOLD_MESSAGE:
         ServiceManagedRecordResult();
-        if (++context->timer > 0xF && (g_state_0200F390.filtered_pressed & 3))
+        if (++context->timer > 0xF && (gTitleResult.filtered_pressed & 3))
             context->timer = 0x78;
         if (context->timer > 0x77) {
             SetManagedRecordHalfwords();
@@ -265,7 +265,7 @@ u32 StepBattleActorInteractionSequence(BattleActorInteractionSequence *context)
         break;
     case INTERACTION_BEGIN_TARGET_DISPOSAL:
         context->timer = 0;
-        func_08141520(0xDD);
+        PlaySoundOnOwnPlayer(0xDD);
         context->state = INTERACTION_ANIMATE_AND_DISPOSE_TARGET;
         break;
     case INTERACTION_ANIMATE_AND_DISPOSE_TARGET:

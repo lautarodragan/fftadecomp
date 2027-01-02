@@ -73,10 +73,10 @@ extern u8 func_080A9E6C(State *state, s32 distance);
 extern s32 func_08099C34(Actor *actor);
 extern void func_0809A570(Actor *actor, u32 clear, u32 set);
 extern void func_080A8390(s8 first, s8 second, s8 *left, s8 *right);
-extern u32 func_08002804(void);
-extern s32 func_08142950(s32 dividend, s32 divisor);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32 dividend, s32 divisor);
 extern void func_080E2C00(void *effect, s16 x, s16 y, s16 z, u8 argument, u8 status);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern s32 func_08099C1C(Actor *actor, s8 x, s8 z);
 extern u32 func_080A83A4(const Position *source, u32 value_08, u32 value_0E,
                          u32 value_0A, u32 value_0C);
@@ -148,14 +148,14 @@ u32 func_080ABBD8(State *state, Actor *target, void *task, void *effect)
         if (right != 0)
             func_0809A570(target, 0, 0x400);
         state->effect_x = target->x
-            - state->step_x * func_08142950((s16)func_08002804(), 17);
+            - state->step_x * __modsi3((s16)NextRandom(), 17);
         /* The ROM adds 8 to the remainder (0x080ABE36) before it adds
          * target->y (0x080ABE38-0x080ABE3A); src/080A9F24.c spells the same
          * step this way. */
-        height_offset = func_08142950((s16)func_08002804(), 17) + 8;
+        height_offset = __modsi3((s16)NextRandom(), 17) + 8;
         state->effect_y = target->y + height_offset;
         state->effect_z = target->z
-            - state->step_z * func_08142950((s16)func_08002804(), 17);
+            - state->step_z * __modsi3((s16)NextRandom(), 17);
         state->effect_flag = 1;
         state->effect_flag2 = 0;
         /* The arguments are the fields just stored: the ROM reloads the
@@ -164,7 +164,7 @@ u32 func_080ABBD8(State *state, Actor *target, void *task, void *effect)
         func_080E2C00(effect, state->effect_x, state->effect_y, state->effect_z,
                       state->effect_flag, state->effect_flag2);
         if (state->count > 7) {
-            func_08141520(0x8B);
+            PlaySoundOnOwnPlayer(0x8B);
             /* The ROM clears 2 a second time (0x080ABEAA; first 0x080ABD98). */
             state->flags &= ~2;
             state->motion.destination =
@@ -208,7 +208,7 @@ u32 func_080ABBD8(State *state, Actor *target, void *task, void *effect)
         pending = func_080A83DC();
         if (!moving && state->count == 0) {
             state->count = 1;
-            func_08141520(0x89);
+            PlaySoundOnOwnPlayer(0x89);
             func_0809836C(target, 5, target->direction, 0);
             state->effect_x = target->x;
             state->effect_y = target->y;

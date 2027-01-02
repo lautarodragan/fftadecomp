@@ -9,7 +9,7 @@ struct LivePayloadSourceView {
 extern struct LivePayloadSourceView gLivePayloadSource;
 extern u8 gBattlePayloadScratch[12];
 extern u8 gBattlePayloadContext[];
-extern CopyRoutine const gCopyBytesRoutine;
+extern CopyRoutine const gCopyBytes;
 extern void CallCopyRoutine(void *, const void *, u32, CopyRoutine);
 extern void InitializePayloadOperation(void *, const void *, u16, u8);
 
@@ -24,7 +24,7 @@ void BeginBattlePayloadOperation(u8 mode)
     scratch[0] = source->first;
     second_byte_offset = 0x3c33;
     scratch[1] = ((const u8 *)source)[second_byte_offset];
-    copy_cell = &gCopyBytesRoutine;
+    copy_cell = &gCopyBytes;
     CallCopyRoutine(scratch + 2, (const u8 *)source + second_byte_offset + 1, 8, *copy_cell);
     /* The operation receives twelve bytes; its final two retain prior contents. */
     inverse_mode = 0;

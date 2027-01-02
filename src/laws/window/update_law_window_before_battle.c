@@ -25,14 +25,14 @@ struct PairMenu {
 };
 extern struct PairMenu *gLawWindow;
 struct InputKeys { u16 held; u16 pressed; u16 repeated; };
-extern struct InputKeys InputState;
+extern struct InputKeys gKeys;
 struct WorkRam { u8 prefix[0x3c34]; u16 laws[0]; };
 extern struct WorkRam WorkRam;
 struct EligibilityRecord { u8 unknown_0; u8 recommended; u8 unknown_2[14]; };
 extern struct EligibilityRecord gLaws[];
 extern u8 PaletteWork[];
-extern u8 ResourceBankA[];
-extern u8 ResourceBankB[];
+extern u8 gBackground2[];
+extern u8 gBackground3[];
 extern u32 CopyRoutineCell;
 extern void DrawLawWindowText(void);
 extern void CloseLawWindow(void);
@@ -41,9 +41,9 @@ extern u32 StepLawWindowClosing(void);
 extern void Call_0802A2C0(u32,u32,u32,u32);
 extern void StartLawWindowClosing(void);
 extern void Call_080A9478(u32);
-extern void Call_08141540(u32);
-extern void Call_08141570(u32,u32);
-extern void Call_080023D0(void *);
+extern void PlaySound(u32);
+extern void PlaySoundOn(u32,u32);
+extern void CancelKeyRepeat(void *);
 extern void DrawLawWindowCursor(u32);
 extern u8 *Call_080CBA84(u32);
 extern void Call_08142250(void *,const void *,u32,u32);
@@ -75,12 +75,12 @@ u32 UpdateLawWindowBeforeBattle(void)
   }
   break;
  case 10: {
-  u32 pressed=InputState.pressed;
-  u32 repeated=InputState.repeated;
+  u32 pressed=gKeys.pressed;
+  u32 repeated=gKeys.repeated;
 
   if(pressed&3) {
-   if(pressed&1) Call_08141540(100);
-   else Call_08141570(1,105);
+   if(pressed&1) PlaySound(100);
+   else PlaySoundOn(1,105);
    StartLawWindowClosing();
    gLawWindow->state=4;
    break;
@@ -94,7 +94,7 @@ u32 UpdateLawWindowBeforeBattle(void)
 
     if(gLawWindow->second_page && !record->recommended) {
 invalid:
-     Call_08141570(1,107);
+     PlaySoundOn(1,107);
     } else {
      Call_080A9478(2);
      gLawWindow->state=17;
@@ -107,17 +107,17 @@ invalid:
    gLawWindow->second_page^=1;
    if(!gLawWindow->second_page) gLawWindow->cursor_x=(gLawWindow->column-1)*8+2;
    else gLawWindow->cursor_x=(gLawWindow->column+11)*8+6;
-   Call_08141540(109);
+   PlaySound(109);
   }
   if(gLawWindow->count>1) {
    if(repeated&128) {
-    Call_080023D0(&InputState);
-    Call_08141540(109);
+    CancelKeyRepeat(&gKeys);
+    PlaySound(109);
     if(gLawWindow->row<gLawWindow->count-1) gLawWindow->row++;
     else gLawWindow->row=0;
    } else if(repeated&64) {
-    Call_080023D0(&InputState);
-    Call_08141540(109);
+    CancelKeyRepeat(&gKeys);
+    PlaySound(109);
     if(gLawWindow->row>0) gLawWindow->row--;
     else gLawWindow->row=gLawWindow->count-1;
    }
@@ -129,7 +129,7 @@ invalid:
   u16 record=WorkRam.laws[gLawWindow->row]+1208;
 
   if(gLawWindow->second_page) record+=262;
-  OpenHelpDialog(gLawWindow->graphics,record,ResourceBankA,ResourceBankB);
+  OpenHelpDialog(gLawWindow->graphics,record,gBackground2,gBackground3);
   SetDialogCallbacks(ADDRESS_0802F255,ADDRESS_0802F269);
   gLawWindow->state=18;
   DrawCursorSprite(gLawWindow->cursor);

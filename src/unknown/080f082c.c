@@ -50,7 +50,7 @@ extern void *func_080F1184(u8 kind, void **panel, void *parent);
 extern void *func_080F1210(void *task);
 extern void *func_080F1DEC(u8 kind, void *object, void *parent);
 extern void SetSpriteOamPriority(void *panel, u8 value);
-extern u16 func_08005BAC(const void *object);
+extern u16 GetTaskState(const void *object);
 extern void SetSpriteRepeatCount(void *panel, s16 value);
 extern void SetSpriteAnimation(void *panel, u8 value);
 extern void *func_080D6098(s16 x, s16 y, int layer, int enabled,
@@ -121,7 +121,7 @@ int func_080F082C(void *parent, SequenceEvent *event, SequenceWork *work)
             if (work->animation)
                 break;
         } else {
-            if (func_08005BAC(work->animation) != 0x104)
+            if (GetTaskState(work->animation) != 0x104)
                 break;
         }
         SetSpriteRepeatCount(work->panel, 0);

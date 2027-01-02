@@ -12,11 +12,11 @@ typedef struct {
     u16 values[0];
 } ObjectState;
 
-extern ObjectState *func_08005BFC(void *object);
+extern ObjectState *GetTaskData(void *object);
 
 void func_080D987C(void *object, u8 index, u16 value)
 {
-    ObjectState *state = func_08005BFC(object);
+    ObjectState *state = GetTaskData(object);
 
     state->values[index] = value;
 }

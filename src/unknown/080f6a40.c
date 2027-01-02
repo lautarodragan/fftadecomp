@@ -40,7 +40,7 @@ extern u32 CountThreeStageTargets(void *,u8,u16,TaskNode *);
 extern u32 PollThreeStageChildren(TaskNode **,u32);
 extern void *GetThreeStageTarget(void *,u8);
 extern u32 ThreeStageTargetChild(TaskNode *,struct ThreeStageEvent *,void *);
-extern TaskNode *CreateThreeStageTask(u32 (*)(TaskNode *,struct ThreeStageEvent *,void *),u32,struct ThreeStageEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct ThreeStageEvent *,void *),u32,struct ThreeStageEvent *,TaskNode *);
 extern u32 PollThreeStageStages(TaskNode **,u8);
 extern TaskNode *PollThreeStageProjected(TaskNode *);
 extern u32 IsThreeStageActorFinished(void *);
@@ -104,7 +104,7 @@ u32 AdvanceThreeStageActorTargetSequence(TaskNode *task,struct ThreeStageEvent *
         if(work->delay!=0) break;
         child_event.definition=work->ordinal;
         child_event.record=GetThreeStageTarget(work->record,(u8)work->ordinal);
-        child=CreateThreeStageTask(ThreeStageTargetChild,40,&child_event,task);
+        child=CreateTask(ThreeStageTargetChild,40,&child_event,task);
         children[work->ordinal]=child;
         work->delay=30;
         work->ordinal++;

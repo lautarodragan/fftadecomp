@@ -8,10 +8,10 @@ extern u8 data_02000000[];
 void Registered39_00135D38(void)
 {
     if ((data_02000000[0x2FC2] & 3) == 0) {
-        g_control_flags_03000940.bldalpha_lo = 7;
-        g_control_flags_03000940.bldalpha_hi = 12;
+        gDisplayRegisters.bldalpha_lo = 7;
+        gDisplayRegisters.bldalpha_hi = 12;
     } else {
-        g_control_flags_03000940.bldalpha_lo = 7;
-        g_control_flags_03000940.bldalpha_hi = 12;
+        gDisplayRegisters.bldalpha_lo = 7;
+        gDisplayRegisters.bldalpha_hi = 12;
     }
 }

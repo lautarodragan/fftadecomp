@@ -34,7 +34,7 @@ typedef struct {
 
 extern s32 func_0809C8C8(Object080A52D4 *object, s32 mode);
 extern void func_080A92E4(s32 mode, s32 x, s32 height, s32 y, s32 effect);
-extern void func_08141570(s32 group, s32 sound);
+extern void PlaySoundOn(s32 group, s32 sound);
 extern u8 func_0809D8B4(void *task);
 extern void func_0809D8C4(void *task);
 extern u8 func_080A7C9C(void *task);
@@ -63,7 +63,7 @@ s32 func_080A52D4(State080A52D4 *state)
                         has_type_one = 1;
                 }
                 if (!has_type_one)
-                    func_08141570(2, 0x8d);
+                    PlaySoundOn(2, 0x8d);
             }
         }
 

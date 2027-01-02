@@ -2,7 +2,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct UnitRecord { const void *unit; };
-extern const u32 gClearMemory;
+extern const u32 gClearBytes;
 extern void *GetSceneActionContextBase(void);
 extern const struct UnitRecord *GetSelectedUnitRecord(void *context);
 extern u8 CheckUnitEligibility(const void *unit);
@@ -20,7 +20,7 @@ u32 EvaluateSelectedUnitScratchRule(const void *value, u8 first, u8 second)
     if (!record || !CheckUnitEligibility(record->unit))
         return 0;
     scratch = AllocateScratch(192);
-    CallR2Trampoline(scratch, 192, gClearMemory);
+    CallR2Trampoline(scratch, 192, gClearBytes);
     CollectJudgePointAwards(scratch, value, first, second);
     result = scratch[110] != 0;
     FreeScratch(scratch);

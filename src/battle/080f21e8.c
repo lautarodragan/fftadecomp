@@ -12,7 +12,7 @@ extern const u8 data_088F0B38[],data_0894DAC0[],data_0894B300[],data_0839A6F0[],
 extern const Definition data_0839A6F4[];
 u32 RemainingBand43_000F21E8(void *,Event *,Work *);
 void RetailCall_080d49fc(u32,u32,u32,s32,s32);void *RetailCall_080d4b64(u32,const void *,u32,u32);void RetailCall_0800bda4(void *,u32);void RetailCall_0800bc90(u32,u32,u32);
-u32 RetailCall_080035a8(u32);void *RetailCall_080d3e9c(const void *,void *);void RetailCall_080d3f84(void *,u32,u32);void *RetailCall_080d4704(const void *,void *);
+u32 GetBackgroundDisplayBit(u32);void *RetailCall_080d3e9c(const void *,void *);void RetailCall_080d3f84(void *,u32,u32);void *RetailCall_080d4704(const void *,void *);
 void *RetailCall_080d979c(u32,u32,u32,const void *,void *);void RetailCall_080d987c(void *,s32,s32);void *RetailCall_080dfd8c(const void *,u32,u32,u32,void *);
 void *RetailCall_080d5cc0(const void *,u32,s32,s32,u32,u32,u32,u32);void RemoveSprite(void *);void SetSpriteFlicker(void *,u32);void RetailCall_08011040(void *,u16 *,u16 *,u16 *) __asm__("GetSpritePosition");void RetailCall_080107d4(void *,s32,s32,s32);
 void *RetailCall_080d3f08(void *);void *RetailCall_080d4774(void *);void RetailCall_080d4d14(void *,u32);void *RetailCall_080d9b64(void *);
@@ -34,10 +34,10 @@ u32 RemainingBand43_000F21E8(void *parent,Event *event,Work *work)
         work->layer=layer;RetailCall_0800bda4(layer,1);
         RetailCall_0800bc90(1,0,3);
         {
-            u32 enabled = RetailCall_080035a8(3);
-            u32 shadow = g_control_flags_03000940.display;
+            u32 enabled = GetBackgroundDisplayBit(3);
+            u32 shadow = gDisplayRegisters.display;
             shadow |= enabled;
-            g_control_flags_03000940.display = shadow;
+            gDisplayRegisters.display = shadow;
         }
         blend=RetailCall_080d3e9c(data_0894DAC0,parent);
         work->blend=blend;RetailCall_080d3f84(blend,8,255);
@@ -101,10 +101,10 @@ u32 RemainingBand43_000F21E8(void *parent,Event *event,Work *work)
                 void *script=RetailCall_080d4774(work->script);
                 work->script=script;
                 if(!script) {
-                    u32 disabled = RetailCall_080035a8(3);
-                    u32 shadow = g_control_flags_03000940.display;
+                    u32 disabled = GetBackgroundDisplayBit(3);
+                    u32 shadow = gDisplayRegisters.display;
                     shadow &= ~disabled;
-                    g_control_flags_03000940.display = shadow;
+                    gDisplayRegisters.display = shadow;
                     RetailCall_080d4d14(work->layer,1);
                     work->layer=script;
                     ++event->phase;

@@ -50,16 +50,8 @@
 .thumb_set PollResourceArray, 0x080d5f25
 .global ProjectTargetActor
 .thumb_set ProjectTargetActor, 0x080dd749
-.global ReadHighDisplayMask
-.thumb_set ReadHighDisplayMask, 0x080035a9
-.global ReadLowDisplayMask
-.thumb_set ReadLowDisplayMask, 0x080035d1
 .global UpdateDefinitionObject
 .thumb_set UpdateDefinitionObject, 0x080d9b99
-.global gDisplayShadow
-.set gDisplayShadow, 0x03000940
-.global gLayerContext
-.set gLayerContext, 0x03003860
 .global gLayerResource
 .set gLayerResource, 0x088f46cc
 .global gOpening

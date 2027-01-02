@@ -11,13 +11,13 @@ typedef struct {
 } State080D2E24;
 
 extern State080D2E24 g_state_02000000;
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
+extern void (*gClearBytes[])(void *, u32);
 
 void func_080D2E24(void)
 {
-    g_callbacks_0836D4B8[0](g_state_02000000.unknown_21C8,
+    gClearBytes[0](g_state_02000000.unknown_21C8,
                             sizeof(g_state_02000000.unknown_21C8));
-    g_callbacks_0836D4B8[0](g_state_02000000.unknown_25C8,
+    gClearBytes[0](g_state_02000000.unknown_25C8,
                             sizeof(g_state_02000000.unknown_25C8));
     g_state_02000000.head = 0;
 }

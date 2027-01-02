@@ -7,12 +7,12 @@ struct TurnSelectionWorkspace {
     void *allocation;
 };
 extern struct TurnSelectionWorkspace *gTurnSelectionWorkspace;
-extern void ReleaseHandleContents(void *handle, void *allocation);
+extern void FreeTaskMemoryIn(void *handle, void *allocation);
 
 void ReleaseSelectedBattleHandle(void)
 {
     struct TurnSelectionWorkspace *workspace = gTurnSelectionWorkspace;
     void *allocation = workspace->allocation;
     if (allocation != 0)
-        ReleaseHandleContents(workspace->handle, allocation);
+        FreeTaskMemoryIn(workspace->handle, allocation);
 }

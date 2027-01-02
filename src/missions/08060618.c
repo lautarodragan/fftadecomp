@@ -40,7 +40,7 @@ u32 PollSelectionPanelInput(struct Object *object)
         }
     }
     if (pressed & PANEL_INPUT_CANCEL) {
-        P_ChannelSound(1, 105);
+        PlaySoundOn(1, 105);
         if (config->flags & 8)
             gRoot->command = PANEL_COMMAND_CANCEL_VIA_CURSOR;
         else
@@ -52,7 +52,7 @@ u32 PollSelectionPanelInput(struct Object *object)
         result = ValidateNativePanelSelection(object,
             (s16)GetListIndex(object->selector, (s8)object->effect.row), &changed);
         if ((s16)result == -2) {
-            P_ChannelSound(1, 107);
+            PlaySoundOn(1, 107);
             return 0;
         }
         if (config->flags & 4)
@@ -60,11 +60,11 @@ u32 PollSelectionPanelInput(struct Object *object)
         else
             gRoot->command = PANEL_COMMAND_ACCEPT;
         if (changed)
-            P_Sound(156);
+            PlaySound(156);
         else if ((s16)result >= 0)
-            P_Sound(100);
+            PlaySound(100);
         else
-            P_ChannelSound(1, 107);
+            PlaySoundOn(1, 107);
         gRoot->result = result;
         *((u8 *)gRoot + 23) = object->type;
         return 1;
@@ -73,11 +73,11 @@ u32 PollSelectionPanelInput(struct Object *object)
         result = P_Toggle(object,
             (s16)GetListIndex(object->selector, (s8)object->effect.row));
         if ((s16)result == -2 || (s16)result == 2) {
-            P_ChannelSound(1, 107);
+            PlaySoundOn(1, 107);
             return 0;
         }
         if ((s16)result < 2)
-            P_Sound(156);
+            PlaySound(156);
         gRoot->command = PANEL_COMMAND_TOGGLE;
         gRoot->result = result;
         *((u8 *)gRoot + 23) = object->type;

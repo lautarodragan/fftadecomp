@@ -44,9 +44,9 @@ extern const u8 data_083AB42C[];
 extern const u16 data_08391E02[];
 extern u8 data_02003CB0[];
 extern u16 data_06010980[];
-extern void func_08005318(const void *source, void *destination, u32 length, u32 width);
-extern void func_08000A98(void *background, const void *source, void *destination, u16 attributes);
-extern void func_08001F34(const void *graphic, s32 x, s32 y, u32 a3,
+extern void DecodeDictionaryEntries(const void *source, void *destination, u32 length, u32 width);
+extern void QueueDmaCopy16(void *background, const void *source, void *destination, u16 attributes);
+extern void DrawSprite(const void *graphic, s32 x, s32 y, u32 a3,
                          u32 a4, u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 a10);
 
 /* Complete target: [0x080366BC, 0x0803687A), 446 bytes. */
@@ -67,9 +67,9 @@ void func_080366BC(void)
         u8 *buffer = data_02003CB0;
         context->cached_selection = index + 1;
         g_state_03002810->graphic = data_08391A48[width];
-        func_08005318(data_083AB42C, buffer,
+        DecodeDictionaryEntries(data_083AB42C, buffer,
                       data_08391E02[index] >> 1, width + 5);
-        func_08000A98(g_state_03002810->background, buffer,
+        QueueDmaCopy16(g_state_03002810->background, buffer,
                       data_06010980, (u16)(0xa0 + (width << 5)));
     }
     width += 5;
@@ -89,19 +89,19 @@ void func_080366BC(void)
 
     switch (g_state_03002810->window->mode) {
     case 0:
-        func_08001F34(g_state_03002810->graphic, x, y, 0, 0, 0, 0, 0, 0, 2, 0);
+        DrawSprite(g_state_03002810->graphic, x, y, 0, 0, 0, 0, 0, 0, 2, 0);
         break;
     case 1:
         if ((g_state_03002810->window->flags & 0xf) > 2)
-            func_08001F34(g_state_03002810->graphic, x, y, 0, 0, 0, 0, 0, 0, 2, 0);
+            DrawSprite(g_state_03002810->graphic, x, y, 0, 0, 0, 0, 0, 0, 2, 0);
         else
-            func_08001F34(g_state_03002810->graphic, x, 240, 0, 0, 0, 0, 0, 0, 2, 0);
+            DrawSprite(g_state_03002810->graphic, x, 240, 0, 0, 0, 0, 0, 0, 2, 0);
         break;
     case 2:
         if ((g_state_03002810->window->flags & 7) > 1)
-            func_08001F34(g_state_03002810->graphic, x, y, 0, 0, 0, 0, 0, 0, 2, 0);
+            DrawSprite(g_state_03002810->graphic, x, y, 0, 0, 0, 0, 0, 0, 2, 0);
         else
-            func_08001F34(g_state_03002810->graphic, x, 240, 0, 0, 0, 0, 0, 0, 2, 0);
+            DrawSprite(g_state_03002810->graphic, x, 240, 0, 0, 0, 0, 0, 0, 2, 0);
         break;
     }
 }

@@ -1,15 +1,11 @@
 .syntax unified
 .thumb
-.global ApplyBufferOperation
-.thumb_set ApplyBufferOperation, 0x081482d5
 .global CleanupDefinitionInputs
 .thumb_set CleanupDefinitionInputs, 0x080d38b5
 .global ConfigureRecordDelay
 .thumb_set ConfigureRecordDelay, 0x080de10d
 .global CreateDefinitionEffectTask
 .thumb_set CreateDefinitionEffectTask, 0x080e03f9
-.global CreateOppositePhaseChild
-.thumb_set CreateOppositePhaseChild, 0x08005b6d
 .global CreatePositionedTask
 .thumb_set CreatePositionedTask, 0x080d6099
 .global CreateRecordMotion

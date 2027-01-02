@@ -2,8 +2,6 @@
 .thumb
 .global AdvancePreviewOwner
 .thumb_set AdvancePreviewOwner, 0x08021e7d
-.global ClearPreviewWord
-.set ClearPreviewWord, 0x0836d4b8
 .global CreatePreviewGroup
 .thumb_set CreatePreviewGroup, 0x08021b1d
 .global CreatePreviewOwner
@@ -14,10 +12,6 @@
 .thumb_set DrawPreviewQuantity, 0x08029d49
 .global DrawPreviewRecord
 .thumb_set DrawPreviewRecord, 0x08021f19
-.global DrawPreviewSpriteList
-.thumb_set DrawPreviewSpriteList, 0x08001f35
-.global InitializePreviewPool
-.thumb_set InitializePreviewPool, 0x080070c9
 .global ReadPreviewSelectorValue
 .thumb_set ReadPreviewSelectorValue, 0x08021055
 .global RemovePreviewRecord

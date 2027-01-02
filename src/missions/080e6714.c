@@ -47,7 +47,7 @@ extern void CopyDefinitionPaletteRows(const void *record, u8 slot, u8 bank, u8 f
 extern void ConfigureDefinitionResourceCoordinates(u8 first, u8 second, u16 third, s16 x, s16 y) __asm__("func_080D49FC");
 extern void *CreateDefinitionResource(u8 first, const void *record, u16 value, u8 mode) __asm__("func_080D4B64");
 extern void SetDefinitionResourceFlag0100(void *resource, u8 enabled) __asm__("func_0800BDA4");
-extern u32 GetDisplayShadowHighBitMask(u8 index) __asm__("func_080035A8");
+extern u32 GetBackgroundDisplayBit(u8 index);
 extern void *CreatePositionedDefinitionTask(s16 x, s16 y, s16 z, u8 mode, u16 count,
                          void *buffer, const void *records, void *parent) __asm__("func_080D6098");
 extern void *CreateDefinitionAuxiliaryTask(const void *record, void *parent) __asm__("func_080D3E9C");
@@ -72,7 +72,7 @@ extern const u8 gVariantEffectFirstPaletteSequence[] __asm__("g_object_08949554"
 extern const u8 gVariantEffectSecondPaletteSequence[] __asm__("g_object_08949564");
 extern const u8 gVariantEffectScriptRecords[] __asm__("g_object_083974D4");
 extern const void *const gVariantEffectStageSequences[] __asm__("g_object_0839750C");
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 /* Ordinary helper views are conditional on the complete saved entries.
  * Symbol names identify observed points; table bounds, object validity and
@@ -103,10 +103,10 @@ u32 StepVariantDefinitionEffect(void *task, void *descriptor_arg, void *payload_
         work->resource = CreateDefinitionResource(0, gVariantEffectResourceDefinition, 0x3C6, 6);
         SetDefinitionResourceFlag0100(work->resource, 1);
         {
-            u32 mask = GetDisplayShadowHighBitMask(2);
-            u16 shadow = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 shadow = gDisplayRegisters;
             shadow |= mask;
-            g_control_flags_03000940 = shadow;
+            gDisplayRegisters = shadow;
         }
         work->positioned_task = CreatePositionedDefinitionTask(
             work->x, work->y, 0, 1, gVariantEffectPositionDefinitionIds[work->variant],
@@ -134,10 +134,10 @@ u32 StepVariantDefinitionEffect(void *task, void *descriptor_arg, void *payload_
                 func_080D4D14(work->resource, 0);
                 work->resource = 0;
                 {
-                    u32 mask = GetDisplayShadowHighBitMask(2);
-                    u16 shadow = g_control_flags_03000940;
+                    u32 mask = GetBackgroundDisplayBit(2);
+                    u16 shadow = gDisplayRegisters;
                     shadow &= ~mask;
-                    g_control_flags_03000940 = shadow;
+                    gDisplayRegisters = shadow;
                 }
             }
             work->positioned_task = PollAndReleaseProjectedEffect(work->positioned_task);

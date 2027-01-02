@@ -40,14 +40,14 @@ typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 
 extern u8 data_06008000[];
 extern u8 data_06007000[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 extern u32 func_08112CCC(void *task, void *descriptor, void *payload);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                          void *descriptor, void *parent);
 extern void func_080D74E0(u8 first, u8 second, u8 third, s16 x, s16 y,
                         void *first_buffer, void *second_buffer);
-extern u32 func_080035A8(u8 layer);
-extern void func_08003558(s16 position, u8 layer);
+extern u32 GetBackgroundDisplayBit(u8 layer);
+extern void SetBackgroundScrollY(s16 position, u8 layer);
 extern void func_080E0608(Motion *motion, s16 start, s16 end, s16 duration);
 extern void func_080E064C(Motion *motion);
 extern u8 func_080E0690(Motion *motion);
@@ -63,7 +63,7 @@ u32 func_08112E88(void *task, Descriptor *descriptor, Payload *payload)
         payload->y = descriptor->y;
         break;
     case 0x100:
-        payload->child = func_08005B6C(func_08112CCC, 32, &request, task);
+        payload->child = CreateTask(func_08112CCC, 32, &request, task);
         payload->counter = 30;
         descriptor->phase++;
         break;
@@ -75,10 +75,10 @@ u32 func_08112E88(void *task, Descriptor *descriptor, Payload *payload)
             func_080D74E0(1, 2, 1, (s16)(payload->x - 120),
                          (s16)(payload->y - 248),
                          data_06008000, data_06007000);
-            mask = func_080035A8(1);
-            flags = g_control_flags_03000940;
+            mask = GetBackgroundDisplayBit(1);
+            flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
             func_080E0608(&payload->motion, 248, 112, 40);
             descriptor->phase++;
         }
@@ -86,7 +86,7 @@ u32 func_08112E88(void *task, Descriptor *descriptor, Payload *payload)
     case 0x102:
         if (!func_080E0690(&payload->motion)) {
             func_080E064C(&payload->motion);
-            func_08003558((s16)(payload->y - payload->motion.current), 1);
+            SetBackgroundScrollY((s16)(payload->y - payload->motion.current), 1);
         } else {
             payload->child = func_080E051C(payload->child);
             if (payload->child == 0)

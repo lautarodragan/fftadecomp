@@ -69,19 +69,19 @@ typedef struct {
 
 typedef void (*BufferInitializer08126118)(void *destination, u32 size);
 
-extern BufferInitializer08126118 const g_callbacks_0836D4B8[];
+extern BufferInitializer08126118 const gClearBytes[];
 extern u8 data_030039A0[];
-extern DisplayRecord08126118 data_030008B0;
-extern DisplayRecord08126118 data_03000990;
+extern DisplayRecord08126118 gBackground2;
+extern DisplayRecord08126118 gBackground3;
 extern TableSlot08126118 data_03002710;
-extern TableSlot08126118 data_030027E0;
+extern TableSlot08126118 gVBlankRoutine2;
 extern u8 data_06005000[];
 extern u8 data_06005800[];
 extern u8 data_06008000[];
 
-extern void func_08000B20(RequestNode08126118 *entry, u16 first, void *second, u16 count);
-extern void func_08000B68(RequestNode08126118 *entry, u32 first, void *second, u16 count);
-extern void func_08006BE0(TableSlot08126118 *table, u8 index);
+extern void QueueDmaFill16(RequestNode08126118 *entry, u16 first, void *second, u16 count);
+extern void QueueDmaFill32(RequestNode08126118 *entry, u32 first, void *second, u16 count);
+extern void PauseRoutine(TableSlot08126118 *table, u8 index);
 extern void StartDialog(void *, u32, u32, void *, void *, u32, u32,
                           u32, u32, u32);
 extern u16 UpdateDialog(void);
@@ -94,9 +94,9 @@ extern void *func_08121B64(u32 size);
 extern void func_08121B78(void *object);
 extern void func_0814224C(void *destination, u32 size,
                           BufferInitializer08126118 initializer);
-extern void func_081452F4(void);
-extern void func_08145798(void);
-extern void func_08148540(void);
+extern void m4aMPlayAllStop(void);
+extern void m4aSoundVSyncOff(void);
+extern void StopAllPaletteEffects(void);
 
 s32 func_08126118(void *context, Task08126118 *task, State08126118 *state)
 {
@@ -114,34 +114,34 @@ s32 func_08126118(void *context, Task08126118 *task, State08126118 *state)
         state->first = task->first;
         state->second = task->second;
         StopBackdrop();
-        func_081452F4();
-        func_08148540();
+        m4aMPlayAllStop();
+        StopAllPaletteEffects();
         func_0802292C(2);
-        callbacks = g_callbacks_0836D4B8;
+        callbacks = gClearBytes;
         func_0814224C(data_030039A0, 0x20, callbacks[0]);
-        func_08000B68(&state->fill_sub, 0x11111111, data_03000990.tiles + 0x20, 8);
-        func_08000B20(&state->clear_sub, 0, data_03000990.destination, 0x280);
-        g_control_flags_03000940.bldcnt_lo |= 0xff;
-        g_control_flags_03000940.bldcnt_hi = 0;
-        g_control_flags_03000940.bldy_lo = 0x10;
+        QueueDmaFill32(&state->fill_sub, 0x11111111, gBackground3.tiles + 0x20, 8);
+        QueueDmaFill16(&state->clear_sub, 0, gBackground3.destination, 0x280);
+        gDisplayRegisters.bldcnt_lo |= 0xff;
+        gDisplayRegisters.bldcnt_hi = 0;
+        gDisplayRegisters.bldy_lo = 0x10;
         break;
     case 0x100:
-        func_08000B20(&state->clear_main, 0, data_030008B0.destination, 0x280);
+        QueueDmaFill16(&state->clear_main, 0, gBackground2.destination, 0x280);
         state->timer = 8;
-        g_control_flags_03000940.display |= 0xC00;
-        g_control_flags_03000940.display &= 0x8CFF;
-        g_control_flags_03000940.bldcnt_lo = 0;
-        g_control_flags_03000940.bldcnt_hi = 0;
-        g_control_flags_03000940.bldy_lo = 0;
-        func_08006BE0(&data_03002710, 0);
-        func_08006BE0(&data_03002710, 3);
-        func_08006BE0(&data_03002710, 4);
-        func_08006BE0(&data_03002710, 2);
-        func_08006BE0(&data_03002710, 5);
-        func_08006BE0(&data_03002710, 6);
-        func_08006BE0(&data_03002710, 7);
-        data_030027E0.index = 0;
-        func_08006BE0(&data_030027E0, 0);
+        gDisplayRegisters.display |= 0xC00;
+        gDisplayRegisters.display &= 0x8CFF;
+        gDisplayRegisters.bldcnt_lo = 0;
+        gDisplayRegisters.bldcnt_hi = 0;
+        gDisplayRegisters.bldy_lo = 0;
+        PauseRoutine(&data_03002710, 0);
+        PauseRoutine(&data_03002710, 3);
+        PauseRoutine(&data_03002710, 4);
+        PauseRoutine(&data_03002710, 2);
+        PauseRoutine(&data_03002710, 5);
+        PauseRoutine(&data_03002710, 6);
+        PauseRoutine(&data_03002710, 7);
+        gVBlankRoutine2.index = 0;
+        PauseRoutine(&gVBlankRoutine2, 0);
         SetUpBackground(2, 0, 0, 0, 0, data_06008000, data_06005800);
         SetUpBackground(3, 0, 0, 0, 0, data_06008000, data_06005000);
         task->phase = 0x101;
@@ -152,15 +152,15 @@ s32 func_08126118(void *context, Task08126118 *task, State08126118 *state)
         break;
     case 0x102:
         state->window = func_08121B64(0xA04);
-        StartDialog(state->window, 1, 0x24, &data_030008B0, &data_03000990,
+        StartDialog(state->window, 1, 0x24, &gBackground2, &gBackground3,
                       2, 2, 0x18, 4, 0x3a0);
         SetDialogConfirmKeys(2);
         task->phase = 0x103;
         break;
     case 0x103:
         if (UpdateDialog()) {
-            func_08145798();
-            func_081452F4();
+            m4aSoundVSyncOff();
+            m4aMPlayAllStop();
             state->timer = 0x40;
             task->phase = 0x104;
         }

@@ -36,7 +36,7 @@ struct Context {
 extern void func_080686C0(struct Context *context);
 extern void OpenWindow(void *menu, u8 appearance);
 extern void func_08066EA0(struct Context *context);
-extern u8 func_080098F4(void (*callback)(struct Context *), struct Context *context);
+extern u8 StartVBlankJob(void (*callback)(struct Context *), struct Context *context);
 
 void func_0806890C(struct Context *context)
 {
@@ -48,5 +48,5 @@ void func_0806890C(struct Context *context)
         widget->flags &= 0xF3;
     func_080686C0(context);
     OpenWindow(context->menu, config->appearance);
-    context->handle = func_080098F4(func_08066EA0, context);
+    context->handle = StartVBlankJob(func_08066EA0, context);
 }

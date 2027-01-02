@@ -46,7 +46,7 @@ extern const u8 SelectedIdTextBankFirst200[] __asm__("data_084A002C");
 extern const u8 ContextSubstitutionTextBank[] __asm__("data_084B83A0");
 
 extern u32 ReadMissionPropertyWideSelector(u16 id, u32 field) __asm__("func_080CE4DC");
-extern u16 ReadContentIndexOrFallback(void) __asm__("func_0800A024");
+extern u16 GetCurrentMissionOrVariant(void);
 extern u16 LoadText(u8 *destination, const u8 *table,
                          u8 *workspace, u16 index, u32 optional_output_a_address, u32 optional_output_b_address);
 
@@ -138,7 +138,7 @@ u16 ExpandMissionTextVariable(u8 code)
     case 0x55:
         {
             u8 index = 16;
-            u16 selection = ReadContentIndexOrFallback();
+            u16 selection = GetCurrentMissionOrVariant();
             u32 offset = selection * sizeof(TextSubstitutionCategoryRecordView);
             const TextSubstitutionCategoryRecordView *entry = (const TextSubstitutionCategoryRecordView *)
                 ((const u8 *)TextSubstitutionCategoryRecords + offset);

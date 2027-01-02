@@ -14,12 +14,12 @@ struct Context {
     void *child;
 };
 
-extern void func_08005B40(void *child);
+extern void FreeTaskMemory(void *child);
 
 void func_08066D74(struct Context *context)
 {
     if (context->child) {
-        func_08005B40(context->child);
+        FreeTaskMemory(context->child);
         context->child = 0;
     }
     context->flags |= 2;

@@ -7,10 +7,10 @@ void CoreFrontier_0005D23C(u16 incoming)
     *(u32*)(root+0x1458)=0;
     *(void**)(root+0x1450)=0;
     *(u32*)(root+0x1454)=0;
-    gClearRoutine(root+0x11ac,64);
-    gClearRoutine(AT(0x11ec),92);
-    gClearRoutine(AT(0x1248),264);
-    gClearRoutine(AT(0x1350),256);
+    gClearBytes(root+0x11ac,64);
+    gClearBytes(AT(0x11ec),92);
+    gClearBytes(AT(0x1248),264);
+    gClearBytes(AT(0x1350),256);
     NResetPair(3,0); NResetPair(2,0); NResetPair(7,0);
     mode=(s16)incoming;
     switch(mode) {

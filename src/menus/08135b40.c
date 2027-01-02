@@ -3,7 +3,7 @@
 
 
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 
 
 typedef void (*ClearCallback)(void *, u32);
@@ -26,14 +26,14 @@ struct Layer {
 };
 
 extern volatile struct DmaRegisters MenuDma3;
-extern struct Layer MenuLayerA;
-extern struct Layer MenuLayerB;
-extern struct Layer MenuLayerC;
-extern struct Layer MenuExternalLayer;
-extern ClearCallback const volatile MenuClearCallback;
+extern struct Layer gBackground0;
+extern struct Layer gBackground1;
+extern struct Layer gBackground2;
+extern struct Layer gBackground3;
+extern ClearCallback const volatile gClearBytes;
 
-extern u32 RetailCall_08137b14(void);
-extern void RetailCall_08141868(const void *source, void *destination, u32 control);
+extern u32 GetLoadScreenOrigin(void);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
 extern void RetailCall_0814224c(void *buffer, u32 bytes, ClearCallback callback);
 
 
@@ -48,7 +48,7 @@ extern void RetailCall_0814224c(void *buffer, u32 bytes, ClearCallback callback)
         (layer).width = 32; \
     }
 
-extern struct { u16 first[256], second[256]; } MenuFillTarget __asm__("data_03003860");
+extern struct { u16 first[256], second[256]; } gPaletteBuffer;
 
 /* A halfword fill by DMA 3. */
 #define DMA_FILL(value, target) { \
@@ -68,15 +68,15 @@ void Registered39_00135B40(void)
     volatile u16 fill;
     const volatile ClearCallback *callback;
 
-    if ((u8)RetailCall_08137b14() == 2) {
-        DMA_FILL(0, MenuFillTarget.first);
-        DMA_FILL(0, MenuFillTarget.second);
+    if ((u8)GetLoadScreenOrigin() == 2) {
+        DMA_FILL(0, gPaletteBuffer.first);
+        DMA_FILL(0, gPaletteBuffer.second);
     } else {
-        DMA_FILL(0x7FFF, MenuFillTarget.first);
-        DMA_FILL(0x7FFF, MenuFillTarget.second);
+        DMA_FILL(0x7FFF, gPaletteBuffer.first);
+        DMA_FILL(0x7FFF, gPaletteBuffer.second);
     }
     fill_word = 0;
-    RetailCall_08141868(&fill_word, (void *)0x06000000, 0x01006000);
+    CpuFastSet(&fill_word, (void *)0x06000000, 0x01006000);
     SHADOW.bg0vofs = SHADOW.bg0hofs = 0;
     SHADOW.bg1vofs = SHADOW.bg1hofs = 0;
     SHADOW.bg2vofs = SHADOW.bg2hofs = 0;
@@ -102,11 +102,11 @@ void Registered39_00135B40(void)
     SHADOW.win1v_lo = 0;
     SHADOW.win1v_hi = 0;
     SHADOW.display = 0x1040;
-    SET_LAYER(MenuLayerA, 0x06000000, 0x0600E800);
-    SET_LAYER(MenuLayerB, 0x06008000, 0x0600F000);
-    SET_LAYER(MenuLayerC, 0x06008000, 0x0600F800);
-    callback = &MenuClearCallback;
-    RetailCall_0814224c(MenuLayerA.map, 2048, *callback);
-    RetailCall_0814224c(MenuLayerB.map, 2048, *callback);
-    RetailCall_0814224c(MenuExternalLayer.map, 2048, *callback);
+    SET_LAYER(gBackground0, 0x06000000, 0x0600E800);
+    SET_LAYER(gBackground1, 0x06008000, 0x0600F000);
+    SET_LAYER(gBackground2, 0x06008000, 0x0600F800);
+    callback = &gClearBytes;
+    RetailCall_0814224c(gBackground0.map, 2048, *callback);
+    RetailCall_0814224c(gBackground1.map, 2048, *callback);
+    RetailCall_0814224c(gBackground3.map, 2048, *callback);
 }

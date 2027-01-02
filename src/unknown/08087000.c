@@ -18,8 +18,8 @@ typedef struct {
 
 extern Character g_state_02000080[];
 extern DisplayState *data_03002818;
-extern u8 data_03000990[];
-extern u8 data_030008B0[];
+extern u8 gBackground3[];
+extern u8 gBackground2[];
 
 extern void StartDialog(void *window, u8 x, u8 y, void *first,
                          void *second, s32 index, u32 flags,
@@ -32,6 +32,6 @@ void func_08087000(u8 x, u8 y, u16 selection)
     Character *character = &g_state_02000080[selection];
 
     StartDialog(data_03002818->window, x, y,
-                  data_03000990, data_030008B0, -1, 0, 22, 6, 0x157);
+                  gBackground3, gBackground2, -1, 0, 22, 6, 0x157);
     SetDialogUnitPortraitAt(character, 0, 0x4300);
 }

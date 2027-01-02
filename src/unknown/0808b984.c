@@ -49,5 +49,5 @@ void func_0808B984(u32 mode)
         data_03002740.regions[0] = buffer + 0x7ec;
         data_03002740.regions[7] = buffer + 0x9ac;
     }
-    g_control_flags_03000940.bg1cnt = 0xac09;
+    gDisplayRegisters.bg1cnt = 0xac09;
 }

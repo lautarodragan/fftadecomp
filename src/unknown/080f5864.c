@@ -48,7 +48,7 @@ extern TaskNode *CreateAlternatingSequence(const void *,TaskNode *,u16);
 extern u32 CountAlternatingTargets(void *,u8);
 extern void *GetAlternatingTarget(void *,u8);
 extern u32 AlternatingTargetChild(TaskNode *,struct AlternatingActionEvent *,void *);
-extern TaskNode *CreateAlternatingTask(u32 (*)(TaskNode *,struct AlternatingActionEvent *,void *),u32,struct AlternatingActionEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct AlternatingActionEvent *,void *),u32,struct AlternatingActionEvent *,TaskNode *);
 extern u32 PollAlternatingChildren(TaskNode **,u8);
 extern TaskNode *PollAlternatingSequence(TaskNode *);
 extern void TouchAlternatingTarget(void *,u8);
@@ -144,7 +144,7 @@ u32 AdvanceAlternatingTargetMotionSequence(TaskNode *task,struct AlternatingActi
             child_event.ordinal=ordinal;
             child_event.argument=GetAlternatingTarget(work->record,index);
             child_event.record=work->record;
-            child=CreateAlternatingTask(AlternatingTargetChild,28,&child_event,task);
+            child=CreateTask(AlternatingTargetChild,28,&child_event,task);
             byte_offset=(u32)index<<2;
             destination=(TaskNode **)((u8 *)work+28);
             destination=(TaskNode **)((u8 *)destination+byte_offset);

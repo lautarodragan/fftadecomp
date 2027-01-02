@@ -20,13 +20,13 @@ extern u32 func_080E03F8(u32, const void *, u32, u32, u32, u32);
 extern u32 func_080E05DC(u32);
 extern u32 func_080DFD8C(const void *, u32, u32, u32, u32);
 typedef void (*Callback)(void);
-extern u32 func_08005B6C(Callback callback, u32, Descriptor *, u32);
-extern u32 func_080035A8(u32 index);
-extern u32 func_08003A74(u32);
-extern u32 func_08003A80(u32);
-extern void func_080034B8(u16, u8);
-extern void func_08003508(s16, u8);
-extern void func_08003558(s16, u8);
+extern u32 CreateTask(Callback callback, u32, Descriptor *, u32);
+extern u32 GetBackgroundDisplayBit(u32 index);
+extern u32 GetMapBaseBits(u32);
+extern u32 GetTileBaseBits(u32);
+extern void SetBackgroundControl(u16, u8);
+extern void SetBackgroundScrollX(s16, u8);
+extern void SetBackgroundScrollY(s16, u8);
 extern u32 func_080D3E9C(const void *, u32);
 extern u32 func_080D3F08(u32);
 extern u32 func_080E051C(u32);
@@ -79,15 +79,15 @@ u32 func_08107AA0(u32 owner, Descriptor *event, State *s)
         s16 ax, ay, bx, by;
         s->unknown_1c = func_080DBA5C(s->unknown_1c);
         if (s->unknown_1c) break;
-        func_080034B8(func_08003A74((u32)data_06005000) | func_08003A80((u32)data_06008000), 3);
-        { u32 mask = func_080035A8(3); u32 flags = g_control_flags_03000940.display; flags |= mask; g_control_flags_03000940.display = flags; }
+        SetBackgroundControl(GetMapBaseBits((u32)data_06005000) | GetTileBaseBits((u32)data_06008000), 3);
+        { u32 mask = GetBackgroundDisplayBit(3); u32 flags = gDisplayRegisters.display; flags |= mask; gDisplayRegisters.display = flags; }
         s->unknown_10 = func_080DD4B4(s->resource, 0);
         func_080DBDC8(s->actor, &s->x1, &s->y1);
         func_080DBDC8(s->unknown_10, &s->x2, &s->y2);
         func_080DC224(s->actor, s->x1, s->y1, &ax, &ay);
         func_080DC224(s->unknown_10, s->x2, s->y2, &bx, &by);
-        func_08003508(ax, 3);
-        func_08003558(ay, 3);
+        SetBackgroundScrollX(ax, 3);
+        SetBackgroundScrollY(ay, 3);
         func_080E0608(&s->first, ax, bx, 0x28);
         func_080E0608(&s->second, ay, by, 0x28);
         s->transition = func_080D3E9C(data_0894DC5C, owner);
@@ -100,11 +100,11 @@ u32 func_08107AA0(u32 owner, Descriptor *event, State *s)
         if (s->timer && --s->timer) break;
         func_080E064C(&s->first);
         func_080E064C(&s->second);
-        func_08003508(s->first.x, 3);
-        func_08003558(s->second.x, 3);
+        SetBackgroundScrollX(s->first.x, 3);
+        SetBackgroundScrollY(s->second.x, 3);
         s->transition = func_080D3F08(s->transition);
         if (s->transition) break;
-        g_control_flags_03000940.display &= ~func_080035A8(3);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
         event->phase++;
         break;
     case 0x104: {
@@ -113,7 +113,7 @@ u32 func_08107AA0(u32 owner, Descriptor *event, State *s)
         d.mode = 0x109;
         d.unknown_16 = 1;
         d.argument = s->resource;
-        s->task = func_08005B6C(func_080E4054, 0x1c, &d, owner);
+        s->task = CreateTask(func_080E4054, 0x1c, &d, owner);
         event->phase++;
         break;
     }

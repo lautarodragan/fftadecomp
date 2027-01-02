@@ -4,7 +4,7 @@ typedef unsigned short u16;
 typedef signed short s16;
 extern u8 *gMenuContext;
 extern int GetLastListIndex(void *);
-extern void PlayMenuSound(unsigned);
+extern void PlaySound(unsigned);
 extern void RebuildMenuView(void *);
 
 void NavigateMenuPage(u8 *view,u8 direction)
@@ -37,7 +37,7 @@ void NavigateMenuPage(u8 *view,u8 direction)
     if(initial!=start || control[17]!=cursor) {
         output[0]=start;
         output[1]=cursor;
-        PlayMenuSound(109);
+        PlaySound(109);
         RebuildMenuView(view);
     }
 }

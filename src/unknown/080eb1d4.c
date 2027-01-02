@@ -10,14 +10,14 @@ extern void PlaceDefinitionResource(const void *,u32,u32,s32,s32,u32);
 extern TaskNode * CreatePositionedDefinitionTask(s32,s32,s32,u8,u32,void *,const void *,TaskNode *);
 extern TaskNode * CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
 extern TaskNode * CreateDefinitionPaletteTask(const void *,TaskNode *);
-extern u32 IsTaskStateTwo(const TaskNode *);
-extern TaskNode * CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern u32 IsTaskDone(const TaskNode *);
+extern TaskNode * CreateTask(const void *,u16,const void *,TaskNode *);
 extern TaskNode * CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
 extern void ClearRelatedRecordFlags(void *);
 extern TaskNode * PollAndReleasePositionedDefinitionTask(TaskNode *);
 extern TaskNode * PollDefinitionAuxiliary(TaskNode *);
 extern TaskNode * PollDefinitionPalette(TaskNode *);
-extern void RemoveCurrentGroupTask(TaskNode *);
+extern void DestroyTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern TaskNode * CreateActionEffectChild(void *,u8,TaskNode *);
 extern TaskNode * PollAndReleaseActionEffectChild(TaskNode *);
@@ -54,7 +54,7 @@ s32 AdvanceAuthoredOwnerChildAndTargetSequence(TaskNode *parent,struct SequenceE
   if(work->opening!=0) break;
   work->fade=PollDefinitionFadeTask(work->fade);
   if(work->fade!=0) break;
-  work->child=CreateDefinitionTask(gChildEntry,100,child_event,parent);
+  work->child=CreateTask(gChildEntry,100,child_event,parent);
   work->stage=CreateDefinitionStageTask(gStageSequence,3,4,0,parent);
   work->timer=64;
   ++event->phase;
@@ -66,8 +66,8 @@ s32 AdvanceAuthoredOwnerChildAndTargetSequence(TaskNode *parent,struct SequenceE
   ++event->phase;
   break;
  case 259:
-  if(work->child!=0 && IsTaskStateTwo(work->child)!=0) {
-   RemoveCurrentGroupTask(work->child);
+  if(work->child!=0 && IsTaskDone(work->child)!=0) {
+   DestroyTask(work->child);
    work->child=0;
   }
   if(--work->timer!=0) break;

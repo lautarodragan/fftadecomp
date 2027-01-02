@@ -29,10 +29,10 @@ typedef struct {
 } MenuState0804E9F0;
 
 extern Menu0804E9F0 *data_0201F54C;
-extern BufferCopier0804E9F0 data_0836D4BC[];
+extern BufferCopier0804E9F0 gCopyBytes[];
 extern u8 g_state_02002C10[];
-extern u16 data_03003860[];
-extern Graphics0804E9F0 data_03000990;
+extern u16 gPaletteBuffer[];
+extern Graphics0804E9F0 gBackground3;
 extern Table data_03002710;
 extern Table data_03002720;
 extern MenuState0804E9F0 *g_state_03002810;
@@ -40,12 +40,12 @@ extern u8 func_0804E008(void);
 extern void func_0804E014(u8 enabled);
 extern void *func_0804CA58(u32 bytes);
 extern void func_0804CA6C(void *block);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void ClearTextTiles(void *destination, u16 count);
 extern void func_0803172C(u8 index, u8 *phase);
 extern void func_0804EBD0(void);
 extern void func_0804EC74(void);
-extern u8 func_080099A4(u32 handle);
+extern u8 IsVBlankJobDone(u32 handle);
 extern void PlaceWindowTextTiles(void *region, u16 tile, u8 palette);
 extern u8 func_08036350(u8 value);
 
@@ -58,13 +58,13 @@ void func_0804E9F0(void *unused, u8 *state)
         data_0201F54C = func_0804CA58(0x69C);
         data_0201F54C->selected = 0;
         data_0201F54C->previous = -1;
-        data_0836D4BC[0](data_0201F54C->saved, g_state_02002C10, 0x24c);
+        gCopyBytes[0](data_0201F54C->saved, g_state_02002C10, 0x24c);
         func_0804E014(0);
         *state = 1;
         break;
     case 1:
         if (func_0804E008() == 9) {
-            /* CpuFill16(0, ..., 0x200) of both halves of data_03003860:
+            /* CpuFill16(0, ..., 0x200) of both halves of gPaletteBuffer:
              * the SDK's vu16 temporary, spelled through a pointer until
              * fftadecomp-kit#164, in the text of src/0807B858.c.  Each fill
              * has its own halfword (sp+0, sp+2) and takes its address before
@@ -73,22 +73,22 @@ void func_0804E9F0(void *unused, u8 *state)
                 u16 zero;
                 u16 *p = &zero;
                 *p = 0;
-                func_0814186C(p, data_03003860, 0x01000100);
+                CpuSet(p, gPaletteBuffer, 0x01000100);
             }
             {
                 u16 zero;
                 u16 *p = &zero;
                 *p = 0;
-                func_0814186C(p, data_03003860 + 0x100, 0x01000100);
+                CpuSet(p, gPaletteBuffer + 0x100, 0x01000100);
             }
-            ClearTextTiles(data_03000990.tiles + 0x2800, 0x2c);
-            g_control_flags_03000940.bldcnt_lo = (g_control_flags_03000940.bldcnt_hi = 0);
-            g_control_flags_03000940.bldalpha_lo = (g_control_flags_03000940.bldalpha_hi = 0);
+            ClearTextTiles(gBackground3.tiles + 0x2800, 0x2c);
+            gDisplayRegisters.bldcnt_lo = (gDisplayRegisters.bldcnt_hi = 0);
+            gDisplayRegisters.bldalpha_lo = (gDisplayRegisters.bldalpha_hi = 0);
             *state = 3;
         }
         break;
     case 3:
-        func_08006ADC(&data_03002710, 4, (u32)func_0803172C);
+        SetRoutine(&data_03002710, 4, (u32)func_0803172C);
         *state = 4;
         break;
     case 4:
@@ -98,7 +98,7 @@ void func_0804E9F0(void *unused, u8 *state)
         }
         break;
     case 5:
-        if (func_080099A4(data_0201F54C->handle)) {
+        if (IsVBlankJobDone(data_0201F54C->handle)) {
             PlaceWindowTextTiles(data_0201F54C->region, 0x140, 12);
             *state = 6;
         }
@@ -112,7 +112,7 @@ void func_0804E9F0(void *unused, u8 *state)
         }
         break;
     case 7:
-        data_0836D4BC[0](g_state_02002C10, data_0201F54C->saved, 0x24c);
+        gCopyBytes[0](g_state_02002C10, data_0201F54C->saved, 0x24c);
         func_0804CA6C(data_0201F54C);
         func_0804E014(1);
         *state = 2;

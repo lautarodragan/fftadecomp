@@ -44,7 +44,7 @@ extern Roster0802755C g_state_02002FC4;
 extern const BaseEntry0802755C gLaws[];
 extern const u8 data_08391448[];
 
-extern void *func_08005B28(u32 byte_count);
+extern void *AllocateTaskMemory(u32 byte_count);
 extern u8 CountActiveLaws(void);
 
 /* Complete target: [0x0802755C, 0x08027750), 500 bytes, 223 instructions. */
@@ -59,7 +59,7 @@ void BuildLawCardList(ListState0802755C *state)
     u8 id;
     u8 found;
 
-    state->allocation = func_08005B28(0x80);
+    state->allocation = AllocateTaskMemory(0x80);
     used = CountActiveLaws();
     count = 0;
     for (i = 0; i < 20; i++) {

@@ -61,13 +61,13 @@ extern const u16 data_03003A62[][16];
 
 extern u8 func_080DBC58(void *resource, u8 palette);
 extern void func_080DBC18(void *resource, u8 palette);
-extern void *func_08147D94(u16 first_color, u16 mask, u8 speed,
+extern void *FadePaletteToMix(u16 first_color, u16 mask, u8 speed,
                          u16 value, u8 first, u8 second);
-extern void *func_08147B28(u16 first_color, u16 mask, u8 speed);
-extern void *func_08147D2C(u16 first_color, u16 mask, u8 speed,
+extern void *FadePaletteToGray(u16 first_color, u16 mask, u8 speed);
+extern void *FadePaletteToColors(u16 first_color, u16 mask, u8 speed,
                          const u16 *palette);
-extern u32 func_081485D4(void *effect);
-extern void func_08148498(void *effect);
+extern u32 IsPaletteEffectFinished(void *effect);
+extern void StopPaletteEffect(void *effect);
 
 /* 0x080DAE7C: 398 bytes. Advance a resource's palette transition. */
 u32 func_080DAE7C(void *task, TransitionTask *control, TransitionState *state)
@@ -108,11 +108,11 @@ u32 func_080DAE7C(void *task, TransitionTask *control, TransitionState *state)
         if (style->mode == 0) {
             const EffectParameters *parameters = &data_0839554C[style->parameter_index];
 
-            state->effect = func_08147D94((u16)(0x101 + (state->palette << 4)), 15,
+            state->effect = FadePaletteToMix((u16)(0x101 + (state->palette << 4)), 15,
                 state->opening_speed, parameters->value, parameters->first,
                 parameters->second);
         } else if (style->mode == 1) {
-            state->effect = func_08147B28((u16)(0x101 + (state->palette << 4)), 15,
+            state->effect = FadePaletteToGray((u16)(0x101 + (state->palette << 4)), 15,
                                         state->opening_speed);
         }
         control->state++;
@@ -120,9 +120,9 @@ u32 func_080DAE7C(void *task, TransitionTask *control, TransitionState *state)
     }
     case 0x101:
         if (state->effect) {
-            if (!func_081485D4(state->effect))
+            if (!IsPaletteEffectFinished(state->effect))
                 break;
-            func_08148498(state->effect);
+            StopPaletteEffect(state->effect);
             state->effect = 0;
             state->timer = state->delay;
         }
@@ -131,15 +131,15 @@ u32 func_080DAE7C(void *task, TransitionTask *control, TransitionState *state)
     case 0x102:
         if (state->timer && --state->timer)
             break;
-        state->effect = func_08147D2C((u16)(0x101 + (state->palette << 4)), 15,
+        state->effect = FadePaletteToColors((u16)(0x101 + (state->palette << 4)), 15,
             state->closing_speed, data_03003A62[state->saved_palette]);
         control->state++;
         break;
     case 0x103:
         if (state->effect) {
-            if (!func_081485D4(state->effect))
+            if (!IsPaletteEffectFinished(state->effect))
                 break;
-            func_08148498(state->effect);
+            StopPaletteEffect(state->effect);
             state->effect = 0;
         }
         func_080DBC18(state->resource, state->saved_palette);

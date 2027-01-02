@@ -75,7 +75,7 @@ typedef char CategoryOffset[(FIELD_OFFSET(MissionData, categories) == 0x21b4) ? 
 typedef char CategoryStride[(sizeof(MissionCategoryRecord) == 2) ? 1 : -1];
 extern MissionData gMissionDataBase;
 extern MissionMessageContext gTextContext;
-extern void (*gMissionClearEntry)(void *, u32);
+extern void (*gClearBytes)(void *, u32);
 /* Caller passes complete registers; the existing callee consumes low16/low8. */
 extern u32 GetMissionProperty(u32 mission_id, u32 selector);
 extern u8 CollectEligibleUnits(u32 mission_id, void **output, u8 *indices);
@@ -136,7 +136,7 @@ u32 PrepareMissionEligibilityContinuation(void)
             return result;
         }
 
-        gMissionClearEntry(&gMissionController->selected_record->linked_record_a, 2);
+        gClearBytes(&gMissionController->selected_record->linked_record_a, 2);
         helper_result = CollectUnlinkedStatusRecords(
             gMissionController->status_pointer_storage);
         gMissionController->status_count = helper_result;

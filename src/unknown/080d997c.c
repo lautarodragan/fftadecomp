@@ -14,13 +14,13 @@ typedef struct {
     u8 type;
 } ResourceObject;
 
-extern ResourceObject *func_08005BFC(int index);
+extern ResourceObject *GetTaskData(int index);
 extern u8 *func_0800C614(void *resource);
 
 u8 *func_080D997C(int index, u8 subindex)
 {
     u8 *result = 0;
-    ResourceObject *object = func_08005BFC(index);
+    ResourceObject *object = GetTaskData(index);
 
     switch (object->type) {
     case 0:

@@ -4,8 +4,6 @@
 .thumb_set AdvanceScanlineRamp, 0x080e064d
 .global CleanupScanlineInputs
 .thumb_set CleanupScanlineInputs, 0x080d38b5
-.global CopyScanlineBytes
-.thumb_set CopyScanlineBytes, 0x081443fd
 .global CreateScanlineContinuation
 .thumb_set CreateScanlineContinuation, 0x080fde59
 .global CreateScanlineHandle

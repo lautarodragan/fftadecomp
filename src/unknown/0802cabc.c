@@ -36,17 +36,17 @@ typedef struct {
 typedef void (*BufferInitializer0802CABC)(void *buffer, u32 size);
 
 extern u8 *data_0200F440;
-extern Display0802CABC data_03000990;
+extern Display0802CABC gBackground3;
 extern u16 data_030039CE[];
-extern BufferInitializer0802CABC const g_callbacks_0836D4B8[];
-extern void (*const data_0836D4BC)(void *destination, const void *source,
+extern BufferInitializer0802CABC const gClearBytes[];
+extern void (*const gCopyBytes)(void *destination, const void *source,
                                    u32 size);
 extern const u8 data_083BD87C[];
 
 extern Entry0802BA08 *func_0802BA08(void);
-extern void func_08000ADC(Entry0802BA08 *entry, const void *source,
+extern void QueueDmaCopy32(Entry0802BA08 *entry, const void *source,
                           void *destination, u16 words);
-extern void func_08000BAC(Entry0802BA08 *entry, u16 *source, u8 *destination,
+extern void QueueDmaCopyRows16(Entry0802BA08 *entry, u16 *source, u8 *destination,
                           u16 count, u16 field_10, u16 field_12, u16 field_14);
 extern void func_0802C8C4(Panel0802CABC *panel);
 extern u8 func_080C8298(const void *unit);
@@ -60,15 +60,15 @@ void func_0802CABC(Panel0802CABC *panel, u8 flags)
     s32 i;
 
     if (flags & 4)
-        func_08000ADC(func_0802BA08(), data_0200F440 + 0xB3C,
+        QueueDmaCopy32(func_0802BA08(), data_0200F440 + 0xB3C,
                       (void *)0x06009AC0, 0x28);
     func_0802C8C4(panel);
     if (flags & 2) {
         tiles = panel->tiles;
         if (func_080C8298(panel->unit)) {
-            g_callbacks_0836D4B8[0](tiles, 0xCC);
+            gClearBytes[0](tiles, 0xCC);
         } else {
-            data_0836D4BC(tiles, data_083BD87C, 0xCC);
+            gCopyBytes(tiles, data_083BD87C, 0xCC);
             if (func_080C8260(panel->unit))
                 data_030039CE[0] = func_080CBA84(9)->value_0E;
             else if (func_080C8240(panel->unit))
@@ -78,8 +78,8 @@ void func_0802CABC(Panel0802CABC *panel, u8 flags)
                     tiles[i] = (tiles[i] & 0x0FFF) + 0xB000;
             }
         }
-        func_08000BAC(func_0802BA08(), tiles,
-                      data_03000990.value_14 + panel->row * 64, 0x11, 6, 0x22,
+        QueueDmaCopyRows16(func_0802BA08(), tiles,
+                      gBackground3.value_14 + panel->row * 64, 0x11, 6, 0x22,
                       0x40);
     }
 }

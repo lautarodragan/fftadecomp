@@ -89,18 +89,18 @@ extern void GetMapPriorities(u8 *first, u8 *second);
 extern void PlaceCameraWithMargins(s16 x, s16 y, s16 inset_x, s16 inset_y);
 extern void DrawMapTilemapAt(int x, int y, int layer, u16 *first, u16 *second);
 extern TransferRecord *func_080D3AF8(void);
-extern void func_08000A98(TransferRecord *entry, const void *source,
+extern void QueueDmaCopy16(TransferRecord *entry, const void *source,
                           void *destination, u16 count);
-extern u16 func_080035A8(u8 layer);
-extern u16 func_080035D0(u8 layer);
-extern u32 func_08003A74(u32 packed);
-extern u32 func_08003A80(u32 packed);
-extern void func_080034B8(u16 control, u8 layer);
-extern void func_08003508(s16 offset, u8 layer);
-extern void func_08003558(s16 offset, u8 layer);
-extern void func_080075CC(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
-extern void func_080076A0(LineState *state);
-extern u32 func_08007880(const void *state);
+extern u16 GetBackgroundDisplayBit(u8 layer);
+extern u16 GetFirstBlendTargetBit(u8 layer);
+extern u32 GetMapBaseBits(u32 packed);
+extern u32 GetTileBaseBits(u32 packed);
+extern void SetBackgroundControl(u16 control, u8 layer);
+extern void SetBackgroundScrollX(s16 offset, u8 layer);
+extern void SetBackgroundScrollY(s16 offset, u8 layer);
+extern void InitializeLine(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
+extern void StepLine(LineState *state);
+extern u32 IsLineDone(const void *state);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 
 u32 func_080EC7DC(void *task, Descriptor080EC7DC *descriptor,
@@ -124,21 +124,21 @@ u32 func_080EC7DC(void *task, Descriptor080EC7DC *descriptor,
         payload->timer = 1;
         break;
     case 1:
-        g_control_flags_03000940.display &= ~func_080035A8(2);
-        g_control_flags_03000940.display &= ~func_080035A8(3);
-        g_control_flags_03000940.display &= ~0x2000;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
+        gDisplayRegisters.display &= ~0x2000;
         break;
     case 0x100:
         DrawMapTilemapAt(payload->tile_x, payload->tile_y, 0,
                       &payload->first_map[0][0], 0);
-        func_08000A98(func_080D3AF8(), payload->first_map,
+        QueueDmaCopy16(func_080D3AF8(), payload->first_map,
                       (void *)0x06005800, 0x400);
         descriptor->phase++;
         break;
     case 0x101:
         DrawMapTilemapAt(payload->tile_x, payload->tile_y, 0, 0,
                       &payload->second_map[0][0]);
-        func_08000A98(func_080D3AF8(), payload->second_map,
+        QueueDmaCopy16(func_080D3AF8(), payload->second_map,
                       (void *)0x06005000, 0x400);
         descriptor->phase++;
         break;
@@ -149,27 +149,27 @@ u32 func_080EC7DC(void *task, Descriptor080EC7DC *descriptor,
         memcpy(priorities, data_08149CE0, sizeof(priorities));
 
         PlaceCameraWithMargins(payload->x, payload->y, 0x88, 0x50);
-        g_control_flags_03000940.winin_lo =
-            0x3F & ~(func_080035D0(2) | func_080035D0(3));
-        g_control_flags_03000940.winout_lo =
-            0x3F & ~(func_080035D0(payload->first_layer)
-                     | func_080035D0(payload->second_layer));
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 0xFF;
-        g_control_flags_03000940.display |= 0x2000;
+        gDisplayRegisters.winin_lo =
+            0x3F & ~(GetFirstBlendTargetBit(2) | GetFirstBlendTargetBit(3));
+        gDisplayRegisters.winout_lo =
+            0x3F & ~(GetFirstBlendTargetBit(payload->first_layer)
+                     | GetFirstBlendTargetBit(payload->second_layer));
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 0xFF;
+        gDisplayRegisters.display |= 0x2000;
         GetMapPriorities(&first, &second);
-        func_080034B8(func_08003A74(0x06005800) | func_08003A80(0x06000000)
+        SetBackgroundControl(GetMapBaseBits(0x06005800) | GetTileBaseBits(0x06000000)
                       | priorities[first], 2);
-        func_08003508(0, 2);
-        func_08003558(0x50, 2);
-        func_080034B8(func_08003A74(0x06005000) | func_08003A80(0x06000000)
+        SetBackgroundScrollX(0, 2);
+        SetBackgroundScrollY(0x50, 2);
+        SetBackgroundControl(GetMapBaseBits(0x06005000) | GetTileBaseBits(0x06000000)
                       | priorities[second], 3);
-        func_08003508(0, 3);
-        func_08003558(0x50, 3);
-        g_control_flags_03000940.display |= func_080035A8(2);
-        g_control_flags_03000940.display |= func_080035A8(3);
+        SetBackgroundScrollX(0, 3);
+        SetBackgroundScrollY(0x50, 3);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(3);
         payload->first_offset = 0x50;
         payload->second_offset = 0x50;
         descriptor->phase++;
@@ -182,9 +182,9 @@ u32 func_080EC7DC(void *task, Descriptor080EC7DC *descriptor,
         step = &data_08399160[payload->step];
         payload->column = step->column;
         column = &data_0839914C[payload->column];
-        g_control_flags_03000940.win0h_hi = column->left;
-        g_control_flags_03000940.win0h_lo = column->right;
-        func_080075CC(&payload->line, payload->column_offsets[payload->column], 0,
+        gDisplayRegisters.win0h_hi = column->left;
+        gDisplayRegisters.win0h_lo = column->right;
+        InitializeLine(&payload->line, payload->column_offsets[payload->column], 0,
                       payload->column_offsets[payload->column] - step->drop,
                       step->duration);
         payload->second_offset = payload->column_offsets[payload->column];
@@ -193,9 +193,9 @@ u32 func_080EC7DC(void *task, Descriptor080EC7DC *descriptor,
         descriptor->phase++;
         break;
     case 0x104:
-        func_080076A0(&payload->line);
+        StepLine(&payload->line);
         payload->second_offset = payload->line.x;
-        if (func_08007880(&payload->line)) {
+        if (IsLineDone(&payload->line)) {
             payload->column_offsets[payload->column] = payload->line.x;
             descriptor->phase++;
         }
@@ -213,7 +213,7 @@ u32 func_080EC7DC(void *task, Descriptor080EC7DC *descriptor,
         for (x = left; x < right; x++)
             for (y = 31; y >= drop; y--)
                 payload->first_map[y][x] = payload->first_map[y - drop][x];
-        func_08000A98(func_080D3AF8(), payload->first_map,
+        QueueDmaCopy16(func_080D3AF8(), payload->first_map,
                       (void *)0x06005800, 0x400);
         descriptor->phase++;
         break;
@@ -231,10 +231,10 @@ u32 func_080EC7DC(void *task, Descriptor080EC7DC *descriptor,
         for (x = left; x < right; x++)
             for (y = 31; y >= drop; y--)
                 payload->second_map[y][x] = payload->second_map[y - drop][x];
-        func_08000A98(func_080D3AF8(), payload->second_map,
+        QueueDmaCopy16(func_080D3AF8(), payload->second_map,
                       (void *)0x06005000, 0x400);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
         descriptor->phase = 0x103;
         break;
     }
@@ -245,10 +245,10 @@ u32 func_080EC7DC(void *task, Descriptor080EC7DC *descriptor,
             payload->shake = !payload->shake;
         }
         offset = payload->shake ? 3 : -3;
-        func_08003558(offset + payload->first_offset, 2);
-        func_08003558(offset + payload->first_offset, 3);
-        func_08003558(offset + payload->second_offset, payload->first_layer);
-        func_08003558(offset + payload->second_offset, payload->second_layer);
+        SetBackgroundScrollY(offset + payload->first_offset, 2);
+        SetBackgroundScrollY(offset + payload->first_offset, 3);
+        SetBackgroundScrollY(offset + payload->second_offset, payload->first_layer);
+        SetBackgroundScrollY(offset + payload->second_offset, payload->second_layer);
     }
     return 0;
 }

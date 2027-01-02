@@ -7,7 +7,7 @@ struct SelectionContext {
 };
 typedef void (*ClearCallback)(void *, unsigned);
 extern struct SelectionContext *selection_context;
-extern ClearCallback clear_callback;
+extern ClearCallback gClearBytes;
 extern void InvokeClearCallback(void *, unsigned, ClearCallback);
 
 
@@ -27,7 +27,7 @@ void ClearCategorySelection(u8 category)
     if (category == 4) {
         ((u8 *)context)[9] = 0;
         {
-            ClearCallback *callback_cell = &clear_callback;
+            ClearCallback *callback_cell = &gClearBytes;
             u8 *destination = (u8 *)*context_cell + 0xA24;
             InvokeClearCallback(destination, 24, *callback_cell);
         }

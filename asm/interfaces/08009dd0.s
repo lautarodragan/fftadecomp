@@ -14,7 +14,5 @@
 .thumb_set FindUnit, 0x08125579
 .global GetGameFlag
 .thumb_set GetGameFlag, 0x080c9541
-.global TriggerEvent
-.thumb_set TriggerEvent, 0x08009afd
 .global gGame
 .set gGame, 0x02000000

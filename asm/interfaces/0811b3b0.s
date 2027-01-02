@@ -1,9 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_080035A8
-.thumb_set RetailCall_080035A8, 0x080035a9
-.global RetailCall_080035D0
-.thumb_set RetailCall_080035D0, 0x080035d1
 .global CopyMapPalette
 .thumb_set CopyMapPalette, 0x0801a42d
 .global GetMapPaletteRange
@@ -34,14 +30,6 @@
 .thumb_set RetailCall_080D8AEC, 0x080d8aed
 .global RetailCall_080DFD8C
 .thumb_set RetailCall_080DFD8C, 0x080dfd8d
-.global RetailCall_0814186C
-.thumb_set RetailCall_0814186C, 0x0814186d
-.global RetailCall_081443FC
-.thumb_set RetailCall_081443FC, 0x081443fd
-.global gSceneDisplay
-.set gSceneDisplay, 0x03000940
-.global gScenePalette
-.set gScenePalette, 0x03003860
 .global gSceneWindowTicks
 .set gSceneWindowTicks, 0x08149f88
 .global gSceneWindowValues

@@ -2,17 +2,17 @@
 #include "ffta/types.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/08016070.c; SHA256 b5b3e4364b3b6621efc25fd4daac0bc743a2ec498c18a539ee047f7fd38f3aea; original notices retained. */
 
 /* Complete [0x08016070, 0x080161A0), 304 bytes: 145 instructions and the
- * literal words for gTextIconTileSurfaceView (0x080160F8) and gTextCommandIconTileBuffer
+ * literal words for gBackground2 (0x080160F8) and gTextCommandIconTileBuffer
  * (0x0801619C).  Draws the icon of an "@g" text command: it finds the text
  * cursor's character cell from its tile address, places a 2x2 block of tile
  * numbers in the window's tilemap and copies the icon's four tiles to the
  * cursor, then advances the cursor by 16 pixels, including when missing.  Called from RunTextControl
  * (0x080127F8) and DrawTextBlock (0x08015792). */
 
-extern TextIconSurfaceView gTextIconTileSurfaceView __asm__("data_030008B0");
+extern TextIconSurfaceView gBackground2;
 extern u8 gTextCommandIconTileBuffer[] __asm__("data_02003CB0");
 extern u8 LoadTextIcon(void *destination, u8 code, u8 *missing);
-extern void CopyTextIconHalfwordsBiosView(const void *source, void *destination, u32 control) __asm__("func_0814186C");
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void MoveTextPen(TextIconCursorView *cursor, s16 amount);
 
 /* SWI CpuSet control 0x40 copies 64 halfwords, four 4bpp 8x8 tiles.
@@ -41,7 +41,7 @@ void DrawTextIcon(u8 code, TextIconCursorView *cursor, void *graphics, u8 width,
 
     /* The difference and the shift are two operations on one register:
      * subs r1, r1, r0 at 0x080160BA, then lsrs r1, r1, #6. */
-    cells = cursor->destination - (gTextIconTileSurfaceView.tiles + base * 32);
+    cells = cursor->destination - (gBackground2.tiles + base * 32);
     cells >>= 6;
     while (cells >= width) {
         cells -= width;
@@ -66,7 +66,7 @@ void DrawTextIcon(u8 code, TextIconCursorView *cursor, void *graphics, u8 width,
         map[1] = tile++;
         map[32] = tile++;
         map[33] = tile;
-        CopyTextIconHalfwordsBiosView(gTextCommandIconTileBuffer, cursor->destination, TEXT_ICON_HALFWORD_COUNT);
+        CpuSet(gTextCommandIconTileBuffer, cursor->destination, TEXT_ICON_HALFWORD_COUNT);
     }
     MoveTextPen(cursor, TEXT_ICON_CURSOR_ADVANCE_PIXELS);
 }

@@ -22,7 +22,7 @@ typedef struct DisplayState {
 } DisplayState;
 
 extern const u8 data_083937CE[];
-extern void func_08001F34(const void *descriptor, s32 x, s32 y,
+extern void DrawSprite(const void *descriptor, s32 x, s32 y,
                          u32 first, u32 second, u32 third, u32 fourth,
                          u32 fifth, u32 sixth, u32 seventh, u32 eighth);
 
@@ -32,6 +32,6 @@ void func_0804F370(const DisplayState *state)
     const DisplayLayout *layout = &state->layout;
 
     if (state->kind == 4 || state->kind == 5)
-        func_08001F34(data_083937CE, (layout->x + layout->width) * 8 - 40,
+        DrawSprite(data_083937CE, (layout->x + layout->width) * 8 - 40,
                      layout->y * 8 - 4, 0, 0, 0, 0, 0, 0, 0, 0);
 }

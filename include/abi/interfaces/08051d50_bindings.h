@@ -9,4 +9,4 @@ struct ProgressChoiceRoot {
 };
 typedef char ProgressPendingOffset[((u32)&((struct ProgressChoiceRoot *)0)->pending_state == 0x1d44) ? 1 : -1];
 extern struct ProgressChoiceRoot *gProgressChoiceRoot;
-extern void PlayProgressChoiceCue(u32);
+extern void PlaySound(u32);

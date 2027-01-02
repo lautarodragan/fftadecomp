@@ -35,7 +35,7 @@ extern TaskNode *CreateActorSetupProjected(s32,s32,s32,u32,u32,void *,const void
 extern TaskNode *CreateActorSetupStage(const void *,u8,u16,u16,TaskNode *);
 extern u32 CountActorSetupTargets(void *,u8);
 extern u32 ActorSetupChild(TaskNode *,struct ActorSetupEvent *,void *);
-extern TaskNode *CreateActorSetupTask(u32 (*)(TaskNode *,struct ActorSetupEvent *,void *),u32,struct ActorSetupEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct ActorSetupEvent *,void *),u32,struct ActorSetupEvent *,TaskNode *);
 extern TaskNode *PollActorSetupProjected(TaskNode *);
 extern TaskNode *PollActorSetupChild(TaskNode *);
 
@@ -86,7 +86,7 @@ u32 AdvanceActorSetupAndChildSequence(TaskNode *task,struct ActorSetupEvent *eve
         child_event.definition=101;
         child_event.variant=1;
         child_event.record=work->record;
-        work->child=CreateActorSetupTask(ActorSetupChild,28,&child_event,task);
+        work->child=CreateTask(ActorSetupChild,28,&child_event,task);
         event->phase++;
         break;
     }

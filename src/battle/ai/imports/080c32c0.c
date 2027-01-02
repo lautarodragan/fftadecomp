@@ -51,9 +51,9 @@ typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
 extern const AbilityRecord data_0855187C[];
 extern GlobalState g_state_02000000;
-extern BufferCopier const data_0836D4BC[];
+extern BufferCopier const gCopyBytes[];
 
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 extern void *func_08022840(u32 size);
 extern void func_08022854(void *object);
 extern u16 func_080C13C8(Unit *unit);
@@ -135,8 +135,8 @@ extern s32 func_081342C0(u16 *list, const Unit *unit);
  * self-roll arm and 0 or 1 (bl at 0x080C3A00 into 0x080C426A). */
 static inline u8 ai_roll(Unit *actor, Unit *target)
 {
-    if (actor == target ? (s16)((s16)func_08002804() % 101) > 10
-                        : (s16)((s16)func_08002804() % 101) > 49)
+    if (actor == target ? (s16)((s16)NextRandom() % 101) > 10
+                        : (s16)((s16)NextRandom() % 101) > 49)
         return 0;
     return 1;
 }
@@ -354,7 +354,7 @@ u8 func_080C32C0(Unit *actor, Unit *target, AiAction *action, u8 check_cost)
             Unit *copy = func_08022840(sizeof(Unit));
             u8 changed;
 
-            data_0836D4BC[0](copy, target, sizeof(Unit));
+            gCopyBytes[0](copy, target, sizeof(Unit));
             func_08133BB4(copy, action->effects[i]);
             if (target->status[0] == copy->status[0] && target->status[1] == copy->status[1])
                 changed = 0;

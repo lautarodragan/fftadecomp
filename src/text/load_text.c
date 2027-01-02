@@ -1,6 +1,6 @@
 /* 0x08013E9C LoadText */
 #include "ffta/unsigned_types.h"
-extern u32 DecodeRecordPayload(void *, const void *);
+extern u32 DecompressLz(void *, const void *);
 extern u16 ExpandCompactText(void *, const void *);
 extern u16 ExpandText(void *, const void *);
 
@@ -21,7 +21,7 @@ u16 LoadText(void *destination, const u8 *bank,
     compressed = (*(const u16 *)entry & 2) >> 1;
     cursor = entry + 2;
     if (compressed) {
-        DecodeRecordPayload(scratch, cursor);
+        DecompressLz(scratch, cursor);
         cursor = scratch;
     }
     if (alternate)

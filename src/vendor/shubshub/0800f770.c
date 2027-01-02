@@ -20,8 +20,8 @@ typedef struct {
 } ScanlineSpan;
 
 extern u8 data_02009160;
-extern void func_080075CC(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
-extern void func_080076A0(LineState *state);
+extern void InitializeLine(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
+extern void StepLine(LineState *state);
 
 /* Complete [0x0800F770, 0x0800F860), 240 bytes. */
 void func_0800F770(s16 x, s16 y, u16 radius, u16 height,
@@ -50,13 +50,13 @@ void func_0800F770(s16 x, s16 y, u16 radius, u16 height,
         }
     }
 
-    func_080075CC(&line, radius, 0, 0, radius >> 1);
+    InitializeLine(&line, radius, 0, 0, radius >> 1);
     for (i = 0; i < (radius >> 1); i++) {
         row = y + i;
         if (row >= 0 && (!clip || row < 160)) {
             spans[row].left = x - line.x;
             spans[row].right = x + line.x + data_02009160;
         }
-        func_080076A0(&line);
+        StepLine(&line);
     }
 }

@@ -24,7 +24,7 @@ typedef char FrameBytesOffset[(unsigned)&((struct SelectionSnapshotFrame *)0)->s
 typedef char FrameByteOffset[(unsigned)&((struct SelectionSnapshotFrame *)0)->selection_byte==232?1:-1];
 extern u32 gSceneFrameAddress;
 extern struct LiveSelectionState gTextContext;
-extern const u32 gCopyBytesTarget;
+extern const u32 gCopyBytes;
 extern void WriteSaveByte(u16 index, u8 value);
 extern void ResetSelectionState(void);
 extern void RequestSaveGatedMode(u16 mode);
@@ -43,7 +43,7 @@ void CaptureSceneSelectionSnapshot(void)
     frame->words = gTextContext.words;
     frame->selection_byte = gTextContext.selection_byte;
     {
-    const u32 *copy_target = &gCopyBytesTarget;
+    const u32 *copy_target = &gCopyBytes;
     _call_via_r3(((struct SelectionSnapshotFrame *)*reference)->selection_bytes,
                  gTextContext.selection_bytes, 20, *copy_target);
     }

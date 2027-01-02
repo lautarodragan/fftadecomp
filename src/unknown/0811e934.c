@@ -8,7 +8,7 @@ struct DefinitionEvent {
 };
 extern void DefinitionEffectCallback(void) asm("InitialDefinitionEffectCallback");
 extern void RemainingDefinitionCallback(void) asm("RemainingRecordsDefinitionCallback");
-extern void *CreateSceneTask(void(*)(void),u16,const struct DefinitionEvent*,void*) asm("RetailCall_08005B6C");
+extern void *CreateTask(void(*)(void),u16,const struct DefinitionEvent*,void*);
 extern void *PollAndReleaseDefinitionChild(void*) asm("RetailCall_080E051C");
 extern void RestoreSceneStage(void) asm("RetailCall_080D35D8");
 typedef char WorkSize[(sizeof(struct ActorListSequence)==12)?1:-1];
@@ -32,7 +32,7 @@ u32 AdvanceDefinition409ActorListSequence(void *owner,struct ActorListContext *c
         first_event.type_and_flags=0x503;
         first_event.identifier=409;
         first_event.record=work->records[0];
-        work->child=CreateSceneTask(DefinitionEffectCallback,40,&first_event,owner);
+        work->child=CreateTask(DefinitionEffectCallback,40,&first_event,owner);
         context->state++;
         break;
     case 257: {
@@ -44,7 +44,7 @@ u32 AdvanceDefinition409ActorListSequence(void *owner,struct ActorListContext *c
         remaining_event.type_and_flags=reply;
         remaining_event.record=work->records+1;
         remaining_event.parameter=(u32)work->count-1;
-        work->child=CreateSceneTask(RemainingDefinitionCallback,56,&remaining_event,owner);
+        work->child=CreateTask(RemainingDefinitionCallback,56,&remaining_event,owner);
         context->state++;
         break;
     }

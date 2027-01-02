@@ -34,12 +34,12 @@ typedef struct {
 typedef struct PaletteTransition PaletteTransition;
 typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
-extern BufferCopier data_0836D4BC[];
-extern u16 data_03003A60[];
+extern BufferCopier gCopyBytes[];
+extern u16 gSpritePalette[];
 extern u16 func_08022238(void *object, u8 *output);
 extern PaletteSlot *func_08121C98(u8 index);
 extern const u16 *func_080CBA3C(u8 index);
-extern PaletteTransition *func_08147D2C(u16 start, u16 count, u16 duration,
+extern PaletteTransition *FadePaletteToColors(u16 start, u16 count, u16 duration,
                                         const u16 *source);
 
 static inline u8 ClaimPalette(u8 previous)
@@ -71,16 +71,16 @@ PaletteTransition *func_08126764(PaletteState *state)
 
     switch (state->mode) {
     case 0:
-        data_0836D4BC[0](state->colors, &data_03003A60[source * 16],
+        gCopyBytes[0](state->colors, &gSpritePalette[source * 16],
                          sizeof(state->colors));
         break;
     case 1:
-        data_0836D4BC[0](&data_03003A60[state->palette * 16],
-                         &data_03003A60[source * 16], sizeof(state->colors));
-        data_0836D4BC[0](state->colors, func_080CBA3C(15),
+        gCopyBytes[0](&gSpritePalette[state->palette * 16],
+                         &gSpritePalette[source * 16], sizeof(state->colors));
+        gCopyBytes[0](state->colors, func_080CBA3C(15),
                          sizeof(state->colors));
         break;
     }
-    return func_08147D2C(state->palette * 16 + 0x100, 16, state->duration,
+    return FadePaletteToColors(state->palette * 16 + 0x100, 16, state->duration,
                          state->colors);
 }

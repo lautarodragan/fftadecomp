@@ -5,7 +5,7 @@ typedef struct Startup { u16 selector, flags; u32 parameter; void *record; } Sta
 typedef struct Event { u16 state, unknown2; Startup *startup; u32 unknown8[5]; } Event;
 typedef struct Payload { u16 unknown0, selector; u32 parameter; void *record; TaskNode *pending; u16 sequence[5]; u16 unknown26; } Payload;
 typedef void (*CopyRoutine)(void *,const void *,u32);
-extern CopyRoutine const gCopyRoutine;
+extern CopyRoutine const gCopyBytes;
 extern const u8 gToggleSequence[10];
 extern void CallCopy(void *,const void *,u32,CopyRoutine);
 extern TaskNode *CreateAuxiliary(const void *,TaskNode *);
@@ -24,7 +24,7 @@ u32 RemainingBand43_000DEF90(TaskNode *task, Event *event, Payload *payload)
         payload->selector=startup->selector;
         payload->parameter=startup->parameter;
         payload->record=startup->record;
-        copy_cell=&gCopyRoutine;
+        copy_cell=&gCopyBytes;
         CallCopy(payload->sequence,gToggleSequence,10,*copy_cell);
         payload->sequence[3]=startup->flags;
         break;

@@ -10,7 +10,7 @@ struct SceneContext {u16 state;u8 unknown02[2];void *record;};
 struct ActorTransaction {u16 delay;u8 ready,unknown03;s16 x,y;void *record,*script,*resource,*child,*overlay;};
 struct ActorActionOutput {u8 unknown00[52];u16 action;};
 struct SceneDisplayShadow {u16 control;};
-extern struct SceneDisplayShadow gSceneDisplay;
+extern struct SceneDisplayShadow gDisplayRegisters;
 
 extern u32 ReadRecordCoordinates(void*,s16*,s16*) asm("RetailCall_080DBDC8");
 extern u32 SetRecordPreparation(void*,u32) asm("RetailCall_080DE3BC");
@@ -26,7 +26,7 @@ extern u32 SetActorMode(void*,u32) asm("RetailCall_080DBC18");
 extern u32 SetActorAction(void*,u32) asm("RetailCall_080DD720");
 extern void *PollSceneScript(void*) asm("RetailCall_080D3F08");
 extern void *PollSceneResource(void*) asm("RetailCall_080D4774");
-extern u32 SceneLayerMask(u32) asm("RetailCall_080035A8");
+extern u32 GetBackgroundDisplayBit(u32);
 extern u32 ActorSequenceDone(void*) asm("RetailCall_080DE1F0");
 typedef char WorkSize[(sizeof(struct ActorTransaction)==28)?1:-1];
 u32 AdvanceAuthoredActorTransaction(void*,struct SceneContext*,struct ActorTransaction*) asm("RemainingBand43_0011C50C");
@@ -67,10 +67,10 @@ u32 AdvanceAuthoredActorTransaction(void *owner,struct SceneContext *context,str
         work->resource=PollSceneResource(work->resource);
         if(work->resource) break;
         {
-            u32 mask=SceneLayerMask(3);
-            u32 control=gSceneDisplay.control;
+            u32 mask=GetBackgroundDisplayBit(3);
+            u32 control=gDisplayRegisters.control;
             control&=~mask;
-            gSceneDisplay.control=control;
+            gDisplayRegisters.control=control;
         }
         if((u8)ActorSequenceDone(work->record)) context->state=2;
         break;

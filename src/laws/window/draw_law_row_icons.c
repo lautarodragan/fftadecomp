@@ -9,7 +9,7 @@
 #include "laws/functions.h"
 #include "laws/law_window.h"
 
-extern void DrawSprite(const void *image, s32 x, s32 y, u8, u8, u8, u8, u8, u32, u8, u32) __asm__("func_08001CF0");
+extern void DrawFrontSprite(const void *image, s32 x, s32 y, u8, u8, u8, u8, u8, u32, u8, u32);
 
 void DrawLawRowIcons(void)
 {
@@ -20,7 +20,7 @@ void DrawLawRowIcons(void)
             LawRowIcon *icon = &gLawWindow->row_icons[i];
 
             if (icon->image)
-                DrawSprite(icon->image, icon->x, icon->y,
+                DrawFrontSprite(icon->image, icon->x, icon->y,
                            0, 0, 0, 0, 0, 0, 0, 0);
         }
     }

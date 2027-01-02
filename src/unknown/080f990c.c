@@ -31,7 +31,7 @@ extern void AdvancePairedTargetRecord(void *);
 extern u32 IsPairedTargetQueuePending(void);
 extern u32 PairedPrimaryChild(TaskNode *,struct PairedTargetEvent *,void *);
 extern u32 PairedSecondaryChild(TaskNode *,struct PairedTargetEvent *,void *);
-extern TaskNode *CreatePairedTargetTask(u32 (*)(TaskNode *,struct PairedTargetEvent *,void *),u32,struct PairedTargetEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct PairedTargetEvent *,void *),u32,struct PairedTargetEvent *,TaskNode *);
 extern TaskNode *CreatePairedTargetStage(const void *,u8,u16,u16,TaskNode *);
 extern TaskNode *PollPairedTargetPrimary(TaskNode *);
 extern u32 CountPairedTargetEligible(void *,u8);
@@ -91,7 +91,7 @@ u32 AdvancePrimaryAndPairedTargetSequence(TaskNode *task,struct PairedTargetEven
         }
         if((u8)IsPairedTargetQueuePending()!=0) break;
         primary_event.record=work->record;
-        work->primary=CreatePairedTargetTask(PairedPrimaryChild,52,&primary_event,task);
+        work->primary=CreateTask(PairedPrimaryChild,52,&primary_event,task);
         work->stage=CreatePairedTargetStage((const void *)ADDRESS_0839C54C,1,4,0,task);
         event->phase++;
         break;
@@ -123,7 +123,7 @@ u32 AdvancePrimaryAndPairedTargetSequence(TaskNode *task,struct PairedTargetEven
         slot=((0u-first)|first)>>31;
         target_event.definition=work->cursor;
         target_event.record=GetPairedTarget(work->record,work->cursor);
-        child=CreatePairedTargetTask(PairedSecondaryChild,32,&target_event,task);
+        child=CreateTask(PairedSecondaryChild,32,&target_event,task);
         children[slot]=child;
         work->spawn_delay=40;
         raw_cursor=(u32)work->cursor+1;

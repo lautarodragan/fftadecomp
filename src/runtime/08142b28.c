@@ -1,5 +1,5 @@
 #include "ffta/types.h"
-extern void DivideByZeroHook(void);
+extern void __div0(void);
 static __inline__ __attribute__((noreturn)) void ReturnSmallRemainder(u32 value)
 {
     register u32 result asm("r0") = value;
@@ -13,7 +13,7 @@ static __inline__ __attribute__((noreturn)) void ReturnFramedRemainder(u32 value
 static __inline__ __attribute__((noreturn)) void ReturnDivideByZero(void)
 {
     register u32 result asm("r0");
-    asm volatile ("push {lr}\n\tbl DivideByZeroHook"
+    asm volatile ("push {lr}\n\tbl __div0"
                   : : : "r0", "r1", "r2", "r3", "r12", "lr", "cc", "memory");
     result = 0;
     asm volatile ("pop {pc}" : : "r"(result) : "memory");

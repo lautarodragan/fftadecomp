@@ -1,9 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_080035a8
-.thumb_set RetailCall_080035a8, 0x080035a9
-.global RetailCall_08005b6c
-.thumb_set RetailCall_08005b6c, 0x08005b6d
 .global RetailCall_0800a654
 .thumb_set RetailCall_0800a654, 0x0800a655
 .global RetailCall_0800a668
@@ -32,8 +28,6 @@
 .thumb_set RetailCall_08115ae4, 0x08115ae5
 .global RetailCall_08115b40
 .thumb_set RetailCall_08115b40, 0x08115b41
-.global RetailCall_0814186c
-.thumb_set RetailCall_0814186c, 0x0814186d
 .global RetailChild112AEC
 .thumb_set RetailChild112AEC, 0x08112aed
 .global RetailChild112E88
@@ -48,8 +42,6 @@
 .thumb_set RetailChild113918, 0x08113919
 .global RetailChild113C68
 .thumb_set RetailChild113C68, 0x08113c69
-.global RetailDisplayShadow
-.set RetailDisplayShadow, 0x03000940
 .global RetailPaletteShadow
 .set RetailPaletteShadow, 0x03003862
 .global RetailSetupResource

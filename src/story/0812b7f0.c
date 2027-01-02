@@ -42,7 +42,7 @@ typedef struct {
 extern void *func_081255C8(u8 selector);
 extern void *func_080D3508(u16 resource, void *context, u32 variant);
 extern u8 func_080E2BDC(void *object);
-extern void func_08141520(u16 value);
+extern void PlaySoundOnOwnPlayer(u16 value);
 extern void func_080E2C00(void *object, s16 x, s16 y, s16 z,
                         u8 effect, u8 argument);
 extern u8 func_080D3878(const void *object);
@@ -67,7 +67,7 @@ u32 func_0812B7F0(void *task, Descriptor0812B7F0 *descriptor,
             descriptor->event = 0x101;
         break;
     case 0x101:
-        func_08141520(0xDD);
+        PlaySoundOnOwnPlayer(0xDD);
         payload->frame = 0;
         descriptor->event = 0x102;
         break;

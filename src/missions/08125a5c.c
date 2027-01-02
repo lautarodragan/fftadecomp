@@ -47,7 +47,7 @@ typedef struct {
     u8 unknown_0D[2];
     u8 saved_field_2fc0_3;
     u8 unknown_10[0x54];
-    __typeof__(g_control_flags_03000940) saved_control;
+    __typeof__(gDisplayRegisters) saved_control;
 } SceneDialogWork;
 
 typedef struct {
@@ -65,8 +65,8 @@ typedef struct {
 
 extern SceneDialogGlobalFields g_state_02000000;
 extern const u8 g_table_085273D8[][14];
-extern u8 data_030008B0[];
-extern u8 data_03000990[];
+extern u8 gBackground2[];
+extern u8 gBackground3[];
 extern u8 data_06005000[];
 extern u8 data_06005800[];
 extern u8 data_06008000[];
@@ -125,12 +125,12 @@ s32 StepSceneManagedDialog(void *context, SceneDialogTaskEvent *task, SceneDialo
     case SCENE_DIALOG_INITIALIZE_DISPLAY:
         state->owner = task->owner;
         state->command = task->command;
-        state->saved_control = g_control_flags_03000940;
-        g_control_flags_03000940.display |= 0xC00;
-        g_control_flags_03000940.bldcnt_lo = 0;
-        g_control_flags_03000940.bldcnt_hi = 0;
-        g_control_flags_03000940.bldalpha_lo = 0;
-        g_control_flags_03000940.bldalpha_hi = 0;
+        state->saved_control = gDisplayRegisters;
+        gDisplayRegisters.display |= 0xC00;
+        gDisplayRegisters.bldcnt_lo = 0;
+        gDisplayRegisters.bldcnt_hi = 0;
+        gDisplayRegisters.bldalpha_lo = 0;
+        gDisplayRegisters.bldalpha_hi = 0;
         SetUpBackground(2, 0, 0, 0, 0, data_06008000, data_06005800);
         SetUpBackground(3, 0, 0, 0, 0, data_06008000, data_06005000);
         if (ReadGameFlag(SCENE_DIALOG_SAVED_FIELD_FLAG)) {
@@ -157,12 +157,12 @@ s32 StepSceneManagedDialog(void *context, SceneDialogTaskEvent *task, SceneDialo
         if (object) {
             record_base_byte += ClassifyFlaggedUnitRule(object);
             AdjustDialogOffsetsForUnitFacing(object, &x, &y);
-            StartDialog(state->window, 3, record_base_byte, data_030008B0,
-                          data_03000990, x, y, 0, 6, 0x240);
+            StartDialog(state->window, 3, record_base_byte, gBackground2,
+                          gBackground3, x, y, 0, 6, 0x240);
             SetDialogUnitPortrait(object, x == -2);
         } else {
-            StartDialog(state->window, 3, record_base_byte, data_030008B0,
-                          data_03000990, x, y, 0, 6, 0x240);
+            StartDialog(state->window, 3, record_base_byte, gBackground2,
+                          gBackground3, x, y, 0, 6, 0x240);
             if (unit_selector < 2 || unit_selector > 0x80) {
                 SetDialogUnitPortrait(0, x == -2);
             } else {
@@ -201,11 +201,11 @@ s32 StepSceneManagedDialog(void *context, SceneDialogTaskEvent *task, SceneDialo
         task->phase = SCENE_DIALOG_RESTORE_DISPLAY;
         break;
     case SCENE_DIALOG_RESTORE_DISPLAY:
-        g_control_flags_03000940.display = state->saved_control.display;
-        g_control_flags_03000940.bldcnt_lo = state->saved_control.bldcnt_lo;
-        g_control_flags_03000940.bldcnt_hi = state->saved_control.bldcnt_hi;
-        g_control_flags_03000940.bldalpha_lo = state->saved_control.bldalpha_lo;
-        g_control_flags_03000940.bldalpha_hi = state->saved_control.bldalpha_hi;
+        gDisplayRegisters.display = state->saved_control.display;
+        gDisplayRegisters.bldcnt_lo = state->saved_control.bldcnt_lo;
+        gDisplayRegisters.bldcnt_hi = state->saved_control.bldcnt_hi;
+        gDisplayRegisters.bldalpha_lo = state->saved_control.bldalpha_lo;
+        gDisplayRegisters.bldalpha_hi = state->saved_control.bldalpha_hi;
         state->owner->done = 1;
         task->phase = SCENE_DIALOG_COMPLETE;
         break;

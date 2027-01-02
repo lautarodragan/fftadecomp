@@ -44,13 +44,13 @@ typedef struct {
 
 extern void *data_02008FF8;
 extern NodeTableRecord g_records_02009000[];
-extern void *func_08007138(void *pool, u32 size);
+extern void *AllocateMemory(void *pool, u32 size);
 extern u16 func_0800AF8C(Node *node);
 
 /* Target: complete [0x0800B394, 0x0800B47A), 230 bytes. */
 Node *func_0800B394(u8 index, s32 x, s32 y, u8 selector, u8 variant)
 {
-    Node *node = func_08007138(data_02008FF8, sizeof(Node));
+    Node *node = AllocateMemory(data_02008FF8, sizeof(Node));
     NodeTableRecord *records;
     Node **head;
     u8 *heads;

@@ -2,8 +2,6 @@
 .thumb
 .global ApplySelectedEffect
 .thumb_set ApplySelectedEffect, 0x0813388d
-.global BattleRuleWorkspace
-.set BattleRuleWorkspace, 0x0200f390
 .global CalculateEffectAmount
 .thumb_set CalculateEffectAmount, 0x08131b21
 .global EffectChannelEnabled

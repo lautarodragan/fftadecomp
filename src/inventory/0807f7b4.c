@@ -77,12 +77,12 @@ typedef struct {
 
 extern State0807F7B4 *data_03002818;
 extern Table data_03002730;
-extern Input0807F7B4 data_03000000;
+extern Input0807F7B4 gKeys;
 extern Window0807F7B4 data_030009E0[];
 extern const Item0807F7B4 g_table_0851D180[];
 extern u8 data_02003CB0[];
-extern u8 data_03000990[];
-extern u8 data_03000E80[];
+extern u8 gBackground3[];
+extern u8 gBackground1[];
 extern u8 data_0200F246;
 extern u8 data_0200F247;
 extern u8 data_0200F248;
@@ -97,7 +97,7 @@ extern void func_08074A54(Unit0807F7B4 *unit);
 extern void func_08075620(s32 mode, Unit0807F7B4 *unit, s32 redraw,
                           s32 numbered);
 extern void func_0808A604(u32 object, u32 command);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 extern void OpenHelpDialog(void *data, u16 index, void *first, void *second);
 extern u16 UpdateDialog(void);
 extern void func_08088DF0(Menu0807F7B4 *object,
@@ -130,24 +130,24 @@ void func_0807F7B4(void *unused, u8 *state)
         /* The byte is cleared here and again in the first arm (strb at
          * 0x0807F8FA and 0x0807F918). */
         data_03002818->field_1d06 = 0;
-        if (data_03000000.pressed & 3) {
-            func_08141540(0x68);
+        if (gKeys.pressed & 3) {
+            PlaySound(0x68);
             data_0200F246 = 0xfe;
             data_03002818->field_1d06 = 0;
             *state = 37;
-        } else if (data_03000000.pressed & 0x20) {
+        } else if (gKeys.pressed & 0x20) {
             /* Left and right do the same; the ROM has both bodies
              * (0x0807F934-0x0807F952 and 0x0807F958-0x0807F97A). */
-            func_08141540(0x6c);
+            PlaySound(0x6c);
             func_0808A604(4, 1);
             data_0200F246 = 15;
             *state = 41;
-        } else if (data_03000000.pressed & 0x10) {
-            func_08141540(0x6c);
+        } else if (gKeys.pressed & 0x10) {
+            PlaySound(0x6c);
             func_0808A604(4, 1);
             data_0200F246 = 15;
             *state = 41;
-        } else if (data_03000000.pressed == 4) {
+        } else if (gKeys.pressed == 4) {
             data_03002818->saved_submode = data_03002818->submode;
             data_03002818->submode = 0;
             *state = 24;
@@ -156,29 +156,29 @@ void func_0807F7B4(void *unused, u8 *state)
     case 15:
         if (data_0200F248)
             data_03002818->field_1d06 = 2;
-        if (data_03000000.pressed & 3) {
-            func_08141540(0x68);
+        if (gKeys.pressed & 3) {
+            PlaySound(0x68);
             data_03002818->field_1d06 = 0;
             data_0200F246 = 0xfe;
             *state = 37;
-        } else if (data_03000000.pressed & 0x20) {
+        } else if (gKeys.pressed & 0x20) {
             /* Both bodies again: 0x0807FA04-0x0807FA20, 0x0807FA28-0x0807FA48. */
-            func_08141540(0x6c);
+            PlaySound(0x6c);
             func_0808A604(4, 1);
             data_0200F246 = 3;
             *state = 41;
-        } else if (data_03000000.pressed & 0x10) {
-            func_08141540(0x6c);
+        } else if (gKeys.pressed & 0x10) {
+            PlaySound(0x6c);
             func_0808A604(4, 1);
             data_0200F246 = 3;
             *state = 41;
-        } else if (data_03000000.pressed == 4) {
+        } else if (gKeys.pressed == 4) {
             data_03002818->saved_submode = data_03002818->submode;
             data_03002818->submode = 0;
             *state = 26;
-        } else if (data_0200F248 && (data_03000000.pressed & 0x100)) {
+        } else if (data_0200F248 && (gKeys.pressed & 0x100)) {
             data_03002818->field_1d06 = 0;
-            func_08141540(0x68);
+            PlaySound(0x68);
             data_0200F246 = 42;
             *state = 37;
         }
@@ -190,7 +190,7 @@ void func_0807F7B4(void *unused, u8 *state)
         data_03002818->saved_mode = data_03002818->mode;
         data_03002818->counter = 0;
         data_03002818->mode = 3;
-        OpenHelpDialog(data_02003CB0, value, data_03000990, data_03000E80);
+        OpenHelpDialog(data_02003CB0, value, gBackground3, gBackground1);
         *state = 22;
         break;
     case 22:
@@ -202,17 +202,17 @@ void func_0807F7B4(void *unused, u8 *state)
             data_03002818->timer = 15;
             *state = 23;
         }
-        data_03000000.held = 0;
-        data_03000000.pressed = 0;
+        gKeys.held = 0;
+        gKeys.pressed = 0;
         break;
     case 23:
-        data_03000000.held = 0;
-        data_03000000.repeated = 0;
-        data_03000000.pressed = 0;
+        gKeys.held = 0;
+        gKeys.repeated = 0;
+        gKeys.pressed = 0;
         if (data_03002818->timer != 0) {
             data_03002818->timer--;
-            data_03000000.held = 0;
-            data_03000000.pressed = 0;
+            gKeys.held = 0;
+            gKeys.pressed = 0;
         } else {
             *state = data_0200F246;
         }
@@ -234,7 +234,7 @@ void func_0807F7B4(void *unused, u8 *state)
         data_0200F250[n].down = 0;
         data_0200F250[0] = data_08393C04[0];
         data_0200F250[0].up = n;
-        func_08141540(0x64);
+        PlaySound(0x64);
         func_08088DF0(&data_03002818->menu, data_0200F250, n + 1, 0x1f,
                       2, 1, 0, 2, 0, 2, 0);
         func_08088FEC(&data_03002818->menu, 0);
@@ -247,7 +247,7 @@ void func_0807F7B4(void *unused, u8 *state)
          * this case's arms branch into them (0x0807FCC8, 0x0807FD02). */
         u8 option;
 
-        if (data_03000000.pressed & 1) {
+        if (gKeys.pressed & 1) {
             option = data_03002818->menu.option;
             if (option == 0) {
                 u16 text = func_080C9314(data_03002818->unit);
@@ -257,8 +257,8 @@ void func_0807F7B4(void *unused, u8 *state)
                 data_03002818->saved_mode = data_03002818->mode;
                 data_03002818->mode = 3;
                 data_03002818->marker_y -= 128;
-                OpenHelpDialog(data_02003CB0, text, data_03000990,
-                              data_03000E80);
+                OpenHelpDialog(data_02003CB0, text, gBackground3,
+                              gBackground1);
                 data_0200F246 = *state;
                 *state = 28;
             } else {
@@ -273,15 +273,15 @@ void func_0807F7B4(void *unused, u8 *state)
                 data_03002818->saved_mode = data_03002818->mode;
                 data_03002818->mode = 3;
                 data_03002818->marker_y -= 128;
-                OpenHelpDialog(data_02003CB0, text, data_03000990,
-                              data_03000E80);
+                OpenHelpDialog(data_02003CB0, text, gBackground3,
+                              gBackground1);
                 data_0200F246 = *state;
                 *state = 28;
             }
             break;
         }
-        if (data_03000000.pressed & 2) {
-            func_08141540(0x68);
+        if (gKeys.pressed & 2) {
+            PlaySound(0x68);
             data_03002818->field_42b = 10;
             func_08089CAC(&data_03002818->menu);
             data_03002818->mode = data_03002818->saved_mode;
@@ -291,8 +291,8 @@ void func_0807F7B4(void *unused, u8 *state)
             *state = 23;
         }
         if (data_03002818->menu.count > 1 && data_03002818->menu.active
-            && func_08088FEC(&data_03002818->menu, data_03000000.repeated))
-            func_08141540(0x6d);
+            && func_08088FEC(&data_03002818->menu, gKeys.repeated))
+            PlaySound(0x6d);
         break;
     }
     case 26: {
@@ -311,7 +311,7 @@ void func_0807F7B4(void *unused, u8 *state)
         data_0200F250[n].down = 0;
         data_0200F250[0] = data_08393C04[0];
         data_0200F250[0].up = n;
-        func_08141540(0x64);
+        PlaySound(0x64);
         func_08088DF0(&data_03002818->menu, data_0200F250, n + 1, 0x1f,
                       2, 1, 0, 2, 0, 2, 0);
         func_08088FEC(&data_03002818->menu, 0);
@@ -321,7 +321,7 @@ void func_0807F7B4(void *unused, u8 *state)
     case 27: {
         u8 option;
 
-        if (data_03000000.pressed & 1) {
+        if (gKeys.pressed & 1) {
             option = data_03002818->menu.option;
             if (option == 0) {
                 u16 text = func_080C9314(data_03002818->unit);
@@ -331,8 +331,8 @@ void func_0807F7B4(void *unused, u8 *state)
                 data_03002818->saved_mode = data_03002818->mode;
                 data_03002818->mode = 3;
                 data_03002818->marker_y -= 128;
-                OpenHelpDialog(data_02003CB0, text, data_03000990,
-                              data_03000E80);
+                OpenHelpDialog(data_02003CB0, text, gBackground3,
+                              gBackground1);
                 data_0200F246 = *state;
                 *state = 28;
             } else {
@@ -343,15 +343,15 @@ void func_0807F7B4(void *unused, u8 *state)
                 data_03002818->saved_mode = data_03002818->mode;
                 data_03002818->mode = 3;
                 data_03002818->marker_y -= 128;
-                OpenHelpDialog(data_02003CB0, text, data_03000990,
-                              data_03000E80);
+                OpenHelpDialog(data_02003CB0, text, gBackground3,
+                              gBackground1);
                 data_0200F246 = *state;
                 *state = 28;
             }
             break;
         }
-        if (data_03000000.pressed & 2) {
-            func_08141540(0x68);
+        if (gKeys.pressed & 2) {
+            PlaySound(0x68);
             func_08089CAC(&data_03002818->menu);
             data_03002818->field_42b = 10;
             data_03002818->mode = data_03002818->saved_mode;
@@ -361,8 +361,8 @@ void func_0807F7B4(void *unused, u8 *state)
             *state = 23;
         }
         if (data_03002818->menu.count > 1 && data_03002818->menu.active
-            && func_08088FEC(&data_03002818->menu, data_03000000.repeated))
-            func_08141540(0x6d);
+            && func_08088FEC(&data_03002818->menu, gKeys.repeated))
+            PlaySound(0x6d);
         break;
     }
     case 28:
@@ -372,18 +372,18 @@ void func_0807F7B4(void *unused, u8 *state)
             data_03002818->marker_y += 128;
             *state = 29;
         }
-        data_03000000.held = 0;
-        data_03000000.pressed = 0;
+        gKeys.held = 0;
+        gKeys.pressed = 0;
         break;
     case 29:
         func_0808A1EC(&data_03002818->menu);
-        data_03000000.held = 0;
-        data_03000000.repeated = 0;
-        data_03000000.pressed = 0;
+        gKeys.held = 0;
+        gKeys.repeated = 0;
+        gKeys.pressed = 0;
         if (data_03002818->timer != 0) {
             data_03002818->timer--;
-            data_03000000.held = 0;
-            data_03000000.pressed = 0;
+            gKeys.held = 0;
+            gKeys.pressed = 0;
         } else {
             *state = data_0200F246;
         }
@@ -408,7 +408,7 @@ void func_0807F7B4(void *unused, u8 *state)
         break;
     case 42:
         data_03002818->submode = 0;
-        func_08006ADC(&data_03002730, 3, (u32)func_0807E2C4);
+        SetRoutine(&data_03002730, 3, (u32)func_0807E2C4);
         *state = 44;
         break;
     case 44:

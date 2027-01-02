@@ -62,8 +62,8 @@ extern void func_0808A268(u32 index, u32 mode, u16 *first_resource,
     u32 first_offset, u32 second_offset, u32 x, u32 y, u32 width,
     u32 height, u32 source_x, u32 source_y, u32 source_width,
     u32 source_height, u32 stride, u32 rows);
-extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_0800543C(void *destination, const void *source);
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern void DecompressLz(void *destination, const void *source);
 extern void func_08035578(const u16 *source, u16 *destination, u32 count,
                           u16 offset);
 extern void func_0808136C(u32 slot, void *resource, u32 renderer, u32 column,
@@ -87,7 +87,7 @@ void func_0808BF24(void)
         data_03002740.first_tiles + 0xf2, 0, 0,
         2, 0, 22, 11, 2, 0, 22, 11, 22, 11);
     first_zero = 0;
-    func_0814186C(&first_zero, data_030009E0[5].first_plane, 0x01000079);
+    CpuSet(&first_zero, data_030009E0[5].first_plane, 0x01000079);
     func_0808A268(11, 12, data_03002818->second_resource,
         data_03002818->second_resource, data_03002740.second_tiles,
         data_03002740.second_tiles + 0xbe, 0, 0,
@@ -97,9 +97,9 @@ void func_0808BF24(void)
         data_03002740.third_tiles + 0x1e, 0, 0,
         19, 17, 10, 3, 19, 17, 10, 3, 10, 3);
     second_zero = 0;
-    func_0814186C(&second_zero, data_030009E0[9].first_plane, 0x0100000f);
-    func_0800543C(data_02003CB0, data_083AEEA4);
-    func_0814186C(data_02003CB0, data_0600AB60, 0x110);
+    CpuSet(&second_zero, data_030009E0[9].first_plane, 0x0100000f);
+    DecompressLz(data_02003CB0, data_083AEEA4);
+    CpuSet(data_02003CB0, data_0600AB60, 0x110);
     /* 0x15b is the tile number of data_0600AB60 in the 0x06008000 character
      * block, i.e. where the 0x220 bytes just uploaded land. */
     tile_base = 0x15b;

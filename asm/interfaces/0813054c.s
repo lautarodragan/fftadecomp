@@ -2,8 +2,8 @@
 .thumb
 .global ComputeBaseUnitEffect
 .thumb_set ComputeBaseUnitEffect, 0x0812fe39
-.global NextRandom15
-.thumb_set NextRandom15, 0x08002805
+.global NextRandom
+.thumb_set NextRandom, 0x08002805
 .global ReadUnitField
 .thumb_set ReadUnitField, 0x080c7ea5
 .global UnitStateECBit1

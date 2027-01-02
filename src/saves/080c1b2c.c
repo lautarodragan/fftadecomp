@@ -1,7 +1,7 @@
 /* Method-local interface declarations from the frozen build. */
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern u8 RelatedUnitContextFlags asm("contextFlags");
+extern u8 gLink;
 struct BattleRecordView { u8 *unit; u8 unknown04[124]; void *context; };
 extern u32 RetailCall_080c95a8(u32);
 extern u32 RetailCall_0809aa10(const struct BattleRecordView *);
@@ -22,7 +22,7 @@ u32 RecordPassesRelatedUnitRule(struct BattleRecordView *record)
             goto rejected;
         goto accepted;
     } else {
-        if ((RelatedUnitContextFlags & 8))
+        if ((gLink & 8))
             goto accepted;
     }
 rejected:

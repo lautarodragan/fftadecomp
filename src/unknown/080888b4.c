@@ -7,7 +7,7 @@ struct Context {u8 unknown0[8];void *resource_pool;u8 unknown12[0x434-12];u8 con
 extern struct Context *gContext;
 extern u8 gPreviewContinuation;
 extern void *CreateSprite(void *,u32,u32,u32,u32);
-extern void FillPalette(const void *,void *,u32);
+extern void CpuSet(const void *,void *,u32);
 extern void *GetSpriteAnimation(void *);
 extern void SetAnimationMode(void *,u32,u32);
 extern void ReleaseAnimationNode(void *,void *);
@@ -15,7 +15,7 @@ extern void *StartAnimation(void *,u32,u32,u32,u32,u32,u32);
 extern void TickSprite(void *);
 extern void FreeSprite(void *);
 extern void DrawPreview(void *,int,int,u32,u32,u32,u32,u32,u32,u32);
-extern void DrawMarker(const void *,int,int,u32,u32,u32,u32,u32,u32,u32,u32);
+extern void DrawFrontSprite(const void *,int,int,u32,u32,u32,u32,u32,u32,u32,u32);
 
 void AdvanceMenuPreview(void *task,u8 *state)
 {
@@ -26,7 +26,7 @@ void AdvanceMenuPreview(void *task,u8 *state)
   gContext->selection=0;
   gContext->previous_selection=0;
   palette_zero=0;
-  FillPalette(&palette_zero,gContext->node,0x01000002);
+  CpuSet(&palette_zero,gContext->node,0x01000002);
   gContext->animation=GetSpriteAnimation(gContext->sprite);
   SetAnimationMode(gContext->animation,0,2);
   if(gContext->node)ReleaseAnimationNode(gContext->animation,gContext->node);
@@ -48,8 +48,8 @@ void AdvanceMenuPreview(void *task,u8 *state)
    if((u32)(x+16)>240)return;
    DrawPreview(gContext->animation,x+16,draw_y,0,0,0,0,0,gContext->palette,gContext->draw_mode);
    if(gContext->marker_flags&1) {
-    if(gContext->marker_flags&4)DrawMarker((void *)ADDRESS_08393ECA,x,y-9,0,0,0,0,0,0,1,0);
-    else if(gContext->marker_flags&24)DrawMarker((void *)ADDRESS_08393ED2,x,y-9,0,0,0,0,0,0,1,0);
+    if(gContext->marker_flags&4)DrawFrontSprite((void *)ADDRESS_08393ECA,x,y-9,0,0,0,0,0,0,1,0);
+    else if(gContext->marker_flags&24)DrawFrontSprite((void *)ADDRESS_08393ED2,x,y-9,0,0,0,0,0,0,1,0);
    }
   }
   break;
@@ -70,8 +70,8 @@ void AdvanceMenuPreview(void *task,u8 *state)
    if((u32)(x+16)>240)return;
    DrawPreview(gContext->animation,x+16,draw_y,0,0,0,0,0,gContext->palette,gContext->draw_mode);
    if(gContext->marker_flags&1) {
-    if(gContext->marker_flags&4)DrawMarker((void *)ADDRESS_08393ECA,x,y-9,0,0,0,0,0,0,1,0);
-    else if(gContext->marker_flags&24)DrawMarker((void *)ADDRESS_08393ED2,x,y-9,0,0,0,0,0,0,1,0);
+    if(gContext->marker_flags&4)DrawFrontSprite((void *)ADDRESS_08393ECA,x,y-9,0,0,0,0,0,0,1,0);
+    else if(gContext->marker_flags&24)DrawFrontSprite((void *)ADDRESS_08393ED2,x,y-9,0,0,0,0,0,0,1,0);
    }
   }
   break;

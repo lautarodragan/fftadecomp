@@ -20,7 +20,7 @@ void AdvanceMissionInteractionChoice(u8 mode)
                 gMissionContext->state=2;
                 return;
             } else if (pressed&2) {
-                PlayChoiceSoundGroup(1,105);
+                PlaySoundOn(1,105);
                 ContinueDialog();
                 gMissionContext->transient=0;
                 gMissionContext->message=ResolveProgressChoiceCode(1);
@@ -35,7 +35,7 @@ void AdvanceMissionInteractionChoice(u8 mode)
                 gMissionContext->continuation=13;
                 gMissionContext->state=2;
             } else {
-                PlayChoiceSound(100);
+                PlaySound(100);
                 ContinueDialog();
                 gMissionContext->continuation=0;
                 gMissionContext->state=2;
@@ -45,7 +45,7 @@ void AdvanceMissionInteractionChoice(u8 mode)
         }
     }
     if (pressed&2) {
-        PlayChoiceSoundGroup(1,105);
+        PlaySoundOn(1,105);
         gMissionContext->selection_flag=0;
         gMissionContext->control=1;
         ContinueDialog();
@@ -53,7 +53,7 @@ void AdvanceMissionInteractionChoice(u8 mode)
         gMissionContext->continuation=0;
         gMissionContext->state=2;
     } else if (pressed&1) {
-        PlayChoiceSound(100);
+        PlaySound(100);
         ContinueDialog();
         gMissionContext->transient=0;
         gMissionContext->continuation=6;
@@ -70,7 +70,7 @@ void AdvanceMissionInteractionChoice(u8 mode)
         options->cursor=cursor-1;
     }
     if (changed) {
-        PlayChoiceSound(109);
+        PlaySound(109);
         ContinueDialog();
         ChangeDialogText(9,gTextContext.cursor);
         gMissionContext->continuation=5;

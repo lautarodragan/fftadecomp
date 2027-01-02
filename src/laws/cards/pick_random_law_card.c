@@ -6,7 +6,7 @@ typedef short s16;
 typedef int s32;
 
 extern u8 GetGameFlag(u16 flag) __asm__("func_080C9540");
-extern u32 NextRandom15(void) __asm__("func_08002804");
+extern u32 NextRandom(void);
 
 /* Any card for a law of the sets that the story has reached, each as likely: per
  * set one antilaw card for a grade, and the law and antilaw cards that exist. */
@@ -45,7 +45,7 @@ u16 PickRandomLawCard(void)
         }
     }
 
-    selected = (s16)NextRandom15() % count;
+    selected = (s16)NextRandom() % count;
     for (set = 0; set < last_set + 1; set++) {
         if (selected == 0)
             return set + ANTILAW_OF_GRADE + 1;

@@ -10,8 +10,6 @@
 .thumb_set CreateDefinitionPaletteTask, 0x080d4725
 .global CreateDefinitionStageTask
 .thumb_set CreateDefinitionStageTask, 0x080dfd8d
-.global CreateDefinitionTask
-.thumb_set CreateDefinitionTask, 0x08005b6d
 .global CreatePositionedDefinitionTask
 .thumb_set CreatePositionedDefinitionTask, 0x080d6099
 .global FinishDefinitionSequence
@@ -30,8 +28,6 @@
 .thumb_set PollDefinitionTaskArray, 0x080e0571
 .global PollPositionedDefinitionTask
 .thumb_set PollPositionedDefinitionTask, 0x080d6135
-.global ReadDisplayHighMaskWord
-.thumb_set ReadDisplayHighMaskWord, 0x080035a9
 .global gAuxiliarySequences
 .set gAuxiliarySequences, 0x083967e4
 .global gChildEntry

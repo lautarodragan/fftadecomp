@@ -21,7 +21,7 @@ void LoseRandomLawCards(u8 requested_count)
     if (occupied_count != 0) {
         for (pass = 0; pass <= 3; pass++) {
             for (slot = 0; slot < occupied_count; slot++) {
-                random_slot = SignedModulo((s16)NextRandom15(), occupied_count);
+                random_slot = __modsi3((s16)NextRandom(), occupied_count);
                 if (random_slot != slot) {
                     previous = occupied_slots[slot];
                     occupied_slots[slot] = occupied_slots[random_slot];

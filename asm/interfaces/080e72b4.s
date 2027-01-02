@@ -18,8 +18,6 @@
 .thumb_set CreateDefinitionResource, 0x080d4b65
 .global CreateDefinitionStageTask
 .thumb_set CreateDefinitionStageTask, 0x080dfd8d
-.global CreateDefinitionTask
-.thumb_set CreateDefinitionTask, 0x08005b6d
 .global CreateParameterizedPaletteTask
 .thumb_set CreateParameterizedPaletteTask, 0x080d4725
 .global CreatePositionedDefinitionTask
@@ -48,8 +46,6 @@
 .thumb_set PollPositionedDefinitionTask, 0x080d6135
 .global PublishDefinitionResourcePosition
 .thumb_set PublishDefinitionResourcePosition, 0x0800bc09
-.global ReadDisplayHighMaskWord
-.thumb_set ReadDisplayHighMaskWord, 0x080035a9
 .global ReleaseDefinitionResource
 .thumb_set ReleaseDefinitionResource, 0x080d4d15
 .global SetDefinitionResourceEnabled

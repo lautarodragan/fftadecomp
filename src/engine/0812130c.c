@@ -48,8 +48,8 @@ typedef struct {
     u16 pressed;
 } InputState;
 
-extern InputState data_03000000;
-extern u16 data_03003860[];
+extern InputState gKeys;
+extern u16 gPaletteBuffer[];
 extern const Step0812130C data_083A7A34[];
 
 extern u8 func_080DD494(void *group);
@@ -73,7 +73,7 @@ extern u8 func_080DBC18(void *object, u32 value);
 extern void func_080DBD70(void *object, s16 x, s16 y, s16 z);
 extern void PauseMapAnimations(u8 mode);
 extern void StopBackdrop(void);
-extern u16 func_080035A8(u8 index);
+extern u16 GetBackgroundDisplayBit(u8 index);
 extern void ReloadMap(void);
 extern u8 IsMapLoaded(void);
 extern void StartBackdrop(void);
@@ -161,13 +161,13 @@ u32 func_0812130C(void *context, Request0812130C *request, State0812130C *state)
             func_080DBED4(data_083A7A34[state->step].id, 1, (void *)first, (void *)second);
             break;
         case 4:
-            if (!(data_03000000.pressed & first))
+            if (!(gKeys.pressed & first))
                 advance = 0;
             break;
         case 5:
-            if (data_03000000.pressed == 0)
+            if (gKeys.pressed == 0)
                 advance = 0;
-            if (data_03000000.pressed & first) {
+            if (gKeys.pressed & first) {
                 advance = 0;
                 state->step += second;
             }
@@ -275,11 +275,11 @@ u32 func_0812130C(void *context, Request0812130C *request, State0812130C *state)
             func_080DBED4(0, 0, 0, 0);
             PauseMapAnimations(1);
             StopBackdrop();
-            g_control_flags_03000940.display &= ~func_080035A8(0);
-            g_control_flags_03000940.display &= ~func_080035A8(1);
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(0);
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(1);
             break;
         case 18:
-            data_03003860[0] = 0;
+            gPaletteBuffer[0] = 0;
             break;
         case 19:
             func_080DBED4(0, 1, 0, 0);
@@ -292,8 +292,8 @@ u32 func_0812130C(void *context, Request0812130C *request, State0812130C *state)
             }
             StartBackdrop();
             RequestMapRedraw();
-            g_control_flags_03000940.display |= func_080035A8(0);
-            g_control_flags_03000940.display |= func_080035A8(1);
+            gDisplayRegisters.display |= GetBackgroundDisplayBit(0);
+            gDisplayRegisters.display |= GetBackgroundDisplayBit(1);
             break;
         case 21:
             finish = 1;

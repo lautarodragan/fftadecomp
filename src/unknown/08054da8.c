@@ -5,7 +5,7 @@ void SelectUnitPoolContinuation(u8 *flow_state)
 {
     struct UnitPoolFlowRoot *root;
     struct UnitPoolSelection *selection;
-    PlayUnitPoolCue(100);
+    PlaySound(100);
     root = gUnitPoolFlowRoot;
     selection = &root->selection;
     switch (selection->mode) {

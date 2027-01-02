@@ -10,7 +10,7 @@ typedef struct {
 } CircleSpan;
 
 extern u8 data_02009160;
-extern s32 func_08141870(s32 numerator, s32 denominator);
+extern s32 Div(s32 numerator, s32 denominator);
 extern void func_0800E878(s16 center_x, s16 center_y, u16 radius,
                           CircleSpan *spans, u8 clip, u8 side);
 
@@ -30,10 +30,10 @@ static inline void fill_lower_half(s16 center_x, s16 center_y, u16 radius,
         s16 row;
 
         if (x != previous_x) {
-            scaled_x = func_08141870(x * half_radius, radius);
+            scaled_x = Div(x * half_radius, radius);
             previous_x = x;
         }
-        scaled_y = func_08141870(y * half_radius, radius);
+        scaled_y = Div(y * half_radius, radius);
 
         left = center_x - x;
         right = center_x + x + data_02009160;

@@ -7,10 +7,10 @@ struct BattlePooledNode {
     u8 unknown_0008[16];
     struct StorageHandle *handle;
 };
-extern void FreePooledAllocation(void *storage,void *allocation);
+extern void FreeMemory(void *storage,void *allocation);
 
 void ReleaseBattlePooledNode(struct BattlePooledNode *node)
 {
-    FreePooledAllocation(node->handle->storage,node->owned_allocation);
-    FreePooledAllocation(node->handle->storage,node);
+    FreeMemory(node->handle->storage,node->owned_allocation);
+    FreeMemory(node->handle->storage,node);
 }

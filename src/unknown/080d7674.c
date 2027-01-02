@@ -39,7 +39,7 @@ extern void func_080D7150(const u8 *source, u16 count, u8 *destination, u8 palet
 extern void func_080D6EEC(const u8 *source, u16 count, u8 *destination, u8 color);
 extern void func_080D6F64(const u8 *source, u16 count, u8 *destination);
 extern void func_080D6FBC(const u8 *source, u16 count, u8 *destination);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 u8 func_080D7674(Transfer *transfer)
 {
@@ -67,7 +67,7 @@ u8 func_080D7674(Transfer *transfer)
                           descriptor->palette);
         } else if (format->kind == 8) {
             if (!(format->flags & 2))
-                func_0814186C(transfer->source, transfer->destination,
+                CpuSet(transfer->source, transfer->destination,
                               transfer->entries[transfer->index].size >> 1);
         }
     } else {
@@ -80,7 +80,7 @@ u8 func_080D7674(Transfer *transfer)
             func_080D6FBC(transfer->source, transfer->chunk, transfer->destination);
         } else if (format->kind == 4) {
             if (!(format->flags & 2))
-                func_0814186C(transfer->source, transfer->destination,
+                CpuSet(transfer->source, transfer->destination,
                               transfer->entries[transfer->index].size >> 1);
         }
     }

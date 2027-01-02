@@ -52,10 +52,10 @@ extern u8 HasSpriteFixedOrder(void *object);
 extern Sprite080D3024 *GetSpriteAttributes(void *object);
 extern void WorldToScreen(s16 x, s16 y, s16 z, s16 *screen_x, s16 *screen_y);
 extern void func_0808EFCC(void *target, s16 x, s16 y, s16 z);
-extern void func_08001F34(const void *image, s32 x, s32 y, u8 object_mode,
+extern void DrawSprite(const void *image, s32 x, s32 y, u8 object_mode,
                           u8 mosaic, u8 color_mode, u8 flip_x, u8 flip_y,
                           u32 tile, u8 priority, u32 palette);
-extern void func_080018A0(const void *image, s32 x, s32 y, u8 object_mode,
+extern void DrawScaledSprite(const void *image, s32 x, s32 y, u8 object_mode,
                           u8 mosaic, u8 color_mode, u32 tile, u8 priority,
                           u32 palette, s16 scale_x, s16 scale_y, u16 angle,
                           u8 double_size);
@@ -76,11 +76,11 @@ extern void (*data_0839404C[])(void *target, u8 flip_x, u8 flip_y);
 static inline void draw_sprite(Sprite080D3024 *sprite, s16 x, s16 y)
 {
     if (sprite->affine == 0)
-        func_08001F34(sprite->image, x, y, sprite->object_mode, sprite->mosaic,
+        DrawSprite(sprite->image, x, y, sprite->object_mode, sprite->mosaic,
                       sprite->color_mode, sprite->flip_x, sprite->flip_y,
                       sprite->tile, sprite->oam_priority, sprite->palette);
     else
-        func_080018A0(sprite->image, x, y, sprite->object_mode, sprite->mosaic,
+        DrawScaledSprite(sprite->image, x, y, sprite->object_mode, sprite->mosaic,
                       sprite->color_mode, sprite->tile, sprite->oam_priority,
                       sprite->palette, sprite->scale_x, sprite->scale_y,
                       sprite->angle, sprite->double_size);

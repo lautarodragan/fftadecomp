@@ -36,7 +36,7 @@ extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void TransferPreviewResource(u16 value, u16 *destination, u32 count, u16 step);
 extern u32 ReadItemPreviewVariant(u16 item);
 extern void DecodeItemPreview(void *buffer, u16 item);
-extern void CopyItemPreview(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void DrawPreviewTiles(u32 index, u16 tile, u16 attributes,
     u8 x, u8 y, u8 width, u8 height);
 extern void DrawPreviewName(void *destination, const u8 *text, u16 count, u32 mode);
@@ -62,7 +62,7 @@ void CoreScene34_00074908(const ItemRecord *record)
         DrawPreviewTiles(4, i * 26 + 0x1A7, (ReadItemPreviewVariant(item) << 12) + 0xD000,
             1, i * 2 + 2, 2, 2);
         DecodeItemPreview(buffer, item);
-        CopyItemPreview(buffer, (void *)data, 64);
+        CpuSet(buffer, (void *)data, 64);
         data = gItemNames[name_id];
         DrawPreviewName((u8 *)0x0600B560 + i * 832, data, 13, 0);
     }

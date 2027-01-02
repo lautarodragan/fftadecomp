@@ -10,7 +10,7 @@ void InitializeItemModifierScene(void)
     state_cell = &gModeSceneState;
     state_size = 0x45b4;
     *state_cell = AllocateModeSceneState(state_size);
-    gModeSceneClearBytes(*state_cell, state_size);
-    DecodeModeSceneData(display_data, gModeSceneCompressedData);
-    BiosCpuSet(display_data + 0x300, (void *)0x06012700, 128);
+    gClearBytes(*state_cell, state_size);
+    DecompressLz(display_data, gModeSceneCompressedData);
+    CpuSet(display_data + 0x300, (void *)0x06012700, 128);
 }

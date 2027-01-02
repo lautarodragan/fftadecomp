@@ -32,9 +32,9 @@ s32 CombineBattleOperands(s32 first, s32 second);
 u32 ReadBattleAbilityProperty(u32 id, u32 property);
 #define ReadBattleItemProperty GetItemProperty
 u32 ReadBattleItemProperty(u32 id, u32 property);
-#define NextBattleCalculationRandom NextRandom15
+#define NextBattleCalculationRandom NextRandom
 u32 NextBattleCalculationRandom(void);
-#define BattleSignedRemainder RetailCall_08142950
+#define BattleSignedRemainder __modsi3
 s32 BattleSignedRemainder(s32 numerator, s32 denominator);
 #define BattleSignedDivide DivideSignedValues
 s32 BattleSignedDivide(s32 numerator, s32 denominator);

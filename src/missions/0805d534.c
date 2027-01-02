@@ -7,7 +7,7 @@ u32 AdvanceMissionMenuOperation(void)
     switch (gMissionMenu->state) {
     case 0:
         ResetMissionMenuInput();
-        ConfigureMissionMenuRuntime(gMissionRuntime, 0, 0, 20, 17, 1);
+        ConfigureMissionMenuRuntime(gBackground2, 0, 0, 20, 17, 1);
         InitializeMissionMenu(gMissionMenu, gMissionMenu->message);
         gMissionMenu->continuation = 3;
         gMissionMenu->state = 1;
@@ -54,7 +54,7 @@ u32 AdvanceMissionMenuOperation(void)
         gMissionMenu->state = 1;
         break;
     case 7:
-        if (gMissionKeys.pressed & 1) {
+        if (gKeys.pressed & 1) {
             ContinueDialog();
             SetMissionMenuMessage(63);
             gMissionMenu->continuation = 3;

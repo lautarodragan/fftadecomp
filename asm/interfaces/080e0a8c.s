@@ -2,10 +2,6 @@
 .thumb
 .global data_0600FFA0
 .set data_0600FFA0, 0x0600ffa0
-.global func_080034B8
-.thumb_set func_080034B8, 0x080034b9
-.global func_080035F8
-.thumb_set func_080035F8, 0x080035f9
 .global CopyMapPalette
 .thumb_set CopyMapPalette, 0x0801a42d
 .global ReloadBackdrop

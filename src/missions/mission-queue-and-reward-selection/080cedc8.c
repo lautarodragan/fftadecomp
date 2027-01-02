@@ -21,8 +21,8 @@ typedef char MissionNodeSize[(sizeof(struct MissionQueueNode) == 12) ? 1 : -1];
 extern struct MissionRuntime MissionRuntime __asm__("Import_080CEDC8_RuntimeView");
 extern struct MissionRecord MissionRecords[64] __asm__("Import_080CEDC8_Records");
 extern struct MissionQueueNode MissionQueuePool[64] __asm__("Import_080CEDC8_NodePool");
-extern const u32 MissionRecordClearCallback __asm__("gDmaRamInitRoutineAddress");
-extern const u32 MissionRecordCopyCallback __asm__("gCopyRecordMemory");
+extern const u32 gClearBytes;
+extern const u32 gCopyBytes;
 
 u32 ReplaceNonHeadMissionRecord(const struct MissionRecord *source)
 {
@@ -56,7 +56,7 @@ u32 ReplaceNonHeadMissionRecord(const struct MissionRecord *source)
     next = removed->next;
     if (next != 0)
         next->previous = removed->previous;
-    clear_callback = &MissionRecordClearCallback;
+    clear_callback = &gClearBytes;
     CallR2Trampoline(removed_record, 16, *clear_callback);
     CallR2Trampoline(removed, 12, *clear_callback);
 
@@ -71,7 +71,7 @@ u32 ReplaceNonHeadMissionRecord(const struct MissionRecord *source)
     free_record = 0;
 copy_record:
     InitializeBattleUnitRecord(free_record, source, 16,
-                              MissionRecordCopyCallback);
+                              gCopyBytes);
     {
         s32 node_index;
         node_index = 0;

@@ -16,9 +16,5 @@
 .set gMarkerBank_083919C6, 0x083919c6
 .global gMarkerBank_083919CE
 .set gMarkerBank_083919CE, 0x083919ce
-.global RetailCall_08001cf0
-.thumb_set RetailCall_08001cf0, 0x08001cf1
-.global RetailCall_08001f34
-.thumb_set RetailCall_08001f34, 0x08001f35
 .global RetailCall_0804c788
 .thumb_set RetailCall_0804c788, 0x0804c789

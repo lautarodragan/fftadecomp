@@ -14,24 +14,18 @@
 .thumb_set CreateRenderer, 0x80d99c1
 .global CreateSequence
 .thumb_set CreateSequence, 0x80d3e9d
-.global CreateTask
-.thumb_set CreateTask, 0x8005b6d
 .global CreateTimer
 .thumb_set CreateTimer, 0x80dfd69
 .global DestroyBackground
 .thumb_set DestroyBackground, 0x80d6129
 .global DestroyRenderer
 .thumb_set DestroyRenderer, 0x80d9b39
-.global DestroyTask
-.thumb_set DestroyTask, 0x8005b59
 .global DisableRenderer
 .thumb_set DisableRenderer, 0x80d9b59
 .global EnableBackground
 .thumb_set EnableBackground, 0x80d6181
 .global EnableRenderer
 .thumb_set EnableRenderer, 0x80d9ba9
-.global LayerMask
-.thumb_set LayerMask, 0x80035a9
 .global LoadGraphic
 .thumb_set LoadGraphic, 0x80d73ad
 .global PollFinal
@@ -52,16 +46,10 @@
 .thumb_set RendererRows, 0x80d9a15
 .global SetCoordinates
 .thumb_set SetCoordinates, 0x80107d5
-.global SetMosaic
-.thumb_set SetMosaic, 0x8003621
 .global StartRamp
 .thumb_set StartRamp, 0x80e0609
 .global StepRamp
 .thumb_set StepRamp, 0x80e064d
-.global TaskFinished
-.thumb_set TaskFinished, 0x8005bb1
-.global WindowMask
-.thumb_set WindowMask, 0x80035d1
 .global data_08399014
 .set data_08399014, 0x08399014
 .global data_088F4D70

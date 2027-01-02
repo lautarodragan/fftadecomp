@@ -25,8 +25,8 @@ typedef struct TilemapRowPairCopyView {
     u8 palette;
 } TilemapRowPairCopyView;
 
-extern s32 ComputeTileRowSignedRemainder(s32 value, s32 divisor) __asm__("func_08142950");
-extern void CopyTilemapHalfwordsBiosView(const void *source, void *destination, u32 count) __asm__("func_0814186C");
+extern s32 __modsi3(s32 value, s32 divisor);
+extern void CpuSet(const void *source, void *destination, u32 count);
 
 /* Recoloring is count-limited; each BIOS copy still covers the entire
  * trimmed row span. Keep the signed span arithmetic, including small widths. */
@@ -66,7 +66,7 @@ void RecolorAndCopyTilemapRowPair(TilemapRowPairCopyView *state, s8 offset, u8 p
 
     frame = state->row_pair_index + offset;
     frame *= ROW_COPY_PAIR_ROWS;
-    frame = ComputeTileRowSignedRemainder(frame, state->row_pair_count * ROW_COPY_PAIR_ROWS);
+    frame = __modsi3(frame, state->row_pair_count * ROW_COPY_PAIR_ROWS);
     row_tiles = state->tiles + frame * width;
     line = offset * ROW_COPY_PAIR_ROWS;
     destination = state->destination + line * state->destination_stride;
@@ -84,7 +84,7 @@ void RecolorAndCopyTilemapRowPair(TilemapRowPairCopyView *state, s8 offset, u8 p
             if (colored++ < count)
                 row_tiles[column] = (row_tiles[column] & TILEMAP_INDEX_AND_FLIP_MASK) | (palette << TILEMAP_PALETTE_SHIFT);
         }
-        CopyTilemapHalfwordsBiosView(row_tiles + start, destination + start, (size / TILEMAP_ENTRY_BYTES) & BIOS_CPU_SET_HALFWORD_COUNT_MASK);
+        CpuSet(row_tiles + start, destination + start, (size / TILEMAP_ENTRY_BYTES) & BIOS_CPU_SET_HALFWORD_COUNT_MASK);
         row_tiles += stride;
         destination += state->destination_stride;
     }

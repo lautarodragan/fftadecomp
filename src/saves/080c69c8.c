@@ -104,21 +104,21 @@ typedef void (*BufferInitializer080C69C8)(void *destination, u32 bytes);
 typedef void (*BufferCopier080C69C8)(void *destination, const void *source,
                                     u32 bytes);
 
-extern BufferInitializer080C69C8 g_callbacks_0836D4B8[];
-extern BufferCopier080C69C8 data_0836D4BC[];
+extern BufferInitializer080C69C8 gClearBytes[];
+extern BufferCopier080C69C8 gCopyBytes[];
 extern Animation080C69C8 data_02015744;
 extern InputState data_02015738;
-extern SystemState data_030028A0;
+extern SystemState gLink;
 extern u8 data_02001F1C[];
 extern u8 data_02002E78[];
-extern u8 g_control_flags_03000940[];
+extern u8 gDisplayRegisters[];
 extern const char data_08149A40[];
 extern const char data_08149A48[];
 extern const char data_08149A50[];
 extern const char data_08149A58[];
-extern void func_08005028(void);
-extern s32 func_08003B1C(const char *first, const char *second);
-extern s32 func_08004D68(void);
+extern void ResetLinkPhrase(void);
+extern s32 ExchangeLinkPhrase(const char *first, const char *second);
+extern s32 IsCableAlive(void);
 extern u8 func_080C95A8(u16 index);
 extern void func_080C5D60(CommandQueue080C5D60 *queue, void *context,
                          u16 width, u8 mode);
@@ -157,7 +157,7 @@ static inline void request_animation(u16 request)
         animation->flags |= 4;
         animation->pending = value;
     } else {
-        g_callbacks_0836D4B8[0](animation, sizeof(*animation));
+        gClearBytes[0](animation, sizeof(*animation));
         animation->current = value;
         animation->x = 216;
         animation->y = 152;
@@ -172,12 +172,12 @@ static inline u8 input_blocked(void)
 {
     if (data_02015738.flags & 0x40) {
         if (data_02015738.flags & 0x80)
-            return func_08004D68() != 1;
+            return IsCableAlive() != 1;
         return 0;
     }
     if (((data_02015738.flags & 0x20) || data_02015738.count > 13) &&
-        (data_030028A0.busy != 0 ||
-         (data_030028A0.mode != 3 && data_030028A0.ticks > 16)))
+        (gLink.busy != 0 ||
+         (gLink.mode != 3 && gLink.ticks > 16)))
         return 1;
     if (data_02015738.flags & 8)
         return 1;
@@ -226,11 +226,11 @@ u8 func_080C69C8(State080C69C8 *state)
     switch (state->current) {
     case 0:
         request_animation(2);
-        func_08005028();
+        ResetLinkPhrase();
         POP_STATE(state);
         break;
     case 1:
-        if (func_08003B1C(data_08149A40, data_08149A48)) {
+        if (ExchangeLinkPhrase(data_08149A40, data_08149A48)) {
             request_animation(0);
             state->delay = 0;
             state->current = 3;
@@ -239,7 +239,7 @@ u8 func_080C69C8(State080C69C8 *state)
         }
         break;
     case 2:
-        if (func_08003B1C(data_08149A50, data_08149A58)) {
+        if (ExchangeLinkPhrase(data_08149A50, data_08149A58)) {
             request_animation(0);
             state->delay = 0;
             state->current = 3;
@@ -248,7 +248,7 @@ u8 func_080C69C8(State080C69C8 *state)
         }
         break;
     case 4:
-        if ((data_030028A0.status & 0xFFFF) == 0x101 && data_030028A0.mode == 3)
+        if ((gLink.status & 0xFFFF) == 0x101 && gLink.mode == 3)
             POP_STATE(state);
         break;
     case 3:
@@ -260,12 +260,12 @@ u8 func_080C69C8(State080C69C8 *state)
         break;
     case 8:
         request_animation(1);
-        data_0836D4BC[0](func_0809A9BC(state->source), data_02001F1C, 0x14);
+        gCopyBytes[0](func_0809A9BC(state->source), data_02001F1C, 0x14);
         start_transfer(state, func_0809A9BC(state->source), 0x14);
         state->current = 6;
         break;
     case 9:
-        data_0836D4BC[0](func_0809AB0C(state->source), data_02002E78, 0x140);
+        gCopyBytes[0](func_0809AB0C(state->source), data_02002E78, 0x140);
         request_animation(1);
         start_transfer(state, func_0809AB0C(state->source), 0x140);
         state->current = 6;
@@ -286,9 +286,9 @@ u8 func_080C69C8(State080C69C8 *state)
         request_animation(1);
         record = func_0809A9C0(state->source, state->index);
         if (state->records[state->index] == 0)
-            g_callbacks_0836D4B8[0](record, 0x108);
+            gClearBytes[0](record, 0x108);
         else
-            data_0836D4BC[0](record, state->records[state->index], 0x108);
+            gCopyBytes[0](record, state->records[state->index], 0x108);
         start_transfer(state, record, 0x108);
         PUSH_STATE(state);
         state->current = 7;
@@ -346,7 +346,7 @@ u8 func_080C69C8(State080C69C8 *state)
         break;
     case 12:
         state->saved_control = func_08022840(0x50);
-        data_0836D4BC[0](state->saved_control, g_control_flags_03000940, 0x50);
+        gCopyBytes[0](state->saved_control, gDisplayRegisters, 0x50);
         func_080D376C();
         state->current = 13;
         break;
@@ -375,7 +375,7 @@ u8 func_080C69C8(State080C69C8 *state)
         break;
     case 17:
         if (func_080D37C4()) {
-            data_0836D4BC[0](g_control_flags_03000940, state->saved_control, 0x50);
+            gCopyBytes[0](gDisplayRegisters, state->saved_control, 0x50);
             func_08022854(state->saved_control);
             POP_STATE(state);
         }

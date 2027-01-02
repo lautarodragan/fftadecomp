@@ -1,18 +1,18 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern u32 IsMenuTaskFinished(u32);
-extern void ReleaseMenuResource(void *);
+extern u32 IsVBlankJobDone(u32);
+extern void FreeTaskMemory(void *);
 u32 ReleaseFinishedMenuResources(u8 *menu)
 {
- if((u8)IsMenuTaskFinished(menu[9])!=0){
+ if((u8)IsVBlankJobDone(menu[9])!=0){
   void **resource=(void **)(menu+148);
   if(*resource!=0){
-   ReleaseMenuResource(*resource);
+   FreeTaskMemory(*resource);
    *resource=0;
   }
   menu+=144;
   if(*(void **)menu!=0){
-   ReleaseMenuResource(*(void **)menu);
+   FreeTaskMemory(*(void **)menu);
    *(void **)menu=0;
   }
   return 1;

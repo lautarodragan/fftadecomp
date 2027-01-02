@@ -1,11 +1,5 @@
 .syntax unified
 .thumb
-.global DrawA
-.thumb_set DrawA, 0x08001cf1
-.global DrawB
-.thumb_set DrawB, 0x08001f35
-.global Modulo
-.thumb_set Modulo, 0x08142951
 .global Position
 .thumb_set Position, 0x0804c789
 .global data_08393CA2

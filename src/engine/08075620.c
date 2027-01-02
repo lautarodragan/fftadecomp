@@ -64,7 +64,7 @@ typedef struct {
 
 extern State08075620 *data_03002818;
 extern TileRenderer data_030009E0[];
-extern ScriptControl g_state_0200F390;
+extern ScriptControl gTitleResult;
 extern Unit08075620 g_state_02000080[];
 extern const u8 *const g_table_08526680[];
 extern const u16 data_0894F7DC[];
@@ -73,7 +73,7 @@ extern u8 data_0600B1E0[];
 
 extern s32 func_080C7EA4(const void *unit, u32 selector);
 extern u32 func_080C92F0(void *unit, u32 selector);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void DrawTextLine(void *context, void *tiles, const void *text,
                           u32 style, u32 spacing);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
@@ -123,14 +123,14 @@ void func_08075620(s32 mode, Unit08075620 *unit, s32 redraw, s32 numbered)
     if (redraw == 0) {
         text = (const void *)func_080C7EA4(unit, 0);
         blank_name = 0;
-        func_0814186C(&blank_name, data_0600AEE0, 0x01000180);
+        CpuSet(&blank_name, data_0600AEE0, 0x01000180);
         DrawTextLine(data_03002818->text, data_0600AEE0, text, 0, 1);
     }
     if (redraw != 1) {
         value = func_080C92F0(unit, 0);
         text = g_table_08526680[value];
         blank_job = 0;
-        func_0814186C(&blank_job, data_0600B1E0, 0x01000180);
+        CpuSet(&blank_job, data_0600B1E0, 0x01000180);
         DrawTextLine(data_03002818->text, data_0600B1E0, text, 0, 1);
     }
 
@@ -232,7 +232,7 @@ void func_08075620(s32 mode, Unit08075620 *unit, s32 redraw, s32 numbered)
                     *func_0808B8E4(2, 1, 28, 5) = 0xd154;
                 else
                     *func_0808B8E4(2, 1, 28, 5) = 0;
-            } else if (g_state_0200F390.flags & 2) {
+            } else if (gTitleResult.flags & 2) {
                 /* The ROM keeps two copies of the unit-number and
                  * func_080C832C blocks (0x08075B58, 0x08075D2C); this
                  * branch's copy joins the first one at 0x08075C54, which

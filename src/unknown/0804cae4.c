@@ -22,7 +22,7 @@ typedef struct Work0804CAE4 {
 typedef void (*BufferInitializer)(void *destination, u32 size);
 
 extern Work0804CAE4 *data_0201F544;
-extern BufferInitializer g_callbacks_0836D4B8[];
+extern BufferInitializer gClearBytes[];
 
 extern void *func_0804CA58(u32 bytes);
 extern void func_0804CA6C(void *block);
@@ -36,7 +36,7 @@ void func_0804CAE4(void *unused, u8 *state)
     switch (*state) {
     case 0:
         data_0201F544 = func_0804CA58(sizeof(Work0804CAE4));
-        g_callbacks_0836D4B8[0](data_0201F544, sizeof(Work0804CAE4));
+        gClearBytes[0](data_0201F544, sizeof(Work0804CAE4));
         *state = 3;
         break;
     case 1:

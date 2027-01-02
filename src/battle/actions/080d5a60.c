@@ -36,8 +36,8 @@ typedef struct {
 } Runtime;
 
 typedef void (*BufferCopier)(void *, const void *, u32);
-extern BufferCopier data_0836D4BC[];
-extern u32 BiosSwi08_08141898(u32 value) __asm__("func_08141898");
+extern BufferCopier gCopyBytes[];
+extern u32 Sqrt(u32 value);
 extern void *CreateCurveSampleTask(s16 start_x, s16 start_y, s16 end_x, s16 end_y,
                            u16 curve_magnitude, u8 direction, u16 sample_count,
                            const s16 *x, const s16 *y, void *parent) __asm__("func_080E0730");
@@ -64,7 +64,7 @@ u32 StepObjectCurveMovementCommand(void *task, Command *command, Runtime *runtim
             const Movement *movement = command->movement;
             const u8 *options = command->options;
 
-            data_0836D4BC[0](&runtime->movement, movement,
+            gCopyBytes[0](&runtime->movement, movement,
                              sizeof(runtime->movement));
             if (options != 0) {
                 runtime->direction = options[1];
@@ -87,7 +87,7 @@ u32 StepObjectCurveMovementCommand(void *task, Command *command, Runtime *runtim
 
             start_y += runtime->movement.start_offset;
             end_y += runtime->movement.end_offset;
-            distance = (u16)BiosSwi08_08141898(((end_x - start_x) * (end_x - start_x) +
+            distance = (u16)Sqrt(((end_x - start_x) * (end_x - start_x) +
                                             (end_y - start_y) * (end_y - start_y)) << 8) >> 4;
             if (distance > 80)
                 curve_magnitude = 24;

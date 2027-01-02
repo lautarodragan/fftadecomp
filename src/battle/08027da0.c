@@ -46,14 +46,14 @@ typedef void (*BufferInitializer08027DA0)(void *, u32);
 typedef void (*BufferFiller08027DA0)(void *, u32, u32);
 
 extern Context08027DA0 *gBattleNavigationControl __asm__("data_0200F438");
-extern BufferCopier08027DA0 const data_0836D4BC[];
-extern BufferInitializer08027DA0 const g_callbacks_0836D4B8[];
-extern BufferFiller08027DA0 const data_0836D4C0[];
+extern BufferCopier08027DA0 const gCopyBytes[];
+extern BufferInitializer08027DA0 const gClearBytes[];
+extern BufferFiller08027DA0 const gFillBytes[];
 extern const Layout08027DA0 gBattleMenuLayoutTemplates[] __asm__("data_08391454");
 
 extern u32 SelectBattleStateAction_08027D10(void) __asm__("func_08027D10");
-extern void *AllocateBoundPoolBytes(u32 bytes) __asm__("func_08005B28");
-extern void FreeCurrentTaskGroupAllocation(void *object) __asm__("func_08005B40");
+extern void *AllocateTaskMemory(u32 bytes);
+extern void FreeTaskMemory(void *object);
 extern u8 func_080CDA7C(void *unit);
 extern u8 func_080CDB84(void *unit);
 extern u8 func_080CDB9C(void *unit);
@@ -77,14 +77,14 @@ void InitializeBattleMenuLayoutAndBuffers(Menu08027DA0 *menu)
 {
     Layout08027DA0 *layout = &menu->layout;
 
-    data_0836D4BC[0](layout, &gBattleMenuLayoutTemplates[SelectBattleStateAction_08027D10()], sizeof(*layout));
+    gCopyBytes[0](layout, &gBattleMenuLayoutTemplates[SelectBattleStateAction_08027D10()], sizeof(*layout));
     if (layout->unknown_09 & 8)
         gBattleNavigationControl->refresh = 1;
 
-    menu->items = AllocateBoundPoolBytes(layout->count * 4);
-    g_callbacks_0836D4B8[0](menu->items, layout->count * 4);
-    menu->enabled = AllocateBoundPoolBytes(layout->count);
-    data_0836D4C0[0](menu->enabled, layout->count, 1);
+    menu->items = AllocateTaskMemory(layout->count * 4);
+    gClearBytes[0](menu->items, layout->count * 4);
+    menu->enabled = AllocateTaskMemory(layout->count);
+    gFillBytes[0](menu->enabled, layout->count, 1);
 
     switch (gBattleNavigationControl->mode) {
     case 1:
@@ -137,16 +137,16 @@ void InitializeBattleMenuLayoutAndBuffers(Menu08027DA0 *menu)
         func_08027208(menu);
         break;
     case 11:
-        FreeCurrentTaskGroupAllocation(menu->enabled);
+        FreeTaskMemory(menu->enabled);
         menu->enabled = 0;
         break;
     case 12:
-        FreeCurrentTaskGroupAllocation(menu->enabled);
+        FreeTaskMemory(menu->enabled);
         menu->enabled = 0;
         func_080273DC(menu);
         break;
     case 2:
-        FreeCurrentTaskGroupAllocation(menu->enabled);
+        FreeTaskMemory(menu->enabled);
         menu->enabled = 0;
         func_08027528(menu);
         break;
@@ -164,5 +164,5 @@ void InitializeBattleMenuLayoutAndBuffers(Menu08027DA0 *menu)
         break;
     }
 
-    menu->text = AllocateBoundPoolBytes(SizeWindowForText(layout));
+    menu->text = AllocateTaskMemory(SizeWindowForText(layout));
 }

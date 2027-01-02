@@ -110,8 +110,8 @@ extern const MissionActionSelectionRecord gMissionActionSelectionRecords[] __asm
 /* Rows of four bytes, selected by EvaluateMissionRecordOutcomeCode's result; this function
  * reads byte 0. */
 extern const u8 gMissionOutcomeThresholdRows[][4] __asm__("g_table_08527E4A");
-extern void (*gMissionAssignmentClearCallbacks[])(void *, u32) __asm__("g_callbacks_0836D4B8");
-extern u32 NextRandom15(void) __asm__("func_08002804");
+extern void (*gClearBytes[])(void *, u32);
+extern u32 NextRandom(void);
 extern u8 GetSceneSelectorValueByIndex(u8 selector) __asm__("func_08036330");
 extern u32 TestSceneSelectorState(u8 value, u32 mode) __asm__("func_08036440");
 extern u32 EvaluateMissionRecordOutcomeCode(const void *record, const void *object, u8 enabled) __asm__("func_080CF310");
@@ -152,7 +152,7 @@ void AssignMissionRecordAndMoveToTail(MissionAssignmentRecordView *mission, Miss
             if (entry->category == 0)
                 break;
         }
-        gMissionAssignmentClearCallbacks[0](entry, sizeof(*entry));
+        gClearBytes[0](entry, sizeof(*entry));
         entry->category = i + 1;
         entry->unknown_03 = 1;
         entry->mode = record->mode;
@@ -187,7 +187,7 @@ void AssignMissionRecordAndMoveToTail(MissionAssignmentRecordView *mission, Miss
 
         if (result != 0) {
             const u8 *threshold = gMissionOutcomeThresholdRows[result];
-            s16 random = (s16)NextRandom15() % 256;
+            s16 random = (s16)NextRandom() % 256;
 
             if (random >= threshold[0])
                 result = 0;

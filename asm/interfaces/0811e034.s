@@ -2,12 +2,6 @@
 .thumb
 .global ActorDefinitionCallbackSymbol
 .thumb_set ActorDefinitionCallbackSymbol, 0x080e9555
-.global RetailCall_080035A8
-.thumb_set RetailCall_080035A8, 0x080035a9
-.global RetailCall_080035D0
-.thumb_set RetailCall_080035D0, 0x080035d1
-.global RetailCall_08005B6C
-.thumb_set RetailCall_08005B6C, 0x08005b6d
 .global RetailCall_080D35D8
 .thumb_set RetailCall_080D35D8, 0x080d35d9
 .global RetailCall_080D3E9C
@@ -36,8 +30,6 @@
 .thumb_set RetailCall_080DFD8C, 0x080dfd8d
 .global RetailCall_080E051C
 .thumb_set RetailCall_080E051C, 0x080e051d
-.global RetailCall_0814186C
-.thumb_set RetailCall_0814186C, 0x0814186d
 .global gActorPrelude
 .set gActorPrelude, 0x083a72d0
 .global gEffectProgram
@@ -48,8 +40,6 @@
 .set gResourceA, 0x0894d69c
 .global gResourceB
 .set gResourceB, 0x0894c6a8
-.global gSceneDisplay
-.set gSceneDisplay, 0x03000940
 .global gSceneOverlay
 .set gSceneOverlay, 0x083a730c
 .global gScenePalette

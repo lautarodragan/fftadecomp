@@ -22,7 +22,7 @@ extern int func_080D8858(void *, int);
 extern u8 func_080E0570(void **, u16);
 extern u32 func_080DD4A4(void *, int);
 extern void func_080EF234(void);
-extern void *func_08005B6C(void (*)(void), int, void *, void *);
+extern void *CreateTask(void (*)(void), int, void *, void *);
 /* Target: 0x080EF37C, complete 264-byte Thumb body.
  */
 int func_080EF37C(void *owner, struct Event *event, struct State *state)
@@ -58,7 +58,7 @@ int func_080EF37C(void *owner, struct Event *event, struct State *state)
         if (--state->timer == 0) {
             u8 slot = state->tasks[0] != 0;
             parameters[1] = func_080DD4A4(state->object, state->index);
-            state->tasks[slot] = func_08005B6C(func_080EF234, 40, parameters, owner);
+            state->tasks[slot] = CreateTask(func_080EF234, 40, parameters, owner);
             state->timer = 50;
             state->index++;
             if (state->index == state->count) event->phase++;

@@ -18,7 +18,7 @@ typedef struct State0812B468 {
 
 typedef void (*GraphicsInitializer0812B468)(void *destination, u32 size);
 
-extern GraphicsInitializer0812B468 const g_callbacks_0836D4B8[];
+extern GraphicsInitializer0812B468 const gClearBytes[];
 extern const u8 data_084C3D50[];
 extern u16 LoadText(u8 *destination, const u8 *table, u8 *workspace,
                        u16 index, u32 first, u32 second);
@@ -30,7 +30,7 @@ void func_0812B468(State0812B468 *state, u8 index)
 {
     u8 *graphics = state->graphics + index * 0x2100;
 
-    g_callbacks_0836D4B8[0](graphics, 0x2100);
+    gClearBytes[0](graphics, 0x2100);
     LoadText(state->text, data_084C3D50, state->workspace, index, 0, 0);
     DrawText(state->render_context, graphics, state->text, 21, 0, 0, 1);
 }

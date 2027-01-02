@@ -7,7 +7,7 @@ extern void RetailCall_08022854(void *);
 extern void RetailCall_0814224c(void *,u32,u32);
 extern s32 RetailCall_08099d34(void *,struct BattleRecordView **);
 extern u32 RetailCall_080c82b8(const u8 *);
-extern const u32 gClearDispatchWord_0836D4B8;
+extern const u32 gClearBytes;
 
 struct BattleRecordView *SelectFirstStatus14Actor(void *context)
     __asm__("CoreClosure31_0009966C");
@@ -19,7 +19,7 @@ struct BattleRecordView *SelectFirstStatus14Actor(void *context)
     struct BattleRecordView *selected;
     s32 index;
 
-    do { RetailCall_0814224c(records,52,gClearDispatchWord_0836D4B8); } while (0);
+    do { RetailCall_0814224c(records,52,gClearBytes); } while (0);
     count=RetailCall_08099d34(context,records);
     selected=records[0];
     for (index=0; index<count; index++) {

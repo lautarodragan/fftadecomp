@@ -36,9 +36,9 @@ s32 func_08097504(Actor *context, s8 column, s8 row, u8 range)
             return 0;
     }
 
-    if (!func_08149384(context->grid, column, row))
+    if (!IsSquareReachable(context->grid, column, row))
         return 0;
-    if (func_081493AC(context->grid, column, row) > range)
+    if (GetPathCost(context->grid, column, row) > range)
         return 0;
     return 1;
 }

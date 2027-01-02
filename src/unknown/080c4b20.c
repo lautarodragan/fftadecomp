@@ -41,7 +41,7 @@ struct Context {
 };
 
 extern int abs(int value);
-extern u16 func_08002804(void);
+extern u16 NextRandom(void);
 extern int func_08099FB0(struct Actor *actor, int x, int y);
 extern struct Entry *func_080BDB2C(struct Grid *grid);
 extern int func_080BDB6C(struct Entry *entry);
@@ -52,7 +52,7 @@ extern struct Entry *func_080BDC20(struct Grid *grid, u8 x, u8 y);
 extern void func_080BDC44(struct Grid *grid, u8 x, u8 y);
 extern u8 func_080C4964(struct Context *context, u8 x, u8 y);
 extern int func_080C4A40(struct Context *context, u8 x, u8 y);
-extern int func_081493AC(void *map, u8 x, u8 y);
+extern int GetPathCost(void *map, u8 x, u8 y);
 
 /* Target: 080C4B20..080C4E78, 856 bytes. */
 int func_080C4B20(struct Context *context)
@@ -88,7 +88,7 @@ int func_080C4B20(struct Context *context)
         for (y = 0; y < 16; y++) {
             for (x = 0; x < 16; x++) {
                 if (func_080BDC20(context->grid, x, y)) {
-                    s8 height = func_081493AC(context->actor->map, x, y);
+                    s8 height = GetPathCost(context->actor->map, x, y);
                     if (context->height_limit >= height && best_height < height)
                         best_height = height;
                 }
@@ -97,7 +97,7 @@ int func_080C4B20(struct Context *context)
         for (y = 0; y < 16; y++) {
             for (x = 0; x < 16; x++) {
                 if (func_080BDC20(context->grid, x, y)
-                    && best_height != (s8)func_081493AC(context->actor->map, x, y))
+                    && best_height != (s8)GetPathCost(context->actor->map, x, y))
                     func_080BDC44(context->grid, x, y);
             }
         }
@@ -149,7 +149,7 @@ int func_080C4B20(struct Context *context)
             for (x = 0; x < 16; x++) {
                 entry = func_080BDC20(context->grid, x, y);
                 if (entry && (s16)func_080BDB6C(entry) == best_cost) {
-                    if (chosen_x < 0 || (func_08002804() % 2)) {
+                    if (chosen_x < 0 || (NextRandom() % 2)) {
                         chosen_x = x;
                         chosen_y = y;
                     }

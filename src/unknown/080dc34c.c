@@ -4,13 +4,13 @@
 
 struct ValueOwner;
 
-extern u16 data_03003A60[][16];
+extern u16 gSpritePalette[][16];
 
 extern void *func_080DD350(void *object);
 extern u32 func_08099C04(const struct ValueOwner *owner, u8 *first, u8 *second);
 extern u16 func_08099BF4(void *object);
 extern u8 func_08099C10(const void *object);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u32 CreateAnimatedSprite(u32, u32, u16, u8, s16, s16, s16, s16, s16, u16);
 extern void SetSpriteFlipX(void *object, u8 value);
 extern void SetSpriteFlipY(void *object, u8 value);
@@ -40,7 +40,7 @@ void *func_080DC34C(void *source, u8 layer, s16 x, s16 y, s16 z, u8 palette)
     frame = inlined_080DBD48(source);
     current = func_08099C10(source);
     if (palette != 0xFF) {
-        func_0814186C(data_03003A60[current], data_03003A60[palette], 16);
+        CpuSet(gSpritePalette[current], gSpritePalette[palette], 16);
         current = palette;
     }
     object = (void *)CreateAnimatedSprite(resource, 0, 0, layer, x, y, z, (s16)frame,

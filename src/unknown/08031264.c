@@ -24,12 +24,12 @@ typedef struct {
 
 extern OwnerState *g_state_03002810;
 extern MemberState data_03000E30;
-extern void func_08007170(void *owner, void *member);
+extern void FreeMemory(void *owner, void *member);
 
 void func_08031264(void)
 {
-    func_08007170(g_state_03002810->owner, g_state_03002810->memberC08);
-    func_08007170(g_state_03002810->owner, g_state_03002810->member98);
-    func_08007170(g_state_03002810->owner, data_03000E30.member);
-    func_08007170(g_state_03002810->owner, g_state_03002810);
+    FreeMemory(g_state_03002810->owner, g_state_03002810->memberC08);
+    FreeMemory(g_state_03002810->owner, g_state_03002810->member98);
+    FreeMemory(g_state_03002810->owner, data_03000E30.member);
+    FreeMemory(g_state_03002810->owner, g_state_03002810);
 }

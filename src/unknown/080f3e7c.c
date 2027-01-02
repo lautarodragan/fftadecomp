@@ -32,7 +32,7 @@ extern u32 IsNotifiedRecordBlocked(void *);
 extern TaskNode *CreateNotifiedActorSequence(void *,void **,u16,u8,u8 *,const void *,u16,u16,TaskNode *);
 extern u32 IsNotifiedTargetEligible(void *,u8);
 extern u32 Definition84VariantChild(TaskNode *,struct NotifiedActionEvent *,void *);
-extern TaskNode *CreateNotifiedTask(u32 (*)(TaskNode *,struct NotifiedActionEvent *,void *),u32,struct NotifiedActionEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct NotifiedActionEvent *,void *),u32,struct NotifiedActionEvent *,TaskNode *);
 extern TaskNode *PollNotifiedChild(TaskNode *);
 
 u32 AdvanceNotifiedActorActionChild(TaskNode *,struct NotifiedActionEvent *,struct NotifiedActionWork *)
@@ -78,7 +78,7 @@ u32 AdvanceNotifiedActorActionChild(TaskNode *task,struct NotifiedActionEvent *e
         child_event.definition=84;
         child_event.variant=1;
         child_event.record=work->record;
-        work->child=CreateNotifiedTask(Definition84VariantChild,68,&child_event,task);
+        work->child=CreateTask(Definition84VariantChild,68,&child_event,task);
         event->phase++;
         break;
     case 258:

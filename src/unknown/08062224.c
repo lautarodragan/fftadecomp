@@ -5,13 +5,13 @@ struct LinkSelectionFlow {
 };
 extern struct LinkSelectionFlow *gLinkSelectionFlow;
 extern void SetSceneWindow(u8 x, u8 y, u8 width, u8 height);
-extern void ResetSerialTransport(void);
+extern void StopLink(void);
 
 
 /* Concrete scene terminal policy; transport and window mechanisms stay shared. */
 void FinishLinkSelectionFlow(void)
 {
     SetSceneWindow(0, 0, 0, 0);
-    ResetSerialTransport();
+    StopLink();
     gLinkSelectionFlow->complete = 1;
 }

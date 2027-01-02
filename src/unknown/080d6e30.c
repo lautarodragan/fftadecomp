@@ -7,9 +7,9 @@
  */
 // func_080D6E30: 0x080D6E30-0x080D6EEC (188 bytes)
 // Builds a BgAffineSet source from an object's two coordinate bytes and the
-// scroll, scale and angle arguments, runs it through func_08141864 and copies
+// scroll, scale and angle arguments, runs it through BgAffineSet and copies
 // the resulting matrix and offsets into the BG2 (bg == 2) or BG3 shadow
-// registers of g_control_flags_03000940.
+// registers of gDisplayRegisters.
 #include "abi/upstream/shubshub/ffta.h"
 #include "abi/upstream/shubshub/control_flags.h"
 
@@ -32,7 +32,7 @@ struct BgAffineDst {
     s32 dy;
 };
 
-void func_08141864(const struct BgAffineSrc *src, struct BgAffineDst *dst, s32 count);
+void BgAffineSet(const struct BgAffineSrc *src, struct BgAffineDst *dst, s32 count);
 
 void func_080D6E30(const u8 *pos, u8 bg, s16 scrX, s16 scrY, s16 sx, s16 sy, u16 alpha)
 {
@@ -46,24 +46,24 @@ void func_080D6E30(const u8 *pos, u8 bg, s16 scrX, s16 scrY, s16 sx, s16 sy, u16
     src.sx = sx;
     src.sy = sy;
     src.alpha = alpha;
-    func_08141864(&src, &dst, 1);
+    BgAffineSet(&src, &dst, 1);
     if (bg == 2) {
-        g_control_flags_03000940.bg2pa = dst.pa;
-        g_control_flags_03000940.bg2pb = dst.pb;
-        g_control_flags_03000940.bg2pc = dst.pc;
-        g_control_flags_03000940.bg2pd = dst.pd;
-        g_control_flags_03000940.bg2x_l = dst.dx;
-        g_control_flags_03000940.bg2x_h = dst.dx >> 16;
-        g_control_flags_03000940.bg2y_l = dst.dy;
-        g_control_flags_03000940.bg2y_h = dst.dy >> 16;
+        gDisplayRegisters.bg2pa = dst.pa;
+        gDisplayRegisters.bg2pb = dst.pb;
+        gDisplayRegisters.bg2pc = dst.pc;
+        gDisplayRegisters.bg2pd = dst.pd;
+        gDisplayRegisters.bg2x_l = dst.dx;
+        gDisplayRegisters.bg2x_h = dst.dx >> 16;
+        gDisplayRegisters.bg2y_l = dst.dy;
+        gDisplayRegisters.bg2y_h = dst.dy >> 16;
     } else {
-        g_control_flags_03000940.bg3pa = dst.pa;
-        g_control_flags_03000940.bg3pb = dst.pb;
-        g_control_flags_03000940.bg3pc = dst.pc;
-        g_control_flags_03000940.bg3pd = dst.pd;
-        g_control_flags_03000940.bg3x_l = dst.dx;
-        g_control_flags_03000940.bg3x_h = dst.dx >> 16;
-        g_control_flags_03000940.bg3y_l = dst.dy;
-        g_control_flags_03000940.bg3y_h = dst.dy >> 16;
+        gDisplayRegisters.bg3pa = dst.pa;
+        gDisplayRegisters.bg3pb = dst.pb;
+        gDisplayRegisters.bg3pc = dst.pc;
+        gDisplayRegisters.bg3pd = dst.pd;
+        gDisplayRegisters.bg3x_l = dst.dx;
+        gDisplayRegisters.bg3x_h = dst.dx >> 16;
+        gDisplayRegisters.bg3y_l = dst.dy;
+        gDisplayRegisters.bg3y_h = dst.dy >> 16;
     }
 }

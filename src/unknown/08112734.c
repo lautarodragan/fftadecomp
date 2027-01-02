@@ -66,7 +66,7 @@ extern u32 func_081120CC(void *task, void *request, void *payload);
 extern u32 func_08112360(void *task, void *request, void *payload);
 extern u32 func_08112594(void *task, void *request, void *payload);
 extern u32 func_08112A60(void *task, void *request, void *payload);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                          void *descriptor, void *parent);
 extern void *func_080E03F8(void *, const void *, u32, u32, u32, void *);
 extern void *func_080E05DC(void *);
@@ -81,10 +81,10 @@ extern void *func_080D3904(void);
 extern void GetCamera(s16 *first, s16 *second);
 extern void *func_0800A654(u32 size);
 extern void func_0800A668(void *allocation);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void ShowMapLayers(void);
 extern void GetMapBackgrounds(u8 *first, u8 *second);
-extern u16 func_080035A8(u8 index);
+extern u16 GetBackgroundDisplayBit(u8 index);
 extern void SetCamera(s16 x, s16 y);
 extern void RequestMapRedraw(void);
 
@@ -135,14 +135,14 @@ u32 AdvanceAuthoredTargetSequence(void *owner, Request *request, State *state)
             extent.width = &state->width;
             extent.height = &state->height;
             d0.extent = &extent;
-            state->task0 = func_08005B6C(func_081112A0, 0x2C, &d0, owner);
+            state->task0 = CreateTask(func_081112A0, 0x2C, &d0, owner);
             request->phase++;
         }
         break;
     case 0x102:
         if (state->ready) {
             d1.first = state->unknown_10;
-            state->task1 = func_08005B6C(func_0811166C, 0x400, &d1, owner);
+            state->task1 = CreateTask(func_0811166C, 0x400, &d1, owner);
             request->phase++;
         }
         break;
@@ -152,7 +152,7 @@ u32 AdvanceAuthoredTargetSequence(void *owner, Request *request, State *state)
             state->task1 = func_080E051C(state->task1);
             if (state->task1 == 0) {
                 d2.first = state->unknown_10;
-                state->task2 = func_08005B6C(func_08111A5C, 0x330, &d2, owner);
+                state->task2 = CreateTask(func_08111A5C, 0x330, &d2, owner);
                 request->phase++;
             }
         }
@@ -161,7 +161,7 @@ u32 AdvanceAuthoredTargetSequence(void *owner, Request *request, State *state)
         state->task2 = func_080E051C(state->task2);
         if (state->task2 == 0) {
             d3.first = state->unknown_10;
-            state->task3 = func_08005B6C(func_081120CC, 0x50, &d3, owner);
+            state->task3 = CreateTask(func_081120CC, 0x50, &d3, owner);
             request->phase++;
         }
         break;
@@ -169,9 +169,9 @@ u32 AdvanceAuthoredTargetSequence(void *owner, Request *request, State *state)
         state->task3 = func_080E051C(state->task3);
         if (state->task3 == 0) {
             state->buffer = func_0800A654(0xC0);
-            func_0814186C(data_03003862, state->buffer, 0x5F);
-            func_0814186C(func_080D3904(), data_03003862, 0x5F);
-            state->task4 = func_08005B6C(func_08112360, 0x30, &d4, owner);
+            CpuSet(data_03003862, state->buffer, 0x5F);
+            CpuSet(func_080D3904(), data_03003862, 0x5F);
+            state->task4 = CreateTask(func_08112360, 0x30, &d4, owner);
             request->phase++;
         }
         break;
@@ -180,7 +180,7 @@ u32 AdvanceAuthoredTargetSequence(void *owner, Request *request, State *state)
         if (state->task4 == 0) {
             d5.width = state->width;
             d5.height = state->height;
-            state->task5 = func_08005B6C(func_08112594, 0x2C, &d5, owner);
+            state->task5 = CreateTask(func_08112594, 0x2C, &d5, owner);
             request->phase++;
         }
         break;
@@ -188,7 +188,7 @@ u32 AdvanceAuthoredTargetSequence(void *owner, Request *request, State *state)
         state->task5 = func_080E051C(state->task5);
         if (state->task5 == 0) {
             d6.first = &state->ready;
-            state->task6 = func_08005B6C(func_08112A60, 0x14, &d6, owner);
+            state->task6 = CreateTask(func_08112A60, 0x14, &d6, owner);
             request->phase++;
         }
         break;
@@ -199,13 +199,13 @@ u32 AdvanceAuthoredTargetSequence(void *owner, Request *request, State *state)
 
             ShowMapLayers();
             GetMapBackgrounds(&first, &second);
-            g_control_flags_03000940.display |= func_080035A8(first);
-            g_control_flags_03000940.display |= func_080035A8(second);
+            gDisplayRegisters.display |= GetBackgroundDisplayBit(first);
+            gDisplayRegisters.display |= GetBackgroundDisplayBit(second);
             SetCamera(state->x, state->y);
             RequestMapRedraw();
             func_08115ACC(state->argument);
             state->fade = func_080DFD68(0, 30, owner);
-            func_0814186C(state->buffer, data_03003862, 0x5F);
+            CpuSet(state->buffer, data_03003862, 0x5F);
             func_0800A668(state->buffer);
             request->phase++;
         }

@@ -103,7 +103,7 @@ extern void func_080DB838(void *);
 extern u8 func_080D8B4C(void);
 extern u8 func_080E0570(void **, u16);
 extern u32 func_0810A6E8(void *, void *, void *);
-extern void *func_08005B6C(u32 (*callback)(void *, void *, void *), u32,
+extern void *CreateTask(u32 (*callback)(void *, void *, void *), u32,
                            Descriptor0810A850 *, void *);
 extern u8 func_080DD580(void *);
 extern void *func_080DBA5C(void *);
@@ -156,18 +156,18 @@ u32 func_0810A850(void *task, Descriptor0810A850 *descriptor,
         if (payload->ready == 0)
             break;
         payload->first_child = func_080D3E9C(data_0894DE60, task);
-        g_control_flags_03000940.winin_lo = 0x1f;
-        g_control_flags_03000940.winin_hi = 0x3f;
-        g_control_flags_03000940.winout_lo = 0x1f;
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 0xff;
-        g_control_flags_03000940.win1h_hi = 0;
-        g_control_flags_03000940.win1h_lo = 0;
-        g_control_flags_03000940.win1v_hi = 0;
-        g_control_flags_03000940.win1v_lo = -1;
-        g_control_flags_03000940.display |= 0x6000;
+        gDisplayRegisters.winin_lo = 0x1f;
+        gDisplayRegisters.winin_hi = 0x3f;
+        gDisplayRegisters.winout_lo = 0x1f;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 0xff;
+        gDisplayRegisters.win1h_hi = 0;
+        gDisplayRegisters.win1h_lo = 0;
+        gDisplayRegisters.win1v_hi = 0;
+        gDisplayRegisters.win1v_lo = -1;
+        gDisplayRegisters.display |= 0x6000;
         func_080DBDC8(payload->object, &payload->x, &payload->y);
         corner = func_080DBC88(payload->object);
         payload->x += offsets.entry[corner].x;
@@ -200,7 +200,7 @@ u32 func_0810A850(void *task, Descriptor0810A850 *descriptor,
         payload->first_child = func_080D3F08(payload->first_child);
         if (payload->first_child != 0)
             break;
-        g_control_flags_03000940.display &= 0x9fff;
+        gDisplayRegisters.display &= 0x9fff;
         func_080D4020();
         payload->second_child = func_080D4704(data_0894AC90, task);
         descriptor->phase++;
@@ -237,7 +237,7 @@ u32 func_0810A850(void *task, Descriptor0810A850 *descriptor,
         params.index = payload->index;
         params.variant = payload->mode;
         params.actor = payload->actor_object;
-        payload->children[slot] = func_08005B6C(func_0810A6E8, 0x24, &params,
+        payload->children[slot] = CreateTask(func_0810A6E8, 0x24, &params,
             task);
         payload->index++;
         if (payload->index == payload->count) {

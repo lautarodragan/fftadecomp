@@ -8,14 +8,10 @@
 .thumb_set AdvanceCurrentSequenceState, 0x080d38b5
 .global AdvanceSequenceMotion
 .thumb_set AdvanceSequenceMotion, 0x080e064d
-.global CopySequenceBytes
-.thumb_set CopySequenceBytes, 0x081443fd
 .global CountSequenceTargets
 .thumb_set CountSequenceTargets, 0x080dd495
 .global CreateInitialSequence
 .thumb_set CreateInitialSequence, 0x080e03f9
-.global CreateOppositePhaseTask
-.thumb_set CreateOppositePhaseTask, 0x08005b6d
 .global CreatePositionSequence
 .thumb_set CreatePositionSequence, 0x080ddf69
 .global CreateSecondarySequence
@@ -56,10 +52,6 @@
 .thumb_set ReleaseSequenceActor, 0x080d4d15
 .global SecondarySequenceData
 .set SecondarySequenceData, 0x0839d3e8
-.global SequenceDisplayShadow
-.set SequenceDisplayShadow, 0x03000940
-.global SequenceMask
-.thumb_set SequenceMask, 0x080035a9
 .global SequenceResourceData
 .set SequenceResourceData, 0x0894da90
 .global SetSequenceActorMirror

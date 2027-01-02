@@ -37,9 +37,9 @@ typedef struct State080BB424 {
 
 extern const u8 data_08394648[];
 extern void func_080BB370(Entry080BB424 *);
-extern void func_08007AD0(Motion080BB424 *);
+extern void StepHoming(Motion080BB424 *);
 extern void WorldToScreen(s16, s16, s16, s16 *, s16 *);
-extern void func_080018A0(const void *, s32, s32, u32, u32, u32, u32,
+extern void DrawScaledSprite(const void *, s32, s32, u32, u32, u32, u32,
                           u32, u32, s16, s16, u16, u32);
 
 /* Complete target [0x080BB424, 0x080BB4F8): 212 bytes. */
@@ -52,8 +52,8 @@ u32 func_080BB424(State080BB424 *state)
     for (i = 0; i < state->count; i++, entry++) {
         if (entry->flags & 1) {
             func_080BB370(entry);
-            func_08007AD0(&entry->horizontal);
-            func_08007AD0(&entry->vertical);
+            StepHoming(&entry->horizontal);
+            StepHoming(&entry->vertical);
             entry->angle += entry->angle_step;
             entry->x = entry->horizontal.current_x >> 8;
             entry->y = entry->horizontal.current_y >> 8;
@@ -65,7 +65,7 @@ u32 func_080BB424(State080BB424 *state)
             s16 y;
 
             WorldToScreen(entry->x, entry->z, entry->y, &x, &y);
-            func_080018A0(data_08394648, x, y, 1, 0, 0, 0, 0, 6,
+            DrawScaledSprite(data_08394648, x, y, 1, 0, 0, 0, 0, 6,
                           0xC0, 0xC0, entry->angle << 8, 1);
         }
     }

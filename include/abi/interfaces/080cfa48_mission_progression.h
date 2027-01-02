@@ -31,8 +31,8 @@ extern u8 ReadSaveByte(u16 index);
 extern void WriteSaveByte(u16 index, u8 value);
 extern void ApplyMissionProgressSlot(u32 index) __asm__("IP03_ApplyMissionProgress");
 extern u32 GetSceneSelectorValueByIndex(u32 index);
-extern u32 NextRandom15(void);
-extern s32 SignedModulo(s32 value, s32 divisor);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32 value, s32 divisor);
 /* Symbol-only declarations: direct calls to retained, source-verified entries. */
 extern void PopulateEligibleMissionQueue(u32 refresh) __asm__("func_080CFCD0");
 extern u32 MissionQueueEventAllowed(u8 mode) __asm__("ResolveMissionEventGroupPolicy");

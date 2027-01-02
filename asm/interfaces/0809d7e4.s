@@ -4,5 +4,3 @@
 .thumb_set ClearRecordThroughCallback, 0x0814224d
 .global data_0200F740
 .set data_0200F740, 0x0200f740
-.global gMovementContextClear
-.set gMovementContextClear, 0x0836d4b8

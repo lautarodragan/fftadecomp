@@ -33,7 +33,7 @@ extern s32 UnitFlagHalfwordHasBit12(const struct PositionChoiceUnit *) __asm__("
 extern void *AllocateGlobalPoolBytes(u32) __asm__("AllocateGridCandidates");
 extern void ReleaseGlobalPoolAllocation(void *) __asm__("ReleaseGridCandidates");
 extern u32 ReadMovementValue(const struct PositionChoiceUnit *);
-extern u16 NextRandom15(void);
+extern u16 NextRandom(void);
 extern s32 CanActorStopAtBattleTile(struct PositionChoiceActor *,s32,s32) __asm__("IsGridPositionAvailable");
 extern s32 ChooseBattleDisplacementDirection(s8,s8) __asm__("ClassifyFacing");
 /* Mode 5 of AdvanceBattleChoiceMode. Bit12 retains its physical meaning;
@@ -70,7 +70,7 @@ s32 ChooseBattlePositionAwayFromUnitCluster(struct DistantPositionChoice *choice
         cluster_center_x=x/(actor_count-1);
         cluster_center_y=y/(actor_count-1);
         search_radius=ReadMovementValue(choice->actor->unit)/10;
-        search_radius-=(s16)NextRandom15()%((s16)(search_radius/3)+1);
+        search_radius-=(s16)NextRandom()%((s16)(search_radius/3)+1);
         best_center_distance=0;
         for(y=0;y<=BATTLE_POSITION_GRID_MAX;y++) {
             for(x=0;x<=BATTLE_POSITION_GRID_MAX;x++) {
@@ -99,7 +99,7 @@ s32 ChooseBattlePositionAwayFromUnitCluster(struct DistantPositionChoice *choice
             }
         }
         if(candidate_count) {
-            s16 selected=(s16)NextRandom15()%candidate_count;
+            s16 selected=(s16)NextRandom()%candidate_count;
 
             choice->x=candidates[selected].x;
             choice->y=candidates[selected].y;

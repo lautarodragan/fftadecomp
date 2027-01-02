@@ -21,7 +21,7 @@ typedef struct {
 } State0802EB58;
 
 extern State0802EB58 *gLawWindow;
-extern void func_08001CF0(const void *, s32, s32, u32, u32, u32, u32,
+extern void DrawFrontSprite(const void *, s32, s32, u32, u32, u32, u32,
                           u32, u32, u32, u32);
 
 /* Complete [0x0802EB58, 0x0802EC24): 204 bytes, 91 instructions. */
@@ -31,12 +31,12 @@ void DrawAddedLawName(void)
         if (++gLawWindow->phase > 15)
             gLawWindow->phase = 0;
 
-        func_08001CF0(gLawWindow->left,
+        DrawFrontSprite(gLawWindow->left,
                       gLawWindow->x + (gLawWindow->phase >> 1) - 8,
                       gLawWindow->y, 0, 0, 0, 0, 0, 0, 0, 0);
-        func_08001CF0(gLawWindow->right, gLawWindow->x + 8,
+        DrawFrontSprite(gLawWindow->right, gLawWindow->x + 8,
                       gLawWindow->y, 0, 0, 0, 0, 0, 0, 0, 0);
-        func_08001CF0(gLawWindow->center, gLawWindow->x,
+        DrawFrontSprite(gLawWindow->center, gLawWindow->x,
                       gLawWindow->y, 0, 0, 0, 0, 0, 0, 0, 0);
     }
 }

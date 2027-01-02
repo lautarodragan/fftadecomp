@@ -13,12 +13,12 @@ typedef struct __attribute__((packed)) {
     volatile u8 left : 8;
 } WindowLine;
 
-extern void *func_08005BFC(void *task);
+extern void *GetTaskData(void *task);
 extern void *func_0800C614(const struct Object0800C614 *object);
 
 void func_080DA968(void *task, u16 x, u16 y, u16 width, u16 height)
 {
-    DrawingState *state = func_08005BFC(task);
+    DrawingState *state = GetTaskData(task);
     WindowLine *lines = func_0800C614(state->object);
     s16 left;
     s16 right;

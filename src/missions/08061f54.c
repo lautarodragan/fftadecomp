@@ -38,8 +38,8 @@ typedef struct {
 
 extern RosterSelectionControllerView *gRosterSelectionController __asm__("data_0200F450");
 extern RosterSelectionUnitView gRosterSelectionUnits[ROSTER_SELECTION_UNIT_COUNT] __asm__("g_state_02000080");
-extern void (*gRosterSelectionClearCallbacks[])(void *destination, u32 bytes) __asm__("g_callbacks_0836D4B8");
-extern void (*gRosterSelectionCopyCallback)(void *destination, const void *source, u32 bytes) __asm__("data_0836D4BC");
+extern void (*gClearBytes[])(void *destination, u32 bytes);
+extern void (*gCopyBytes)(void *destination, const void *source, u32 bytes);
 extern const u8 gRosterJobUnlockRequirements[][2][2] __asm__("data_085231A4");
 extern void ClearUnitEquipmentForJobChange(void *unit) __asm__("func_080CB4C0");
 extern const void *ResolveUnitReferenceFromOriginal(const void *unit) __asm__("func_080CA1BC");
@@ -66,7 +66,7 @@ void ApplyRosterSelectionAndJobUnlocks(u8 enabled)
         for (unit = gRosterSelectionUnits, i = 0; i < ROSTER_SELECTION_UNIT_COUNT; i++, unit++) {
             if (destination == unit) {
                 ClearUnitEquipmentForJobChange(unit);
-                gRosterSelectionClearCallbacks[0](unit, sizeof(*unit));
+                gClearBytes[0](unit, sizeof(*unit));
                 break;
             }
         }
@@ -84,7 +84,7 @@ void ApplyRosterSelectionAndJobUnlocks(u8 enabled)
     SetGameFlag(0x3E, 1);
     ClearUnitEquipmentForJobChange(source);
     SetGameFlag(0x3E, 0);
-    gRosterSelectionCopyCallback(unit, source, sizeof(*unit));
+    gCopyBytes(unit, source, sizeof(*unit));
     unit->y = 0;
     unit->x = 0;
     unit->unknown_fa = 0;

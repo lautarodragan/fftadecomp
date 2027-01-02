@@ -29,7 +29,7 @@ extern u32 func_080DCD08(u8 selector, void **destination, void **argument);
 extern void WorldToMap(s16 first, s16 second, s16 third,
                         s16 *first_output, s16 *second_output,
                         s16 *third_output);
-extern s32 func_08141870(s32 first, s32 second);
+extern s32 Div(s32 first, s32 second);
 
 void func_080DBDEC(u8 selector, void **argument, s16 *first_output,
                    s16 *second_output, s16 *third_output)
@@ -58,9 +58,9 @@ void func_080DBDEC(u8 selector, void **argument, s16 *first_output,
         third_sum += third;
     }
     func_0800A668(list);
-    first_sum = func_08141870(first_sum, count);
-    second_sum = func_08141870(second_sum, count);
-    third_sum = func_08141870(third_sum, count);
+    first_sum = Div(first_sum, count);
+    second_sum = Div(second_sum, count);
+    third_sum = Div(third_sum, count);
     *first_output = first_sum;
     *second_output = second_sum;
     if (third_output != 0)

@@ -38,8 +38,6 @@
 .thumb_set PollPositionedDefinitionTask, 0x080d6135
 .global ProjectDefinitionRecord
 .thumb_set ProjectDefinitionRecord, 0x080dd749
-.global ReadDisplayHighMaskWord
-.thumb_set ReadDisplayHighMaskWord, 0x080035a9
 .global ReleaseDefinitionPalette
 .thumb_set ReleaseDefinitionPalette, 0x080d4769
 .global TestDefinitionRecord

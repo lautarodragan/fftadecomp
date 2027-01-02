@@ -29,7 +29,7 @@ typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 
 u32 func_080D9350(void *task, SchedulerDescriptor080D98D4 *descriptor,
                   void *payload);
-void *func_08005B6C(TaskCallback callback, u16 payload_size,
+void *CreateTask(TaskCallback callback, u16 payload_size,
                   void *descriptor, void *parent);
 
 void *func_080D98D4(u8 first, u16 second, u16 low, u16 high, void *value,
@@ -44,6 +44,6 @@ void *func_080D98D4(u8 first, u16 second, u16 low, u16 high, void *value,
     args.high = high;
     args.value = value;
     descriptor.args = &args;
-    return func_08005B6C((TaskCallback)func_080D9350, 0x150, &descriptor,
+    return CreateTask((TaskCallback)func_080D9350, 0x150, &descriptor,
                          parent);
 }

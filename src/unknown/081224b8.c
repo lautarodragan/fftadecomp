@@ -25,7 +25,7 @@ typedef struct {
     u16 mode;
 } ScriptState081224B8;
 
-extern ScriptState081224B8 g_state_0200F390;
+extern ScriptState081224B8 gTitleResult;
 extern void func_0802B8E8(void);
 extern u8 func_080C9540(u16 bit_index);
 extern void func_081258CC(void);
@@ -51,7 +51,7 @@ u32 func_081224B8(CommandState *state, const u8 *instruction)
         state->ready = 5;
         break;
     case 9:
-        if (g_state_0200F390.mode == 3 || func_080C9540(0x40))
+        if (gTitleResult.mode == 3 || func_080C9540(0x40))
             return 0x110;
         func_081258CC();
         if (CountSentences() == 0)

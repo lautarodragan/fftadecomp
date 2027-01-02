@@ -32,12 +32,12 @@ extern void CleanupOpeningInputs(void);
 extern TaskNode *PollOpeningInitial(TaskNode *);
 extern u32 CountOpeningTargets(void *,u8);
 extern TaskNode *CreateOpeningActorSequence(void *,void **,u16,u8,u8 *,const void *,u16,u16,TaskNode *);
-extern void *CopyOpeningParameters(void *,const void *,u32);
+extern void *memcpy(void *,const void *,u32);
 extern void ProjectOpeningActor(void *,s16 *,s16 *);
 extern TaskNode *CreateOpeningProjected(s32,s32,s32,u32,u32,void *,const void *,TaskNode *);
 extern u32 OpeningPositionChild(TaskNode *,struct OpeningActionEvent *,void *);
 extern u32 OpeningTargetChild(TaskNode *,struct OpeningActionEvent *,void *);
-extern TaskNode *CreateOpeningTask(u32 (*)(TaskNode *,struct OpeningActionEvent *,void *),u32,struct OpeningActionEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct OpeningActionEvent *,void *),u32,struct OpeningActionEvent *,TaskNode *);
 extern TaskNode *CreateOpeningSequence(const void *,TaskNode *,u16);
 extern TaskNode *CreateOpeningStage(const void *,u8,u16,u16,TaskNode *);
 extern TaskNode *PollOpeningSequence(TaskNode *);
@@ -92,7 +92,7 @@ u32 OriginalActionCallback_000F41C8(TaskNode *task,struct OpeningActionEvent *ev
         u8 *copy_destination;
         u8 *parameters;
         copy_destination=opening_parameters;
-        CopyOpeningParameters(copy_destination,(const void *)data_08149D10,3);
+        memcpy(copy_destination,(const void *)data_08149D10,3);
         complete=work->complete;
         parameters=copy_destination;
         /* The copied buffer gets its distinct post-call reading lifetime. */
@@ -120,7 +120,7 @@ u32 OriginalActionCallback_000F41C8(TaskNode *task,struct OpeningActionEvent *ev
             ;
             opening_event.parameter=parameters[index];
             opening_event.variant=index;
-            work->opening[index]=CreateOpeningTask(OpeningPositionChild,28,&opening_event,task);
+            work->opening[index]=CreateTask(OpeningPositionChild,28,&opening_event,task);
             next_index=index+1;
             /* Raw ADD result is consumed before publishing the LOW8 index. */
             ;
@@ -153,7 +153,7 @@ u32 OriginalActionCallback_000F41C8(TaskNode *task,struct OpeningActionEvent *ev
         slot=((0U-bits)|bits)>>31;
         target_event.parameter=work->ordinal;
         target_event.argument=GetOpeningTarget(work->record,work->ordinal);
-        targets[slot]=CreateOpeningTask(OpeningTargetChild,40,&target_event,task);
+        targets[slot]=CreateTask(OpeningTargetChild,40,&target_event,task);
         work->delay=50;
         work->ordinal++;
         if(work->ordinal==work->target_count) event->phase++;

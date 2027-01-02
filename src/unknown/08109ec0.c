@@ -58,9 +58,9 @@ extern const u8 data_088F5AFC[];
 extern const u8 data_0894DC90[];
 extern const u8 data_083A1A30[];
 extern const u8 data_083A1A50[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);
@@ -76,8 +76,8 @@ extern void *func_080D5CC0(const void *, u16, s16, s16, s16, u8, u8, u8);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *RemoveSpriteIfFinished(void *);
 extern void func_080D73AC(const void *, u8, u8, s16, s16, u8);
-extern u32 func_080035A8(u8);
-extern void func_08003620(u8);
+extern u32 GetBackgroundDisplayBit(u8);
+extern void SetDisplayMode(u8);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080DCFE4(void *, const void *, u8, u16, u16, void *, u16);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
@@ -106,7 +106,7 @@ u32 func_08109EC0(void *task, Descriptor08109EC0 *descriptor,
         if (descriptor->flags & 2)
             payload->alternate = 1;
         zero = 0;
-        func_0814186C(&zero, data_0600FFC0, 0x01000020);
+        CpuSet(&zero, data_0600FFC0, 0x01000020);
         payload->initial_task = func_080E03F8(payload->actor,
             data_083A1A00, mode, 0, 0, task);
         break;
@@ -152,12 +152,12 @@ u32 func_08109EC0(void *task, Descriptor08109EC0 *descriptor,
         func_080D73AC(data_088F5AFC, 0, 2, payload->x,
             (s16)(payload->y - 24), 0);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
-        func_08003620(1);
+        SetDisplayMode(1);
         payload->fade_task = func_080D3E9C(data_0894DC90, task);
         payload->object_task = func_080DCFE4(payload->actor_object,
             data_083A1A30, 12, 50, 12, task, 50);
@@ -176,12 +176,12 @@ u32 func_08109EC0(void *task, Descriptor08109EC0 *descriptor,
         if (payload->fade_task != 0)
             break;
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags &= ~mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
-        func_08003620(0);
+        SetDisplayMode(0);
         if (func_080DE1F0(payload->watch) == 0)
             break;
         payload->object_task = func_080DBA5C(payload->object_task);

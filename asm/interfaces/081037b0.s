@@ -34,5 +34,3 @@
 .thumb_set func_081031AC, 0x081031ad
 .global func_08103510
 .thumb_set func_08103510, 0x08103511
-.global memcpy
-.thumb_set memcpy, 0x081443fd

@@ -15,9 +15,9 @@ typedef struct {
 } State0801DB3C;
 
 extern State0801DB3C gMapGrid;
-extern u16 data_03003860;
+extern u16 gPaletteBuffer;
 extern u16 gBackdropColors[];
-extern void func_08000D48(u32 channel, const void *source,
+extern void StartHBlankDma(u32 channel, const void *source,
                           void *destination, u32 control);
 
 /* Target [0x0801DB3C, 0x0801DB78), 60 complete bytes:
@@ -25,8 +25,8 @@ extern void func_08000D48(u32 channel, const void *source,
 void StartBackdrop(void)
 {
     if (gMapGrid.field_12 != 0xFF) {
-        data_03003860 = gBackdropColors[0];
-        func_08000D48(2, gBackdropColors + 1, (void *)0x05000000, 0x20400001);
+        gPaletteBuffer = gBackdropColors[0];
+        StartHBlankDma(2, gBackdropColors + 1, (void *)0x05000000, 0x20400001);
         gMapGrid.field_10 = 1;
     }
 }

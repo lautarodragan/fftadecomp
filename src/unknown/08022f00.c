@@ -21,17 +21,17 @@ struct PaletteRuntime {
 };
 typedef char PalettePointerAt92[((u32)&((struct PaletteRuntime *)0)->palette) == 92 ? 1 : -1];
 typedef void (*PaletteCallback)(u16 *, u32);
-extern void RetailCall_080076f4(struct TransitionState *);
-extern u32 RetailCall_08007894(const struct TransitionState *);
-extern s32 RetailCall_08007a60(u32);
+extern void StepLine16(struct TransitionState *);
+extern u32 IsLineDone16(const struct TransitionState *);
+extern s32 Cos(u32);
 extern void StartBackdrop(void);
 extern void StopBackdrop(void);
 extern void RetailCall_08022e58(void);
 
 extern struct TransitionState data_0200F3D4;
-extern struct PaletteRuntime g_state_0200F390;
-extern const PaletteCallback g_callbacks_0836D4B8[];
-extern u16 data_03003860[];
+extern struct PaletteRuntime gTitleResult;
+extern const PaletteCallback gClearBytes[];
+extern u16 gPaletteBuffer[];
 
 /* Halfword-sized, so that a loaded color is not already a zero-extended word. */
 struct HalfColor { u16 value; } __attribute__((packed, aligned(2)));
@@ -64,7 +64,7 @@ u32 CoreGlobal36_00022F00(u8 mode)
 
         if (--owner->mode_counter == 255)
             StartBackdrop();
-        if (RetailCall_08007894(curve) != 0) {
+        if (IsLineDone16(curve) != 0) {
             RetailCall_08022e58();
             return 1;
         }
@@ -75,19 +75,19 @@ u32 CoreGlobal36_00022F00(u8 mode)
 
         if (--owner->mode_counter == 255)
             StopBackdrop();
-        if (RetailCall_08007894(curve) != 0) {
-            g_callbacks_0836D4B8[0](data_03003860, 1024);
+        if (IsLineDone16(curve) != 0) {
+            gClearBytes[0](gPaletteBuffer, 1024);
             return 1;
         }
         break;
     }
     }
-    RetailCall_080076f4(curve);
-    first = g_state_0200F390.palette;
+    StepLine16(curve);
+    first = gTitleResult.palette;
     second = first + 256;
-    first_output = data_03003860;
+    first_output = gPaletteBuffer;
     second_output = OffsetColors(first_output, 512);
-    distance = 32 - ((s16)RetailCall_08007a60((u8)(64 / (s16)curve->target_second * (s16)curve->first)) >> 3);
+    distance = 32 - ((s16)Cos((u8)(64 / (s16)curve->target_second * (s16)curve->first)) >> 3);
     for (remaining = 255; remaining >= 0; --remaining, ++first, ++second) {
         color = *(const struct HalfColor *)first;
         *first_output++ = SCALED_COLOR(32 - distance);

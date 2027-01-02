@@ -19,7 +19,7 @@ extern void ReleaseActorPendingData(struct ContentActor *actor);
 extern void DetachActorResource(void *resource, void *attachment);
 extern void DestroyActorResource(void *resource);
 extern void ReleaseActorVisual(void *resource);
-extern void FreeActorStorage(void *pool, void *allocation);
+extern void FreeMemory(void *pool, void *allocation);
 
 
 
@@ -41,6 +41,6 @@ void *DisposeBattleContentActor(struct ContentActor *actor)
         ReleaseActorVisual(actor->resource_84);
     if (actor->resource_88 != 0)
         ReleaseActorVisual(actor->resource_88);
-    FreeActorStorage(actor->owner->pool, actor);
+    FreeMemory(actor->owner->pool, actor);
     return unit;
 }

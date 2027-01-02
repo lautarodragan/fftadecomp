@@ -49,8 +49,8 @@ typedef struct {
     u32 input;
 } Payload080F543C;
 
-extern u16 g_control_flags_03000940;
-extern u32 func_080035A8(u8 index);
+extern u16 gDisplayRegisters;
+extern u32 GetBackgroundDisplayBit(u8 index);
 extern void func_080D38B4(void);
 extern void *func_080D3E9C(const void *resource, void *parent);
 extern void *func_080D3F08(void *task);
@@ -135,10 +135,10 @@ u32 func_080F543C(void *task, Descriptor080F543C *descriptor,
             payload->resource_task = func_080D3E9C((const void *)ADDRESS_0894D6D4,
                                                   task);
             {
-                u32 mask = func_080035A8(2);
-                u16 flags = g_control_flags_03000940;
+                u32 mask = GetBackgroundDisplayBit(2);
+                u16 flags = gDisplayRegisters;
                 flags |= mask;
-                g_control_flags_03000940 = flags;
+                gDisplayRegisters = flags;
             }
             descriptor->phase++;
         }
@@ -151,8 +151,8 @@ u32 func_080F543C(void *task, Descriptor080F543C *descriptor,
         if (payload->resource_task)
             break;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         payload->object_task = func_080DBB14(payload->object, 5, 12, 0, task);
         payload->later_timeline_task = func_080D4704((const void *)ADDRESS_08948684,
@@ -178,10 +178,10 @@ u32 func_080F543C(void *task, Descriptor080F543C *descriptor,
         payload->resource_task = func_080D3E9C((const void *)ADDRESS_0894D6D4, task);
         func_080D3F84(payload->resource_task, 8, 255);
         {
-            u32 mask = func_080035A8(3);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(3);
+            u16 flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         descriptor->phase++;
         break;
@@ -193,8 +193,8 @@ u32 func_080F543C(void *task, Descriptor080F543C *descriptor,
         if (payload->resource_task)
             break;
         {
-            u32 mask = func_080035A8(3);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(3);
+            gDisplayRegisters &= ~mask;
         }
         payload->object_task = func_080DBB14(payload->object, 8, 12, 0, task);
         payload->later_timeline_task = func_080D4704((const void *)ADDRESS_0894AD30,

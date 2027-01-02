@@ -1,5 +1,5 @@
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 
 typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *owner;u8 unknown08[12];u16 definition,variant;u8 unknown18[4];};
@@ -15,15 +15,15 @@ extern TaskNode * CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
 extern TaskNode * CreateDefinitionPaletteTask(const void *,TaskNode *);
 extern TaskNode * CreateDefinitionControlTask(u8,u8,u8,const void *,TaskNode *);
 extern void SetDefinitionControlPair(TaskNode *,u8,u8,u8);
-extern TaskNode * CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode * CreateTask(const void *,u16,const void *,TaskNode *);
 extern TaskNode * CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
 extern void ClearRelatedRecordFlags(void *);
 extern TaskNode * PollAndReleasePositionedDefinitionTask(TaskNode *);
 extern TaskNode * PollDefinitionAuxiliary(TaskNode *);
 extern TaskNode * PollDefinitionPalette(TaskNode *);
 extern void BeginDefinitionControlRelease(TaskNode *);
-extern u32 ReadDisplayHighMaskWord(u8);
-extern void RemoveCurrentGroupTask(TaskNode *);
+extern u32 GetBackgroundDisplayBit(u8);
+extern void DestroyTask(TaskNode *);
 extern void RemoveDefinitionControlTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern TaskNode * CreateActionEffectChild(void *,u8,TaskNode *);
@@ -68,7 +68,7 @@ s32 AdvanceAuthoredTimedOwnerFlagSequence(TaskNode *parent,struct SequenceEvent 
   work->control=CreateDefinitionControlTask(1,2,0,gControlSequence,parent);
   SetDefinitionControlPair(work->control,0,4,155);
   SetDefinitionControlPair(work->control,1,64,111);
-  work->child=CreateDefinitionTask(gChildEntry,8,child_event,parent);
+  work->child=CreateTask(gChildEntry,8,child_event,parent);
   work->stage=CreateDefinitionStageTask(gStageSequence,10,4,0,parent);
   work->timer=301;
   ++event->phase;
@@ -88,8 +88,8 @@ s32 AdvanceAuthoredTimedOwnerFlagSequence(TaskNode *parent,struct SequenceEvent 
   if(work->palette!=0) ready=0;
   if(ready==0) break;
   BeginDefinitionControlRelease(work->control);
-  SHADOW.display&=~ReadDisplayHighMaskWord(2);
-  RemoveCurrentGroupTask(work->child);
+  SHADOW.display&=~GetBackgroundDisplayBit(2);
+  DestroyTask(work->child);
   work->child=0;
   ++event->phase;
   break;

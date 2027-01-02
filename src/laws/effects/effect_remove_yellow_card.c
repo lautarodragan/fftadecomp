@@ -9,7 +9,7 @@ typedef struct {
     u16 flags;              /* 0x10: only asked */
 } EffectContext;
 
-extern void (*const gClearBytes[])(void *destination, u32 size) __asm__("g_callbacks_0836D4B8");
+extern void (*const gClearBytes[])(void *destination, u32 size);
 extern u8 UnitHasYellowCard(Unit *unit) __asm__("func_080C832C");
 extern u8 ReadSaveByte(u16 index) __asm__("func_080C95A8");
 

@@ -56,7 +56,7 @@ extern void *func_080D6098(s16 x, s16 y, s16 z, u8 mode, u16 count,
 extern void *func_080DFD8C(const void *records, u8 count, u16 flags,
                            u16 delay, void *parent);
 extern u32 func_080E0CC4(void *task, void *descriptor, void *payload);
-extern void *func_08005B6C(u32 (*callback)(void *task, void *descriptor,
+extern void *CreateTask(u32 (*callback)(void *task, void *descriptor,
                                            void *payload),
                            u16 payload_size, void *descriptor, void *parent);
 extern void func_080DE2D0(u8 selector, void *skip, void *argument);
@@ -65,8 +65,8 @@ extern void *func_080DBA5C(void *object);
 extern void *func_080E051C(void *object);
 extern void *func_080DF9AC(u8 selector, void *object, void *argument,
                            u16 duration, u16 first, void *parent);
-extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08141868(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
 
 /*
  * Clear two runs of the palette buffer and the last two tiles at 0x0600FFC0:
@@ -84,15 +84,15 @@ static inline void clear_layers(void)
 {
     {
         u16 tmp = 0;
-        func_0814186C(&tmp, data_03003920, 0x01000040);
+        CpuSet(&tmp, data_03003920, 0x01000040);
     }
     {
         u16 tmp = 0;
-        func_0814186C(&tmp, data_03003920 + 0x100, 0x01000070);
+        CpuSet(&tmp, data_03003920 + 0x100, 0x01000070);
     }
     {
         volatile u32 tmp = 0;
-        func_08141868((void *)&tmp, (void *)0x0600FFC0, 0x01000010);
+        CpuFastSet((void *)&tmp, (void *)0x0600FFC0, 0x01000010);
     }
 }
 
@@ -125,7 +125,7 @@ u32 func_080E11C4(void *task, Descriptor080E11C4 *descriptor, Work080E11C4 *work
                                            4, 0, task);
         transition.selector = work->selector;
         transition.object = work->object;
-        work->transition_child = func_08005B6C(func_080E0CC4, 0x2C,
+        work->transition_child = CreateTask(func_080E0CC4, 0x2C,
                                                &transition, task);
         func_080DE2D0(6, 0, work->object);
         descriptor->phase++;

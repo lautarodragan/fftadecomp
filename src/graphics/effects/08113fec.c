@@ -38,7 +38,7 @@ extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern u8 IsCameraMoving(void);
 extern void *func_080D3E9C(const void *, void *);
 extern void GetMapBackgrounds(u8 *, u8 *);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void func_080DBED4(u8, u8, void *, void *);
 extern void GetMapPixelBounds(s16 *);
 extern void *func_080D89D0(u8, u8, u8, u8, u16, u16, void *, void *, u16,
@@ -48,11 +48,11 @@ extern void *func_080D3F08(void *);
 extern void *func_080D8AEC(void *);
 extern void func_08115A1C(u32, u16, u16, s16 *, s16 *);
 extern void *func_080D3AF8(void);
-extern void func_08000B20(void *, u16, u32, u16);
+extern void QueueDmaFill16(void *, u16, u32, u16);
 extern const u8 *GetBackdropSource(s16);
 extern void SetBackdropColors(const u16 *);
 extern u8 *GetBackdropColors(void);
-extern void func_08148318(const u16 *, u16 *, u16, u8);
+extern void DarkenColors(const u16 *, u16 *, u16, u8);
 
 static inline void get_map_bounds(MapBounds *bounds)
 {
@@ -83,8 +83,8 @@ u32 func_08113FEC(void *task, Descriptor *descriptor, Payload *payload)
         if (IsCameraMoving())
             break;
         GetMapBackgrounds(&first_layer, &second_layer);
-        g_control_flags_03000940.display &= ~func_080035A8(first_layer);
-        g_control_flags_03000940.display &= ~func_080035A8(second_layer);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(first_layer);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(second_layer);
         func_080DBED4(0, 0, 0, 0);
         {
             MapBounds bounds;
@@ -96,8 +96,8 @@ u32 func_08113FEC(void *task, Descriptor *descriptor, Payload *payload)
         }
         func_080D8B18((u32)payload->map_task, (u32)&payload->rows);
         payload->script = func_080D3E9C(data_083A3988, task);
-        g_control_flags_03000940.bldcnt_lo = 255;
-        g_control_flags_03000940.bldy_lo = 8;
+        gDisplayRegisters.bldcnt_lo = 255;
+        gDisplayRegisters.bldy_lo = 8;
         SetBackdropColors((const u16 *)GetBackdropSource(-1));
         descriptor->phase++;
         break;
@@ -109,10 +109,10 @@ u32 func_08113FEC(void *task, Descriptor *descriptor, Payload *payload)
         payload->script = func_080D3F08(payload->script);
         if (payload->script)
             break;
-        func_08148318((const u16 *)GetBackdropColors(), payload->palette, 160, 4);
+        DarkenColors((const u16 *)GetBackdropColors(), payload->palette, 160, 4);
         SetBackdropColors(payload->palette);
-        g_control_flags_03000940.bldcnt_lo = 0;
-        func_08000B20(func_080D3AF8(), 0x3FF, (u32)data_06007800, 0x400);
+        gDisplayRegisters.bldcnt_lo = 0;
+        QueueDmaFill16(func_080D3AF8(), 0x3FF, (u32)data_06007800, 0x400);
         descriptor->phase++;
         break;
     case 0x103:

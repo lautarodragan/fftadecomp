@@ -45,10 +45,10 @@ typedef void (*CopyFunction)(void *destination, const void *source, u32 size);
 
 extern u8 data_02005070[];
 extern u8 data_03003B20[];
-extern CopyFunction data_0836D4BC[];
+extern CopyFunction gCopyBytes[];
 extern const u8 data_08391576[];
 
-/* The size word that func_080CB808 returns from func_0800588C. */
+/* The size word that func_080CB808 returns from GetDecompressedSize. */
 extern u32 func_080CB808(Unit *unit);
 extern const u8 *func_080CB928(Unit *unit);
 extern u8 *func_080CB868(u8 *buffer, Unit *unit);
@@ -57,14 +57,14 @@ extern void func_080CB8D4(void *object, u8 index);
 extern u32 func_08022080(u32 count);
 extern u8 *func_08121B64(u32 size);
 extern void func_08121B78(u8 *storage);
-extern u8 *func_080070C8(u8 *storage, u32 byte_count);
-extern void func_0800718C(u8 *heap);
+extern u8 *InitializeHeap(u8 *storage, u32 byte_count);
+extern void DisposeHeap(u8 *heap);
 extern ListOwner *func_08021A3C(void *allocator, u16 first, u16 second,
                                 u16 third, u16 fourth);
 extern void *func_08021AD0(ListOwner *owner);
 extern ListObject *func_08021B1C(ListOwner *owner);
 extern void func_08021B54(ListObject *resource);
-extern void func_08000ADC(Transfer *entry, const void *source,
+extern void QueueDmaCopy32(Transfer *entry, const void *source,
                           void *destination, u16 words);
 extern u16 func_08022238(Unit *unit, u8 *output);
 extern void *func_08021618(ListObject *resource, void *instance, u32 x, u32 y,
@@ -75,10 +75,10 @@ extern void func_08021E7C(ListOwner *owner);
 extern void func_08021E64(void *instance, u8 value);
 extern void func_08021F18(ListObject *resource, s32 x, s32 y, u8, u8, u8, u8,
                           u8, u8, u8);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
+extern void DrawSprite(const void *source, s32 x, s32 y, u8 variant,
                           u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
                           u32 value, u8 mode, const void *transform);
-extern void func_08001CF0(const void *source, s32 x, s32 y, u8 mode,
+extern void DrawFrontSprite(const void *source, s32 x, s32 y, u8 mode,
                           u8 first_flag, u8 second_flag, u8 third_flag,
                           u8 fourth_flag, u32 value, u8 count, u32 extra);
 
@@ -93,7 +93,7 @@ static inline void create_sprite(PortraitTask *portrait)
     u16 size = func_08022080(1);
 
     portrait->storage = func_08121B64(size);
-    portrait->heap = func_080070C8(portrait->storage, size);
+    portrait->heap = InitializeHeap(portrait->storage, size);
     portrait->owner = func_08021A3C(portrait->heap, 0x2C0, 0x2E0, 0, 0);
     portrait->resource = func_08021B1C(portrait->owner);
 }
@@ -105,7 +105,7 @@ static inline void destroy_sprite(PortraitTask *portrait)
     {
         func_08021B54(portrait->resource);
         func_08021AD0(portrait->owner);
-        func_0800718C(portrait->heap);
+        DisposeHeap(portrait->heap);
         func_08121B78(portrait->storage);
         portrait->storage = 0;
     }
@@ -124,14 +124,14 @@ static inline void draw_sprite(PortraitTask *portrait)
         func_08021E64(portrait->instance, portrait->variant);
         func_08021F18(portrait->resource, 72, 88, 0, 0, 0, 0, 0, 0, 0);
         if (portrait->pose == 8)
-            func_08001F34(data_08391576, 72, 88, 0, 0, 0, 1, 0, 0, 0, 0);
+            DrawSprite(data_08391576, 72, 88, 0, 0, 0, 1, 0, 0, 0, 0);
     }
 }
 
 static inline void draw_image(PortraitTask *portrait)
 {
     if (portrait->panel->mode == 3 && portrait->image)
-        func_08001CF0(portrait->image, 200, 142, 0, 0, 1, 0, 0, 0x240, 1, 0);
+        DrawFrontSprite(portrait->image, 200, 142, 0, 0, 1, 0, 0, 0x240, 1, 0);
 }
 
 /* Complete [0x08129D90, 0x0812A060): 720 bytes, 308 instructions. */
@@ -172,12 +172,12 @@ u32 UpdateSentencedUnitPortrait(void *task, TaskRequest *request, PortraitTask *
             u16 offset = (4 - portrait->remaining) * portrait->chunk_size;
 
             /* 0x06014800 is OBJ tile 0x240, the tile base of draw_image. */
-            func_08000ADC(&portrait->transfers[portrait->remaining - 1],
+            QueueDmaCopy32(&portrait->transfers[portrait->remaining - 1],
                           data_02005070 + offset,
                           (u8 *)0x06014800 + offset,
                           portrait->chunk_size >> 2);
             if (portrait->remaining == 4)
-                data_0836D4BC[0](data_03003B20, data_02005070 + 0x1000, 0x60);
+                gCopyBytes[0](data_03003B20, data_02005070 + 0x1000, 0x60);
             portrait->remaining--;
         }
         else

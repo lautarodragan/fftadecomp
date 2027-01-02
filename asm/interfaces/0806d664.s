@@ -36,8 +36,6 @@
 .thumb_set SetDialogState, 0x802b53d
 .global SetupWindow
 .thumb_set SetupWindow, 0x802a1fd
-.global gInput
-.set gInput, 0x3000000
 .global gItemClassRules
 .set gItemClassRules, 0x8528968
 .global gItemDefinitions
@@ -46,13 +44,9 @@
 .set gItemFontArchive, 0x84c3e60
 .global gItemVram
 .set gItemVram, 0x600c800
-.global gPrimaryLayer
-.set gPrimaryLayer, 0x30008b0
 .global gRewardControllerAddress
 .set gRewardControllerAddress, 0x200f428
 .global gRewardLabels
 .set gRewardLabels, 0x85567f0
 .global gRewardSave
 .set gRewardSave, 0x2000000
-.global gSecondaryLayer
-.set gSecondaryLayer, 0x3000990

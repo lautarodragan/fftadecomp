@@ -32,7 +32,7 @@ typedef struct SchedulerDescriptor080DCF64 {
 typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 
 u32 func_080DC55C(void *task, void *descriptor, void *payload);
-void *func_08005B6C(TaskCallback callback, u16 payload_size,
+void *CreateTask(TaskCallback callback, u16 payload_size,
                   void *descriptor, void *parent);
 
 static inline void *start_task(const Parameters080DCF64 *parameters,
@@ -43,7 +43,7 @@ static inline void *start_task(const Parameters080DCF64 *parameters,
     descriptor.first = first;
     descriptor.second = second;
     descriptor.parameters = parameters;
-    return func_08005B6C(func_080DC55C, 0x38, &descriptor, parent);
+    return CreateTask(func_080DC55C, 0x38, &descriptor, parent);
 }
 
 void *func_080DCF64(void *first_value, void *second_value, u8 kind,

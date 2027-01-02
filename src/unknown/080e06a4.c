@@ -12,10 +12,10 @@
 
 void *func_0800A654(u32 size);
 void func_0800A668(void *object);
-void func_08008480(s32 count, const signed long long *coordinates,
+void SolveFixedSpline(s32 count, const signed long long *coordinates,
                   const signed long long *values, signed long long *result,
                   signed long long *workspace);
-signed long long func_080086D0(signed long long coordinate, s32 count,
+signed long long EvaluateFixedSpline(signed long long coordinate, s32 count,
                              const signed long long *coordinates,
                              const signed long long *values,
                              const signed long long *coefficients);
@@ -31,11 +31,11 @@ void func_080E06A4(u16 knots, const signed long long *coordinates,
     buffer_bytes = knots * sizeof(signed long long);
     workspace_bytes = 2 * buffer_bytes;
     coefficients = func_0800A654(buffer_bytes + workspace_bytes);
-    func_08008480(knots, coordinates, values, coefficients,
+    SolveFixedSpline(knots, coordinates, values, coefficients,
                   (signed long long *)((u8 *)coefficients + buffer_bytes));
     index = 0;
     do {
-        output[index] = func_080086D0((signed long long)index << 16, knots,
+        output[index] = EvaluateFixedSpline((signed long long)index << 16, knots,
                                     coordinates, values, coefficients) >> 16;
         index++;
     } while (index < samples);

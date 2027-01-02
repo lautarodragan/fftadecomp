@@ -14,11 +14,11 @@ extern void *GetContentConsumerContext(void);
 extern u32 CollectBattleUnitRecordAddresses(void *, u32 *);
 extern void *DisposeBattleContentActor(void *);
 extern void *ReleaseBattleActionRegistry(void *);
-extern void ClearFirstWord(void *);
+extern void DisposeHeap(void *);
 extern void *GetManagedWorkAllocator(void);
 extern void ReleaseGlobalPoolAllocation(void *);
 extern u32 ComputeBattleRecordPoolBytes(u32);
-extern u32 BattleObjectIndexOffset(u8);
+extern u32 GetPathSearchOffset(u8);
 extern void ReleasePublishedBattleIndicator(void);
 
 void ReleasePublishedBattleRuntime(void) __asm__("CoreDependency29_00096CB8");
@@ -48,8 +48,8 @@ void ReleasePublishedBattleRuntime(void)
         } while (remaining != 0);
     }
     /* Disposal may change publication; obtain the registry again. */
-    ClearFirstWord(ReleaseBattleActionRegistry(GetContentConsumerContext()));
-    ClearFirstWord(GetManagedWorkAllocator());
+    DisposeHeap(ReleaseBattleActionRegistry(GetContentConsumerContext()));
+    DisposeHeap(GetManagedWorkAllocator());
     clear_cell = (MemoryClear *)ADDRESS_0836D4B8;
     bank_cell = (void **)ADDRESS_0200F4AC;
     {
@@ -67,7 +67,7 @@ void ReleasePublishedBattleRuntime(void)
     backing = *backing_cell;
     record_bytes = ComputeBattleRecordPoolBytes(52);
     {
-        u32 backing_bytes = BattleObjectIndexOffset(1);
+        u32 backing_bytes = GetPathSearchOffset(1);
         MemoryClear *callback_source;
         MemoryClear clear_bytes;
         /* Keep the actual offset return before adding the separate record span. */

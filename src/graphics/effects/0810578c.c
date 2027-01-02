@@ -47,7 +47,7 @@ typedef struct TimedActorEffectPayload {
 typedef void (*EffectBytesCopier)(void *, const void *, u32);
 
 /* Observed address bindings only; original asset extents are unknown. */
-extern EffectBytesCopier const EffectByteCopiers[] __asm__("data_0836D4BC");
+extern EffectBytesCopier const gCopyBytes[];
 extern const u8 TimedActorScriptSeed[] __asm__("data_0839FD40");
 extern const u8 SelectedScriptValue02[] __asm__("data_0839FD54");
 extern const u8 SelectedOptionalScriptValue09[] __asm__("data_0839FD5C");
@@ -88,7 +88,7 @@ u32 RunTimedActorScriptAndPositionEffectTask(void *task, TimedActorEffectDescrip
         payload->flag = descriptor->flag;
         payload->actor = descriptor->actor;
         payload->timed_signal = descriptor->timed_signal;
-        EffectByteCopiers[0](payload->script_prefix, TimedActorScriptSeed, 0x14);
+        gCopyBytes[0](payload->script_prefix, TimedActorScriptSeed, 0x14);
         payload->script_value_02 = SelectedScriptValue02[payload->selector];
         if (SelectedOptionalScriptValue09[payload->selector] != 0xFF) {
             payload->script_flag_08 = 1;

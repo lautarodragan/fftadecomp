@@ -17,8 +17,8 @@ typedef struct {
 
 extern ResourceState gMapView;
 extern u8 data_02003CB0[];
-extern void func_08141868(const void *source, void *destination, u32 control);
-extern void func_08141890(const void *source, void *destination);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
+extern void LZ77UnCompWram(const void *source, void *destination);
 extern void *WriteTilemapRuns(const void *source, void *relocation_base, u8 flags,
                          void *first, void *second, u32 x, u32 y, u32 attributes);
 
@@ -40,17 +40,17 @@ void DrawTilemapPatch(const u32 *resource, u16 index, u16 x, u16 y,
     if (!resource[index]) {
         if (first) {
             fill_a = gMapView.fill_color | (gMapView.fill_color << 16);
-            func_08141868(&fill_a, first, 0x01000200);
+            CpuFastSet(&fill_a, first, 0x01000200);
         }
         if (second) {
             fill_b = gMapView.fill_color | (gMapView.fill_color << 16);
-            func_08141868(&fill_b, second, 0x01000200);
+            CpuFastSet(&fill_b, second, 0x01000200);
         }
         return;
     }
     source = (const u8 *)resource + resource[index];
     if (*source == 0x10) {
-        func_08141890(source, data_02003CB0);
+        LZ77UnCompWram(source, data_02003CB0);
         source = data_02003CB0;
     } else {
         source += 4;
@@ -59,11 +59,11 @@ void DrawTilemapPatch(const u32 *resource, u16 index, u16 x, u16 y,
     if (clear) {
         if (first) {
             fill_b = gMapView.fill_color | (gMapView.fill_color << 16);
-            func_08141868(&fill_b, first, 0x01000200);
+            CpuFastSet(&fill_b, first, 0x01000200);
         }
         if (second) {
             fill_a = gMapView.fill_color | (gMapView.fill_color << 16);
-            func_08141868(&fill_a, second, 0x01000200);
+            CpuFastSet(&fill_a, second, 0x01000200);
         }
     }
     flags = 0;

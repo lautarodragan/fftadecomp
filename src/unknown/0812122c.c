@@ -31,7 +31,7 @@ typedef struct
     u16 saved_value;
 } ResourceEntry;
 
-extern u16 data_03000000;
+extern u16 gKeys;
 extern u8 func_080DD494(void *resource);
 extern ResourceEntry *func_080DD4A4(void *resource, u8 index);
 extern u16 func_081211B8(void);
@@ -54,7 +54,7 @@ s32 func_0812122C(void *context, Command *command, CommandState *state)
         {
             ResourceEntry *entry = func_080DD4A4(state->resource, index);
             entry->flags |= 2;
-            if (data_03000000 & 1)
+            if (gKeys & 1)
             {
                 entry->flags &= (u16)~0x80;
             }

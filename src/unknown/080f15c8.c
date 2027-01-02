@@ -15,7 +15,7 @@ extern void *CreateAux(const void *,int,int,int,void *) __asm__("CreateAux");
 extern void *PollBlend(void *) __asm__("PollBlend");
 extern void *PollScript(void *) __asm__("PollScript");
 extern void *PollWindow(void *) __asm__("PollWindow");
-extern Shadow DisplayShadow __asm__("DisplayShadow");
+extern Shadow gDisplayRegisters;
 u32 RemainingBand43_000F15C8(void *parent,Event *event,Work *work)
 {
  switch(event->phase) {
@@ -24,7 +24,7 @@ u32 RemainingBand43_000F15C8(void *parent,Event *event,Work *work)
  Shadow *shadow;
  work->blend=CreateBlend((void *)ADDRESS_0894D97C,parent);
  work->window=CreateWindow(work->x,work->y,1,parent);
- shadow=&DisplayShadow;
+ shadow=&gDisplayRegisters;
  shadow->b66=63;
  shadow->b67=63;
  shadow->b68=31;
@@ -47,7 +47,7 @@ u32 RemainingBand43_000F15C8(void *parent,Event *event,Work *work)
  Shadow *shadow;
  --work->timer;
  if(work->timer) break;
- shadow=&DisplayShadow;
+ shadow=&gDisplayRegisters;
  shadow->control&=0x9FFF;
  shadow->b74=0;
  }

@@ -24,8 +24,6 @@
 .set DelayedSequences, 0x08397f50
 .global DelayedTimes
 .set DelayedTimes, 0x08397f5c
-.global DisplayShadow
-.set DisplayShadow, 0x03000940
 .global EffectModes
 .set EffectModes, 0x08397f38
 .global EffectSequences
@@ -36,8 +34,6 @@
 .set GraphicTiles, 0x08397f48
 .global GraphicYOffset
 .set GraphicYOffset, 0x08397f6c
-.global LayerMask
-.thumb_set LayerMask, 0x080035a9
 .global PollDefinition
 .thumb_set PollDefinition, 0x080dba5d
 .global PollDelayedScript

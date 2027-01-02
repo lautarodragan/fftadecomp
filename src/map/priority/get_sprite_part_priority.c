@@ -29,8 +29,7 @@ extern MapCellNeighborView NegativeMapCellNeighbors[3] __asm__("data_0200F1A0");
 extern MapCellNeighborView PositiveMapCellNeighbors[3] __asm__("data_0200F1B8");
 extern const SpriteExtentTableEntry SpriteExtentTileLog2[3][4] __asm__("data_08149934");
 extern const SpriteExtentTableEntry SpriteExtentPixels[3][4] __asm__("data_08149964");
-extern void (*MapCellScratchClearCallbacks[])(void *destination, u32 size)
-    __asm__("g_callbacks_0836D4B8");
+extern void (*gClearBytes[])(void *destination, u32 size);
 extern void WorldToMap(s16 world_x, s16 world_height, s16 world_z, s16 *first_output,
                           s16 *second_output, s16 *third_output);
 extern u8 IsMapCell(u8 column, u8 row);
@@ -84,7 +83,7 @@ u8 GetSpritePartPriority(s16 world_x, s16 world_height, s16 world_z, s16 screen_
     {
         int column, row;
 
-        MapCellScratchClearCallbacks[0](NegativeMapCellNeighbors, sizeof(NegativeMapCellNeighbors));
+        gClearBytes[0](NegativeMapCellNeighbors, sizeof(NegativeMapCellNeighbors));
         column = world_x >> 5;
         row = world_z >> 5;
 
@@ -108,7 +107,7 @@ u8 GetSpritePartPriority(s16 world_x, s16 world_height, s16 world_z, s16 screen_
         int column, row;
         u8 has_x, has_z;
 
-        MapCellScratchClearCallbacks[0](PositiveMapCellNeighbors, sizeof(PositiveMapCellNeighbors));
+        gClearBytes[0](PositiveMapCellNeighbors, sizeof(PositiveMapCellNeighbors));
         column = world_x >> 5;
         row = world_z >> 5;
 

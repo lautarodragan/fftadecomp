@@ -33,13 +33,13 @@ typedef struct {
 } LayerState;
 
 extern LayerState gMapView;
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 extern u8 HasFrontMapLayer(void);
 extern u8 HasBackMapLayer(void);
 extern void SetUpBackground(u8 layer, u8 format, u8 mode, s16 x, s16 y,
                           void *source, void *destination);
-extern u32 func_080035A8(u8 layer);
-extern void func_08148498(void *resource);
+extern u32 GetBackgroundDisplayBit(u8 layer);
+extern void StopPaletteEffect(void *resource);
 
 /* Complete target: [0x0801D494, 0x0801D58C), 248 bytes. */
 void CloseRangeOverlay(void)
@@ -56,16 +56,16 @@ void CloseRangeOverlay(void)
         SetUpBackground(state->primaryLayer, state->format, state->primaryMode,
                       (s16)x, (s16)y, state->source, state->primaryDestination);
         {
-            u32 mask = func_080035A8(state->primaryLayer);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(state->primaryLayer);
+            u16 flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         {
-            u32 mask = func_080035A8(3);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(3);
+            u16 flags = gDisplayRegisters;
             flags &= ~mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
     }
 
@@ -74,22 +74,22 @@ void CloseRangeOverlay(void)
         SetUpBackground(state->secondaryLayer, state->format, state->secondaryMode,
                       (s16)x, (s16)y, state->source, state->secondaryDestination);
         {
-            u32 mask = func_080035A8(state->secondaryLayer);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(state->secondaryLayer);
+            u16 flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags &= ~mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
     }
 
     state->refresh = 0;
-    func_08148498(state->primaryResource);
+    StopPaletteEffect(state->primaryResource);
     state->primaryResource = 0;
-    func_08148498(state->secondaryResource);
+    StopPaletteEffect(state->secondaryResource);
     state->secondaryResource = 0;
 }

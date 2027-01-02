@@ -1,5 +1,5 @@
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 struct Task;
 struct DefinitionEvent {
     u16 state, unknown02;
@@ -28,10 +28,10 @@ extern struct Task *PollDefinitionStartup(struct Task *);
 extern u32 GetDefinitionTargetCount(void *, u16);
 extern struct Task *CreateDefinitionAuxiliary(const void *, struct Task *);
 /* This caller consumes the callee-zero-extended full R0 without a caller cast. */
-extern u16 GetDefinitionDisplayMask(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern u32 PollDefinitionTaskArray(struct Task **, u16);
 extern void *GetDefinitionTargetRecord(void *, u8);
-extern struct Task *CreateDefinitionChild(DefinitionCallback, u16,
+extern struct Task *CreateTask(DefinitionCallback, u16,
                                           struct DefinitionEvent *, struct Task *);
 extern u32 AdvanceDefinitionEffect(struct Task *, struct DefinitionEvent *, void *);
 extern struct Task *PollDefinitionAuxiliary(struct Task *);
@@ -85,7 +85,7 @@ u32 AdvanceDefinitionTargetSequence(struct Task *task, struct DefinitionEvent *e
             break;
         }
         targets->auxiliary = CreateDefinitionAuxiliary(gDefinitionAuxiliarySequence, task);
-        SHADOW.display |= GetDefinitionDisplayMask(2);
+        SHADOW.display |= GetBackgroundDisplayBit(2);
         targets->delay = 1;
         targets->target_index = 0;
         ++event->state;
@@ -100,7 +100,7 @@ u32 AdvanceDefinitionTargetSequence(struct Task *task, struct DefinitionEvent *e
         child.definition = targets->target_index;
         child.parameter = targets->variant;
         child.record = GetDefinitionTargetRecord(targets->record, targets->target_index);
-        targets->children[slot] = CreateDefinitionChild(AdvanceDefinitionEffect, 48, &child, task);
+        targets->children[slot] = CreateTask(AdvanceDefinitionEffect, 48, &child, task);
         targets->delay = 54;
         ++targets->target_index;
         if (targets->target_index == targets->target_count)
@@ -113,7 +113,7 @@ u32 AdvanceDefinitionTargetSequence(struct Task *task, struct DefinitionEvent *e
             break;
         if ((u8)PollDefinitionTaskArray(targets->children, 2) == 0)
             break;
-        SHADOW.display &= ~GetDefinitionDisplayMask(2);
+        SHADOW.display &= ~GetBackgroundDisplayBit(2);
         event->state = 2;
         break;
     }

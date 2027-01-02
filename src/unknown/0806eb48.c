@@ -26,7 +26,7 @@ typedef struct {
 
 extern CursorState *data_0200F428;
 extern const u8 data_0851BA52[];
-extern void func_08001CF0(const void *, s32, s32, u8, u8, u8, u8,
+extern void DrawFrontSprite(const void *, s32, s32, u8, u8, u8, u8,
                           u8, u32, u8, u32);
 
 /* Complete 176-byte cursor animation and drawing function. */
@@ -45,7 +45,7 @@ void func_0806EB48(Cursor *cursor)
         frame = 0;
     }
     offset = (cursor->flags & 8) ? 24 : 0;
-    func_08001CF0(data_0851BA52, cursor->x + offset + frame,
+    DrawFrontSprite(data_0851BA52, cursor->x + offset + frame,
                   cursor->y + cursor->y_offset, 0, 0, 0,
                   (cursor->flags >> 3) & 1, 0, 0, 0, 0);
 }

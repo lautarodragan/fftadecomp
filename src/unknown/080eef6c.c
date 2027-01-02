@@ -8,12 +8,12 @@
 #include "abi/interfaces/08001fec_bindings.h"
 
 /* 0x080EEF6C .. 0x080EEF98: 44 bytes. */
-extern int func_08005BB0(const void *);
-extern void func_08005B58(void *);
+extern int IsTaskDone(const void *);
+extern void DestroyTask(void *);
 
 static inline u8 task_finished(const void *task)
 {
-    if (func_08005BB0(task))
+    if (IsTaskDone(task))
         return 1;
     return 0;
 }
@@ -23,7 +23,7 @@ void *func_080EEF6C(void *task)
     void *result;
 
     if (task && task_finished(task)) {
-        func_08005B58(task);
+        DestroyTask(task);
         result = 0;
     } else {
         result = task;

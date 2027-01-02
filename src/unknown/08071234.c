@@ -24,8 +24,8 @@ typedef struct {
 extern ResourceOwner *data_03002818;
 extern SharedResource data_03000E30;
 extern void *data_03000E98;
-extern void func_0800718C(void *object);
-extern void func_08007170(void *arena, void *object);
+extern void DisposeHeap(void *object);
+extern void FreeMemory(void *arena, void *object);
 
 /* Complete target: [0x08071234, 0x080712D0), 156 bytes, 53 instructions.
  * Both native mode paths release the same resource set.
@@ -33,18 +33,18 @@ extern void func_08007170(void *arena, void *object);
 void func_08071234(u32 mode)
 {
     if (mode == 0) {
-        func_0800718C(data_03002818->object);
-        func_08007170(data_03002818->arena, data_03002818->first_buffer);
-        func_08007170(data_03002818->arena, data_03000E30.buffer);
-        func_08007170(data_03002818->arena, data_03002818->second_buffer);
-        func_08007170(data_03002818->arena, data_03002818);
-        func_0800718C(data_03000E98);
+        DisposeHeap(data_03002818->object);
+        FreeMemory(data_03002818->arena, data_03002818->first_buffer);
+        FreeMemory(data_03002818->arena, data_03000E30.buffer);
+        FreeMemory(data_03002818->arena, data_03002818->second_buffer);
+        FreeMemory(data_03002818->arena, data_03002818);
+        DisposeHeap(data_03000E98);
     } else {
-        func_0800718C(data_03002818->object);
-        func_08007170(data_03002818->arena, data_03002818->first_buffer);
-        func_08007170(data_03002818->arena, data_03000E30.buffer);
-        func_08007170(data_03002818->arena, data_03002818->second_buffer);
-        func_08007170(data_03002818->arena, data_03002818);
-        func_0800718C(data_03000E98);
+        DisposeHeap(data_03002818->object);
+        FreeMemory(data_03002818->arena, data_03002818->first_buffer);
+        FreeMemory(data_03002818->arena, data_03000E30.buffer);
+        FreeMemory(data_03002818->arena, data_03002818->second_buffer);
+        FreeMemory(data_03002818->arena, data_03002818);
+        DisposeHeap(data_03000E98);
     }
 }

@@ -33,7 +33,7 @@ typedef struct {
     u8 *tiles;
 } GraphicsState;
 
-extern GraphicsState data_030008B0;
+extern GraphicsState gBackground2;
 extern const u8 *const data_083937F8[];
 
 void ClearTextTiles(void *destination, u16 count);
@@ -52,12 +52,12 @@ void func_08053C74(Menu *menu, void *context, u8 first_layer,
     u8 *tiles;
 
     if (rebuild) {
-        tiles = data_030008B0.tiles + menu->tilemap.tile * 32;
+        tiles = gBackground2.tiles + menu->tilemap.tile * 32;
         ClearTextTiles(tiles, menu->tilemap.count * 2);
         DrawTextLine(context, tiles, data_083937F8[2], 5, 1);
         func_0802979C(context, tiles + 0x1C0, first_layer, 2, 5);
 
-        tiles = data_030008B0.tiles +
+        tiles = gBackground2.tiles +
                 (menu->tilemap.count * 2 + menu->tilemap.tile) * 32;
         ClearTextTiles(tiles, menu->tilemap.count * 2);
         DrawTextLine(context, tiles, data_083937F8[3], 5, 1);
@@ -71,9 +71,9 @@ void func_08053C74(Menu *menu, void *context, u8 first_layer,
         func_0802AC14(menu, menu->tilemap.tiles, menu->x + 1,
                        menu->y, menu->height);
     } else {
-        tiles = data_030008B0.tiles + menu->tilemap.tile * 32;
+        tiles = gBackground2.tiles + menu->tilemap.tile * 32;
         func_0802979C(context, tiles + 0x1C0, first_layer, 2, 5);
-        tiles = data_030008B0.tiles +
+        tiles = gBackground2.tiles +
                 (menu->tilemap.count * 2 + menu->tilemap.tile) * 32;
         func_0802979C(context, tiles + 0x1C0, second_layer, 2, 5);
     }

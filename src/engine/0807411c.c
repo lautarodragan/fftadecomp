@@ -83,11 +83,11 @@ extern UnitTable0807411C g_state_02000000;
 extern u8 data_02003CB0[];
 extern u8 data_06014300[];
 extern u16 data_0600AEE0[];
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 extern const u16 data_0894FF88[];
 extern const u16 data_0894FFC4[];
 
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_0808A604(u32 object, u32 command);
 extern s32 func_080C7EA4(const void *object, u32 selector);
 extern void DrawTextLine(void *context, void *destination, const u8 *text,
@@ -114,10 +114,10 @@ void func_0807411C(u8 index, u8 *phase)
         switch (data_03002818->mode) {
         case 2:
             if (data_030009E0[2].x < 0) {
-                func_0814186C((u8 *)data_03002818 + 0x28,
-                              data_03003860, 0x04000080);
-                func_0814186C((u8 *)data_03002818 + 0x228,
-                              data_03003860 + 0x100, 0x04000080);
+                CpuSet((u8 *)data_03002818 + 0x28,
+                              gPaletteBuffer, 0x04000080);
+                CpuSet((u8 *)data_03002818 + 0x228,
+                              gPaletteBuffer + 0x100, 0x04000080);
                 data_030009E0[2].x += 2;
             } else {
                 data_030009E0[2].x = 0;
@@ -132,10 +132,10 @@ void func_0807411C(u8 index, u8 *phase)
                 data_03002818->mode = 8;
                 func_0808A604(2, 4);
             } else {
-                func_0814186C((u8 *)data_03002818 + 0x28,
-                              data_03003860, 0x04000080);
-                func_0814186C((u8 *)data_03002818 + 0x228,
-                              data_03003860 + 0x100, 0x04000080);
+                CpuSet((u8 *)data_03002818 + 0x28,
+                              gPaletteBuffer, 0x04000080);
+                CpuSet((u8 *)data_03002818 + 0x228,
+                              gPaletteBuffer + 0x100, 0x04000080);
                 data_030009E0[2].x--;
                 data_03002818->offset_x = data_030009E0[2].x * 8;
                 func_0808A604(2, 2);
@@ -153,10 +153,10 @@ void func_0807411C(u8 index, u8 *phase)
             break;
         case 6:
             if (data_030009E0[2].x < -3) {
-                func_0814186C((u8 *)data_03002818 + 0x28,
-                              data_03003860, 0x04000080);
-                func_0814186C((u8 *)data_03002818 + 0x228,
-                              data_03003860 + 0x100, 0x04000080);
+                CpuSet((u8 *)data_03002818 + 0x28,
+                              gPaletteBuffer, 0x04000080);
+                CpuSet((u8 *)data_03002818 + 0x228,
+                              gPaletteBuffer + 0x100, 0x04000080);
                 data_030009E0[2].x += 4;
             } else {
                 data_030009E0[2].x = 0;
@@ -182,7 +182,7 @@ void func_0807411C(u8 index, u8 *phase)
             u32 value;              /* every number drawn and the graphics size: r5 */
 
             *fill = 0;
-            func_0814186C(fill, data_0600AEE0, 0x01000180);
+            CpuSet(fill, data_0600AEE0, 0x01000180);
             DrawTextLine(data_03002818->text, data_0600AEE0, name, 0, 1);
 
             value = g_state_02000000.units[shown].current_first;
@@ -216,7 +216,7 @@ void func_0807411C(u8 index, u8 *phase)
 
             value = func_080CB808(data_03002818->unit_1D0C);
             func_080CB868(buffer, data_03002818->unit_1D0C);
-            func_0814186C(buffer, data_06014300, (value / 2) & 0x1FFFFF);
+            CpuSet(buffer, data_06014300, (value / 2) & 0x1FFFFF);
             func_080CB8D4((u8 *)data_03002818 + 0x2E8,
                           func_080CB7C0(data_03002818->unit_1D0C, 1));
             data_03002818->field_454 = func_080CB928(data_03002818->unit_1D0C);

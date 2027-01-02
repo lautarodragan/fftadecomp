@@ -2,13 +2,13 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 extern u8 *RosterDisplayRoot;
 extern u8 RosterResourceScratch[];
-extern u8 RosterPaletteSnapshot[];
+extern u8 gPaletteBuffer[];
 extern u32 QuerySelectedRosterResource(void *);
 extern void *CopySelectedRosterResource(void *,void *);
 extern u32 QuerySelectedRosterVariant(void *,u32);
 extern void PrepareRosterVariant(void *,u32);
 extern void *GetSelectedRosterReference(void *);
-extern void CopyRosterWords(const void *,void *,u32);
+extern void CpuSet(const void *,void *,u32);
 
 void PrepareSelectedRosterResources(void) __asm__("CoreScene34_0007478C");
 void PrepareSelectedRosterResources(void)
@@ -29,7 +29,7 @@ void PrepareSelectedRosterResources(void)
     selected_offset = 0x1d0c;
     raw = QuerySelectedRosterResource(*(void **)(initial_root + selected_offset));
     CopySelectedRosterResource(scratch,*(void **)(*root_slot + selected_offset));
-    CopyRosterWords(scratch,(void *)0x06014300,(raw << 10) >> 11);
+    CpuSet(scratch,(void *)0x06014300,(raw << 10) >> 11);
     {
         u8 *variant_root = *root_slot;
         u32 destination_offset;
@@ -52,9 +52,9 @@ void PrepareSelectedRosterResources(void)
         u8 *first_source = *root_slot + 40;
         u8 *palette_cursor;
         u32 copy_control;
-        palette_cursor = RosterPaletteSnapshot;
+        palette_cursor = gPaletteBuffer;
         copy_control = 0x04000080;
-        CopyRosterWords(first_source,palette_cursor,copy_control);
+        CpuSet(first_source,palette_cursor,copy_control);
         {
             u8 *second_source = *root_slot;
             u32 second_source_offset;
@@ -63,7 +63,7 @@ void PrepareSelectedRosterResources(void)
             second_source += second_source_offset;
             snapshot_delta = 512;
             palette_cursor += snapshot_delta;
-            CopyRosterWords(second_source,palette_cursor,copy_control);
+            CpuSet(second_source,palette_cursor,copy_control);
         }
     }
 }

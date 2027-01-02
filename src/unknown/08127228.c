@@ -33,22 +33,22 @@ u32 ProcessSceneActorCoordinateTransition(TaskNode *unused_task,
             if (start_y > end_y) distance_y = start_y - end_y;
             squared_distance = (u32)distance_x * distance_x;
             squared_distance += (u32)distance_y * distance_y;
-            duration = DivideSignedWord((u16)SquareRootWord(squared_distance), state->duration);
+            duration = DivideSignedWord((u16)Sqrt(squared_distance), state->duration);
         } else {
             duration = state->duration;
         }
         step_duration = (s16)duration;
-        InitializeSceneStep(&state->x_step,start_x,0,(s16)end_x,step_duration);
-        InitializeSceneStep(&state->y_step,start_y,0,(s16)end_y,step_duration);
+        InitializeLine16(&state->x_step,start_x,0,(s16)end_x,step_duration);
+        InitializeLine16(&state->y_step,start_y,0,(s16)end_y,step_duration);
         event->phase = 0x101;
         break;
     case 0x101:
-        AdvanceSceneStep(&state->x_step);
-        AdvanceSceneStep(&state->y_step);
+        StepLine16(&state->x_step);
+        StepLine16(&state->y_step);
         state->actor->x = state->x_step.current;
         state->actor->y = state->y_step.current;
-        first_complete = IsSceneStepComplete(&state->x_step);
-        second_complete = IsSceneStepComplete(&state->y_step);
+        first_complete = IsLineDone16(&state->x_step);
+        second_complete = IsLineDone16(&state->y_step);
         if (first_complete != 0 && second_complete != 0) {
             state->owner->complete = 1;
             event->phase = 3;

@@ -47,8 +47,8 @@ extern const u8 data_083AD154[];
 extern u8 data_060124C0[];
 extern const u8 data_089508D8[];
 extern const u8 data_08951460[];
-extern u8 *func_0800543C(void *destination, const void *source);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern u8 *DecompressLz(void *destination, const void *source);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_0804C4D4(Entry *, u16, u16, u8, u8, u8, u8,
                          const u8 *, const u8 *, u16);
 extern void func_0804C598(Entry *, u16, u16, u8, u8, u8, u8,
@@ -77,8 +77,8 @@ void func_08036B18(u32 mode)
     }
 
     if (mode == 1) {
-        func_0800543C(buffer, data_083AD154);
-        func_0814186C(buffer, data_060124C0, 0x4E0);
+        DecompressLz(buffer, data_083AD154);
+        CpuSet(buffer, data_060124C0, 0x4E0);
         if (!clipped)
             func_0804C598(data_03000E30.surface, 3, 0, x, y, 0, 10,
                            data_089508D8, data_08951460, 0x126);
@@ -86,8 +86,8 @@ void func_08036B18(u32 mode)
             func_0804C4D4(data_03000E30.surface, 3, 0, x, y, 0, 10,
                            data_089508D8, data_08951460, 0x126);
     } else if (mode == 2) {
-        func_0800543C(buffer, data_083AD154);
-        func_0814186C(buffer, data_060124C0, 0x4E0);
+        DecompressLz(buffer, data_083AD154);
+        CpuSet(buffer, data_060124C0, 0x4E0);
         if (!clipped)
             func_0804C598(data_03000E30.surface, 3, 0, x, y, 0, 10,
                            data_089508D8, data_08951460, 0x126);

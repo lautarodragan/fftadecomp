@@ -33,8 +33,8 @@ typedef struct {
 
 extern const u8 data_083A9CA4[];
 extern const u8 data_0839144E[];
-extern void *func_08005B28(u32 byte_count);
-extern void func_08005318(const void *source, void *destination, u32 size, u32 mode);
+extern void *AllocateTaskMemory(u32 byte_count);
+extern void DecodeDictionaryEntries(const void *source, void *destination, u32 size, u32 mode);
 extern InventoryRecord08027750 *func_080CB210(u32 identifier, s32 *count);
 extern u8 func_080CB1F4(u16 identifier);
 
@@ -48,10 +48,10 @@ void func_08027750(State08027750 *state)
     s32 written;
     s32 i;
 
-    tiles = func_08005B28(0xc0);
+    tiles = AllocateTaskMemory(0xc0);
     state->allocation = tiles;
     tiles += 0x80;
-    func_08005318(data_083A9CA4, tiles, 0x20, 1);
+    DecodeDictionaryEntries(data_083A9CA4, tiles, 0x20, 1);
     record = func_080CB210(0, &count);
     for (written = 0, i = 0; i < count; i++, record++) {
         if (func_080CB1F4(record->identifier) && record->quantity != 0) {

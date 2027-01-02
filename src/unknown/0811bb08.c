@@ -26,7 +26,7 @@ struct SceneDisplayShadow {
     volatile u8 byte62,byte63;u8 unknown64[2];
     volatile u8 byte66;u8 unknown67;volatile u8 byte68;
 };
-extern struct SceneDisplayShadow gSceneDisplay;
+extern struct SceneDisplayShadow gDisplayRegisters;
 extern const u8 gSceneVariantTransitionA[],gSceneVariantTransitionB[];
 
 extern const struct SceneCoordinatePair gSceneVariantCoordinates;
@@ -34,7 +34,7 @@ extern const u16 gSceneVariantXOffsets[2],gSceneVariantYOffsets[2];
 
 extern void *StartTransition(const void*,u32,void*) asm("RetailCall_080D7A70");
 extern u32 ResumeScene(void) asm("RetailCall_080D35D8");
-extern void *CopySceneBytes(void*,const void*,u32) asm("RetailCall_081443FC");
+extern void *memcpy(void*,const void*,u32);
 extern void *PollTransition(void*) asm("RetailCall_080D7ABC");
 extern u32 MapToScreen(s16,s16,s16*,s16*);
 extern u32 LoadSceneResource(const void*,u32,u32,s16,s16,u32,u32) asm("RetailCall_080D72C8");
@@ -42,11 +42,11 @@ extern u32 SetSceneObjectPosition(u32,u32,u32,s16,s16) asm("RetailCall_080D49FC"
 extern void *CreateSceneObject(u32,const void*,u32,u32) asm("RetailCall_080D4B64");
 extern u32 SetSceneObjectEnabled(void*,u32) asm("RetailCall_0800BDA4");
 extern u32 SetSceneObjectVariant(void*,u32) asm("RetailCall_0800BE10");
-extern u32 SceneLayerMask(u32) asm("RetailCall_080035A8");
+extern u32 GetBackgroundDisplayBit(u32);
 extern void *StartSceneScript(const void*,void*) asm("RetailCall_080D3E9C");
 extern void *StartSceneAsset(const void*,void*) asm("RetailCall_080D4704");
 extern void *CreateSceneEffect(u32,u32,u32,void*) asm("RetailCall_080DAB84");
-extern u32 SceneWindowMask(u32) asm("RetailCall_080035D0");
+extern u32 GetFirstBlendTargetBit(u32);
 extern u32 SetSceneEffectMode(void*,u32) asm("RetailCall_080D9BA8");
 extern u32 InitializeSceneInterpolation(struct SceneInterpolation*,s32,s32,s32) asm("RetailCall_080E0608");
 extern void *CreateSceneCompanion(u32,u32,u32,const void*,void*) asm("RetailCall_080D979C");
@@ -85,8 +85,8 @@ u32 AdvanceVariantSceneSequence(void *owner,struct SceneContext *context,struct 
         struct SceneCoordinatePair coordinates=gSceneVariantCoordinates;
         u16 x_offsets[2],y_offsets[2];
         void *transition;
-        CopySceneBytes(x_offsets,gSceneVariantXOffsets,4);
-        CopySceneBytes(y_offsets,gSceneVariantYOffsets,4);
+        memcpy(x_offsets,gSceneVariantXOffsets,4);
+        memcpy(y_offsets,gSceneVariantYOffsets,4);
         transition=PollTransition(work->transition);
         work->transition=transition;
         if(transition) break;
@@ -100,24 +100,24 @@ u32 AdvanceVariantSceneSequence(void *owner,struct SceneContext *context,struct 
         SetSceneObjectEnabled(work->object,1);
         if(!work->variant) SetSceneObjectVariant(work->object,1);
         {
-            u32 mask=SceneLayerMask(3);
-            u32 control=gSceneDisplay.control;
+            u32 mask=GetBackgroundDisplayBit(3);
+            u32 control=gDisplayRegisters.control;
             control|=mask;
-            gSceneDisplay.control=control;
+            gDisplayRegisters.control=control;
         }
         work->script=StartSceneScript((void*)ADDRESS_0894DD98,owner);
         work->asset=StartSceneAsset((void*)ADDRESS_0894C850,owner);
         work->effect=CreateSceneEffect(0,0,0,owner);
-        gSceneDisplay.byte59=0;
-        gSceneDisplay.byte58=0;
-        gSceneDisplay.byte63=0;
-        gSceneDisplay.byte62=160;
-        gSceneDisplay.byte66=63;
+        gDisplayRegisters.byte59=0;
+        gDisplayRegisters.byte58=0;
+        gDisplayRegisters.byte63=0;
+        gDisplayRegisters.byte62=160;
+        gDisplayRegisters.byte66=63;
         {
-            u32 mask=SceneWindowMask(2);
-            gSceneDisplay.byte68=63&~mask;
+            u32 mask=GetFirstBlendTargetBit(2);
+            gDisplayRegisters.byte68=63&~mask;
         }
-        gSceneDisplay.control|=0x2000;
+        gDisplayRegisters.control|=0x2000;
         SetSceneEffectMode(work->effect,1);
         InitializeSceneInterpolation(&work->radius,0,94,40);
         work->delay=60;
@@ -164,11 +164,11 @@ u32 AdvanceVariantSceneSequence(void *owner,struct SceneContext *context,struct 
         RemoveSceneObject(work->object,1);
         work->object=asset;
         {
-            u32 mask=SceneLayerMask(2);
-            u32 control=gSceneDisplay.control;
+            u32 mask=GetBackgroundDisplayBit(2);
+            u32 control=gDisplayRegisters.control;
             control&=~mask;
             control&=0xDFFF;
-            gSceneDisplay.control=control;
+            gDisplayRegisters.control=control;
         }
         ClearSceneStage();
         SetDefinitionRecordFlag(work->definition,1);
@@ -184,10 +184,10 @@ u32 AdvanceVariantSceneSequence(void *owner,struct SceneContext *context,struct 
         work->script=PollSceneScript(work->script);
         if(work->script) break;
         {
-            u32 mask=SceneLayerMask(3);
-            u32 control=gSceneDisplay.control;
+            u32 mask=GetBackgroundDisplayBit(3);
+            u32 control=gDisplayRegisters.control;
             control&=~mask;
-            gSceneDisplay.control=control;
+            gDisplayRegisters.control=control;
         }
         context->state=2;
         break;

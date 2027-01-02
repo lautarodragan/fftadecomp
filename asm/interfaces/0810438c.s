@@ -2,8 +2,6 @@
 .thumb
 .global CleanupTripleInputs
 .thumb_set CleanupTripleInputs, 0x080d38b5
-.global CreateTripleChild
-.thumb_set CreateTripleChild, 0x08005b6d
 .global CreateTripleInitial
 .thumb_set CreateTripleInitial, 0x080e03f9
 .global CreateTripleObject

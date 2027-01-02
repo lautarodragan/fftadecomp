@@ -1,9 +1,5 @@
 .syntax unified
 .thumb
-.global CopyChoiceUnit
-.thumb_set CopyChoiceUnit, 0x081443fd
-.global CpuSetChoice
-.thumb_set CpuSetChoice, 0x0814186d
 .global EnumerateUnitChoices
 .thumb_set EnumerateUnitChoices, 0x080c8ebd
 .global GetChoicePalette
@@ -12,8 +8,6 @@
 .thumb_set LoadChoiceGraphic, 0x080cb9e1
 .global LocateChoiceLayer
 .thumb_set LocateChoiceLayer, 0x0808b8e5
-.global PlayChoiceSound
-.thumb_set PlayChoiceSound, 0x08141541
 .global PollChoiceInput
 .thumb_set PollChoiceInput, 0x08083fb1
 .global PrepareChoiceDisplay

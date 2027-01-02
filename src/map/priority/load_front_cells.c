@@ -37,8 +37,8 @@ extern u8 data_02003CB0[];
 extern u8 *GetFrontCells(u32 index);
 void LoadFrontCells(const u8 *block);
 extern void WriteFrontCellRuns(void);
-extern void func_08141890(const void *source, void *destination); /* LZ77UnCompWram */
-extern void func_08141868(const void *source, void *destination, u32 control); /* CpuFastSet */
+extern void LZ77UnCompWram(const void *source, void *destination); /* LZ77UnCompWram */
+extern void CpuFastSet(const void *source, void *destination, u32 control); /* CpuFastSet */
 
 /* Little-endian 24-bit index of a base block (bytes 1..3). */
 static inline u32 ReadBaseBlockIndex(const u8 *block)
@@ -78,14 +78,14 @@ void LoadFrontCells(const u8 *block)
     u32 index;
 
     if (block[0] == 0x10) {
-        func_08141890(block, buffer);
+        LZ77UnCompWram(block, buffer);
     } else if (block[0] == 1) {
         index = ReadBaseBlockIndex(block);
         if (index != 0xFFFFFF) {
             LOAD_BASE_BLOCK(index);
         } else {
             zero = 0;
-            func_08141868(&zero, buffer, 0x01000800);
+            CpuFastSet(&zero, buffer, 0x01000800);
         }
         gMapView.source = block + 4;
         gMapView.palette = 0;
@@ -97,14 +97,14 @@ void LoadFrontCells(const u8 *block)
             LOAD_BASE_BLOCK(index);
         } else {
             zero = 0;
-            func_08141868(&zero, buffer, 0x01000800);
+            CpuFastSet(&zero, buffer, 0x01000800);
         }
-        func_08141890(block + 4, data_02003CB0);
+        LZ77UnCompWram(block + 4, data_02003CB0);
         gMapView.source = data_02003CB0;
         gMapView.palette = 0;
         while (gMapView.source != 0)
             WriteFrontCellRuns();
     } else {
-        func_08141868(block + 4, buffer, 0x800);
+        CpuFastSet(block + 4, buffer, 0x800);
     }
 }

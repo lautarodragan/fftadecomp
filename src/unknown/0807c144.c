@@ -49,7 +49,7 @@ extern void *func_0808A268(s32 index, u8 mode,
     u8 stride, u8 rows);
 extern void DrawWindowBorder(u16 *, u8, u8, u16, u8, u16, u8);
 extern void FillWindow(u16 *, u8, u8, u16, u8, u16, u8);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_0808B858(s32 index, u16 *destination, u16 tile, u16 count);
 
@@ -59,7 +59,7 @@ extern void func_0808B858(s32 index, u16 *destination, u16 tile, u16 count);
  * `add r0, sp, #56` here; a plain local or a void helper schedules it later. */
 static inline void clear_tiles(u16 value)
 {
-    func_0814186C(&value, data_0600C560, 0x010002C0);
+    CpuSet(&value, data_0600C560, 0x010002C0);
 }
 
 void func_0807C144(u32 x)

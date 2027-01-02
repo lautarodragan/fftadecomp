@@ -61,12 +61,12 @@ extern u8 gChoiceNextState;
 extern u8 gChoiceRuntimeSlot;
 extern u8 gChoiceGraphicBuffer[];
 #define CHOICE_VRAM ((u16 *)0x0600C560)
-extern void CopyChoiceUnit(void *destination, const void *source, u32 bytes);
+extern void memcpy(void *destination, const void *source, u32 bytes);
 extern u32 QueryChoiceField(void *field);
 extern void ResetChoicePresentation(void);
 extern void SetChoicePresentationDelay(u32 delay);
 extern void SetChoicePresentation(u32 mode, u32 category, void *display);
-extern void CpuSetChoice(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void LoadChoiceGraphic(void *destination, u32 graphic);
 extern u32 GetChoicePalette(u32 graphic);
 extern u16 *LocateChoiceLayer(u32 layer, u32 mode, int x, int y);
@@ -77,7 +77,7 @@ extern void RefreshChoicePresentation(void);
 extern u32 EnumerateUnitChoices(void *unit, u8 *output);
 extern u32 PrepareChoiceDisplay(void *display, int *selected_index);
 extern u32 PollChoiceInput(u32 mode);
-extern void PlayChoiceSound(u32 sound);
+extern void PlaySound(u32 sound);
 extern void SetChoiceLayerState(u32 layer, u32 state);
 #define CHECK_OFFSET(type,field,offset) typedef char check_##field[(unsigned long)&((type *)0)->field==(offset)?1:-1]
 CHECK_OFFSET(struct UnitChoiceContext,choice_visible,0x95d);
@@ -102,13 +102,13 @@ static inline void DrawChoiceTileRun(u32 layer, u16 *position, u16 tile, u16 wid
 
 static inline void CopyChoiceTiles(const void *source, void *destination, u32 control)
 {
-    CpuSetChoice(source, destination, control);
+    CpuSet(source, destination, control);
 }
 
 static inline void ClearChoiceVram(void)
 {
     volatile u16 zero = 0;
-    CpuSetChoice((const void *)&zero, CHOICE_VRAM, 0x010002c0);
+    CpuSet((const void *)&zero, CHOICE_VRAM, 0x010002c0);
 }
 
 /* Draws the choice's graphic and the five text rows. A plain block, not do { } while (0): see src/unknown/0807d240.c. */
@@ -167,7 +167,7 @@ void UpdateUnitChoiceController(void *unused, u8 *state)
 
     switch (*state) {
     case 3:
-        CopyChoiceUnit(&gUnitChoiceContext->unit_snapshot, gUnitChoiceContext->unit, 264);
+        memcpy(&gUnitChoiceContext->unit_snapshot, gUnitChoiceContext->unit, 264);
         gUnitChoiceContext->choice_visible = 1;
         gUnitChoiceContext->fieldc1f = QueryChoiceField(gUnitChoiceContext->field45c);
         ResetChoicePresentation();
@@ -183,7 +183,7 @@ void UpdateUnitChoiceController(void *unused, u8 *state)
     case 1:
         gUnitChoiceContext->choice_index = 1;
         gUnitChoiceContext->choice_visible = 1;
-        CopyChoiceUnit(&gUnitChoiceContext->unit_snapshot, gUnitChoiceContext->unit, 264);
+        memcpy(&gUnitChoiceContext->unit_snapshot, gUnitChoiceContext->unit, 264);
         gUnitChoiceContext->fieldc1f = gUnitChoiceContext->source_index;
         ResetChoicePresentation();
         SetChoicePresentationDelay(30);
@@ -197,7 +197,7 @@ void UpdateUnitChoiceController(void *unused, u8 *state)
         break;
     case 2:
         gUnitChoiceContext->choice_index = gUnitChoiceContext->cycling_enabled;
-        CopyChoiceUnit(&gUnitChoiceContext->unit_snapshot, gUnitChoiceContext->unit, 264);
+        memcpy(&gUnitChoiceContext->unit_snapshot, gUnitChoiceContext->unit, 264);
         gUnitChoiceContext->choice_visible = 1;
         ResetChoicePresentation();
         SetChoicePresentationDelay(30);
@@ -237,14 +237,14 @@ void UpdateUnitChoiceController(void *unused, u8 *state)
         {
             u16 pressed = gUnitChoiceContext->pressed;
             if (pressed == 1) {
-                PlayChoiceSound(100);
+                PlaySound(100);
                 SetChoiceLayerState(7, 5);
                 gUnitChoiceContext->choice_active = 0;
                 *state = 18;
                 break;
             }
             if (pressed == 2) {
-                PlayChoiceSound(104);
+                PlaySound(104);
                 SetChoiceLayerState(7, 5);
                 gUnitChoiceContext->choice_active = 0;
                 *state = 18;

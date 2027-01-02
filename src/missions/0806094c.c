@@ -77,11 +77,11 @@ typedef struct {
 } Script0806094C;
 
 extern Menu0806094C *data_0200F44C;
-extern u8 g_control_flags_03000940[];
+extern u8 gDisplayRegisters[];
 extern void *data_030027F4;
 extern u32 data_030027D4;
-extern Graphics0806094C data_03000990;
-extern Script0806094C g_state_0200F390;
+extern Graphics0806094C gBackground3;
+extern Script0806094C gTitleResult;
 extern u8 func_080CECF4(void);
 extern void InitializeMenuPanelDescriptor(Context0806094C *) __asm__("func_0805FB9C");
 extern void ReleaseNativeMenuPanel(Context0806094C *) __asm__("func_0805FD04");
@@ -93,19 +93,19 @@ extern u8 AdvanceSceneInputAndSpecialFlag(Context0806094C *) __asm__("func_08060
 extern void func_0805F6EC(Context0806094C *);
 extern void CloseWindow(void *window, u8 appearance);
 extern u8 PollPanelWindowStep(Context0806094C *) __asm__("func_080603F4");
-extern u8 func_080098F4(u8 (*)(Context0806094C *), Context0806094C *);
+extern u8 StartVBlankJob(u8 (*)(Context0806094C *), Context0806094C *);
 extern void SetListCursorFlags(Cursor0806094C *, u8);
 extern void UpdateScrollArrowFlags(Cursor0806094C *);
-extern void *GetTaskPayload(void *) __asm__("func_08005BFC");
-extern u32 IsTaskStateTwo(const void *) __asm__("func_08005BB0");
-extern void RemoveCurrentGroupTask(void *) __asm__("func_08005B58");
+extern void *GetTaskData(void *);
+extern u32 IsTaskDone(const void *);
+extern void DestroyTask(void *);
 extern void func_080601D0(Context0806094C *, s16);
 extern void DrawListRow(List0806094C *, s8);
-extern void *func_081443FC(void *, const void *, u32);
+extern void *memcpy(void *, const void *, u32);
 extern u16 GetListIndex(List0806094C *, u32);
 extern void *func_08022840(u32);
 extern void func_08022854(u8 *);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern void func_08022E90(u16, u8);
 extern void UpdateMenuCursors(void *);
 
@@ -193,7 +193,7 @@ u32 StepNativeSelectionPanelTask(void *task, Event0806094C *event,
                     event->state = SELECTION_PANEL_WAIT_CHILD_STATE_TWO;
                 } else {
                     CloseWindow(context->window, layout->appearance);
-                    context->handle = func_080098F4(PollPanelWindowStep, context);
+                    context->handle = StartVBlankJob(PollPanelWindowStep, context);
                     event->state = SELECTION_PANEL_WAIT_CALLBACK_SLOT;
                 }
                 break;
@@ -234,7 +234,7 @@ u32 StepNativeSelectionPanelTask(void *task, Event0806094C *event,
 
             if (context->flags & 4) {
                 CloseWindow(context->window, layout->appearance);
-                context->handle = func_080098F4(PollPanelWindowStep, context);
+                context->handle = StartVBlankJob(PollPanelWindowStep, context);
                 event->state = SELECTION_PANEL_WAIT_CALLBACK_SLOT;
             } else {
                 SetListCursorFlags(&context->cursor, 3);
@@ -244,17 +244,17 @@ u32 StepNativeSelectionPanelTask(void *task, Event0806094C *event,
         }
         break;
     case SELECTION_PANEL_WAIT_CHILD_STATUS:
-        if (((TaskData0806094C *)GetTaskPayload(context->task))->status == 1)
+        if (((TaskData0806094C *)GetTaskData(context->task))->status == 1)
             event->state = SELECTION_PANEL_POLL_INPUT;
         break;
     case SELECTION_PANEL_WAIT_CHILD_STATE_TWO:
-        if (IsTaskStateTwo(context->task)) {
+        if (IsTaskDone(context->task)) {
             Layout0806094C *layout = &context->layout;
 
-            RemoveCurrentGroupTask(context->task);
+            DestroyTask(context->task);
             context->task = 0;
             CloseWindow(context->window, layout->appearance);
-            context->handle = func_080098F4(PollPanelWindowStep, context);
+            context->handle = StartVBlankJob(PollPanelWindowStep, context);
             event->state = SELECTION_PANEL_WAIT_CALLBACK_SLOT;
         }
         break;
@@ -267,29 +267,29 @@ u32 StepNativeSelectionPanelTask(void *task, Event0806094C *event,
         break;
     }
     case SELECTION_PANEL_START_RECORD_SCENE:
-        func_081443FC(data_0200F44C->control_flags, g_control_flags_03000940, 0x50);
+        memcpy(data_0200F44C->control_flags, gDisplayRegisters, 0x50);
         data_030027F4 = data_0200F44C->records[GetListIndex(&context->list, context->cursor.selection)];
         data_030027D4 = 0;
         data_0200F44C->backup_first = func_08022840(0x6C00);
         data_0200F44C->backup_second = func_08022840(0x1000);
-        func_0814186C(data_03000990.first, data_0200F44C->backup_first, 0x3600);
-        func_0814186C(data_03000990.second, data_0200F44C->backup_second, 0x800);
+        CpuSet(gBackground3.first, data_0200F44C->backup_first, 0x3600);
+        CpuSet(gBackground3.second, data_0200F44C->backup_second, 0x800);
         func_08022E90(4, 16);
-        g_state_0200F390.mode = 0x1B;
+        gTitleResult.mode = 0x1B;
         event->state = SELECTION_PANEL_WAIT_SCENE_RESTORE;
         break;
     case SELECTION_PANEL_WAIT_SCENE_RESTORE:
-        if (g_state_0200F390.mode == 0x20) {
-            func_0814186C(data_0200F44C->backup_first, data_03000990.first, 0x3600);
-            func_0814186C(data_0200F44C->backup_second, data_03000990.second, 0x800);
+        if (gTitleResult.mode == 0x20) {
+            CpuSet(data_0200F44C->backup_first, gBackground3.first, 0x3600);
+            CpuSet(data_0200F44C->backup_second, gBackground3.second, 0x800);
             func_08022854(data_0200F44C->backup_first);
             func_08022854(data_0200F44C->backup_second);
-            func_081443FC(g_control_flags_03000940, data_0200F44C->control_flags, 0x50);
+            memcpy(gDisplayRegisters, data_0200F44C->control_flags, 0x50);
             event->state = SELECTION_PANEL_WAIT_SCENE_IDLE;
         }
         break;
     case SELECTION_PANEL_WAIT_SCENE_IDLE:
-        if (g_state_0200F390.mode == 0)
+        if (gTitleResult.mode == 0)
             event->state = SELECTION_PANEL_POLL_INPUT;
         break;
     }

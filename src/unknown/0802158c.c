@@ -35,7 +35,7 @@ typedef struct {
 } ResourceState;
 
 extern ResourceState data_0200F1D8;
-extern void (*data_0836D4BC)(void *destination, const void *source, u32 size);
+extern void (*gCopyBytes)(void *destination, const void *source, u32 size);
 extern const u8 *func_08021004(u32 category, u32 selector);
 
 /* 0x0802158C: 140 bytes; change a resource while retaining its cursor state. */
@@ -48,7 +48,7 @@ void func_0802158C(ResourceState *state, u32 category, u32 selector, u32 index)
     u32 flags;
     s32 variant;
 
-    data_0836D4BC(&data_0200F1D8, state, sizeof(*state));
+    gCopyBytes(&data_0200F1D8, state, sizeof(*state));
     resource = resources[index];
     flags = 0x45;
     state->position = 0;

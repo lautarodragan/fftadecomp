@@ -11,10 +11,10 @@ extern void ConfigureDefinitionRecordResource(const void *,u8,u8,s32,u32,u32);
 extern TaskNode * CreateDefinitionPaletteTask(const void *,TaskNode *);
 extern void SetDefinitionPaletteEnabled(TaskNode *,u8);
 extern TaskNode * CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
-extern TaskNode * CreateTaskInCurrentGroup(TaskCallback,u16,const void *,TaskNode *);
+extern TaskNode * CreateTask(TaskCallback,u16,const void *,TaskNode *);
 extern TaskNode * PollDefinitionAuxiliary(TaskNode *);
-extern u32 IsTaskStateTwo(const TaskNode *);
-extern void RemoveCurrentGroupTask(TaskNode *);
+extern u32 IsTaskDone(const TaskNode *);
+extern void DestroyTask(TaskNode *);
 extern void RemoveDefinitionPaletteTask(TaskNode *);
 extern void ClearRelatedRecordFlags(void *);
 extern u32 CheckDefinitionOwnerReadiness(void *,u16);
@@ -61,14 +61,14 @@ s32 AdvanceAuthoredSharedOutputSequence(TaskNode *input_parent,struct SequenceEv
   palette=CreateDefinitionPaletteTask(gPaletteSequence,parent);work->palette=palette;SetDefinitionPaletteEnabled(palette,1);
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
   partial.output=work->output;
-  work->first=CreateTaskInCurrentGroup(AdvanceFirstAuthoredChild,484,&partial,parent);
-  work->second=CreateTaskInCurrentGroup(AdvanceSecondAuthoredChild,188,&partial,parent);
+  work->first=CreateTask(AdvanceFirstAuthoredChild,484,&partial,parent);
+  work->second=CreateTask(AdvanceSecondAuthoredChild,188,&partial,parent);
   ++event->phase;break;
  }
  case 258:
   /* Auxiliary polling is unconditional here; only the first child's state gates progress. */
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);
-  if(IsTaskStateTwo(work->first)==0)break;
+  if(IsTaskDone(work->first)==0)break;
   work->auxiliary=CreateDefinitionAuxiliaryTask(gEndingSequence,parent);work->timer=30;++event->phase;
   break;
  case 259:{
@@ -76,8 +76,8 @@ s32 AdvanceAuthoredSharedOutputSequence(TaskNode *input_parent,struct SequenceEv
   u32 zero;
   next=work->timer-1;work->timer=next;
   zero=(u16)next;if(zero!=0)break;
-  RemoveCurrentGroupTask(work->first);work->first=(TaskNode *)zero;
-  RemoveCurrentGroupTask(work->second);work->second=(TaskNode *)zero;
+  DestroyTask(work->first);work->first=(TaskNode *)zero;
+  DestroyTask(work->second);work->second=(TaskNode *)zero;
   RemoveDefinitionPaletteTask(work->palette);
   work->fade=CreateDefinitionFadeTask(0,30,parent);ClearRelatedRecordFlags(work->owner);
   ++event->phase;break;

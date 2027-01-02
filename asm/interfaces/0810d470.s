@@ -4,8 +4,6 @@
 .thumb_set Cleanup, 0x080d38b5
 .global CountTargets
 .thumb_set CountTargets, 0x080d8859
-.global CreateCallback
-.thumb_set CreateCallback, 0x08005b6d
 .global GetTarget
 .thumb_set GetTarget, 0x080dd4a5
 .global OpenSequence

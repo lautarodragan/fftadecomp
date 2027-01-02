@@ -33,11 +33,11 @@ typedef struct {
 
 extern u8 data_02003CB0[];
 extern const u8 data_083C3954[];
-extern Destination081288C8 data_03000990;
-extern Destination081288C8 data_030008B0;
-extern void func_0800543C(void *, const void *);
+extern Destination081288C8 gBackground3;
+extern Destination081288C8 gBackground2;
+extern void DecompressLz(void *, const void *);
 extern void func_080CB9B0(void *, u32);
-extern void func_08000ADC(Transfer081288C8 *, const void *, void *, u16);
+extern void QueueDmaCopy32(Transfer081288C8 *, const void *, void *, u16);
 
 static inline Transfer081288C8 *next_transfer(State081288C8 *state)
 {
@@ -53,13 +53,13 @@ void LoadSentenceScreenGraphics(State081288C8 *state)
     u8 *palette;
     Transfer081288C8 *transfer;
 
-    func_0800543C(buffer, data_083C3954);
+    DecompressLz(buffer, data_083C3954);
     palette = buffer + 0x1340;
     func_080CB9B0(palette, 30);
 
     transfer = next_transfer(state);
-    func_08000ADC(transfer, buffer, data_03000990.destination + 0x1c00, 0x4d0);
+    QueueDmaCopy32(transfer, buffer, gBackground3.destination + 0x1c00, 0x4d0);
 
     transfer = next_transfer(state);
-    func_08000ADC(transfer, palette, data_030008B0.destination + 0x2f40, 32);
+    QueueDmaCopy32(transfer, palette, gBackground2.destination + 0x2f40, 32);
 }

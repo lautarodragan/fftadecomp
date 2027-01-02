@@ -70,7 +70,7 @@ typedef struct {
 extern State0806D428 *data_0200F428;
 extern u16 GetListIndex(Panel0806D428 *, s8);
 extern u8 func_0806EFE4(Menu0806D428 *);
-extern void func_08141540(u16);
+extern void PlaySound(u16);
 extern u8 func_0806FE14(void *);
 
 void func_0806D428(Command0806D428 *command)
@@ -96,7 +96,7 @@ void func_0806D428(Command0806D428 *command)
             selection_panel(data_0200F428)->selection;
         next = 40;
     } else {
-        func_08141540(100);
+        PlaySound(100);
         next = 120;
     }
 

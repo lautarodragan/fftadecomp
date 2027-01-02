@@ -17,7 +17,7 @@ extern void *CreateScript(const void *,void *) __asm__("CreateScript");
 extern void *CreateAuxiliary(const void *,u32,u32,u32,void *) __asm__("CreateAuxiliary");
 extern u32 PollScripts(void **,u32) __asm__("PollScripts");
 extern void *PollBlend(void *) __asm__("PollBlend");
-extern u32 LayerControlMask(u32) __asm__("LayerControlMask");
+extern u32 GetBackgroundDisplayBit(u32);
 u32 RemainingBand43_000F1AEC(void *parent,SceneEvent *event,SceneWork *work)
 {
  switch(event->phase) {
@@ -43,7 +43,7 @@ u32 RemainingBand43_000F1AEC(void *parent,SceneEvent *event,SceneWork *work)
   if((u8)PollScripts(work->scripts,3)!=0) {
    work->blend=PollBlend(work->blend);
    if(work->blend==0) {
-    *(u16 *)ADDRESS_03000940&=~LayerControlMask(3);
+    *(u16 *)ADDRESS_03000940&=~GetBackgroundDisplayBit(3);
     ++event->phase;
    }
   }

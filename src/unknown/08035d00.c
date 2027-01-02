@@ -7,9 +7,9 @@ extern const u8 NativeCounterVariants[];
 struct CounterState { u8 unknown_0000[0x2FBA]; u8 variant; u8 count; };
 extern struct CounterState NativeCounterState;
 extern void *NativeCounterFontOwner;
-extern s32 SignedRemainder(s32,s32) asm("RetailCall_08142950");
-extern void CopyCounterFrame(const void *,void *,u32,u32) asm("RetailCall_08005318");
-extern void CpuSet(const void *,void *,u32) asm("RetailCall_0814186c");
+extern s32 __modsi3(s32,s32);
+extern void DecodeDictionaryEntries(const void *,void *,u32,u32);
+extern void CpuSet(const void *,void *,u32);
 extern void EncodeCounter(u32,u16) asm("RetailCall_08035cac");
 extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
 extern void NotifyCounterMode(u32,u32) asm("RetailCall_0808a604");
@@ -29,8 +29,8 @@ void UpdateNativeCounterGlyphTiles(u32 mode)
     const u8 *variants = NativeCounterVariants;
     u32 zero;
 
-    CopyCounterFrame(frame,scratch,
-                     variants[SignedRemainder(NativeCounterState.variant-1,6)] >> 1,12);
+    DecodeDictionaryEntries(frame,scratch,
+                     variants[__modsi3(NativeCounterState.variant-1,6)] >> 1,12);
     CpuSet(scratch,(void *)0x06010BC0,256);
     EncodeCounter((u32)scratch,NativeCounterState.count);
     DrawTextLine((void *)((u32)NativeCounterFontOwner+0xC4C),(u32)glyph_tiles,scratch,0,1);

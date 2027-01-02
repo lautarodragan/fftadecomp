@@ -44,9 +44,9 @@ typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 
 u32 func_080D449C(void *context, AnimationCommand *command,
                   AnimationState *animation);
-void *func_08005B6C(TaskCallback callback, u16 payload_size,
+void *CreateTask(TaskCallback callback, u16 payload_size,
                    void *descriptor, void *parent);
-void *func_08005BFC(void *task);
+void *GetTaskData(void *task);
 
 void func_080D4870(const AnimationEntry *entries, void **tasks,
                    u16 count, void *parent)
@@ -60,12 +60,12 @@ void func_080D4870(const AnimationEntry *entries, void **tasks,
 
         request.command.flags = 0;
         request.command.descriptor = descriptor;
-        task = func_08005B6C((TaskCallback)func_080D449C,
+        task = CreateTask((TaskCallback)func_080D449C,
                              sizeof(AnimationState), &request, parent);
         tasks[index] = task;
         if (entries[index].delay != 0) {
             u16 delay = entries[index].delay;
-            AnimationState *animation = func_08005BFC(task);
+            AnimationState *animation = GetTaskData(task);
             animation->delay = delay;
         }
     }

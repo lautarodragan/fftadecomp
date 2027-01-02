@@ -89,8 +89,8 @@ extern void Source(void *, u16 *, u16 *, u16 *);
 extern void Destination(void *, u16 *, u16 *, u16 *);
 extern u32 Orientation(void *);
 extern void *CreateModels(u32, const Point *, void **);
-extern u32 Root(u32);
-extern s32 Divide(s32, s32);
+extern u32 Sqrt(u32);
+extern s32 Div(s32, s32);
 extern void *Motion(void **, const void *, const void *, int, int, void *, void *, void *, int, void *);
 extern u8 Started(void *);
 extern void Attach(void *, void **, int);
@@ -173,12 +173,12 @@ u32 RemainingBand43_001023E8(void *node, Event *event, Work *work)
 			 * statement (the original's sum in r1, copied to r0). */
 			sum = dx * dx + dz * dz;
 			sum <<= 8;
-			flat = (u16)Root(sum) >> 4;
+			flat = (u16)Sqrt(sum) >> 4;
 			sum = flat * flat;
 			sum += dy * dy;
 			sum <<= 8;
-			dist = (u16)Root(sum) >> 4;
-			duration = Divide(dist, 5);
+			dist = (u16)Sqrt(sum) >> 4;
+			duration = Div(dist, 5);
 			duration += 12;
 			if (duration <= 2)
 				duration = 3;

@@ -113,13 +113,13 @@ typedef struct {
 typedef void (*BufferInitializer)(void *destination, u32 size);
 typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
-extern BufferInitializer g_callbacks_0836D4B8[];
-extern BufferCopier data_0836D4BC[];
+extern BufferInitializer gClearBytes[];
+extern BufferCopier gCopyBytes[];
 extern u16 data_0200F888[];
 extern u8 data_0200F890;
 
 extern void func_0809AAC8(void *object);
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 extern void *func_08022840(u32 size);
 extern void func_08022854(void *object);
 extern s32 func_0812F0D8(const void *unit, u16 *entries);
@@ -260,15 +260,15 @@ void func_080A433C(State080A433C *state, Actor080A433C *actor, s8 x, s8 y,
     buffer = 0;
     out = 0;
     if (action == 0xE9)
-        action = (s16)func_08002804() % 8 + 0x44;
+        action = (s16)NextRandom() % 8 + 0x44;
     if (action == 0x149)
-        action = (s16)func_08002804() % 5 + 0x138;
+        action = (s16)NextRandom() % 5 + 0x138;
     if (flag == 0) {
         buffer = func_08022840(0x100);
-        g_callbacks_0836D4B8[0](buffer, 0x100);
+        gClearBytes[0](buffer, 0x100);
         commands = out = buffer;
     }
-    coin = (s16)func_08002804() % 101 > 49;
+    coin = (s16)NextRandom() % 101 > 49;
     seq = 0;
     copy = func_08022840(sizeof(Sequence080A433C));
     work = func_08022840(0x1000);
@@ -289,7 +289,7 @@ void func_080A433C(State080A433C *state, Actor080A433C *actor, s8 x, s8 y,
         count = 1;
     }
     if (action == 0xDF) {
-        data_0836D4BC[0](&data_0200F888[count], data_0200F888, count * 2);
+        gCopyBytes[0](&data_0200F888[count], data_0200F888, count * 2);
         count *= 2;
     }
     cur_action = action;
@@ -336,7 +336,7 @@ void func_080A433C(State080A433C *state, Actor080A433C *actor, s8 x, s8 y,
                     first = 0;
                     if (func_080A4274(seq, &state->selection,
                                       actor->unknown_80)) {
-                        g_callbacks_0836D4B8[0](seq, sizeof(Sequence080A433C));
+                        gClearBytes[0](seq, sizeof(Sequence080A433C));
                         func_080A39F8(seq, actor, actor->unknown_80, cur_actor,
                                       cur_x, cur_y, cur_action,
                                       data_0200F888[i], mode, previous, work,
@@ -406,7 +406,7 @@ void func_080A433C(State080A433C *state, Actor080A433C *actor, s8 x, s8 y,
             if (flag)
                 goto end;
             if (saved == 0) {
-                data_0836D4BC[0](copy, seq, sizeof(Sequence080A433C));
+                gCopyBytes[0](copy, seq, sizeof(Sequence080A433C));
                 saved = copy;
                 source = seq;
                 first_pass = 0;
@@ -422,13 +422,13 @@ void func_080A433C(State080A433C *state, Actor080A433C *actor, s8 x, s8 y,
             moved = 1;
             saved->entries[j].flags &= ~0x200;
             source->count--;
-            data_0836D4BC[0](&next->entries[next->count], &saved->entries[j],
+            gCopyBytes[0](&next->entries[next->count], &saved->entries[j],
                              sizeof(Entry080A433C));
             next->count++;
         }
         if (moved) {
             state->count++;
-            data_0836D4BC[0](next, source, 0x20);
+            gCopyBytes[0](next, source, 0x20);
             if (next->actor == actor && selection != 0xFF) {
                 next->selection = selection;
                 func_0809920C(actor, selection);
@@ -701,7 +701,7 @@ void func_080A433C(State080A433C *state, Actor080A433C *actor, s8 x, s8 y,
                     seq->count = 1;
                     seq->x = saved->entries[index].object->unit->x;
                     seq->y = saved->entries[index].object->unit->y;
-                    data_0836D4BC[0](&seq->entries[0], &saved->entries[index],
+                    gCopyBytes[0](&seq->entries[0], &saved->entries[index],
                                      sizeof(Entry080A433C));
                     state->count++;
                     data_0200F890 = 0;

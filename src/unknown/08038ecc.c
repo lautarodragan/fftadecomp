@@ -32,7 +32,7 @@ extern void func_080355E4(const u16 *source, u16 *destination, u32 height,
                           u16 width, u16 stride, u16 offset);
 extern void func_08035638(const u16 *source, u16 *destination, u32 height,
                           u16 width, u16 stride, u16 value);
-extern void func_08141868(const void *source, void *destination, u32 control);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
 extern u16 DrawTextLine(void *context, void *tiles, const u8 *text,
                          u8 mode, u8 reset);
 
@@ -69,7 +69,7 @@ void func_08038ECC(void)
              * as data symbols changes the register allocation (749/756 bytes). */
             tiles = (u8 *)0x0600B1E0 + i * 0x380;
             zero = 0;
-            func_08141868(&zero, tiles, 0x010000E0);
+            CpuFastSet(&zero, tiles, 0x010000E0);
             if (g_state_03002810->display[i].kind & 2)
                 tiles = (u8 *)0x0600B260 + i * 0x380;
             DrawTextLine(g_state_03002810->text_state, tiles,

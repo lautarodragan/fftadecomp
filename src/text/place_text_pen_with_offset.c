@@ -27,7 +27,7 @@ typedef struct {
     u8 glyph_scratch_bytes[0];
 } TextContextByteFieldView;
 
-extern void BiosCpuSet(const void *source, void *destination, u32 control) __asm__("func_0814186C");
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* Complete target [0x08013570, 0x080135B8): 72 bytes, 30 instructions. */
 void PlaceTextPenWithOffset(TextContextByteFieldView *state, void *output_base, u8 row_stride_columns, u8 vertical_row_offset);
@@ -45,7 +45,7 @@ void PlaceTextPenWithOffset(TextContextByteFieldView *state, void *output_base, 
     state->row_stride_columns = row_stride_columns;
     state->row_index = 0;
     first = 0;
-    BiosCpuSet(&first, state->column_workspace_bytes, TEXT_CPUSET_FIXED_SOURCE | TEXT_COLUMN_WORKSPACE_HALFWORDS);
+    CpuSet(&first, state->column_workspace_bytes, TEXT_CPUSET_FIXED_SOURCE | TEXT_COLUMN_WORKSPACE_HALFWORDS);
     second = 0;
-    BiosCpuSet(&second, state->glyph_scratch_bytes, TEXT_CPUSET_FIXED_SOURCE | TEXT_GLYPH_SCRATCH_HALFWORDS);
+    CpuSet(&second, state->glyph_scratch_bytes, TEXT_CPUSET_FIXED_SOURCE | TEXT_GLYPH_SCRATCH_HALFWORDS);
 }

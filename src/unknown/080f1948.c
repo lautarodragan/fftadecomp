@@ -14,16 +14,16 @@ typedef struct {s16 values[8];} AffineOutput;
 extern void Setup(int,int,int,int,int) __asm__("Setup");
 extern void Layer(int,int,int) __asm__("Layer");
 extern void *Model(int,const void*,int,int) __asm__("Model");
-extern void Enable(int) __asm__("Enable");
-extern u32 Mask(u32) __asm__("Mask");
+extern void SetDisplayMode(int);
+extern u32 GetBackgroundDisplayBit(u32);
 extern void *Blend(const void*,void*) __asm__("Blend");
 extern void *Script(const void*,void*) __asm__("Script");
 extern void RampInit(Ramp*,int,int,int) __asm__("RampInit");
 extern void RampStep(Ramp*) __asm__("RampStep");
 extern u32 RampDone(Ramp*) __asm__("RampDone");
 extern void *Aux(const void*,int,int,int,void*) __asm__("Aux");
-extern void Affine(const AffineInput*,AffineOutput*,int) __asm__("Affine");
-extern void Submit(const AffineOutput*,int) __asm__("Submit");
+extern void BgAffineSet(const AffineInput*,AffineOutput*,int);
+extern void SetBackgroundMatrix(const AffineOutput*,int);
 extern void *PollBlend(void*) __asm__("PollBlend");
 extern void *PollScript(void*) __asm__("PollScript");
 extern void *PollModel(void*,int) __asm__("PollModel");
@@ -35,7 +35,7 @@ u32 RemainingBand43_000F1948(void *parent,Event *event,Work *work)
  case 256:
  Setup(0,2,1,work->x,work->y);Layer(0,0,2);
  work->model=Model(0,(void*)ADDRESS_088F104C,186,6);
- Enable(1);{u32 mask=Mask(2);u32 merged=*(u16*)ADDRESS_03000940|mask;*(u16*)ADDRESS_03000940=merged;}
+ SetDisplayMode(1);{u32 mask=GetBackgroundDisplayBit(2);u32 merged=*(u16*)ADDRESS_03000940|mask;*(u16*)ADDRESS_03000940=merged;}
  work->blend=Blend((void*)ADDRESS_0894DB48,parent);
  work->scriptA=Script((void*)ADDRESS_089492DC,parent);
  work->scriptB=Script((void*)ADDRESS_0894B268,parent);
@@ -49,7 +49,7 @@ u32 RemainingBand43_000F1948(void *parent,Event *event,Work *work)
  input.scaleX=AffineScaleTable[work->counter];
  input.scaleY=AffineScaleTable[work->counter];
  input.angle=(u32)(u16)work->ramp.current<<8;
- Affine(&input,&output,1);Submit(&output,2);
+ BgAffineSet(&input,&output,1);SetBackgroundMatrix(&output,2);
  ++work->counter;
  if((u8)RampDone(ramp))++event->phase;
  break;}
@@ -58,8 +58,8 @@ u32 RemainingBand43_000F1948(void *parent,Event *event,Work *work)
  work->scriptA=PollScript(work->scriptA);if(work->scriptA)break;
  work->scriptB=PollScript(work->scriptB);if(work->scriptB)break;
  work->model=PollModel(work->model,0);if(work->model)break;
- {u32 mask=Mask(2);*(u16*)ADDRESS_03000940&=~mask;}
- Enable(0);event->phase=2;break;
+ {u32 mask=GetBackgroundDisplayBit(2);*(u16*)ADDRESS_03000940&=~mask;}
+ SetDisplayMode(0);event->phase=2;break;
  }
  return 0;
 }

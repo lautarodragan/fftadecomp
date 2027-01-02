@@ -14,13 +14,13 @@ typedef struct {
 
 typedef void (*BufferInitializer080C779C)(void *destination, u32 size);
 
-extern BufferInitializer080C779C const g_callbacks_0836D4B8[];
+extern BufferInitializer080C779C const gClearBytes[];
 extern State080C779C data_02015970;
 
 /* Complete [0x080C779C, 0x080C77C0): 36 bytes, 12 instructions. */
 void func_080C779C(void)
 {
-    BufferInitializer080C779C const *callbacks = g_callbacks_0836D4B8;
+    BufferInitializer080C779C const *callbacks = gClearBytes;
     State080C779C *state = &data_02015970;
 
     callbacks[0](state, sizeof(*state));

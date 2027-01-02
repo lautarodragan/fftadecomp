@@ -65,7 +65,7 @@ extern void *func_080DFD8C(const void *, int, int, int, void *);
 extern void *func_080D6134(void *);
 extern void *func_080DCFE4(void *, const void *, int, int, int, void *, int);
 extern void *func_080D3F08(void *);
-extern int func_080035A8(int);
+extern int GetBackgroundDisplayBit(int);
 extern void *func_080D4774(void *);
 extern void *func_080DBA5C(void *);
 
@@ -122,7 +122,7 @@ int func_080FB75C(void *task, struct Descriptor *descriptor, struct Payload *pay
         payload->animation = func_080D3F08(payload->animation);
         if (payload->animation != 0)
             break;
-        *(u16 *)ADDRESS_03000940 &= ~func_080035A8(2);
+        *(u16 *)ADDRESS_03000940 &= ~GetBackgroundDisplayBit(2);
         payload->sequence = func_080D6134(payload->sequence);
         if (payload->sequence != 0)
             break;

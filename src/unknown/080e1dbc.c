@@ -49,12 +49,12 @@ extern void func_080DBDC8(void *object, s16 *x, s16 *y);
 extern void *func_080DBA5C(void *task);
 extern u8 func_080DE1F0(void *object);
 extern void func_080DE150(void *object, u16 first, u16 second);
-extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08141868(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
 
 static inline void fill_halfwords(const u16 *source, u16 *destination, u32 control)
 {
-    func_0814186C(source, destination, control);
+    CpuSet(source, destination, control);
 }
 
 u32 func_080E1DBC(void *task, Descriptor080E1DBC *descriptor, Work080E1DBC *work)
@@ -107,7 +107,7 @@ u32 func_080E1DBC(void *task, Descriptor080E1DBC *descriptor, Work080E1DBC *work
             buffer += 0x100;
             fill_halfwords(&zero_b, buffer, 0x01000070);
             zero_c = 0;
-            func_08141868(&zero_c, data_0600FFC0, 0x01000010);
+            CpuFastSet(&zero_c, data_0600FFC0, 0x01000010);
             descriptor->phase = 2;
         }
         break;

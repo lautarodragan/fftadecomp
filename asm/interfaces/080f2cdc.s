@@ -8,8 +8,6 @@
 .thumb_set CreatePositioned, 0x080d6099
 .global CreateStage
 .thumb_set CreateStage, 0x080dfd8d
-.global GetLayerMask
-.thumb_set GetLayerMask, 0x080035a9
 .global LoadPositionedResource
 .thumb_set LoadPositionedResource, 0x080d7221
 .global PollAuxiliary
@@ -20,8 +18,6 @@
 .thumb_set PollPositioned, 0x080d6135
 .global gAuxiliary
 .set gAuxiliary, 0x0894db6c
-.global gDisplayControl
-.set gDisplayControl, 0x03000940
 .global gPalette7
 .set gPalette7, 0x0894b914
 .global gPalette8First

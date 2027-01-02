@@ -43,7 +43,7 @@ extern void func_0808AA18(s32);
 extern void DrawNoticeWindow(void *, u8, u8, u16, u8, u16, u16, u8);
 extern u16 *func_0808B8E4(u32, u32, s32, s32);
 extern void func_0808B7C0(int, u16 *, u16, u16, u16);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern u8 *func_0808B92C(u32 index, u8 *tiles, u32 column, u32 row);
 extern u16 DrawTextLine(void *, void *, const u8 *, u8, u8);
 extern s32 func_08038858(u16 id, u8 kind, u16 quantity);
@@ -72,7 +72,7 @@ void func_080458A4(u16 id, u8 count)
         u16 fill;
         u16 *source = &fill;
         *source = 0;
-        func_0814186C(source, data_0600C9E0, 0x01000700);
+        CpuSet(source, data_0600C9E0, 0x01000700);
     }
     DrawTextLine(g_state_03002810->text_context,
                   func_0808B92C(6, (u8 *)data_0600C9E0, 2, 0),

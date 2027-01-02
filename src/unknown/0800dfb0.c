@@ -30,9 +30,9 @@ struct Span0800DFB0 {
     u16 right;
 };
 
-extern void func_080075CC(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
-extern void func_080076A0(LineState *state);
-extern u32 func_08007880(const void *state);
+extern void InitializeLine(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
+extern void StepLine(LineState *state);
+extern u32 IsLineDone(const void *state);
 
 void func_0800DFB0(u16 ax0, u16 ay0, u16 ax1, u16 ay1, struct Span0800DFB0 *spans)
 {
@@ -64,14 +64,14 @@ void func_0800DFB0(u16 ax0, u16 ay0, u16 ax1, u16 ay1, struct Span0800DFB0 *span
         y0 = y1;
         y1 = t;
     }
-    func_080075CC(&line, x0, y0, x1, y1);
+    InitializeLine(&line, x0, y0, x1, y1);
     y = y0;
-    while (!func_08007880(&line)) {
+    while (!IsLineDone(&line)) {
         if (y >= 160)
             break;
         if (y >= 0)
             spans[y].left = line.x;
-        func_080076A0(&line);
+        StepLine(&line);
         y++;
     }
 }

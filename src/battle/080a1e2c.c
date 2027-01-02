@@ -37,7 +37,7 @@ typedef void (*ChildCallback080A1E2C)(void *child, u8 value, u32 first,
  * 0x080A1EC6 and 0x080A1EE2); as a const table it is loaded once before
  * each loop and kept in a register (800 bytes). */
 extern ChildCallback080A1E2C data_08394034[];
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern void SetBattleContextFlag20(void *object, u8 enabled) __asm__("func_0809993C");
 extern s32 ReadContentUnitCoordinateValue(Unit080A1E2C *unit, s8 x, s8 y) __asm__("func_08099C1C");
 extern void SetContentEntryPosition(Unit080A1E2C *unit, s8 x, s8 y) __asm__("func_08099E68");
@@ -63,10 +63,10 @@ u8 StepPairedBattlePositionFade(State080A1E2C *state, void *object, u8 display_o
 
     switch (state->phase) {
     case PAIR_FADE_INITIALIZE:
-        g_control_flags_03000940.bldcnt_lo = 0x40;
-        g_control_flags_03000940.bldcnt_hi = 0x3F;
-        g_control_flags_03000940.bldalpha_lo = 0x10;
-        g_control_flags_03000940.bldalpha_hi = 0;
+        gDisplayRegisters.bldcnt_lo = 0x40;
+        gDisplayRegisters.bldcnt_hi = 0x3F;
+        gDisplayRegisters.bldalpha_lo = 0x10;
+        gDisplayRegisters.bldalpha_hi = 0;
         for (i = 0; i < state->count; i++) {
             data_08394034[0](state->first[i]->child, 1, 0, 0, 0, 0);
             data_08394034[0](state->second[i]->child, 1, 0, 0, 0, 0);
@@ -86,30 +86,30 @@ u8 StepPairedBattlePositionFade(State080A1E2C *state, void *object, u8 display_o
         state->phase = PAIR_FADE_INCREASE_EVB;
         break;
     case PAIR_FADE_INCREASE_EVB:
-        func_08141520(0x90);
-        if (g_control_flags_03000940.bldalpha_hi <= 15) {
-            g_control_flags_03000940.bldalpha_hi++;
+        PlaySoundOnOwnPlayer(0x90);
+        if (gDisplayRegisters.bldalpha_hi <= 15) {
+            gDisplayRegisters.bldalpha_hi++;
             break;
         }
         state->phase = state->stack[--state->depth];
         break;
     case PAIR_FADE_DECREASE_EVB:
-        if (g_control_flags_03000940.bldalpha_hi != 0) {
-            g_control_flags_03000940.bldalpha_hi--;
+        if (gDisplayRegisters.bldalpha_hi != 0) {
+            gDisplayRegisters.bldalpha_hi--;
             break;
         }
         state->phase = state->stack[--state->depth];
         break;
     case PAIR_FADE_DECREASE_EVA:
-        if (g_control_flags_03000940.bldalpha_lo != 0) {
-            g_control_flags_03000940.bldalpha_lo--;
+        if (gDisplayRegisters.bldalpha_lo != 0) {
+            gDisplayRegisters.bldalpha_lo--;
             break;
         }
         state->phase = state->stack[--state->depth];
         break;
     case PAIR_FADE_INCREASE_EVA:
-        if (g_control_flags_03000940.bldalpha_lo <= 15) {
-            g_control_flags_03000940.bldalpha_lo++;
+        if (gDisplayRegisters.bldalpha_lo <= 15) {
+            gDisplayRegisters.bldalpha_lo++;
             break;
         }
         state->phase = state->stack[--state->depth];
@@ -146,10 +146,10 @@ u8 StepPairedBattlePositionFade(State080A1E2C *state, void *object, u8 display_o
             data_08394034[0](state->first[k]->child, 0, 0, 0, 0, 0);
             data_08394034[0](state->second[k]->child, 0, 0, 0, 0, 0);
         }
-        g_control_flags_03000940.bldcnt_lo = 0;
-        g_control_flags_03000940.bldcnt_hi = 0;
-        g_control_flags_03000940.bldalpha_lo = 0x10;
-        g_control_flags_03000940.bldalpha_hi = 0;
+        gDisplayRegisters.bldcnt_lo = 0;
+        gDisplayRegisters.bldcnt_hi = 0;
+        gDisplayRegisters.bldalpha_lo = 0x10;
+        gDisplayRegisters.bldalpha_hi = 0;
         state->phase = state->stack[--state->depth];
         break;
     case PAIR_FADE_FINISHED:

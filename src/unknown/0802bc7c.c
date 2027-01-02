@@ -10,7 +10,7 @@ extern void CallClear(void *, int, ClearCallback);
 extern u32 Divide(u32, u32);
 extern u32 Remainder(u32, u32);
 extern void *NextRequest(void);
-extern void QueueCopy32(void *, const void *, void *, u16);
+extern void QueueDmaCopy32(void *, const void *, void *, u16);
 
 void TaskConstructor45_0002BC7C(u8 *scratch, u32 input_number, u32 input_offset)
 {
@@ -63,5 +63,5 @@ void TaskConstructor45_0002BC7C(u8 *scratch, u32 input_number, u32 input_offset)
             CallCopy(target, source, 32, callback);
         }
     }
-    QueueCopy32(NextRequest(), output, (void *)(0x06013900 + offset), 16);
+    QueueDmaCopy32(NextRequest(), output, (void *)(0x06013900 + offset), 16);
 }

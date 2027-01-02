@@ -50,11 +50,11 @@ extern u32 CountCadencedEligibleTargets(void *,u8);
 extern u32 PollCadencedChildren(TaskNode **,u32);
 extern void *GetCadencedTarget(void *,u8);
 extern u32 CadencedTargetChild(TaskNode *,struct CadencedEvent *,void *);
-extern TaskNode *CreateCadencedTask(u32 (*)(TaskNode *,struct CadencedEvent *,void *),u32,struct CadencedEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct CadencedEvent *,void *),u32,struct CadencedEvent *,TaskNode *);
 extern void *PollCadencedProjected(void *);
 extern TaskNode *PollCadencedFilter(TaskNode *);
-extern u32 CadencedControlMask(u8);
-extern u16 CadencedDisplayFlags;
+extern u32 GetBackgroundDisplayBit(u8);
+extern u16 gDisplayRegisters;
 extern TaskNode *PollCadencedSequence(TaskNode *);
 
 u32 AdvancePositionedCadencedTargetSequence(TaskNode *,struct CadencedEvent *,struct CadencedWork *)
@@ -139,7 +139,7 @@ u32 AdvancePositionedCadencedTargetSequence(TaskNode *task,struct CadencedEvent 
         if((u8)raw_delay!=0) break;
         child_event.definition=work->phase_counter;
         child_event.record=GetCadencedTarget(work->record,(u8)work->phase_counter);
-        child=CreateCadencedTask(CadencedTargetChild,36,&child_event,task);
+        child=CreateTask(CadencedTargetChild,36,&child_event,task);
         *(TaskNode **)((u32)children+((u32)work->phase_counter<<2))=child;
         work->delay=30;
         work->phase_counter++;
@@ -151,8 +151,8 @@ u32 AdvancePositionedCadencedTargetSequence(TaskNode *task,struct CadencedEvent 
         if(work->projected!=0) break;
         work->filter=PollCadencedFilter(work->filter);
         if(work->filter!=0) break;
-        mask=CadencedControlMask(2);
-        CadencedDisplayFlags&=~mask;
+        mask=GetBackgroundDisplayBit(2);
+        gDisplayRegisters&=~mask;
         work->sequence_a=PollCadencedSequence(work->sequence_a);
         if(work->sequence_a!=0) break;
         work->sequence_b=PollCadencedSequence(work->sequence_b);

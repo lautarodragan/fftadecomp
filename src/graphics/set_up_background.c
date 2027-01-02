@@ -28,12 +28,12 @@ extern const u16 data_0814991C[];
 extern const Layers0801E458 data_08149924;
 extern u16 data_0836DA94[];
 extern u16 data_0836DA9C[];
-extern void *func_081443FC(void *destination, const void *source, u32 byte_count);
-extern u32 func_08003A74(u32 packed);
-extern u32 func_08003A80(u32 packed);
-extern void func_080034B8(u16 control, u8 layer);
-extern void func_08003508(s16 offset, u8 layer);
-extern void func_08003558(s16 offset, u8 layer);
+extern void *memcpy(void *destination, const void *source, u32 byte_count);
+extern u32 GetMapBaseBits(u32 packed);
+extern u32 GetTileBaseBits(u32 packed);
+extern void SetBackgroundControl(u16 control, u8 layer);
+extern void SetBackgroundScrollX(s16 offset, u8 layer);
+extern void SetBackgroundScrollY(s16 offset, u8 layer);
 
 void SetUpBackground(u8 layer, u8 size, u8 priority, s16 x, s16 y,
                    u32 tiles, u32 palette)
@@ -45,15 +45,15 @@ void SetUpBackground(u8 layer, u8 size, u8 priority, s16 x, s16 y,
     u32 attributes;
     u32 character;
 
-    func_081443FC(sizes, data_08149914, sizeof(sizes));
-    func_081443FC(priorities, data_0814991C, sizeof(priorities));
+    memcpy(sizes, data_08149914, sizeof(sizes));
+    memcpy(priorities, data_0814991C, sizeof(priorities));
     layers = data_08149924;
-    attributes = func_08003A74(palette);
-    character = func_08003A80(tiles);
+    attributes = GetMapBaseBits(palette);
+    character = GetTileBaseBits(tiles);
     attributes |= sizes[size];
-    func_080034B8(attributes | character | priorities[priority], layer);
-    func_08003508(x, layer);
-    func_08003558(y, layer);
+    SetBackgroundControl(attributes | character | priorities[priority], layer);
+    SetBackgroundScrollX(x, layer);
+    SetBackgroundScrollY(y, layer);
     state = layers.layers[layer];
     state->width = data_0836DA94[size] >> 3;
     state->height = data_0836DA9C[size] >> 3;

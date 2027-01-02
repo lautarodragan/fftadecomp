@@ -60,12 +60,12 @@ extern TaskNode *CreateVariantAuxiliary(const void *,TaskNode *);
 extern TaskNode *CreateVariantProjected(s32,s32,s32,u32,u32,void *,const void *,TaskNode *);
 extern TaskNode *CreateVariantMotion(void *,const void *,u8,u16,u16,TaskNode *,u16);
 extern u32 VariantRecordChild(TaskNode *,struct VariantActionEvent *,void *);
-extern TaskNode *CreateVariantTask(u32 (*)(TaskNode *,struct VariantActionEvent *,void *),u32,struct VariantActionEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct VariantActionEvent *,void *),u32,struct VariantActionEvent *,TaskNode *);
 extern TaskNode *CreateVariantStage(const void *,u8,u16,u16,TaskNode *);
 extern TaskNode *PollVariantProjected(TaskNode *);
 extern TaskNode *PollVariantAuxiliary(TaskNode *);
 extern TaskNode *PollVariantSequence(TaskNode *);
-extern u32 GetVariantDisplayMask(u32);
+extern u32 GetBackgroundDisplayBit(u32);
 extern TaskNode *PollVariantMotion(TaskNode *);
 
 u32 AdvanceVariantActorActionSequence(TaskNode *,struct VariantActionEvent *,struct VariantActionWork *)
@@ -131,7 +131,7 @@ u32 AdvanceVariantActorActionSequence(TaskNode *task,struct VariantActionEvent *
         } else {
             /* The constructor receives only this field from the partial event. */
             child_event.record=work->record;
-            work->child=CreateVariantTask(VariantRecordChild,32,&child_event,task);
+            work->child=CreateTask(VariantRecordChild,32,&child_event,task);
         }
         work->stage=CreateVariantStage((const void *)ADDRESS_0839AD00,1,4,0,task);
         event->phase++;
@@ -145,7 +145,7 @@ u32 AdvanceVariantActorActionSequence(TaskNode *task,struct VariantActionEvent *
         if(work->auxiliary!=0) break;
         work->sequence=PollVariantSequence(work->sequence);
         if(work->sequence!=0) break;
-        mask=GetVariantDisplayMask(2);
+        mask=GetBackgroundDisplayBit(2);
         *(u16 *)ADDRESS_03000940 &= ~mask;
         work->motion=PollVariantMotion(work->motion);
         if(work->motion!=0) break;

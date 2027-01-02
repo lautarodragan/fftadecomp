@@ -12,8 +12,6 @@
 .thumb_set GetUnitTaskHandle, 0x0802d72d
 .global ReadUnitTaskState
 .thumb_set ReadUnitTaskState, 0x0802b881
-.global gSceneRequest
-.set gSceneRequest, 0x0200f390
 .global gSelectedSceneObject
 .set gSelectedSceneObject, 0x030027d4
 .global gSelectedSceneUnit

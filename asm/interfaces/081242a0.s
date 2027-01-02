@@ -18,8 +18,6 @@
 .thumb_set NFinishActor, 0x08124711
 .global NSpecialRef
 .thumb_set NSpecialRef, 0x08121c71
-.global gCopyTemplate
-.set gCopyTemplate, 0x0836d4bc
 .global gDefaultTemplate
 .set gDefaultTemplate, 0x0852324c
 .global gTemplateTables

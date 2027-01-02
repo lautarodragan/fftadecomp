@@ -8,5 +8,3 @@
 .thumb_set RetailCall_0809a3f4, 0x0809a3f5
 .global RetailCall_080c9540
 .thumb_set RetailCall_080c9540, 0x080c9541
-.global gSceneRuntimeBase
-.set gSceneRuntimeBase, 0x0200f390

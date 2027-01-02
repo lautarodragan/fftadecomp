@@ -66,20 +66,20 @@ u32 func_080E0CC4(void *task, void *descriptor_pointer, void *payload_pointer)
     case 0x100:
         payload->countdown--;
         if (payload->countdown == 0) {
-            g_control_flags_03000940.bldcnt_lo = 0xBF;
-            g_control_flags_03000940.bldy_lo = 0x0C;
-            g_control_flags_03000940.winin_lo = 0x1F;
-            g_control_flags_03000940.winin_hi = 0x3F;
-            g_control_flags_03000940.winout_lo = 0x1F;
-            g_control_flags_03000940.win0h_hi = 0;
-            g_control_flags_03000940.win0h_lo = 0;
-            g_control_flags_03000940.win0v_hi = 0;
-            g_control_flags_03000940.win0v_lo = 0xFF;
-            g_control_flags_03000940.win1h_hi = 0;
-            g_control_flags_03000940.win1h_lo = 0;
-            g_control_flags_03000940.win1v_hi = 0;
-            g_control_flags_03000940.win1v_lo = 0xFF;
-            g_control_flags_03000940.display |= 0x6000;
+            gDisplayRegisters.bldcnt_lo = 0xBF;
+            gDisplayRegisters.bldy_lo = 0x0C;
+            gDisplayRegisters.winin_lo = 0x1F;
+            gDisplayRegisters.winin_hi = 0x3F;
+            gDisplayRegisters.winout_lo = 0x1F;
+            gDisplayRegisters.win0h_hi = 0;
+            gDisplayRegisters.win0h_lo = 0;
+            gDisplayRegisters.win0v_hi = 0;
+            gDisplayRegisters.win0v_lo = 0xFF;
+            gDisplayRegisters.win1h_hi = 0;
+            gDisplayRegisters.win1h_lo = 0;
+            gDisplayRegisters.win1v_hi = 0;
+            gDisplayRegisters.win1v_lo = 0xFF;
+            gDisplayRegisters.display |= 0x6000;
             func_080E0608(&payload->first, 0, 80, 36);
             func_080E0608(&payload->second, 0, 80, 28);
             payload->countdown = 8;
@@ -100,8 +100,8 @@ u32 func_080E0CC4(void *task, void *descriptor_pointer, void *payload_pointer)
         func_080E064C(&payload->second);
         func_080DAC40(payload->second_task, payload->x, payload->y, payload->second.current);
         if (func_080E0690(&payload->first) && func_080E0690(&payload->second)) {
-            g_control_flags_03000940.bldcnt_lo = 0;
-            g_control_flags_03000940.display &= 0x9FFF;
+            gDisplayRegisters.bldcnt_lo = 0;
+            gDisplayRegisters.display &= 0x9FFF;
             descriptor->phase++;
         }
         break;

@@ -10,8 +10,8 @@ struct MenuDetailGeometry {
 };
 
 extern u8 *gNativeMenuRoot;
-extern u8 gNativeSelectionRuntime[];
-extern u8 gNativeWindowRuntime[];
+extern u8 gBackground2[];
+extern u8 gBackground3[];
 extern void *SetCurrentDialog(void *context);
 extern void OpenHelpDialog(void *context, u16 record,
                                       void *selection_runtime,
@@ -31,7 +31,7 @@ void ConfigureNativeMenuDetailWindow(void *object)
     SetCurrentDialog(gNativeMenuRoot + 0x5B4);
     context = gNativeMenuRoot;
     OpenHelpDialog(context + 0x5B4, *(u16 *)(context + 30),
-                              gNativeSelectionRuntime, gNativeWindowRuntime);
+                              gBackground2, gBackground3);
     switch (*(u8 *)object) {
     case 1:
     case 5:

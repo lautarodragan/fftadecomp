@@ -85,10 +85,10 @@ extern u8 AdvanceActorPlanarPositionTowardDestination(DirectionOffsetImpactState
 extern s32 ReadPreferredActorHandleValue(DirectionalImpactActorView *actor) __asm__("func_08099C34");
 extern void UpdateBattlePendingHandleFlags(DirectionalImpactActorView *actor, u32 clear, u32 set) __asm__("func_0809A570");
 extern void CompareBattleDirectionPair(s8 first, s8 second, s8 *first_direction_flag, s8 *second_direction_flag) __asm__("func_080A8390");
-extern u32 NextRandom15(void) __asm__("func_08002804");
-extern s32 SignedModulo(s32 dividend, s32 divisor) __asm__("func_08142950");
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32 dividend, s32 divisor);
 extern void AdmitProjectedBattleEffect(void *effect, s16 x, s16 y, s16 z, u8 argument, u8 status) __asm__("func_080E2C00");
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern s32 ReadContentUnitCoordinateValue(DirectionalImpactActorView *actor, s8 x, s8 z) __asm__("func_08099C1C");
 extern u32 ConfigureAndAdvanceGlobalCoordinates(const DirectionalImpactPosition *source, u32 value_08, u32 value_0E,
                          u32 value_0A, u32 value_0C) __asm__("func_080A83A4");
@@ -157,7 +157,7 @@ u32 StepDirectionOffsetActorImpactSequence(DirectionOffsetImpactState *state, Di
         /* The ROM adds 8 to the remainder (0x080AD3A4) before it adds
          * target->y (0x080AD3A6-0x080AD3A8), the step src/080A9F24.c and
          * src/080ABBD8.c spell this way. */
-        height_offset = SignedModulo((s16)NextRandom15(), 9) + 8;
+        height_offset = __modsi3((s16)NextRandom(), 9) + 8;
         state->effect_y = target->y + height_offset;
         state->effect_z = target->z - state->step_z * 16;
         state->effect_parameter_a = 1;
@@ -165,7 +165,7 @@ u32 StepDirectionOffsetActorImpactSequence(DirectionOffsetImpactState *state, Di
         AdmitProjectedBattleEffect(effect, state->effect_x, state->effect_y, state->effect_z,
                       state->effect_parameter_a, state->effect_parameter_b);
         if (state->impact_index >= sizeof(gDirectionalImpactOffsets)) {
-            func_08141520(0x8B);
+            PlaySoundOnOwnPlayer(0x8B);
             /* The ROM clears 2 a second time (0x080AD40A; first 0x080AD30C). */
             state->flags &= ~2;
             state->motion.landing_height_q8 =
@@ -219,7 +219,7 @@ u32 StepDirectionOffsetActorImpactSequence(DirectionOffsetImpactState *state, Di
             state->flags &= ~2;
         }
         if (!moving) {
-            func_08141520(0x89);
+            PlaySoundOnOwnPlayer(0x89);
             ApplyActorVisualOperation(target, 5, target->direction, 0);
             state->effect_x = target->x;
             state->effect_y = target->y;

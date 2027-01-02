@@ -33,7 +33,7 @@ typedef struct {
 } State08020DA0;
 
 typedef void (*BufferInitializer08020DA0)(void *destination, u32 size);
-extern BufferInitializer08020DA0 const g_callbacks_0836D4B8[];
+extern BufferInitializer08020DA0 const gClearBytes[];
 extern State08020DA0 *g_state_0200F1D4;
 
 static inline Slot08020DA0 *find_free_slot(void)
@@ -60,7 +60,7 @@ Slot08020DA0 *func_08020DA0(const u8 *record, u32 parameters, const u8 *source)
 {
     Slot08020DA0 *slot = find_free_slot();
 
-    g_callbacks_0836D4B8[0](slot, sizeof(Slot08020DA0));
+    gClearBytes[0](slot, sizeof(Slot08020DA0));
     slot->status = 0;
     slot->flags = 1;
     slot->field_04 = 0xFF;

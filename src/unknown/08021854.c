@@ -15,8 +15,8 @@ typedef char IteratorSize28[sizeof(struct Iterator) == 28 ? 1 : -1];
 typedef char OwnerAt24[(u32)&((struct Iterator *)0)->owner == 24 ? 1 : -1];
 extern void ClearSelectionTree(struct Container *);
 extern u32 CountOwnerList(const struct Container *);
-extern void *AllocateIteratorMemory(void *, u32);
-extern void FreeIteratorMemory(void *, void *);
+extern void *AllocateMemory(void *, u32);
+extern void FreeMemory(void *, void *);
 extern void VisitOwnerList(struct Container *, SelectionVisitor, struct SelectionContext *);
 extern u32 SelectRecordForIterator(struct ListNode *, struct SelectionContext *);
 extern u32 CountSelectionTree(struct Container *);
@@ -43,7 +43,7 @@ struct Iterator *BuildBattleRecordIterator(struct Owner *entry_owner, u32 altern
         result = 0;
         goto finished;
     }
-    iterator = AllocateIteratorMemory(owner->pool, 28);
+    iterator = AllocateMemory(owner->pool, 28);
     (*(const MemoryClear *)ADDRESS_0836D4B8)(iterator, 28);
     iterator->owner = owner;
     if (bounds_mode != 0) {
@@ -60,11 +60,11 @@ struct Iterator *BuildBattleRecordIterator(struct Owner *entry_owner, u32 altern
     iterator->count = count;
     if (count <= 0) {
         ClearSelectionTree(owner->container);
-        FreeIteratorMemory(owner->pool, iterator);
+        FreeMemory(owner->pool, iterator);
         result = 0;
         goto finished;
     }
-    iterator->array = AllocateIteratorMemory(owner->pool, count * 4);
+    iterator->array = AllocateMemory(owner->pool, count * 4);
     CollectSelectionTree(owner->container, (struct TreeNode **)iterator->array);
     for (index = 0; index < count; index++) {
         struct Record **array = iterator->array;

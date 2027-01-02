@@ -24,7 +24,7 @@ typedef struct {
 } AbilityListEntry;
 
 extern const ItemAbilitySet gItemAbilitySets[];
-extern void (*const gCopyRecordMemory)(void *, const void *, u32);
+extern void (*const gCopyBytes)(void *, const void *, u32);
 extern u32 GetItemProperty(u16 item_id, u8 property);
 extern const AbilityListEntry *GetAbilityListEntry(u8 list, u8 index);
 extern u8 EquipmentProvidesAbility(const u8 *unit, u8 ability);
@@ -45,7 +45,7 @@ u32 InspectEquipmentReplacement(EquipmentView *unit, u16 replacement_item, u8 sl
     u8 result_flags = 0;
     u16 current_item;
 
-    gCopyRecordMemory(equipment, unit->equipment, sizeof(equipment));
+    gCopyBytes(equipment, unit->equipment, sizeof(equipment));
     current_item = equipment[slot];
     if (current_item == 0) {
         equipment[slot] = replacement_item;

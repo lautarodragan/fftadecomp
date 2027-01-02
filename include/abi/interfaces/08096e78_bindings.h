@@ -9,9 +9,9 @@ struct BattleFrameInput {
 };
 extern struct BattlePhaseControllerContextPrefix *gBattleFrameContext;
 extern struct BattleOptionalActor *gBattleFrameOptionalActor;
-extern struct BattleFrameInput gBattleFrameInput;
+extern struct BattleFrameInput gTitleResult;
 extern struct BattleMovementInputState gBattleFrameMovement;
-extern void ResetBattleFrameCounters(void);
+extern void ResetPathSearchQueue(void);
 extern u32 AdvanceExistingBattlePhase(struct BattlePhaseControllerContextPrefix *, u32, u32);
 extern void UpdateExistingBattleFrameDisplay(void);
 extern void UpdateExistingBattleFrameOverlay(void);

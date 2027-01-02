@@ -6,22 +6,22 @@
    "id": "interrupt handlers",
    "label": "0x14942c",
    "consumers": [
-    "src/engine/startup/08000254.c"
+    "src/engine/boot/agb_main.c"
    ],
    "evidence": "Interrupt handler table, 14 words, copied to RAM at start-up: the VBlank handler, a handler in IWRAM, eleven copies of the empty handler and one null.",
    "pointers": {
-    "0x14942c": "func_080027FC",
-    "0x149434": "func_080004B0",
-    "0x149438": "func_080027FC",
-    "0x14943c": "func_080027FC",
-    "0x149440": "func_080027FC",
-    "0x149444": "func_080027FC",
-    "0x149448": "func_080027FC",
-    "0x14944c": "func_080027FC",
-    "0x149450": "func_080027FC",
-    "0x149454": "func_080027FC",
-    "0x149458": "func_080027FC",
-    "0x14945c": "func_080027FC"
+    "0x14942c": "IgnoreInterrupt",
+    "0x149434": "OnVBlank",
+    "0x149438": "IgnoreInterrupt",
+    "0x14943c": "IgnoreInterrupt",
+    "0x149440": "IgnoreInterrupt",
+    "0x149444": "IgnoreInterrupt",
+    "0x149448": "IgnoreInterrupt",
+    "0x14944c": "IgnoreInterrupt",
+    "0x149450": "IgnoreInterrupt",
+    "0x149454": "IgnoreInterrupt",
+    "0x149458": "IgnoreInterrupt",
+    "0x14945c": "IgnoreInterrupt"
    }
   },
   {
@@ -30,7 +30,7 @@
    "consumers": [],
    "evidence": "agbcc's read-only copy of a literal (see compiler_data_policy in the manifest), between copies of RAM and ROM addresses. Nothing refers to it.",
    "pointers": {
-    "0x1494c8": "func_08003660"
+    "0x1494c8": "UpdateGameMode"
    }
   },
   {
@@ -111,46 +111,46 @@
    "id": "m4a jump table template",
    "label": "0x36d098",
    "consumers": [
-    "src/audio/music-player/0814492c.c"
+    "src/libraries/m4a/m_play_jump_table_copy.c"
    ],
    "evidence": "gMPlayJumpTableTemplate of the m4a driver: 36 consecutive entries, copied to RAM by MPlayOpen initialisation.",
    "pointers": {
-    "0x36d098": "func_081448FC",
-    "0x36d09c": "ReadEncodedAudioCursor",
-    "0x36d0a0": "AudioDispatchTailWrapper",
-    "0x36d0a4": "CoreLibrary42_001449A8",
-    "0x36d0a8": "AudioDispatchSharedFrameWrapper",
-    "0x36d0ac": "func_081448FC",
-    "0x36d0b0": "func_081448FC",
-    "0x36d0b4": "func_081448FC",
-    "0x36d0b8": "func_081448FC",
-    "0x36d0bc": "CoreLibrary42_001449EC",
-    "0x36d0c0": "CoreLibrary42_001449F8",
-    "0x36d0c4": "CoreLibrary42_00144A0C",
-    "0x36d0c8": "CoreLibrary42_00144A20",
-    "0x36d0cc": "CoreLibrary42_00144A50",
-    "0x36d0d0": "CoreLibrary42_00144A64",
-    "0x36d0d4": "CoreLibrary42_00144A78",
-    "0x36d0d8": "CoreLibrary42_00144A8C",
-    "0x36d0dc": "CoreLibrary42_00145070",
-    "0x36d0e0": "StoreAudioCommandField1B",
-    "0x36d0e4": "CoreLibrary42_00145084",
-    "0x36d0e8": "UpdateAudioCommandMode",
-    "0x36d0ec": "func_081448FC",
-    "0x36d0f0": "func_081448FC",
-    "0x36d0f4": "StoreAudioCommandField0C",
-    "0x36d0f8": "func_081448FC",
-    "0x36d0fc": "func_081448FC",
-    "0x36d100": "func_081448FC",
-    "0x36d104": "WriteAudioSoundRegister",
-    "0x36d108": "func_081448FC",
-    "0x36d10c": "AudioChannelReleaseCallback",
+    "0x36d098": "MP2K_event_fine",
+    "0x36d09c": "MP2K_event_goto",
+    "0x36d0a0": "MP2K_event_patt",
+    "0x36d0a4": "MP2K_event_pend",
+    "0x36d0a8": "MP2K_event_rept",
+    "0x36d0ac": "MP2K_event_fine",
+    "0x36d0b0": "MP2K_event_fine",
+    "0x36d0b4": "MP2K_event_fine",
+    "0x36d0b8": "MP2K_event_fine",
+    "0x36d0bc": "MP2K_event_prio",
+    "0x36d0c0": "MP2K_event_tempo",
+    "0x36d0c4": "MP2K_event_keysh",
+    "0x36d0c8": "MP2K_event_voice",
+    "0x36d0cc": "MP2K_event_vol",
+    "0x36d0d0": "MP2K_event_pan",
+    "0x36d0d4": "MP2K_event_bend",
+    "0x36d0d8": "MP2K_event_bendr",
+    "0x36d0dc": "MP2K_event_lfos",
+    "0x36d0e0": "MP2K_event_lfodl",
+    "0x36d0e4": "MP2K_event_mod",
+    "0x36d0e8": "MP2K_event_modt",
+    "0x36d0ec": "MP2K_event_fine",
+    "0x36d0f0": "MP2K_event_fine",
+    "0x36d0f4": "MP2K_event_tune",
+    "0x36d0f8": "MP2K_event_fine",
+    "0x36d0fc": "MP2K_event_fine",
+    "0x36d100": "MP2K_event_fine",
+    "0x36d104": "MP2K_event_port",
+    "0x36d108": "MP2K_event_fine",
+    "0x36d10c": "MP2K_event_endtie",
     "0x36d110": "SampleFreqSet",
     "0x36d114": "TrackStop",
     "0x36d118": "FadeOutBody",
     "0x36d11c": "TrkVolPitSet",
-    "0x36d120": "UnlinkAudioChannel",
-    "0x36d124": "Clear64Bytes"
+    "0x36d120": "RealClearChain",
+    "0x36d124": "SoundMainBTM"
    }
   },
   {
@@ -179,15 +179,15 @@
    "id": "menu script opcodes",
    "label": "0x36d5a4",
    "consumers": [
-    "src/unknown/0800a154.c"
+    "src/story/battle-events/run_battle_event_commands.c"
    ],
    "evidence": "Packed records {u16 length; u8 callback[4]}, stride 6: every second pointer is not word aligned. The consumer assembles the address from four bytes and calls it.",
    "pointers": {
-    "0x36d5a6": "func_0800A1A8",
-    "0x36d5ac": "IsolatedCore57_0000A1AC",
-    "0x36d5b2": "IsolatedCore57_0000A1BC",
-    "0x36d5b8": "OriginalOpcode309_0000A1D0",
-    "0x36d5be": "IsolatedCore57_0000A1E4",
+    "0x36d5a6": "BattleEventEnd",
+    "0x36d5ac": "BattleEventJump",
+    "0x36d5b2": "BattleEventSetFlag",
+    "0x36d5b8": "BattleEventSetValue",
+    "0x36d5be": "BattleEventJumpIfFlag",
     "0x36d5c4": "IsolatedCore57_0000A210",
     "0x36d5ca": "CoreScript94_0000A244",
     "0x36d5d0": "CoreScript94_0000A2F0",
@@ -1265,26 +1265,26 @@
    "id": "object method table",
    "label": "0x3a93a4",
    "consumers": [
-    "src/unknown/081413f8.c"
+    "src/title/opening/create_slides.c"
    ],
    "evidence": "One-entry method table stored in the allocated object.",
    "pointers": {
-    "0x3a93a4": "func_08140310"
+    "0x3a93a4": "UpdateSlideLogo_Maybe"
    }
   },
   {
    "id": "C library locale and stdio functions",
    "label": "0x9a5cf8",
    "consumers": [
-    "src/unknown/08147288.c"
+    "src/graphics/palette/update_palette_effects.c"
    ],
    "evidence": "Function pointers in the C library's initialised data, between null fields.",
    "pointers": {
-    "0x9a5cfc": "CoreLibrary42_00148740",
-    "0x9a5d00": "func_08146864",
-    "0x9a5d08": "func_08146BB0",
-    "0x9a5d18": "func_08146C8C",
-    "0x9a5d38": "func_08146D38"
+    "0x9a5cfc": "StepPaletteFadeAtSpeed",
+    "0x9a5d00": "StepPaletteRotation",
+    "0x9a5d08": "StepPaletteScroll",
+    "0x9a5d18": "StepPaletteFrames",
+    "0x9a5d38": "StepPaletteSequence"
    }
   }
  ],

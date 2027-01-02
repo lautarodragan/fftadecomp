@@ -3,7 +3,7 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;
 struct Scene {u8 unknown0,active,request_flags,request_index;u16 scene_id;u8 substate,mode,message_state,gap9[4],config;u8 gap14[134];u16 flags;};
 struct GameContext {const u8 *definition;u8 gap4[168];u16 record_index;};
 struct Definition {u16 text;u8 unknown2[26];};
-extern struct Scene gScene;extern struct GameContext gTextContext;
+extern struct Scene gTitleResult;extern struct GameContext gTextContext;
 extern const struct Definition gDefinitions[];
 extern const u8 *const gTexts[];
 extern void InitializeSceneRequests(u32),InitializeSceneObjects(u32),ReleaseSceneObjects(void),ReleaseSceneRequests(void),SetSceneRequest(u8);
@@ -23,31 +23,31 @@ void AdvanceSceneRequestOwner(void *unused,u8 *state)
         ReleaseSceneRequests();
         break;
     case 1:
-        if (gScene.request_flags) {
-            gScene.active=1;
-            if (gScene.request_flags==2) {
-                gScene.request_flags=1;
-                SetSceneRequest(gScene.request_index);
-                if (gScene.flags&32) {
-                    if (gScene.flags&64) {
+        if (gTitleResult.request_flags) {
+            gTitleResult.active=1;
+            if (gTitleResult.request_flags==2) {
+                gTitleResult.request_flags=1;
+                SetSceneRequest(gTitleResult.request_index);
+                if (gTitleResult.flags&32) {
+                    if (gTitleResult.flags&64) {
                         const struct Definition *definition=&gDefinitions[gTextContext.record_index];
                         gTextContext.definition=gTexts[definition->text];
-                        gScene.message_state=46;
+                        gTitleResult.message_state=46;
                     } else {
                         gTextContext.definition=0;
-                        gScene.message_state=45;
+                        gTitleResult.message_state=45;
                     }
                 }
-                gScene.config=8;
-                switch (gScene.scene_id) {
+                gTitleResult.config=8;
+                switch (gTitleResult.scene_id) {
                 case 13:case 14:case 15:
-                    gScene.mode=1;
-                    gScene.substate=2;
+                    gTitleResult.mode=1;
+                    gTitleResult.substate=2;
                     *state=17;
                     break;
                 case 20:case 21:case 22:
-                    gScene.mode=8;
-                    gScene.substate=2;
+                    gTitleResult.mode=8;
+                    gTitleResult.substate=2;
                     *state=17;
                     break;
                 }

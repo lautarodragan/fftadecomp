@@ -65,8 +65,8 @@ typedef struct __attribute__((packed)) {
  * to data_083A7928. */
 extern const u8 data_083A7888[160];
 
-extern u16 func_080035D0(u8);
-extern u16 func_080035A8(u8);
+extern u16 GetFirstBlendTargetBit(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void *func_080DAB84(u8, u8, u8, void *);
 extern void func_080D9BA8(void *, u8);
 extern void *func_080DABB4(void *);
@@ -76,7 +76,7 @@ extern void func_080E064C(InterpolationState *);
 extern u8 func_080E0690(InterpolationState *);
 
 /* A horizontal window wipe that reveals (hide 0) or hides (hide 1) BG0
- * (func_080035D0(0) is its window bit, func_080035A8(0) its DISPCNT bit);
+ * (GetFirstBlendTargetBit(0) is its window bit, GetBackgroundDisplayBit(0) its DISPCNT bit);
  * 0811FFD8 starts it twice.  0 copies the script.  0x100 turns window 0 on
  * with BG0 masked out inside it, starts the window task func_080DAB84 (rows
  * full width when revealing, empty when hiding) and enables its scanline
@@ -109,13 +109,13 @@ u32 func_0811FD74(void *task, WipeScript *script, Wipe *wipe)
         *wipe->done = 0;
         break;
     case 0x100:
-        g_control_flags_03000940.winin_lo = 0x3f & ~func_080035D0(0);
-        g_control_flags_03000940.winout_lo = 0x3f;
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 0xff;
-        g_control_flags_03000940.display |= 0x2000;
+        gDisplayRegisters.winin_lo = 0x3f & ~GetFirstBlendTargetBit(0);
+        gDisplayRegisters.winout_lo = 0x3f;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 0xff;
+        gDisplayRegisters.display |= 0x2000;
         right = 0;
         if (!wipe->hide)
             right = 240;
@@ -170,9 +170,9 @@ u32 func_0811FD74(void *task, WipeScript *script, Wipe *wipe)
             }
         }
         if (*wipe->done || func_080E0690(&wipe->sweep)) {
-            g_control_flags_03000940.display &= 0xdfff;
+            gDisplayRegisters.display &= 0xdfff;
             if (wipe->hide == 1)
-                g_control_flags_03000940.display &= ~func_080035A8(0);
+                gDisplayRegisters.display &= ~GetBackgroundDisplayBit(0);
             script->state++;
         }
         break;

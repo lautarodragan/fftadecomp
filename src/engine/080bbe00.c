@@ -87,7 +87,7 @@ extern void func_080D3864(void *task);
 extern void func_080D37AC(void);
 extern u8 func_080D37C4(void);
 extern void func_0809A298(Subject080BBE00 *subject, u16 value, s8 adjustment);
-extern void func_08141520(u16 sound);
+extern void PlaySoundOnOwnPlayer(u16 sound);
 extern void func_0809836C(Subject080BBE00 *subject, u16 action, s8 direction,
                           u16 option);
 extern void func_08096F3C(s16 x, s16 y, s16 z);
@@ -181,7 +181,7 @@ u32 func_080BBE00(State080BBE00 *state)
         if (state->unit) {
             func_0809A298(state->unit, 0x3C, 0);
             data_0839403C(state->unit->animation);
-            func_08141520(0x87);
+            PlaySoundOnOwnPlayer(0x87);
             state->phase.current = 16;
             state->timer = 0;
             break;
@@ -252,7 +252,7 @@ u32 func_080BBE00(State080BBE00 *state)
         slot->z = state->entries[state->index].subject->z;
         state->entries[state->index].subject->flags |= 0x20000;
         state->entries[state->index].subject->flags &= ~1;
-        func_08141520(0xDD);
+        PlaySoundOnOwnPlayer(0xDD);
         slot->count = 16;
         pop_state(&state->phase);
         break;

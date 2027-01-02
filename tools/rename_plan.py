@@ -270,7 +270,7 @@ class Plan:
         self.local = defaultdict(dict)
         for path, old, new in local:
             self.local[path][old] = new
-        self.files, self.touched, self.notes = {}, set(), []
+        self.files, self.touched, self.notes, self.clashes = {}, set(), [], []
         self.idents = defaultdict(dict)       # file -> {identifier: new identifier}
         self.links = defaultdict(dict)        # file -> {label string: new label string}
         self.strings = defaultdict(dict)      # file -> {name in asm text: new name}
@@ -281,6 +281,11 @@ class Plan:
         self._local_collisions()
         self._write_sources()
         self._write_bindings()
+        self._refuse_clashes()
+
+    def _refuse_clashes(self):
+        if self.clashes:
+            raise RenameError("\n  ".join(sorted(set(self.clashes))))
 
     def _collisions(self):
         taken = defaultdict(list)
@@ -318,8 +323,8 @@ class Plan:
     def _put(self, table, path, key, value):
         old = table[path].setdefault(key, value)
         if old != value:
-            raise RenameError(f"{path}: {key} would need two new names, {old} and {value} "
-                              "(the file is shared by modules that bind it differently)")
+            self.clashes.append(f"{path}: {key} would need two new names, {old} and {value} "
+                                "(the file is shared by modules that bind it differently)")
 
     def _modules(self):
         """Decide the identifiers of every module that mentions a listed address."""
@@ -351,6 +356,7 @@ class Plan:
                         self.second |= {(p, ident) for p in self._declared(paths, ident)}
         for m, paths, _, found in rows:
             self._module(m, paths, *found)
+        self._refuse_clashes()
 
     def _declared(self, paths, ident):
         key = ident
@@ -399,8 +405,9 @@ class Plan:
             if self._settled(m, address, paths, idents, new):
                 continue
             if new not in idents and new in words and not any(new in g for g in groups.values()):
-                raise RenameError(f"{m['source']}: {new} already means something else here "
-                                  f"(it would become {address:#010x})")
+                self.clashes.append(f"{m['source']}: {new} already means something else here "
+                                    f"(it would become {address:#010x})")
+                continue
             mode = self.keep.get((m["name"], address))
             chosen = [i for i in idents
                       if not any((p, i) in self.second for p in self._declared(paths, i))]

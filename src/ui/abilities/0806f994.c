@@ -50,10 +50,10 @@ typedef struct {
 } Menu0806F994;
 
 extern const ItemRecord g_table_0851D180[];
-extern Graphics data_030008B0;
+extern Graphics gBackground2;
 extern u8 func_080C8D14(u16 id, GrantedAbilities *list);
 extern void func_080CB9E0(void *destination, u32 graphic);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u32 func_080CBA14(u8 graphic);
 extern void func_0802AB64(void *list, u16 index, u16 tile, u8 width, u8 height,
                           u16 palette, u8 flag);
@@ -93,7 +93,7 @@ void CoreRegion_0006F994(Menu0806F994 *menu)
             u8 *source = sources + index;
             u8 palette;
             func_080CB9E0(icon, *source);
-            func_0814186C(icon, data_030008B0.tiles + tile * 32, 0x80);
+            CpuSet(icon, gBackground2.tiles + tile * 32, 0x80);
             palette = func_080CBA14(*source);
             func_0802AB64(list, first_index + i * (width << 2),
                           tile, width, 4, palette, frame);

@@ -20,7 +20,7 @@ struct GameImage {
     u16 pending_mission;
     u8 context;
 };
-struct MissionMenu {
+struct gTitleResult {
     u8 unknown_00;
     u8 active;
     u8 flags;
@@ -34,12 +34,12 @@ struct ContextRule {
     u16 flags;
     u8 unknown_0a[2];
 };
-extern struct MissionMenu MissionMenu;
+extern struct gTitleResult gTitleResult;
 extern struct GameImage GameState;
 extern struct gTextContext gTextContext;
 extern const struct ContextRule ContextRules[];
-extern void (*const ClearBytes)(void *,u32);
-extern void (*const CopyBytes)(void *,const void *,u32);
+extern void (*const gClearBytes)(void *,u32);
+extern void (*const gCopyBytes)(void *,const void *,u32);
 extern void *GetConsumerContext(void);
 extern void SetRegistryFlagFromZero(void *,u32);
 extern void BeginTransition(void);
@@ -58,18 +58,18 @@ extern u32 PollMissionChoice(void);
 extern void DrawMissionIndicators(void);
 extern void FinishMissionModal(void);
 extern void ChangeSceneMode(u32);
-extern u8 TileLayer[];
-extern u8 TextLayer[];
+extern u8 gBackground2[];
+extern u8 gBackground3[];
 extern u8 ChoiceCursorFirst[];
 extern u8 ChoiceCursorSecond[];
 extern u8 PaletteDestination[];
 u32 SceneRegisteredRoot_00023AF4(void)
 {
-    switch(MissionMenu.phase) {
+    switch(gTitleResult.phase) {
     case 0:
         SetRegistryFlagFromZero(GetConsumerContext(),0);
         BeginTransition();
-        MissionMenu.phase=1;
+        gTitleResult.phase=1;
         break;
     case 1: {
         const struct ContextRule *rule;
@@ -77,7 +77,7 @@ u32 SceneRegisteredRoot_00023AF4(void)
         u16 automatic;
 
         if (!(u8)TransitionReady()) break;
-        CopyBytes(PaletteDestination,GetSelectionPalette(12)+24,2);
+        gCopyBytes(PaletteDestination,GetSelectionPalette(12)+24,2);
         rule=&ContextRules[GameState.context];
         automatic=rule->flags & 8;
         if (automatic) {
@@ -123,37 +123,37 @@ u32 SceneRegisteredRoot_00023AF4(void)
         gTextContext.record=0;
         gTextContext.action=4;
         BeginMissionModal(1);
-        MissionMenu.phase=2;
+        gTitleResult.phase=2;
         break;
     }
     case 2: {
         u8 *dialog=AllocatePoolBytes(1976);
 
-        MissionMenu.dialog=dialog;
-        ClearBytes(dialog,1976);
-        StartDialog(dialog+4,9,gTextContext.record,TileLayer,TextLayer,
+        gTitleResult.dialog=dialog;
+        gClearBytes(dialog,1976);
+        StartDialog(dialog+4,9,gTextContext.record,gBackground2,gBackground3,
                          2,1,24,16,224);
         SetCursorSprite(dialog+1944,ChoiceCursorFirst,216,14);
         SetCursorSprite(dialog+1960,ChoiceCursorSecond,24,14);
-        MissionMenu.phase=3;
+        gTitleResult.phase=3;
         break;
     }
     case 3: {
-        u8 *dialog=MissionMenu.dialog;
+        u8 *dialog=gTitleResult.dialog;
 
         if ((u16)UpdateDialog()) {
             if (dialog[1]&1) {
-                MissionMenu.phase=5;
+                gTitleResult.phase=5;
             } else {
                 if (gTextContext.mode>1) dialog[0]=1;
-                MissionMenu.phase=4;
+                gTitleResult.phase=4;
             }
         }
         DrawMissionIndicators();
         break;
     }
     case 4:
-        if ((u8)PollMissionChoice()) MissionMenu.phase=3;
+        if ((u8)PollMissionChoice()) gTitleResult.phase=3;
         DrawMissionIndicators();
         break;
     case 5:
@@ -162,13 +162,13 @@ u32 SceneRegisteredRoot_00023AF4(void)
         *((u8 *)&gTextContext+180)=0;
         gTextContext.mode=0;
         gTextContext.data=0;
-        ReleasePoolAllocation(MissionMenu.dialog);
-        MissionMenu.dialog=0;
+        ReleasePoolAllocation(gTitleResult.dialog);
+        gTitleResult.dialog=0;
         FinishMissionModal();
         ChangeSceneMode(5);
-        MissionMenu.flags=128;
+        gTitleResult.flags=128;
         SetRegistryFlagFromZero(GetConsumerContext(),1);
-        MissionMenu.active=0;
+        gTitleResult.active=0;
         return 1;
     }
     return 21;

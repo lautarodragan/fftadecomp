@@ -65,7 +65,7 @@ extern void *func_080D5CC0(const void *data, u8 id, s16 x, s16 y,
 extern void SetSpriteAffine(void *object, u8 enabled);
 extern void SetSpriteScale(void *object, s16 x, s16 y, u16 value);
 extern void SetSpriteDoubleSize(void *object, u8 enabled);
-extern void func_080075CC(struct Tween080EB514 *tween, s16 start, u16 mode,
+extern void InitializeLine(struct Tween080EB514 *tween, s16 start, u16 mode,
                           s16 end, u16 duration);
 extern void *func_080D6098(s16 x, s16 y, u32 first, u32 second,
                           u32 count, void *parameters, const void *data,
@@ -98,11 +98,11 @@ u32 func_080EB514(void *context, struct Command080EB514 *command,
                     SetSpriteAffine(runtime->objects[(s16)slot], 1);
                     SetSpriteScale(runtime->objects[(s16)slot], 0x800, 0x800, 0);
                     SetSpriteDoubleSize(runtime->objects[(s16)slot], 1);
-                    func_080075CC(&runtime->effects[(s16)slot].x, entry->x, 0, entry->end_x,
+                    InitializeLine(&runtime->effects[(s16)slot].x, entry->x, 0, entry->end_x,
                                   entry->duration);
-                    func_080075CC(&runtime->effects[(s16)slot].y, entry->y, 0, entry->end_y,
+                    InitializeLine(&runtime->effects[(s16)slot].y, entry->y, 0, entry->end_y,
                                   entry->duration);
-                    func_080075CC(&runtime->effects[(s16)slot].scale, 0x800, 0, 0x80,
+                    InitializeLine(&runtime->effects[(s16)slot].scale, 0x800, 0, 0x80,
                                   entry->duration);
                     runtime->effects[(s16)slot].state = 0;
                     runtime->effects[(s16)slot].delay = entry->delay;
@@ -117,7 +117,7 @@ u32 func_080EB514(void *context, struct Command080EB514 *command,
                     SetSpriteAffine(runtime->overlay, 1);
                     SetSpriteScale(runtime->overlay, 0x800, 0x800, 0);
                     SetSpriteDoubleSize(runtime->overlay, 1);
-                    func_080075CC(&runtime->scale, 0x800, 0, 0x80,
+                    InitializeLine(&runtime->scale, 0x800, 0, 0x80,
                                   entry->duration);
                     runtime->state = 0;
                 }

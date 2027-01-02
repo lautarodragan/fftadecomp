@@ -20,10 +20,10 @@ typedef struct {
     void *object;
 } Payload080DAAC4;
 
-extern Payload080DAAC4 *GetOutlineTaskPayload(void *task) __asm__("func_08005BFC");
+extern Payload080DAAC4 *GetTaskData(void *task);
 extern void *GetScanlineTransferPayload(void *object) __asm__("func_0800C614");
-extern s16 ReadAngleCosine(u8 angle) __asm__("func_08007A60");
-extern s16 ReadAngleSine(u8 angle) __asm__("func_08007A4C");
+extern s16 Cos(u8 angle);
+extern s16 Sin(u8 angle);
 extern void DrawClosedPolygonOutline(const struct Point080DAAC4 *points, u16 count,
                           void *context) __asm__("func_080DA77C");
 
@@ -37,11 +37,11 @@ void DrawRotatedSquareOutline(void *task, u16 x, u16 y, u16 radius, u8 angle) __
 void DrawRotatedSquareOutline(void *task, u16 x, u16 y, u16 radius, u8 angle)
 {
     struct Point080DAAC4 points[SQUARE_VERTEX_COUNT];
-    void *context = GetScanlineTransferPayload(GetOutlineTaskPayload(task)->object);
+    void *context = GetScanlineTransferPayload(GetTaskData(task)->object);
     u8 i;
 
-    points[0].x = (ReadAngleCosine(angle) * radius) >> ROTATION_FRACTION_BITS;
-    points[0].y = (ReadAngleSine(angle) * radius) >> ROTATION_FRACTION_BITS;
+    points[0].x = (Cos(angle) * radius) >> ROTATION_FRACTION_BITS;
+    points[0].y = (Sin(angle) * radius) >> ROTATION_FRACTION_BITS;
     points[2].x = -points[0].x;
     points[2].y = -points[0].y;
     points[1].x = -points[0].y;

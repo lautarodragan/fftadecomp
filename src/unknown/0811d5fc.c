@@ -6,12 +6,12 @@ struct ActorPerformanceWork {
     u8 unknown00[2];s16 x,y;u8 unknown06[2];
     void *actor,*scene_object,*resource,*secondary_a,*secondary_b,*performance,*overlay;
 };
-extern u16 gSceneDisplayFlags;
+extern u16 gDisplayRegisters;
 extern const u8 gSceneObjectDefinition[],gEffectResource[],gSecondaryA[],gSecondaryB[],gSceneOverlay[];
 extern void ReadActorCoordinates(void*,s16*,s16*) asm("RetailCall_080DBDC8");
 extern u32 SetSceneObjectPosition(u32,u32,u32,s16,s16) asm("RetailCall_080D49FC");
 extern void *CreateSceneObject(u32,const void*,u32,u32) asm("RetailCall_080D4B64");
-extern u32 ReadSceneLayerMask(u32) asm("RetailCall_080035A8");
+extern u32 GetBackgroundDisplayBit(u32);
 extern void *StartEffectResource(const void*,void*) asm("RetailCall_080D3E9C");
 extern void SetResourceParameter(void*,u32,u32) asm("RetailCall_080D3F84");
 extern void *StartSecondaryResource(const void*,void*) asm("RetailCall_080D4704");
@@ -36,11 +36,11 @@ u32 AdvanceActorSevenFrameTwelveEffect(void *owner,struct SceneContext *context,
         u32 mask;
         SetSceneObjectPosition(1,3,0,0,0);
         work->scene_object=CreateSceneObject(1,gSceneObjectDefinition,812,7);
-        mask=ReadSceneLayerMask(3);
+        mask=GetBackgroundDisplayBit(3);
         {
-            u32 control=gSceneDisplayFlags;
+            u32 control=gDisplayRegisters;
             control|=mask;
-            gSceneDisplayFlags=control;
+            gDisplayRegisters=control;
         }
         work->resource=StartEffectResource(gEffectResource,owner);
         SetResourceParameter(work->resource,8,255);
@@ -61,8 +61,8 @@ u32 AdvanceActorSevenFrameTwelveEffect(void *owner,struct SceneContext *context,
         if(work->secondary_a) break;
         work->secondary_b=PollSecondaryResource(work->secondary_b);
         if(work->secondary_b) break;
-        mask=ReadSceneLayerMask(3);
-        gSceneDisplayFlags&=~mask;
+        mask=GetBackgroundDisplayBit(3);
+        gDisplayRegisters&=~mask;
         ClearSceneStage();
         work->performance=PollActorPerformance(work->performance);
         if(work->performance) break;

@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global CopyNativeShopItemIcon
-.thumb_set CopyNativeShopItemIcon, 0x0814186d
 .global LoadNativeShopItemIcon
 .thumb_set LoadNativeShopItemIcon, 0x080cb981
 .global ReadNativeShopItemPalette

@@ -22,7 +22,7 @@ typedef struct {
     s32 y;
 } AffineTransform;
 
-extern void func_080032F8(const AffineTransform *transform, u8 layer);
+extern void SetBackgroundMatrix(const AffineTransform *transform, u8 layer);
 
 void func_080D74A4(const Position *position, u8 layer, s16 x, s16 y)
 {
@@ -37,5 +37,5 @@ void func_080D74A4(const Position *position, u8 layer, s16 x, s16 y)
     transform.x = dx;
     transform.y = dy;
 
-    func_080032F8(&transform, layer);
+    SetBackgroundMatrix(&transform, layer);
 }

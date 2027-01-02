@@ -40,7 +40,7 @@ extern u8 data_0201F53B;
 extern void func_0804B95C(void *data, u8 selection);
 extern void func_0804A4CC(s32 index, u8 selection);
 extern s32 func_08043120(s32 index);
-extern void func_08141540(s32 sound);
+extern void PlaySound(s32 sound);
 extern void func_0808A604(s32 unit, s32 action);
 
 /* 0x0804B7E8..0x0804B95A: 370 bytes, including literal pools. */
@@ -60,7 +60,7 @@ void func_0804B7E8(s32 index)
             s32 result = func_08043120(index);
 
             if (result == 0xFF) {
-                func_08141540(0x69);
+                PlaySound(0x69);
                 data_0201F53B = 6;
                 data_030009E0[data_0201F53B].mode = 2;
                 func_0808A604(6, 13);

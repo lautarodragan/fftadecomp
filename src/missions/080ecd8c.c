@@ -69,10 +69,10 @@ extern void *func_080E05DC(void *);
 extern void *func_080DFD68(u8, u16, void *);
 extern void *func_080DFED8(void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
-extern void *func_08005B6C(void *callback, u32 size,
+extern void *CreateTask(void *callback, u32 size,
                            Descriptor080ECD8C *descriptor, void *parent);
-extern TaskState080ECD8C *func_08005BFC(void *task);
-extern void func_08005B58(void *task);
+extern TaskState080ECD8C *GetTaskData(void *task);
+extern void DestroyTask(void *task);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080D3F08(void *);
 extern void SetCamera(s16 x, s16 y);
@@ -135,8 +135,8 @@ u32 OriginalActionCallback_000ECD8C(void *owner, Event080ECD8C *event, State080E
             break;
         descriptor.x = s->x;
         descriptor.y = s->y;
-        s->task_10 = func_08005B6C(func_080EC7DC, 0x1060, &descriptor, owner);
-        s->task_0C = func_08005B6C(func_080EC6D8, 0x94, &descriptor, owner);
+        s->task_10 = CreateTask(func_080EC7DC, 0x1060, &descriptor, owner);
+        s->task_0C = CreateTask(func_080EC6D8, 0x94, &descriptor, owner);
         s->object_28 = func_080DFD8C(data_0839923C, 1, 4, 0, owner);
         s->timer = 120;
         event->state++;
@@ -147,7 +147,7 @@ u32 OriginalActionCallback_000ECD8C(void *owner, Event080ECD8C *event, State080E
 
         if (--s->timer != 0)
             break;
-        s->task_14 = func_08005B6C(func_080ECCDC, 0x24, &second, owner);
+        s->task_14 = CreateTask(func_080ECCDC, 0x24, &second, owner);
         s->timer = 1;
         event->state++;
         break;
@@ -155,7 +155,7 @@ u32 OriginalActionCallback_000ECD8C(void *owner, Event080ECD8C *event, State080E
     case 0x103:
         if (--s->timer != 0)
             break;
-        task_state = func_08005BFC(s->task_10);
+        task_state = GetTaskData(s->task_10);
         task_state->unknown_00 = 1;
         task_state->step = s->index;
         s->timer = data_08399160[s->index].first + data_08399160[s->index].second;
@@ -169,11 +169,11 @@ u32 OriginalActionCallback_000ECD8C(void *owner, Event080ECD8C *event, State080E
     case 0x104:
         if (--s->timer != 0)
             break;
-        func_08005B58(s->task_0C);
+        DestroyTask(s->task_0C);
         s->task_0C = 0;
-        func_08005B58(s->task_10);
+        DestroyTask(s->task_10);
         s->task_10 = 0;
-        func_08005B58(s->task_14);
+        DestroyTask(s->task_14);
         s->task_14 = 0;
         SetCamera(s->x, s->y);
         s->object_2C = func_080DFD68(0, 30, owner);

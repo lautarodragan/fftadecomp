@@ -53,14 +53,14 @@ typedef struct {
     Ramp081276D8 second;
 } State081276D8;
 
-extern void func_080076F4(TransitionState *state);
+extern void StepLine16(TransitionState *state);
 extern u32 func_08127C94(State081276D8 *state);
 extern u8 GetCellHeight(u8 column, u8 row);
 extern void func_0809A570(void *object, u32 clear, u32 set);
 extern u32 func_0809A53C(Object081276D8 *object);
 extern u32 func_08127380(State081276D8 *state);
 extern void func_0809A530(void *object, u32 value);
-extern u32 func_08007894(const void *ramp);
+extern u32 IsLineDone16(const void *ramp);
 
 static inline u8 update_animation(State081276D8 *state)
 {
@@ -80,9 +80,9 @@ u16 func_081276D8(State081276D8 *state)
     u32 first_complete;
     u32 second_complete;
 
-    func_080076F4(&state->first.transition);
+    StepLine16(&state->first.transition);
     state->object->x = state->first.transition.first;
-    func_080076F4(&state->second.transition);
+    StepLine16(&state->second.transition);
     state->object->y = state->second.transition.first;
 
     if ((u8)func_08127C94(state)) {
@@ -99,8 +99,8 @@ u16 func_081276D8(State081276D8 *state)
         status = 0x101;
     }
 
-    first_complete = func_08007894(&state->first.transition);
-    second_complete = func_08007894(&state->second.transition);
+    first_complete = IsLineDone16(&state->first.transition);
+    second_complete = IsLineDone16(&state->second.transition);
     if (first_complete && second_complete) {
         state->object->height = GetCellHeight((u8)(state->object->x >> 5),
                                               (u8)(state->object->y >> 5)) << 4;

@@ -35,7 +35,7 @@ extern void *func_080D5E80(const void *, u16, s16, s16, s16, s16, u8);
 extern void SetSpriteFlipX(void *, u8);
 extern void func_08010884(void *, u8);
 extern void SetSpriteOrder(void *, s16);
-extern void *func_081443FC(void *, const void *, u32);
+extern void *memcpy(void *, const void *, u32);
 extern u8 func_080D5F24(void **, u16);
 
 u32 RemainingBand43_000F4C6C(void *task, Descriptor080F4C6C *descriptor,
@@ -66,13 +66,13 @@ u32 RemainingBand43_000F4C6C(void *task, Descriptor080F4C6C *descriptor,
             s8 *b[2];
             u8 i;
 
-            func_081443FC(a0, data_08149D14, 4);
-            func_081443FC(a1, data_08149D18, 4);
+            memcpy(a0, data_08149D14, 4);
+            memcpy(a1, data_08149D18, 4);
             a[0] = a0;
             a[1] = a1;
-            func_081443FC(c, data_08149D1C, 4);
-            func_081443FC(b0, data_08149D20, 4);
-            func_081443FC(b1, data_08149D14, 4);
+            memcpy(c, data_08149D1C, 4);
+            memcpy(b0, data_08149D20, 4);
+            memcpy(b1, data_08149D14, 4);
             b[0] = b0;
             b[1] = b1;
             payload->countdown--;

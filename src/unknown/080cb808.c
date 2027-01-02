@@ -22,8 +22,8 @@ extern const u8 data_083E105C[];
 extern const UnitTypeInfo g_table_085273D8[];
 extern u8 func_080C817C(Unit *unit);
 extern u32 func_080C92F0(Unit *unit, u32 field);
-extern const u8 *func_080071A8(const void *resource, u8 index);
-extern const u8 *func_0800588C(const u8 *text);
+extern const u8 *GetArchiveEntry(const void *resource, u8 index);
+extern const u8 *GetDecompressedSize(const u8 *text);
 
 const u8 *func_080CB808(Unit *unit)
 {
@@ -36,5 +36,5 @@ const u8 *func_080CB808(Unit *unit)
     } else {
         index = func_080C92F0(unit, 9);
     }
-    return func_0800588C(func_080071A8(resource, index));
+    return GetDecompressedSize(GetArchiveEntry(resource, index));
 }

@@ -2,8 +2,6 @@
 .thumb
 .global ConfigurePopup
 .thumb_set ConfigurePopup, 0x0808a269
-.global CopyTiles
-.thumb_set CopyTiles, 0x0814186d
 .global FillPanelBuffer
 .thumb_set FillPanelBuffer, 0x0808b7c1
 .global GetPanelBuffer

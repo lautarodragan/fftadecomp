@@ -27,7 +27,7 @@ struct TextContextRowAdvanceView {
     u16 glyph_scratch_halfwords[0x40];
 };
 
-extern void BiosCpuSet(const void *source, void *destination, u32 control) __asm__("func_0814186C");
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* Target: 84 bytes, 36 instructions, including both control literals. */
 void MoveTextPenToNextLine(struct TextContextRowAdvanceView *context, u8 vertical_row_offset);
@@ -44,8 +44,8 @@ void MoveTextPenToNextLine(struct TextContextRowAdvanceView *context, u8 vertica
     context->vertical_row_offset = vertical_row_offset;
     fill = &zero[0];
     *fill = 0;
-    BiosCpuSet(fill, context->column_workspace_halfwords, TEXT_CPUSET_FIXED_SOURCE | TEXT_COLUMN_WORKSPACE_HALFWORDS);
+    CpuSet(fill, context->column_workspace_halfwords, TEXT_CPUSET_FIXED_SOURCE | TEXT_COLUMN_WORKSPACE_HALFWORDS);
     fill = &zero[1];
     *fill = 0;
-    BiosCpuSet(fill, context->glyph_scratch_halfwords, TEXT_CPUSET_FIXED_SOURCE | TEXT_GLYPH_SCRATCH_HALFWORDS);
+    CpuSet(fill, context->glyph_scratch_halfwords, TEXT_CPUSET_FIXED_SOURCE | TEXT_GLYPH_SCRATCH_HALFWORDS);
 }

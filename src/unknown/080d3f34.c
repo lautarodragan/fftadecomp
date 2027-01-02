@@ -5,12 +5,12 @@ typedef struct {
     u8 flags;
 } BlendPayload;
 
-extern BlendPayload *func_08005BFC(void *task);
+extern BlendPayload *GetTaskData(void *task);
 
 /* Set or clear bit 0 / bit 1 of payload byte +4. */
 void func_080D3F34(void *task, u8 enable)
 {
-    BlendPayload *payload = func_08005BFC(task);
+    BlendPayload *payload = GetTaskData(task);
 
     if (enable)
         payload->flags |= 1;
@@ -20,7 +20,7 @@ void func_080D3F34(void *task, u8 enable)
 
 void func_080D3F5C(void *task, u8 enable)
 {
-    BlendPayload *payload = func_08005BFC(task);
+    BlendPayload *payload = GetTaskData(task);
 
     if (enable)
         payload->flags |= 2;

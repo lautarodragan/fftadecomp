@@ -14,7 +14,7 @@ typedef struct {
     u8 unknown_02[2];
 } PathStep;
 
-extern s32 func_081492D0(PathGrid *grid, PathStep *path, u8 x, u8 y);
+extern s32 GetPath(PathGrid *grid, PathStep *path, u8 x, u8 y);
 static inline Actor *object_at(Scene *scene, s8 x, s8 y)
 {
     TileSearch search;
@@ -43,11 +43,11 @@ s32 func_080989AC(Actor *actor, u8 x, u8 y, u8 range, PathStep *path)
     s32 count;
     s32 i;
 
-    if (!func_08149384(actor->grid, x, y))
+    if (!IsSquareReachable(actor->grid, x, y))
         return -1;
     if (object_at(actor->scene, x, y) != 0)
         return -1;
-    count = func_081492D0(actor->grid, path, x, y);
+    count = GetPath(actor->grid, path, x, y);
     if (count <= 0)
         return -1;
     for (i = count - 1; i >= 0; i--) {

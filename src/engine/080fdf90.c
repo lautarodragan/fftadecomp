@@ -47,11 +47,11 @@ typedef struct {
 typedef void (*BufferCopier080FDF90)(void *destination, const void *source,
                                      u32 size);
 
-extern const BufferCopier080FDF90 data_0836D4BC[];
+extern const BufferCopier080FDF90 gCopyBytes[];
 extern const OffsetTable080FDF90 data_08149DB4;
 extern const u16 data_08149DC4[];
 
-extern void *func_081443FC(void *destination, const void *source, u32 size);
+extern void *memcpy(void *destination, const void *source, u32 size);
 extern void *func_080D5FD8(u16 id, u8 layer, s16 x, s16 y, s16 width,
                            u32 tiles, u8 bank, void *parent);
 extern void func_08010884(void *object, u8 enabled);
@@ -61,8 +61,8 @@ extern void **GetSpriteAttributes(void *object);
 extern void *CreateAnimatedSprite(void *entries, const void *data, u16 index,
                            u8 layer, s16 x, s16 y, s16 width, u16 tile,
                            u8 mode, u16 attributes);
-extern u32 func_08141898(u32 value);
-extern s32 func_08141870(s32 numerator, s32 denominator);
+extern u32 Sqrt(u32 value);
+extern s32 Div(s32 numerator, s32 denominator);
 extern void *func_080D6238(void *scene, const Point080FDF90 *from,
                            const Point080FDF90 *to, u16 delay, u16 duration,
                            s16 *x, s16 *y, s16 *z, u16 behavior,
@@ -83,7 +83,7 @@ u32 func_080FDF90(void *task, Descriptor080FDF90 *descriptor,
     case 0:
         payload->palette = descriptor->palette;
         payload->direction = descriptor->direction;
-        copy = data_0836D4BC;
+        copy = gCopyBytes;
         copy[0](&payload->from, descriptor->from, 8);
         copy[0](&payload->to, descriptor->to, 8);
         break;
@@ -123,12 +123,12 @@ u32 func_080FDF90(void *task, Descriptor080FDF90 *descriptor,
         squared = dx * dx;
         squared += dz * dz;
         squared <<= 8;
-        distance = (u16)func_08141898(squared) >> 4;
+        distance = (u16)Sqrt(squared) >> 4;
         squared = distance * distance;
         squared += dy * dy;
         squared <<= 8;
-        distance = (u16)func_08141898(squared) >> 4;
-        payload->duration = func_08141870(distance, 6);
+        distance = (u16)Sqrt(squared) >> 4;
+        payload->duration = Div(distance, 6);
         if (payload->duration <= 2)
             payload->duration = 3;
         payload->motion = func_080D6238(&payload->sprite, &payload->from,
@@ -141,7 +141,7 @@ u32 func_080FDF90(void *task, Descriptor080FDF90 *descriptor,
         u16 values[4];
         u8 i;
 
-        func_081443FC(values, data_08149DC4, sizeof(values));
+        memcpy(values, data_08149DC4, sizeof(values));
         if (func_080D63C8(payload->motion) == 0)
             break;
         for (i = 0; i < 4; i++)

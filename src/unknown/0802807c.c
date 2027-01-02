@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef void (*CopyBytes)(void *, const void *, u32);
-extern CopyBytes PairBlockCopyCell;
+extern CopyBytes gCopyBytes;
 void TaskConstructor45_0002807C(u8 *destination_arg, const u8 *source_arg)
 {
     u8 *destination = destination_arg;
@@ -24,12 +24,12 @@ void TaskConstructor45_0002807C(u8 *destination_arg, const u8 *source_arg)
         first_destination = destination;
         column = 3;
         do {
-            CopyBytes *first_cell = &PairBlockCopyCell;
+            CopyBytes *first_cell = &gCopyBytes;
             CopyBytes first_callback;
             int step;
             first_callback = *first_cell;
             first_callback(first_destination, first_source, 32);
-            PairBlockCopyCell(second_destination, second_source, 32);
+            gCopyBytes(second_destination, second_source, 32);
             second_source += 64;
             second_destination += 32;
             first_source += 64;

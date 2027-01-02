@@ -16,8 +16,8 @@ typedef struct {
 
 extern Selection08135F40 g_state_02000000;
 extern const u8 *const data_083A8C54[];
-extern u8 data_03003860[];
-extern s32 func_08000F48(const void *source, void *destination, u16 count);
+extern u8 gPaletteBuffer[];
+extern s32 DmaCopy16(const void *source, void *destination, u16 count);
 
 /* Target [0x08135F40, 0x08135FA0), 96 complete bytes.
  */
@@ -26,7 +26,7 @@ void func_08135F40(void)
     const u8 *const *sources = data_083A8C54;
     u32 index = g_state_02000000.mode * 2;
 
-    func_08000F48(sources[index], data_03003860, 0x100);
+    DmaCopy16(sources[index], gPaletteBuffer, 0x100);
     index = g_state_02000000.mode * 2 + 1;
-    func_08000F48(sources[index], data_03003860 + 0x200, 0x100);
+    DmaCopy16(sources[index], gPaletteBuffer + 0x200, 0x100);
 }

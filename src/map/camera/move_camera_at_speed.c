@@ -37,10 +37,10 @@ typedef struct {
 
 extern MapState gMapView;
 
-u32 func_08141898(u32 value);
-u32 func_08141870(u32 dividend, u32 divisor);
-u32 func_08141874(u32 dividend, u32 divisor);
-void func_080075CC(LineState *state, s32 x, s32 y, s32 end_x, s32 end_y);
+u32 Sqrt(u32 value);
+u32 Div(u32 dividend, u32 divisor);
+u32 Mod(u32 dividend, u32 divisor);
+void InitializeLine(LineState *state, s32 x, s32 y, s32 end_x, s32 end_y);
 
 /* Complete target: [0x0801BA20, 0x0801BB0C), 236 bytes. */
 u16 MoveCameraAtSpeed(s16 x, s16 y, u16 speed)
@@ -56,16 +56,16 @@ u16 MoveCameraAtSpeed(s16 x, s16 y, u16 speed)
 
     delta_x = x - gMapView.x;
     delta_y = y - gMapView.y;
-    distance = (u16)func_08141898((u32)(delta_x * delta_x + delta_y * delta_y) << 8) >> 4;
-    frames = func_08141870(distance, speed);
-    if (func_08141874(distance, speed) != 0) {
+    distance = (u16)Sqrt((u32)(delta_x * delta_x + delta_y * delta_y) << 8) >> 4;
+    frames = Div(distance, speed);
+    if (Mod(distance, speed) != 0) {
         frames++;
     }
 
     gMapView.target_x = x;
     gMapView.target_y = y;
-    func_080075CC(&gMapView.x_line, gMapView.x, 0, x, frames - 1);
-    func_080075CC(&gMapView.y_line, gMapView.y, 0, y, frames - 1);
+    InitializeLine(&gMapView.x_line, gMapView.x, 0, x, frames - 1);
+    InitializeLine(&gMapView.y_line, gMapView.y, 0, y, frames - 1);
     gMapView.moving = 1;
     gMapView.elapsed = 0;
     return frames;

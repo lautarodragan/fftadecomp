@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global AllocateActorStorage
-.thumb_set AllocateActorStorage, 0x08007139
 .global AppendActorToList
 .thumb_set AppendActorToList, 0x080c7a75
 .global ChooseActorIndex

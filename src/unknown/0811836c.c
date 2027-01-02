@@ -30,7 +30,7 @@ typedef struct {
 } Payload;
 typedef struct { u16 colors[16]; } Palette;
 
-extern const Palette data_03003A60[];
+extern const Palette gSpritePalette[];
 extern void *func_080DD4A4(void *, u8);
 extern void *func_080DD748(void *, s16 *, s16 *, s16 *);
 extern u8 func_080DBC18(void *, u32);
@@ -38,15 +38,15 @@ extern void func_080DBEB4(void *, u8);
 extern void RemoveSprite(void *);
 extern int func_080DE488(void *);
 extern u8 func_080DBC58(void *, u32);
-extern void *func_08147D94(u16, u16, u16, u16, u8, u8);
-extern void *func_081484CC(void *);
+extern void *FadePaletteToMix(u16, u16, u16, u16, u8, u8);
+extern void *FreeFinishedPaletteEffect(void *);
 extern u32 func_080DBD30(void *, u8 *, u8 *);
 extern u32 func_080DBD48(void *);
 extern u32 CreateAnimatedSprite(u32, u32, u16, u8, s16, s16, s16, s16, s16, u16);
 extern void SetSpriteFlipX(u8 *, u8);
 extern void SetSpriteFlipY(u8 *, u8);
 extern void SetSpriteOamPriority(u8 *, u8);
-extern void *func_08147D2C(int, u16, u16, const u16 *);
+extern void *FadePaletteToColors(int, u16, u16, const u16 *);
 
 u32 func_0811836C(void *task, Descriptor *descriptor, Payload *payload)
 {
@@ -77,12 +77,12 @@ u32 func_0811836C(void *task, Descriptor *descriptor, Payload *payload)
     case 0x100:
         if ((u8)func_080DE488(payload->actor)) {
             payload->palette = func_080DBC58(payload->actor, (u8)(payload->slot + 7));
-            payload->transfer = func_08147D94(0x171 + payload->slot * 16, 15, 12, 0x7FFF, 16, 16);
+            payload->transfer = FadePaletteToMix(0x171 + payload->slot * 16, 15, 12, 0x7FFF, 16, 16);
             descriptor->phase++;
         }
         break;
     case 0x101:
-        payload->transfer = func_081484CC(payload->transfer);
+        payload->transfer = FreeFinishedPaletteEffect(payload->transfer);
         if (!payload->transfer) {
             resource = func_080DBD30(payload->actor, &first, &second);
             frame = func_080DBD48(payload->actor);
@@ -91,14 +91,14 @@ u32 func_0811836C(void *task, Descriptor *descriptor, Payload *payload)
             SetSpriteFlipX(payload->object, first);
             SetSpriteFlipY(payload->object, second);
             SetSpriteOamPriority(payload->object, 1);
-            payload->transfer = func_08147D2C(0x100 + (payload->slot + 7) * 16, 16, 20,
-                data_03003A60[payload->palette].colors);
+            payload->transfer = FadePaletteToColors(0x100 + (payload->slot + 7) * 16, 16, 20,
+                gSpritePalette[payload->palette].colors);
             *payload->ready = 1;
             descriptor->phase++;
         }
         break;
     case 0x102:
-        payload->transfer = func_081484CC(payload->transfer);
+        payload->transfer = FreeFinishedPaletteEffect(payload->transfer);
         if (!payload->transfer) {
             func_080DBEB4(payload->actor, 0);
             descriptor->phase++;

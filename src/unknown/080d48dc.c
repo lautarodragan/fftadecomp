@@ -1,11 +1,11 @@
 #include "ffta/unsigned_types.h"
-extern u32 IsTaskStateTwo(void*);
-extern void ReleaseTask(void*);
+extern u32 IsTaskDone(void*);
+extern void DestroyTask(void*);
 
 u32 PollStageHandleArray(void **tasks,u32 count_word) __asm__("RemainingBand43_000D48DC");
 static inline u8 IsTaskReady(void *task)
 {
-    if (IsTaskStateTwo(task))
+    if (IsTaskDone(task))
         return 1;
     return 0;
 }
@@ -18,7 +18,7 @@ u32 PollStageHandleArray(void **tasks,u32 count_word)
     for (index = 0; index < count; index++) {
         if (tasks[index]) {
             if (IsTaskReady(tasks[index])) {
-                ReleaseTask(tasks[index]);
+                DestroyTask(tasks[index]);
                 tasks[index] = 0;
             } else {
                 all_done = 0;

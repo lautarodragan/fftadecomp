@@ -15,7 +15,7 @@ struct DefinitionRecordStartup {
 };
 typedef char DefinitionRecordStartupMustBe16Bytes[
     sizeof(struct DefinitionRecordStartup) == 16 ? 1 : -1];
-extern TaskNode *CreateTaskInCurrentGroup(TaskCallback,u16,const u32 *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const u32 *,TaskNode *);
 extern void DefinitionRecordCallback(TaskNode *,u16 *,void *);
 TaskNode *CreateDefinitionRecordTask(void *record, u8 *completion, u8 mode,
                                     s8 selector, u8 option, u8 countdown,
@@ -31,5 +31,5 @@ TaskNode *CreateDefinitionRecordTask(void *record, u8 *completion, u8 mode,
     startup.countdown = countdown;
     startup.delay = delay;
     event[1] = (u32)&startup;
-    return CreateTaskInCurrentGroup(DefinitionRecordCallback,16,event,parent);
+    return CreateTask(DefinitionRecordCallback,16,event,parent);
 }

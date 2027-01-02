@@ -1,6 +1,6 @@
 typedef unsigned char u8;typedef unsigned short u16;
 typedef struct {u8 unknown0[148];u16 state_flags;} GameState;
-extern GameState Game __asm__("gSceneRuntimeBase");
+extern GameState gTitleResult;
 void *CurrentContext(void) __asm__("RetailCall_08096d7c");
 void AdvanceContext(void*) __asm__("RetailCall_0809a3f4");
 u8 GetFlag(unsigned int) __asm__("RetailCall_080c9540");
@@ -10,7 +10,7 @@ void DispatchOrdinary(u8,void*) __asm__("RetailCall_08070604");
  * intentionally repeated after its nonnull test; callbacks may change it. */
 void DispatchGameCommandByFlag74(u8 command,void *payload)
 {
- if(!(Game.state_flags&2)&&CurrentContext())AdvanceContext(CurrentContext());
+ if(!(gTitleResult.state_flags&2)&&CurrentContext())AdvanceContext(CurrentContext());
  if(GetFlag(74))DispatchFlagged(command,payload);
  else DispatchOrdinary(command,payload);
 }

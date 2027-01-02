@@ -20,8 +20,8 @@ extern u8 data_02003CB0[];
 extern const u8 PortraitVariantRows[][2];
 extern const u8 PortraitResource[];
 extern u32 ReadUnitRecordPropertyAndSlot(const void *, u8 *);
-extern void DecodePortraitResource(const void *, void *, u32, u32);
-extern void CopyPortraitCpuSet(const void *, void *, u32);
+extern void DecodeDictionaryEntries(const void *, void *, u32, u32);
+extern void CpuSet(const void *, void *, u32);
 
 /* Redraws the portrait of one unit, or of all 24 when the argument is 255. */
 void CoreScene34_00087B30(u8 selector)
@@ -43,8 +43,8 @@ void CoreScene34_00087B30(u8 selector)
                 u32 row = ReadUnitRecordPropertyAndSlot(&UnitPool.units[i], &property_slot);
 
                 JobMenuOwner->properties[i] = property_slot;
-                DecodePortraitResource(PortraitResource, workspace, PortraitVariantRows[row][0], 1);
-                CopyPortraitCpuSet(workspace, tiles, 320);
+                DecodeDictionaryEntries(PortraitResource, workspace, PortraitVariantRows[row][0], 1);
+                CpuSet(workspace, tiles, 320);
             }
         }
     } else {
@@ -59,8 +59,8 @@ void CoreScene34_00087B30(u8 selector)
             u32 row = ReadUnitRecordPropertyAndSlot(&UnitPool.units[selector], &property_slot);
             u8 variant = PortraitVariantRows[row][0];
 
-            DecodePortraitResource(PortraitResource, workspace, variant, 1);
-            CopyPortraitCpuSet(workspace, tiles, 320);
+            DecodeDictionaryEntries(PortraitResource, workspace, variant, 1);
+            CpuSet(workspace, tiles, 320);
         }
     }
 }

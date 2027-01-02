@@ -38,7 +38,7 @@ typedef struct {
 
 typedef struct RequestNode RequestNode;
 
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 extern u16 data_03003862[];
 extern u8 data_06005800[];
 extern u8 data_06008000[];
@@ -46,27 +46,27 @@ extern u8 data_0600FFA0[];
 
 extern u16 *func_080D3904(void);
 extern RequestNode *func_080D3AF8(void);
-extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08000B68(RequestNode *entry, u32 first, u32 second, u16 count);
-extern void func_08000B20(RequestNode *entry, u16 first, u32 second, u16 count);
-extern void *func_08147D94(u16 first_color, u16 mask, u8 speed,
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern void QueueDmaFill32(RequestNode *entry, u32 first, u32 second, u16 count);
+extern void QueueDmaFill16(RequestNode *entry, u16 first, u32 second, u16 count);
+extern void *FadePaletteToMix(u16 first_color, u16 mask, u8 speed,
                            u16 value, u8 first, u8 second);
-extern void func_08003620(u8 value);
-extern u32 func_08003A74(u32 packed);
-extern u32 func_08003A80(u32 packed);
-extern void func_080034B8(u16 control, u8 layer);
-extern void func_08003508(s16 offset, u8 layer);
-extern void func_08003558(s16 offset, u8 layer);
-extern u16 func_080035F8(u8 index);
-extern u16 func_080035A8(u8 index);
-extern void func_080075CC(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
-extern void func_080076A0(LineState *state);
-extern u32 func_08007880(const void *state);
-extern u32 func_081485D4(void *effect);
-extern void func_08148498(void *effect);
+extern void SetDisplayMode(u8 value);
+extern u32 GetMapBaseBits(u32 packed);
+extern u32 GetTileBaseBits(u32 packed);
+extern void SetBackgroundControl(u16 control, u8 layer);
+extern void SetBackgroundScrollX(s16 offset, u8 layer);
+extern void SetBackgroundScrollY(s16 offset, u8 layer);
+extern u16 GetFirstBlendTargetBit2(u8 index);
+extern u16 GetBackgroundDisplayBit(u8 index);
+extern void InitializeLine(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
+extern void StepLine(LineState *state);
+extern u32 IsLineDone(const void *state);
+extern u32 IsPaletteEffectFinished(void *effect);
+extern void StopPaletteEffect(void *effect);
 extern void GetBackdropRange(u16 *count, s16 *x, s16 *y, u16 **source);
 extern void SetBackdropRange(u16 count, s16 x, s16 y, u16 *palette);
-extern u16 func_08147830(u16 color, u16 reference, u8 amount, u8 mode);
+extern u16 MixColors(u16 color, u16 reference, u8 amount, u8 mode);
 extern void ScrollBackdrop(void);
 extern void func_080D3A14(void);
 
@@ -77,20 +77,20 @@ u32 func_080E0824(void *task, Command080E0824 *command, State080E0824 *state)
         u16 *buffer = func_080D3904();
 
         state->mode = command->mode;
-        func_0814186C(data_03003862, buffer, 0x5F);
+        CpuSet(data_03003862, buffer, 0x5F);
         state->palette = buffer + 0x60;
         break;
     }
     case 0x100: {
         u16 entry;
 
-        func_08000B68(func_080D3AF8(), -1, (u32)data_0600FFA0, 8);
+        QueueDmaFill32(func_080D3AF8(), -1, (u32)data_0600FFA0, 8);
         /* Map entry: palette 6, tile 0x3FD (the tile filled above).  As in
          * merged src/080E0A8C.c, the ROM loads it into r4 between the two
          * func_080D3AF8 calls (0x080E088C) and copies it to r1 after the
          * second (0x080E0898). */
         entry = 0x63FD;
-        func_08000B20(func_080D3AF8(), entry, (u32)data_06005800, 0x400);
+        QueueDmaFill16(func_080D3AF8(), entry, (u32)data_06005800, 0x400);
         command->phase++;
         break;
     }
@@ -98,38 +98,38 @@ u32 func_080E0824(void *task, Command080E0824 *command, State080E0824 *state)
         state->color = 0;
         state->first = 8;
         state->second = 8;
-        state->effect = func_08147D94(1, 0x5F, 0x14, state->color, 8, 8);
+        state->effect = FadePaletteToMix(1, 0x5F, 0x14, state->color, 8, 8);
         if (state->mode == 1) {
-            data_03003860[0x6F] = state->color;
-            func_08003620(0);
-            func_080034B8(func_08003A74((u32)data_06005800) |
-                          func_08003A80((u32)data_06008000) | 3, 2);
-            func_08003508(0, 2);
-            func_08003558(0, 2);
-            g_control_flags_03000940.bldcnt_lo = 0x40 | func_080035F8(2);
-            g_control_flags_03000940.bldcnt_hi = 0x20;
-            g_control_flags_03000940.bldalpha_lo = 0;
-            g_control_flags_03000940.bldalpha_hi = 0x10;
-            g_control_flags_03000940.display |= func_080035A8(2);
-            func_080075CC(&state->first_line, 0, 0, state->first, 0x14);
-            func_080075CC(&state->second_line, 0x10, 0, state->second, 0x14);
+            gPaletteBuffer[0x6F] = state->color;
+            SetDisplayMode(0);
+            SetBackgroundControl(GetMapBaseBits((u32)data_06005800) |
+                          GetTileBaseBits((u32)data_06008000) | 3, 2);
+            SetBackgroundScrollX(0, 2);
+            SetBackgroundScrollY(0, 2);
+            gDisplayRegisters.bldcnt_lo = 0x40 | GetFirstBlendTargetBit2(2);
+            gDisplayRegisters.bldcnt_hi = 0x20;
+            gDisplayRegisters.bldalpha_lo = 0;
+            gDisplayRegisters.bldalpha_hi = 0x10;
+            gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
+            InitializeLine(&state->first_line, 0, 0, state->first, 0x14);
+            InitializeLine(&state->second_line, 0x10, 0, state->second, 0x14);
         }
         command->phase++;
         break;
     case 0x102:
         if (state->mode == 1) {
-            func_080076A0(&state->first_line);
-            func_080076A0(&state->second_line);
-            g_control_flags_03000940.bldalpha_lo = state->first_line.x;
-            g_control_flags_03000940.bldalpha_hi = state->second_line.x;
-            if (!func_08007880(&state->first_line))
+            StepLine(&state->first_line);
+            StepLine(&state->second_line);
+            gDisplayRegisters.bldalpha_lo = state->first_line.x;
+            gDisplayRegisters.bldalpha_hi = state->second_line.x;
+            if (!IsLineDone(&state->first_line))
                 break;
-            if (!func_08007880(&state->second_line))
+            if (!IsLineDone(&state->second_line))
                 break;
         }
-        if (!func_081485D4(state->effect))
+        if (!IsPaletteEffectFinished(state->effect))
             break;
-        func_08148498(state->effect);
+        StopPaletteEffect(state->effect);
         state->effect = 0;
         if (state->mode == 1) {
             u16 count;
@@ -139,14 +139,14 @@ u32 func_080E0824(void *task, Command080E0824 *command, State080E0824 *state)
             u16 i;
 
             GetBackdropRange(&count, &x, &y, &source);
-            func_0814186C(source, state->palette, count);
+            CpuSet(source, state->palette, count);
             for (i = 0; i < count; i++)
-                state->palette[i] = func_08147830(state->palette[i],
+                state->palette[i] = MixColors(state->palette[i],
                     state->color, state->first, state->second);
             SetBackdropRange(count, x, y, state->palette);
             ScrollBackdrop();
-            g_control_flags_03000940.bldcnt_lo = 0;
-            g_control_flags_03000940.display &= ~func_080035A8(2);
+            gDisplayRegisters.bldcnt_lo = 0;
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         }
         func_080D3A14();
         command->phase = 2;

@@ -49,7 +49,7 @@ extern const u8 data_0894AB50[];
 extern const u8 data_083A12A4[];
 extern const u8 data_083A1290[];
 extern const u8 data_083A12AC[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *object, const void *data, u32 mode,
                           u32 first, u32 second, void *context);
@@ -65,7 +65,7 @@ extern void *func_080DD4C4(void *object);
 extern void func_080DBDC8(void *object, s16 *x, s16 *y);
 extern void func_080D49FC(u32 first, u32 second, u32 third, s16 x, s16 y);
 extern void *func_080D4B64(u8 group, const void *data, u16 value, u8 mode);
-extern u32 func_080035A8(u16 value);
+extern u32 GetBackgroundDisplayBit(u16 value);
 extern void *func_080D3E9C(const void *data, void *context);
 extern void *func_080D6098(s16 x, s16 y, u32 first, u32 second,
                           u32 count, void *parameters, const void *data,
@@ -148,10 +148,10 @@ u32 func_08108F84(void *context, struct Command08108F84 *command,
         }
         func_080D49FC(0, 2, 0, runtime->x, runtime->y);
         runtime->effect_object = func_080D4B64(0, data_088EF398, 0x3BF, 6);
-        flags = func_080035A8(2);
-        control = g_control_flags_03000940;
+        flags = GetBackgroundDisplayBit(2);
+        control = gDisplayRegisters;
         control |= flags;
-        g_control_flags_03000940 = control;
+        gDisplayRegisters = control;
         runtime->first = func_080D3E9C(data_0894D90C, context);
         runtime->movement = func_080D6098(runtime->x, runtime->y, 0, 1, 1,
             runtime->parameters, data_083A1278, context);
@@ -173,10 +173,10 @@ u32 func_08108F84(void *context, struct Command08108F84 *command,
         runtime->second = func_080D4774(runtime->second);
         if (runtime->second != 0)
             break;
-        flags = func_080035A8(2);
-        control = g_control_flags_03000940;
+        flags = GetBackgroundDisplayBit(2);
+        control = gDisplayRegisters;
         control &= ~flags;
-        g_control_flags_03000940 = control;
+        gDisplayRegisters = control;
         runtime->movement = func_080D6134(runtime->movement);
         if (runtime->movement != 0)
             break;

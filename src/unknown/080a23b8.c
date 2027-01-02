@@ -116,14 +116,14 @@ typedef struct ResolverScratch {
     u16 status;             /* +22 */
 } ResolverScratch;
 
-extern ResolverState g_resolver_0200F390;
+extern ResolverState gTitleResult;
 extern ResolverUnits g_resolver_units_0200F3F0;
 extern ResolverScratch g_resolver_scratch_0200F400;
 extern u8 g_state_02000000[];
-extern void (*g_clear_0836D4B8)(void *destination, u32 size);
-extern void (*g_copy_0836D4BC)(void *destination, const void *source, u32 size);
+extern void (*gClearBytes)(void *destination, u32 size);
+extern void (*gCopyBytes)(void *destination, const void *source, u32 size);
 
-extern s16 func_08002804(void);
+extern s16 NextRandom(void);
 extern void func_08099644(BattleContext *lookup, s32 x, s32 y);
 extern void func_08099BAC(BattleContext *ctx);
 extern u32 func_0809A740(BattleContext *lookup);
@@ -311,8 +311,8 @@ u8 BattleCoreFlow_000A23B8(ActionRecord *rec, BattleContext *actor_ctx,
     result = 0;
     count = rec->count;
     pass_bits = 0;
-    g_resolver_0200F390.pass_values[0] = 0;
-    g_resolver_0200F390.pass_values[1] = 0;
+    gTitleResult.pass_values[0] = 0;
+    gTitleResult.pass_values[1] = 0;
 
     if (rec->kind == 12) {
         s32 cost = func_0812ED98(actor_ctx->unit, rec->action);
@@ -398,7 +398,7 @@ u8 BattleCoreFlow_000A23B8(ActionRecord *rec, BattleContext *actor_ctx,
                 {
                     u32 work[177];
 
-                    g_clear_0836D4B8(work, sizeof(work));
+                    gClearBytes(work, sizeof(work));
                     if (func_080A39F8(work, actor_ctx, lookup, rec->rows[i].ctx,
                                       rec->actor->unit->x, rec->actor->unit->y, 0,
                                       stored_value, 4, 0, coordinate, nested) == 1) {
@@ -565,9 +565,9 @@ u8 BattleCoreFlow_000A23B8(ActionRecord *rec, BattleContext *actor_ctx,
 
         func_0812F2A4(rec->action, rec->ability, nested);
         if (func_080C8240(rec->actor->unit))
-            g_resolver_0200F390.slot = func_0809A740(lookup);
+            gTitleResult.slot = func_0809A740(lookup);
         else
-            g_resolver_0200F390.slot = func_0809A77C(lookup);
+            gTitleResult.slot = func_0809A77C(lookup);
         if (func_08133BC4(rec->actor->unit)) {
             u16 item = func_08133C00(rec->action);
 
@@ -643,7 +643,7 @@ u8 BattleCoreFlow_000A23B8(ActionRecord *rec, BattleContext *actor_ctx,
             func_0812F34C(row->ctx->unit);
             value = func_08131B20();
             if (pass <= 1)
-                g_resolver_0200F390.pass_values[pass] = value;
+                gTitleResult.pass_values[pass] = value;
             type = func_0812F358();
             old_property = func_080C7EA4(row->ctx->unit, 19);
             if (type == 1)
@@ -676,7 +676,7 @@ u8 BattleCoreFlow_000A23B8(ActionRecord *rec, BattleContext *actor_ctx,
                 if (value != 0) {
                     if (value <= 1)
                         total = 2;
-                    first = func_08002804() % total;
+                    first = NextRandom() % total;
                     if (first <= 1)
                         first = 1;
                 }
@@ -727,10 +727,10 @@ u8 BattleCoreFlow_000A23B8(ActionRecord *rec, BattleContext *actor_ctx,
                 u8 old_x = row->ctx->unit->x;
 
                 old_y = row->ctx->unit->y;
-                g_copy_0836D4BC(&g_resolver_scratch_0200F400, row->state, 8);
+                gCopyBytes(&g_resolver_scratch_0200F400, row->state, 8);
                 g_resolver_scratch_0200F400.clear = 0;
                 func_0813388C();
-                g_copy_0836D4BC(row->state, &g_resolver_scratch_0200F400, 8);
+                gCopyBytes(row->state, &g_resolver_scratch_0200F400, 8);
                 if (!(g_resolver_scratch_0200F400.status & 0x100)) {
                     row->flags |= 0x80;
                     func_0812F39C(pass);
@@ -767,9 +767,9 @@ u8 BattleCoreFlow_000A23B8(ActionRecord *rec, BattleContext *actor_ctx,
                         COUNT_HIT(rec, *row, 1);
                 }
             }
-            if (g_resolver_0200F390.status & 0x20)
+            if (gTitleResult.status & 0x20)
                 row->marks |= 0x4000;
-            if (g_resolver_0200F390.status & 0x40) {
+            if (gTitleResult.status & 0x40) {
                 row->marks |= 0x800;
                 switch (rec->action) {
                 case 91:

@@ -6,8 +6,6 @@
 .thumb_set CleanupDefinitionInputs, 0x080d38b5
 .global ConfigureResourceCoordinates
 .thumb_set ConfigureResourceCoordinates, 0x080d49fd
-.global CopyBytes
-.thumb_set CopyBytes, 0x081443fd
 .global CopyPaletteGroups
 .thumb_set CopyPaletteGroups, 0x080d45d1
 .global CreateAuxiliaryTask
@@ -38,14 +36,10 @@
 .thumb_set PollResource, 0x080d4d2d
 .global ProjectRecordPosition
 .thumb_set ProjectRecordPosition, 0x080dbdc9
-.global ReadDisplayMaskWord
-.thumb_set ReadDisplayMaskWord, 0x080035a9
 .global gAuxiliarySequence
 .set gAuxiliarySequence, 0x0894d690
 .global gBgPalette
 .set gBgPalette, 0x088eb650
-.global gDisplayControl
-.set gDisplayControl, 0x03000940
 .global gFinalStage
 .set gFinalStage, 0x08396088
 .global gFirstGroups

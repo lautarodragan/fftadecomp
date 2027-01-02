@@ -35,7 +35,7 @@ struct State080D758C {
     void *output;
 };
 
-extern void func_08141890(const void *source, void *destination);
+extern void LZ77UnCompWram(const void *source, void *destination);
 
 /* Complete [0x080D758C, 0x080D7674): 232 bytes, 113 instructions. */
 u8 func_080D758C(struct State080D758C *state)
@@ -48,7 +48,7 @@ u8 func_080D758C(struct State080D758C *state)
 
     switch (entry->kind) {
     case 1:
-        func_08141890(entry->data, state->output);
+        LZ77UnCompWram(entry->data, state->output);
         break;
     case 3: {
         u8 needs_buffer = 1;
@@ -90,10 +90,10 @@ u8 func_080D758C(struct State080D758C *state)
         }
         if (payload->flags & 2) {
             if (needs_buffer) {
-                func_08141890(payload + 1, state->buffer);
+                LZ77UnCompWram(payload + 1, state->buffer);
                 state->data = state->buffer;
             } else {
-                func_08141890(payload + 1, state->output);
+                LZ77UnCompWram(payload + 1, state->output);
             }
         } else {
             state->data = payload + 1;

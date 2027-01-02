@@ -50,7 +50,7 @@ extern const u8 data_0894DE14[];
 extern const u8 data_083A1F8C[];
 extern const u8 data_083A1FA4[];
 extern const u8 data_083A1FC8[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *object, const void *data, u32 mode,
                           u32 first, u32 second, void *context);
@@ -64,7 +64,7 @@ extern void func_080D8C58(void *object, s16 *x, s16 *y);
 extern void func_080D49FC(u32 first, u32 second, u32 third, s16 x, s16 y);
 extern void *func_080D4B64(u8 group, const void *data, u16 value, u8 mode);
 extern void func_0800BDD0(void *object, u8 enabled);
-extern u32 func_080035A8(u16 value);
+extern u32 GetBackgroundDisplayBit(u16 value);
 extern void *func_080D3E9C(const void *data, void *context);
 extern void *func_080DFD8C(const void *data, u32 first, u32 second,
                           u32 third, void *context);
@@ -133,10 +133,10 @@ u32 func_0810B488(void *context, struct Command0810B488 *command,
         func_080D49FC(0, 2, 0, runtime->x, runtime->y);
         runtime->effect_object = func_080D4B64(0, data_088F2070, 0x3D9, 6);
         func_0800BDD0(runtime->effect_object, 1);
-        flags = func_080035A8(2);
-        control = g_control_flags_03000940;
+        flags = GetBackgroundDisplayBit(2);
+        control = gDisplayRegisters;
         control |= flags;
-        g_control_flags_03000940 = control;
+        gDisplayRegisters = control;
         runtime->first = func_080D3E9C(data_0894DE04, context);
         runtime->script = func_080DFD8C(data_083A1FC0, 1, 4, 0, context);
         command->state++;
@@ -154,17 +154,17 @@ u32 func_0810B488(void *context, struct Command0810B488 *command,
         runtime->first = func_080D3F08(runtime->first);
         if (runtime->first != 0)
             break;
-        clear_flags = func_080035A8(2);
-        cleared_control = g_control_flags_03000940;
+        clear_flags = GetBackgroundDisplayBit(2);
+        cleared_control = gDisplayRegisters;
         cleared_control &= ~clear_flags;
-        g_control_flags_03000940 = cleared_control;
+        gDisplayRegisters = cleared_control;
         func_080D49FC(1, 3, 0, runtime->x, runtime->y);
         runtime->effect_object = func_080D4B64(1, data_088F25C0, 0x3AD, 6);
         func_0800BDD0(runtime->effect_object, 1);
-        set_flags = func_080035A8(3);
-        set_control = g_control_flags_03000940;
+        set_flags = GetBackgroundDisplayBit(3);
+        set_control = gDisplayRegisters;
         set_control |= set_flags;
-        g_control_flags_03000940 = set_control;
+        gDisplayRegisters = set_control;
         runtime->first = func_080D3E9C(data_0894DE14, context);
         func_080DE3BC(runtime->related, 0);
         command->state++;
@@ -199,10 +199,10 @@ u32 func_0810B488(void *context, struct Command0810B488 *command,
         runtime->effect_object = func_080D4D2C(runtime->effect_object, 1);
         if (runtime->effect_object != 0)
             break;
-        flags = func_080035A8(3);
-        control = g_control_flags_03000940;
+        flags = GetBackgroundDisplayBit(3);
+        control = gDisplayRegisters;
         control &= ~flags;
-        g_control_flags_03000940 = control;
+        gDisplayRegisters = control;
         runtime->first = func_080D3F08(runtime->first);
         if (runtime->first != 0)
             break;

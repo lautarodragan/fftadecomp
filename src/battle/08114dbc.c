@@ -40,10 +40,10 @@ extern void ConfigureBackgroundLayerControlAndOffsets(u8, u8, u8, s16, s16, void
 extern void InitializeDefinitionRamp(struct InterpolationState *, s16, s16, s16) __asm__("func_080E0608");
 extern void AdvanceDefinitionRamp(struct InterpolationState *) __asm__("func_080E064C");
 extern u8 IsDefinitionRampComplete(struct InterpolationState *) __asm__("func_080E0690");
-extern u16 GetBackgroundWindowBitMask(u8) __asm__("func_080035D0");
-extern u16 GetDisplayShadowHighBitMask(u8) __asm__("func_080035A8");
-extern void SetBackgroundHorizontalOffset(s16, u8) __asm__("func_08003508");
-extern void SetBackgroundVerticalOffset(s16, u8) __asm__("func_08003558");
+extern u16 GetFirstBlendTargetBit(u8);
+extern u16 GetBackgroundDisplayBit(u8);
+extern void SetBackgroundScrollX(s16, u8);
+extern void SetBackgroundScrollY(s16, u8);
 
 /* Complete target [0x08114DBC, 0x08114F1A), 350 bytes, 153 instructions.
  * Observed offset views; original complete object extents are unknown.
@@ -72,27 +72,27 @@ u32 StepWindowedBackgroundSlide(void *task, struct Descriptor *descriptor,
                        gBackgroundSlideTiles, gBackgroundSlideTilemap);
         InitializeDefinitionRamp(&payload->x_motion, -88, 120, 30);
         InitializeDefinitionRamp(&payload->y_motion, 232, 112, 30);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 160;
-        g_control_flags_03000940.winin_lo = 0x3f;
-        g_control_flags_03000940.winout_lo =
-            0x3f & ~GetBackgroundWindowBitMask(1);
-        g_control_flags_03000940.display |= 0x2000;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 160;
+        gDisplayRegisters.winin_lo = 0x3f;
+        gDisplayRegisters.winout_lo =
+            0x3f & ~GetFirstBlendTargetBit(1);
+        gDisplayRegisters.display |= 0x2000;
         descriptor->phase++;
         break;
     case BACKGROUND_SLIDE_UPDATE:
-        g_control_flags_03000940.display |= GetDisplayShadowHighBitMask(1);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(1);
         AdvanceDefinitionRamp(&payload->x_motion);
         AdvanceDefinitionRamp(&payload->y_motion);
         if (payload->x_motion.current > 0)
-            g_control_flags_03000940.win0h_lo =
+            gDisplayRegisters.win0h_lo =
                 payload->x_motion.current + (u8)payload->x;
-        SetBackgroundHorizontalOffset((s16)(payload->x - payload->x_motion.current), 1);
-        SetBackgroundVerticalOffset((s16)(payload->y - payload->y_motion.current), 1);
+        SetBackgroundScrollX((s16)(payload->x - payload->x_motion.current), 1);
+        SetBackgroundScrollY((s16)(payload->y - payload->y_motion.current), 1);
         if (IsDefinitionRampComplete(&payload->x_motion)) {
-            g_control_flags_03000940.display &= 0xdfff;
+            gDisplayRegisters.display &= 0xdfff;
             descriptor->phase++;
         }
         break;

@@ -255,13 +255,13 @@ extern AnimationState data_030009E0;
 extern EntryList data_03000E30;
 extern Table data_03002720;
 extern u8 *data_03002740[];
-extern u16 data_03000000[];
-extern u16 data_03003860[];
+extern u16 gKeys[];
+extern u16 gPaletteBuffer[];
 extern u8 data_030027A4;
-extern u8 data_03000ED0[];
+extern u8 gSystem[];
 extern u8 data_02003CB0[];
-extern u8 data_03000990[];
-extern u8 data_030008B0[];
+extern u8 gBackground3[];
+extern u8 gBackground2[];
 extern u8 data_060124C0[];
 extern const u16 data_0839191C[];
 extern const ItemMetadata g_table_0855AE4C[];
@@ -304,17 +304,17 @@ extern void func_08044038(void);
 extern void func_08037428(void);
 extern void func_08038B58(void);
 extern u32 func_08044158(u32 mode);
-extern u16 func_081417E8(void);
-extern void func_081416DC(u16 value);
+extern u16 GetPlayingMusic(void);
+extern void PlayMusic(u16 value);
 extern void func_080359E4(s32 index, u8 value);
 extern void func_0804413C(void);
 extern void func_08031658(void);
 extern void func_08031674(void);
 extern u32 func_080D1A18(u8 *kind_out);
-extern void func_08141540(u16 song_id);
-extern void func_08141520(u16 sound);
-extern void func_08141570(s32 player_id, u16 song_id);
-extern void func_08141748(u16 interval);
+extern void PlaySound(u16 song_id);
+extern void PlaySoundOnOwnPlayer(u16 sound);
+extern void PlaySoundOn(s32 player_id, u16 song_id);
+extern void FadeOutMusic(u16 interval);
 extern void func_08031708(u8 value);
 extern void func_08031714(void);
 extern void OpenHelpDialog(void *context, u16 value, void *first, void *second);
@@ -322,16 +322,16 @@ extern void func_080358B0(u32 enabled);
 extern void StartDialog(void *window, u8 kind, u16 selection, void *first, void *second,
                           u16 a5, u16 a6, u8 a7, u8 a8, u16 a9);
 extern void SetDialogCursorTile(s16 value);
-extern void func_08008818(void *state, void *first, void *second, u16 row, s32 setting);
-extern u8 func_08008880(void);
+extern void StartOptions(void *state, void *first, void *second, u16 row, s32 setting);
+extern u8 UpdateOptions(void);
 extern void func_080314C8(u32 update);
-extern void func_08009920(u8 mode);
+extern void SetCursorSpeed(u8 mode);
 extern void func_0803591C(u32 enabled, u16 choice);
 /* Both arguments are used unnarrowed: the callee keeps r0 and r1 as they come
  * (0x0803A964, 0x0803A966). */
 extern void func_0803A958(u32 index, u32 mode);
-extern u32 func_0800543C(void *destination, const u8 *source);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern u32 DecompressLz(void *destination, const u8 *source);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_08036CA8(void);
 extern void func_0804C7A0(void *entries, u16 index);
 extern s32 func_080376AC(u8 start);
@@ -352,13 +352,13 @@ extern u8 func_080C9540(u16 bit_index);
 extern u32 func_08035A20(u8 index);
 extern u32 func_08035A44(u8 index);
 extern u8 func_08036330(u8 selector);
-extern void func_0800A040(const ItemClass *record);
+extern void StartSceneOfMissionInRegion_Maybe(const ItemClass *record);
 extern void SetDialogConfirmKeys(u16 value);
 extern void SetDialogCallbacks(void (*first)(void), void (*second)(void));
 extern void func_080318D0(void);
 extern void func_080318DC(void);
 extern void func_0804BDDC(u8 period, u8 phase);
-extern void func_08003398(void);
+extern void WaitForVBlank(void);
 extern void func_08031978(void);
 extern void func_080365B8(void);
 extern void func_08036D44(void);
@@ -371,7 +371,7 @@ extern void func_0803701C(u32 animate);
 #define CpuFill16(value, dest, size)                                      \
 {                                                                         \
     u16 tmp = (value);                                                    \
-    func_0814186C((void *)&tmp, (dest),                                   \
+    CpuSet((void *)&tmp, (dest),                                   \
         0x01000000 | ((size) / (16 / 8) & 0x1FFFFF));                     \
 }
 
@@ -430,8 +430,8 @@ void func_0803197C(void *unused, u8 *state)
         func_08035C48();
         func_08035D00(1);
         UpdateLawSetAndDay();
-        func_08006ADC(&data_03002720, 2, (u32)func_08034E88);
-        func_08006ADC(&data_03002720, 3, (u32)func_0804C044);
+        SetRoutine(&data_03002720, 2, (u32)func_08034E88);
+        SetRoutine(&data_03002720, 3, (u32)func_0804C044);
         *state = 1;
         break;
     case 1:
@@ -506,8 +506,8 @@ void func_0803197C(void *unused, u8 *state)
                 data_0201F461 = 5;
                 data_0201F460 = 0x41;
                 *state = 0x2C;
-                if (func_081417E8() != 12)
-                    func_081416DC(12);
+                if (GetPlayingMusic() != 12)
+                    PlayMusic(12);
             }
         }
         break;
@@ -528,16 +528,16 @@ void func_0803197C(void *unused, u8 *state)
             break;
         }
         if (g_state_03002810->panel->state.bits.open) {
-            data_03000000[0] = 0;
-            data_03000000[1] = 0;
+            gKeys[0] = 0;
+            gKeys[1] = 0;
             func_08035844(0);
             g_state_03002810->modes[1] = 30;
             *state = 0x31;
             break;
         }
         if (g_state_03002810->panel->state.bits.pending) {
-            data_03000000[0] = 0;
-            data_03000000[1] = 0;
+            gKeys[0] = 0;
+            gKeys[1] = 0;
             func_08035844(0);
             g_state_03002810->modes[1] = 30;
             *state = 0x33;
@@ -583,7 +583,7 @@ void func_0803197C(void *unused, u8 *state)
             }
         }
         if (g_state_03002810->modes[1] == 0) {
-            if (data_03000000[0] & 2) {
+            if (gKeys[0] & 2) {
                 if (g_state_03002810->panel->field_1a != 0)
                     g_state_03002810->panel->flags.bits.highlight = 1;
                 else
@@ -592,11 +592,11 @@ void func_0803197C(void *unused, u8 *state)
                 break;
             }
         } else {
-            data_03000000[2] = 0;
-            data_03000000[1] = 0;
-            data_03000000[0] = 0;
+            gKeys[2] = 0;
+            gKeys[1] = 0;
+            gKeys[0] = 0;
         }
-        if (data_03000000[1] == 1) {
+        if (gKeys[1] == 1) {
             func_08031658();
             if (g_state_03002810->panel->field_1a != 0) {
                 g_state_02000000.field_3c2b = 0;
@@ -607,12 +607,12 @@ void func_0803197C(void *unused, u8 *state)
                         g_state_03002810->panel->state.bits.marked = 0;
                         func_080359E4(0, 3);
                     } else {
-                        func_08141540(0x6A);
+                        PlaySound(0x6A);
                     }
                 } else {
                     found = func_080D1A18(&kind);
                     if (found != 0) {
-                        func_08141540(0x64);
+                        PlaySound(0x64);
                         g_state_03002810->panel->field_aa = 0;
                         if (kind == 1) {
                             func_08035844(0);
@@ -647,7 +647,7 @@ void func_0803197C(void *unused, u8 *state)
                             *state = 0x37;
                         }
                     } else {
-                        func_08141540(0x67);
+                        PlaySound(0x67);
                         g_state_03002810->panel->flags.bits.highlight = 0;
                         g_state_03002810->panel->flags.bits.visible = 0;
                         g_state_03002810->panel->flags.bits.locked = 1;
@@ -659,7 +659,7 @@ void func_0803197C(void *unused, u8 *state)
                     break;
                 }
             } else {
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 g_state_03002810->panel->flags.bits.locked = 1;
                 g_state_03002810->panel->flags.bits.position = 0;
                 func_08037428();
@@ -667,11 +667,11 @@ void func_0803197C(void *unused, u8 *state)
                 data_0201F460 = *state;
                 *state = 0x36;
             }
-        } else if (data_03000000[1] == 8) {
+        } else if (gKeys[1] == 8) {
             func_08031658();
             func_08035844(0);
             func_080359E4(0, 1);
-        } else if (data_03000000[1] == 0x100) {
+        } else if (gKeys[1] == 0x100) {
             func_08031658();
             if ((g_state_03002810->panel->flags.raw[0] & 0x20) && g_state_03002810->panel->field_1a != 0) {
                 g_state_03002810->panel->field_1c = g_state_03002810->panel->field_1a;
@@ -679,7 +679,7 @@ void func_0803197C(void *unused, u8 *state)
                 func_08035844(0);
                 func_080359E4(0, 4);
             }
-        } else if (data_03000000[1] == 4) {
+        } else if (gKeys[1] == 4) {
             if (g_state_03002810->panel->field_1b != 0) {
                 g_state_03002810->panel->flags.bits.highlight = 0;
                 g_state_03002810->panel->flags.bits.visible = 0;
@@ -687,10 +687,10 @@ void func_0803197C(void *unused, u8 *state)
                 g_state_03002810->field_4b5 = data_030027A4;
                 func_08031708(0x3F);
                 OpenHelpDialog(data_02003CB0, data_0839191C[g_state_03002810->panel->field_1b],
-                              data_03000990, data_030008B0);
+                              gBackground3, gBackground2);
                 *state = 0x3E;
             }
-        } else if (data_03000000[1] == 0x200) {
+        } else if (gKeys[1] == 0x200) {
             func_08031674();
             func_08035844(0);
             func_080359E4(0, 5);
@@ -724,16 +724,16 @@ void func_0803197C(void *unused, u8 *state)
             g_state_03002810->panel->flag_8f_0 = 0;
             g_state_03002810->panel->state.bits.pending = 0;
             func_08031708(0x80);
-            StartDialog(data_02003CB0, 1, 0x23, data_03000990, data_030008B0, 2, 6, 24, 4, 0x30D);
+            StartDialog(data_02003CB0, 1, 0x23, gBackground3, gBackground2, 2, 6, 24, 4, 0x30D);
             SetDialogCursorTile(-0x120);
             *state = 0x45;
         } else {
-            func_08008818(g_state_03002810->field_c08, data_03000990, data_030008B0, 0xC1, -0x120);
+            StartOptions(g_state_03002810->field_c08, gBackground3, gBackground2, 0xC1, -0x120);
             *state = 0x34;
         }
         break;
     case 52:
-        if (func_08008880() != 0) {
+        if (UpdateOptions() != 0) {
             g_state_03002810->panel->state.bits.pending = 0;
             g_state_03002810->panel->flags.bits.highlight = 1;
             g_state_03002810->panel->flags.bits.visible = 1;
@@ -741,7 +741,7 @@ void func_0803197C(void *unused, u8 *state)
             data_030009E0.first.mode = 5;
             func_080358B0(1);
             func_080314C8(1);
-            func_08009920(g_state_02000000.speed);
+            SetCursorSpeed(g_state_02000000.speed);
             g_state_03002810->modes[1] = 30;
             *state = 5;
         }
@@ -752,7 +752,7 @@ void func_0803197C(void *unused, u8 *state)
             g_state_03002810->field_674 = 0;
             g_state_03002810->modes[2] = 0;
             g_state_03002810->entries[0].resource = g_state_03002810->panel->field_1a - 1;
-            func_08006ADC(&data_03002720, 1, (u32)func_080447B4);
+            SetRoutine(&data_03002720, 1, (u32)func_080447B4);
             data_0201F460 = 5;
             *state = 0x2F;
         }
@@ -769,12 +769,12 @@ void func_0803197C(void *unused, u8 *state)
                 u8 count = g_state_03002810->panel->field_1b;
 
                 if (count != 0) {
-                    func_08141540(0x6A);
+                    PlaySound(0x6A);
                     g_state_03002810->slots[1].result = 1;
                     func_080359E4(1, 0x13);
                     *state = 7;
                 } else {
-                    func_08141520(0xA6);
+                    PlaySoundOnOwnPlayer(0xA6);
                     g_state_03002810->actions->map[CHOICE()].record = g_state_03002810->panel->field_1a;
                     g_state_03002810->actions->map[CHOICE()].flags = 1;
                     g_state_03002810->actions->map[CHOICE()].unknown_02 = 0;
@@ -804,8 +804,8 @@ void func_0803197C(void *unused, u8 *state)
         g_state_03002810->field_687 = 0x46;
         g_state_03002810->field_688 = 0;
         g_state_03002810->field_686 = g_state_03002810->panel->field_1b;
-        func_0800543C(buffer, data_083AEC28);
-        func_0814186C(buffer, data_060124C0, 0x4E0);
+        DecompressLz(buffer, data_083AEC28);
+        CpuSet(buffer, data_060124C0, 0x4E0);
         func_08036CA8();
         *state = 10;
         break;
@@ -820,7 +820,7 @@ void func_0803197C(void *unused, u8 *state)
     case 18:
         index = func_080376AC(g_state_03002810->field_684);
         if (index != 0) {
-            func_08141520(0xA3);
+            PlaySoundOnOwnPlayer(0xA3);
             g_state_03002810->field_684 = index;
             g_state_03002810->field_686 = index - 1;
             g_state_03002810->field_685 = 2;
@@ -902,10 +902,10 @@ void func_0803197C(void *unused, u8 *state)
                 = ++g_state_03002810->entries[g_state_03002810->panel->cursor].frame & 7;
         if (!(g_state_03002810->counter & 3))
             g_state_03002810->entries[g_state_03002810->panel->cursor].blink ^= 2;
-        if ((data_03000000[1] & 2) && data_03002720.flags[1] != 4) {
+        if ((gKeys[1] & 2) && data_03002720.flags[1] != 4) {
             data_03002720.flags[1] = 4;
             g_state_03002810->panel->state.bits.pressed = 0;
-            func_08141540(0x68);
+            PlaySound(0x68);
         }
         break;
     case 27:
@@ -968,14 +968,14 @@ void func_0803197C(void *unused, u8 *state)
         } else {
             g_state_03002810->entries[g_state_03002810->panel->cursor].blink = 0;
         }
-        if ((data_03000000[1] & 2) && data_03002720.flags[1] != 4) {
+        if ((gKeys[1] & 2) && data_03002720.flags[1] != 4) {
             data_03002720.flags[1] = 4;
             g_state_03002810->panel->state.bits.pressed = 0;
-            func_08141540(0x68);
+            PlaySound(0x68);
         }
         break;
     case 11:
-        func_08141520(0xA6);
+        PlaySoundOnOwnPlayer(0xA6);
         g_state_02000000.flag_2E58_1 = 1;
         func_08038B2C();
         func_08030044(0, 0x1B, 1);
@@ -988,7 +988,7 @@ void func_0803197C(void *unused, u8 *state)
         *state = 9;
         break;
     case 12:
-        func_08141520(0xA6);
+        PlaySoundOnOwnPlayer(0xA6);
         g_state_02000000.flag_2E58_0 = 1;
         func_08038B00();
         func_08030044(0x1D, 8, 1);
@@ -1083,7 +1083,7 @@ void func_0803197C(void *unused, u8 *state)
         g_state_03002810->panel->flag_8f_0 = 0;
         g_state_03002810->panel->state.bits.pending = 0;
         func_08031708(0x80);
-        StartDialog(data_02003CB0, 1, 0x29, data_03000990, data_030008B0, 2, 6, 24, 4, 0x30D);
+        StartDialog(data_02003CB0, 1, 0x29, gBackground3, gBackground2, 2, 6, 24, 4, 0x30D);
         SetDialogCursorTile(-0x120);
         *state = 0x16;
         break;
@@ -1098,8 +1098,8 @@ void func_0803197C(void *unused, u8 *state)
                 g_state_03002810->panel->flags.bits.visible = 1;
                 data_030009E0.second.mode = 5;
                 data_030009E0.first.mode = 5;
-                data_03000000[1] = 0;
-                data_03000000[0] = 0;
+                gKeys[1] = 0;
+                gKeys[0] = 0;
                 func_080358B0(1);
                 g_state_03002810->modes[1] = 30;
                 g_state_03002810->panel->flags.bits.closing = 0;
@@ -1151,14 +1151,14 @@ void func_0803197C(void *unused, u8 *state)
                     data_0201F464 = 0xB4;
                     func_08035844(0);
                     g_state_03002810->panel->flags.bits.mode = 2;
-                    func_081416DC(10);
+                    PlayMusic(10);
                     data_0201F461 = 0x22;
                     data_0201F460 = 0x1E;
                     *state = 0x35;
                 } else {
                     g_state_03002810->panel->field_a6 = 0;
                     g_state_03002810->panel->flags.bits.mode = 1;
-                    func_081416DC(10);
+                    PlayMusic(10);
                     data_0201F461 = 0x20;
                     data_0201F460 = 0x1E;
                     *state = 0x35;
@@ -1195,7 +1195,7 @@ void func_0803197C(void *unused, u8 *state)
                 g_state_03002810->entries[g_state_03002810->panel->cursor].blink = 0;
                 func_08037428();
                 func_08038B58();
-                func_08141520(0x9D);
+                PlaySoundOnOwnPlayer(0x9D);
                 data_0201F460 = 0x18;
                 *state = 0x35;
             } else if (g_state_03002810->panel->reason == 2) {
@@ -1206,7 +1206,7 @@ void func_0803197C(void *unused, u8 *state)
                     g_state_03002810->entries[g_state_03002810->panel->cursor].blink = 0;
                     func_08037428();
                     func_08038B58();
-                    func_08141520(0x9E);
+                    PlaySoundOnOwnPlayer(0x9E);
                     data_0201F460 = 0x1B;
                     *state = 0x35;
                 } else {
@@ -1247,9 +1247,9 @@ void func_0803197C(void *unused, u8 *state)
                 *state = 0x30;
             }
         } else {
-            if ((data_03000000[0] & 2) && !g_state_03002810->panel->state.bits.pressed) {
+            if ((gKeys[0] & 2) && !g_state_03002810->panel->state.bits.pressed) {
                 g_state_03002810->panel->state.bits.pressed = 1;
-                func_08141540(0x68);
+                PlaySound(0x68);
             }
             if (g_state_03002810->panel->field_a4 != 0) {
                 const ItemClass *item_class;
@@ -1283,14 +1283,14 @@ void func_0803197C(void *unused, u8 *state)
                     data_0201F464 = 0xB4;
                     func_08035844(0);
                     g_state_03002810->panel->flags.bits.mode = 2;
-                    func_081416DC(10);
+                    PlayMusic(10);
                     data_0201F461 = 0x22;
                     data_0201F460 = 0x1E;
                     *state = 0x35;
                 } else {
                     g_state_03002810->panel->field_a6 = 0;
                     g_state_03002810->panel->flags.bits.mode = 1;
-                    func_081416DC(10);
+                    PlayMusic(10);
                     data_0201F461 = 0x20;
                     data_0201F460 = 0x1E;
                     *state = 0x35;
@@ -1320,7 +1320,7 @@ void func_0803197C(void *unused, u8 *state)
                 g_state_03002810->entries[g_state_03002810->panel->cursor].blink = 0;
                 func_08037428();
                 func_08038B58();
-                func_08141520(0x9D);
+                PlaySoundOnOwnPlayer(0x9D);
                 data_0201F460 = 0x18;
                 *state = 0x35;
             } else if (g_state_03002810->panel->reason == 2) {
@@ -1331,7 +1331,7 @@ void func_0803197C(void *unused, u8 *state)
                     g_state_03002810->entries[g_state_03002810->panel->cursor].blink = 0;
                     func_08037428();
                     func_08038B58();
-                    func_08141520(0x9E);
+                    PlaySoundOnOwnPlayer(0x9E);
                     data_0201F460 = 0x1B;
                     *state = 0x35;
                 } else {
@@ -1360,7 +1360,7 @@ void func_0803197C(void *unused, u8 *state)
             u8 choice;
             u8 slot;
 
-            func_08141570(1, 0xA3);
+            PlaySoundOn(1, 0xA3);
             choice = entry & 0x7F;
             slot = func_08036330(choice);
             slot--;
@@ -1408,8 +1408,8 @@ void func_0803197C(void *unused, u8 *state)
         *state = 0x0F;
         break;
     case 48:
-        if (g_state_03002810->slots[0].state != 0x4D && func_081417E8() != 12)
-            func_081416DC(12);
+        if (g_state_03002810->slots[0].state != 0x4D && GetPlayingMusic() != 12)
+            PlayMusic(12);
         g_state_03002810->panel->flags.bits.highlight = 1;
         g_state_03002810->panel->flags.bits.visible = 1;
         func_080358B0(1);
@@ -1440,10 +1440,10 @@ void func_0803197C(void *unused, u8 *state)
         break;
     }
     case 32:
-        if ((data_03000000[1] & 1) || data_0201F464++ > 60) {
+        if ((gKeys[1] & 1) || data_0201F464++ > 60) {
             g_state_02000000.field_3c28 = 0;
             g_state_02000000.field_3c2a = g_state_03002810->panel->field_a4;
-            func_0800A040(&g_table_08563A70[g_state_03002810->panel->field_a4]);
+            StartSceneOfMissionInRegion_Maybe(&g_table_08563A70[g_state_03002810->panel->field_a4]);
             g_state_03002810->field_80 = 0x18;
             *state = 5;
         }
@@ -1454,7 +1454,7 @@ void func_0803197C(void *unused, u8 *state)
         else
             g_state_02000000.field_3c28 = 0;
         g_state_02000000.field_3c2a = g_state_03002810->panel->field_a4;
-        func_0800A040(&g_table_08563A70[g_state_03002810->panel->field_a4]);
+        StartSceneOfMissionInRegion_Maybe(&g_table_08563A70[g_state_03002810->panel->field_a4]);
         g_state_03002810->field_80 = 0x18;
         *state = 5;
         break;
@@ -1465,7 +1465,7 @@ void func_0803197C(void *unused, u8 *state)
         g_state_02000000.field_3c2a = g_state_03002810->panel->field_a4;
         g_state_03002810->panel->field_20 = g_state_03002810->panel->field_a4;
         g_state_03002810->panel->field_22 = 0xFFFF;
-        func_0800A040(&g_table_08563A70[g_state_03002810->panel->field_a4]);
+        StartSceneOfMissionInRegion_Maybe(&g_table_08563A70[g_state_03002810->panel->field_a4]);
         g_state_03002810->field_80 = 0x18;
         *state = 5;
         break;
@@ -1511,7 +1511,7 @@ void func_0803197C(void *unused, u8 *state)
             }
             if (ok) {
                 g_state_03002810->panel->flags.bits.mode = 1;
-                func_081416DC(10);
+                PlayMusic(10);
                 data_0201F464 = 0;
                 g_state_03002810->entries[0].frame = 1;
                 g_state_03002810->entries[g_state_03002810->panel->field_aa].frame = 7;
@@ -1529,7 +1529,7 @@ void func_0803197C(void *unused, u8 *state)
         data_0201F464 = 0;
         g_state_03002810->panel->field_ae = 0;
         g_state_03002810->panel->flags.bits.mode = 1;
-        func_081416DC(10);
+        PlayMusic(10);
         g_state_03002810->panel->field_a4 = g_state_03002810->panel->field_a6;
         g_state_03002810->panel->field_a6 = 0;
         data_0201F461 = 0x21;
@@ -1556,7 +1556,7 @@ void func_0803197C(void *unused, u8 *state)
         if (index == 0) {
             func_08035844(0);
             g_state_03002810->panel->flags.bits.highlight = 0;
-            StartDialog(data_03002740[12], 2, 3, data_03000990, data_030008B0, 2, 2, 24, 0, 0x130);
+            StartDialog(data_03002740[12], 2, 3, gBackground3, gBackground2, 2, 2, 24, 0, 0x130);
             SetDialogConfirmKeys(2);
             SetDialogCursorTile(-0x120);
             SetDialogCallbacks(func_080318D0, func_080318DC);
@@ -1569,13 +1569,13 @@ void func_0803197C(void *unused, u8 *state)
     case 66:
         if (UpdateDialog() != 0)
             *state = 0x43;
-        if (data_03000000[1] & 3)
+        if (gKeys[1] & 3)
             func_08038B58();
         func_08036D44();
         func_0803701C(0);
         break;
     case 67:
-        func_08141540(0x69);
+        PlaySound(0x69);
         g_state_03002810->panel->flags.bits.visible = 1;
         g_state_03002810->panel->flags.bits.highlight = 1;
         func_080358B0(1);
@@ -1584,7 +1584,7 @@ void func_0803197C(void *unused, u8 *state)
         break;
     case 43:
         if (--g_state_03002810->timer == 0) {
-            func_0814186C(g_state_03002810->palette, data_03003860, 0x100);
+            CpuSet(g_state_03002810->palette, gPaletteBuffer, 0x100);
             *state = data_0201F460;
             data_0201F460 = data_0201F461;
         } else {
@@ -1595,7 +1595,7 @@ void func_0803197C(void *unused, u8 *state)
         if (--g_state_03002810->timer == 0) {
             func_080358B0(1);
             g_state_03002810->modes[1] = 30;
-            func_0814186C(g_state_03002810->palette, data_03003860, 0x100);
+            CpuSet(g_state_03002810->palette, gPaletteBuffer, 0x100);
             *state = data_0201F460;
             data_0201F460 = data_0201F461;
         } else {
@@ -1604,7 +1604,7 @@ void func_0803197C(void *unused, u8 *state)
         break;
     case 45:
         if (++g_state_03002810->timer > 7) {
-            CpuFill16(0, data_03003860, 0x400);
+            CpuFill16(0, gPaletteBuffer, 0x400);
             *state = data_0201F460;
             data_0201F460 = data_0201F461;
         } else {
@@ -1639,7 +1639,7 @@ void func_0803197C(void *unused, u8 *state)
     case 55:
         if (g_state_03002810->panel->busy == 0) {
             g_state_03002810->panel->flags.bits.mode = 2;
-            func_081416DC(10);
+            PlayMusic(10);
             *state = data_0201F460;
             data_0201F460 = data_0201F461;
         }
@@ -1659,8 +1659,8 @@ void func_0803197C(void *unused, u8 *state)
                 g_state_03002810->panel->flags.bits.visible = 1;
                 data_030009E0.second.mode = 5;
                 data_030009E0.first.mode = 5;
-                data_03000000[1] = 0;
-                data_03000000[0] = 0;
+                gKeys[1] = 0;
+                gKeys[0] = 0;
                 func_080358B0(1);
                 g_state_03002810->modes[1] = 30;
                 *state = 5;
@@ -1668,7 +1668,7 @@ void func_0803197C(void *unused, u8 *state)
         }
         break;
     case 70:
-        func_08141748(2);
+        FadeOutMusic(2);
         g_state_03002810->panel->flags.bits.enabled = 0;
         g_state_03002810->timer = 0;
         data_0201F461 = 0x44;
@@ -1678,10 +1678,10 @@ void func_0803197C(void *unused, u8 *state)
         break;
     case 68:
         func_08031714();
-        data_03000ED0[0] = 0xA3;
-        data_03000ED0[1] = 0x5D;
+        gSystem[0] = 0xA3;
+        gSystem[1] = 0x5D;
         for (;;)
-            func_08003398();
+            WaitForVBlank();
     case 254:
         func_08031978();
         g_state_03002810->result = data_0201F462;

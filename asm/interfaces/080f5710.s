@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global CopyBytes
-.thumb_set CopyBytes, 0x081443fd
 .global CreateEffect
 .thumb_set CreateEffect, 0x080d5cc1
 .global CreatePending

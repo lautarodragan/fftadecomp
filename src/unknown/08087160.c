@@ -10,10 +10,10 @@ struct BackgroundLayer {
 typedef char LayerSize24[(sizeof(struct BackgroundLayer) == 24) ? 1 : -1];
 typedef char LayerTilesAt16[((u32)&((struct BackgroundLayer *)0)->tiles == 16) ? 1 : -1];
 typedef char LayerMapAt20[((u32)&((struct BackgroundLayer *)0)->map == 20) ? 1 : -1];
-extern void RetailCall_0814186c(const void *source, void *destination, u32 control);
-extern struct BackgroundLayer data_03000E60, data_03000E80, data_030008B0, data_03000990;
-extern u16 data_03003860[];
-#define SHADOW g_control_flags_03000940
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern struct BackgroundLayer gBackground0, gBackground1, gBackground2, gBackground3;
+extern u16 gPaletteBuffer[];
+#define SHADOW gDisplayRegisters
 #define INITIALIZE_LAYER(layer, map_address, width_value) \
  (layer)->tiles = 0x06008000; \
  (layer)->map = (map_address); \
@@ -26,9 +26,9 @@ void CoreScene34_00087160(void)
  volatile u16 first_zero;
  volatile u16 second_zero;
  first_zero = 0;
- RetailCall_0814186c((const void *)&first_zero, data_03003860, 0x01000100);
+ CpuSet((const void *)&first_zero, gPaletteBuffer, 0x01000100);
  second_zero = 0;
- RetailCall_0814186c((const void *)&second_zero, data_03003860 + 256, 0x01000100);
+ CpuSet((const void *)&second_zero, gPaletteBuffer + 256, 0x01000100);
  SHADOW.bg1vofs = 4;
  SHADOW.bg0vofs = SHADOW.bg1vofs;
  SHADOW.bg1hofs = 0;
@@ -59,8 +59,8 @@ void CoreScene34_00087160(void)
  SHADOW.display = 0x1f40;
  SHADOW.winout_lo = 0x3f;
  SHADOW.winout_hi = 0;
- INITIALIZE_LAYER(&data_03000E60, 0x06007000, 64);
- INITIALIZE_LAYER(&data_03000E80, 0x06006000, 64);
- INITIALIZE_LAYER(&data_030008B0, 0x06005800, 32);
- INITIALIZE_LAYER(&data_03000990, 0x06005000, 32);
+ INITIALIZE_LAYER(&gBackground0, 0x06007000, 64);
+ INITIALIZE_LAYER(&gBackground1, 0x06006000, 64);
+ INITIALIZE_LAYER(&gBackground2, 0x06005800, 32);
+ INITIALIZE_LAYER(&gBackground3, 0x06005000, 32);
 }

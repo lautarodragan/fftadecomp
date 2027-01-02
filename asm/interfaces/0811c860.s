@@ -1,9 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_080035A8
-.thumb_set RetailCall_080035A8, 0x080035a9
-.global RetailCall_08005B6C
-.thumb_set RetailCall_08005B6C, 0x08005b6d
 .global RetailCall_080D35D8
 .thumb_set RetailCall_080D35D8, 0x080d35d9
 .global RetailCall_080D3E9C
@@ -42,8 +38,6 @@
 .set gSceneActionOverlay, 0x083a6cdc
 .global gSceneActionScript
 .set gSceneActionScript, 0x0894d69c
-.global gSceneDisplay
-.set gSceneDisplay, 0x03000940
 .global gSceneFirstResource
 .set gSceneFirstResource, 0x0894c7e4
 .global gSceneSecondResource

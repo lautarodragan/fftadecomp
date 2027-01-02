@@ -12,12 +12,8 @@
 .thumb_set CreateDefinitionRecordMotion, 0x080dcfe5
 .global CreateDefinitionStageTask
 .thumb_set CreateDefinitionStageTask, 0x080dfd8d
-.global CreateDefinitionTask
-.thumb_set CreateDefinitionTask, 0x08005b6d
 .global CreatePositionedDefinitionTask
 .thumb_set CreatePositionedDefinitionTask, 0x080d6099
-.global FillSequenceBytes
-.thumb_set FillSequenceBytes, 0x08144461
 .global FinishDefinitionSequence
 .thumb_set FinishDefinitionSequence, 0x080d38b5
 .global GetDefinitionTargetRecord
@@ -42,8 +38,6 @@
 .thumb_set ReleaseDefinitionPalette, 0x080d4769
 .global ReleasePositionedDefinitionTask
 .thumb_set ReleasePositionedDefinitionTask, 0x080d6129
-.global RemoveCurrentGroupTask
-.thumb_set RemoveCurrentGroupTask, 0x08005b59
 .global SetDefinitionPaletteOption
 .thumb_set SetDefinitionPaletteOption, 0x080d47a1
 .global TestEquipmentRecordFlag7

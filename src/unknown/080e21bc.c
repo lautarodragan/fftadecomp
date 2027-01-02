@@ -60,7 +60,7 @@ extern void *func_080DBA5C(void *object);
 extern void func_080DBDC8(void *object, s16 *x, s16 *y);
 extern void func_080D49FC(u32 index, u32 type, u32 flags, s16 x, s16 y);
 extern void *func_080D4B64(u8, const void *, u16, u8);
-extern u32 func_080035A8(u32 index);
+extern u32 GetBackgroundDisplayBit(u32 index);
 extern void *func_080D3E9C(const void *resource, void *context);
 extern void *func_080D4704(const void *, void *);
 extern void *func_080D6098(s16 x, s16 y, s16 z, u8 mode, u16 count,
@@ -71,13 +71,13 @@ extern void *func_080D4D2C(void *resource, u8 mode);
 extern void *func_080D3F08(void *handle);
 extern void *func_080D4774(void *task);
 extern void *func_080D6134(void *handle);
-extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08141868(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
 
 static inline void fill_halfwords(const u16 *source, u16 *destination,
                                   u32 control)
 {
-    func_0814186C(source, destination, control);
+    CpuSet(source, destination, control);
 }
 
 u32 func_080E21BC(void *task, Descriptor080E21BC *descriptor,
@@ -111,11 +111,11 @@ u32 func_080E21BC(void *task, Descriptor080E21BC *descriptor,
         func_080D49FC(0, 2, 0, work->x, work->y - 0x20);
         work->sprite = func_080D4B64(0, data_088F1870, 0x3CF, 6);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940.display;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters.display;
 
             flags |= mask;
-            g_control_flags_03000940.display = flags;
+            gDisplayRegisters.display = flags;
         }
         work->effect_child = func_080D3E9C(data_0894D690, task);
         work->particle_child = func_080D4704(data_0894C5F0, task);
@@ -132,7 +132,7 @@ u32 func_080E21BC(void *task, Descriptor080E21BC *descriptor,
         work->effect_child = func_080D3F08(work->effect_child);
         if (work->effect_child)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         work->particle_child = func_080D4774(work->particle_child);
         if (work->particle_child)
             break;
@@ -149,7 +149,7 @@ u32 func_080E21BC(void *task, Descriptor080E21BC *descriptor,
         buffer += 0x100;
         fill_halfwords(&zero_b, buffer, 0x01000070);
         zero_c = 0;
-        func_08141868(&zero_c, data_0600FFC0, 0x01000010);
+        CpuFastSet(&zero_c, data_0600FFC0, 0x01000010);
         descriptor->phase = 2;
         break;
     }

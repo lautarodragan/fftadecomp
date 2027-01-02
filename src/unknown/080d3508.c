@@ -80,7 +80,7 @@ TaskNode *CreateDefinitionTaskRequest(u16 definition_id, void *owner, u32 argume
         }
     }
     /* Preserve unwritten event bytes and the constructor's actual side effects. */
-    created = CreateTaskNode_08005954(*(TaskGroup **)ADDRESS_0200F430, callback,
+    created = CreateTaskIn(*(TaskGroup **)ADDRESS_0200F430, callback,
                                      payload_size, (const u32 *)&event,
                                      *(TaskNode **)ADDRESS_020159C0);
     return created;

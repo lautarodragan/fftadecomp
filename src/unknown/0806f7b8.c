@@ -82,7 +82,7 @@ typedef struct {
     u16 *tiles;
 } Display;
 
-extern Display data_030008B0;
+extern Display gBackground2;
 extern u8 *data_0200F428;
 extern void func_0806FFE4(const Image *image, void *destination);
 extern void InitializeWindow(Window *window, u32 first, u32 second,
@@ -93,7 +93,7 @@ extern void InitializeList(TextRecord *record, u16 *source,
                          const void *content, u8 x, u8 y, u8 width,
                          u8 height, u8 pitch, u16 first, u8 setting,
                          u16 second);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_0806FABC(void *state, u16 id);
 extern void func_0806FB50(void *state, u16 id);
 
@@ -113,12 +113,12 @@ void func_0806F7B8(Menu *menu, u16 first, u32 value,
     menu->id = id;
     InitializeWindow(&menu->window, (u32)menu->first_image->data,
                  (u32)menu->second_image->data, x, y, 13, 18, 0,
-                 data_030008B0.pitch, 5, 1, 11);
-    InitializeList(&menu->text, data_030008B0.tiles, menu->text_buffer,
-                 x, y, 13, 9, data_030008B0.pitch, first,
+                 gBackground2.pitch, 5, 1, 11);
+    InitializeList(&menu->text, gBackground2.tiles, menu->text_buffer,
+                 x, y, 13, 9, gBackground2.pitch, first,
                  menu->window.field_17, 0);
     zero = 0;
-    func_0814186C(&zero, menu->text_buffer, 0x010000EA);
+    CpuSet(&zero, menu->text_buffer, 0x010000EA);
     menu->active = 0;
     func_0806FABC(data_0200F428 + 0x1A88, menu->id);
     func_0806FB50(data_0200F428 + 0x1A88, menu->id);

@@ -33,19 +33,19 @@ typedef struct {
     u16 mode;
 } MenuState;
 
-extern InputState data_03000000;
+extern InputState gKeys;
 extern CommandState *data_0200F450;
-extern MenuState data_030028A0;
+extern MenuState gLink;
 extern u8 func_080C72E4(void);
 extern u8 func_080C72F8(void);
 extern void func_080C73C4(void *first, void *second, u32 size, u32 mode);
 
 void func_08062430(void)
 {
-    if (data_03000000.pressed & 2)
+    if (gKeys.pressed & 2)
         data_0200F450->flags |= 0x80;
     if (!func_080C72E4()) {
-        if ((data_0200F450->flags & 0x80) && data_030028A0.mode == 0x101) {
+        if ((data_0200F450->flags & 0x80) && gLink.mode == 0x101) {
             CommandState *state = data_0200F450;
 
             state->flags &= ~0x80;
@@ -54,8 +54,8 @@ void func_08062430(void)
             state->current = 0x34;
             state->entries[state->count++] = state->current;
             state->current = 0x36;
-        } else if (func_080C72F8() || data_030028A0.status ||
-                   (data_030028A0.timer > 240 && data_030028A0.type != 3)) {
+        } else if (func_080C72F8() || gLink.status ||
+                   (gLink.timer > 240 && gLink.type != 3)) {
             CommandState *state = data_0200F450;
 
             state->flags &= ~0x80;

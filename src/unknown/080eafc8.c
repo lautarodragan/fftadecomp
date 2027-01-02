@@ -11,9 +11,9 @@ typedef struct {s16 x,y;} Position;
 typedef struct {Position value[4];} Positions;
 typedef struct {u16 timer,padding;void *orbiters[4];void *trails[20];} OrbitWork;
 extern void *CreateObject(const void *,u32,s32,s32,u32,u32,u32,u32) __asm__("CreateObject");
-extern void CopyBytes(void *,const void *,u32) __asm__("CopyBytes");
-extern s32 Cosine(u32) __asm__("Cosine");
-extern s32 Sine(u32) __asm__("Sine");
+extern void memcpy(void *,const void *,u32);
+extern s32 Cos(u32);
+extern s32 Sin(u32);
 extern void SetPosition(void *,s32,s32,u32) __asm__("SetPosition");
 extern u32 FindTrailSlot(void **,u32) __asm__("FindTrailSlot");
 extern void UpdateTrails(void **,u32) __asm__("UpdateTrails");
@@ -37,8 +37,8 @@ u32 RemainingBand43_000EAFC8(void *unused,u16 *event,OrbitWork *work)
         u16 i;
         u32 matched;
         positions=*(const Positions *)ADDRESS_08149CB4;
-        CopyBytes(phases,(const void *)ADDRESS_08149CC4,4);
-        CopyBytes(times,(const void *)ADDRESS_08149CC8,24);
+        memcpy(phases,(const void *)ADDRESS_08149CC4,4);
+        memcpy(times,(const void *)ADDRESS_08149CC8,24);
         i=0;
         if(work->timer!=times[0]) {
             u32 limit=12;
@@ -53,9 +53,9 @@ u32 RemainingBand43_000EAFC8(void *unused,u16 *event,OrbitWork *work)
             s16 sx,sy;
             s32 rawCosine;
             u32 spawn_limit;
-            rawCosine=Cosine((u8)(phases[i]-2*(u8)work->timer));
+            rawCosine=Cos((u8)(phases[i]-2*(u8)work->timer));
             x=(u16)positions.value[i].x + ((s16)rawCosine>>2);
-            sy=((s16)Sine((u8)(phases[i]-2*(u8)work->timer))>>2)+(u16)positions.value[i].y;
+            sy=((s16)Sin((u8)(phases[i]-2*(u8)work->timer))>>2)+(u16)positions.value[i].y;
             sx=(s16)x;
             SetPosition(work->orbiters[i],sx,sy,0);
             spawn_limit=sizeof(times)/sizeof(times[0]);

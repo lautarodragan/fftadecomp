@@ -5,7 +5,7 @@ void CommitCollectionSelection(u8 *flow_state)
 {
     struct CollectionSelection *selection;
     struct CollectionSelection *resolver_selection;
-    PlayCollectionCue(100);
+    PlaySound(100);
     *flow_state = 120;
     gCollectionFlowRoot->pending_state = 40;
     gCollectionFlowRoot->selected_base = gCollectionFlowRoot->list.base;

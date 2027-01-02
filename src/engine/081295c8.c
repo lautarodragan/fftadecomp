@@ -74,9 +74,9 @@ typedef void (*ClearFunction)(void *destination, u32 size);
 typedef void (*CopyFunction)(void *destination, const void *source, u32 size);
 typedef u32 (*TaskCallback)(void *task, void *request, void *payload);
 
-extern Background data_030008B0;
-extern Background data_03000990;
-extern InputState data_03000000;
+extern Background gBackground2;
+extern Background gBackground3;
+extern InputState gKeys;
 extern u16 data_03003960[];
 extern u8 data_06005000[];
 extern u8 data_06005800[];
@@ -84,8 +84,8 @@ extern u8 data_06008000[];
 extern const u16 data_083C4510[];
 extern const u16 data_083C4770[];
 extern const u16 data_083C47FC[];
-extern ClearFunction g_callbacks_0836D4B8[];
-extern CopyFunction data_0836D4BC[];
+extern ClearFunction gClearBytes[];
+extern CopyFunction gCopyBytes[];
 extern const u8 *const g_table_085567F0[];
 
 extern u32 UpdateSentencedUnitPortrait(void *task, void *request, void *payload);
@@ -104,23 +104,23 @@ extern u8 ShowSentenceResult(PanelState *state);
 extern u8 CountSentences(void);
 extern Key *GetSentence(u8 index);
 extern void *FindSentencedUnit(Key *key);
-extern void func_08007620(Ramp *ramp, u16 first, u16 second, u16 target,
+extern void InitializeLine16(Ramp *ramp, u16 first, u16 second, u16 target,
                           s16 duration);
-extern void func_080076F4(Ramp *ramp);
-extern u32 func_08007894(const void *ramp);
-extern void func_08000B68(Transfer *request, u32 fill,
+extern void StepLine16(Ramp *ramp);
+extern u32 IsLineDone16(const void *ramp);
+extern void QueueDmaFill32(Transfer *request, u32 fill,
                          void *destination, u32 count);
-extern void func_08000BAC(Transfer *request, const void *source,
+extern void QueueDmaCopyRows16(Transfer *request, const void *source,
                          void *destination, u16 width, u16 height,
                          u16 source_stride, u16 destination_stride);
 extern void PlaceTextPen(void *renderer, const void *source);
 extern u16 CopyText(u8 *destination, const u8 *source);
-extern void *func_08005BFC(void *task);
+extern void *GetTaskData(void *task);
 extern u8 func_08021C5C(void *instance);
 extern void *func_08021618(void *resource, void *instance, u32 x, u32 y,
                           u32 value, u32 first, u32 second);
 extern void func_08021DF8(void *resource, u16 clear, u16 set);
-extern void func_08141570(s32 player_id, u16 song_id);
+extern void PlaySoundOn(s32 player_id, u16 song_id);
 
 /* The same text as next_transfer in src/081288C8.c.  The ROM repeats its
  * instruction group eleven times here, first at 0x08129848. */
@@ -134,11 +134,11 @@ static inline Transfer *next_transfer(PanelState *state)
 
 /* The ROM has this block twice, at 0x08129C28 with pose 8 and at 0x08129C96
  * with pose 12.  At the second site the pose constant is loaded at
- * 0x08129C94, ahead of the state->task load and the func_08005BFC call that
+ * 0x08129C94, ahead of the state->task load and the GetTaskData call that
  * open the block: the argument is evaluated before the body starts. */
 static inline void set_pose(PanelState *state, u16 pose)
 {
-    PortraitTask *portrait = func_08005BFC(state->task);
+    PortraitTask *portrait = GetTaskData(state->task);
 
     portrait->pose = pose;
     func_08021618(portrait->resource, portrait->instance, 0, 20,
@@ -165,11 +165,11 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
         break;
 
     case 0:
-        g_control_flags_03000940.display |= 0xC00;
-        g_control_flags_03000940.bldcnt_lo =
-            g_control_flags_03000940.bldcnt_hi = 0;
-        g_control_flags_03000940.bldalpha_lo =
-            g_control_flags_03000940.bldalpha_hi = 0;
+        gDisplayRegisters.display |= 0xC00;
+        gDisplayRegisters.bldcnt_lo =
+            gDisplayRegisters.bldcnt_hi = 0;
+        gDisplayRegisters.bldalpha_lo =
+            gDisplayRegisters.bldalpha_hi = 0;
         SetUpBackground(2, 0, 0, 0, 0, data_06008000, data_06005800);
         SetUpBackground(3, 0, 1, 0, 0, data_06008000, data_06005000);
         state->context = request->object;
@@ -178,9 +178,9 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
         state->index = 0;
         state->blank = func_08121B64(0x260);
         state->tilemap = func_08121B64(0x260);
-        g_callbacks_0836D4B8[0](state->blank, 0x260);
-        data_0836D4BC[0](data_03003960, func_080CBABC(18), 0x40);
-        data_0836D4BC[0](&data_03003960[0x20], func_080CBA84(10), 0x20);
+        gClearBytes[0](state->blank, 0x260);
+        gCopyBytes[0](data_03003960, func_080CBABC(18), 0x40);
+        gCopyBytes[0](&data_03003960[0x20], func_080CBA84(10), 0x20);
         data_03003960[0x23] = 0x41DF;
         break;
 
@@ -198,9 +198,9 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
     }
 
     case 0x101:
-        func_08000B68(next_transfer(state), 0,
-                     data_030008B0.tiles + 0x3000, 0x3E0);
-        g_callbacks_0836D4B8[0](state->tilemap, 0x260);
+        QueueDmaFill32(next_transfer(state), 0,
+                     gBackground2.tiles + 0x3000, 0x3E0);
+        gClearBytes[0](state->tilemap, 0x260);
         request->phase = 0x105;
         break;
 
@@ -217,53 +217,53 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
         break;
 
     case 0x103:
-        if (func_08007894(&state->rows))
+        if (IsLineDone16(&state->rows))
         {
             state->mode = 3;
             request->phase = 0x107;
         }
         else
         {
-            func_080076F4(&state->rows);
-            func_08000BAC(next_transfer(state), state->blank,
-                         data_030008B0.tilemap + 0x46, 19, 16, 38, 64);
-            func_08000BAC(next_transfer(state), state->tilemap,
-                         data_030008B0.tilemap + 0x46, 19,
+            StepLine16(&state->rows);
+            QueueDmaCopyRows16(next_transfer(state), state->blank,
+                         gBackground2.tilemap + 0x46, 19, 16, 38, 64);
+            QueueDmaCopyRows16(next_transfer(state), state->tilemap,
+                         gBackground2.tilemap + 0x46, 19,
                          state->rows.value, 38, 64);
-            func_08000BAC(next_transfer(state), data_083C4510,
-                         data_03000990.tilemap + 0x46, 19,
+            QueueDmaCopyRows16(next_transfer(state), data_083C4510,
+                         gBackground3.tilemap + 0x46, 19,
                          state->rows.value, 38, 64);
         }
         break;
 
     case 0x104:
-        if (func_08007894(&state->rows))
+        if (IsLineDone16(&state->rows))
         {
-            func_08000BAC(next_transfer(state), state->blank,
-                         data_030008B0.tilemap + 0x46, 19, 2, 38, 64);
-            func_08000BAC(next_transfer(state), state->blank,
-                         data_03000990.tilemap + 0x46, 19, 2, 38, 64);
+            QueueDmaCopyRows16(next_transfer(state), state->blank,
+                         gBackground2.tilemap + 0x46, 19, 2, 38, 64);
+            QueueDmaCopyRows16(next_transfer(state), state->blank,
+                         gBackground3.tilemap + 0x46, 19, 2, 38, 64);
             state->delay = 16;
             request->phase = 0x10D;
         }
         else
         {
-            func_080076F4(&state->rows);
-            func_08000BAC(next_transfer(state), state->blank,
-                         data_030008B0.tilemap + 0x46, 19, 16, 38, 64);
-            func_08000BAC(next_transfer(state), state->blank,
-                         data_03000990.tilemap + 0x46, 19, 16, 38, 64);
-            func_08000BAC(next_transfer(state), state->tilemap,
-                         data_030008B0.tilemap + 0x46, 19,
+            StepLine16(&state->rows);
+            QueueDmaCopyRows16(next_transfer(state), state->blank,
+                         gBackground2.tilemap + 0x46, 19, 16, 38, 64);
+            QueueDmaCopyRows16(next_transfer(state), state->blank,
+                         gBackground3.tilemap + 0x46, 19, 16, 38, 64);
+            QueueDmaCopyRows16(next_transfer(state), state->tilemap,
+                         gBackground2.tilemap + 0x46, 19,
                          state->rows.value, 38, 64);
-            func_08000BAC(next_transfer(state), data_083C4510,
-                         data_03000990.tilemap + 0x46, 19,
+            QueueDmaCopyRows16(next_transfer(state), data_083C4510,
+                         gBackground3.tilemap + 0x46, 19,
                          state->rows.value, 38, 64);
         }
         break;
 
     case 0x107:
-        PlaceTextPen(state->text, data_030008B0.tiles + 0x3300);
+        PlaceTextPen(state->text, gBackground2.tiles + 0x3300);
         state->line[0] = 0x8C;
         state->line[1] = 0x65;
         CopyText(&state->line[2],
@@ -298,16 +298,16 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
             const u16 *source;
 
             source = state->key->alternate ? data_083C4770 : data_083C47FC;
-            func_08000BAC(next_transfer(state), source,
-                         data_03000990.tilemap + 0x166, 10, 7, 20, 64);
+            QueueDmaCopyRows16(next_transfer(state), source,
+                         gBackground3.tilemap + 0x166, 10, 7, 20, 64);
             set_pose(state, 8);
-            func_08141570(1, 0x127);
+            PlaySoundOn(1, 0x127);
             request->phase = 0x10B;
         }
         break;
 
     case 0x10B:
-        if (func_08021C5C(((PortraitTask *)func_08005BFC(state->task))->instance))
+        if (func_08021C5C(((PortraitTask *)GetTaskData(state->task))->instance))
         {
             set_pose(state, 12);
             state->delay = 16;
@@ -318,11 +318,11 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
     case 0x10C:
         if (state->delay)
             state->delay--;
-        else if (data_03000000.pressed & 1)
+        else if (gKeys.pressed & 1)
         {
             state->mode = 1;
             state->index++;
-            func_08007620(&state->rows, 16, 0, 1, 6);
+            InitializeLine16(&state->rows, 16, 0, 1, 6);
             request->phase = 0x104;
         }
         break;
@@ -334,7 +334,7 @@ u32 UpdateSentenceScreen(void *task, TaskRequest *request, PanelState *state)
             request->phase = 0x102;
         else
         {
-            func_08007620(&state->rows, 1, 0, 16, 6);
+            InitializeLine16(&state->rows, 1, 0, 16, 6);
             request->phase = 0x101;
         }
         break;

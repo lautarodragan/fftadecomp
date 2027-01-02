@@ -36,16 +36,6 @@
 .set data_0894D69C, 0x0894d69c
 .global data_0894D8DC
 .set data_0894D8DC, 0x0894d8dc
-.global func_080035A8
-.thumb_set func_080035A8, 0x080035a9
-.global func_08003620
-.thumb_set func_08003620, 0x08003621
-.global func_08005B6C
-.thumb_set func_08005B6C, 0x08005b6d
-.global func_080075CC
-.thumb_set func_080075CC, 0x080075cd
-.global func_080076A0
-.thumb_set func_080076A0, 0x080076a1
 .global func_080D38B4
 .thumb_set func_080D38B4, 0x080d38b5
 .global func_080D3E9C
@@ -90,5 +80,3 @@
 .thumb_set func_080E05DC, 0x080e05dd
 .global func_080E75B8
 .thumb_set func_080E75B8, 0x080e75b9
-.global g_control_flags_03000940
-.set g_control_flags_03000940, 0x03000940

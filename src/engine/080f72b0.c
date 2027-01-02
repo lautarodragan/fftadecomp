@@ -66,18 +66,18 @@ extern void *func_080D3F08(void *);
 extern void *func_080D6134(void *);
 extern void *func_080DBB14(void *, u8, u8, u16, void *);
 extern void *func_080DBA5C(void *);
-extern u32 func_08003A74(u32);
-extern u32 func_08003A80(u32);
-extern void func_080034B8(u16, u8);
+extern u32 GetMapBaseBits(u32);
+extern u32 GetTileBaseBits(u32);
+extern void SetBackgroundControl(u16, u8);
 extern void func_080DC224(void *, s16, s16, s16 *, s16 *);
-extern void func_08003508(s16, u8);
-extern void func_08003558(s16, u8);
+extern void SetBackgroundScrollX(s16, u8);
+extern void SetBackgroundScrollY(s16, u8);
 extern void *func_080DAB84(u8, u8, u8, void *);
 extern void func_080D9BA8(void *, u8);
-extern u16 func_080035D0(u8);
-extern void func_081482D4(const u16 *, u16 *, u16, u8);
-extern u16 func_080035F8(u8);
-extern u16 func_080035A8(u8);
+extern u16 GetFirstBlendTargetBit(u8);
+extern void LightenColors(const u16 *, u16 *, u16, u8);
+extern u16 GetFirstBlendTargetBit2(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void func_080E0608(Interpolation080F72B0 *, s16, s16, s16);
 extern void func_080E064C(Interpolation080F72B0 *);
 extern void func_080DAC40(void *, s16, s16, u16);
@@ -164,11 +164,11 @@ u32 func_080F72B0(void *task, Descriptor080F72B0 *descriptor,
         payload->tile_child = func_080DBA5C(payload->tile_child);
         if (payload->tile_child != 0)
             break;
-        func_080034B8(func_08003A74(0x06005000)
-                      | func_08003A80(0x06008000), 3);
+        SetBackgroundControl(GetMapBaseBits(0x06005000)
+                      | GetTileBaseBits(0x06008000), 3);
         func_080DC224(payload->position, payload->x, payload->y, &x, &y);
-        func_08003508(x, 3);
-        func_08003558(y, 3);
+        SetBackgroundScrollX(x, 3);
+        SetBackgroundScrollY(y, 3);
         descriptor->phase++;
         break;
     }
@@ -180,16 +180,16 @@ u32 func_080F72B0(void *task, Descriptor080F72B0 *descriptor,
             break;
         payload->sprite = func_080DAB84(0, 0, 0, task);
         func_080D9BA8(payload->sprite, 1);
-        g_control_flags_03000940.winin_lo = 0x3f & ~func_080035D0(2);
-        g_control_flags_03000940.winout_lo = 0x3f & ~func_080035D0(3);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 255;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 255;
-        g_control_flags_03000940.display |= 0x2000;
-        func_081482D4(data_03003920, data_03003920, 16, 8);
-        g_control_flags_03000940.bldcnt_lo |= func_080035F8(3);
-        g_control_flags_03000940.display |= func_080035A8(3);
+        gDisplayRegisters.winin_lo = 0x3f & ~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.winout_lo = 0x3f & ~GetFirstBlendTargetBit(3);
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 255;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 255;
+        gDisplayRegisters.display |= 0x2000;
+        LightenColors(data_03003920, data_03003920, 16, 8);
+        gDisplayRegisters.bldcnt_lo |= GetFirstBlendTargetBit2(3);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(3);
         func_080E0608(&payload->fade, 0, 24, 60);
         descriptor->phase++;
         break;
@@ -200,12 +200,12 @@ u32 func_080F72B0(void *task, Descriptor080F72B0 *descriptor,
         if (!func_080E0690(&payload->fade))
             break;
         payload->sprite = func_080D9B64(payload->sprite);
-        g_control_flags_03000940.display &= ~func_080035A8(2);
-        g_control_flags_03000940.display &= 0xdfff;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+        gDisplayRegisters.display &= 0xdfff;
         if (func_080DD580(payload->actor_state)) {
-            g_control_flags_03000940.winout_hi = 0x3f & ~func_080035D0(3);
-            g_control_flags_03000940.winout_lo = 0x3f;
-            g_control_flags_03000940.display |= 0x8000;
+            gDisplayRegisters.winout_hi = 0x3f & ~GetFirstBlendTargetBit(3);
+            gDisplayRegisters.winout_lo = 0x3f;
+            gDisplayRegisters.display |= 0x8000;
             func_080DBEB4(payload->position, 0);
             payload->window = func_080D6098(payload->x, payload->y, 0, 1, 2,
                 &payload->outputs, data_0839BBA8, task);
@@ -220,8 +220,8 @@ u32 func_080F72B0(void *task, Descriptor080F72B0 *descriptor,
     case 0x105:
         if (payload->counter != 0) {
             if (--payload->counter == 0) {
-                g_control_flags_03000940.display &= ~func_080035A8(3);
-                g_control_flags_03000940.display &= 0x7fff;
+                gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
+                gDisplayRegisters.display &= 0x7fff;
             }
         }
         payload->window = func_080D6134(payload->window);

@@ -82,14 +82,14 @@ extern const u8 data_083C05E8[];
 extern u8 data_06013C00[];
 extern u8 data_06009C00[];
 extern const u8 data_083C3864[];
-extern TransferState data_030008B0;
-extern BufferCopier data_0836D4BC;
+extern TransferState gBackground2;
+extern BufferCopier gCopyBytes;
 extern u8 data_03003B20[];
-extern ControlFlags g_control_flags_03000940;
+extern ControlFlags gDisplayRegisters;
 extern void *func_08022840(u32 size);
-extern s32 func_08005318(const void *, u8 *, u16, u16);
-extern void func_08000A98(TransferRecord *, const void *, void *, u16);
-extern void func_08000BAC(ExtendedRequestNode *, u32, u32, u16, u16, u16, u16);
+extern s32 DecodeDictionaryEntries(const void *, u8 *, u16, u16);
+extern void QueueDmaCopy16(TransferRecord *, const void *, void *, u16);
+extern void QueueDmaCopyRows16(ExtendedRequestNode *, u32, u32, u16, u16, u16, u16);
 extern u8 *func_080CBABC(u32 index);
 
 /* Complete [0x08090BBC, 0x08090CF8): 316 bytes, 114 instructions. */
@@ -109,13 +109,13 @@ void func_08090BBC(DisplayState *state)
         state->entries[i].count = data_08394288[i].count;
     }
     state->definitions = data_08394288;
-    func_08005318(data_083BF308, state->first, 3, 1);
-    func_08005318(data_083C05E8, state->second, 3, 1);
-    func_08000A98(&state->transfers[0], state->first, data_06013C00, 0xC00);
-    func_08000A98(&state->transfers[1], state->second, data_06009C00, 0x780);
-    func_08000BAC(&state->request, (u32)data_083C3864,
-                   (u32)(data_030008B0.destination + 0x200), 30, 4, 60, 64);
-    data_0836D4BC(data_03003B20, func_080CBABC(17), 32);
-    data_0836D4BC(data_03003B20 - 0x200, func_080CBABC(16), 32);
-    g_control_flags_03000940.display &= ~0x400;
+    DecodeDictionaryEntries(data_083BF308, state->first, 3, 1);
+    DecodeDictionaryEntries(data_083C05E8, state->second, 3, 1);
+    QueueDmaCopy16(&state->transfers[0], state->first, data_06013C00, 0xC00);
+    QueueDmaCopy16(&state->transfers[1], state->second, data_06009C00, 0x780);
+    QueueDmaCopyRows16(&state->request, (u32)data_083C3864,
+                   (u32)(gBackground2.destination + 0x200), 30, 4, 60, 64);
+    gCopyBytes(data_03003B20, func_080CBABC(17), 32);
+    gCopyBytes(data_03003B20 - 0x200, func_080CBABC(16), 32);
+    gDisplayRegisters.display &= ~0x400;
 }

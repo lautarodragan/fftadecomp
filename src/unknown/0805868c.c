@@ -8,7 +8,7 @@
 #include "abi/interfaces/08001fec_bindings.h"
 
 /* 0x0805868C..0x080586E0: 84 bytes / 36 instructions. */
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 void func_0805868C(s16 *tiles, u16 firstTile)
 {
@@ -19,7 +19,7 @@ void func_0805868C(s16 *tiles, u16 firstTile)
     const s16 attributes = 0xC000;
 
     *fill = 0;
-    func_0814186C(fill, tiles, 0x01000014);
+    CpuSet(fill, tiles, 0x01000014);
     firstColumn = 8;
     for (i = 0; i < 2; i++) {
         u16 columnIndex = i;

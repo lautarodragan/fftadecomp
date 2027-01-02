@@ -7,7 +7,7 @@ extern void *ResolveOverrideUnit(unsigned);
 extern void *GetOverrideActorRegistry(void);
 extern struct PaletteActor *FindOverrideActor(void *,void *);
 extern void *ConfigureActorPaletteOverride(struct ActorPaletteContext *);
-extern void MarkActorPaletteHandle(void *);
+extern void FreePaletteEffectWhenDone(void *);
 extern unsigned OverrideUnsignedRemainder(unsigned,unsigned);
 extern struct PaletteSlotEntry *GetActorPaletteSlotEntry(unsigned);
 extern u16 ReadOverrideUnitPropertyAndSlot(void *,u8 *);
@@ -28,7 +28,7 @@ unsigned ProcessActorPaletteOverride(void *ignored,u16 *state,struct ActorPalett
  case 256: {
   void *handle=ConfigureActorPaletteOverride(ctx);
   ctx->actor->palette_slot=ctx->slot;
-  if(handle) MarkActorPaletteHandle(handle);
+  if(handle) FreePaletteEffectWhenDone(handle);
   next_state=257;
   *state=next_state;
   break;

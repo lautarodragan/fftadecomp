@@ -8,7 +8,7 @@ void InitializeBattleFollowup(struct BattleFollowupState *state,
     s32 record_count;
     s32 index;
     u16 previous_depth;
-    ClearFollowupMemory(state, sizeof(*state));
+    gClearBytes(state, sizeof(*state));
     state->context = context;
     record_count = CollectFollowupRecords(context, records);
     for (index = 0; index < record_count; index++) {

@@ -40,8 +40,8 @@ typedef struct {
     void *result;
 } Payload;
 
-extern u16 g_control_flags_03000940;
-extern u32 func_080035A8(u8);
+extern u16 gDisplayRegisters;
+extern u32 GetBackgroundDisplayBit(u8);
 extern void func_080D38B4(void);
 extern void *func_080E03F8(void *, const void *, u8, u8, void *, void *);
 extern void *func_080E05DC(void *);
@@ -117,10 +117,10 @@ u32 func_080EE2F4(void *task, Descriptor *descriptor, Payload *payload)
             func_080D49FC(0, 2, 0, payload->x, payload->y);
             payload->object = func_080D4B64(0, (const void *)data_088EE944, 0x3C8, 6);
             {
-                u32 mask = func_080035A8(2);
-                u16 flags = g_control_flags_03000940;
+                u32 mask = GetBackgroundDisplayBit(2);
+                u16 flags = gDisplayRegisters;
                 flags |= mask;
-                g_control_flags_03000940 = flags;
+                gDisplayRegisters = flags;
             }
             payload->resource_child = func_080D3E9C((const void *)data_0894D824, task);
             payload->entity_child = func_080DCFE4(payload->entity, (const void *)data_083996B0,
@@ -140,8 +140,8 @@ u32 func_080EE2F4(void *task, Descriptor *descriptor, Payload *payload)
         if (payload->object)
             break;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         payload->effect = func_080D6134(payload->effect);
         if (payload->effect)

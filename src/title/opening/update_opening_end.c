@@ -1,0 +1,15 @@
+/* Imported from https://github.com/shubshub/fftadecomp
+ * Upstream commit: ece7856b4816550174d46a7e6e9b246a5a70a54c
+ * Original file: src/0813DB34.c
+ * Original SHA-256: a98bff7faaaee3336cb3771f11d60bd08b8d227e17972e33288ca713244793b5
+ * Authorship: upstream contributors; existing notices retained.
+ * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ */
+#include "abi/interfaces/08001fec_bindings.h"
+
+extern void UpdateOpeningSlides(u8);
+
+void UpdateOpeningEnd(u8 value)
+{
+    UpdateOpeningSlides(value);
+}

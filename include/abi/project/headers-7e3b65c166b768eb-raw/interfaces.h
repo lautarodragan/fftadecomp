@@ -33,7 +33,7 @@ typedef struct SaveStorage {
     u8 unknown_0000[0x3c33];
     u8 effect92_enabled;
 } SaveStorage;
-extern RuleWorkspace gRuleWorkspace;
+extern RuleWorkspace gTitleResult;
 extern SaveStorage gRuleSaveStorage;
 typedef char UnitCoordinateOffset[((u32)&((BattleUnit *)0)->x == 246) ? 1 : -1];
 typedef char DescriptorPointerOffset[((u32)&((RuleWorkspace *)0)->descriptor == 144) ? 1 : -1];

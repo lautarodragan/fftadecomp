@@ -23,7 +23,7 @@ extern const u8 *const g_table_08526680[];
 
 extern void ClearTextTiles(void *destination, u16 count);
 extern void func_080CB980(void *destination, u32 id);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u16 DrawTextLine(void *context, void *destination, const u8 *text,
                          u8 style, u8 spacing);
 extern u8 func_080CB99C(u16 id);
@@ -39,7 +39,7 @@ void func_080702E8(TileMap *map, u8 *graphics, u16 id, u8 x, u8 y)
 
     ClearTextTiles(graphics, 26);
     func_080CB980(icon, id);
-    func_0814186C(icon, graphics, 0x40);
+    CpuSet(icon, graphics, 0x40);
     DrawTextLine(data_0200F428->text_context, graphics + sizeof(icon),
                   g_table_08526680[g_table_0851D180[id].name], 0, 1);
 

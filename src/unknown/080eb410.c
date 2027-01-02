@@ -37,8 +37,8 @@ typedef struct OrbitPayload {
     OrbitRecord records[8];
 } OrbitPayload;
 
-extern void func_080076A0(void *state);
-extern u32 func_08007880(const void *state);
+extern void StepLine(void *state);
+extern u32 IsLineDone(const void *state);
 extern void func_080107D4(Vec3 *object, s16 x, s16 y, s16 z);
 extern void SetSpriteScale(Vec3 *object, s16 x, s16 y, u16 angle);
 extern void RemoveSprite(Vec3 *object);
@@ -51,26 +51,26 @@ u8 func_080EB410(OrbitPayload *payload)
 
     for (index = 0; index < 8; index++) {
         if (payload->objects[index] != 0) {
-            func_080076A0(&payload->records[index].x);
-            func_080076A0(&payload->records[index].y);
-            func_080076A0(&payload->records[index].scale);
+            StepLine(&payload->records[index].x);
+            StepLine(&payload->records[index].y);
+            StepLine(&payload->records[index].scale);
             func_080107D4(payload->objects[index], (s16)payload->records[index].x.value,
                          (s16)payload->records[index].y.value, 0);
             payload->records[index].angle += payload->records[index].angle_step;
             SetSpriteScale(payload->objects[index], (s16)payload->records[index].scale.value,
                          (s16)payload->records[index].scale.value, payload->records[index].angle);
-            if (func_08007880(&payload->records[index].x)) {
+            if (IsLineDone(&payload->records[index].x)) {
                 RemoveSprite(payload->objects[index]);
                 payload->objects[index] = 0;
             }
         }
     }
     if (payload->large_object != 0) {
-        func_080076A0(&payload->large_scale);
+        StepLine(&payload->large_scale);
         payload->large_angle += 0x200;
         SetSpriteScale(payload->large_object, (s16)payload->large_scale.value,
                      (s16)payload->large_scale.value, payload->large_angle);
-        if (func_08007880(&payload->large_scale)) {
+        if (IsLineDone(&payload->large_scale)) {
             RemoveSprite(payload->large_object);
             payload->large_object = 0;
             completed = 1;

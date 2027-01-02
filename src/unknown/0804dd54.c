@@ -1,11 +1,11 @@
 typedef unsigned short u16;
 struct BackgroundRoot { unsigned int words[5]; u16 *map; };
-extern struct BackgroundRoot gBackgroundRoot;
+extern struct BackgroundRoot gBackground0;
 extern const unsigned char gBackgroundImage[];
 extern const u16 gBackgroundMap[];
-extern u16 gBackgroundFlags;
+extern u16 gDisplayRegisters;
 extern void *AllocateMenuStorage(unsigned int bytes);
-extern void DecodeCustomLzssGraphics(void *destination, const void *source);
+extern void DecompressLz(void *destination, const void *source);
 extern void CpuSet(const void *source, void *destination, unsigned int control);
 extern void FreeMenuStorage(void *allocation);
 
@@ -16,11 +16,11 @@ void CoreRegion_0004DD54(void)
     const u16 *source_base;
     int row;
     storage = AllocateMenuStorage(19200);
-    DecodeCustomLzssGraphics(storage, gBackgroundImage);
+    DecompressLz(storage, gBackgroundImage);
     CpuSet(storage, (void *)0x06000000, 9600);
     FreeMenuStorage(storage);
     source_base = gBackgroundMap;
-    map = gBackgroundRoot.map;
+    map = gBackground0.map;
     row = 0;
     do {
         int scaled_row = row << 4;
@@ -40,7 +40,7 @@ void CoreRegion_0004DD54(void)
     } while (row <= 19);
     {
         unsigned int flags_result;
-        flags_result = 256 | gBackgroundFlags;
-        gBackgroundFlags = flags_result;
+        flags_result = 256 | gDisplayRegisters;
+        gDisplayRegisters = flags_result;
     }
 }

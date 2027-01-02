@@ -77,7 +77,7 @@ extern MapLayerSelectedOwnerView gMapView;
 extern const PackedMapLayerResourceRecord gMapResources[];
 extern MapLayerSelectionView gMapGrid;
 
-extern u16 GetDisplayShadowHighBitMask(u8 layer) __asm__("func_080035A8");
+extern u16 GetBackgroundDisplayBit(u8 layer);
 extern u8 HasFrontMapLayer(void);
 
 /* An inlined copy of func_08020490 (src/08020490.c). */
@@ -139,9 +139,9 @@ u8 StartSelectedMapLayerRequest(u16 fade_frames, void *secondary_destination, vo
     request->secondary_destination = secondary_destination;
     request->primary_destination = primary_destination;
     request->fade_frames = fade_frames;
-    g_control_flags_03000940.display &= ~GetDisplayShadowHighBitMask(3);
+    gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
     if (HasFrontMapLayer())
-        g_control_flags_03000940.display &= ~GetDisplayShadowHighBitMask(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
     gMapGrid.layer++;
     gMapGrid.entry = data->indices[gMapGrid.layer];
     return 1;

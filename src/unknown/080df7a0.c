@@ -8,7 +8,7 @@ struct DefinitionSetupStartup {
     u32 :8;
 };
 typedef char DefinitionSetupStartupSize[sizeof(struct DefinitionSetupStartup)==8?1:-1];
-extern TaskNode *CreateTaskInCurrentGroup(TaskCallback,u16,const u32 *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const u32 *,TaskNode *);
 extern void DefinitionSetupCallback(TaskNode *,u16 *,void *);
 TaskNode *CreateDefinitionSetupMotion(void *,u8,u8,u8,u32,TaskNode *)
     asm("RemainingBand43_000DF7A0");
@@ -24,5 +24,5 @@ TaskNode *CreateDefinitionSetupMotion(void *record,u8 mode,u8 axis,u8 flags,
     /* The callback consumes only the three initialized packed byte fields. */
     event[1]=(u32)&startup;
     ((u16 *)event)[10]=delay;
-    return CreateTaskInCurrentGroup(DefinitionSetupCallback,16,event,parent);
+    return CreateTask(DefinitionSetupCallback,16,event,parent);
 }

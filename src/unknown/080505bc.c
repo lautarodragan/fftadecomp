@@ -1,7 +1,7 @@
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed short s16;
-extern u8 gDisplayControl[];
+extern u8 gBackground2[];
 extern unsigned GetListRowTile(void *,int);
 extern void ClearTextTiles(void *,u32);
 extern unsigned GetListIndex(void *,int);
@@ -13,7 +13,7 @@ void DrawSelectedMenuRow(u8 *menu,s8 row)
  u8 *panel=menu+72;
  u32 disabled=0;
  u32 raw_tile=GetListRowTile(panel,row);
- u8 *display=gDisplayControl;
+ u8 *display=gBackground2;
  u8 *buffer;
  u32 byte_offset;
  u16 selected_id;

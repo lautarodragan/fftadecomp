@@ -6,8 +6,6 @@
 .thumb_set DrawWindowTileRun, 0x0808b7c1
 .global GetWindowCell
 .thumb_set GetWindowCell, 0x0808b8e5
-.global NativeCpuSet
-.thumb_set NativeCpuSet, 0x0814186d
 .global PanelBufferState
 .set PanelBufferState, 0x03002740
 .global PanelLayouts

@@ -8,7 +8,7 @@ struct PositionedMarker {
     s16 offset_x, offset_y;
     u8 depth, selector;
 };
-extern void DrawPositionedObject(const void *, int, int, u32,
+extern void DrawFrontSprite(const void *, int, int, u32,
                                 u32, u32, u32, u32, u32, u32, u32);
 
 void DrawCursorSprite(const struct PositionedMarker *marker)
@@ -16,6 +16,6 @@ void DrawCursorSprite(const struct PositionedMarker *marker)
     const void *descriptor = marker->descriptor;
     int x = marker->x + marker->offset_x;
     int y = marker->y + marker->offset_y;
-    DrawPositionedObject(descriptor, x, y, 0,
+    DrawFrontSprite(descriptor, x, y, 0,
                          0, 0, 0, 0, marker->depth, 0, marker->selector);
 }

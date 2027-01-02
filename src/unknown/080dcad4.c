@@ -50,8 +50,8 @@ extern void func_080DD248(void *object, s16 value);
 extern void func_080DD288(void *object, s16 value);
 extern void func_080DD2C8(void *object, u8 effect);
 extern void func_080DD304(void *object);
-extern void func_08141520(u16 value);
-extern void func_08141570(s32 player_id, u16 song_id);
+extern void PlaySoundOnOwnPlayer(u16 value);
+extern void PlaySoundOn(s32 player_id, u16 song_id);
 
 static inline u32 update_delay_task(void *task, SchedulerDescriptor080DCAD4 *descriptor,
                   Payload080DCAD4 *payload)
@@ -95,9 +95,9 @@ static inline u32 update_delay_task(void *task, SchedulerDescriptor080DCAD4 *des
             else if (payload->flags & 4)
                 player_id = 2;
             if (player_id != 0)
-                func_08141570(player_id, 0x8D);
+                PlaySoundOn(player_id, 0x8D);
             else
-                func_08141520(0x8D);
+                PlaySoundOnOwnPlayer(0x8D);
             break;
         }
         default:

@@ -72,7 +72,7 @@ extern u8 func_0806EFE4(Menu0806B4C4 *);
 extern Item0806B4C4 *func_080CB210(u16, u32);
 extern u16 func_080CC86C(u16);
 extern u32 func_080CBC14(u8, u16);
-extern void func_08141540(u16);
+extern void PlaySound(u16);
 extern u8 func_0806FE14(void *);
 
 /* Complete [0x0806B4C4, 0x0806B6CE): 522 bytes, 189 instructions. */
@@ -111,7 +111,7 @@ void func_0806B4C4(Command0806B4C4 *command)
             selection_panel(data_0200F428)->selection;
         next = 40;
     } else {
-        func_08141540(100);
+        PlaySound(100);
         if (func_080CBC14(data_0200F428->type, data_0200F428->item) <=
             g_state_02000000.funds)
             data_0200F428->error = 2;

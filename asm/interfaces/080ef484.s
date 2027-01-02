@@ -14,8 +14,6 @@
 .thumb_set CreateScanlineTask, 0x080d9915
 .global CreateStage
 .thumb_set CreateStage, 0x080dfd8d
-.global GetLayerMask
-.thumb_set GetLayerMask, 0x080035a9
 .global GetScanlineBuffer
 .thumb_set GetScanlineBuffer, 0x080d996d
 .global InterpolationFinished
@@ -34,8 +32,6 @@
 .thumb_set SetScanlineFlagFour, 0x080d9ba9
 .global gAuxiliary
 .set gAuxiliary, 0x0894d804
-.global gDisplayControl
-.set gDisplayControl, 0x03000940
 .global gResource
 .set gResource, 0x088ed8cc
 .global gStageSequence

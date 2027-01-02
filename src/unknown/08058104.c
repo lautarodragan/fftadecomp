@@ -20,7 +20,7 @@ typedef struct {
 } MenuWindow;
 
 extern u16 data_02003CB0[];
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_08057E98(MenuWindow *window, u8 row, u8 unitId, u8 mode);
 
 void func_08058104(MenuWindow *window, u8 unitId, u8 mode, u8 row, u16 direction)
@@ -29,15 +29,15 @@ void func_08058104(MenuWindow *window, u8 unitId, u8 mode, u8 row, u16 direction
     u32 stride = window->width * 5;
 
     if (direction == 0x80) {
-        func_0814186C(window->tiles + stride, buffer,
+        CpuSet(window->tiles + stride, buffer,
                       ((stride * 2 * sizeof(u16)) >> 1) & 0x1FFFFF);
-        func_0814186C(buffer, window->tiles,
+        CpuSet(buffer, window->tiles,
                       ((stride * 2 * sizeof(u16)) >> 1) & 0x1FFFFF);
         func_08057E98(window, row, unitId, mode);
     } else if (direction == 0x40) {
-        func_0814186C(window->tiles, buffer,
+        CpuSet(window->tiles, buffer,
                       ((stride * 2 * sizeof(u16)) >> 1) & 0x1FFFFF);
-        func_0814186C(buffer, window->tiles + stride,
+        CpuSet(buffer, window->tiles + stride,
                       ((stride * 2 * sizeof(u16)) >> 1) & 0x1FFFFF);
         func_08057E98(window, row, unitId, mode);
     }

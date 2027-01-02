@@ -19,7 +19,7 @@ typedef struct {
 typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 
 extern const u32 g_table_089A5D54[];
-extern const EventEntry *func_08009A14(u16 event);
+extern const EventEntry *GetStorySceneInfo(u16 event);
 extern u32 func_08121FB8(void *task, void *descriptor, void *payload);
 extern void *func_08121B8C(TaskCallback callback, u16 payload_size,
                            void *descriptor, void *parent);
@@ -27,7 +27,7 @@ extern void *func_08121B8C(TaskCallback callback, u16 payload_size,
 /* Complete [0x0812237C, 0x081223C8), including the script table and callback literals. */
 void *func_0812237C(u16 event)
 {
-    const EventEntry *entry = func_08009A14(event);
+    const EventEntry *entry = GetStorySceneInfo(event);
     const u8 *script = (const u8 *)g_table_089A5D54;
     Command command;
 

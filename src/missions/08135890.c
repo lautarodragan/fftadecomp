@@ -4,41 +4,41 @@ void UpdateContentEntryFlow(u8 slot,u8 *state)
 {
     switch (*state) {
     case 0:
-        InitializeContentEntryArena();
-        ConfigureContentEntryTasks(&gContentEntryTasks,gContentEntryCallbacks,
-            gContentEntryChildStates,1);
-        AttachContentEntryTask(&gContentEntryTasks,0,StepContentEntryChoice);
-        gContentEntryContinuation = *state = 1;
+        InitializeTitleHeap();
+        InitializeRoutines(&gTitleRoutines,gContentEntryCallbacks,
+            gOpeningHeap,1);
+        SetRoutine(&gTitleRoutines,0,UpdateTitleScreen);
+        gTitleResult = *state = 1;
         break;
     case 1:
-        RunContentEntryTasks(&gContentEntryTasks,1);
-        *state = gContentEntryContinuation;
+        RunRoutines(&gTitleRoutines,1);
+        *state = gTitleResult;
         break;
     case 2:
-        ResetContentEntryTasks(&gContentEntryTasks);
-        DestroyContentEntryArena();
-        InitializeContentEntryArena();
+        DisposeRoutines(&gTitleRoutines);
+        DisposeTitleHeap();
+        InitializeTitleHeap();
         {
             void **allocation = &gContentEntryAllocation;
-            *allocation = AllocateContentEntryBytes(0x22e0);
+            *allocation = AllocateTitleMemory(0x22e0);
         }
-        BindContentEntryDisplay(gContentEntryAllocation,0);
-        gContentEntryDisplayMode = 0;
-        SetContentEntryMode(7);
-        gContentEntryContinuation = *state = 3;
+        SetSaveScreenWork(gContentEntryAllocation,0);
+        gLoadScreenOrigin = 0;
+        SetGameMode(7);
+        gTitleResult = *state = 3;
         break;
     case 3:
-        RunContentEntryTasks(&gContentEntryTasks,1);
-        *state = gContentEntryContinuation;
+        RunRoutines(&gTitleRoutines,1);
+        *state = gTitleResult;
         break;
     case 4:
-        ResetContentEntryDisplayControls();
-        ActivateContentEntry(1);
-        SetContentEntryMode(2);
+        BlackenScreen();
+        QueueStoryScene(1);
+        SetGameMode(2);
         *state = 255;
         break;
     case 5:
-        SetContentEntryMode(11);
+        SetGameMode(11);
         *state = 255;
         break;
     case 255:

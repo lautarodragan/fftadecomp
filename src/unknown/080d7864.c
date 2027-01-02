@@ -53,7 +53,7 @@ extern void func_080D45D0(const void *resource, u8 first, u8 second,
                           u8 third, u8 fourth);
 extern u8 func_080C95A8(u16 index);
 extern TransferRecord *func_080D3AF8(void);
-extern void func_08000A98(TransferRecord *record, const void *source,
+extern void QueueDmaCopy16(TransferRecord *record, const void *source,
                          void *destination, u16 count);
 
 /* 0x080D7864..0x080D791C: 184 bytes. */
@@ -98,7 +98,7 @@ u8 func_080D7864(State *state)
             else
                 offset = state->second_offset;
         }
-        func_08000A98(func_080D3AF8(), state->source,
+        QueueDmaCopy16(func_080D3AF8(), state->source,
                       state->destination + offset, size / 2);
         state->source += size;
         state->destination += size;

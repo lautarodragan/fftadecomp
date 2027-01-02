@@ -15,8 +15,8 @@ typedef struct {
 extern ObjectSlots0800C668 data_02009148;
 extern void *data_02009140;
 
-void func_08000D90(s32 handle);
-void func_08007170(void *owner, u8 *object);
+void StopHBlankDma(s32 handle);
+void FreeMemory(void *owner, u8 *object);
 
 void func_0800C668(u8 *object)
 {
@@ -27,10 +27,10 @@ void func_0800C668(u8 *object)
         if (data_02009148.objects[i] == object) {
             handle = data_02009148.handles[i];
             if (handle != -1) {
-                func_08000D90(handle);
+                StopHBlankDma(handle);
                 data_02009148.handles[i] = -1;
             }
-            func_08007170(data_02009140, object);
+            FreeMemory(data_02009140, object);
             data_02009148.objects[i] = 0;
             return;
         }

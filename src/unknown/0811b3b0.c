@@ -19,8 +19,8 @@ struct SceneDisplayShadow {
     volatile u8 byte62,byte63; u8 unknown64[2];
     volatile u8 byte66; u8 unknown67; volatile u8 byte68,byte69;
 };
-extern struct SceneDisplayShadow gSceneDisplay;
-extern u16 gScenePalette[];
+extern struct SceneDisplayShadow gDisplayRegisters;
+extern u16 gPaletteBuffer[];
 extern const u8 gSceneWindowTicks[5],gSceneWindowValues[5];
 
 extern void *StartTransition(const void*,u32,void*) asm("RetailCall_080D7A70");
@@ -32,16 +32,16 @@ extern void *PollLayerResource(void*) asm("RetailCall_080D8AEC");
 extern u32 GetMapLayer(u32,struct SceneLayerState*);
 extern u32 ReadSceneCoordinates(s16*,s16*) asm("RetailCall_080D8A98");
 extern u32 ApplySceneLayer(u32,u32,u32,s16,s16,u32,u32) asm("RetailCall_080D74E0");
-extern u32 LayerControlMask(u32) asm("RetailCall_080035A8");
-extern u32 LayerWindowMask(u32) asm("RetailCall_080035D0");
+extern u32 GetBackgroundDisplayBit(u32);
+extern u32 GetFirstBlendTargetBit(u32);
 extern void *StartSceneMotion(s16,s16,u32,u32,u32,void*,const void*,void*) asm("RetailCall_080D6098");
 extern u32 GetMapPaletteRange(u8*,u8*);
 extern u32 HasScenePalette(void) asm("RetailCall_080D39F0");
 extern void *GetScenePalette(void) asm("RetailCall_080D3904");
-extern u32 TransferScenePalette(const void*,void*,u32) asm("RetailCall_0814186C");
+extern u32 CpuSet(const void*,void*,u32);
 extern u32 CopyMapPalette(u32,void*);
 extern void *StartOverlay(const void*,u32,u32,u32,void*) asm("RetailCall_080DFD8C");
-extern void *CopySceneBytes(void*,const void*,u32) asm("RetailCall_081443FC");
+extern void *memcpy(void*,const void*,u32);
 extern void *PollSceneMotion(void*) asm("RetailCall_080D6134");
 typedef char LayerSize[(sizeof(struct SceneLayerState)==16)?1:-1];
 typedef char WorkSize[(sizeof(struct TwoLayerSequence)==76)?1:-1];
@@ -77,43 +77,43 @@ u32 AdvanceTwoLayerSceneSequence(void *owner,struct SceneContext *context,struct
         ApplySceneLayer(2,work->second.mode,work->second.parameter,work->second.x,work->second.y,work->second.parameter8,work->second.parameter12);
         ApplySceneLayer(3,work->first.mode,work->first.parameter,work->first.x,work->first.y,work->first.parameter8,work->first.parameter12);
         {
-            u32 control_mask=LayerControlMask(2);
-            u32 control=gSceneDisplay.control;
+            u32 control_mask=GetBackgroundDisplayBit(2);
+            u32 control=gDisplayRegisters.control;
             control|=control_mask;
-            gSceneDisplay.control=control;
+            gDisplayRegisters.control=control;
         }
         {
-            u32 control_mask=LayerControlMask(3);
-            u32 control=gSceneDisplay.control;
+            u32 control_mask=GetBackgroundDisplayBit(3);
+            u32 control=gDisplayRegisters.control;
             control|=control_mask;
-            gSceneDisplay.control=control;
+            gDisplayRegisters.control=control;
         }
-        gSceneDisplay.byte59=0;
-        gSceneDisplay.byte58=240;
-        gSceneDisplay.byte63=160;
-        gSceneDisplay.byte62=160;
+        gDisplayRegisters.byte59=0;
+        gDisplayRegisters.byte58=240;
+        gDisplayRegisters.byte63=160;
+        gDisplayRegisters.byte62=160;
         {
-            u32 window_mask=LayerWindowMask(work->first.layer);
-            window_mask|=LayerWindowMask(work->second.layer);
-            gSceneDisplay.byte66=63&~window_mask;
+            u32 window_mask=GetFirstBlendTargetBit(work->first.layer);
+            window_mask|=GetFirstBlendTargetBit(work->second.layer);
+            gDisplayRegisters.byte66=63&~window_mask;
         }
-        gSceneDisplay.byte68=63;
+        gDisplayRegisters.byte68=63;
         {
-            u32 window_mask=LayerWindowMask(work->first.layer);
-            window_mask|=LayerWindowMask(work->second.layer);
-            gSceneDisplay.byte69=63&~window_mask;
+            u32 window_mask=GetFirstBlendTargetBit(work->first.layer);
+            window_mask|=GetFirstBlendTargetBit(work->second.layer);
+            gDisplayRegisters.byte69=63&~window_mask;
         }
-        gSceneDisplay.control|=0x2000;
-        gSceneDisplay.control|=0x8000;
+        gDisplayRegisters.control|=0x2000;
+        gDisplayRegisters.control|=0x8000;
         work->motion=StartSceneMotion(120,0,0,1,5,work->motion_state,(void*)ADDRESS_083A6A24,owner);
-        saved_palette=gScenePalette[0];
+        saved_palette=gPaletteBuffer[0];
         GetMapPaletteRange(&palette_index,&other_palette_index);
-        palette=(u8*)gScenePalette+palette_index*32;
+        palette=(u8*)gPaletteBuffer+palette_index*32;
         if((u8)HasScenePalette())
-            TransferScenePalette(GetScenePalette(),palette,96);
+            CpuSet(GetScenePalette(),palette,96);
         else
             CopyMapPalette(0xFFFFFFFF,palette);
-        gScenePalette[0]=saved_palette;
+        gPaletteBuffer[0]=saved_palette;
         SetSequenceResource((void*)ADDRESS_088EB4A4,6,0,0,1);
         work->overlay=StartOverlay((void*)ADDRESS_083A6A9C,1,4,0,owner);
         context->state++;
@@ -122,12 +122,12 @@ u32 AdvanceTwoLayerSceneSequence(void *owner,struct SceneContext *context,struct
     case 258: {
         u8 ticks[5],values[5];
         u8 index;
-        CopySceneBytes(ticks,gSceneWindowTicks,5);
-        CopySceneBytes(values,gSceneWindowValues,5);
+        memcpy(ticks,gSceneWindowTicks,5);
+        memcpy(values,gSceneWindowValues,5);
         work->tick++;
         for(index=0;index<5;index++) {
             if(work->tick==ticks[index]) {
-                gSceneDisplay.byte63=values[index];
+                gDisplayRegisters.byte63=values[index];
                 break;
             }
         }
@@ -136,15 +136,15 @@ u32 AdvanceTwoLayerSceneSequence(void *owner,struct SceneContext *context,struct
         ApplySceneLayer(work->second.layer,work->second.mode,work->second.parameter,work->second.x,work->second.y,work->second.parameter8,work->second.parameter12);
         ApplySceneLayer(work->first.layer,work->first.mode,work->first.parameter,work->first.x,work->first.y,work->first.parameter8,work->first.parameter12);
         {
-            u32 control_mask=LayerControlMask(2);
-            gSceneDisplay.control&=~control_mask;
+            u32 control_mask=GetBackgroundDisplayBit(2);
+            gDisplayRegisters.control&=~control_mask;
         }
         {
-            u32 control_mask=LayerControlMask(3);
-            gSceneDisplay.control&=~control_mask;
+            u32 control_mask=GetBackgroundDisplayBit(3);
+            gDisplayRegisters.control&=~control_mask;
         }
-        gSceneDisplay.control&=0xDFFF;
-        gSceneDisplay.control&=0x7FFF;
+        gDisplayRegisters.control&=0xDFFF;
+        gDisplayRegisters.control&=0x7FFF;
         context->state++;
         break;
     }

@@ -34,7 +34,7 @@ typedef u32 (*SchedulerCallback080DCAD4)(void *task, void *descriptor,
 
 u32 func_080DCAD4(void *task, SchedulerDescriptor080DCAD4 *descriptor,
                   void *payload);
-void *func_08005B6C(SchedulerCallback080DCAD4 callback, u16 payload_size,
+void *CreateTask(SchedulerCallback080DCAD4 callback, u16 payload_size,
                     void *descriptor, void *parent);
 
 /* 0x080DD1E0: 52 target bytes, including the callback literal.
@@ -54,6 +54,6 @@ void *func_080DD1E0(void *value, u8 index, u16 count, u16 amount, void *parent)
     payload->unknown_08 = amount;
     frame.descriptor.unknown_14 = count;
     frame.descriptor.payload = payload;
-    return func_08005B6C((SchedulerCallback080DCAD4)func_080DCAD4, 12,
+    return CreateTask((SchedulerCallback080DCAD4)func_080DCAD4, 12,
                          &frame.descriptor, parent);
 }

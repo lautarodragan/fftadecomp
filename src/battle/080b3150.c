@@ -70,7 +70,7 @@ typedef char work_end[OFF(BattleTargetWork,trailing157c) == 0x157c ? 1 : -1];
 
 typedef void (*ClearCallback)(void *, u32);
 typedef u32 (*ActorCallback)(BattleActor *, ActorSelection *);
-extern ClearCallback data_0836D4B8;
+extern ClearCallback gClearBytes;
 extern void CallClear(void *, u32, ClearCallback);
 extern void *AllocateGlobalPoolBytes(u32);
 extern BattleActor *func_08099644(BattleContent *, s8, s8);
@@ -84,7 +84,7 @@ extern u32 func_08130454(BattleUnit *, BattleUnit *, u32);
 
 static inline void ClearAllocation(void *memory, u32 size)
 {
-    CallClear(memory, size, data_0836D4B8);
+    CallClear(memory, size, gClearBytes);
 }
 
 static inline u8 CollectActors(BattleActor *context, BattleActor *target,
@@ -92,7 +92,7 @@ static inline u8 CollectActors(BattleActor *context, BattleActor *target,
 {
     ActorSelection selection;
 
-    CallClear(&selection, sizeof(ActorSelection), data_0836D4B8);
+    CallClear(&selection, sizeof(ActorSelection), gClearBytes);
     selection.excluded = context;
     selection.target = target;
     selection.mode = mode;

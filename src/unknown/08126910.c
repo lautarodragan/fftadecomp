@@ -48,7 +48,7 @@ extern void *func_08125578(u8 selector);
 extern void *func_08096D7C(void);
 extern Subject *func_08099560(void *scene, void *object);
 extern PaletteTransition *func_08126764(PaletteState *state);
-extern void func_08148600(PaletteTransition *transition);
+extern void FreePaletteEffectWhenDone(PaletteTransition *transition);
 
 /* Complete [0x08126910, 0x081269E2), 210 bytes. */
 s32 func_08126910(void *context, PaletteCommand *command, PaletteState *state)
@@ -72,7 +72,7 @@ s32 func_08126910(void *context, PaletteCommand *command, PaletteState *state)
 
         state->subject->palette = state->palette;
         if (transition)
-            func_08148600(transition);
+            FreePaletteEffectWhenDone(transition);
         command->phase = 0x101;
         break;
     }

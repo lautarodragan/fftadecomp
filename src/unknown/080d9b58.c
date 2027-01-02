@@ -5,10 +5,10 @@
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
  */
-extern void func_08005B58(void *task);
+extern void DestroyTask(void *task);
 
 /* 0x080D9B58: 10 bytes. Destroy the supplied task. */
 void func_080D9B58(void *task)
 {
-    func_08005B58(task);
+    DestroyTask(task);
 }

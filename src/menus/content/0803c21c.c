@@ -75,9 +75,9 @@ struct SavedDefinitionView {
 struct Definition12 { u8 unknown00[6]; u8 category; u8 unknown07[5]; };
 struct Definition27 { u8 text; u8 unknown01[26]; } __attribute__((packed));
 extern struct PanelWorkspace *gPanelWorkspace;
-extern u8 data_03000990[], data_030008B0[];
+extern u8 gBackground3[], gBackground2[];
 extern struct TransitionBank gTransitionBank;
-extern struct InputState gInput;
+extern struct InputState gKeys;
 extern struct ServiceBuffers gServiceBuffers;
 struct DisplayRecord;
 /* Only the observed fixed object prefix: original eight callback inputs load
@@ -107,7 +107,7 @@ extern const struct ContentRow8 gContentRowsD[];
 struct PreviewDefinition { u8 sprite; u8 text; u8 unknown02[6]; };
 typedef char PreviewDefinitionSize[sizeof(struct PreviewDefinition)==8 ? 1 : -1];
 extern const struct PreviewDefinition gPreviewDefinitions[];
-extern void RequestService(u32);
+extern void PlaySound(u32);
 struct TileWindow;
 extern struct TileWindow *ConfigureTransition(u32,u8,u16 *,u16 *,u16 *,u16 *,
                                              u16 *,u16 *,u8,u8,u8,u8,u8,u8,
@@ -171,7 +171,7 @@ void CoreRegion_0003C21C(u32 slot)
         gContentCategory = 255;
         gContentIdentifier = 0;
         kind = workspace->kind;
-        RequestService(101);
+        PlaySound(101);
         gPanelWorkspace->active[slot] = 0;
         ConfigureTransition(5,12,gPanelWorkspace->tiles_148,gPanelWorkspace->tiles_144,
             (u16 *)gServiceBuffers.first,(u16 *)(gServiceBuffers.first+616),0,0,4,2,22,14,4,2,22,14,22,14);
@@ -283,7 +283,7 @@ void CoreRegion_0003C21C(u32 slot)
             return;
         }
         DrawBanner((void *)0x06009960,GridPointer(5,1,1,2),selector,text,text_flags|203,22);
-        StartDialog(gPanelWorkspace->dialogue,gContentCategory,gContentIdentifier,data_03000990,data_030008B0,4,5,20,8,243);
+        StartDialog(gPanelWorkspace->dialogue,gContentCategory,gContentIdentifier,gBackground3,gBackground2,4,5,20,8,243);
         SetDialogBackKeys(2);
         SET_STATE(1)
         return;
@@ -295,21 +295,21 @@ void CoreRegion_0003C21C(u32 slot)
         return;
     case 2:
         if (UpdateDialog() != 0) {
-            if (gInput.repeated & 1)
-                RequestService(105);
+            if (gKeys.repeated & 1)
+                PlaySound(105);
             SET_STATE(253)
         }
         return;
     case 3:
-        if (gInput.pressed & 1) {
-            RequestService(105);
+        if (gKeys.pressed & 1) {
+            PlaySound(105);
             ClearDisplayRecord(gDisplayContext.record,3);
             ClearDisplayRecord(gDisplayContext.record,4);
             ClearDisplayRecord(gDisplayContext.record,5);
             ClearDisplayRecord(gDisplayContext.record,6);
             SET_STATE(253)
-        } else if (gInput.pressed & 2) {
-            RequestService(105);
+        } else if (gKeys.pressed & 2) {
+            PlaySound(105);
             ClearDisplayRecord(gDisplayContext.record,3);
             ClearDisplayRecord(gDisplayContext.record,4);
             ClearDisplayRecord(gDisplayContext.record,5);

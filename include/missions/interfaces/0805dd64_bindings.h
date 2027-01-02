@@ -23,4 +23,4 @@ typedef char ReservationBaseOffset[((u32)&((struct MissionReservationContext*)0)
 typedef char ReservationItemsOffset[((u32)&((struct MissionReservationContext*)0)->items == 0x1248) ? 1 : -1];
 typedef char ReservationMissionOffset[((u32)&((struct MissionReservationContext*)0)->mission == 0x1450) ? 1 : -1];
 extern struct MissionReservationContext *gMissionReservations;
-extern void (*const gMissionReservationClear)(u8 *, s32);
+extern void (*const gClearBytes)(u8 *, s32);

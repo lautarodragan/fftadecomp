@@ -15,8 +15,8 @@ extern const u8 gMapResources[];
 extern u8 MapArrangementPatchScratch[] __asm__("MapPatchScratch");
 extern void *GetMapTilemap(u32 bank);
 extern u32 GetEmptyMapTile(void);
-extern void BiosCpuFastSet(const void *source, void *destination, u32 control) __asm__("CopyMapBank");
-extern void BiosLz77UnCompWram(const void *source, void *destination) __asm__("DecompressMapBank");
+extern void CpuFastSet(const void *source, void *destination, u32 control);
+extern void LZ77UnCompWram(const void *source, void *destination);
 extern void StartTilemapRuns(const u8 *source);
 extern u32 WriteTilemapRuns(u32 handle, u32 input, u32 index,
                                 u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7);
@@ -81,7 +81,7 @@ enum {
 #define FILL_MAP_ARRANGEMENT_BUFFER() do {                       \
     u32 pattern = (u16)GetEmptyMapTile();             \
     fill_word = pattern | (pattern << 16);           \
-    BiosCpuFastSet(&fill_word, bank, MAP_ARRANGEMENT_FILL_CONTROL);         \
+    CpuFastSet(&fill_word, bank, MAP_ARRANGEMENT_FILL_CONTROL);         \
 } while (0)
 
 void LoadMapTilemap(const u8 *stream)
@@ -100,7 +100,7 @@ void LoadMapTilemap(const u8 *stream)
     tag = stream[0];
 
     if (tag == MAP_ARRANGEMENT_LZ77) {
-        BiosLz77UnCompWram((const u8 *)stream, bank);
+        LZ77UnCompWram((const u8 *)stream, bank);
         return;
     }
     if (tag != MAP_ARRANGEMENT_RAW_PATCHES)
@@ -128,7 +128,7 @@ check_compressed:
 seed_compressed_patches:
     FILL_MAP_ARRANGEMENT_BUFFER();
 compressed_patches:
-    BiosLz77UnCompWram((const u8 *)stream + 4, MapArrangementPatchScratch);
+    LZ77UnCompWram((const u8 *)stream + 4, MapArrangementPatchScratch);
     patch = MapArrangementPatchScratch;
 
 transfer:
@@ -141,5 +141,5 @@ transfer:
     return;
 
 raw_bank:
-    BiosCpuFastSet((const u8 *)stream + 4, bank, MAP_ARRANGEMENT_COPY_WORD_COUNT);
+    CpuFastSet((const u8 *)stream + 4, bank, MAP_ARRANGEMENT_COPY_WORD_COUNT);
 }

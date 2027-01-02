@@ -2,7 +2,7 @@
  *
  * One step of a hit effect over a particle pool; same record and helpers as
  * src/engine/080af230.c. State 3 writes each jittered coordinate as one
- * expression: both Random calls are expanded first, then the remainders. The
+ * expression: both NextRandom calls are expanded first, then the remainders. The
  * waiting states share one countdown tail through `countdown_snapshot`. */
 #include "abi/upstream/shubshub/pin-f6df61ff/control_flags.h"
 struct Actor {u8 pad0[8];s16 x,height,z;u8 pad14[17];s8 direction;u8 pad32[16];u32 flags;u8 pad52[32];void *primary;};
@@ -15,14 +15,14 @@ struct Action {
     u16 feedback_x,feedback_y,feedback_z;u8 feedback_mode,pad263[43];s8 dx,dz;u8 pad308[2];s16 target_x,target_z;u8 pad314[2];u16 state;
 };
 typedef void (*HandleRoutine)(void*,u32,u32,u32,u32,u32);
-extern void *ClearCallbackTarget __asm__("gDmaRamInitRoutineAddress");
+extern void *gClearBytes;
 extern HandleRoutine const gHandleRoutine;
-extern void AdvanceStep(struct Particle*);
-extern u32 Random(void);
-extern void Draw(const void*,s32,s32,u8,u8,u8,u32,u8,u32,s16,s16,u16,u8);
+extern void StepHoming(struct Particle*);
+extern u32 NextRandom(void);
+extern void DrawScaledSprite(const void*,s32,s32,u8,u8,u8,u32,u8,u32,s16,s16,u16,u8);
 extern void WorldToScreen(s16,s16,s16,s16*,s16*);
 extern void Emit(void*,s16,s16,s16,u8,u8);
-extern void Cue(u16);
+extern void PlaySoundOnOwnPlayer(u16);
 extern void Animate(struct Actor*,u16,s8,u16);
 extern void ChangeFlags(struct Actor*,u32,u32);
 extern u8 PollTask(void*);
@@ -37,9 +37,9 @@ extern u32 PollHandles(struct Actor*);
 extern struct Particle *AdmitParticle(struct Particle*,s32,s32,s32,s32);
 extern struct Particle *AdmitDirectedParticle(struct Particle*,s32,s32,s32,s32,s32);
 extern s32 CellPolicy(struct Actor*,s8,s8);
-#define RANDOM_MOD(n) ((s16)Random()%(n))
-#define DISPLAY g_control_flags_03000940
-#define CLEAR_CALLBACK (ClearCallbackTarget)
+#define RANDOM_MOD(n) ((s16)NextRandom()%(n))
+#define DISPLAY gDisplayRegisters
+#define CLEAR_CALLBACK (gClearBytes)
 int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,void *sink)
 {
     int pending=0;
@@ -55,7 +55,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
                 int x,y,target_x,target_y,dx,dy;
                 int alpha;
                 u32 scale_x;
-                AdvanceStep(particle);
+                StepHoming(particle);
                 x=particle->x>>8;y=particle->y>>8;
                 target_x=particle->target_x>>8;target_y=particle->target_y>>8;
                 if(target_x<0 || target_y<0 || target_x>239 || target_y>159) {
@@ -76,7 +76,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
                     if((u16)scale_x<=127)particle->scale_x=128;
                     if(particle->scale_y<=255)particle->scale_y=256;
                     alpha=particle->angle;alpha=-alpha;if(alpha>255)alpha-=255;
-                    Draw(particle->sprite,x,y,particle->flags,0,0,particle->attribute,2,particle->mode,(s16)particle->scale_x,(s16)particle->scale_y,((u32)alpha<<24)>>16,1);
+                    DrawScaledSprite(particle->sprite,x,y,particle->flags,0,0,particle->attribute,2,particle->mode,(s16)particle->scale_x,(s16)particle->scale_y,((u32)alpha<<24)>>16,1);
                 }
             }
         next_particle:
@@ -106,7 +106,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
                         action->effect_z=other->z+RANDOM_MOD(17);
                         action->effect_a=(u8)pending;action->effect_b=(u8)pending;
                         Emit(sink,action->effect_x,action->effect_height,action->effect_z,action->effect_a,pending);
-                        action->cooldown=8;Cue(action->hit_sound);action->flags|=16;
+                        action->cooldown=8;PlaySoundOnOwnPlayer(action->hit_sound);action->flags|=16;
                         Animate(other,5,other->direction,0);ChangeFlags(other,0,32768);
                         goto pool_done;
                     }
@@ -156,7 +156,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
             action->effect_x=action->actor->x;action->effect_height=action->actor->height;action->effect_z=action->actor->z;
             action->effect_a=7;action->effect_b=0;
             Emit(sink,action->effect_x,action->effect_height,action->effect_z,action->effect_a,0);
-            action->countdown=24;Cue(292);
+            action->countdown=24;PlaySoundOnOwnPlayer(292);
         }
         break;
     }
@@ -164,7 +164,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         if(DISPLAY.bldalpha_hi<=15)DISPLAY.bldalpha_hi++;
         else if((s16)(countdown_snapshot=action->countdown)>0)goto decrement_countdown;
         else {
-            Animate(action->actor,3,action->direction,0);Cue(224);Cue(242);
+            Animate(action->actor,3,action->direction,0);PlaySoundOnOwnPlayer(224);PlaySoundOnOwnPlayer(242);
             gHandleRoutine(action->actor->primary,0,0,0,0,0);
             action->countdown=64;
             DISPLAY.bldalpha_lo=12;DISPLAY.bldalpha_hi=6;
@@ -186,7 +186,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
             z=action->actor->z+RANDOM_MOD(17)-RANDOM_MOD(17);
             AdmitParticle(action->pool,action->capacity,x,y,z);
         } else {
-            actor->flags=bits&~1;action->countdown=32;Cue(243);action->state=4;
+            actor->flags=bits&~1;action->countdown=32;PlaySoundOnOwnPlayer(243);action->state=4;
         }
         break;
     }
@@ -196,7 +196,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         break;
     case 5:
         if(PendingCode(action->actor)==0) {
-            Cue(221);Cue(242);action->state=6;action->countdown=64;action->hit_sound=123;
+            PlaySoundOnOwnPlayer(221);PlaySoundOnOwnPlayer(242);action->state=6;action->countdown=64;action->hit_sound=123;
         }
         break;
     case 6:
@@ -205,7 +205,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
         if((s16)action->countdown>0) {
             action->countdown--;
             AdmitDirectedParticle(action->pool,action->capacity,(s16)other->x,(s16)other->height+16,(s16)other->z,0);
-        } else {Cue(243);action->state=7;action->countdown=32;}
+        } else {PlaySoundOnOwnPlayer(243);action->state=7;action->countdown=32;}
         break;
     case 7:
         if(pending==0) {
@@ -217,7 +217,7 @@ int CoreRegion_000B264C(struct Action *action,struct Actor *other,void *task,voi
             action->effect_x=other->x;action->effect_height=other->height+80;action->effect_z=other->z;
             action->effect_a=4;action->effect_b=0;
             Emit(sink,action->effect_x,action->effect_height,action->effect_z,action->effect_a,pending);
-            action->hit_sound=224;Cue(221);
+            action->hit_sound=224;PlaySoundOnOwnPlayer(221);
             AdmitDirectedParticle(action->pool,action->capacity,(s16)other->x,(s16)other->height+16,(s16)other->z,1);
             action->state=9;
         }

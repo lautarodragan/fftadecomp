@@ -81,16 +81,16 @@ extern void func_080E0608(InterpolationState *state, s16 start, s16 end,
 extern void func_080E064C(InterpolationState *state);
 extern u8 func_080E0690(InterpolationState *state);
 extern void func_080107D4(void *object, s16 x, s16 y, u8 z);
-extern u32 func_080035A8(u8 layer);
+extern u32 GetBackgroundDisplayBit(u8 layer);
 extern void *func_080D6134(void *task);
 extern void *func_080DBA5C(void *task);
-extern void func_0814186C(const void *source, void *destination, u32 control);
-extern void func_08141868(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
 extern void func_080DBED4(u8 selector, u8 flag, void *skip, void *arg);
 
 static inline void fill16(const u16 *source, void *destination, u32 size)
 {
-    func_0814186C(source, destination, 0x01000000 | (size / 2));
+    CpuSet(source, destination, 0x01000000 | (size / 2));
 }
 
 u32 func_080E0E98(void *task, Descriptor080E0E98 *descriptor,
@@ -111,7 +111,7 @@ u32 func_080E0E98(void *task, Descriptor080E0E98 *descriptor,
         payload->value = descriptor->value;
         break;
     case 1:
-        g_control_flags_03000940.bldcnt_lo = 0;
+        gDisplayRegisters.bldcnt_lo = 0;
         break;
     case 0x100:
         delay = 60;
@@ -183,7 +183,7 @@ u32 func_080E0E98(void *task, Descriptor080E0E98 *descriptor,
         payload->script = func_080D3F08(payload->script);
         if (payload->script != 0)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         payload->coordinate_task = func_080D6134(payload->coordinate_task);
         if (payload->coordinate_task != 0)
             break;
@@ -195,7 +195,7 @@ u32 func_080E0E98(void *task, Descriptor080E0E98 *descriptor,
         second_zero = 0;
         fill16(&second_zero, data_03003920 + 0x100, 0xE0);
         third_zero = 0;
-        func_08141868(&third_zero, data_0600FFC0, 0x01000010);
+        CpuFastSet(&third_zero, data_0600FFC0, 0x01000010);
         if (payload->selector == 4) {
             payload->countdown = 16;
             descriptor->phase++;

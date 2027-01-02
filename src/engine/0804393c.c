@@ -88,8 +88,8 @@ extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern u32 func_0808A604(u32 renderer, u16 command);
 extern u32 func_08040388(u32 index, u16 mask);
-extern void func_08141540(u16 song_id);
-extern void func_08141748(u16 fade);
+extern void PlaySound(u16 song_id);
+extern void FadeOutMusic(u16 fade);
 extern void func_08035844(u32 mode);
 extern void func_08043ECC(void *panel, u32 count);
 extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
@@ -106,7 +106,7 @@ extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
  * sl (0x0804394C, 0x08043956). */
 #define LEAVE_TO_MODE(next)                     \
     do {                                        \
-        func_08141748(3);                       \
+        FadeOutMusic(3);                       \
         func_0808A604(5, 1);                    \
         g_state_03002810->mode = (next);        \
     } while (0)
@@ -165,17 +165,17 @@ void func_0804393C(u32 index)
             g_state_03002810->slots[index].state = 0xff;
         } else if (g_state_03002810->slots[index].buttons & 1) {
             if (g_state_03002810->slots[index].selection == 0) {
-                func_08141540(100);
+                PlaySound(100);
                 LEAVE_TO_MODE(25);
                 g_state_03002810->slots[index].result = 6;
                 g_state_03002810->slots[index].state = 0xfe;
             } else if (g_state_03002810->slots[index].selection == 1) {
-                func_08141540(100);
+                PlaySound(100);
                 LEAVE_TO_MODE(26);
                 g_state_03002810->slots[index].result = 6;
                 g_state_03002810->slots[index].state = 0xfe;
             } else if (g_state_03002810->slots[index].selection == 2) {
-                func_08141540(100);
+                PlaySound(100);
                 SET_WINDOW_FLAGS(0);
                 data_030009E0[3].priority = 6;
                 data_030009E0[2].priority = 6;
@@ -203,7 +203,7 @@ void func_0804393C(u32 index)
                 g_state_03002810->slots[index].state = 0xfd;
             }
         } else if (g_state_03002810->slots[index].buttons & 2) {
-            func_08141540(105);
+            PlaySound(105);
             data_030009E0[5].status = 3;
             func_0808A604(5, 13);
             data_0201F4E5 = 0xff;

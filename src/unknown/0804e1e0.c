@@ -12,9 +12,9 @@ struct TaskData0804E1E0 {
     s16 value;
 };
 
-extern struct TaskData0804E1E0 *func_08005BFC(void *task);
+extern struct TaskData0804E1E0 *GetTaskData(void *task);
 
 s16 func_0804E1E0(void *task)
 {
-    return func_08005BFC(task)->value;
+    return GetTaskData(task)->value;
 }

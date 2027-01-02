@@ -1,0 +1,892 @@
+kind,address,name,old,file,confidence,evidence
+function,0x080000C0,start,,,sure,Public name: crt0.s of the AGB SDK as in pret/pokeruby; the ROM's entry after the header
+function,0x080000FC,intr_main,data_080000FC gPoolImageBegin,,sure,Public name: crt0.s of the AGB SDK as in pret/pokeruby; copied to gInterruptCode
+function,0x08000254,AgbMain,func_08000254,src/engine/boot/agb_main.c,sure,"Public name of the function that crt0 calls; sets up everything once, then runs one frame after each V-blank"
+function,0x08000438,RunVBlankRoutines,RunInitialTaskGroups func_08000438,src/engine/routines/run_v_blank_routines.c,sure,Runs the two routine lists of the V-blank interrupt
+function,0x08000460,UpdateFrame,InitializeRuntimeState func_08000460,src/engine/boot/update_frame.c,sure,"The main loop runs it once for each V-blank: clears the sprite lists, runs gMainRoutines, steps the random numbers, reads the keys"
+function,0x080004B0,OnVBlank,func_080004B0,src/engine/boot/on_v_blank.c,sure,"Installed in gIntrTable for the V-blank interrupt; display, DMA queue, V-blank routines, sprites, clock, sound"
+function,0x0800052C,InitializeRoutineLists,InitializeTaskDescriptors func_0800052C,src/engine/boot/initialize_routine_lists.c,sure,Gives the three routine lists their storage and installs UpdateGameMode in slot 0 of gMainRoutines
+function,0x0800058C,InstallInterruptCode,func_0800058C,src/engine/boot/install_interrupt_code.c,sure,Copies intr_main to RAM; AgbMain then writes its address to the BIOS interrupt vector
+function,0x080005CC,EnableInterrupts,func_080005CC,src/engine/boot/enable_interrupts.c,sure,"Turns on V-blank, H-blank and cartridge interrupts after the link cable and the flash chip are set up"
+function,0x08000670,InitializeKeyRepeat,InitDisplayDefaults func_08000670,src/engine/boot/initialize_key_repeat.c,sure,"Repeat for the four directions, first after 15 frames, then every 4; the values of option Cursor Speed 1"
+function,0x080006D0,BeginVBlankTransfers,SuspendDisplayRegisters func_080006D0,src/graphics/display/begin_v_blank_transfers.c,sure,Blanks the screen and turns the display interrupts off during OnVBlank
+function,0x08000718,UploadDisplayRegisters,ApplyDisplayRegistersDma func_08000718,src/graphics/display/upload_display_registers.c,sure,Copies gDisplayRegisters from BG0CNT on to the hardware
+function,0x08000788,EndVBlankTransfers,RestoreDisplayRegisters func_08000788,src/graphics/display/end_v_blank_transfers.c,sure,The reverse of BeginVBlankTransfers
+function,0x080007C8,RunDmaQueue,ProcessDmaQueue func_080007C8,src/graphics/dma/run_dma_queue.c,sure,Carries out the requests of gDmaQueue during V-blank. While the main loop is late it leaves those marked DMA_WAIT_FOR_MAIN
+function,0x080008E0,UpdateHBlankDmas,func_080008E0,src/graphics/dma/update_h_blank_dmas.c,sure,Makes the requests of the last frame active and starts them for the new picture
+function,0x080009AC,StartHBlankDmaOnFreeChannel,RetailCall_080009ac TryStageDmaTransfer func_080009AC,src/graphics/dma/start_h_blank_dma_on_free_channel.c,sure,"StartHBlankDma on a channel that allows the addresses; returns it, or -1"
+function,0x08000A48,InitializeDma,InitializeDmaChannels func_08000A48,src/graphics/dma/initialize_dma.c,sure,Empty queue; channel 1 is reserved for sound
+function,0x08000A98,QueueDmaCopy16,QueueRecordTransfer QueueSavedTransitionCopy RetailCall_08000a98 func_08000A98,src/graphics/dma/dma_queue.c,sure,One copy of halfwords in the next V-blank
+function,0x08000ADC,QueueDmaCopy32,CopyToVram InitializeCopy QueueActionDma_08000ADC QueueActorTransfer QueueCopy32 QueuePairTiles QueuePrimaryTransfer RetailCall_08000adc func_08000ADC,,sure,The same with words
+function,0x08000B20,QueueDmaFill16,QueueDmaFixedSource16 RetailCall_08000b20 StartCopy func_08000B20,,sure,"Fills with one value, which RunDmaQueue puts in gDmaFillValue"
+function,0x08000B68,QueueDmaFill32,QueueDmaFixedSource32 QueueFill32 RetailCall_08000B68 RetailCall_08000b68 TransferDefinitionResource func_08000B68,,sure,The same with words
+function,0x08000BAC,QueueDmaCopyRows16,Call_08000BAC CopyPanelMap QueueDmaSequence16 QueueSavedTransitionSequence QueueTileRectangle RetailCall_08000bac ScheduleTextTransfer func_08000BAC,,sure,Rows of halfwords with a stride on both sides
+function,0x08000C08,QueueDmaCopyRows32,QueueDmaSequence32 func_08000C08,,sure,The same with words
+function,0x08000C64,QueueDmaFillRows16,QueueDmaFixedSequence16 func_08000C64,,sure,Rows with one value; no caller
+function,0x08000CB8,QueueDmaFillRows32,QueueDmaFixedSequence32 func_08000CB8,,sure,The same with words; no caller
+function,0x08000D08,StopHBlankDmasForVBlank,StopCompletedDmaChannels func_08000D08,src/graphics/dma/stop_h_blank_dmas_for_v_blank.c,sure,Turns the H-blank channels off before the queue uses them
+function,0x08000D48,StartHBlankDma,StageDmaChannelTransfer func_08000D48,src/graphics/dma/h_blank_dma.c,sure,"Adds 0xA2000000 to the control word: enabled, at H-blank, repeated. From the next frame on"
+function,0x08000D90,StopHBlankDma,CancelDmaChannel RemoveHook RetailCall_08000d90 func_08000D90,,sure,From the next frame on
+function,0x08000DBC,DmaFill32,TryStartDmaFill32,src/graphics/dma/dma_fill32.c,sure,"At once, on a free channel; no caller"
+function,0x08000E40,DmaFill16,TryStartDmaFill16 func_08000E40,src/graphics/dma/dma_fill16.c,sure,"At once, on a free channel"
+function,0x08000EC8,DmaCopy32,TryStartDmaCopy32 func_08000EC8,src/graphics/sprites/sprite_lists.c,sure,"At once, on a free channel; no caller"
+function,0x08000F48,DmaCopy16,RetailCall_08000f48 TryStartDmaCopy16 func_08000F48,,sure,"At once, on a free channel"
+function,0x08000FC8,FindOrAddSpriteMatrix,FindOrInsertRecord8 func_08000FC8,,sure,"Index of an equal matrix of this frame, or a new one; 0 when all 32 are taken"
+function,0x0800105C,InitializeSpriteLists,func_0800105C,,sure,"Empties the four lists, both buffers"
+function,0x08001194,ClearSpriteLists,Routine_08001194 func_08001194,,sure,Front and main list and the matrices of the new frame
+function,0x08001244,ClearLateSpriteLists,Routine_08001244 func_08001244,,sure,Upper and back list of the new frame
+function,0x080012BC,UploadSprites,ParityUpstream_080012BC func_080012BC,src/graphics/sprites/upload_sprites.c,sure,"Copies the four lists one after the other to OAM: front, upper, main, back. The first sprite is on top"
+function,0x080014C8,AppendSpriteParts,AppendTransformedSpriteListToOam func_080014C8,src/graphics/sprites/append_sprite_parts.c,sure,"Adds the visible parts of a sprite to a list, with flips and attributes"
+function,0x080016D4,AppendSpritePartsPlain,AppendSpriteListToOam func_080016D4,src/graphics/sprites/append_sprite_parts_plain.c,sure,The same without flips and attributes
+function,0x080018A0,DrawScaledSprite,Draw RetailCall_080018a0 SubmitAffineRecord func_080018A0,src/graphics/sprites/draw_scaled_sprite.c,sure,"Main list, with scale and angle"
+function,0x08001BBC,GetFrontSpriteCount,GetOamBank48Index,src/graphics/sprites/get_front_sprite_count.c,sure,Count of the front list; no caller
+function,0x08001BD4,GetUpperSpriteCount,GetOamBank32Index,src/graphics/sprites/get_upper_sprite_count.c,sure,Count of the upper list; no caller
+function,0x08001BEC,GetSpriteCount,GetOamBank128Index,src/graphics/sprites/get_sprite_count.c,sure,Count of the main list; no caller
+function,0x08001C04,GetBackSpriteCount,GetOamBank16Index,src/graphics/sprites/get_back_sprite_count.c,sure,Count of the back list; no caller
+function,0x08001C1C,SetFrontSpriteCount,SetOamBank48Index,src/graphics/sprites/set_front_sprite_count.c,sure,No caller
+function,0x08001C34,SetUpperSpriteCount,SetOamBank32Index,src/graphics/sprites/set_upper_sprite_count.c,sure,No caller
+function,0x08001C4C,SetSpriteCount,SetOamBank128Index,src/graphics/sprites/set_sprite_count.c,sure,No caller
+function,0x08001C64,SetBackSpriteCount,SetOamBank16Index,src/graphics/sprites/set_back_sprite_count.c,sure,No caller
+function,0x08001C7C,GetFrontSprites,GetOamBank48Buffer,src/graphics/sprites/get_front_sprites.c,sure,Buffer of this frame; no caller
+function,0x08001C94,GetUpperSprites,GetOamBank32Buffer,src/graphics/sprites/get_upper_sprites.c,sure,No caller
+function,0x08001CA8,GetSprites,GetOamBank128Buffer,src/graphics/sprites/get_sprites.c,sure,No caller
+function,0x08001CBC,GetBackSprites,GetOamBank16Buffer,src/graphics/sprites/get_back_sprites.c,sure,No caller
+function,0x08001CD0,SwapSpriteBuffers,Routine_08001cd0 ToggleOamBank128,src/graphics/sprites/swap_sprite_buffers.c,sure,"Front and main list: what was drawn goes to OAM, the other buffer is filled next"
+function,0x08001CE0,SwapLateSpriteBuffers,Routine_08001ce0 ToggleSharedOamBank,src/graphics/sprites/swap_late_sprite_buffers.c,sure,Upper and back list
+function,0x08001CF0,DrawFrontSprite,AppendSprite AppendTransformedSpritesToOamBank48 Call_08001CF0 DrawA DrawBank DrawEditorCursor DrawMarker DrawPositionedObject RetailCall_08001cf0 SpriteBank SubmitPreview SubmitSelectionPhaseTransformed SubmitSelectionTransformedSprite SubmitTaskGraphic func_08001CF0,src/graphics/sprites/draw_front_sprite.c,sure,"Front list, 48 entries: cursors and menus"
+function,0x08001DAC,DrawFrontSpritePlain,RetailCall_08001dac SubmitSelectionPhasePlain SubmitSelectionPlainSprite func_08001DAC,src/graphics/sprites/draw_front_sprite_plain.c,sure,DrawFrontSprite without flips and attributes
+function,0x08001E18,DrawUpperSprite,RetailCall_08001e18 func_08001E18,src/graphics/sprites/draw_upper_sprite.c,sure,"Upper list, 32 entries; only the opening uses it"
+function,0x08001ED0,DrawUpperSpritePlain,func_08001ED0,src/graphics/sprites/draw_upper_sprite_plain.c,sure,No caller
+function,0x08001F34,DrawSprite,Draw DrawActionPair_08001F34 DrawActive DrawB DrawDirectionIndicator DrawEditorLabel DrawNativeTextAttachment DrawPanelMarker DrawPreviewSpriteList IP03_DrawIndicator RetailCall_08001f34 SpriteActive SubmitRecord func_08001F34,src/graphics/sprites/draw_sprite.c,sure,"Main list, 128 entries"
+function,0x08001FEC,DrawSpritePlain,func_08001FEC,src/graphics/sprites/draw_sprite_plain.c,sure,No caller
+function,0x08002050,DrawBackSprite,DrawFrame RetailCall_08002050 func_08002050,src/graphics/sprites/draw_back_sprite.c,sure,"Back list, 16 entries: the snow of the opening"
+function,0x08002108,DrawBackSpritePlain,func_08002108,src/graphics/sprites/draw_back_sprite_plain.c,sure,No caller
+function,0x0800216C,ResetOnRequest,ParityUpstream_0800216C func_0800216C,src/engine/boot/reset_on_request.c,sure,"Jumps to 0x08000000 when gSystem holds the code 0x5DA3, which ReadKeys writes for A+B+Start+Select"
+function,0x0800221C,ReadKeys,IsolatedCore57_0000221C Routine_0800221c func_0800221C,src/engine/input/read_keys.c,sure,"held, pressed and repeat from the key register, with repeat timing; A+B+Start+Select requests a reset. Emulator: gKeys follows the input"
+function,0x080023D0,CancelKeyRepeat,AcknowledgeInput AcknowledgeInputEdge Call_080023D0 ChoiceResetInputRepeat ResetInputRepeat ResetInputState RetailCall_080023d0 func_080023D0 sub_080023D0 wait,src/engine/input/cancel_key_repeat.c,sure,Clears gKeys.repeat and restarts the repeat delay; called by lists after a move
+function,0x080023EC,CopyCodeToRam,Remaining38_000023EC RetailInitializeStoragePool func_080023EC,src/engine/boot/copy_code_to_ram.c,likely,Copies a routine behind the earlier ones in a buffer with four entries; used for intr_main only
+function,0x08002480,CopyCodeToRamAligned,func_08002480,src/engine/boot/copy_code_to_ram_aligned.c,likely,CopyCodeToRam that keeps the next routine on a multiple of 8 bytes; no caller
+function,0x08002524,QuickSort,Remaining38_00002524 func_08002524,src/engine/sorting/quick_sort.c,sure,"Quicksort with a stack in the caller's buffer, insertion sort for short parts"
+function,0x08002710,ClearMemoryAtBoot,func_08002710,src/engine/boot/clear_memory_at_boot.c,sure,"Notes in gSoftReset whether the marker of an earlier run is still in RAM, then clears RAM and video memory"
+function,0x08002768,ClearWorkMemory,UpstreamEntry_002768 func_08002768,src/engine/boot/clear_work_memory.c,sure,"Fills EWRAM and IWRAM with zero and copies ClearBytes, FillBytes and CopyBytes to IWRAM"
+function,0x080027B8,SumBytes,func_080027B8,src/link/sum_bytes.c,sure,Checksum of a link transfer
+function,0x080027E4,ClearCodeBuffer,InitializeFourRecordHeaders RetailInitializeFourRecordHeaders func_080027E4,src/engine/boot/clear_code_buffer.c,likely,Clears the four entries of CopyCodeToRam
+function,0x080027FC,IgnoreInterrupt,ParityUpstream_080027FC func_080027FC,src/engine/boot/ignore_interrupt.c,sure,Empty; entry 0 of the interrupt table
+function,0x08002800,UpdateNoMode,func_08002800,src/engine/game-mode/update_no_mode.c,sure,Routine of mode 0; empty
+function,0x08002804,NextRandom,EffectNextRandom IP03_RandomWord NRandom NextRandom15 NextVisualTrajectoryRandom PlacementHelper_08002804 Random RandomWord ReadRandomValue RetailCall_08002804 Routine_08002804 func_08002804,src/engine/math/random.c,sure,0 to 0x7FFF; multiplier and increment of the usual C library generator. UpdateFrame calls it once per frame
+function,0x08002824,SetRandomSeed,Cue SeedRandom func_08002824,,sure,Writes gRandomSeed; 1 at power-on
+function,0x08002830,GetRandomSeed,C09GetRandomSeedAddress GetRandomSeedAddress func_08002830,,sure,Returns the address of gRandomSeed
+function,0x08002838,RandomSpread,RandomCenteredRange func_08002838,src/engine/random/random_spread.c,sure,"-range to range, values near 0 more often: (a + b - c - d) / 2 of four random numbers"
+function,0x080028C8,SortArray,CoreDependency29_000028C8 DispatchCompactSaveRecords func_080028C8,src/engine/sorting/sort_array.c,sure,SortRange with the order of parameters of qsort
+function,0x080028E4,ParseDecimal,ParseSignedDecimalAscii,src/libraries/strings/parse_decimal.c,sure,atoi with 16-bit arithmetic; no caller
+function,0x08002950,ParseWideDecimal,ParseSignedDecimalUtf16 func_08002950,src/libraries/strings/parse_wide_decimal.c,sure,ParseDecimal for 16-bit characters; no caller
+function,0x080029CC,CompareStringsLimited,func_080029CC,src/libraries/strings/compare_strings_limited.c,sure,strncmp; no caller
+function,0x08002A08,IsAlphanumeric,IsAsciiAlphanumeric func_08002A08,,sure,isalnum for ASCII; like the rest of this file it has no caller
+function,0x08002A3C,IsAlphabetic,IsAsciiLetter func_08002A3C,,sure,isalpha; no caller
+function,0x08002A64,IsAscii,IsAsciiSevenBit,,sure,isascii; no caller
+function,0x08002A78,IsControlCharacter,IsAsciiControlOrDelete func_08002A78,,sure,iscntrl; no caller
+function,0x08002A90,IsDigit,IsAsciiDigit func_08002A90,,sure,isdigit; no caller
+function,0x08002AAC,IsLowerCase,IsAsciiLowercase func_08002AAC,,sure,islower; no caller
+function,0x08002AC8,IsPrintable,IsAsciiPrintable func_08002AC8,,sure,isprint; no caller
+function,0x08002AE4,IsPunctuation,IsAsciiNonLetterNonControl func_08002AE4,,likely,"Not a letter and not a control character, so digits count too; no caller"
+function,0x08002B28,IsWhitespace,IsAsciiWhitespace func_08002B28,,sure,isspace without the vertical tab; no caller
+function,0x08002B4C,IsUpperCase,IsAsciiUppercase func_08002B4C,,sure,isupper; no caller
+function,0x08002B68,AppendString,AppendAsciiString func_08002B68,src/libraries/strings/strings.c,sure,strcat; no caller
+function,0x08002B90,AppendWideString,AppendUtf16String func_08002B90,,sure,strcat for 16-bit characters; no caller
+function,0x08002BB8,CompareWideStrings,CompareUtf16Strings func_08002BB8,,sure,strcmp for 16-bit characters; no caller
+function,0x08002BE0,WidenString,CopyAsciiToTaggedUtf16,src/libraries/strings/wide_strings.c,sure,8-bit to 16-bit characters with attribute bits; no caller
+function,0x08002C08,WidenStringDoubleEnd,CopyAsciiToTaggedUtf16WithExtraNul,,sure,The same with a second zero; no caller
+function,0x08002C38,CopyWideString,CopyUtf16String func_08002C38,,sure,strcpy for 16-bit characters; no caller
+function,0x08002C50,GetWideStringLength,Utf16StringLength,,sure,strlen for 16-bit characters; no caller
+function,0x08002C6C,AppendWideStringLimited,AppendUtf16StringLimited func_08002C6C,,sure,strncat for 16-bit characters; no caller
+function,0x08002CB0,CompareWideStringsLimited,func_08002CB0,src/libraries/strings/compare_wide_strings_limited.c,sure,strncmp for 16-bit characters; no caller
+function,0x08002D04,CopyWideStringPadded,func_08002D04,src/libraries/strings/copy_wide_string_padded.c,sure,strncpy for 16-bit characters; no caller
+function,0x08002D60,ToLowerCase,ToAsciiLowercase func_08002D60,,sure,tolower; no caller
+function,0x08002D84,ToUpperCase,ToAsciiUppercase,,sure,toupper; no caller
+function,0x08002DA4,SwapBytePairs,CopySwappedBytePairs func_08002DA4,,sure,swab; no caller
+function,0x08002DE8,FormatDecimal,FormatSignedDecimalAscii6 f_target,src/libraries/strings/format_decimal.c,sure,"Six characters, right-aligned, with sign; no caller"
+function,0x08002E4C,FormatWideDecimal,ParityUpstream_08002E4C func_08002E4C,src/libraries/strings/format_wide_decimal.c,sure,FormatDecimal with 16-bit characters and attribute bits; no caller
+function,0x08002ECC,FormatDecimalWidth,FormatSignedDecimalAsciiWidth func_08002ECC,src/libraries/strings/format_decimal_width.c,sure,FormatDecimal with a given width; no caller
+function,0x08002F34,FormatWideDecimalWidth,FormatSignedDecimalUtf16TaggedWidth func_08002F34,src/libraries/strings/format_wide_decimal_width.c,sure,FormatWideDecimal with a given width; no caller
+function,0x08002FB8,FormatUnsignedDecimal,FormatHalfwordToDecimalAscii FormatUnsignedDecimalAscii6 func_08002FB8,src/libraries/strings/format_unsigned_decimal.c,sure,"Six characters, right-aligned, no sign"
+function,0x08003014,FormatWideUnsignedDecimal,FormatUnsignedDecimalUtf16Tagged6 func_08003014,src/libraries/strings/format_wide_unsigned_decimal.c,sure,The same with 16-bit characters; no caller
+function,0x08003088,FormatOctal,func_08003088,src/libraries/strings/format_octal.c,sure,Three bits per digit; no caller
+function,0x080030D8,FormatWideOctal,func_080030D8,src/libraries/strings/format_wide_octal.c,sure,The same with 16-bit characters; no caller
+function,0x08003134,FormatHex,FormatUnsignedHexAscii6 func_08003134,src/libraries/strings/format_hex.c,sure,Four bits per digit; no caller
+function,0x08003188,FormatWideHex,FormatUnsignedHexUtf16Tagged6 func_08003188,src/libraries/strings/format_wide_hex.c,sure,The same with 16-bit characters; no caller
+function,0x080031E8,FormatHexWidth,FormatUnsignedHexAsciiWidth func_080031E8,src/libraries/strings/format_hex_width.c,sure,FormatHex with a given width; no caller
+function,0x0800323C,InitializeBackgrounds,func_0800323C,src/graphics/display/initialize_backgrounds.c,sure,Points gBackground0 to 3 at their registers in gDisplayRegisters
+function,0x080032B0,InitializeDisplayRegisters,InitializeDisplayRegisterShadow func_080032B0,src/graphics/display/initialize_display_registers.c,sure,"All zero, mapped sprites, affine backgrounds at scale 1"
+function,0x080032F8,SetBackgroundMatrix,RetailCall_080032F8 SetDisplayShadowBank Submit func_080032F8,src/graphics/display/set_background_matrix.c,sure,"Scale, rotation and origin of background 2 or 3"
+function,0x0800337C,BlankScreenAtBoot,InitializeDisplayControlDefaults func_0800337C,src/graphics/display/boot_display.c,sure,Display control 0x0140 and a black backdrop
+function,0x08003398,WaitForVBlank,EquipmentWaitForNextVBlank IT01_WaitForVBlank Synchronize WaitForNextVBlank func_08003398,src/graphics/display/wait_for_v_blank.c,sure,Busy wait for the next V-blank flag
+function,0x080033C8,WaitForVBlanks,SaveCall_33C8 WaitForVBlankEdges WaitSaveRetry func_080033C8,src/graphics/display/wait_for_v_blanks.c,sure,"The same, count times"
+function,0x08003410,ClearVideoMemory,ClearVideoMemoryAndOam func_08003410,,sure,Fills video memory and palettes with zero by DMA and hides all sprites
+function,0x08003454,HideAllSprites,ResetOamAndAffineMatrices,src/graphics/sprites/hide_all_sprites.c,sure,Hides the 128 entries of OAM and makes all matrices 1
+function,0x080034B8,SetBackgroundControl,RetailCall_080034B8 SetDisplayGroupA SetDisplayShadowGroupA SetLayerControl func_080034B8,src/graphics/display/background_registers.c,sure,BG0CNT to BG3CNT by number
+function,0x08003508,SetBackgroundScrollX,RetailCall_08003508 ScrollX SetDisplayGroupB SetDisplayShadowGroupB SetLayerX func_08003508,,sure,BG0HOFS to BG3HOFS by number
+function,0x08003558,SetBackgroundScrollY,RetailCall_08003558 ScrollY SetDisplayGroupC SetDisplayShadowGroupC SetLayerY func_08003558,,sure,BG0VOFS to BG3VOFS by number
+function,0x080035A8,GetBackgroundDisplayBit,CadencedControlMask ChoiceMask DescriptorDisplayFlagMask DisplayMask GetControlMask GetDefinitionDisplayMask GetDisplayLayerMask GetDisplayMask GetDisplayShadowHighBitMask GetLayerMask GetVariantDisplayMask HighMask IndexedDisplayMask LayerControlMask LayerMask Mask MotionGateControlMask PlaneMask ReadDefinitionDisplayMask ReadDisplayHighBitMask ReadDisplayHighMaskWord ReadDisplayMask ReadDisplayMaskWord ReadHighDisplayMask ReadHighMask ResourceTransitionMask RetailCall_080035A8 RetailCall_080035a8 SequenceMask TwoStageDisplayFlagMask func_080035A8,src/graphics/display/background_bits.c,sure,"0x100 << background, for the display control register; the table at 0x08149550"
+function,0x080035D0,GetFirstBlendTargetBit,ChannelMask GetDisplayShadowLowBitMaskA PlaneDisable ReadDisplayLowMaskByte ReadDisplayLowMaskWord ReadLowDisplayMask ReadLowMask RetailCall_080035D0 RetailCall_080035d0 WindowMask func_080035D0,,likely,"1 << background, from the table at 0x08149558"
+function,0x080035F8,GetFirstBlendTargetBit2,GetDisplayShadowLowBitMaskB LowMask RetailCall_080035F8 func_080035F8,,likely,The same function a second time
+function,0x08003620,SetDisplayMode,Enable MergeDisplayControlByte MergeDisplayShadowControlByte RetailCall_08003620 SetMosaic func_08003620,src/graphics/display/set_display_mode.c,sure,The three mode bits of the display control register
+function,0x0800363C,BlackenScreen,ResetContentEntryDisplayControls ResetDisplayShadowControlBytes func_0800363C,src/graphics/display/blacken_screen.c,sure,Brightness decrease at full strength on all layers
+function,0x08003660,UpdateGameMode,CoreGlobal36_00003660 func_08003660,src/engine/game-mode/update_game_mode.c,sure,"Routine 0 of gMainRoutines: puts the routine of the current mode in slot 1 and waits for a request. Emulator: modes 1, 2, 5, 6, 7, 9 and 11"
+function,0x08003888,ResetGameModeStack,ResetDisplayStateList RestoreCall_3888 func_08003888,src/engine/game-mode/reset_game_mode_stack.c,sure,"One entry, MODE_LOGO"
+function,0x080038C8,SetGameMode,ChangeMode RestoreCall_38C8 RetailCall_080038c8 SetContentEntryMode SetDisplayStateValueWithHighBit SetTransitionDisplayValueHighBit func_080038C8,src/engine/game-mode/set_game_mode.c,sure,Request with bit 15: replaces the current mode. Emulator: logo to opening to title
+function,0x080038E8,PushGameMode,RetailCall_080038e8 SetDisplayStateValue SetTransitionDisplayValue func_080038E8,,sure,Request without bit 15: the current mode is kept below the new one
+function,0x08003900,PushGameModeAt,RetailCall_08003900 SetDisplayStateFlagAndValue func_08003900,,sure,PushGameMode with the first step of the mode's routine
+function,0x08003918,PopGameMode,ClearDisplayStateValue FinishMode func_08003918,,sure,Request 0xFFFE: back to the mode below
+function,0x08003934,PopGameModeAt,ClearTransitionDisplayWithFlag RequestRosterReturnScene SetDisplayStateFlagAndClearValue func_08003934,,sure,PopGameMode with the first step
+function,0x08003950,GetGameMode,GetDisplayStateResult,,sure,Returns gGameMode
+function,0x0800395C,HasGameModeBelow,CheckCompletion IsDisplayStatePointerActive IsTransitionDisplayActive func_0800395C,,sure,The top of the stack has a previous entry
+function,0x0800397C,SetGameModeStackToBattle,BattleActivationCall_0800397C func_0800397C,src/engine/game-mode/set_game_mode_stack_to_battle.c,likely,"Writes the stack directly: MODE_BATTLE, or MODE_BATTLE above MODE_WORLD_MAP"
+function,0x080039E8,SetGameModeAt,RestoreCall_39E8 SetDisplayStateFlagAndValueWithHighBit func_080039E8,,sure,SetGameMode with the first step
+function,0x08003A08,WaitForDma,WaitForDmaChannelIdle func_08003A08,src/graphics/dma/wait_for_dma.c,sure,Until the enable bit of the channel is clear
+function,0x08003A40,StopDma,DisableDmaChannel,,sure,Clears the control word of a channel; no caller
+function,0x08003A6C,GetPaletteOfAddress,ParityUpstream_08003A6C func_08003A6C,src/graphics/video-memory/get_palette_of_address.c,likely,Number of the 16-colour palette at an address in palette memory; no caller
+function,0x08003A74,GetMapBaseBits,CoreFrontier_00003A74 ExtractFirstControlBits MapBits RetailCall_08003A74 func_08003A74,src/graphics/video-memory/get_map_base_bits.c,sure,Map block bits of a background control register for an address in video memory
+function,0x08003A80,GetTileBaseBits,CoreFrontier_00003A80 ExtractSecondControlBits RetailCall_08003A80 TileBits func_08003A80,src/graphics/video-memory/get_tile_base_bits.c,sure,Tile block bits of a background control register for an address in video memory
+function,0x08003A88,TileToByteOffset,ParityUpstream_08003A88 func_08003A88,src/graphics/video-memory/tile_to_byte_offset.c,sure,32 bytes per tile; no caller
+function,0x08003A90,ByteOffsetToTile,ParityUpstream_08003A90 func_08003A90,src/graphics/video-memory/byte_offset_to_tile.c,sure,The reverse; no caller
+function,0x08003A98,StartLink,CoreGlobal36_00003A98 EnableSerialInterruptAndArmState func_08003A98,src/link/cable/start_link.c,sure,Turns the serial interrupt on and starts the exchange of packets with each frame
+function,0x08003B1C,ExchangeLinkPhrase,ParityUpstream_08003B1C QueryBattleContinuation func_08003B1C,src/link/cable/exchange_link_phrase.c,likely,"Both sides send and expect two texts, to find out that the other side is in the same menu"
+function,0x08003D20,SendLinkData,CoreFrontier_00003D20 func_08003D20,src/link/cable/send_link_data.c,sure,Sends a block to an address of the other side
+function,0x08003D9C,SwapLinkData,CoreFrontier_00003D9C func_08003D9C,src/link/cable/swap_link_data.c,sure,"Sends a block and receives another at the same time, with checksums"
+function,0x08003E88,SendLinkMessage,Remaining38_00003E88 func_08003E88,src/link/cable/send_link_message.c,sure,Twelve characters in one packet
+function,0x08003F10,UpdateLink,func_08003F10,src/link/cable/update_link.c,sure,Commands and packets of one frame; called before UpdateFrame while the link is on
+function,0x08004AC0,InitializeLinkAtBoot,UpstreamEntry_004AC0 func_08004AC0,src/link/cable/initialize_link_at_boot.c,sure,Serial port for two players and copies of the two interrupt routines in RAM
+function,0x08004B9C,InitializeLink,CoreGlobal36_00004B9C func_08004B9C,src/link/cable/initialize_link.c,sure,The same without the copies
+function,0x08004C40,StopLink,CoreFrontier_00004C40 ResetSceneHardware ResetSerialTimerIrq ResetSerialTransport SceneActionDependency_00004C40 SceneHelper_08004C40 TriggerMenuTransition func_08004C40,src/link/cable/stop_link.c,sure,"Serial port and timer off, everything cleared"
+function,0x08004CD4,StartCableCheck,CoreFrontier_00004CD4 ResetSerialSession func_08004CD4,src/link/cable/start_cable_check.c,likely,Uses the port pins directly to see whether a cable is there
+function,0x08004D68,IsCableAlive,CoreFrontier_00004D68 PollSerialSession func_08004D68,src/link/cable/is_cable_alive.c,likely,0 when the pin of the other side did not move for 70 calls
+function,0x08004E10,ExchangePackets,Source52_00004E10 func_08004E10,src/link/cable/exchange_packets.c,sure,One step of the SDK's two-player protocol; bit for each side whose packet was good
+function,0x08004EC8,PreparePacket,Source52_00004EC8 func_08004EC8,src/link/cable/prepare_packet.c,sure,"Frame number, checksum and 16 bytes for the next transfer"
+function,0x08004F34,ReadPackets,ReadSerialPacketPayloads Source52_00004F34 func_08004F34,src/link/cable/read_packets.c,sure,Good packets of both sides
+function,0x08004FF4,IsLinkMessage,func_08004FF4,src/link/cable/is_link_message.c,sure,The last message received begins with a text
+function,0x08005028,ResetLinkPhrase,CoreFrontier_00005028 RetailCall_08005028 func_08005028,src/link/cable/reset_link_phrase.c,sure,Starts ExchangeLinkPhrase again
+function,0x080051C4,DecodeDictionaryEntry,CoreFrontier_000051C4 DecodeDictionaryEntryToActiveBuffer,src/engine/resources/decode_dictionary_entry.c,sure,Literal bytes and references into a shared dictionary
+function,0x08005318,DecodeDictionaryEntries,BattleStateDependency_00005318 DecodeA7IndexedGraphics DecodeNativeShopA7 DecodePortraitResource ExtractTransferFrame LoadSnapshotContent ReadResourceRecords ReadRosterTileChunk RetailCall_08005318 decode func_08005318,src/engine/resources/decode_dictionary_entries.c,sure,A range of entries of such a resource into one buffer
+function,0x080053D4,CountDictionaryEntries,func_080053D4,src/engine/resources/count_dictionary_entries.c,sure,Halfword 2 of the resource
+function,0x08005408,AppendDecodedByte,func_08005408,src/engine/resources/append_decoded_byte.c,sure,No caller
+function,0x08005424,ReadBigEndianWord,func_08005424,src/engine/resources/read_big_endian_word.c,sure,No caller
+function,0x0800543C,DecompressLz,CoreFrontier_0000543C DecodeActionStage_0800543C DecodeCustomLzssGraphics DecodeModeSceneData DecodeNativeShopBytes DecodeRecordData DecodeRecordPayload DecodeSavedTransition DecodeSceneRestoreResource DecompressResourceByteStream ExpandUnitTaskDataBlock LoadResource QuerySceneResource RetailCall_0800543c func_0800543C,src/engine/resources/decompress_lz.c,sure,"Back references, literal bytes, runs of 0 and of 0xFF; returns the length"
+function,0x0800588C,GetDecompressedSize,CoreDependency29_0000588C func_0800588C,src/engine/resources/get_decompressed_size.c,sure,"First word of a DecompressLz resource, big-endian"
+function,0x080058A4,DestroyTaskIn,ParityUpstream_080058A4 RemoveTaskSubtree RemoveTaskSubtree_080058A4 RemoveUnitTaskSubtree SceneHelper_080058A4 func_080058A4,src/engine/tasks/destroy_task_in.c,sure,"Sends event 1 to a task and all its children, children first, and frees them"
+function,0x08005954,CreateTaskIn,CreateChoiceTask CreateGroupTask CreateTaskNode CreateTaskNode_08005954 ParityUpstream_08005954 create func_08005954,src/engine/tasks/create_task_in.c,sure,"Allocates a task with its data, links it under the parent or at the end of the list, sends event 0"
+function,0x08005A24,UpdateTasks,GetParentPanelData ParityUpstream_08005A24 ReleaseEventRuntimeObject RetailCall_08005A24 RunSceneTaskGroup RunTaskTree RunTaskTree_08005A24 RunUnitTaskTree func_08005A24,src/engine/tasks/update_tasks.c,sure,Calls each task of a list once; frees those whose state became 3
+function,0x08005B00,AllocateTaskMemoryIn,AllocateBuffer AllocateHandleMemory AllocateSelectionMemory CoreFrontier_00005B00 func_08005B00,src/engine/tasks/allocate_task_memory_in.c,sure,AllocateMemory in the heap of a task list
+function,0x08005B0C,FreeTaskMemoryIn,CoreFrontier_00005B0C FreeBuffer ReleaseHandleAllocation ReleaseHandleContents func_08005B0C,src/engine/tasks/free_task_memory_in.c,sure,FreeMemory in the heap of a task list
+function,0x08005B18,DestroyFirstTask,RemoveFirstTaskRoot RetailCall_08005B18 SceneActionDependency_00005B18 SceneHelper_08005B18 func_08005B18,src/engine/tasks/destroy_first_task.c,sure,"DestroyTaskIn for the first task of a list, if any"
+function,0x08005B28,AllocateTaskMemory,AllocateBytes AllocateChoiceWork AllocateCurrentTaskBytes_08005B28 AllocatePanelStorage AllocateRecordBuffer_08005B28 AllocateTaskBytes AllocateText CoreDependency29_00005B28 RetailCall_08005b28 func_08005B28,src/engine/tasks/allocate_task_memory.c,sure,From the heap of gCurrentTasks
+function,0x08005B40,FreeTaskMemory,CoreDependency29_00005B40 FreeChoiceWork FreeCurrentTaskBytes_08005B40 FreeCurrentTaskGroupAllocation FreeCurrentTaskGroupAllocation_08005B40 FreeTaskBytes ReleaseMenuResource ReleaseTask ReleaseText RetailCall_08005b40 destroy func_08005B40,src/engine/tasks/free_task_memory.c,sure,Into the heap of gCurrentTasks
+function,0x08005B58,DestroyTask,CoreDependency29_00005B58 ReleaseDefinitionTask ReleaseTask ReleaseTaskNode RemoveCurrentGroupTask RemoveCurrentGroupTaskSubtree RetailCall_08005B58 RetailCall_08005b58 func_08005B58,src/engine/tasks/destroy_task.c,sure,DestroyTaskIn for gCurrentTasks
+function,0x08005B6C,CreateTask,Create CreateActionTask CreateActorSetupTask CreateAlternatingTask CreateAuthoredRecordTask CreateBattleTask CreateCadencedTask CreateCallback CreateChild CreateCurrentTask_08005B6C CreateDefinitionChild CreateDefinitionTask CreateDelayedChild CreateDelayedEffectTask CreateDescriptorTask CreateEffectTask CreateMotionGateTask CreateNotifiedTask CreateOpeningTask CreateOppositePhaseChild CreateOppositePhaseTask CreatePairedTargetTask CreateRequestChild CreateSceneTask CreateSequenceChild CreateTaskInCurrentGroup CreateThreeStageTask CreateTransitionTask CreateTripleChild CreateTwoStageTask CreateVariantTask Remaining38_00005B6C RetailCall_08005B6C RetailCall_08005b6c RetailCreateTask create func_08005B6C,src/engine/tasks/create_task.c,sure,CreateTaskIn for gCurrentTasks; the new task runs for the first time in the next frame
+function,0x08005BA8,SetTaskState,CoreFrontier_00005BA8 SetDefinitionTaskState SetManagedTaskState SetPanelTaskState SetQueuedUnitTaskState WriteRecordField20 WriteTaskState func_08005BA8,src/engine/tasks/set_task_state.c,sure,Writes the state that the task receives as its next event
+function,0x08005BAC,GetTaskState,CoreFrontier_00005BAC GetDefinitionTaskState GetPanelTaskState ReadRecordField20 ReadTaskState RetailCall_08005bac func_08005BAC,src/engine/tasks/get_task_state.c,sure,Reads it
+function,0x08005BB0,IsTaskDone,IsTaskFinished IsTaskNodeFinished IsTaskStateTwo TaskFinished func_08005BB0 sub_08005BB0,src/engine/tasks/is_task_done.c,sure,"State 2: finished, but not freed"
+function,0x08005BC4,CountTaskChildren,Upstream351_08005BC4 func_08005BC4,src/engine/tasks/count_task_children.c,sure,Counts the children of a task; no caller
+function,0x08005BDC,GetTaskChild,UpstreamEntry_005BDC func_08005BDC,src/engine/tasks/get_task_child.c,sure,Child by number; no caller
+function,0x08005BF8,GetTaskParent,TaskConstructor45_00005BF8 func_08005BF8,src/engine/tasks/get_task_parent.c,sure,Returns the parent
+function,0x08005BFC,GetTaskData,GetChildData GetChoicePayload GetCurrentTaskPayload GetDefinitionTaskPayload GetEventRuntimePayload GetInventoryChoiceState GetMenuTaskPayload GetPanelData GetQueuedUnitTaskPayload GetSceneTaskPayload GetTaskPayload GetTransitionPayload GetTransitionTaskPayload HandleRecordBaseFromToken ReadDriverWork ResolveSelectedRecordControl RetailCall_08005BFC RetailCall_08005bfc SceneActionDependency_00005BFC SceneHelper_08005BFC func_08005BFC payload,src/engine/tasks/get_task_data.c,sure,The data follows the 24-byte header
+function,0x08005C00,GetTaskCallback,GetDefinitionTaskCallback ReadTaskNodeCallback RetailCall_08005c00 Source52_00005C00 func_08005C00,src/engine/tasks/get_task_callback.c,sure,Returns the function of a task
+function,0x08005C04,SendTaskEvent,InvokeTaskCallback SceneActionDependency_00005C04 SceneHelper_08005C04 SendChildEvent SendMenuMessage func_08005C04,src/engine/tasks/send_task_event.c,sure,Calls the function of a task with an event
+function,0x08005C14,CreateTaskList,CreateNativeTaskGroupStorage CreateTaskGroup CreateTaskGroupStorage InitializeTaskGroup SceneActionDependency_00005C14 SceneHelper_08005C14 func_08005C14,src/engine/tasks/create_task_list.c,sure,Makes a heap in a buffer and a task list in it
+function,0x08005C34,DestroyTaskList,ReleaseTaskGroupStorage ReleaseUnitTaskGroup RetailCall_08005C34 SceneActionDependency_00005C34 SceneHelper_08005C34 func_08005C34,src/engine/tasks/destroy_task_list.c,sure,Frees the list; its tasks must be gone
+function,0x08005C54,QueueVideoCopyChunk,ExpandAndQueueStreamChunk ExpandStreamChunk_08005C54 func_08005C54,src/graphics/video-tasks/queue_video_copy_chunk.c,sure,Next part of a copy; can turn 1-bit or 4-bit pixels into 8-bit ones with a colour
+function,0x08005E7C,QueueVideoFillChunk,FillStreamChunk_08005E7C QueueStreamFillChunk func_08005E7C,src/graphics/video-tasks/queue_video_fill_chunk.c,sure,Next part of a fill
+function,0x08005EF8,UpdateVideoCopyTask,ParityUpstream_08005EF8 StreamTransferCallback_08005EF8 func_08005EF8,src/graphics/video-tasks/update_video_copy_task.c,sure,"Task: a list of copies and fills to video memory, at most chunk_size bytes per frame"
+function,0x08005FC4,CopyTileMap,CopyTileMatrix CopyTileMatrix_08005FC4 func_08005FC4,src/graphics/video-tasks/copy_tile_map.c,sure,"Copies a rectangle of map entries with palette, flips, repetition and a transparent tile"
+function,0x0800620C,UpdateTileMapTask,MapTransferCallback_0800620C UpdateTileMapTransferBatch func_0800620C,src/graphics/video-tasks/update_tile_map_task.c,sure,Task: builds whole background maps and copies them to video memory
+function,0x0800664C,UpdateBlendFadeTask,UpstreamEntry_00664C func_0800664C,src/graphics/video-tasks/update_blend_fade_task.c,sure,Task: both blend weights move to new values
+function,0x08006720,UpdateBlendKeyframesTask,ParityUpstream_08006720 func_08006720,src/graphics/video-tasks/update_blend_keyframes_task.c,sure,Task: both blend weights follow a table of times and values
+function,0x08006878,CreateVideoCopyTask,CreateStreamTransfer_08006878 func_08006878,src/graphics/video-tasks/create_video_copy_task.c,sure,Creates it from a list of entries
+function,0x080068AC,SetVideoCopyChunkSize,Upstream351_080068AC func_080068AC,src/graphics/video-tasks/set_video_copy_chunk_size.c,sure,2048 bytes per frame unless changed; no caller
+function,0x080068D4,CreateTileMapTask,CreateMapTransfer_080068D4 CreateTileMapTransferBatch func_080068D4,src/graphics/video-tasks/create_tile_map_task.c,sure,Creates it from a list of entries
+function,0x08006904,SetTileMapTaskFill,Upstream351_08006904 func_08006904,src/graphics/video-tasks/set_tile_map_task_fill.c,sure,Transparent tile and the tile that replaces it; no caller
+function,0x08006920,CreateBlendKeyframesTask,UpstreamEntry_006920 func_08006920,src/graphics/video-tasks/create_blend_keyframes_task.c,sure,Creates it from a table
+function,0x08006940,SetBlendKeyframesLoop,Upstream351_08006940 func_08006940,src/graphics/video-tasks/set_blend_keyframes_loop.c,sure,Starts again at the end of the table; no caller
+function,0x08006954,RestartBlendKeyframes,Upstream351_08006954 func_08006954,src/graphics/video-tasks/restart_blend_keyframes.c,sure,Time 0 and running; no caller
+function,0x08006970,CreateBlendFadeTask,UpstreamEntry_006970 func_08006970,src/graphics/video-tasks/create_blend_fade_task.c,sure,From given weights
+function,0x080069B0,CreateBlendFadeTaskFromCurrent,UpstreamEntry_0069B0 func_080069B0,src/graphics/video-tasks/create_blend_fade_task_from_current.c,sure,From the weights that are set now
+function,0x080069F4,RunRoutines,AdvanceRosterTaskGroup AdvanceTransitionGroup PollTask PollTasks RecoveredRunTaskGroup RetailCall_080069f4 RunContent167Tasks RunContentEntryTasks RunTaskGroup func_080069F4,src/engine/routines/run_routines.c,sure,Calls every routine of a list with its slot and step byte; one single slot when run_mode says so
+function,0x08006A7C,InitializeRoutines,ConfigureContent167Tasks ConfigureContentEntryTasks ConfigureMenuTasks ConfigureTaskGroup InitTask InitializeRosterTaskGroup InitializeTasks InitializeTransitionGroup RecoveredConfigureTaskGroup RetailCall_08006a7c func_08006A7C,src/engine/routines/initialize_routines.c,sure,"Storage and count of a routine list, all slots empty"
+function,0x08006AB8,ReplaceCurrentRoutine,RecoveredSetCurrentTaskCallback func_08006AB8,src/engine/routines/replace_current_routine.c,sure,"The running routine puts another one in its own slot, step 0"
+function,0x08006ADC,SetRoutine,AttachAbilityChoiceCallback AttachContent167Task AttachContentEntryTask AttachMenuTask AttachRosterContinuation AttachSceneContinuation AttachTaskCallback C6ADC F_Register MissionEventCall_08006ADC NRegisterTask RecoveredAttachTaskCallback RegisterTask RetailCall_08006adc SetTaskCallback SetTransitionCallback func_08006ADC,src/engine/routines/set_routine.c,sure,"Routine of a slot, step 0"
+function,0x08006AF8,SetRoutineAtStep,RegisterChild SetChildTask func_08006AF8 sub_08006AF8,src/engine/routines/set_routine_at_step.c,sure,Routine of a slot with a first step
+function,0x08006B14,AddRoutine,RecoveredAddTaskCallback func_08006B14,src/engine/routines/add_routine.c,sure,First empty slot; no caller
+function,0x08006B5C,DisposeRoutines,ClearRosterTaskGroup NResetTasks RecoveredResetTaskGroup ResetContentEntryTasks RetailCall_08006b5c StopTasks func_08006B5C,src/engine/routines/dispose_routines.c,sure,Empties all slots and forgets the storage
+function,0x08006B8C,RemoveRoutine,C6B8C ClearMenuTask RecoveredClearTaskCallback RemoveRosterContinuation RestoreCall_6B8C StopTask func_08006B8C,src/engine/routines/remove_routine.c,sure,Empties a slot
+function,0x08006B9C,RemoveCurrentRoutine,ReleaseSceneTask Remove func_08006B9C sub_08006B9C,src/engine/routines/remove_current_routine.c,sure,The running routine empties its own slot
+function,0x08006BB4,RemoveAllRoutines,RecoveredClearTaskGroup func_08006BB4,src/engine/routines/remove_all_routines.c,sure,Empties all slots; no caller
+function,0x08006BE0,PauseRoutine,RecoveredSetTaskCallbackHighBit func_08006BE0,src/engine/routines/pause_routine.c,sure,"Sets bit 31 of the pointer, which RunRoutines skips"
+function,0x08006C04,PauseCurrentRoutine,RecoveredSetCurrentTaskCallbackHighBit func_08006C04,src/engine/routines/pause_current_routine.c,sure,PauseRoutine for the running routine; no caller
+function,0x08006C24,ResumeRoutine,RecoveredClearTaskCallbackHighBit func_08006C24,src/engine/routines/resume_routine.c,sure,Clears bit 31 of the pointer
+function,0x08006C48,ResumeCurrentRoutine,RecoveredClearCurrentTaskCallbackHighBit func_08006C48,src/engine/routines/resume_current_routine.c,sure,ResumeRoutine for the running routine; no caller
+function,0x08006C6C,SetCurrentRoutineStep,RecoveredSetCurrentTaskSlotState func_08006C6C,src/engine/routines/set_current_routine_step.c,sure,Step byte of the running routine; no caller
+function,0x08006C88,FindFreeBlockBySize,FindFreePoolSizeNeighbors FindIndexedTreeNeighbors func_08006C88,src/engine/memory/find_free_block_by_size.c,sure,"Place in the list of free blocks, which is sorted by size; starts in the middle of it"
+function,0x08006D38,FindMiddleFreeBlock,ParityUpstream_08006D38 RecoveredInitializeIndexedTreeFreeHead func_08006D38,src/engine/memory/find_middle_free_block.c,sure,"Stores the middle of the list of free blocks, where the next search starts"
+function,0x08006DA0,UnlinkFreeBlock,DetachFreePoolBlock_08006DA0 func_08006DA0,src/engine/memory/unlink_free_block.c,sure,Takes a block out of the list of free blocks
+function,0x08006E28,LinkFreeBlock,InsertFreePoolBlock_08006E28 func_08006E28,src/engine/memory/link_free_block.c,sure,Puts a block in the list of free blocks by size
+function,0x08006EC0,AllocateBlock,AllocatePoolBlockWords_08006EC0 func_08006EC0,src/engine/memory/allocate_block.c,sure,Smallest free block that fits; the rest becomes a new free block
+function,0x08006FCC,ReleaseBlock,CoalesceReleasedPoolBlock_08006FCC func_08006FCC,src/engine/memory/release_block.c,sure,Joins a block with its free neighbours and makes it free
+function,0x080070C8,InitializeHeap,InitializeMenuHeapPool InitializePool InitializePool_080070C8 InitializePreviewPool InitializePublishedBattleHeap InitializeTaskPool RetailCall_080070c8 func_080070C8,src/engine/memory/initialize_heap.c,sure,One free block in the whole buffer
+function,0x08007138,AllocateMemory,AllocateActorStorage AllocateBoundPool_08007138 AllocateGroupMemory AllocateIteratorMemory AllocateListContainer AllocateListNode AllocateOwnerMemory AllocatePoolBytes AllocateRecordMemory AllocateTaskPoolBytes AllocateTreeNode Allocate_08007138 RetailCall_08007138 func_08007138,src/engine/memory/allocate_memory.c,sure,Rounds up to four bytes and returns the address behind the 12-byte header; 0 if nothing fits
+function,0x08007170,FreeMemory,FreeActorStorage FreeAllocation FreeIteratorMemory FreePoolAllocation FreePoolAllocation_08007170 FreePooledAllocation FreeRangeRecord FreeRangeRequest Free_08007170 ReleaseContainerAllocation ReleaseDetachedTreeNode ReleaseGroup ReleaseHeadAllocation ReleaseListAllocation ReleaseListNodeAllocation ReleaseNodePayload ReleasePoolAllocation ReleaseRecord ReleaseResourceInContext ReleaseTreeAllocation ReleaseWorkspaceAllocation func_08007170,src/engine/memory/free_memory.c,sure,The reverse of AllocateMemory
+function,0x0800717C,GetAllocationSize,GetPoolAllocationSize_0800717C func_0800717C,src/engine/memory/get_allocation_size.c,sure,Bytes of an allocation
+function,0x0800718C,DisposeHeap,ClearFirstWord ClearPoolFirstWord RetailCall_0800718c SceneActionDependency_0000718C func_0800718C,src/engine/memory/dispose_heap.c,sure,Clears the first word of the heap
+function,0x080071A8,GetArchiveEntry,FindIndexedArchiveRecord LookupIndexedArchiveRecord func_080071A8,src/engine/resources/get_archive_entry.c,sure,"Address of an entry; 16-bit offsets if the first byte is 2, else 32-bit ones. 0 if there is no such entry"
+function,0x080071E4,CountArchiveEntries,GetIndexedArchiveEntryCount ReadIndexedArchiveEntryCount func_080071E4,src/engine/resources/count_archive_entries.c,sure,Halfword 2 of an archive
+function,0x080071E8,SinDegrees,UpstreamEntry_0071E8 func_080071E8,src/engine/math/sin_degrees.c,sure,"256 * sine, from a table with 256 steps; also for negative angles"
+function,0x08007234,MultiplyHigh16,func_08007234,src/engine/math/multiply_high16.c,sure,Upper half of a product; no caller
+function,0x08007244,DivideFixed16,Upstream351_08007244 func_08007244,src/engine/math/divide_fixed16.c,sure,(a << 16) / b; no caller
+function,0x08007258,ReciprocalFixed16,Upstream351_08007258 func_08007258,src/engine/math/reciprocal_fixed16.c,sure,65536 / a; no caller
+function,0x08007270,SolveSpline,func_08007270,src/engine/math/solve_spline.c,sure,Natural cubic spline with double precision
+function,0x0800749C,EvaluateSpline,func_0800749C,src/engine/math/evaluate_spline.c,sure,Value of that spline at a position; no caller
+function,0x080075CC,InitializeLine,CoreFrontier_000075CC InitializeCoordinateCurve InitializeCurve RetailCall_080075cc func_080075CC,src/engine/math/initialize_line.c,sure,"Line from one point to another, one step of y per StepLine; a line without height ends at once"
+function,0x08007620,InitializeLine16,CoreFrontier_00007620 InitializeCoordinateStep InitializeNativeTransitionStep InitializeSceneStep func_08007620,src/engine/math/initialize_line16.c,sure,StartLine with 16-bit fields
+function,0x080076A0,StepLine,AdvanceCoordinateCurve AdvanceCurve CoreDependency29_000076A0 RetailCall_080076a0 func_080076A0,src/engine/math/step_line.c,sure,"One row further, x follows"
+function,0x080076F4,StepLine16,AdvanceSceneStep CoreDependency29_000076F4 RetailCall_080076f4 func_080076F4,src/engine/math/step_line16.c,sure,StepLine with 16-bit fields
+function,0x0800777C,AdvanceLine,AdvanceCoordinateCurveBy func_0800777C,src/engine/math/advance_line.c,sure,Several rows at once
+function,0x080077E4,AdvanceLine16,func_080077E4,src/engine/math/advance_line16.c,sure,The same with 16-bit fields; no caller
+function,0x08007880,IsLineDone,CurveComplete IsCoordinateCurveComplete func_08007880 sub_08007880,src/engine/math/is_line_done.c,sure,No rows left
+function,0x08007894,IsLineDone16,IsSceneStepComplete RetailCall_08007894 func_08007894 sub_08007894,src/engine/math/is_line_done16.c,sure,The same with 16-bit fields
+function,0x080078A8,ListLinePoints,ParityUpstream_080078A8 func_080078A8,src/engine/math/list_line_points.c,sure,"All points of a line, in an array by distance from the start; no caller"
+function,0x08007A4C,Sin,CoreFrontier_00007A4C ReadAngleY RetailCall_08007A4C RetailCall_08007a4c Sine SineValue func_08007A4C,src/engine/math/sin.c,sure,256 * sine; a full turn is 256
+function,0x08007A60,Cos,CoreFrontier_00007A60 Cosine ReadAngleX RetailCall_08007A60 RetailCall_08007a60 func_08007A60,src/engine/math/cos.c,sure,256 * cosine; a full turn is 256
+function,0x08007A74,CosDegrees,Upstream351_08007A74 func_08007A74,src/engine/math/cos_degrees.c,sure,SinDegrees(angle + 90)
+function,0x08007A8C,TanDegrees,UpstreamEntry_007A8C func_08007A8C,src/engine/math/tan_degrees.c,sure,Whole quotient of the two; no caller
+function,0x08007AC4,GetLineRemaining,ParityUpstream_08007AC4 func_08007AC4,src/engine/math/get_line_remaining.c,sure,Rows left; no caller
+function,0x08007AC8,GetLineRemaining16,ParityUpstream_08007AC8 func_08007AC8,src/engine/math/get_line_remaining16.c,sure,The same with 16-bit fields; no caller
+function,0x08007AD0,StepHoming,AdvanceBattleCoordinateInterpolation AdvanceBattleCoordinateStep AdvanceStep CoreFrontier_00007AD0 RetailCall_08007ad0 func_08007AD0,src/engine/math/step_homing.c,sure,Turns a moving point by some percent toward its target and moves it
+function,0x08007B70,StartPathSmoothing,CoreContinuation_00007B70 InitializeMirroredSplineBoundarySamples func_08007B70,src/engine/math/start_path_smoothing.c,sure,"Two mirrored points at each end of a path, then StepPathSmoothing"
+function,0x08007C84,StepPathSmoothing,AdvancePathInterpolation CoreStateDirect_00007C84 RetailCall_08007c84,src/engine/math/step_path_smoothing.c,sure,"Eight points for each segment on a uniform cubic B-spline, one segment per call"
+function,0x08007F9C,BuildFixedSpline,ParityUpstream_08007F9C func_08007F9C,src/engine/math/build_fixed_spline.c,sure,"Natural cubic spline in 16.16 numbers, coefficients in the nodes; no caller"
+function,0x080082EC,StartFixedSplineSampling,Upstream351_080082EC func_080082EC,src/engine/math/start_fixed_spline_sampling.c,sure,Samples of that spline at equal distances; no caller
+function,0x08008358,StepFixedSplineSampling,SampleFixed16CubicSplineStep UpstreamEntry_008358 func_08008358,src/engine/math/step_fixed_spline_sampling.c,sure,One sample; no caller
+function,0x08008480,SolveFixedSpline,CoreContinuation_00008480 RetailCall_08008480 SolveFixed16NaturalSplineCoefficients func_08008480,src/engine/math/solve_fixed_spline.c,sure,SolveSpline in 16.16 numbers
+function,0x080086D0,EvaluateFixedSpline,CoreContinuation_000086D0 func_080086D0,src/engine/math/evaluate_fixed_spline.c,sure,EvaluateSpline in 16.16 numbers
+function,0x08008818,StartOptions,CoreFrontier_00008818 InitializeSavedOptionsWorkingCopy MissionEventCall_08008818 func_08008818,src/menus/options/start_options.c,sure,Clears the menu's work area and copies the settings to it
+function,0x08008880,UpdateOptions,CoreFrontier_00008880 MissionEventCall_08008880 ModalReady RunSavedOptions func_08008880,src/menus/options/update_options.c,sure,Runs the options menu; 1 when it is closed
+function,0x080088D8,LoadOptionValues,CoreFrontier_000088D8 InitializeSavedOptionCells func_080088D8,src/menus/options/load_option_values.c,sure,"Number of choices, column and value of the ten rows"
+function,0x08008938,CloseOptions,ClearSavedOptionsContext CoreFrontier_00008938 ReleaseSavedOptionMenu func_08008938,src/menus/options/close_options.c,sure,Forgets the work area
+function,0x08008954,UpdateOptionsMenu,AdvanceSavedOptionMenu CoreFrontier_00008954 func_08008954,src/menus/options/update_options_menu.c,sure,"State machine of the menu, with the questions about defaults and changes"
+function,0x08008D50,OpenOptionsWindow,CoreFrontier_00008D50 func_08008D50,src/menus/options/open_options_window.c,sure,Starts the opening of the window as a V-blank job
+function,0x08008DFC,StepOptionsWindowOpening,func_08008DFC,src/menus/options/step_options_window_opening.c,sure,The job that OpenOptionsWindow starts
+function,0x08008E78,StepOptionsWindowClosing,Buffer55_00008E78 func_08008E78,src/menus/options/step_options_window_closing.c,sure,The job that closes the window
+function,0x08008E94,DrawOptionsMenu,CoreFrontier_00008E94 func_08008E94,src/menus/options/draw_options_menu.c,sure,"All visible rows, cursor, scroll bar and help"
+function,0x08008F94,DrawOptionRow,CoreFrontier_00008F94 func_08008F94 prepare_row,src/menus/options/draw_option_row.c,sure,Name and value of a row
+function,0x08009030,DrawOptionValue,CoreFrontier_00009030 func_08009030,src/menus/options/draw_option_value.c,sure,The chosen value; without law cards (flag 0x207) another text for one choice
+function,0x08009140,HandleOptionsKeys,CoreFrontier_00009140 func_08009140,src/menus/options/handle_options_keys.c,sure,"A changes the value, B leaves"
+function,0x0800927C,MoveOptionsCursor,CoreFrontier_0000927C func_0800927C,src/menus/options/move_options_cursor.c,sure,Up and down with repeat
+function,0x08009394,ScrollOptions,CoreFrontier_00009394 move,src/menus/options/scroll_options.c,sure,Moves the list or the cursor and draws the help of the new row
+function,0x08009414,DrawOptionHelp,CoreFrontier_00009414 func_08009414 refresh,src/menus/options/draw_option_help.c,sure,The line below the list
+function,0x080094BC,GetOrChangeOption,CoreFrontier_000094BC QueryOrUpdateSavedOption func_080094BC,src/menus/options/get_or_change_option.c,sure,"Reads a setting of the work copy, or stores the value of the selected row in it"
+function,0x080096B0,AreBytesDifferent,CompareSavedSettingsBytes CoreFrontier_000096B0 func_080096B0,src/menus/options/are_bytes_different.c,sure,1 if two areas differ
+function,0x080096E0,ShowOptionsQuestionWindow,IsolatedCore57_000096E0 func_080096E0,src/menus/options/show_options_question_window.c,likely,Hardware window 0 behind the question box
+function,0x08009728,HideOptionsQuestionWindow,IsolatedCore57_00009728 func_08009728,src/menus/options/hide_options_question_window.c,likely,The reverse
+function,0x0800975C,StartOptionsOnMenuLayers,BeginModal CoreFrontier_0000975C InitializeDefaultSavedOptionsContext func_0800975C,src/menus/options/start_options_on_menu_layers.c,likely,StartOptions with background 2 and 3
+function,0x0800977C,InitializeGame,InitializeGameplayState OriginalGameplayInitialization_0000977C func_0800977C,src/game/initialize_game.c,sure,"gGame at power-on: first units, 5000 gil, four kinds of items, settings"
+function,0x08009888,ResetPlayTime,func_08009888,src/game/reset_play_time.c,likely,Play time 0 and running; no caller
+function,0x080098C4,UpdateVBlankJobs,IsolatedCore57_000098C4 func_080098C4,src/engine/routines/update_v_blank_jobs.c,sure,Calls each of the four jobs of gVBlankJobs until it returns something else than 0
+function,0x080098F4,StartVBlankJob,CoreFrontier_000098F4 RegisterCallbackSlot RegisterDescriptorCallback RegisterMenuExit RegisterMenuTask RegisterOverlayCallback RegisterPanelCallback RetailCall_080098f4 func_080098F4,src/engine/routines/start_v_blank_job.c,sure,Puts a function in the first free place of gVBlankJobs and returns the place
+function,0x08009920,SetCursorSpeed,ApplySavedCursorSpeed CoreFrontier_00009920 RestoreCall_9920 func_08009920,src/menus/options/set_cursor_speed.c,sure,"Repeat times of gKeys for the setting Cursor Speed: 10 and 2, 15 and 4, 25 and 8 frames"
+function,0x08009964,StartVBlankJobs,Remaining38_00009964 func_08009964,src/engine/routines/start_v_blank_jobs.c,sure,Clears gVBlankJobs and runs them from slot 2 of gVBlankRoutines
+function,0x08009990,StopVBlankJobs,Remaining38_00009990 func_08009990,src/engine/routines/stop_v_blank_jobs.c,sure,Takes UpdateVBlankJobs out of gVBlankRoutines
+function,0x080099A4,IsVBlankJobDone,IsCallbackSlotEmpty IsMenuTaskFinished QueryReleaseReady RetailCall_080099a4 func_080099A4 sub_080099A4,src/engine/routines/is_v_blank_job_done.c,sure,The place is empty again
+function,0x080099C4,SetDefaultNames,InitializePersistentFields099C4 InitializeProgressionDefaults OriginalSceneDefaults_000099C4 func_080099C4,src/game/set_default_names.c,likely,"Default names of the player and the clan, story phase 1"
+function,0x08009A14,GetStorySceneInfo,FindSceneDefinition LookupSceneScriptRecord SceneActionDependency_00009A14 SceneHelper_08009A14 func_08009A14,src/story/current-scene/get_story_scene_info.c,likely,Row of a story scene: story phase and text bank
+function,0x08009A24,GetStoryTextBank,LookupCodeText Remaining38_00009A24 func_08009A24,src/story/current-scene/get_story_text_bank.c,likely,Texts of the current story scene
+function,0x08009A90,GetStoryTextNumber,Remaining38_00009A90 RemapCode RemapSceneTextVariant,src/story/current-scene/get_story_text_number.c,likely,Number of a text inside the bank; a common bank from 240 on
+function,0x08009AFC,QueueStoryScene,ActivateContent167 ActivateContentCode ActivateContentEntry ActivateSceneContinuation CoreMutationDependency_00009AFC DispatchMissionContinuation InitializeContentSelection NotifySceneCode QueuePersistentContentRequest RetailCall_08009afc TriggerEvent func_08009AFC,src/story/current-scene/queue_story_scene.c,sure,"Only entry of the scene queue, with the flags that go with it; 170 is the game over"
+function,0x08009C04,SetCurrentMission,CoreFrontier_00009C04 WriteContinuationParameters func_08009C04,src/story/current-scene/set_current_mission.c,likely,"Mission and its second variant, in the 0x020020D0 block"
+function,0x08009C18,StartSceneOfMission,ApplySceneContinuationRecord ForwardMissionRecord SceneRegisteredRoot_00009C18 func_08009C18,src/story/current-scene/start_scene_of_mission.c,likely,Takes mission and story scene from a table row
+function,0x08009C94,CheckLeaderKnockedOut,CoreFrontier_00009C94 Query_08009C94 TrySetGlobalUnitStateFlag func_08009C94,src/story/current-scene/check_leader_knocked_out.c,likely,Queues the game over when the first unit is out
+function,0x08009CE0,CheckMainCharacters,CoreFrontier_00009CE0 Query_08009CE0 TryTriggerRosterEvent170 func_08009CE0,src/story/current-scene/check_main_characters.c,likely,"The same for the first unit and unit type 8, with flags 0x256 and 0x257"
+function,0x08009DD0,CheckSpecialGameOver,CoreFrontier_00009DD0 Query_08009DD0 TryTriggerContextEvent170 func_08009DD0,src/story/current-scene/check_special_game_over.c,likely,Game over conditions of certain battles
+function,0x08009E9C,ResolveBattleResult,CoreFrontier_00009E9C ResolveContentInteractionDisposition ResolveGroupOutcome func_08009E9C,src/story/current-scene/resolve_battle_result.c,likely,"1 game over, 2 mission failed, else the value given, by the kind of the mission"
+function,0x08009FBC,IsStorySceneRunning_Maybe,GetContentFlag21F RetailCall_08009fbc func_08009FBC,src/story/current-scene/is_story_scene_running_maybe.c,guess,Flag 0x21F
+function,0x08009FD0,StartQueuedStoryScene,CommitContent167 CommitMissionContinuation CompleteSceneTransition ContinueEvent CopySaveHalfword2194To2192AndSetFlag21F RetailCall_08009fd0 func_08009FD0,src/story/current-scene/start_queued_story_scene.c,likely,"Queued scene becomes the current one, flag 0x21F on"
+function,0x08009FF8,EndStoryScene_Maybe,ClearContentFlag21F ConsumeProgressFlag543 Registered39_00009FF8 func_08009FF8,src/story/current-scene/end_story_scene_maybe.c,guess,Flag 0x21F off
+function,0x0800A018,GetCurrentMission,GetCurrentSceneRecordIndex ReadCurrentContentIndex ReadSelectionIndex RetailCall_0800a018 SelectionCall_0800A018 func_0800A018,src/story/current-scene/get_current_mission.c,likely,First number that SetCurrentMission stored
+function,0x0800A024,GetCurrentMissionOrVariant,GetCurrentOrPendingSceneRecordIndex ReadContentIndexOrFallback ReadSelectedContentIndex RetailCall_0800a024 func_0800A024,src/story/current-scene/get_current_mission_or_variant.c,likely,"The second number, or the first if that is 0"
+function,0x0800A040,StartSceneOfMissionInRegion_Maybe,CoreDependency29_0000A040 IT02_ApplyRecordType func_0800A040,src/story/battle-events/start_scene_of_mission_in_region_maybe.c,guess,StartSceneOfMission with an answer about the region at gGame + 0x1F69
+function,0x0800A06C,RunBattleEvents,CoreFrontier_0000A06C ResolveNestedGroupPolicy func_0800A06C run,src/story/battle-events/run_battle_events.c,likely,"Runs the battle script of a group, and group 7 when the battle is lost"
+function,0x0800A0B4,BeginBattleEvents,BeginNestedGroupPolicy CoreFrontier_0000A0B4 func_0800A0B4,src/story/battle-events/begin_battle_events.c,sure,Empty
+function,0x0800A0B8,RunBattleEventScript,CoreFrontier_0000A0B8 RunNestedGroup func_0800A0B8,src/story/battle-events/run_battle_event_script.c,likely,Chooses the script by group and story step
+function,0x0800A10C,StartBattleEventScript,CoreFrontier_0000A10C RunScriptResult f_target,src/story/battle-events/start_battle_event_script.c,likely,Finds the script in two levels of offsets at 0x08A1A908 and runs it
+function,0x0800A154,RunBattleEventCommands,CoreFrontier_0000A154 func_0800A154,src/story/battle-events/run_battle_event_commands.c,sure,Runs commands until 0; lengths and functions are in the table at 0x0836D5A4
+function,0x0800A1A8,BattleEventEnd,func_0800A1A8,src/story/battle-events/battle_event_end.c,sure,Command 0
+function,0x0800A1AC,BattleEventJump,IsolatedCore57_0000A1AC func_0800A1AC,src/story/battle-events/battle_event_jump.c,sure,Command that adds to the position
+function,0x0800A1BC,BattleEventSetFlag,IsolatedCore57_0000A1BC WriteNestedScriptFlag func_0800A1BC,src/story/battle-events/battle_event_set_flag.c,sure,Command that sets or clears a game flag
+function,0x0800A1D0,BattleEventSetValue,OriginalOpcode309_0000A1D0 func_0800A1D0,src/story/battle-events/battle_event_set_value.c,sure,Command that writes a byte with SetSceneValue of 0x080C95C0
+function,0x0800A1E4,BattleEventJumpIfFlag,IsolatedCore57_0000A1E4 func_0800A1E4,src/story/battle-events/battle_event_jump_if_flag.c,sure,Command that jumps when a game flag is set
+function,0x08136028,StepTitleAnimation,Registered39_00136028 func_08136028,src/title/screen/step_title_animation.c,sure,"Frame of a sprite animation, and the next one in time"
+function,0x08136084,UpdateTitleScreen,Registered39_00136084 StepContentEntryChoice func_08136084,src/title/screen/update_title_screen.c,sure,"MODE_TITLE: letters, Push START, menu. gTitleResult says what comes next. Emulator"
+function,0x08136538,UpdateTitleLetters,Ready func_08136538,src/title/screen/update_title_letters.c,sure,The 19 letters of the name fly in
+function,0x08136868,StepTitleLetter,Registered39_00136868 UpdateNativeIntroRow func_08136868,src/title/screen/step_title_letter.c,sure,Movement and size of one letter
+function,0x08136944,DrawTitleLetter,DrawNativeIntroRow Registered39_00136944 func_08136944,src/title/screen/draw_title_letter.c,sure,Scaled or plain sprite
+function,0x081369B0,InterpolateTitle,Registered39_001369B0 RetailCall_081369b0 func_081369B0,src/title/screen/interpolate_title.c,sure,Value between two at a time
+function,0x081369EC,SlowTitleFade,Refresh Registered39_001369EC func_081369EC,src/title/screen/slow_title_fade.c,sure,SetPaletteFadeHalfSpeed and free when done
+function,0x08136A10,UpdateTitleMenu,Registered39_00136A10 UpdateState func_08136A10,src/title/screen/update_title_menu.c,sure,"New Game, Saved Game, Color Mode. Emulator"
+function,0x08136DEC,UpdatePushStart,Registered39_00136DEC Wait1 func_08136DEC,src/title/screen/update_push_start.c,sure,"The text Push START comes, blinks and goes. Emulator"
+function,0x08137040,StepTitleMenuOpening,Registered39_00137040 Wait2 func_08137040,src/title/screen/step_title_menu_opening.c,sure,The three rows come from the left
+function,0x08137194,InterpolateSine,Interpolate Registered39_00137194 RetailCall_08137194 func_08137194,src/title/screen/interpolate_sine.c,sure,Value between two along a quarter of a sine
+function,0x081371DC,UpdateTitleFlyers,Common func_081371DC,src/title/screen/update_title_flyers.c,likely,"Six small sprites that cross the picture, one starts about every second"
+function,0x081374DC,StepTitleFlyer,Registered39_001374DC func_081374DC,src/title/screen/step_title_flyer.c,likely,"Random turns, colour change, end outside the screen"
+function,0x08137774,ResetFlyerColors,func_08137774,src/title/screen/reset_flyer_colors.c,likely,"No effect, off"
+function,0x0813777C,StartFlyerColors,func_0813777C,src/title/screen/start_flyer_colors.c,likely,"Seven colours between two palettes, back and forth"
+function,0x0813785C,StepFlyerColors,Registered39_0013785C func_0813785C,src/title/screen/step_flyer_colors.c,likely,The other direction after each half
+function,0x081378EC,StopFlyerColors,ClearContentRange func_081378EC,src/title/screen/stop_flyer_colors.c,likely,"Off, and stops the fade"
+function,0x0813790C,RestartFlyerColors,Registered39_0013790C func_0813790C,src/title/screen/restart_flyer_colors.c,likely,StartFlyerColors for all flyers after a change of the colour mode
+function,0x081379C8,StopAllFlyerColors,Cleanup Registered39_001379C8 func_081379C8,src/title/screen/stop_all_flyer_colors.c,likely,StopFlyerColors for the six flyers
+function,0x081379F0,BlendTitle,Animate Registered39_001379F0 func_081379F0,src/title/screen/blend_title.c,sure,Both blend weights between two pairs
+function,0x08137A7C,SetTitleRandomSeed,func_08137A7C,src/title/screen/set_title_random_seed.c,sure,The flyers have random numbers of their own
+function,0x08137A80,NextTitleRandom,Registered39_00137A80 func_08137A80,src/title/screen/next_title_random.c,sure,The same formula as NextRandom with a given state
+function,0x08137A9C,InitializeTitleHeap,InitializeContentEntryArena func_08137A9C,src/title/screen/initialize_title_heap.c,sure,53 KB at 0x0200F3C8
+function,0x08137AD0,DisposeTitleHeap,DestroyContentEntryArena Finish2 func_08137AD0,src/title/screen/dispose_title_heap.c,sure,The reverse
+function,0x08137AEC,AllocateTitleMemory,Allocate AllocateContentEntryBytes CoreGlobal36_00137AEC func_08137AEC,src/title/screen/allocate_title_memory.c,sure,AllocateMemory in gTitleHeap
+function,0x08137B00,FreeTitleMemory,CoreGlobal36_00137B00 Finish1 func_08137B00,src/title/screen/free_title_memory.c,sure,FreeMemory in gTitleHeap
+function,0x08137B14,GetLoadScreenOrigin,Mode Registered39_00137B14 RetailCall_08137b14 func_08137B14,src/title/screen/get_load_screen_origin.c,sure,Returns gLoadScreenOrigin
+function,0x08137B20,SetSaveScreenWork,BindContentEntryDisplay CoreGlobal36_00137B20 RetailCall_08137b20 func_08137B20,src/saves/screen/set_save_screen_work.c,sure,"Work area of the save and load screens, and who opens them"
+function,0x08137B50,InitializeSaveScreenWindows,Remaining38_00137B50 RestoreCall_137B50 func_08137B50,src/saves/screen/initialize_save_screen_windows.c,sure,Map buffers of the two frame layers and the two text layers
+function,0x08137C48,CloseSaveScreen,RestoreCall_137C48 func_08137C48,src/saves/screen/close_save_screen.c,sure,Returns 0
+function,0x08137C4C,LoadSaveScreenPalette,Remaining38_00137C4C func_08137C4C,src/saves/screen/load_save_screen_palette.c,sure,Palette by the colour mode of the options
+function,0x08137CC4,InitializeSaveScreenDisplay,Remaining38_00137CC4 RestoreCall_137CC4 func_08137CC4,src/saves/screen/initialize_save_screen_display.c,sure,Registers and backgrounds
+function,0x08137EC4,LoadSaveScreenGraphics,Remaining38_00137EC4 RestoreCall_137EC4 func_08137EC4,src/saves/screen/load_save_screen_graphics.c,sure,Tiles and palette
+function,0x08138014,FillSaveScreenPattern,RetailCall_08138014 func_08138014,src/saves/screen/fill_save_screen_pattern.c,sure,Repeated background pattern
+function,0x081380A8,DrawSaveScreenBackground,InitializeSaveRestoreTilePattern Remaining38_001380A8 RestoreCall_1380A8 func_081380A8,src/saves/screen/draw_save_screen_background.c,sure,FillSaveScreenPattern on the first window
+function,0x081380B8,DrawLoadScreenMenu,Remaining38_001380B8 RestoreCall_1380B8 func_081380B8,src/saves/screen/draw_load_screen_menu.c,likely,The two rows of the load screen; grey when there is no save
+function,0x08138284,DrawSaveScreenMessageWindow,Remaining38_00138284 RestoreCall_138284 func_08138284,src/saves/screen/draw_save_screen_message_window.c,sure,"Window 3, the message at the top"
+function,0x08138354,DrawSaveScreenMessage,Remaining38_00138354 RestoreCall_138354 func_08138354,src/saves/screen/draw_save_screen_message.c,sure,Text in window 3
+function,0x0813839C,FadeSaveScreen,Remaining38_0013839C RestoreCall_13839C func_0813839C,src/saves/screen/fade_save_screen.c,sure,Palette at a step between black and full
+function,0x081384B0,DrawFirstSaveWindow,Remaining38_001384B0 RestoreCall_1384B0 func_081384B0,src/saves/screen/draw_first_save_window.c,sure,"Window 4, save 1"
+function,0x081385CC,PlaceSaveWindowTexts,ComposeSaveRestoreSlotTileRows Remaining38_001385CC RestoreCall_1385CC func_081385CC,src/saves/screen/place_save_window_texts.c,sure,Map entries of the texts in a save window
+function,0x081386BC,DrawSaveInfo,Remaining38_001386BC RestoreCall_1386BC func_081386BC,src/saves/screen/draw_save_info.c,sure,"Names, levels, play time and missions of a save, or the text for an empty one"
+function,0x08138A3C,DrawSecondSaveWindow,Remaining38_00138A3C RestoreCall_138A3C func_08138A3C,src/saves/screen/draw_second_save_window.c,sure,"Window 5, save 2"
+function,0x08138B4C,DrawSuspendSaveWindow,Remaining38_00138B4C RestoreCall_138B4C func_08138B4C,src/saves/screen/draw_suspend_save_window.c,likely,"Window 7, where the suspended game was"
+function,0x08138D60,FindReadableSaves,func_08138D60,src/saves/screen/find_readable_saves.c,sure,Bit for each of the three saves that LoadGame can read; no caller
+function,0x08138DA4,HighlightSave,Remaining38_00138DA4 RestoreCall_138DA4 func_08138DA4,src/saves/screen/highlight_save.c,sure,Colours of the chosen save and the other one
+function,0x08138E80,HighlightLoadRow,Remaining38_00138E80 RestoreCall_138E80 func_08138E80,src/saves/screen/highlight_load_row.c,likely,Colours of the chosen row of the load screen
+function,0x08138EFC,UpdateSaveScreen,CoreGlobal36_00138EFC func_08138EFC,src/saves/screen/update_save_screen.c,sure,MODE_SAVE. Emulator: script save-and-load
+function,0x08139C70,UpdateLoadScreen,CoreGlobal36_00139C70 func_08139C70,src/saves/screen/update_load_screen.c,sure,MODE_LOAD. Emulator: script save-and-load
+function,0x0813ADF0,UpdateCrc32,CalculateSaveChecksum CalculateSaveImageChecksum CoreFrontier_0013ADF0 func_0813ADF0,src/saves/flash/update_crc32.c,sure,CRC-32 with a table of 256 words; the checksum of a save
+function,0x0813AE30,FindSaves,CoreFrontier_0013AE30 DiscoverSaveSlotsAndSectorMap RefreshSaveSectorMap func_0813AE30,src/saves/flash/find_saves.c,sure,"Reads the headers of all 16 flash sectors: which saves exist, where their parts are, which is newest"
+function,0x0813AF98,ListSectorsForSave,CollectSaveSectorAllocationCandidates CollectSaveSectorCandidates CoreFrontier_0013AF98 func_0813AF98,src/saves/flash/list_sectors_for_save.c,sure,"Free sectors first, from a place given by gVBlankCount, then those of the old save"
+function,0x0813B060,ListSectorsOfSave,CoreDependency29_0013B060 GetSlotSectors func_0813B060,src/saves/flash/list_sectors_of_save.c,sure,The four sectors of a save in order
+function,0x0813B0A8,FindNameNumber,UpstreamEntry_13B0A8 func_0813B0A8,src/saves/flash/find_name_number.c,likely,"Number of a name in the table of 725 names, 1 if it is not there; no caller"
+function,0x0813B0D4,SaveGame,PrepareSaveSlot WriteEncodedGameImage func_0813B0D4,src/saves/flash/save_game.c,sure,"Header, pointers to numbers, write, pointers back. Emulator: script save-and-load"
+function,0x0813B2A8,WriteSaveSlot,CoreFrontier_0013B2A8 SaveCall_13B2A8 func_0813B2A8,src/saves/flash/write_save_slot.c,sure,"Writes the four parts last to first, then erases the sectors of the old save"
+function,0x0813B480,LoadGame,ReadDecodedGameImage func_0813B480,src/saves/flash/load_game.c,sure,Reads a save and turns its numbers back into pointers
+function,0x0813B57C,ReadSaveSlot,CoreDependency29_0013B57C ReadValidateEncodedSaveImage SaveCall_13B57C func_0813B57C,src/saves/flash/read_save_slot.c,sure,"Reads the four parts, up to three times, and checks signature and checksum"
+function,0x0813B698,GetLastSaveSlot,UpstreamEntry_13B698 func_0813B698,src/saves/flash/get_last_save_slot.c,sure,Slot that was saved or loaded last; no caller
+function,0x0813B6A4,DrawSaveScreenSprites,Remaining38_0013B6A4 RestoreCall_13B6A4 UpdateNativeRestoreDisplaySequence func_0813B6A4,src/saves/screen/draw_save_screen_sprites.c,sure,Sprites and cursor of both screens
+function,0x0813B9B8,HasSavedItem17F_Maybe,CoreDependency29_0013B9B8 HasSaveSummaryQueueMarker func_0813B9B8,src/saves/flash/has_saved_item17_f_maybe.c,guess,Looks for number 0x17F in a list of the save
+function,0x0813B9F8,CountCompletedMissions,SaveCall_13B9F8 func_0813B9F8,src/saves/flash/count_completed_missions.c,likely,Flags 0x300 and up of the missions in a table; shown as the third number on the save screen
+function,0x0813BA5C,GetSavedPlace,CoreFrontier_0013BA5C SaveCall_13BA5C SelectSaveHeaderSummaryValue,src/saves/flash/get_saved_place.c,likely,Number of the place or the mission that the save screen shows
+function,0x0813BB04,FillSaveHeader,CoreFrontier_0013BB04 PrepareGameImageHeader func_0813BB04,src/saves/flash/fill_save_header.c,sure,"What the save and load screens show: names, levels, play time, missions, place"
+function,0x0813BBB8,CountPlayTime,func_0813BBB8,src/game/count_play_time.c,sure,"One frame more on the clock of gGame, until 999:59:59. Emulator: gGame.play_seconds"
+function,0x0813BC30,EraseAllSaves,CoreDependency29_0013BC30 EraseAllSaveSectorsWithRetries func_0813BC30,src/saves/flash/erase_all_saves.c,sure,"Erases all 16 sectors, each tried three times"
+function,0x0813BC7C,EraseSave,CoreFrontier_0013BC7C ProcessSaveSlotSectors SaveCall_13BC7C func_0813BC7C,src/saves/flash/erase_save.c,sure,"Erases the sectors of a save, and the free ones"
+function,0x0813BCE4,GetExistingSaves,Flag ReadPresentSaveSlots Registered39_0013BCE4 func_0813BCE4,src/saves/flash/get_existing_saves.c,sure,Bit for each save that FindSaves found
+function,0x0813BCF0,UpdateLogoScreen,func_0813BCF0,src/title/logo/update_logo_screen.c,sure,"MODE_LOGO: the company logos for 200 frames, then MODE_OPENING. Emulator"
+function,0x0813BDD0,InitializeLogoDisplay,CoreGlobal36_0013BDD0 func_0813BDD0,src/title/logo/initialize_logo_display.c,sure,Registers and background 0
+function,0x0813BEEC,LoadLogoGraphics,CoreGlobal36_0013BEEC func_0813BEEC,src/title/logo/load_logo_graphics.c,sure,"Tiles, map and palette of the logos"
+function,0x0813BF5C,UpdateOpening,AdvancePairedTaskSceneMode CoreGlobal36_0013BF5C func_0813BF5C,src/title/opening/update_opening.c,sure,"MODE_OPENING: pictures in the snow, then MODE_TITLE. Emulator"
+function,0x0813C064,InitializeOpeningHeap,Setup func_0813C064,src/title/opening/initialize_opening_heap.c,sure,All EWRAM behind 0x0200F3C4
+function,0x0813C0A8,DisposeOpeningHeap,Teardown func_0813C0A8,src/title/opening/dispose_opening_heap.c,sure,The reverse
+function,0x0813C0C4,AllocateOpeningMemory,RequestSceneWorkspace func_0813C0C4,src/title/opening/allocate_opening_memory.c,sure,AllocateMemory in gOpeningHeap
+function,0x0813C0D8,FreeOpeningMemory,ReleaseSceneWorkspace func_0813C0D8,src/title/opening/free_opening_memory.c,sure,FreeMemory in gOpeningHeap
+function,0x0813C0EC,UpdateSnowOpening,AdvanceAuthoredSceneTimeline CallbackA CoreRegistered40_0013C0EC func_0813C0EC,src/title/opening/update_snow_opening.c,sure,First part: pictures of the town in the snow. Emulator: modes 9
+function,0x0813D4A0,StartOpeningActor,SetAuthoredSelector func_0813D4A0,src/title/opening/start_opening_actor.c,sure,Starts one of 20 animations from the table at 0x083A9058
+function,0x0813D518,UpdateOpeningActors,CoreRegistered40_0013D518 RefreshSceneAux,src/title/opening/update_opening_actors.c,sure,Moves the 20 animations with their background and draws them
+function,0x0813D6A0,UpdateOpeningTitles,AdvanceSceneCue CoreRegistered40_0013D6A0 func_0813D6A0,src/title/opening/update_opening_titles.c,sure,"The first texts, with a blend that changes by line"
+function,0x0813DAFC,SlowOpeningFade,QueueTransition func_0813DAFC,src/title/opening/slow_opening_fade.c,sure,SetPaletteFadePhases 0 to 3 and free when done
+function,0x0813DB34,UpdateOpeningEnd,CallbackB func_0813DB34,src/title/opening/update_opening_end.c,sure,Second routine of MODE_OPENING: UpdateOpeningSlides
+function,0x0813DB44,StepOpeningWindow,AdvanceRectangle func_0813DB44,src/title/opening/step_opening_window.c,sure,Hardware window that moves between two rectangles
+function,0x0813DC3C,SetOpeningWindow,CoreRegistered40_0013DC3C func_0813DC3C,src/title/opening/set_opening_window.c,sure,"Rectangle of hardware window 0 or 1, cut at the screen edges"
+function,0x0813DD58,ScrollOpeningBackground,AdvanceCoordinateCue CoreRegistered40_0013DD58 InterpolateDisplayOffsetPair,src/title/opening/scroll_opening_background.c,sure,Scroll position of one background between two points
+function,0x0813DE38,BlendBetweenLines,CoreRegistered40_0013DE38 func_0813DE38,src/title/opening/blend_between_lines.c,sure,Blend weights for each line by H-blank DMA
+function,0x0813DF5C,StartOpeningAnimation,CoreRegistered40_0013DF5C func_0813DF5C,src/title/opening/start_opening_animation.c,sure,All tracks of an animation at a given time
+function,0x0813E030,StepOpeningAnimation,StartPosition func_0813E030,src/title/opening/step_opening_animation.c,sure,Draws the frame of each track and counts
+function,0x0813E1DC,FillWithSnow,ConfigureOwnerMotion func_0813E1DC,src/title/opening/fill_with_snow.c,sure,"Snowflakes all over the region, in three depths"
+function,0x0813E348,UpdateSnow,CoreRegistered40_0013E348 DrawOwner,src/title/opening/update_snow.c,sure,Moves and draws the snowflakes and starts new ones
+function,0x0813E750,StartSnowflakeSwing,CoreRegistered40_0013E750 func_0813E750,src/title/opening/start_snowflake_swing.c,sure,First direction and length of the swing
+function,0x0813E7A4,MoveSnowflake,CoreRegistered40_0013E7A4 RetailCall_0813e7a4 func_0813E7A4,src/title/opening/move_snowflake.c,sure,"Falls, swings and follows the camera"
+function,0x0813E8FC,MoveLoneSnowflake,CoreRegistered40_0013E8FC RetailCall_0813e8fc func_0813E8FC,src/title/opening/move_lone_snowflake.c,likely,"MoveSnowflake without camera, for the big crystals"
+function,0x0813E9F4,StartOpeningGlow,BeginCueObject func_0813E9F4,src/title/opening/start_opening_glow.c,likely,"Seven object colours between two palettes, back and forth"
+function,0x0813EAD4,StepOpeningGlow,AdvanceCueObject CoreRegistered40_0013EAD4 func_0813EAD4,src/title/opening/step_opening_glow.c,likely,The other direction after each half
+function,0x0813EB64,StepOpeningBrightness,AdvanceTransition CoreRegistered40_0013EB64 func_0813EB64,src/title/opening/step_opening_brightness.c,sure,Brightness register between two values
+function,0x0813EBB4,CopyRectangle,func_0813EBB4,src/title/opening/copy_rectangle.c,sure,Four halfwords; no caller
+function,0x0813EBC0,InitializeOpeningWindow,InitializeRectangle func_0813EBC0,src/title/opening/initialize_opening_window.c,sure,"Rectangle and number of the window, off"
+function,0x0813EC04,MoveOpeningWindow,ConfigureRectangle func_0813EC04,src/title/opening/move_opening_window.c,sure,New rectangle to reach in some frames
+function,0x0813EC28,ShowOpeningWindow,BindRectangle func_0813EC28,src/title/opening/show_opening_window.c,sure,Keeps a rectangle for some frames
+function,0x0813EC5C,SetOpeningWindowState,SetRectangleActive func_0813EC5C,src/title/opening/set_opening_window_state.c,sure,First byte of the window record
+function,0x0813EC60,GetOpeningWindowState,func_0813EC60,src/title/opening/get_opening_window_state.c,sure,No caller
+function,0x0813EC64,GetOpeningWindow,ReadRectangle func_0813EC64,src/title/opening/get_opening_window.c,sure,Current rectangle
+function,0x0813EC74,BlendIn,UpstreamEntry_13EC74 func_0813EC74,src/title/opening/blend_in.c,sure,Weights 0/16 to 16/0; no caller
+function,0x0813ECC4,BlendOut,UpstreamEntry_13ECC4 func_0813ECC4,src/title/opening/blend_out.c,sure,Weights 16/0 to 0/16; no caller
+function,0x0813ED14,BlendBetween,CoreRegistered40_0013ED14 func_0813ED14,src/title/opening/blend_between.c,sure,Both weights between two pairs
+function,0x0813EDA0,SetDisplayControlBelowLine,CoreRegistered40_0013EDA0 func_0813EDA0,src/title/opening/set_display_control_below_line.c,sure,Two values of the display control register by H-blank DMA
+function,0x0813EDFC,IsOpeningAnimationDone,PositionFinished func_0813EDFC,src/title/opening/is_opening_animation_done.c,sure,Last frame of the first track
+function,0x0813EE18,SetOpeningAnimationLoop,SetOwnerMode func_0813EE18,src/title/opening/set_opening_animation_loop.c,likely,Play mode of an animation
+function,0x0813EE20,InitializeSnow,InitializeOwner func_0813EE20,src/title/opening/initialize_snow.c,sure,"Region, amount and speeds"
+function,0x0813EEF8,StartSnow,BindOwnerSequence CoreRegistered40_0013EEF8 func_0813EEF8,src/title/opening/start_snow.c,sure,How often a new snowflake comes
+function,0x0813EF2C,SetSnowSwing,SetOwnerState func_0813EF2C,src/title/opening/set_snow_swing.c,likely,Kind of swing of new snowflakes
+function,0x0813EF30,GetSnowDrawMode,func_0813EF30,src/title/opening/get_snow_draw_mode.c,likely,Byte 10; no caller
+function,0x0813EF34,SetSnowDrawMode,SetOwnerActive func_0813EF34,src/title/opening/set_snow_draw_mode.c,likely,Byte 10
+function,0x0813EF38,SetSnowRegion,SetOwnerRectangle func_0813EF38,src/title/opening/set_snow_region.c,sure,Rectangle of the snow
+function,0x0813EF4C,StartSnowflakeAtTop,CoreRegistered40_0013EF4C RetailCall_0813ef4c func_0813EF4C,src/title/opening/start_snowflake_at_top.c,sure,New snowflake at a random place of the upper edge
+function,0x0813EFDC,StartSnowflakeAt,RetailCall_0813efdc func_0813EFDC,src/title/opening/start_snowflake_at.c,sure,New snowflake with all values given
+function,0x0813F080,StartSnowflakeInside,CoreRegistered40_0013F080 func_0813F080,src/title/opening/start_snowflake_inside.c,sure,New snowflake at a random place of the region
+function,0x0813F124,ResetOpeningGlow,InitializeCueObject func_0813F124,src/title/opening/reset_opening_glow.c,likely,"No effect, off"
+function,0x0813F12C,StopOpeningGlow,StopCueObject func_0813F12C,src/title/opening/stop_opening_glow.c,likely,Off
+function,0x0813F134,ResetOpeningBrightness,InitializeTransition func_0813F134,src/title/opening/reset_opening_brightness.c,likely,Off
+function,0x0813F13C,SetOpeningBrightnessState,SetTransitionMode func_0813F13C,src/title/opening/set_opening_brightness_state.c,likely,First byte of the record
+function,0x0813F140,StartOpeningBrightness,ConfigureTransition CoreRegistered40_0013F140 func_0813F140,src/title/opening/start_opening_brightness.c,sure,From one brightness to another in some frames
+function,0x0813F19C,InterpolateOpening,CoreRegistered40_0013F19C func_0813F19C,src/title/opening/interpolate_opening.c,sure,Value between two at a time
+function,0x0813F1D8,SetSnowflakeShape,CoreRegistered40_0013F1D8 func_0813F1D8,src/title/opening/set_snowflake_shape.c,sure,One of four sprites by depth
+function,0x0813F22C,InitializeOpeningDisplay,CoreRegistered40_0013F22C SceneOperation_13f22c func_0813F22C,src/title/opening/initialize_opening_display.c,sure,Registers of the first texts
+function,0x0813F438,InitializeOpeningPictures,CoreRegistered40_0013F438 InitializeSceneDisplayLayers SceneOperation_13f438,src/title/opening/initialize_opening_pictures.c,sure,Registers of the pictures
+function,0x0813F604,LoadOpeningTown,CoreRegistered40_0013F604 SceneOperation_13f604 func_0813F604,src/title/opening/load_opening_town.c,likely,Graphics of the first picture with its parts
+function,0x0813F794,LoadOpeningPicture1,CoreRegistered40_0013F794 SceneOperation_13f794 func_0813F794,src/title/opening/load_opening_picture1.c,likely,Background 0 of a later picture
+function,0x0813F898,LoadOpeningPicture2,CoreRegistered40_0013F898 SceneOperation_13f898 func_0813F898,src/title/opening/load_opening_picture2.c,likely,Background 0 of a later picture
+function,0x0813F934,LoadOpeningPicture3,CoreRegistered40_0013F934 SceneOperation_13f934 func_0813F934,src/title/opening/load_opening_picture3.c,likely,Background 1 of a later picture
+function,0x0813F9F8,LoadOpeningPicture4,CoreRegistered40_0013F9F8 SceneOperation_13f9f8 func_0813F9F8,src/title/opening/load_opening_picture4.c,likely,Background 0 of a later picture
+function,0x0813FAA0,FrameOpeningPicture,CoreRegistered40_0013FAA0 SceneOperation_13faa0 func_0813FAA0,src/title/opening/frame_opening_picture.c,likely,Dark layer with a hole for the picture
+function,0x0813FB0C,CopyOpeningMap,InitializeSceneResourceObject func_0813FB0C,src/title/opening/copy_opening_map.c,sure,Map with rows of any width into a 32-wide map
+function,0x0813FB68,ClearPaletteColor,CoreRegistered40_0013FB68 SetFontPaletteMask func_0813FB68,src/title/opening/clear_palette_color.c,sure,One colour of gPaletteBuffer
+function,0x0813FB7C,FillTile,CoreRegistered40_0013FB7C InitializeFontTiles func_0813FB7C,src/title/opening/fill_tile.c,sure,One tile with one colour
+function,0x0813FBB0,FillOpeningMap,CoreRegistered40_0013FBB0 f_target func_0813FBB0,src/title/opening/fill_opening_map.c,sure,1024 map entries with one tile
+function,0x0813FBD4,ClearOpeningMapRectangle,func_0813FBD4,src/title/opening/clear_opening_map_rectangle.c,sure,Rectangle of a 32-wide map
+function,0x0813FC24,ShowOpeningTown,CoreRegistered40_0013FC24 SceneOperation_13fc24 func_0813FC24,src/title/opening/show_opening_town.c,likely,Copies what LoadOpeningTown prepared
+function,0x0813FC8C,LoadOpeningTownSecondHalf_Maybe,CoreRegistered40_0013FC8C SceneOperation_13fc8c func_0813FC8C,src/title/opening/load_opening_town_second_half_maybe.c,guess,Second part of the unpacked tiles
+function,0x0813FCF0,LoadOpeningPicture5,CoreRegistered40_0013FCF0 SceneOperation_13fcf0 func_0813FCF0,src/title/opening/load_opening_picture5.c,likely,Background 1 of a later picture
+function,0x0813FD78,InitializeSlidesDisplay,PrepareSceneScreen Source52_0013FD78 func_0813FD78,src/title/opening/initialize_slides_display.c,sure,Registers for UpdateOpeningSlides
+function,0x0813FEC8,InitializeZoomDisplay,UpstreamEntry_13FEC8 func_0813FEC8,src/title/opening/initialize_zoom_display.c,likely,Mode 1 with background 2 scaled
+function,0x08140010,InitializeStripDisplay,UpstreamEntry_140010 func_08140010,src/title/opening/initialize_strip_display.c,likely,Backgrounds 0 and 1
+function,0x0814011C,UpdateOpeningSlides,Registered39_0014011C func_0814011C,src/title/opening/update_opening_slides.c,sure,"Second part of the opening, until it ends or START"
+function,0x081401C0,UpdateRisingLights,ParityUpstream_081401C0 func_081401C0,src/title/opening/update_rising_lights.c,likely,Twelve sprites that rise; not in the list of slides
+function,0x08140310,UpdateSlideLogo_Maybe,CoreLibrary42_00140310 func_08140310,src/title/opening/update_slide_logo_maybe.c,guess,The only slide in the list at 0x083A93A4
+function,0x08140638,UpdateSlideFrames,UpstreamEntry_140638 func_08140638,src/title/opening/update_slide_frames.c,likely,Background animation of twelve frames; not in the list of slides
+function,0x081409B4,SetBackground2Matrix,UpstreamEntry_1409B4 func_081409B4,src/title/opening/set_background2_matrix.c,sure,"Centre, scale and angle of background 2"
+function,0x08140A20,MoveZoomParticle,func_08140A20,src/title/opening/move_zoom_particle.c,likely,Flies to its target and grows
+function,0x08140AB4,StartZoomParticle,UpstreamEntry_140AB4 func_08140AB4,src/title/opening/start_zoom_particle.c,likely,Random target at an edge of the screen
+function,0x08140BAC,UpdateSlideZoom,ParityUpstream_08140BAC func_08140BAC,src/title/opening/update_slide_zoom.c,likely,Turning background and particles; not in the list of slides
+function,0x08140EB8,UpdateSlideStrip,func_08140EB8,src/title/opening/update_slide_strip.c,likely,Background animation with offsets by line; no reference
+function,0x08141318,RunSlides,CoreLibrary42_00141318 func_08141318,src/title/opening/run_slides.c,sure,Calls each slide after its delay until all are done
+function,0x081413F8,CreateSlides,CoreLibrary42_001413F8 CreateSceneScreen func_081413F8,src/title/opening/create_slides.c,sure,"Work area with the list at 0x083A93A4, one slide"
+function,0x0814143C,UpdateSlides,CoreLibrary42_0014143C PollSceneScreen func_0814143C,src/title/opening/update_slides.c,sure,RunSlides; START skips and sets gOpeningSkipped
+function,0x08141474,FreeSlides,FinalizeSceneScreen func_08141474,src/title/opening/free_slides.c,sure,FreeOpeningMemory
+function,0x08141480,SwapSlideBackgrounds,func_08141480,src/title/opening/swap_slide_backgrounds.c,likely,Maps and priorities of background 2 and 3; no caller
+function,0x081414BC,InitializeSound,CoreLibrary42_001414BC func_081414BC,src/sound/initialize_sound.c,sure,"m4aSoundInit, mode, interrupts off; music and effects allowed"
+function,0x081414F0,IsMusicEnabled,func_081414F0,src/sound/is_music_enabled.c,sure,Bit 0 of gSoundEnabled; no caller
+function,0x08141500,AreSoundEffectsEnabled,CoreLibrary42_00141500 func_08141500,src/sound/are_sound_effects_enabled.c,sure,Bit 1 of gSoundEnabled
+function,0x08141514,SetSoundEnabled,func_08141514,src/sound/set_sound_enabled.c,sure,"Bit 0 music, bit 1 effects; no caller"
+function,0x08141520,PlaySoundOnOwnPlayer,BattleRuntimeDependency_00141520 Cue DefaultCue DispatchEnabledDefinition IP03_StopSound PlayEnabledSound PlayGameCue PlayTaskSound PlayTransitionSound RetailCall_08141520 Sound func_08141520,src/sound/play_sound_on_own_player.c,sure,m4aSongNumStart if effects are allowed
+function,0x08141540,PlaySound,Call_08141540 ChoiceRequestDefinition DirectionPlaySound F_SetSound FinishNameDialog IT01_PlaySound P_Sound PlayChoiceFeedbackSound PlayChoiceSound PlayCollectionCue PlayDialogCue PlayDirectionSound PlayEditorAction PlayInventoryCue PlayInventoryNavigationSound PlayInventoryOperationCue PlayMenuCommit PlayMenuSound PlayNameEditorSound PlayProgressChoiceCue PlaySceneCue PlayUnitPoolCue RequestFixedDefinition RequestMenuFeedback RequestMenuResponseDefinition RequestPairService_08141540 RequestService RetailCall_08141540 Routine_08141540 SceneTaskDependency_00141540 SelectAudioCue SelectionCall_08141540 Service SoundActionStage_08141540 func_08141540 sound,src/sound/play_sound.c,sure,On the second effect player
+function,0x08141570,PlaySoundOn,BattleRuntimeDependency_00141570 Call_08141570 ChannelSound ChoiceRouteDefinition DispatchIndexedService DispatchSceneCommandPayload IT03_SetAudioParameter IndexedCue P_ChannelSound PlayChoiceSoundGroup PlayTextSound PrepareSaveReset QueueNativeDisplayDefinition RequestDefinitionRoute RetailCall_08141570 RouteDefinitionRequest SelectionCall_08141570 func_08141570,src/sound/play_sound_on.c,sure,On effect player 1 or 2
+function,0x081415C0,SetSoundVolume,func_081415C0,src/sound/set_sound_volume.c,sure,Of effect player 1 or 2; 1.0 is normal
+function,0x08141620,StopAllSounds,func_08141620,src/sound/stop_all_sounds.c,sure,Both effect players; no caller
+function,0x0814164C,StopSound,func_0814164C,src/sound/stop_sound.c,sure,Effect player 1 or 2
+function,0x0814168C,IsSoundPlaying,func_0814168C,src/sound/is_sound_playing.c,sure,Effect player 1 or 2 has active tracks
+function,0x081416D4,GetMusicPlayer,func_081416D4,src/sound/get_music_player.c,sure,No caller
+function,0x081416DC,PlayMusic,ApplySceneSelectionValue CoreFrontier_001416DC DispatchTrackedContextState IT02_SelectionSound PlaySelectionFeedback ShowSceneText Sound func_081416DC,src/sound/play_music.c,sure,m4aSongNumStart if music is allowed; notes the number in gCurrentMusic
+function,0x08141708,StopMusic,CoreDependency29_00141708 FinalizeSceneSelectionCommand RetailCall_08141708 StopCurrentAudioSequence func_08141708,src/sound/stop_music.c,sure,At once
+function,0x08141728,ContinueMusic,ResolveSceneCommandByte func_08141728,src/sound/continue_music.c,sure,m4aSongNumContinue if music is allowed
+function,0x08141748,FadeOutMusic,CoreFrontier_00141748 EndSound ResetTrackedContextState RestoreCall_141748 RetailCall_08141748 func_08141748,src/sound/fade_out_music.c,sure,Speed as in m4aMPlayFadeOut
+function,0x08141780,SetMusicVolume,func_08141780,src/sound/set_music_volume.c,sure,"1.0 is normal, at least 1/64"
+function,0x081417E8,GetPlayingMusic,CoreDependency29_001417E8 MissionEventCall_081417E8 func_081417E8,src/sound/get_playing_music.c,sure,"gCurrentMusic, or 0xFFFF when nothing plays"
+function,0x0814180C,IsMusicPlaying,Connected CoreDependency29_0014180C IsEnabledContextActive ReadSceneConnection RetailCall_0814180c func_0814180C,src/sound/is_music_playing.c,sure,The music player has active tracks
+function,0x08141838,IsMusicPaused,func_08141838,src/sound/is_music_paused.c,sure,Top bit of the player's status; no caller
+function,0x08141860,ArcTan2,BiosArcTan2 BiosPathArcTan2 BiosSwi0A_08141860 GetBattleCoordinateAngle GetDeltaAngle RetailCall_08141860 func_08141860,src/libraries/bios/arc_tan2.c,sure,Public name: BIOS call 0x0A; name as in pret/pokeruby and GBATEK
+function,0x08141864,BgAffineSet,Affine BiosBackgroundAffineSet BiosSwi0E_08141864 RetailCall_08141864 func_08141864,src/libraries/bios/bg_affine_set.c,sure,Public name: BIOS call 0x0E; name as in pret/pokeruby and GBATEK
+function,0x08141868,CpuFastSet,BiosClearSelectionHalfwords BiosCpuFastSet BiosSwi0C_08141868 CopyMapBank CopyOrFillFastWords CopySceneWords CpuFastSetSceneRestore RetailCall_08141868 TransferSceneResource func_08141868,src/libraries/bios/cpu_fast_set.c,sure,Public name: BIOS call 0x0C; name as in pret/pokeruby and GBATEK
+function,0x0814186C,CpuSet,BiosCpuSet CopyAcquisitionListTemplate CopyHalfwords CopyItemPreview CopyMenuHalfwords CopyMenuShift CopyNativeCurrencyTiles CopyNativeHalfwords CopyNativeShopIconPixels CopyNativeShopItemIcon CopyNativeShopScreen CopyOrFillHalfwords CopyPaletteHalfwords CopyPortraitCpuSet CopyRosterHalfwords CopyRosterWords CopyTiles CpuSetAbilityMenu CpuSetChoice CpuSetDisplay F_CpuSet FillHalfwords FillNativeShopHalfwords FillPalette FillTransitionTiles IT02_CpuSet MR04_CpuSet NativeCpuSet RetailCall_0814186C RetailCall_0814186c RetailCopyHalfwords copy func_0814186C,src/libraries/bios/cpu_set.c,sure,Public name: BIOS call 0x0B; name as in pret/pokeruby and GBATEK
+function,0x08141870,Div,BiosDivide BiosSwi06_08141870 Divide SignedDivide func_08141870,src/libraries/bios/div.c,sure,Public name: BIOS call 6; name as in pret/pokeruby and GBATEK
+function,0x08141874,Mod,BiosRemainder BiosSwi06ReturnR1_08141874 func_08141874,src/libraries/bios/mod.c,sure,"Public name: BIOS call 6, the remainder; name as in SAT-R/sa2"
+function,0x0814187C,ModArm,BiosSwi07ReturnR1_0814187C RemainderSwapped_0814187C func_0814187C,src/libraries/bios/mod_arm.c,sure,"Public name: BIOS call 7, the remainder with the operands exchanged; GBATEK calls the call DivArm"
+function,0x08141884,IntrWait,BiosSwi04WithR2Zero_08141884 func_08141884,src/libraries/bios/intr_wait.c,sure,Public name: BIOS call 4; name as in GBATEK
+function,0x0814188C,LZ77UnCompVram,BiosSwi12_0814188C func_0814188C,src/libraries/bios/lz77_un_comp_vram.c,sure,Public name: BIOS call 0x12; name as in pret/pokeruby and GBATEK
+function,0x08141890,LZ77UnCompWram,BiosLz77UnCompWram BiosSwi11_08141890 DecompressMapBank func_08141890,src/libraries/bios/lz77_un_comp_wram.c,sure,Public name: BIOS call 0x11; name as in pret/pokeruby and GBATEK
+function,0x08141894,ObjAffineSet,BiosObjAffineSet BiosSwi0F_08141894 func_08141894,src/libraries/bios/obj_affine_set.c,sure,Public name: BIOS call 0x0F; name as in pret/pokeruby and GBATEK
+function,0x08141898,Sqrt,BiosSquareRoot BiosSwi08_08141898 Root SquareRootWord func_08141898,src/libraries/bios/sqrt.c,sure,Public name: BIOS call 8; name as in pret/pokeruby and GBATEK
+function,0x0814189C,SwitchFlashBank,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby src/agb_flash.c"
+function,0x081418C0,ReadFlashId,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x0814195C,FlashTimerIntr,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141984,SetFlashTimerIntr,func_08141984,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x081419C0,StartFlashTimer,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141A68,StopFlashTimer,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141AAC,ReadFlash1,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141AB0,SetReadFlash1,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141AF0,ReadFlash_Core,func_08141AF0,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141B14,ReadFlash,ReadFlashSector,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141BB0,VerifyFlashSector_Core,func_08141BB0,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141BE0,VerifyFlashSector,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141C78,VerifyFlashSectorNBytes,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141D10,ProgramFlashSectorAndVerify,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141D54,ProgramFlashSectorAndVerifyNBytes,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141D9C,IdentifyFlash,func_08141D9C,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby; the 512 Kbit variant"
+function,0x08141E30,WaitForFlashWrite512K_Common,,,sure,"Public name: AGB SDK flash library, 512 Kbit variant; name after pokeruby's WaitForFlashWrite_Common"
+function,0x08141EB8,EraseFlashChip_LE,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141F2C,EraseFlashSector_LE,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08141FC8,ProgramByte,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08142000,ProgramFlashSector_LE,,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x08142124,VerifyEraseSector_Core,,,sure,"Public name: AGB SDK flash library, Sanyo/SST part, as in public SDK descriptions"
+function,0x08142148,VerifyEraseSector,,,sure,"Public name: AGB SDK flash library, as VerifyEraseSector_Core"
+function,0x08142160,ProgramFlashSector_MX,AgbFlashMX512K,,sure,"Public name: AGB SDK flash library, as in pret/pokeruby"
+function,0x0814220C,__ashldi3,func_0814220C,src/libraries/gcc/ashldi3.c,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library"
+function,0x0814274C,__div0,CompilerDivideZeroHook DivideByZeroHook,src/libraries/gcc/div0.c,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library"
+function,0x08142750,__fixdfdi,func_08142750,src/libraries/gcc/fixdfdi.c,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library"
+function,0x0814278C,__fixunsdfdi,func_0814278C,src/libraries/gcc/fixunsdfdi.c,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library"
+function,0x08142864,__fixunsdfsi,ParityUpstream_08142864 func_08142864,src/vendor/gnu/fixunsdfsi.c,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library"
+function,0x081428AC,__fixunssfsi,CoreLibrary42_001428AC func_081428AC,src/libraries/gcc/fixunssfsi.c,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library"
+function,0x081428E4,__floatdidf,ParityUpstream_081428E4 func_081428E4,src/vendor/gnu/floatdidf.c,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library"
+function,0x08142950,__modsi3,ChoiceSignedRemainder CompilerSignedRemainder EffectSignedRemainder EvaluateRandomValue IT03_SignedRemainder MissionItemSignedRemainder Modulo ModuloSigned RetailCall_08142950 RewardSignedRemainder SelectionRowSignedModulo SignedModulo SignedRemainder UnsignedRemainder VisualTrajectoryRemainder func_08142950,src/libraries/gcc/modsi3.c,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library"
+function,0x08142A20,__muldi3,RetailCall_08142a20 func_08142A20,src/libraries/gcc/muldi3.c,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library"
+function,0x08142A94,__negdi2,func_08142A94,src/libraries/gcc/negdi2.c,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library"
+function,0x08142BE8,__pack_d,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08142D34,__unpack_d,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08143080,__adddf3,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x081430B4,__subdf3,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x081430F0,__muldf3,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x0814339C,__divdf3,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08143528,__fpcmp_parts_d,func_08143528,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x0814362C,__cmpdf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x0814365C,__eqdf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x081436AC,__nedf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x081436FC,__gtdf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x0814374C,__gedf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x0814379C,__ltdf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x081437EC,__ledf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x0814383C,__floatsidf,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x081438BC,__fixdfsi,RetailCall_081438bc,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08143930,__negdf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08143958,__make_dp,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08143980,__truncdfsf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x081439C8,__pack_f,func_081439C8,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08143A84,__unpack_f,func_08143A84,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08143C84,__addsf3,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08143CB4,__subsf3,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08143CEC,__mulsf3,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08143E54,__divsf3,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08143F44,__fpcmp_parts_f,func_08143F44,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x0814402C,__cmpsf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08144058,__eqsf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x081440A4,__nesf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x081440F0,__gtsf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x081441D4,__lesf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08144220,__floatsisf,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08144280,__fixsfsi,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x081442EC,__negsf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x08144314,__make_fp,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x0814432C,__extendsfdf2,,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: fp-bit.c"
+function,0x0814435C,__cmpdi2,LibgccCmpdi2,,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library: cmpdi2.c"
+function,0x08144378,__lshrdi3,func_08144378,src/libraries/gcc/lshrdi3.c,sure,"Public name: GNU libgcc of the pinned compiler, same code; name of GCC's library"
+function,0x081443B0,memcmp,CompareBytes MemDiff func_081443B0,src/libraries/newlib/memcmp.c,sure,"Public name: newlib, same code; name of the C library"
+function,0x081443FC,memcpy,Copy CopyBytes CopyBytes_081443FC CopyCategoryTypes CopyChoiceUnit CopyDefinitionBytes CopyDirectionTable CopyDisplayBytes CopyExistingBytes CopyMemory CopyOpeningParameters CopyRosterBytes CopyScanlineBytes CopySequenceBytes CopySnapshot CopyStepOffsets CopyVariantOffsets CoreFrontier_001443FC RetailCall_081443FC RetailCopyBytes func_081443FC,src/libraries/newlib/memcpy.c,sure,"Public name: newlib, same code; name of the C library"
+function,0x08144460,memset,CoreDependency29_00144460 FillSequenceBytes IP03_ClearBuffer func_08144460,src/libraries/newlib/memset.c,sure,"Public name: newlib, same code; name of the C library"
+function,0x081444B8,strlen,CoreDependency29_001444B8 CountNullTerminatedBytes NameByteLength func_081444B8,src/libraries/newlib/strlen.c,sure,"Public name: newlib, same code; name of the C library"
+function,0x08144500,umul3232H32,MultiplyUnsignedHighWord func_08144500,src/libraries/m4a/umul3232_h32.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081448C4,SoundMainBTM,Clear64Bytes Library42Clear64Bytes,src/libraries/m4a/sound_main_btm.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081448DC,RealClearChain,CoreLibrary42_001448DC UnlinkAudioChannel func_081448DC,src/libraries/m4a/real_clear_chain.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081448FC,MP2K_event_fine,CoreLibrary42_001448FC ReleaseAndUnlinkTrackChannels TailPatternFinish func_081448FC,src/libraries/m4a/mp2_k_event_fine.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_fine in pokeruby"
+function,0x0814492C,MPlayJumpTableCopy,AudioDispatchCopyAndReadHelpers,src/libraries/m4a/m_play_jump_table_copy.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08144960,ldrb_r3_r2,AudioNextAndAdvanceByte ReadAudioCommandParameter RetailCall_08144960,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x0814496C,MP2K_event_goto,CoreLibrary42_0014496C ReadEncodedAudioCursor TailPatternJump,src/libraries/m4a/mp2_k_event_goto.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_goto in pokeruby"
+function,0x0814498C,MP2K_event_patt,AudioDispatchTailWrapper,src/libraries/m4a/mp2_k_event_patt.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_patt in pokeruby"
+function,0x081449A8,MP2K_event_pend,CoreLibrary42_001449A8,src/libraries/m4a/mp2_k_event_pend.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_pend in pokeruby"
+function,0x081449BC,MP2K_event_rept,AudioDispatchSharedFrameWrapper,src/libraries/m4a/mp2_k_event_rept.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_rept in pokeruby"
+function,0x081449EC,MP2K_event_prio,CoreLibrary42_001449EC,src/libraries/m4a/mp2_k_event_prio.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_prio in pokeruby"
+function,0x081449F8,MP2K_event_tempo,CoreLibrary42_001449F8 SetMusicPlayerTempoCommand,src/libraries/m4a/mp2_k_event_tempo.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_tempo in pokeruby"
+function,0x08144A0C,MP2K_event_keysh,CoreLibrary42_00144A0C SetAudioTrackKeyShiftCommand,src/libraries/m4a/mp2_k_event_keysh.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_keysh in pokeruby"
+function,0x08144A20,MP2K_event_voice,CoreLibrary42_00144A20 SelectAudioDispatchRecord,src/libraries/m4a/mp2_k_event_voice.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_voice in pokeruby"
+function,0x08144A50,MP2K_event_vol,CoreLibrary42_00144A50 SetAudioTrackVolumeCommand,src/libraries/m4a/mp2_k_event_vol.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_vol in pokeruby"
+function,0x08144A64,MP2K_event_pan,CoreLibrary42_00144A64 SetAudioTrackPanCommand,src/libraries/m4a/mp2_k_event_pan.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_pan in pokeruby"
+function,0x08144A78,MP2K_event_bend,CoreLibrary42_00144A78 SetAudioTrackPitchBendCommand,src/libraries/m4a/mp2_k_event_bend.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_bend in pokeruby"
+function,0x08144A8C,MP2K_event_bendr,CoreLibrary42_00144A8C ReadAudioCommandAndSetFlags,src/libraries/m4a/mp2_k_event_bendr.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_bendr in pokeruby"
+function,0x08144AA0,MP2K_event_lfodl,CoreLibrary42_00144AA0 StoreAudioCommandField1B,src/libraries/m4a/mp2_k_event_lfodl.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_lfodl in pokeruby"
+function,0x08144AAC,MP2K_event_modt,CoreLibrary42_00144AAC UpdateAudioCommandMode,src/libraries/m4a/mp2_k_event_modt.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_modt in pokeruby"
+function,0x08144AC4,MP2K_event_tune,CoreLibrary42_00144AC4 StoreAudioCommandField0C,src/libraries/m4a/mp2_k_event_tune.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_tune in pokeruby"
+function,0x08144AD8,MP2K_event_port,CoreLibrary42_00144AD8 WriteAudioSoundRegister,src/libraries/m4a/mp2_k_event_port.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_port in pokeruby"
+function,0x08144AF0,m4aSoundVSync,Library42AudioDmaUpdate func_08144AF0,src/libraries/m4a/m4a_sound_v_sync.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08144B2C,MPlayMain,MP2KPlayerMain,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08144D94,TrackStop,func_08144D94,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08144DD8,ChnVolSetAsm,CoreLibrary42_00144DD8 func_08144DD8,src/libraries/m4a/chn_vol_set_asm.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08144E08,ply_note,M4aPlyNoteAsm MP2K_event_nxx,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145008,MP2K_event_endtie,AudioChannelReleaseCallback,src/libraries/m4a/mp2_k_event_endtie.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_endtie in pokeruby"
+function,0x08145048,clear_modM,CoreLibrary42_00145048 ResetAudioTrackParameterState func_08145048,src/libraries/m4a/clear_mod_m.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145064,ld_r3_tp_adr_i,CoreLibrary42_00145064 ReadRawAudioCommand func_08145064,src/libraries/m4a/ld_r3_tp_adr_i.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145070,MP2K_event_lfos,CoreLibrary42_00145070 StoreRawAudioTrackField19,src/libraries/m4a/mp2_k_event_lfos.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_lfos in pokeruby"
+function,0x08145084,MP2K_event_mod,CoreLibrary42_00145084 StoreRawAudioTrackField17,src/libraries/m4a/mp2_k_event_mod.c,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: ply_mod in pokeruby"
+function,0x08145098,MidiKeyToFreq,func_08145098,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081450FC,UnusedFunc,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145100,MPlayContinue,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x0814511C,MPlayFadeOut,func_0814511C,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x0814513C,m4aSoundInit,func_0814513C,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081451B4,m4aSoundMain,func_081451B4,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081451C0,m4aSongNumStart,DispatchIndexedDefinition func_081451C0,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081451EC,m4aSongNumStartOrChange,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145238,m4aSongNumStartOrContinue,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x0814528C,m4aSongNumStop,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081452C0,m4aSongNumContinue,func_081452C0,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081452F4,m4aMPlayAllStop,PrepareRomRestartB func_081452F4,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145320,m4aMPlayContinue,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x0814532C,m4aMPlayAllContinue,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145358,m4aMPlayFadeOut,ApplyContextRequest func_08145358,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145368,m4aMPlayFadeOutTemporarily,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145388,m4aMPlayFadeIn,func_08145388,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081453B0,m4aMPlayImmInit,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081453F8,MPlayExtender,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145510,MusicPlayerJumpTableCopy,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145514,ClearChain,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145528,Clear64byte,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x0814553C,SoundInit,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145608,SampleFreqSet,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081456AC,m4aSoundMode,func_081456AC,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145744,SoundClear,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145798,m4aSoundVSyncOff,PrepareRomRestartA func_08145798,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081457FC,m4aSoundVSyncOn,Prepare SaveCall_1457FC SceneOperation_1457fc func_081457FC,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145834,MPlayOpen,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081458AC,MPlayStart,RetailCall_081458ac func_081458AC,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145990,MPlayStop,func_08145990,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081459D0,FadeOutBody,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145A98,TrkVolPitSet,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145B4C,MidiKeyToCgbFreq,func_08145B4C,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145BF4,CgbOscOff,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145C44,CgbModVol,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08145CAC,CgbSound,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081460F8,m4aMPlayTempoControl,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08146120,m4aMPlayVolumeControl,func_08146120,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08146188,m4aMPlayPitchControl,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081461FC,m4aMPlayPanpotControl,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08146264,ClearModM,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x08146284,m4aMPlayModDepthSet,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x081462F8,m4aMPlayLFOSpeedSet,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby"
+function,0x0814636C,MP2K_event_memacc,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x081464C4,MP2K_event_xcmd,func_081464C4,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x081464E4,MP2K_event_xxx,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x081464F8,MP2K_event_xwave,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x08146540,MP2K_event_xtype,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x08146554,MP2K_event_xatta,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x08146568,MP2K_event_xdeca,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x0814657C,MP2K_event_xsust,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x08146590,MP2K_event_xrele,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x081465A4,MP2K_event_xiecv,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x081465B0,MP2K_event_xiecl,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x081465BC,MP2K_event_xleng,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x081465D0,MP2K_event_xswee,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x081465E4,MP2K_event_null,,,sure,"Public name: m4a (MP2K) sound driver, same order and code as m4a_1.s in pret/pokeruby: the extension commands as in SAT-R/sa2"
+function,0x081465E8,StepPaletteFade,AdvancePaletteFade CoreLibrary42_001465E8 func_081465E8,src/graphics/palette/step_palette_fade.c,sure,Every colour a bit closer to gPaletteFades
+function,0x08146864,StepPaletteRotation,CoreLibrary42_00146864 func_08146864,src/graphics/palette/step_palette_rotation.c,sure,Moves a range of colours around by one or more places
+function,0x08146BB0,StepPaletteScroll,func_08146BB0,src/graphics/palette/step_palette_scroll.c,sure,Moves a range by one place and adds the next colour of a list
+function,0x08146C8C,StepPaletteFrames,func_08146C8C,src/graphics/palette/step_palette_frames.c,sure,Copies the next set of colours of an array
+function,0x08146D38,StepPaletteSequence,func_08146D38,src/graphics/palette/step_palette_sequence.c,sure,Copies the next set of colours through a list of pointers
+function,0x08146DC8,StopPaletteEffectsInRange,CoreLibrary42_00146DC8 RemoveOrTrimType1Intervals func_08146DC8,src/graphics/palette/stop_palette_effects_in_range.c,sure,Before a new effect: stops or shortens those in the way
+function,0x08146E54,AddPaletteFade,BeginRangeTransition CoreLibrary42_00146E54 CreatePaletteFadeRange func_08146E54,src/graphics/palette/add_palette_fade.c,sure,From the current colours to gPaletteFades
+function,0x08146FB8,AddPaletteRotation,CreateNativeRangeRequest func_08146FB8,src/graphics/palette/add_palette_rotation.c,sure,See StartPaletteRotation
+function,0x08147068,AddPaletteScroll,func_08147068,src/graphics/palette/add_palette_scroll.c,sure,See StartPaletteScroll
+function,0x08147124,AddPaletteFrames,UpstreamEntry_147124 func_08147124,src/graphics/palette/add_palette_frames.c,sure,See StartPaletteFrames
+function,0x081471E0,AddPaletteSequence,func_081471E0,src/graphics/palette/add_palette_sequence.c,sure,See StartPaletteSequence
+function,0x08147288,UpdatePaletteEffects,func_08147288,src/graphics/palette/update_palette_effects.c,sure,Each V-blank: one step of every effect; frees finished ones that ask for it
+function,0x0814731C,FadePaletteByScale,CoreLibrary42_0014731C func_0814731C,src/graphics/palette/fade_palette_by_scale.c,sure,Each colour times scale / 256
+function,0x081473E4,FadePaletteByScales,BeginConstantRangeTransition CoreFrontier_001473E4 func_081473E4,src/graphics/palette/fade_palette_by_scales.c,sure,"A scale for red, green and blue"
+function,0x081474BC,FadeToScaledColors,UpstreamEntry_1474BC func_081474BC,src/graphics/palette/fade_to_scaled_colors.c,sure,Given colours times three scales; no caller
+function,0x081475A4,AddToPalette,CoreLibrary42_001475A4 func_081475A4,src/graphics/palette/add_to_palette.c,sure,At once; the old colours can come back with restore
+function,0x0814774C,MakeSepiaColors,CoreLibrary42_0014774C func_0814774C,src/graphics/palette/make_sepia_colors.c,sure,"Gray, then warmer"
+function,0x081477DC,GetGrayOfColor,func_081477DC,src/graphics/palette/get_gray_of_color.c,sure,"30, 59 and 11 percent"
+function,0x08147830,MixColors,BlendSaturatedRgb5 CoreLibrary42_00147830 func_08147830,src/graphics/palette/mix_colors.c,sure,Two colours with weights of 16
+function,0x081478DC,LightenColor,func_081478DC,src/graphics/palette/lighten_color.c,sure,Toward white by some 16ths
+function,0x08147958,DarkenColor,func_08147958,src/graphics/palette/darken_color.c,sure,Toward black by some 16ths
+function,0x081479DC,InitializePaletteEffects,func_081479DC,src/graphics/palette/initialize_palette_effects.c,sure,"gPaletteBuffer, gPaletteFades and the heap of the effects"
+function,0x08147A2C,DisposePaletteEffects,func_08147A2C,src/graphics/palette/dispose_palette_effects.c,sure,No caller
+function,0x08147A44,UploadPalette,CoreLibrary42_00147A44 UploadPaletteBufferDma0 func_08147A44,src/graphics/palette/upload_palette.c,sure,"gPaletteBuffer to palette memory, each V-blank"
+function,0x08147A7C,FadePaletteToBlack,BeginTransitionVariant CoreDependency29_00147A7C Fade func_08147A7C,src/graphics/palette/fade_palette_to_black.c,sure,All target colours 0
+function,0x08147AD0,FadePaletteToWhite,BeginTransition CoreDependency29_00147AD0 Fade RetailCall_08147ad0 StartRange func_08147AD0,src/graphics/palette/fade_palette_to_white.c,sure,All target colours 0x7FFF
+function,0x08147B28,FadePaletteToGray,CoreLibrary42_00147B28 func_08147B28,src/graphics/palette/fade_palette_to_gray.c,sure,GetGrayOfColor
+function,0x08147BA4,FadePaletteToSepia,CoreLibrary42_00147BA4 func_08147BA4,src/graphics/palette/fade_palette_to_sepia.c,sure,The three scales of MakeSepiaColors
+function,0x08147C2C,FadePaletteToTint,CoreLibrary42_00147C2C func_08147C2C,src/graphics/palette/fade_palette_to_tint.c,sure,Gray times three scales
+function,0x08147CC0,FadePaletteToColor,CoreLibrary42_00147CC0 func_08147CC0,src/graphics/palette/fade_palette_to_color.c,sure,All colours become one
+function,0x08147D2C,FadePaletteToColors,BeginActorPaletteRange BeginSavedRangeTransition BeginSavedTransition CoreFrontier_00147D2C Palette RetailCall_08147d2c func_08147D2C,src/graphics/palette/fade_palette_to_colors.c,sure,Given colours
+function,0x08147D94,FadePaletteToMix,CoreLibrary42_00147D94 func_08147D94,src/graphics/palette/fade_palette_to_mix.c,sure,MixColors with one colour
+function,0x08147E28,FadeToMixedColors,Imported_08147E28_20261030 func_08147E28,src/graphics/palette/fade_to_mixed_colors.c,sure,Given colours mixed with one colour; no caller
+function,0x08147EC8,FadePaletteLighter,CoreLibrary42_00147EC8 RetailCall_08147EC8 func_08147EC8,src/graphics/palette/fade_palette_lighter.c,sure,LightenColor
+function,0x08147F50,FadePaletteDarker,CoreLibrary42_00147F50 func_08147F50,src/graphics/palette/fade_palette_darker.c,sure,DarkenColor
+function,0x08147FD8,StartPaletteRotation,CoreFrontier_00147FD8 CreateBattleRangeRequest func_08147FD8,src/graphics/palette/start_palette_rotation.c,sure,-1 times is for ever; direction 0 is up
+function,0x08148034,StartPaletteScroll,CoreLibrary42_00148034 func_08148034,src/graphics/palette/start_palette_scroll.c,sure,Colours from a list come in at one end
+function,0x08148084,StartPaletteFrames,UpstreamEntry_148084 func_08148084,src/graphics/palette/start_palette_frames.c,sure,No caller
+function,0x081480C4,StartPaletteSequence,UpstreamEntry_1480C4 func_081480C4,src/graphics/palette/start_palette_sequence.c,sure,No caller
+function,0x08148104,ScaleColors,TransformPalette func_08148104,src/graphics/palette/scale_colors.c,sure,"ScaleColor for an array, one scale"
+function,0x0814814C,ScaleColorsRgb,func_0814814C,src/graphics/palette/scale_colors_rgb.c,sure,"ScaleColor for an array, three scales"
+function,0x081481AC,MakeGrayColors,func_081481AC,src/graphics/palette/make_gray_colors.c,sure,Plain average
+function,0x08148214,TintColors,func_08148214,src/graphics/palette/tint_colors.c,sure,TintColor for an array
+function,0x08148274,MixColorArray,func_08148274,src/graphics/palette/mix_color_array.c,sure,MixColors for an array with one colour
+function,0x081482D4,LightenColors,ApplyBufferOperation func_081482D4,src/graphics/palette/lighten_colors.c,sure,LightenColor for an array
+function,0x08148318,DarkenColors,MapDefinitionValues func_08148318,src/graphics/palette/darken_colors.c,sure,DarkenColor for an array
+function,0x0814835C,FillColors,func_0814835C,src/graphics/palette/fill_colors.c,sure,One colour
+function,0x08148384,ScaleColor,CoreLibrary42_00148384 ScaleRangeColour func_08148384,src/graphics/palette/scale_color.c,sure,"Each part times scale / 256, at most 31"
+function,0x081483EC,TintColor,CoreLibrary42_001483EC func_081483EC,src/graphics/palette/tint_color.c,sure,Average of the three parts times three scales
+function,0x0814846C,IsPaletteEffect,Registered39_0014846C func_0814846C,src/graphics/palette/is_palette_effect.c,sure,The pointer is still in the list
+function,0x08148498,StopPaletteEffect,CoreFrontier_00148498 func_08148498,src/graphics/palette/stop_palette_effect.c,sure,Takes it out and frees it
+function,0x081484CC,FreeFinishedPaletteEffect,CoreFrontier_001484CC ReleaseActorPaletteRange ReleaseCompletedRange ReleaseCompletedRangeRequest ReleaseTransitionToken RetailCall_081484CC RetailCall_081484cc func_081484CC,src/graphics/palette/free_finished_palette_effect.c,sure,"Returns 0 if it was finished and is now freed, else the effect"
+function,0x08148518,PausePaletteEffect,func_08148518,src/graphics/palette/pause_palette_effect.c,sure,State 1 to 2
+function,0x0814852C,ResumePaletteEffect,func_0814852C,src/graphics/palette/resume_palette_effect.c,sure,State 2 to 1
+function,0x08148540,StopAllPaletteEffects,CleanupPalette ResetSceneResources func_08148540,src/graphics/palette/stop_all_palette_effects.c,sure,Frees all
+function,0x08148588,PauseAllPaletteEffects,func_08148588,src/graphics/palette/pause_all_palette_effects.c,sure,No caller
+function,0x081485AC,ResumeAllPaletteEffects,func_081485AC,src/graphics/palette/resume_all_palette_effects.c,sure,No caller
+function,0x081485D0,GetPaletteEffectState,func_081485D0,src/graphics/palette/get_palette_effect_state.c,sure,"0 finished, 1 running, 2 paused; no caller"
+function,0x081485D4,IsPaletteEffectFinished,IsRangeRequestComplete IsTransitionTokenComplete RetailCall_081485d4 func_081485D4 sub_081485D4,src/graphics/palette/is_palette_effect_finished.c,sure,State 0
+function,0x081485E8,GetPaletteEffectKind,func_081485E8,src/graphics/palette/get_palette_effect_kind.c,sure,"Fade 1, rotation 2, scroll 4, frames 8, sequence 16; no caller"
+function,0x08148600,FreePaletteEffectWhenDone,ActivateTransition Flag MarkActorPaletteHandle QueueTransition RefreshFade func_08148600,src/graphics/palette/free_palette_effect_when_done.c,sure,Flag 8
+function,0x0814860C,SetPaletteRotationDurations,func_0814860C,src/graphics/palette/set_palette_rotation_durations.c,likely,A time for each step; no caller
+function,0x0814862C,SetPaletteRotationDistance,UpstreamEntry_14862C func_0814862C,src/graphics/palette/set_palette_rotation_distance.c,likely,Places per step; no caller
+function,0x0814863C,SetPaletteEffectDurations,func_0814863C,src/graphics/palette/set_palette_effect_durations.c,likely,The same for scrolls and frames; no caller
+function,0x08148684,SetPaletteFadeWithBackdrop,func_08148684,src/graphics/palette/set_palette_fade_with_backdrop.c,sure,Whether the first colour of each 16 takes part; no caller
+function,0x081486A8,SetPaletteEffectLoop,func_081486A8,src/graphics/palette/set_palette_effect_loop.c,sure,Flag 4; no caller
+function,0x081486C8,SetPaletteFadeHalfSpeed,ConfigureTransitionFlags Registered39_001486C8 func_081486C8,src/graphics/palette/set_palette_fade_half_speed.c,sure,Every second frame only
+function,0x08148704,SetPaletteFadePhases,CoreLibrary42_00148704 func_08148704,src/graphics/palette/set_palette_fade_phases.c,sure,Only in chosen frames of four
+function,0x08148738,GetPaletteEffect,CoreLibrary42_00148738 GetRangeRequestNode PrepareRangeRemoval func_08148738,src/graphics/palette/get_palette_effect.c,sure,Returns its argument
+function,0x0814873C,GetPaletteEffectHandle,CoreLibrary42_0014873C ReturnInitializedRecord func_0814873C,src/graphics/palette/get_palette_effect_handle.c,sure,Returns its argument
+function,0x08148740,StepPaletteFadeAtSpeed,CoreLibrary42_00148740 func_08148740,src/graphics/palette/step_palette_fade_at_speed.c,sure,StepPaletteFade unless this frame is left out
+function,0x08148788,SetPathCellFromMap,func_08148788,src/battle/path-search/set_path_cell_from_map.c,sure,"Height and walkability of a map square, for the search"
+function,0x08148830,ResetPathSearchQueue,CoreLibrary42_00148830 ResetBattleFrameCounters func_08148830,src/battle/path-search/reset_path_search_queue.c,sure,Before the searches of a turn
+function,0x08148860,QueuePathSearch,CoreFrontier_00148860 QueueBattleMovementCallback QueueRecordWork func_08148860,src/battle/path-search/queue_path_search.c,sure,"Search with its number of steps, in a tree by that number"
+function,0x08148914,RunQueuedPathSearches,AdvanceRecordWork CoreFrontier_00148914 DistributePathSearchBudget func_08148914,src/battle/path-search/run_queued_path_searches.c,sure,Shares an amount of steps among the queued searches
+function,0x08148A08,IgnorePathSearch,func_08148A08,src/battle/path-search/ignore_path_search.c,likely,Empty
+function,0x08148A0C,TracePath,TraceBattlePathSegment func_08148A0C,src/battle/path-search/trace_path.c,sure,"From the goal back to the start; number of squares, or -1"
+function,0x08148A98,SplitLongPathSteps,ParityUpstream_08148A98 RetailCall_08148a98 func_08148A98,src/battle/path-search/split_long_path_steps.c,sure,Adds the square in the middle of a jump over a gap
+function,0x08148B60,StepPathSearch,AdvancePathSearchWithinBudget CoreLibrary42_00148B60 func_08148B60,src/battle/path-search/step_path_search.c,sure,"Reads the map, then spreads from the start: climb, drop and cost limits. 0 when done"
+function,0x08149130,GetPathSearches,GetBattleObjectStatePool,src/battle/path-search/path_searches.c,sure,The array that InitializePathSearches got; no caller
+function,0x0814913C,GetPathSearchOffset,BattleObjectIndexOffset func_0814913C,,sure,2442 bytes each
+function,0x0814914C,InitializePathSearches,InitializeBattleObjectStatePool func_0814914C,src/battle/path-search/initialize_path_searches.c,sure,Array and count
+function,0x08149194,SetPathCellBlocked,SetBattleGridCellFlag,src/battle/path-search/set_path_cell_blocked.c,likely,Mark that ends TracePath; no caller
+function,0x081491C0,SetPathCell,InitializeBattleGridCell SetGridCell func_081491C0,src/battle/path-search/set_path_cell.c,sure,Height and flags of one square
+function,0x08149230,SetPathSearchLimits,SetBattleObjectAuxiliaryBytes func_08149230,src/battle/path-search/set_path_search_limits.c,sure,"Climb, drop, cost and start square"
+function,0x08149268,RestartPathSearchIfStarted,ClearActiveBattleObjectTransientState,src/battle/path-search/restart_path_search_if_started.c,likely,No caller
+function,0x081492A8,RestartPathSearch,ClearBattleObjectTransientState func_081492A8,src/battle/path-search/restart_path_search.c,sure,"Keeps the array entry, begins again"
+function,0x081492D0,GetPath,TraceBattlePathUntilCellType15 func_081492D0,src/battle/path-search/get_path.c,sure,Squares from the start to a goal; returns their number
+function,0x08149368,IsPathSearchDone,IsBattleObjectStateFour IsObjectReady QueryBattleObjectStateFour RetailCall_08149368 func_08149368,src/battle/path-search/is_path_search_done.c,sure,Phase 4
+function,0x08149384,IsSquareReachable,GetBattleCoordinateOccupant func_08149384,src/battle/path-search/is_square_reachable.c,sure,The search has reached this square
+function,0x081493AC,GetPathCost,GetBattleCoordinateValue func_081493AC,src/battle/path-search/get_path_cost.c,sure,Cost to reach a square
+function,0x081493C0,AllocatePathSearch,SelectAvailableBattleObject func_081493C0,src/battle/path-search/allocate_path_search.c,sure,First unused entry; there is no check for a full array
+function,0x0814941C,FreePathSearch,ClearBattleObjectStateFlag func_0814941C,src/battle/path-search/free_path_search.c,sure,The entry can be used again
+function,0x08A38A2C,ClearBytes,,src/engine/memory/byte_ranges.c,sure,Runs from RAM at 0x03005E78; called through gClearBytes
+function,0x08A38A60,FillBytes,,,sure,Called through gFillBytes
+function,0x08A38A9C,CopyBytes,,,sure,Called through gCopyBytes
+function,0x08A38D24,ResolveObjectPriorities,Embedded42_00A38D24 func_08A38D24,src/graphics/objects/resolve_object_priorities.c,likely,Parts of map objects that overlap a part behind something get its priority; runs from RAM
+function,0x08A38EA0,IsSpriteOnScreen,Embedded42_00A38EA0 func_08A38EA0,src/graphics/objects/is_sprite_on_screen.c,sure,Any part of a sprite is visible; runs from RAM
+function,0x08A38FC8,GetSpritePartBounds,DecodeSpriteBounds Embedded42_00A38FC8,src/graphics/objects/get_sprite_part_bounds.c,sure,Rectangle of each part of a sprite; runs from RAM
+function,0x08A390F4,IsObjectBehind,TaskOrderComparison func_08A390F4,src/graphics/objects/is_object_behind.c,likely,Order of map objects by two coordinates and priority; runs from RAM
+function,0x08A3915C,DrawSpriteWithPriorities,ParityUpstream_08A3915C func_08A3915C,src/graphics/objects/draw_sprite_with_priorities.c,sure,DrawSprite with a priority for each part; runs from RAM
+function,0x08A39458,AppendMappedSpriteParts,Embedded42_00A39458 EmitSpriteEntries func_08A39458,src/graphics/objects/append_mapped_sprite_parts.c,sure,AppendSpriteParts with tile numbers from a list; runs from RAM
+function,0x08A39774,InsertObjectByDepth,Embedded42_00A39774 func_08A39774,src/graphics/objects/insert_object_by_depth.c,sure,Binary tree in the order of IsObjectBehind; runs from RAM
+function,0x08A397D8,DrawMappedSprite,Embedded42_00A397D8 func_08A397D8,src/graphics/objects/draw_mapped_sprite.c,sure,"Main list, AppendMappedSpriteParts; runs from RAM"
+function,0x08FE1638,GetShiftedRegister,UpstreamEntry_FE1638 func_08FE1638,src/debug-monitor/get_shifted_register.c,likely,shifted_reg_val in GDB's arm-tdep.c; see docs/debug-monitor-toolchain.md
+function,0x08FE176C,PlantStepBreakpoint,DebugMonitorPlantStep_FE176C func_08FE176C,src/debug-monitor/plant_step_breakpoint.c,sure,Writes a breakpoint over the next instruction and keeps the old one
+function,0x08FE1810,IsConditionMet,DebugMonitorCondition_FE1810 func_08FE1810,src/debug-monitor/is_condition_met.c,sure,The 15 conditions of ARM code against the saved status
+function,0x08FE18F0,GetNextThumbAddress,UpstreamEntry_FE18F0 func_08FE18F0,src/debug-monitor/get_next_thumb_address.c,sure,thumb_get_next_pc in GDB
+function,0x08FE1B04,GetNextArmAddress,DebugMonitorNextPc_FE1B04 func_08FE1B04,src/debug-monitor/get_next_arm_address.c,sure,arm_get_next_pc in GDB
+function,0x08FE1EC8,PlantNextStep,DebugMonitorStep_FE1EC8 func_08FE1EC8,src/debug-monitor/plant_next_step.c,sure,Breakpoint at the next instruction of either kind
+function,0x08FE1F04,HandleStepBreakpoint,UpstreamEntry_FE1F04 func_08FE1F04,src/debug-monitor/handle_step_breakpoint.c,sure,"Takes the breakpoint away, or goes on inside a range"
+function,0x08FE1FCC,EndStep,DebugMonitorEndStep_FE1FCC func_08FE1FCC,src/debug-monitor/end_step.c,sure,Interrupts on again and flags clear
+function,0x08FE211C,DetectFlashCartridge,DebugMonitorFlashProbe_FE211C func_08FE211C,src/debug-monitor/detect_flash_cartridge.c,sure,Maker and device of the development cartridge
+function,0x08FE2250,EraseFlashCartridgeBottomBoot,DebugMonitorFlashErase_FE2250 func_08FE2250,src/debug-monitor/erase_flash_cartridge_bottom_boot.c,likely,First device: eight small blocks at the start
+function,0x08FE2380,EraseFlashCartridgeTopBoot,DebugMonitorFlashErase_FE2380 func_08FE2380,src/debug-monitor/erase_flash_cartridge_top_boot.c,likely,Second device: eight small blocks at the end
+function,0x08FE24B4,FillMonitorMemory,DebugMonitorFill_FE24B4 func_08FE24B4,src/debug-monitor/fill_monitor_memory.c,sure,Any range with one byte; 16-bit writes at odd ends
+function,0x08FE2614,EraseFlashCartridge,UpstreamEntry_FE2614 func_08FE2614,src/debug-monitor/erase_flash_cartridge.c,sure,By the device that DetectFlashCartridge found
+data,0x020084D4,gCurrentMusic,data_020084D4 gTrackedContextState,,sure,"Number of the song, 0xFFFF for none"
+data,0x020084D8,gSoundEnabled,data_020084D8 gContextGate,,sure,"Bit 0 music, bit 1 effects"
+data,0x02008FF0,gCurrentTasks,BoundAllocationContextCell data_02008FF0 gCurrentTaskGroup,,sure,The list that UpdateTasks is running
+data,0x02009188,gOptionsMenu,SavedOptionsContext data_02009188 gSavedOptionsContext root,,sure,Work area of the options menu
+data,0x0200F2A0,gMusicPlayer,data_0200F2A0 gFixedContext,,sure,First m4a player
+data,0x0200F2E0,gSoundPlayer1,data_0200F2E0,,sure,Second m4a player
+data,0x0200F320,gSoundPlayer2,data_0200F320,,sure,Third m4a player
+data,0x0200F370,gFlash,SaveStorageDevice data_0200F370,,sure,Name as in pret/pokeruby; 0 when there is no flash chip
+data,0x0200F390,gTitleResult,BattleRuleWorkspace Import_08130FBC_BattleState MissionMenu PoolStorage SceneRuntime SceneRuntimeState SceneState data_0200F390 gBattleChoiceView gBattleFrameInput gBattleWorkspaceMode gContent167Supervisor gContentEntryContinuation gContext gNativeMenuTransition gPhase gRuleWorkspace gScene gScene171Supervisor gSceneActive gSceneHandoffMode gSceneRequest gSceneRuntime gSceneRuntimeBase gSceneSelectionRuntimeView gSceneSystem gSceneTransitionControl gSelectionRequest gSelectionStatus gTransitionMode gTransitionTransient g_resolver_0200F390 g_state_0200F390 scene_mode transition,,likely,Step that the title or the opening wants next
+data,0x0200F3A0,gTitleRoutines,data_0200F3A0 gContentEntryTasks gTask,,sure,One slot
+data,0x0200F3B0,gTitleWork,ActiveState CurrentSceneResourceContext ctx data_0200F3B0 scene_workspace,,sure,Work area of the title and of the opening
+data,0x0200F3BC,gOpeningHeap,data_0200F3BC gContentEntryChildStates,,sure,InitializeOpeningHeap
+data,0x0201C3C8,gTitleHeap,data_0201C3C8 gMenuScenePool,,sure,InitializeTitleHeap
+data,0x03000000,gKeys,BattleChoiceInput Input InputState KeyState NativeInputWords_03000000 data_03000000 gDisplayDefaults gInput gInputSnapshot gInputState gKeyRecord gMenuKeyShadow gMenuKeys gMissionKeys gProgressionKeys_03000000 gSavedCursorKeys gTransitionIwram keys scene_input_state scene_keys wait_target,,sure,"held, pressed, repeat and the repeat times; ReadKeys"
+data,0x03000020,gSpriteCounts,data_03000020 gRecordPoolHeadC,,sure,"Main sprite list, one count for each buffer"
+data,0x03000028,gSpriteBuffer,data_03000028 gRecordBankIndex,,sure,Buffer of the front and the main list that is being filled
+data,0x03000030,gSprites,data_03000030 gRecordPool128A,,sure,"Main sprite list, 2 x 128 entries"
+data,0x03000830,gGameModeRoutines,data_03000830,,sure,"One routine for each game mode, filled by UpdateGameMode"
+data,0x03000860,gSaveSequence,gHighestSaveVersion,,sure,Number of the newest save in flash; the next one gets one more
+data,0x03000870,gLinkPacketOut,data_03000870,,sure,16 bytes for the other side
+data,0x03000880,gVBlankRoutines,Callbacks data_03000880 gCallbackSystem gRosterSecondaryGroup,,sure,Four routines that OnVBlank runs
+data,0x03000890,gVBlankJobs,gCallbackSlots g_state_03000890,,sure,Four places for StartVBlankJob
+data,0x030008B0,gBackground2,DialogState DisplayA Gfx MenuDescriptor MenuLayerC MenuTileLayer NameDialogText NativeDefaultRowLayer NativeMenuLayer NativePairWindowLayer NativeRowBufferWorkspace NativeSceneIconLayer NativeTextFontPreset OverlayLayerB ResourceBankA SavedTransitionBuffers ScenePrimaryMapTargets TileLayer TransferBank data_030008B0 dialog_resource display display_state gContent167Display gDefinitionDisplay gDialogFirstData gDialogOutput gDisplay gDisplayControl gEffectSurfaceConfig gFeedback gFontA gFontWorkspace gLayer2 gMissionNumericFeedback gMissionRuntime gNativeSelectionRuntime gNativeShopWindowRenderA gNativeWindowLayerA gPanelAssets gPrimaryLayer gRamChannelDescriptor2 gRuntimeInterface gSelectionOutput gSelectionPanel gSelectionRuntimeWords gSurface gSurfaceA gTextChannel gTextWorkspace gTransferState gWindowA graphics_context mission_display,,sure,"Background 2: registers, size, tiles and map"
+data,0x030008D0,gIntrTable,data_030008D0,,sure,Handlers in the order that intr_main tests
+data,0x03000940,gDisplayRegisters,AuthoredStageDisplay CadencedDisplayFlags CurveStageDisplay DescriptorDisplayFlags DisplayControl DisplayControlShadow DisplayShadow DisplayShadowControl Import_080E87C0_DisplayBytes Import_080EB740_DisplayBytes IndexedDisplayFlags MenuDisplayShadow MotionGateDisplayFlags PairDisplayShadow PlayerPreferences ResourceTransitionDisplayFlags RetailDisplayShadow SavedTransitionShadow SceneDisplayShadow SequenceDisplayShadow StageDisplayFlags TransitionShadow TwoStageDisplayFlags data_03000940 display_control display_shadow gBackgroundFlags gBattleState gBattleStateFlags gDefinitionDisplayShadow gDisplay gDisplayControl gDisplayFlags gDisplayShadow gNativeShopWindowShadow gRestoredBattleState gRosterWorkingRegion gSceneControl gSceneDisplay gSceneDisplayFlags gSequenceDisplay g_control_flags_03000940 sequenceDisplayShadow shadow,,sure,"Copy of the display registers, from display control to blend brightness"
+data,0x03000990,gBackground3,DisplayB MenuExternalLayer NameDialogStyle NameEditorSurface OverlayLayerA RenderState ResourceBankB SceneSecondaryMapTargets SecondaryDialogState TextLayer TransferBankB data_03000990 dialog_auxiliary gContent167SecondaryDisplay gDefinitionSecondaryDisplay gDialogSecondData gDialogState gFontB gLayer3 gNativeShopWindowRenderB gNativeWindowLayerB gNativeWindowRuntime gRamChannelDescriptor3 gRegistrationGraphics_03000990 gSceneGraphicBytes_03000990 gSecondaryLayer gSelectionState gSelectionTextWorkspace gSurfaceB gWindowB palette_context,,sure,Background 3
+data,0x030009C4,gSoftReset,data_030009C4,,sure,1 if the marker of ClearMemoryAtBoot survived
+data,0x030009C8,gExistingSaves,gPresentSaveSlots,,sure,Bit for each save
+data,0x030009CC,gLastSaveSlot,LastReadSaveSlot data_030009CC gCurrentSaveSlot,,sure,Save that was written or read last
+data,0x030009D0,gLinkReceivedBefore,data_030009D0,,sure,gLinkReceived of the frame before
+data,0x03000E10,gMainRoutines,data_03000E10 gDmaProcessMode,,sure,Three routines that UpdateFrame runs; the first halfword is 1 while the main loop is late
+data,0x03000E50,gInterruptEnable,data_03000E50,,sure,The mask that intr_main sets while it runs a handler
+data,0x03000E58,gLinkReceived,data_03000E58,,sure,What ExchangePackets returned: 3 when both sides answered
+data,0x03000E60,gBackground0,MenuLayerA data_03000E60 gBackgroundRoot gRamChannelDescriptor0 gWindowC scene_buffers,,sure,Background 0
+data,0x03000E80,gBackground1,CurrentSceneState MenuLayerB data_03000E80 gRamChannelDescriptor1 gRegistrationPrompt_03000E80 gSurfaceD gWindowD scene_buffers_second,,sure,Background 1
+data,0x03000EA0,gInterrupts,data_03000EA0 gInterruptState,,sure,Copies of the interrupt and display status registers
+data,0x03000EB4,gVBlankCount,data_03000EB4 gSaveSectorScanStartValue,,sure,One more for each V-blank. Emulator
+data,0x03000ED0,gSystem,data_03000ED0 scene_status,,sure,"Reset code, frame count of the clock, and whether clock and keys run"
+data,0x03000EE0,gInterruptCode,data_03000EE0 gStartupRecordStorage,,sure,RAM copy of intr_main
+data,0x03002780,gLinkPacketsIn,data_03002780,,sure,16 bytes from each side
+data,0x030027B0,gSaveSectors,data_030027B0 gSaveSectorMap,,sure,"For each of the 16 sectors: save in the high byte, part in the low byte; 0xFFFF if free"
+data,0x030027D8,gSaveScreen,DialogResourceRoot NativeRestoreCursorRoot data_030027D8 gSavePairContext gSaveRestoreContext gSaveWindowContext,,sure,Work area of the save and load screens
+data,0x030027E0,gVBlankRoutine2,data_030027E0,,likely,"List with one slot, run after gVBlankRoutines"
+data,0x0300280C,gOpeningSkipped,data_0300280C gInitializationByte280C gLocalFlag local_exit_flag,,sure,1 after START in the opening; the title then has no flying letters
+data,0x0300284C,gLoadScreenOrigin,data_0300284C gContentEntryDisplayMode gInitializationByte284C,,likely,"0 from the title, 1 from the world map, 2 back to the title"
+data,0x03002890,gLinkMessageIn,data_03002890 gLinkReceive,,sure,Last message of the other side
+data,0x030028A0,gLink,contextFlags context_flags data_030028A0 gLinkStatus gTransitionTimer,,sure,State of the link cable
+data,0x03002B50,gLinkMessageOut,data_03002B50 gLinkTransmit,,sure,Message to send
+data,0x03002BB0,gDecodedSize,data_03002BB0,,sure,Bytes written by DecodeDictionaryEntry
+data,0x03002BB8,gDecodeOutput,data_03002BB8,,sure,Output of DecodeDictionaryEntry
+data,0x03002BBC,gSavedDisplayControl,data_03002BBC,,sure,Display control register during OnVBlank
+data,0x03002BC0,gDmaReserved,data_03002BC0 gDmaChannelBusy,,sure,Channels that nobody may use; 1 is for sound
+data,0x03002BC8,gDmaFillValue,data_03002BC8 gDmaFixedSourceValue,,sure,Source of the fills
+data,0x03002BCC,gDmaQueue,data_03002BCC gDmaQueueHead,,sure,First request
+data,0x03002BD0,gHBlankDmaRequests,data_03002BD0 gDmaPendingChannels,,sure,For the next frame
+data,0x03002C10,gHBlankDmas,data_03002C10 gDmaActiveChannels,,sure,Running
+data,0x03002C50,gFrontSpriteCounts,data_03002C50 gRecordPoolHeadA,,sure,Front sprite list
+data,0x03002C58,gFrontSprites,data_03002C58 gRecordPool48A,,sure,"Front sprite list, 2 x 48 entries"
+data,0x03002F58,gLateSpriteBuffer,data_03002F58 gRecordPoolUseFlag,,sure,Buffer of the upper and the back list that is being filled
+data,0x03002F60,gUpperSpriteCounts,data_03002F60 gRecordPoolHeadB,,sure,Upper sprite list
+data,0x03002F68,gUpperSprites,data_03002F68 gRecordPool32A,,sure,"Upper sprite list, 2 x 32 entries"
+data,0x03003168,gBackSpriteCounts,data_03003168 gRecordPoolHeadD,,sure,Back sprite list
+data,0x03003170,gBackSprites,data_03003170 gRecordPool16A,,sure,"Back sprite list, 2 x 16 entries"
+data,0x03003270,gSpriteMatrixUsed,data_03003270 gRecordSlotUsed,,sure,2 x 32 flags
+data,0x030032B0,gSpriteMatrices,data_030032B0 gRecordEntries,,sure,2 x 32 matrices
+data,0x030034B0,gRandomSeed,g_state_030034B0,,sure,State of NextRandom
+data,0x030034B8,gGameModeTop,data_030034B8,,sure,Current entry of gGameModeStack
+data,0x030034C0,gGameModeStack,data_030034C0,,sure,Two entries
+data,0x030034D0,gGameModeDepth,data_030034D0,,sure,Entries in use
+data,0x030034D1,gGameModeFirstStep,data_030034D1,,sure,First step for the next mode
+data,0x030034D2,gGameModeRequest,data_030034D2,,sure,"0xFFFF nothing, 0xFFFE back, bit 15 replace"
+data,0x030034D4,gGameMode,data_030034D4,,sure,The mode that runs. Emulator
+data,0x03003860,gPaletteBuffer,RosterPaletteSnapshot data_03003860 gCurrentCopiedState gLayerContext gLiveCopiedState gNativePaletteShadow gRegistrationCopyBytes_03003860 gScenePalette gScenePaletteBuffer gScenePhase gScratch gSequencePalette gTransitionPaletteControl scene_palette_buffer,,sure,"256 background and 256 sprite colours, copied to palette memory each V-blank"
+data,0x03003A60,gSpritePalette,ActorPaletteBank data_03003A60 gPaletteData gPaletteShadow gRecordCopyBuffer gUnitTaskPalettes,,sure,Second half of gPaletteBuffer
+data,0x03003C60,gPaletteEffects,data_03003C60 gRangeRequestPool,,sure,Heap and first effect
+data,0x03003C68,gPaletteEffectHeap,data_03003C68,,sure,512 bytes
+data,0x03003E68,gPaletteFades,data_03003E68 gSavedRangeRows,,sure,"For each of the 512 colours: target, and steps of red, green and blue"
+data,0x03005668,gPaletteEffectsBusy,data_03005668,,sure,UpdatePaletteEffects does not start twice
+data,0x03005F30,gPathSearchQueue,gMovementWorkQueue g_state_03005F30,,sure,16 entries in a tree
+data,0x03006168,gPathSearchCount,data_03006168,,sure,InitializePathSearches
+data,0x0300616C,gPathSearches,data_0300616C,,sure,InitializePathSearches
+data,0x08149510,gSpriteSizes,data_08149510,,sure,Width and height by shape and size
+data,0x08149568,gSineTable,data_08149568 g_table_08149568,,sure,256 * sine for 320 steps of 1/256 turn
+data,0x08149FF8,gSaveSignature,SaveSignature,,sure,First bytes of a save
+data,0x0814BB48,gSongs,gSongTable g_table_0814BB48,,sure,"Header, player and priority of each song and sound"
+data,0x0836D470,gDmaRegisters,data_0836D470 gDmaHardwareChannels,,sure,Registers of the four channels
+data,0x0836D4B8,gClearBytes,ActionClearCell ClearBattleActionMemory ClearBytes ClearBytesCell ClearEffectSequence ClearEquipmentCounters ClearFollowupMemory ClearMemory ClearMenuHeapMemory ClearMenuMemory ClearMissionRecord ClearOwnerCommandMemory ClearPairContextCell ClearPreviewWord ClearRuleCandidate ClearSelectionBytes ClearWidgetCallbackCell IndexedStageInitializer InitializeDescriptor ManagedDialogClearCallback MenuClearCallback NativeDefaultRowClear NativeMenuClear NativePairClear SavedTransitionClear UnitAreaInitializers clear_bytes clear_callback data_0836D4B8 gBattleCallbackContextClear gBattleGridCellPayloadTemplate gBattlePhaseClear gBattleRecordClear gBattleRecordClearFunction gClearBytesFunction gClearBytesRoutine gClearDispatchWord_0836D4B8 gClearMemory gClearMethod gClearRoutine gClearSelectionBytes gContent167Clear gDialogBufferInitializer gDmaRamInitRoutineAddress gIWRAMClear gMissionClear gMissionClearEntry gMissionInventoryClear gMissionReservationClear gModeSceneClearBytes gMovementContextClear gNativeClearBytes gNativeClearRoutine gRetentionMissionClear gRuntimeClear gSceneClearRoutine gTurnContextClear gUnitClearFunction g_callbacks_0836D4B8 g_clear_0836D4B8,,sure,Address of ClearBytes in RAM
+data,0x0836D4BC,gCopyBytes,ActionCopyCell CopyBattleRecordBytes CopyBytes CopyDispatch CopyEquipmentItems CurrentCopyRoutine NamePageCopyRoutine NativeDescriptorCopy NativeGlyphCopySlot OverlayByteCopy PairBlockCopyCell RecordCopyCell SavedTransitionCopy ScenePaletteCopySlot SceneResourceFormat copy_bytes copy_options data_0836D4BC gCopyBytesRoutine gCopyBytesTarget gCopyMethod gCopyRecordMemory gCopyRoutine gCopySelectionBytes gCopyTemplate gDescriptorCopy gEquipmentCopyEntry_0836D4BC gMemoryCopy gNativeTextCopy gRecordCopy gTurnUnitCopy g_copy_0836D4BC,,sure,Address of CopyBytes in RAM
+data,0x0836D4C0,gFillBytes,ScenePaletteFillSlot data_0836D4C0 fill_bytes,,sure,Address of FillBytes in RAM
+data,0x0836D4D4,gOptionDefinitions,gSavedOptionDefinitions g_table_0836D4D4,,sure,Ten rows of the options menu
+data,0x0836D5A4,gBattleEventCommands,g_table_0836D5A4,,sure,Length and function of each command
+data,0x08393318,gCrc32Table,SaveChecksumTable g_table_08393318,,sure,UpdateCrc32
+data,0x0851BA4E,gDefaultSettings,gDefaultSavedSettings gInitialSaveTemplate g_table_0851BA4E,,sure,Settings of a new game
+data,0x089A5CF8,gPaletteEffectSteps,data_089A5CF8,,sure,Function for each kind of effect
+data,0x089A5D3C,gPathDirections,data_089A5D3C,,sure,Four directions of StepPathSearch
+data,0x08A1A908,gBattleEventScripts,g_table_08A1A908,,sure,Two levels of 16-bit offsets

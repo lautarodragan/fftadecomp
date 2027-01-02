@@ -1,6 +1,6 @@
 
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 typedef struct TaskNode TaskNode;
 typedef void (*TaskCallback)(TaskNode *,u16 *,void *);
 struct OffsetQueueEvent {u16 phase,unknown02;void *actor;u8 unknown08[12];s16 definition_id;u16 variant;u8 unknown18[4];};
@@ -27,12 +27,12 @@ extern TaskNode *PollDefinitionEffect(TaskNode *);
 extern u32 QueryDefinitionTargets(void *,u16,u16,TaskNode *);
 extern void ConfigureResourceCoordinates(u8,u8,u16,s16,s16);
 extern void *CreateResource(u8,const void *,u16,u8);
-extern u16 ReadDisplayMask(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void LoadCoordinateResource(const void *,u8,u8,s32,s32,u32);
 extern TaskNode *CreateAuxiliary(const void *,TaskNode *);
 extern TaskNode *CreatePaletteSequence(const void *,TaskNode *);
 extern TaskNode *CreateDefinitionObject(u8,u8,u8,TaskNode *);
-extern u32 ReadLowDisplayMask(u8);
+extern u32 GetFirstBlendTargetBit(u8);
 extern struct ObjectFieldPair *GetDefinitionObjectData(TaskNode *);
 extern void UpdateDefinitionObject(TaskNode *);
 extern TaskNode *CreateSequenceStage(const void *,u8,u16,u16,TaskNode *);
@@ -42,7 +42,7 @@ extern void UpdateCoordinateResource(const void *,u8,s32,s32);
 extern u32 QueryDefinitionTargetAvailability(void *,u16);
 extern u32 PollDefinitionTaskArray(TaskNode **,u16);
 extern void *GetDefinitionTarget(void *,u8);
-extern TaskNode *CreateOppositePhaseChild(TaskCallback,u16,const void *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const void *,TaskNode *);
 extern void RunAuthoredTargetOffsetChild(TaskNode *,u16 *,void *);
 extern TaskNode *PollAuxiliary(TaskNode *);
 extern void *PollResource(void *,u8);
@@ -83,7 +83,7 @@ s32 AdvanceAuthoredTargetOffsetQueue(TaskNode *parent,struct OffsetQueueEvent *e
   }
   ConfigureResourceCoordinates(0,2,0,120,32);
   work->resource=CreateResource(0,gResource,1002,7);
-  SHADOW.display|=ReadDisplayMask(2);
+  SHADOW.display|=GetBackgroundDisplayBit(2);
   LoadCoordinateResource(gCoordinateResource,1,3,0,32,0);
   work->auxiliary=CreateAuxiliary(gAuxiliary,parent);
   work->palettes[0]=CreatePaletteSequence(gPaletteA,parent);
@@ -99,9 +99,9 @@ s32 AdvanceAuthoredTargetOffsetQueue(TaskNode *parent,struct OffsetQueueEvent *e
   SHADOW.win1h_lo=0;
   SHADOW.win1v_hi=0;
   SHADOW.win1v_lo=160;
-  SHADOW.winin_lo=63&~ReadLowDisplayMask(2);
-  SHADOW.winin_hi=63&~ReadLowDisplayMask(2);
-  SHADOW.winout_lo=63&~ReadLowDisplayMask(3);
+  SHADOW.winin_lo=63&~GetFirstBlendTargetBit(2);
+  SHADOW.winin_hi=63&~GetFirstBlendTargetBit(2);
+  SHADOW.winout_lo=63&~GetFirstBlendTargetBit(3);
   SHADOW.display|=0x6000;
   table=&gOffsetsA;
   data=GetDefinitionObjectData(objects[0]);
@@ -149,7 +149,7 @@ s32 AdvanceAuthoredTargetOffsetQueue(TaskNode *parent,struct OffsetQueueEvent *e
   if(--work->repeat_delay!=0) break;
   data.ordinal=work->cursor_or_delay;
   data.target=GetDefinitionTarget(work->actor,work->cursor_or_delay);
-  work->children[work->cursor_or_delay]=CreateOppositePhaseChild(RunAuthoredTargetOffsetChild,32,&data,parent);
+  work->children[work->cursor_or_delay]=CreateTask(RunAuthoredTargetOffsetChild,32,&data,parent);
   work->repeat_delay=40;
   ++work->cursor_or_delay;
   if(work->cursor_or_delay==work->count) ++event->phase;
@@ -163,8 +163,8 @@ s32 AdvanceAuthoredTargetOffsetQueue(TaskNode *parent,struct OffsetQueueEvent *e
   work->resource=PollResource(work->resource,0);
   if(work->resource!=0) break;
   if((u8)PollPaletteArray(work->palettes,2)==0) break;
-  SHADOW.display&=~ReadDisplayMask(2);
-  SHADOW.display&=~ReadDisplayMask(3);
+  SHADOW.display&=~GetBackgroundDisplayBit(2);
+  SHADOW.display&=~GetBackgroundDisplayBit(3);
   SHADOW.display&=0x9fff;
   work->objects[0]=PollDefinitionObject(work->objects[0]);
   if(work->objects[0]!=0) break;

@@ -14,26 +14,26 @@
  * calls this, stores the result back and compares it with zero.
  *
  * The state test and the update are separate functions in the ROM, right
- * before this one: 0x080DBA3C is `if (IsTaskStateTwo(x)) return 1; return 0;`
- * and 0x080DBA50 is a wrapper around RemoveCurrentGroupTask.  agbcc inlined both of
+ * before this one: 0x080DBA3C is `if (IsTaskDone(x)) return 1; return 0;`
+ * and 0x080DBA50 is a wrapper around DestroyTask.  agbcc inlined both of
  * them here, and the inlined test is what puts the `movs r0, #1` /
  * `movs r0, #0` pair in the middle of this function: the helper answers 1 or
  * 0, so the answer has to be materialised before the caller can test it.
- * The wrapper around RemoveCurrentGroupTask leaves no trace of its own, so it is only
+ * The wrapper around DestroyTask leaves no trace of its own, so it is only
  * there to keep the shape of the original source.
  */
 
 #include "abi/upstream/shubshub/ffta.h"
 
 /* Answers 1 when the object's state field says 2. */
-extern u32 IsTaskStateTwo(const void *object) __asm__("func_08005BB0");
+extern u32 IsTaskDone(const void *object);
 /* Removes the task subtree from the current group. */
-extern void RemoveCurrentGroupTask(void *object) __asm__("func_08005B58");
+extern void DestroyTask(void *object);
 
 /* The ROM's 0x080DBA3C. */
 static inline u8 EffectTaskIsStateTwo(const void *object)
 {
-    if (IsTaskStateTwo(object))
+    if (IsTaskDone(object))
         return 1;
     return 0;
 }
@@ -41,7 +41,7 @@ static inline u8 EffectTaskIsStateTwo(const void *object)
 /* The ROM's 0x080DBA50. */
 static inline void RemoveEffectTaskFromCurrentGroup(void *object)
 {
-    RemoveCurrentGroupTask(object);
+    DestroyTask(object);
 }
 
 void *PollAndReleaseEffectTask(void *object) __asm__("func_080DBA5C");

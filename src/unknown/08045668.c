@@ -11,7 +11,7 @@ extern u16 *NativeLayerCell(u32,u32,u32,u32);
 extern u32 LoadWindowLabelTiles(void*,u16,u32);
 extern void WriteSequentialNativeTiles(u32,u16*,u32,u32);
 extern void WriteNativeTilePairs(u32,u16*,u16,u16,u16);
-extern void CopyNativeHalfwords(const void*,void*,u32);
+extern void CpuSet(const void*,void*,u32);
 
 void InitializeNativeListCaptionWindow(void) __asm__("CoreRegion_00045668");
 void InitializeNativeListCaptionWindow(void)
@@ -68,5 +68,5 @@ void InitializeNativeListCaptionWindow(void)
     zero_target=&zero;
     /* Preserve address-before-zero and the independently formed CpuSet source. */
     *zero_target=0;
-    CopyNativeHalfwords(&zero,(void *)0x0600afe0,0x01000d00);
+    CpuSet(&zero,(void *)0x0600afe0,0x01000d00);
 }

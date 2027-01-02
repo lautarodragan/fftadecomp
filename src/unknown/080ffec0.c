@@ -48,7 +48,7 @@ extern const u8 data_088F06B0[];
 extern const u8 data_0894DAA0[];
 extern const u8 data_0839E698[];
 extern const u8 data_0839E678[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 extern void *func_080E03F8(void *, const void *, u8, u8, const s16 *, void *);
 extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);
@@ -62,7 +62,7 @@ extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080D4704(const void *, void *);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D3E9C(const void *, void *);
 extern u8 func_080D8924(void *, u8, u16, void *);
 extern void *func_080DD4A4(void *, u8);
@@ -131,10 +131,10 @@ u32 func_080FFEC0(void *task, TaskDescriptor *descriptor, CallbackState *state)
         func_080D49FC(0, 2, 0, state->x, state->y);
         state->effect_object = func_080D4B64(0, data_088F06B0, 0x320, 6);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         state->script_child = func_080D3E9C(data_0894DAA0, task);
         state->record_child = func_080DFD8C(data_0839E698, 1, 4, 0, task);
@@ -182,10 +182,10 @@ u32 func_080FFEC0(void *task, TaskDescriptor *descriptor, CallbackState *state)
         if (state->effect_object)
             break;
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags &= ~mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         state->script_child = func_080D3F08(state->script_child);
         if (state->script_child)

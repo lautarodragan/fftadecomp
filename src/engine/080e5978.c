@@ -72,17 +72,17 @@ extern void *func_080E05DC(void *);
 extern u8 func_080D8858(void *, u16);
 extern void *func_080DD4A4(void *, u8);
 extern void *func_080DD748(void *, s16 *, s16 *, s16 *);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *);
 extern void *func_080D3E9C(const void *, void *);
-extern void func_08003620(u8);
+extern void SetDisplayMode(u8);
 extern u8 func_080DD580(void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void func_080D73AC(const void *, u8, u8, s16, s16, u8);
 extern void func_080D6E30(const void *, u8, s16, s16, s16, s16, u16);
 extern void *func_080D4704(const void *, void *);
 extern void *func_080D4774(void *);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
 extern void func_080E064C(InterpolationState *);
@@ -142,14 +142,14 @@ u32 func_080E5978(void *task, Descriptor080E5978 *descriptor,
              * (0x080E5A78). */
             fill_source = &fill;
             *fill_source = 0x7FFF;
-            func_0814186C(fill_source, data_03003920, 0x01000010);
+            CpuSet(fill_source, data_03003920, 0x01000010);
         }
         payload->children_task = func_080D6098(payload->x, payload->y, 0, 0,
                                                3, payload->children,
                                                data_08397150, task);
         payload->resource_task = func_080D3E9C(data_0894D8A8, task);
         payload->countdown = 8;
-        func_08003620(1);
+        SetDisplayMode(1);
         count = 3;
         if (!func_080DD580(object))
             count = 2;
@@ -179,9 +179,9 @@ u32 func_080E5978(void *task, Descriptor080E5978 *descriptor,
         payload->first_task = func_080D4774(payload->first_task);
         if (payload->first_task != 0)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         func_080D7220(data_088F54E0, 1, 3, payload->x, payload->y, 0);
-        func_08003620(0);
+        SetDisplayMode(0);
         payload->first_task = func_080D4704(data_08949808, task);
         descriptor->phase++;
         break;
@@ -289,7 +289,7 @@ u32 func_080E5978(void *task, Descriptor080E5978 *descriptor,
         payload->resource_task = func_080D3F08(payload->resource_task);
         if (payload->resource_task != 0)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(3);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
         payload->second_resource_task = func_080D4774(
             payload->second_resource_task);
         if (payload->second_resource_task != 0)

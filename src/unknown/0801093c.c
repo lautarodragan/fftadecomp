@@ -50,7 +50,7 @@ typedef struct {
 typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
 extern SpritePool0801093C gSpritePool;
-extern BufferCopier const data_0836D4BC[];
+extern BufferCopier const gCopyBytes[];
 extern const Sprite0801093C data_08149828;
 /* src/0801075C.c declares index as u16; this caller's `movs #1; negs` for -1
  * is what an s16 parameter produces (a u16 prototype loads 0xFFFF from the
@@ -76,7 +76,7 @@ Sprite0801093C *func_0801093C(u8 list, const void *data, u32 arg2, u16 frame,
 {
     Sprite0801093C *sprite = find_free_slot();
 
-    data_0836D4BC[0](sprite, &data_08149828, sizeof(*sprite));
+    gCopyBytes[0](sprite, &data_08149828, sizeof(*sprite));
     if (flags & 2) {
         sprite->data = data;
         sprite->current = data;

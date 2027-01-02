@@ -55,17 +55,17 @@ typedef struct {
 extern DispatchState *g_state_03002810;
 extern DispatchList data_03000E30;
 extern Table data_03002720;
-extern u16 data_03000000[];
-extern u16 data_03003860[];
+extern u16 gKeys[];
+extern u16 gPaletteBuffer[];
 extern u8 data_02003CB0[];
-extern u8 data_03000990[];
-extern u8 data_030008B0[];
+extern u8 gBackground3[];
+extern u8 gBackground2[];
 extern u8 data_0201F465, data_0201F466, data_0201F467;
 
 extern void func_0804C044(void);
 extern void func_0804C834(void *, s32);
 extern void func_08038324(void);
-extern void func_08006AF8(Table *, u8, void (*)(void), u8);
+extern void SetRoutineAtStep(Table *, u8, void (*)(void), u8);
 extern void func_080358B0(u32);
 extern void func_08035844(u32);
 extern void func_08031708(u8);
@@ -75,9 +75,9 @@ extern void func_08037428(void);
 extern u16 UpdateDialog(void);
 extern void ContinueDialog(void);
 extern s8 GetDialogChoice(void);
-extern void func_08141540(u16);
+extern void PlaySound(u16);
 extern void func_08031714(void);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern void func_0804BDDC(u8, u8);
 extern void func_08038B58(void);
 extern void func_080365B8(void);
@@ -99,7 +99,7 @@ void func_08035174(void *unused, u8 *state)
         func_08038324();
         for (i = 0; i < 5; i++)
             g_state_03002810->entries[i].active = 0;
-        func_08006AF8(&data_03002720, 3, func_0804C044, 1);
+        SetRoutineAtStep(&data_03002720, 3, func_0804C044, 1);
         func_080358B0(1);
         g_state_03002810->modes[1] = 0;
         g_state_03002810->timer = 8;
@@ -108,11 +108,11 @@ void func_08035174(void *unused, u8 *state)
         *state = 0x2b;
         break;
     case 5:
-        if (data_03000000[1] & 1) {
+        if (gKeys[1] & 1) {
             func_08035844(0);
             func_08031708(0x80);
-            StartDialog(data_02003CB0, 1, 0x2a, data_03000990,
-                          data_030008B0, 2, 6, 24, 4, 0x30d);
+            StartDialog(data_02003CB0, 1, 0x2a, gBackground3,
+                          gBackground2, 2, 6, 24, 4, 0x30d);
             SetDialogCursorTile(-0x120);
             *state = 6;
         } else {
@@ -123,7 +123,7 @@ void func_08035174(void *unused, u8 *state)
         if (UpdateDialog() != 0) {
             ContinueDialog();
             if (GetDialogChoice() == 0) {
-                func_08141540(0x69);
+                PlaySound(0x69);
                 g_state_03002810->timer = 0;
                 data_0201F466 = 0xff;
                 data_0201F465 = 0xff;
@@ -138,7 +138,7 @@ void func_08035174(void *unused, u8 *state)
         break;
     case 0x2b:
         if (--g_state_03002810->timer == 0) {
-            func_0814186C(g_state_03002810->palette, data_03003860, 0x100);
+            CpuSet(g_state_03002810->palette, gPaletteBuffer, 0x100);
             *state = data_0201F465;
             data_0201F465 = data_0201F466;
         } else {
@@ -149,7 +149,7 @@ void func_08035174(void *unused, u8 *state)
         if (--g_state_03002810->timer == 0) {
             func_080358B0(1);
             g_state_03002810->modes[1] = 30;
-            func_0814186C(g_state_03002810->palette, data_03003860, 0x100);
+            CpuSet(g_state_03002810->palette, gPaletteBuffer, 0x100);
             *state = data_0201F465;
             data_0201F465 = data_0201F466;
         } else {
@@ -159,7 +159,7 @@ void func_08035174(void *unused, u8 *state)
     case 0x2d:
         if (++g_state_03002810->timer > 7) {
             clear = 0;
-            func_0814186C(&clear, data_03003860, 0x01000200);
+            CpuSet(&clear, gPaletteBuffer, 0x01000200);
             *state = data_0201F465;
             data_0201F465 = data_0201F466;
         } else {

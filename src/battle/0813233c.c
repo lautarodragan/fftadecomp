@@ -32,7 +32,7 @@ struct Effect {
 };
 
 extern const struct Effect data_083A87B0[];
-extern u32 func_08002804(void);
+extern u32 NextRandom(void);
 extern u8 func_080CD8FC(const void *object);
 extern void func_080CDD88(void *object, u8 enabled);
 extern s32 func_0812D7FC(const Object *source, const Object *target, u8 average, s16 *kind);
@@ -49,7 +49,7 @@ void func_0813233C(struct ActionState *state)
         state->flags |= 0x100;
     } else {
         threshold = (s16)func_0812D7FC(state->source, state->target, 0, &kind) * 10;
-        roll = (s16)func_08002804() % 1001;
+        roll = (s16)NextRandom() % 1001;
         if (threshold >= roll) {
             if (kind <= 0)
                 state->target->field_18 = 1;

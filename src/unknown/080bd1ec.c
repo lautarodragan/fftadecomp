@@ -26,7 +26,7 @@ extern void func_08029544(u32 operation);
 extern u16 UpdateDialog(void);
 extern s8 GetDialogChoice(void);
 extern void ContinueDialog(void);
-extern u32 func_0813B0D4(u8 selector, void *buffer);
+extern u32 SaveGame(u8 selector, void *buffer);
 
 static inline void push_option(OptionState *state, u16 option)
 {
@@ -63,7 +63,7 @@ u8 func_080BD1EC(OptionState *state)
         state->selection = 1;
         break;
     case 7:
-        state->flag = func_0813B0D4(2, g_state_02000000);
+        state->flag = SaveGame(2, g_state_02000000);
         ContinueDialog();
         pop_option(state);
         break;

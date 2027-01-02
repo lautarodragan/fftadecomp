@@ -78,9 +78,9 @@ extern const ItemMetadata g_table_0855AE4C[];
  * 0xFFF1-0xFFF7, and 0xFFFF picks row 7; data_085295D4 (src/080D2F78.c)
  * starts after it. */
 extern const u16 data_08529494[][20];
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
-extern void (*data_0836D4BC)(void *destination, const void *source, u32 size);
-extern u32 func_08002804(void);
+extern void (*gClearBytes[])(void *, u32);
+extern void (*gCopyBytes)(void *destination, const void *source, u32 size);
+extern u32 NextRandom(void);
 extern u8 func_08036330(u8 selector);
 extern u8 func_080C9540(u16 bitIndex);
 extern u8 func_080C95A8(u16 index);
@@ -91,7 +91,7 @@ extern void func_080CF51C(void);
 extern void func_080CF690(void);
 extern void func_080CF7F4(void);
 extern u16 PickRandomLawCard(void);
-extern s32 func_08142950(s32 first, s32 second);
+extern s32 __modsi3(s32 first, s32 second);
 
 /* The array search of find_free_item for one id (src/080D2DE0.c walks the
  * list instead); the ROM tests its zero result at 0x080CFD3A-0x080CFD3C. */
@@ -165,7 +165,7 @@ static inline void remove_item(Item *item)
             next->previous = previous;
         g_state_02000000.head = next;
     }
-    g_callbacks_0836D4B8[0](node->item, sizeof(*node->item));
+    gClearBytes[0](node->item, sizeof(*node->item));
     node->item = 0;
 }
 
@@ -176,7 +176,7 @@ static inline void append_item(Item *free_item, const Item *source)
     ItemNode *free_node;
     ItemNode *node;
 
-    data_0836D4BC(free_item, source, sizeof(*free_item));
+    gCopyBytes(free_item, source, sizeof(*free_item));
     free_node = find_node(0);
     node = g_state_02000000.head;
     if (node != 0) {
@@ -269,28 +269,28 @@ void func_080CFCD0(u8 initialize)
             continue;
 
         item = &data_03002850;
-        g_callbacks_0836D4B8[0](item, sizeof(*item));
+        gClearBytes[0](item, sizeof(*item));
         item->id = id;
         item->countdown = metadata->field_10;
         item->status = 2;
         item->unknown_03 = metadata->field_0E ? metadata->field_0E : 0xFF;
-        item->field_06 = func_08142950((s16)func_08002804(), 310);
+        item->field_06 = __modsi3((s16)NextRandom(), 310);
         if (metadata->unknown_22 == 0xFFFF)
             item->unknown_08 =
-                data_08529494[7][(s16)func_08142950((s16)func_08002804(), 20)];
+                data_08529494[7][(s16)__modsi3((s16)NextRandom(), 20)];
         else if (metadata->unknown_22 > 0xFFF0)
             item->unknown_08 =
                 data_08529494[metadata->unknown_22 - 0xFFF1]
-                             [(s16)func_08142950((s16)func_08002804(), 20)];
+                             [(s16)__modsi3((s16)NextRandom(), 20)];
         else
             item->unknown_08 = metadata->unknown_22;
         if (metadata->unknown_24 == 0xFFFF)
             item->unknown_0A =
-                data_08529494[7][(s16)func_08142950((s16)func_08002804(), 20)];
+                data_08529494[7][(s16)__modsi3((s16)NextRandom(), 20)];
         else if (metadata->unknown_24 > 0xFFF0)
             item->unknown_0A =
                 data_08529494[metadata->unknown_24 - 0xFFF1]
-                             [(s16)func_08142950((s16)func_08002804(), 20)];
+                             [(s16)__modsi3((s16)NextRandom(), 20)];
         else
             item->unknown_0A = metadata->unknown_24;
         if (metadata->unknown_26 == 0xFF)
@@ -309,7 +309,7 @@ void func_080CFCD0(u8 initialize)
             if (free_item != 0) {
                 ItemNode *free_node;
 
-                data_0836D4BC(free_item, item, sizeof(*free_item));
+                gCopyBytes(free_item, item, sizeof(*free_item));
                 free_node = find_node(0);
                 if (g_state_02000000.head != 0) {
                     free_node->item = free_item;

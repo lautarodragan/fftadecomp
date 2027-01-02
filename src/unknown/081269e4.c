@@ -35,9 +35,9 @@ typedef struct {
     Interpolation081269E4 second;
 } Payload081269E4;
 
-extern void func_08007620(Interpolation081269E4 *, s32, s32, s32, s32);
-extern void func_080076F4(Interpolation081269E4 *);
-extern u32 func_08007894(const void *);
+extern void InitializeLine16(Interpolation081269E4 *, s32, s32, s32, s32);
+extern void StepLine16(Interpolation081269E4 *);
+extern u32 IsLineDone16(const void *);
 
 u32 func_081269E4(void *task, Descriptor081269E4 *descriptor,
                   Payload081269E4 *payload)
@@ -51,9 +51,9 @@ u32 func_081269E4(void *task, Descriptor081269E4 *descriptor,
             first = descriptor->first_target;
             second = descriptor->second_target;
             duration = descriptor->duration;
-            func_08007620(&payload->first, g_control_flags_03000940.bldalpha_lo,
+            InitializeLine16(&payload->first, gDisplayRegisters.bldalpha_lo,
                           0, first, duration);
-            func_08007620(&payload->second, g_control_flags_03000940.bldalpha_hi,
+            InitializeLine16(&payload->second, gDisplayRegisters.bldalpha_hi,
                           0, second, duration);
         }
         break;
@@ -63,12 +63,12 @@ u32 func_081269E4(void *task, Descriptor081269E4 *descriptor,
         {
             u32 first_done, second_done;
 
-            func_080076F4(&payload->first);
-            func_080076F4(&payload->second);
-            g_control_flags_03000940.bldalpha_lo = payload->first.current;
-            g_control_flags_03000940.bldalpha_hi = payload->second.current;
-            first_done = func_08007894(&payload->first);
-            second_done = func_08007894(&payload->second);
+            StepLine16(&payload->first);
+            StepLine16(&payload->second);
+            gDisplayRegisters.bldalpha_lo = payload->first.current;
+            gDisplayRegisters.bldalpha_hi = payload->second.current;
+            first_done = IsLineDone16(&payload->first);
+            second_done = IsLineDone16(&payload->second);
             if (first_done && second_done)
                 descriptor->phase = 0x102;
         }

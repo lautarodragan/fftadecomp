@@ -63,7 +63,7 @@ extern const u8 data_0894AAB0[];
 extern const u8 data_083A2BF0[];
 extern const u8 data_083A2C24[];
 extern const u8 data_083A2C08[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void func_080D38B4(void);
@@ -80,7 +80,7 @@ extern void func_080D7468(const void *, u8, s16, s16);
 extern void func_080107D4(void *, s16, s16, u8);
 extern void *func_080D3F08(void *);
 extern u8 func_080E0690(struct InterpolationState *);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void RemoveSprite(void *);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
@@ -140,18 +140,18 @@ u32 func_0810E44C(void *task, struct Descriptor *descriptor, struct Payload *pay
         if (!func_080E0690(&payload->y_motion))
             break;
         {
-            u32 mask = func_080035A8(3);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(3);
+            gDisplayRegisters &= ~mask;
         }
         RemoveSprite(payload->object);
         payload->object = 0;
         func_080D49FC(0, 2, 0, payload->x, payload->y);
         payload->sprite = func_080D4B64(0, data_088EF6CC, 876, 7);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         payload->resource_task = func_080D3E9C(data_0894D69C, task);
         payload->first_task = func_080D4704(data_0894A0E8, task);
@@ -169,8 +169,8 @@ u32 func_0810E44C(void *task, struct Descriptor *descriptor, struct Payload *pay
         if (payload->sprite)
             break;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         if (func_080D48DC(&payload->first_task, 2))
             descriptor->phase++;

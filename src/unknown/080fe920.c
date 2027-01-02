@@ -56,7 +56,7 @@ extern const u8 data_08949AC8[];
 extern const u8 data_0839DDD4[];
 extern const u8 data_0839DDEC[];
 extern const u8 data_0839DE0C[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void func_080D38B4(void);
@@ -70,7 +70,7 @@ extern void *func_080DD4A4(void *, u8);
 extern void *func_080DD748(void *, s16 *, s16 *, u32);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080D4704(const void *, void *);
 extern u8 func_080DD580(void *);
@@ -154,10 +154,10 @@ u32 func_080FE920(void *task, Descriptor080FE920 *descriptor, Payload080FE920 *p
         func_080D49FC(0, 2, 0, payload->x, payload->y);
         payload->resource = func_080D4B64(0, data_088EF09C, 0x3b9, 6);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         payload->controller = func_080D3E9C(data_0894D7E4, task);
         payload->child_2c = func_080D4704(data_08949AA0, task);
@@ -184,8 +184,8 @@ u32 func_080FE920(void *task, Descriptor080FE920 *descriptor, Payload080FE920 *p
         if (payload->resource != 0)
             break;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         payload->controller = func_080D3F08(payload->controller);
         if (payload->controller != 0)

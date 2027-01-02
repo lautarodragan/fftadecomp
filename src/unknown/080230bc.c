@@ -8,9 +8,9 @@ extern void UpdateRosterProgressFlags(void);
 extern void WriteSaveByte(u16 index,u8 value);
 extern void SetGameFlag(u16 flag,u16 value);
 extern void ResetUnitBattleFields(struct UnitRecord *,int count);
-extern void ResetSerialTimerIrq(void);
-extern void QueuePersistentContentRequest(u16 identifier);
-extern void CopySaveHalfword2194To2192AndSetFlag21F(void);
+extern void StopLink(void);
+extern void QueueStoryScene(u16 identifier);
+extern void StartQueuedStoryScene(void);
 
 #endif
 
@@ -30,7 +30,7 @@ void ResetRosterAndProgressionState(void)
     WriteSaveByte(8,0);
     SetGameFlag(64,0);
     ResetUnitBattleFields((struct UnitRecord *)(gProgressionResetSave + 0x80),24);
-    ResetSerialTimerIrq();
-    QueuePersistentContentRequest(167);
-    CopySaveHalfword2194To2192AndSetFlag21F();
+    StopLink();
+    QueueStoryScene(167);
+    StartQueuedStoryScene();
 }

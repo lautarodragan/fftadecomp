@@ -34,10 +34,6 @@
 .thumb_set PollDefinitionPalette, 0x080d4775
 .global ProjectActorWithDefaultTransition
 .thumb_set ProjectActorWithDefaultTransition, 0x080dd749
-.global ReadDisplayHighMaskWord
-.thumb_set ReadDisplayHighMaskWord, 0x080035a9
-.global ReadDisplayLowMaskWord
-.thumb_set ReadDisplayLowMaskWord, 0x080035d1
 .global ReadProjectedRecordFlag15
 .thumb_set ReadProjectedRecordFlag15, 0x080dd73d
 .global SetDefinitionObjectTaskPosition

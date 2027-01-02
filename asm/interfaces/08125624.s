@@ -12,8 +12,6 @@
 .thumb_set RemoveRecord, 0x080995c1
 .global ResolveSceneUnit
 .thumb_set ResolveSceneUnit, 0x08121cb5
-.global gClearRoutine
-.set gClearRoutine, 0x0836d4b8
 .global gSecondary
 .set gSecondary, 0x02002fc4
 .global gUnits

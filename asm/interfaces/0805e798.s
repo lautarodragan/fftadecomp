@@ -14,7 +14,5 @@
 .thumb_set SetMissionDisplayOptions, 0x0802a2c1
 .global gMissionOperation
 .set gMissionOperation, 0x0200f448
-.global gMissionRuntime
-.set gMissionRuntime, 0x030008b0
 .global gMissionSave
 .set gMissionSave, 0x02000000

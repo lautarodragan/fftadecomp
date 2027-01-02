@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 struct UnitRecord { void *unit; u8 gap[124]; void *context; };
 struct QueryContext { struct UnitRecord *record; u32 first; u32 second; u8 result; u8 mode; u8 reserved[2]; };
-extern const u32 gClearMemory;
+extern const u32 gClearBytes;
 extern void CallR2Trampoline(void *destination, u32 size, u32 routine);
 extern u8 UnitField27HasBit15(const void *unit);
 extern void QueryCallback(void *record, struct QueryContext *query);
@@ -14,7 +14,7 @@ extern void IterateSecond(void *context, void (*callback)(void *, struct QueryCo
 u8 QueryUnitRecordTraversalRule(struct UnitRecord *record, u32 first, u32 second, u8 mode)
 {
     struct QueryContext query;
-    CallR2Trampoline(&query, 16, gClearMemory);
+    CallR2Trampoline(&query, 16, gClearBytes);
     query.record = record;
     query.first = first;
     query.mode = mode;

@@ -72,7 +72,7 @@ extern void *func_080D4704(const void *, void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern u8 func_080D48DC(void **, u16);
 extern void *func_080D3F08(void *);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void func_080DE3BC(void *, u8);
 extern void *func_080DD4B4(void *, u8);
 extern void func_080DC0BC(void *, u8);
@@ -152,7 +152,7 @@ u32 func_080F7720(void *task, Event080F7720 *event, State080F7720 *state)
         if (func_080D48DC(state->layers, 2)) {
             state->transition = func_080D3F08(state->transition);
             if (state->transition == 0) {
-                g_control_flags_03000940.display &= ~func_080035A8(2);
+                gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
                 func_080DE3BC(state->object, 0);
                 event->phase++;
             }

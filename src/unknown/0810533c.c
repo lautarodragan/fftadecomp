@@ -15,7 +15,7 @@ u32 AdvanceTargetPropertyPaletteSequence(TaskNode *parent,PaletteSequenceEvent *
   u32 parameter,enabled;
   const u8 *const *records;
   const u8 *record;
-  CopyBytes(parameters,InitialGroupParameters,5);
+  memcpy(parameters,InitialGroupParameters,5);
   work->variant=event->selector_low+22;
   mode=event->mode;
   work->mode=mode;
@@ -76,10 +76,10 @@ u32 AdvanceTargetPropertyPaletteSequence(TaskNode *parent,PaletteSequenceEvent *
   work->actor_context=ProjectActorWithDefaultTransition(target,&work->x,&work->y,0);
   ConfigureDefinitionCoordinates(0,2,0,(s16)work->x,(s16)work->y);
   work->display_resource=CreateDefinitionResource(0,DisplayResourceRecord,0x3CB,6);
-  mask=ReadDisplayHighBitMask(2);
-  flags=DisplayShadowControl;
+  mask=GetBackgroundDisplayBit(2);
+  flags=gDisplayRegisters;
   flags|=mask;
-  DisplayShadowControl=flags;
+  gDisplayRegisters=flags;
   work->authored=CreateAuthoredSequence(AuthoredSequenceData,parent);
   index=0;
   children=work->palettes;
@@ -103,7 +103,7 @@ u32 AdvanceTargetPropertyPaletteSequence(TaskNode *parent,PaletteSequenceEvent *
   void *resource;
   u32 mask,duration;
   u32 flags;
-  CopyBytes(parameters,PropertySelectors,5);
+  memcpy(parameters,PropertySelectors,5);
   authored=PollAuthoredSequence(work->authored);
   work->authored=authored;
   if(authored!=0) break;
@@ -111,10 +111,10 @@ u32 AdvanceTargetPropertyPaletteSequence(TaskNode *parent,PaletteSequenceEvent *
   resource=PollDefinitionResource(work->display_resource,0);
   work->display_resource=resource;
   if(resource!=0) break;
-  mask=ReadDisplayHighBitMask(2);
-  flags=DisplayShadowControl;
+  mask=GetBackgroundDisplayBit(2);
+  flags=gDisplayRegisters;
   flags&=~mask;
-  DisplayShadowControl=flags;
+  gDisplayRegisters=flags;
   duration=0;
   if((u8)ReadRecordPropertyLowByte(work->target,parameters[work->variant])!=0) {
    duration=40;

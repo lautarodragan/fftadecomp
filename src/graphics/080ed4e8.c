@@ -50,7 +50,7 @@ typedef struct {
     void *closing;
 } Wave080ED4E8;
 
-/* data_08149CE8 holds &g_control_flags_03000940.bg0hofs .. .bg3vofs. */
+/* data_08149CE8 holds &gDisplayRegisters.bg0hofs .. .bg3vofs. */
 typedef struct {
     u16 *registers[8];
 } ScrollRegisters;
@@ -62,11 +62,11 @@ extern void *func_080D9914(u8 first, u8 second, void *parent);
 extern void func_080D9BA8(void *task, u8 value);
 extern void *func_080D9A24(u8 first, u8 second, u8 count, const void *entries, void *parent);
 extern void GetMapBackgrounds(u8 *first, u8 *second);
-extern u16 func_080035F8(u8 layer);
-extern u16 func_080035A8(u8 layer);
-extern void func_080075CC(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
-extern void func_080076A0(LineState *state);
-extern u32 func_08007880(const void *state);
+extern u16 GetFirstBlendTargetBit2(u8 layer);
+extern u16 GetBackgroundDisplayBit(u8 layer);
+extern void InitializeLine(LineState *state, s32 x, s32 y, s32 endX, s32 endY);
+extern void StepLine(LineState *state);
+extern u32 IsLineDone(const void *state);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void func_080D9B38(void *);
 extern void func_080ED308(Wave080ED4E8 *);
@@ -78,9 +78,9 @@ static inline void set_blend_targets(void)
     u8 second;
 
     GetMapBackgrounds(&first, &second);
-    g_control_flags_03000940.bldcnt_lo = 0x40 | func_080035F8(2);
-    g_control_flags_03000940.bldcnt_hi =
-        func_080035F8(first) | func_080035F8(second) | 0x30;
+    gDisplayRegisters.bldcnt_lo = 0x40 | GetFirstBlendTargetBit2(2);
+    gDisplayRegisters.bldcnt_hi =
+        GetFirstBlendTargetBit2(first) | GetFirstBlendTargetBit2(second) | 0x30;
 }
 
 u32 func_080ED4E8(void *owner, Command080ED4E8 *command, Wave080ED4E8 *wave)
@@ -101,10 +101,10 @@ u32 func_080ED4E8(void *owner, Command080ED4E8 *command, Wave080ED4E8 *wave)
         wave->scanline_task = task;
         window = func_080D9A24(0, 16, 0, 0, owner);
         set_blend_targets();
-        g_control_flags_03000940.bldalpha_lo = 0;
-        g_control_flags_03000940.bldalpha_hi = 16;
+        gDisplayRegisters.bldalpha_lo = 0;
+        gDisplayRegisters.bldalpha_hi = 16;
         wave->window = window;
-        func_080075CC(&wave->fade, 160, 0, -31, 30);
+        InitializeLine(&wave->fade, 160, 0, -31, 30);
         wave->active = 1;
         offset = 0;
         for (i = 0; i < 160; i++) {
@@ -118,24 +118,24 @@ u32 func_080ED4E8(void *owner, Command080ED4E8 *command, Wave080ED4E8 *wave)
     case 1:
         break;
     case 0x100:
-        func_080076A0(&wave->fade);
+        StepLine(&wave->fade);
         func_080ED308(wave);
-        if (func_08007880(&wave->fade)) {
+        if (IsLineDone(&wave->fade)) {
             wave->timer = 210;
             func_080D9B38(wave->window);
             command->step++;
         }
         break;
     case 0x101:
-        g_control_flags_03000940.bldalpha_lo = 16;
-        g_control_flags_03000940.bldalpha_hi = 16;
+        gDisplayRegisters.bldalpha_lo = 16;
+        gDisplayRegisters.bldalpha_hi = 16;
         command->step++;
         break;
     case 0x102:
         if (--wave->timer == 0) {
             wave->timer = 10;
-            func_080075CC(&wave->first, 16, 0, 0, 15);
-            func_080075CC(&wave->second, 16, 0, 16, 15);
+            InitializeLine(&wave->first, 16, 0, 0, 15);
+            InitializeLine(&wave->second, 16, 0, 16, 15);
             wave->closing = func_080DFD8C(data_083993B4, 3, 4, 0, owner);
             command->step++;
         }
@@ -144,13 +144,13 @@ u32 func_080ED4E8(void *owner, Command080ED4E8 *command, Wave080ED4E8 *wave)
         for (line = 0; line < 160; line++)
             wave->offsets[line] += 4;
         if (wave->timer == 0 || --wave->timer == 0) {
-            func_080076A0(&wave->first);
-            func_080076A0(&wave->second);
+            StepLine(&wave->first);
+            StepLine(&wave->second);
         }
-        g_control_flags_03000940.bldalpha_lo = wave->first.x;
-        g_control_flags_03000940.bldalpha_hi = wave->second.x;
-        if (func_08007880(&wave->first)) {
-            g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.bldalpha_lo = wave->first.x;
+        gDisplayRegisters.bldalpha_hi = wave->second.x;
+        if (IsLineDone(&wave->first)) {
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
             command->step++;
         }
         break;

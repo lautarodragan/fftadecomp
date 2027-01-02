@@ -75,16 +75,16 @@ extern const u8 data_083A2F10[];
 extern const u8 data_0894AA18[];
 
 extern void *func_080D3AF8(void);
-extern void func_08000B20(void *, u16, u32, u16);
+extern void QueueDmaFill16(void *, u16, u32, u16);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
-extern void func_08003620(u8);
+extern void SetDisplayMode(u8);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
 extern void SetSpriteObjectMode(void *, u8);
 extern void SetSpriteAffine(void *, u8);
 extern void SetSpriteDoubleSize(void *, u8);
 extern void SetSpriteScale(void *, s16, s16, u16);
 extern void func_080E0608(struct InterpolationState *, s16, s16, s16);
-extern u16 func_080035D0(u8);
+extern u16 GetFirstBlendTargetBit(u8);
 extern void *func_080D3EC0(const void *, u16, void *);
 extern void StartBackdrop(void);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
@@ -94,7 +94,7 @@ extern void func_080E064C(struct InterpolationState *);
 extern void func_080107D4(void *, s16, s16, u8);
 extern u8 func_080E0690(struct InterpolationState *);
 extern void RemoveSprite(void *);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void *func_080D4774(void *);
 extern void *func_080D3F08(void *);
 
@@ -107,13 +107,13 @@ u32 func_081104DC(void *task, struct Descriptor *descriptor, struct Payload *pay
         u16 entry;
 
         payload->actor = descriptor->actor;
-        g_control_flags_03000940.bldcnt_lo = 0xEF;
-        g_control_flags_03000940.display &= 0x9FFF;
+        gDisplayRegisters.bldcnt_lo = 0xEF;
+        gDisplayRegisters.display &= 0x9FFF;
         /* Map entry: palette 6, tile 0x3FD, as in merged src/080E0A8C.c: the
          * ROM loads it into r4 before the func_080D3AF8 call and copies it to
          * r1 after it (0x08110536, 0x08110542). */
         entry = 0x63FD;
-        func_08000B20(func_080D3AF8(), entry, (u32)data_06005800, 0x400);
+        QueueDmaFill16(func_080D3AF8(), entry, (u32)data_06005800, 0x400);
         break;
     }
     case 1:
@@ -122,10 +122,10 @@ u32 func_081104DC(void *task, struct Descriptor *descriptor, struct Payload *pay
         descriptor->phase++;
         break;
     case 0x101:
-        g_control_flags_03000940.bldcnt_lo = 0xEF;
+        gDisplayRegisters.bldcnt_lo = 0xEF;
         func_080D7220(data_088F46CC, 0, 2, 0, 0, 0);
-        func_08003620(0);
-        g_control_flags_03000940.bldcnt_lo = 0;
+        SetDisplayMode(0);
+        gDisplayRegisters.bldcnt_lo = 0;
         for (index = 0; index < 11; index++) {
             const struct RotatingDefinition *definition = &data_083A2FD8[index];
             struct RotatingObject *object = &payload->rotating[index];
@@ -153,9 +153,9 @@ u32 func_081104DC(void *task, struct Descriptor *descriptor, struct Payload *pay
             func_080E0608(&object->y_motion, definition->start_y,
                 definition->end_y, 60);
         }
-        g_control_flags_03000940.winout_lo = 0x3F;
-        g_control_flags_03000940.winout_hi = 0x3F & ~func_080035D0(2);
-        g_control_flags_03000940.display |= 0x8000;
+        gDisplayRegisters.winout_lo = 0x3F;
+        gDisplayRegisters.winout_hi = 0x3F & ~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.display |= 0x8000;
         payload->resource_task = func_080D3EC0(data_0894D9D0, 40, task);
         StartBackdrop();
         payload->record_task = func_080DFD8C(data_083A2F10, 1, 4, 0, task);
@@ -233,7 +233,7 @@ u32 func_081104DC(void *task, struct Descriptor *descriptor, struct Payload *pay
             }
         }
         if (finished) {
-            g_control_flags_03000940.display &= ~func_080035A8(2);
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
             *payload->actor = 7;
             descriptor->phase++;
         }

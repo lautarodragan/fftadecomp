@@ -10,10 +10,10 @@
  * (func_08FE1810 loads its jump table as 0x09FE3840, pool word 0x08FE183C,
  * and the table is at 0x08FE1840).  The one from 0x08FE2000 is linked at its
  * ROM address plus 0x01001000: the ARM-to-Thumb veneer at 0x08FE2644 enters
- * func_08FE2614 as 0x09FE3615.  Both reach the monitor's work area at
+ * EraseFlashCartridge as 0x09FE3615.  Both reach the monitor's work area at
  * 0x09FE2000, the first program's run address (pool words 0x08FE1F30 and
  * 0x08FE2584).  The single step follows GDB's ARM code (gdb/arm-tdep.c):
- * func_08FE1638 is shifted_reg_val, and func_08FE18F0 does the work of
+ * func_08FE1638 is shifted_reg_val, and GetNextThumbAddress does the work of
  * thumb_get_next_pc.
  *
  * The monitor keeps the stopped CPU's registers as words at fixed addresses:
@@ -33,23 +33,23 @@ extern u32 DebugMonitorRegisters[] asm("g_debugMonitorRegisters09FE2100");
 extern u32 DebugMonitorStatus asm("g_debugMonitorStatus09FE2140");
 #define DBG_CPSR (DebugMonitorStatus)
 
-/* Monitor flags; bit 2 steps over calls (tested for BL by func_08FE18F0 at
- * 0x08FE19D8 and by the ARM decoder func_08FE1B04 at 0x08FE1B32). */
+/* Monitor flags; bit 2 steps over calls (tested for BL by GetNextThumbAddress at
+ * 0x08FE19D8 and by the ARM decoder GetNextArmAddress at 0x08FE1B32). */
 extern u16 DebugMonitorFlags asm("g_debugMonitorFlags09FE20F0");
 #define DBG_FLAGS (DebugMonitorFlags)
 
 /* The IME bit the monitor saves before it turns interrupts off: its
  * hand-written Thumb code stores IME & 1 here (0x08FE0406) and then clears
- * bit 0 of IME (0x08FE040C); func_08FE1FCC ORs it back in. */
+ * bit 0 of IME (0x08FE040C); EndStep ORs it back in. */
 extern u16 DebugMonitorSavedIme asm("g_debugMonitorSavedIme09FE20F4");
 #define DBG_SAVED_IME (DebugMonitorSavedIme)
 
 /* The halfword argument of the host's command.  It follows the command
  * number at 0x09FE20B0, by which the monitor's hand-written dispatcher
  * indexes its command table at 0x09FE2274 (ldrh at 0x08FE0504).
- * func_08FE2614 selects one of its two erase routines by it (0x08FE2618),
- * the fill command func_08FE24B4 reads its low byte as the fill value
- * (0x08FE24C6), and func_08FE1F04 tests its bit 15 (0x08FE1F56). */
+ * EraseFlashCartridge selects one of its two erase routines by it (0x08FE2618),
+ * the fill command FillMonitorMemory reads its low byte as the fill value
+ * (0x08FE24C6), and HandleStepBreakpoint tests its bit 15 (0x08FE1F56). */
 extern u16 DebugMonitorCommandArgument asm("g_debugMonitorCommandArgument09FE20B2");
 #define DBG_CMD_ARG (DebugMonitorCommandArgument)
 

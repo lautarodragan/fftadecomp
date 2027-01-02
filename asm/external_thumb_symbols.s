@@ -25,10 +25,14 @@
 .global WriteZeroPaddedNumber
 .thumb_set WriteZeroPaddedNumber, 0x080142dd
 .endif
-.global FormatHalfwordToDecimalAscii
-.thumb_set FormatHalfwordToDecimalAscii, 0x08002fb9
-.global CountNullTerminatedBytes
-.thumb_set CountNullTerminatedBytes, 0x081444b9
+.ifndef OMIT_FormatUnsignedDecimal
+.global FormatUnsignedDecimal
+.thumb_set FormatUnsignedDecimal, 0x08002fb9
+.endif
+.ifndef OMIT_strlen
+.global strlen
+.thumb_set strlen, 0x081444b9
+.endif
 .global CountStatusRecordsWithBits0And1
 .thumb_set CountStatusRecordsWithBits0And1, 0x080cecf5
 .ifndef OMIT_CountSelectedRecordFlags
@@ -59,32 +63,54 @@
 .equ gMissionRewardModifiers, 0x08521214
 .global gMissionRewardLinkHead
 .equ gMissionRewardLinkHead, 0x020028c8
-.global NextRandom15
-.thumb_set NextRandom15, 0x08002805
-.global RunTaskGroup
-.thumb_set RunTaskGroup, 0x080069f4
-.global ConfigureTaskGroup
-.thumb_set ConfigureTaskGroup, 0x08006a7c
-.global AttachTaskCallback
-.thumb_set AttachTaskCallback, 0x08006adc
-.global Routine_08001194
-.thumb_set Routine_08001194, 0x08001194
-.global Routine_08001244
-.thumb_set Routine_08001244, 0x08001244
-.global Routine_08002804
-.thumb_set Routine_08002804, 0x08002804
-.global Routine_08001cd0
-.thumb_set Routine_08001cd0, 0x08001cd0
-.global Routine_08001ce0
-.thumb_set Routine_08001ce0, 0x08001ce0
-.global AppendTransformedSpriteListToOam
-.thumb_set AppendTransformedSpriteListToOam, 0x080014c8
-.global AppendSpriteListToOam
-.thumb_set AppendSpriteListToOam, 0x080016d4
-.global ResetOamAndAffineMatrices
-.thumb_set ResetOamAndAffineMatrices, 0x08003454
-.global RetailCopyBytes
-.thumb_set RetailCopyBytes, 0x081443fc
+.ifndef OMIT_NextRandom
+.global NextRandom
+.thumb_set NextRandom, 0x08002805
+.endif
+.ifndef OMIT_RunRoutines
+.global RunRoutines
+.thumb_set RunRoutines, 0x080069f5
+.endif
+.ifndef OMIT_InitializeRoutines
+.global InitializeRoutines
+.thumb_set InitializeRoutines, 0x08006a7d
+.endif
+.ifndef OMIT_SetRoutine
+.global SetRoutine
+.thumb_set SetRoutine, 0x08006add
+.endif
+.ifndef OMIT_ClearSpriteLists
+.global ClearSpriteLists
+.thumb_set ClearSpriteLists, 0x08001195
+.endif
+.ifndef OMIT_ClearLateSpriteLists
+.global ClearLateSpriteLists
+.thumb_set ClearLateSpriteLists, 0x08001245
+.endif
+.ifndef OMIT_SwapSpriteBuffers
+.global SwapSpriteBuffers
+.thumb_set SwapSpriteBuffers, 0x08001cd1
+.endif
+.ifndef OMIT_SwapLateSpriteBuffers
+.global SwapLateSpriteBuffers
+.thumb_set SwapLateSpriteBuffers, 0x08001ce1
+.endif
+.ifndef OMIT_AppendSpriteParts
+.global AppendSpriteParts
+.thumb_set AppendSpriteParts, 0x080014c9
+.endif
+.ifndef OMIT_AppendSpritePartsPlain
+.global AppendSpritePartsPlain
+.thumb_set AppendSpritePartsPlain, 0x080016d5
+.endif
+.ifndef OMIT_HideAllSprites
+.global HideAllSprites
+.thumb_set HideAllSprites, 0x08003455
+.endif
+.ifndef OMIT_memcpy
+.global memcpy
+.thumb_set memcpy, 0x081443fd
+.endif
 .ifndef OMIT_RetailCall_0809d6bc
 .global RetailCall_0809d6bc
 .thumb_set RetailCall_0809d6bc, 0x0809d6bd
@@ -161,13 +187,9 @@
 .global RetailCall_08099644
 .thumb_set RetailCall_08099644, 0x08099645
 .endif
-.ifndef OMIT_RetailCall_08002804
-.global RetailCall_08002804
-.thumb_set RetailCall_08002804, 0x08002805
-.endif
-.ifndef OMIT_RetailCall_08142950
-.global RetailCall_08142950
-.thumb_set RetailCall_08142950, 0x08142951
+.ifndef OMIT___modsi3
+.global __modsi3
+.thumb_set __modsi3, 0x08142951
 .endif
 .ifndef OMIT_GetFrontCells
 .global GetFrontCells
@@ -201,32 +223,50 @@
 .global WriteFrontCellRuns
 .thumb_set WriteFrontCellRuns, 0x0801efb1
 .endif
-.global BiosCpuFastSet
-.thumb_set BiosCpuFastSet, 0x08141869
-.global BiosLz77UnCompWram
-.thumb_set BiosLz77UnCompWram, 0x08141891
-.global DecodeA7IndexedGraphics
-.thumb_set DecodeA7IndexedGraphics, 0x08005319
-.global LookupIndexedArchiveRecord
-.thumb_set LookupIndexedArchiveRecord, 0x080071a9
-.global ReadIndexedArchiveEntryCount
-.thumb_set ReadIndexedArchiveEntryCount, 0x080071e5
-.global DecodeCustomLzssGraphics
-.thumb_set DecodeCustomLzssGraphics, 0x0800543d
-.global Routine_0800221c
-.thumb_set Routine_0800221c, 0x0800221c
-.global WaitForDmaChannelIdle
-.thumb_set WaitForDmaChannelIdle, 0x08003a08
+.ifndef OMIT_CpuFastSet
+.global CpuFastSet
+.thumb_set CpuFastSet, 0x08141869
+.endif
+.ifndef OMIT_LZ77UnCompWram
+.global LZ77UnCompWram
+.thumb_set LZ77UnCompWram, 0x08141891
+.endif
+.ifndef OMIT_DecodeDictionaryEntries
+.global DecodeDictionaryEntries
+.thumb_set DecodeDictionaryEntries, 0x08005319
+.endif
+.ifndef OMIT_GetArchiveEntry
+.global GetArchiveEntry
+.thumb_set GetArchiveEntry, 0x080071a9
+.endif
+.ifndef OMIT_CountArchiveEntries
+.global CountArchiveEntries
+.thumb_set CountArchiveEntries, 0x080071e5
+.endif
+.ifndef OMIT_DecompressLz
+.global DecompressLz
+.thumb_set DecompressLz, 0x0800543d
+.endif
+.ifndef OMIT_ReadKeys
+.global ReadKeys
+.thumb_set ReadKeys, 0x0800221d
+.endif
+.ifndef OMIT_WaitForDma
+.global WaitForDma
+.thumb_set WaitForDma, 0x08003a09
+.endif
 .global CallR2Trampoline
 .thumb_set CallR2Trampoline, 0x0814224c
-.global SignedModulo
-.thumb_set SignedModulo, 0x08142950
 
 /* Direct retail helpers consumed by the readable C09 phase controller. */
-.global C09GetRandomSeedAddress
-.thumb_set C09GetRandomSeedAddress, 0x08002831
-.global CoreFrontier_00004C40
-.thumb_set CoreFrontier_00004C40, 0x08004c41
+.ifndef OMIT_GetRandomSeed
+.global GetRandomSeed
+.thumb_set GetRandomSeed, 0x08002831
+.endif
+.ifndef OMIT_StopLink
+.global StopLink
+.thumb_set StopLink, 0x08004c41
+.endif
 .global CoreFrontier_00025464
 .thumb_set CoreFrontier_00025464, 0x08025465
 .global CoreFrontier_000C72F8
@@ -297,14 +337,22 @@
 .global GetMissionRewardLevelAverage
 .thumb_set GetMissionRewardLevelAverage, 0x080ca079
 .endif
-.global RetailInitializeFourRecordHeaders
-.thumb_set RetailInitializeFourRecordHeaders, 0x080027e4
-.global RetailInitializeStoragePool
-.thumb_set RetailInitializeStoragePool, 0x080023ec
-.global gStartupRecordStorage
-.equ gStartupRecordStorage, 0x03000ee0
-.global gPoolImageBegin
-.equ gPoolImageBegin, 0x080000fc
+.ifndef OMIT_ClearCodeBuffer
+.global ClearCodeBuffer
+.thumb_set ClearCodeBuffer, 0x080027e5
+.endif
+.ifndef OMIT_CopyCodeToRam
+.global CopyCodeToRam
+.thumb_set CopyCodeToRam, 0x080023ed
+.endif
+.ifndef OMIT_gInterruptCode
+.global gInterruptCode
+.equ gInterruptCode, 0x03000ee0
+.endif
+.ifndef OMIT_intr_main
+.global intr_main
+.equ intr_main, 0x080000fc
+.endif
 .global gPoolImageEnd
 .equ gPoolImageEnd, 0x0800023c
 .global SetIndexedFlagState
@@ -387,8 +435,10 @@
 .global ResolveSceneCommandSelector
 .thumb_set ResolveSceneCommandSelector, 0x08121d9c
 .endif
-.global ResolveSceneCommandByte
-.thumb_set ResolveSceneCommandByte, 0x08141728
+.ifndef OMIT_ContinueMusic
+.global ContinueMusic
+.thumb_set ContinueMusic, 0x08141729
+.endif
 .global ApplySceneCommandMask
 .thumb_set ApplySceneCommandMask, 0x0812800c
 .global ProcessSceneCommandByte
@@ -451,24 +501,26 @@
 .thumb_set GetIndexedFlagState, 0x080c95a9
 .global ClearSelectedSceneRuntimeBytes
 .thumb_set ClearSelectedSceneRuntimeBytes, 0x08121d40
-.global GetCurrentOrPendingSceneRecordIndex
-.thumb_set GetCurrentOrPendingSceneRecordIndex, 0x0800a025
+.ifndef OMIT_GetCurrentMissionOrVariant
+.global GetCurrentMissionOrVariant
+.thumb_set GetCurrentMissionOrVariant, 0x0800a025
+.endif
 .ifndef OMIT_SetSceneRuntimeCommandByte
 .global SetSceneRuntimeCommandByte
 .thumb_set SetSceneRuntimeCommandByte, 0x08121d80
 .endif
 
-.ifndef OMIT_Allocate_08007138
-.global Allocate_08007138
-.thumb_set Allocate_08007138, 0x08007139
+.ifndef OMIT_AllocateMemory
+.global AllocateMemory
+.thumb_set AllocateMemory, 0x08007139
 .endif
-.ifndef OMIT_Free_08007170
-.global Free_08007170
-.thumb_set Free_08007170, 0x08007171
+.ifndef OMIT_FreeMemory
+.global FreeMemory
+.thumb_set FreeMemory, 0x08007171
 .endif
-.ifndef OMIT_HandleRecordBaseFromToken
-.global HandleRecordBaseFromToken
-.thumb_set HandleRecordBaseFromToken, 0x08005bfd
+.ifndef OMIT_GetTaskData
+.global GetTaskData
+.thumb_set GetTaskData, 0x08005bfd
 .endif
 .ifndef OMIT_InitializeOpaqueSceneContext
 .global InitializeOpaqueSceneContext
@@ -486,65 +538,61 @@
 .global TryRegisterSceneHandle
 .thumb_set TryRegisterSceneHandle, 0x08122405
 .endif
-.ifndef OMIT_RemoveTaskSubtree_080058A4
-.global RemoveTaskSubtree_080058A4
-.thumb_set RemoveTaskSubtree_080058A4, 0x080058a5
+.ifndef OMIT_DestroyTaskIn
+.global DestroyTaskIn
+.thumb_set DestroyTaskIn, 0x080058a5
 .endif
-.ifndef OMIT_CreateTaskNode_08005954
-.global CreateTaskNode_08005954
-.thumb_set CreateTaskNode_08005954, 0x08005955
+.ifndef OMIT_CreateTaskIn
+.global CreateTaskIn
+.thumb_set CreateTaskIn, 0x08005955
 .endif
-.ifndef OMIT_RunTaskTree_08005A24
-.global RunTaskTree_08005A24
-.thumb_set RunTaskTree_08005A24, 0x08005a25
+.ifndef OMIT_UpdateTasks
+.global UpdateTasks
+.thumb_set UpdateTasks, 0x08005a25
 .endif
-.ifndef OMIT_CreateCurrentTask_08005B6C
-.global CreateCurrentTask_08005B6C
-.thumb_set CreateCurrentTask_08005B6C, 0x08005b6d
+.ifndef OMIT_CreateTask
+.global CreateTask
+.thumb_set CreateTask, 0x08005b6d
 .endif
-.ifndef OMIT_AllocateCurrentTaskBytes_08005B28
-.global AllocateCurrentTaskBytes_08005B28
-.thumb_set AllocateCurrentTaskBytes_08005B28, 0x08005b29
+.ifndef OMIT_AllocateTaskMemory
+.global AllocateTaskMemory
+.thumb_set AllocateTaskMemory, 0x08005b29
 .endif
-.ifndef OMIT_FreeCurrentTaskBytes_08005B40
-.global FreeCurrentTaskBytes_08005B40
-.thumb_set FreeCurrentTaskBytes_08005B40, 0x08005b41
+.ifndef OMIT_FreeTaskMemory
+.global FreeTaskMemory
+.thumb_set FreeTaskMemory, 0x08005b41
 .endif
-.ifndef OMIT_CopyBytes_081443FC
-.global CopyBytes_081443FC
-.thumb_set CopyBytes_081443FC, 0x081443fd
+.ifndef OMIT_ModArm
+.global ModArm
+.thumb_set ModArm, 0x0814187d
 .endif
-.ifndef OMIT_RemainderSwapped_0814187C
-.global RemainderSwapped_0814187C
-.thumb_set RemainderSwapped_0814187C, 0x0814187d
+.ifndef OMIT_QueueVideoCopyChunk
+.global QueueVideoCopyChunk
+.thumb_set QueueVideoCopyChunk, 0x08005c55
 .endif
-.ifndef OMIT_ExpandStreamChunk_08005C54
-.global ExpandStreamChunk_08005C54
-.thumb_set ExpandStreamChunk_08005C54, 0x08005c55
+.ifndef OMIT_QueueVideoFillChunk
+.global QueueVideoFillChunk
+.thumb_set QueueVideoFillChunk, 0x08005e7d
 .endif
-.ifndef OMIT_FillStreamChunk_08005E7C
-.global FillStreamChunk_08005E7C
-.thumb_set FillStreamChunk_08005E7C, 0x08005e7d
+.ifndef OMIT_UpdateVideoCopyTask
+.global UpdateVideoCopyTask
+.thumb_set UpdateVideoCopyTask, 0x08005ef9
 .endif
-.ifndef OMIT_StreamTransferCallback_08005EF8
-.global StreamTransferCallback_08005EF8
-.thumb_set StreamTransferCallback_08005EF8, 0x08005ef9
+.ifndef OMIT_CopyTileMap
+.global CopyTileMap
+.thumb_set CopyTileMap, 0x08005fc5
 .endif
-.ifndef OMIT_CopyTileMatrix_08005FC4
-.global CopyTileMatrix_08005FC4
-.thumb_set CopyTileMatrix_08005FC4, 0x08005fc5
+.ifndef OMIT_UpdateTileMapTask
+.global UpdateTileMapTask
+.thumb_set UpdateTileMapTask, 0x0800620d
 .endif
-.ifndef OMIT_MapTransferCallback_0800620C
-.global MapTransferCallback_0800620C
-.thumb_set MapTransferCallback_0800620C, 0x0800620d
+.ifndef OMIT_CreateVideoCopyTask
+.global CreateVideoCopyTask
+.thumb_set CreateVideoCopyTask, 0x08006879
 .endif
-.ifndef OMIT_CreateStreamTransfer_08006878
-.global CreateStreamTransfer_08006878
-.thumb_set CreateStreamTransfer_08006878, 0x08006879
-.endif
-.ifndef OMIT_CreateMapTransfer_080068D4
-.global CreateMapTransfer_080068D4
-.thumb_set CreateMapTransfer_080068D4, 0x080068d5
+.ifndef OMIT_CreateTileMapTask
+.global CreateTileMapTask
+.thumb_set CreateTileMapTask, 0x080068d5
 .endif
 .ifndef OMIT_QueueDmaCopy16
 .global QueueDmaCopy16
@@ -554,20 +602,26 @@
 .global QueueDmaCopy32
 .thumb_set QueueDmaCopy32, 0x08000add
 .endif
-.ifndef OMIT_QueueDmaFixedSource32
-.global QueueDmaFixedSource32
-.thumb_set QueueDmaFixedSource32, 0x08000b69
+.ifndef OMIT_QueueDmaFill32
+.global QueueDmaFill32
+.thumb_set QueueDmaFill32, 0x08000b69
 .endif
-.ifndef OMIT_QueueDmaSequence16
-.global QueueDmaSequence16
-.thumb_set QueueDmaSequence16, 0x08000bad
+.ifndef OMIT_QueueDmaCopyRows16
+.global QueueDmaCopyRows16
+.thumb_set QueueDmaCopyRows16, 0x08000bad
 .endif
-.global ApplySceneSelectionValue
-.thumb_set ApplySceneSelectionValue, 0x081416dd
-.global FinalizeSceneSelectionCommand
-.thumb_set FinalizeSceneSelectionCommand, 0x08141709
-.global GetCurrentSceneRecordIndex
-.thumb_set GetCurrentSceneRecordIndex, 0x0800a019
+.ifndef OMIT_PlayMusic
+.global PlayMusic
+.thumb_set PlayMusic, 0x081416dd
+.endif
+.ifndef OMIT_StopMusic
+.global StopMusic
+.thumb_set StopMusic, 0x08141709
+.endif
+.ifndef OMIT_GetCurrentMission
+.global GetCurrentMission
+.thumb_set GetCurrentMission, 0x0800a019
+.endif
 .global SetIndexedSceneCommandValue
 .thumb_set SetIndexedSceneCommandValue, 0x080c95c1
 .global ApplySceneCommandOperands
@@ -592,8 +646,10 @@
 .thumb_set ResolveSceneCommandHandle, 0x08125578
 .global SetSceneRuntimeModeField
 .thumb_set SetSceneRuntimeModeField, 0x08121d40
-.global DispatchSceneCommandPayload
-.thumb_set DispatchSceneCommandPayload, 0x08141570
+.ifndef OMIT_PlaySoundOn
+.global PlaySoundOn
+.thumb_set PlaySoundOn, 0x08141571
+.endif
 .global SceneCommandRecordBlocksUpdateA
 .thumb_set SceneCommandRecordBlocksUpdateA, 0x080c8364
 .global SceneCommandRecordBlocksUpdateB
@@ -638,22 +694,34 @@
 .global UpdateSceneSelectorRecordFields
 .thumb_set UpdateSceneSelectorRecordFields, 0x0803652d
 .endif
-.global BiosCpuSet
-.thumb_set BiosCpuSet, 0x0814186c
-.global PrepareRomRestartA
-.thumb_set PrepareRomRestartA, 0x08145798
-.global PrepareRomRestartB
-.thumb_set PrepareRomRestartB, 0x081452f4
+.ifndef OMIT_CpuSet
+.global CpuSet
+.thumb_set CpuSet, 0x0814186d
+.endif
+.ifndef OMIT_m4aSoundVSyncOff
+.global m4aSoundVSyncOff
+.thumb_set m4aSoundVSyncOff, 0x08145799
+.endif
+.ifndef OMIT_m4aMPlayAllStop
+.global m4aMPlayAllStop
+.thumb_set m4aMPlayAllStop, 0x081452f5
+.endif
 .global JumpToRomEntry
 .thumb_set JumpToRomEntry, 0x08142244
-.global BiosObjAffineSet
-.thumb_set BiosObjAffineSet, 0x08141894
+.ifndef OMIT_ObjAffineSet
+.global ObjAffineSet
+.thumb_set ObjAffineSet, 0x08141895
+.endif
 .global CountNameTextTokens
 .thumb_set CountNameTextTokens, 0x0812b5d5
-.global AcknowledgeInputEdge
-.thumb_set AcknowledgeInputEdge, 0x080023d1
-.global PlayNameEditorSound
-.thumb_set PlayNameEditorSound, 0x08141541
+.ifndef OMIT_CancelKeyRepeat
+.global CancelKeyRepeat
+.thumb_set CancelKeyRepeat, 0x080023d1
+.endif
+.ifndef OMIT_PlaySound
+.global PlaySound
+.thumb_set PlaySound, 0x08141541
+.endif
 .ifndef OMIT_ReadNameKeyboardToken
 .global ReadNameKeyboardToken
 .thumb_set ReadNameKeyboardToken, 0x0812b539
@@ -662,8 +730,10 @@
 .thumb_set MeasureEditedNameWidth, 0x0812b185
 .global RedrawEditedName
 .thumb_set RedrawEditedName, 0x0812ae8d
-.global FindOrInsertRecord8
-.thumb_set FindOrInsertRecord8, 0x08000fc8
+.ifndef OMIT_FindOrAddSpriteMatrix
+.global FindOrAddSpriteMatrix
+.thumb_set FindOrAddSpriteMatrix, 0x08000fc9
+.endif
 .global GetJobProperty
 .thumb_set GetJobProperty, 0x080c8570
 .ifndef OMIT_GetUnitProperty
@@ -692,10 +762,6 @@
 .thumb_set AdjustInventoryReservedQuantity, 0x080cab25
 .global UnitField01Equals
 .thumb_set UnitField01Equals, 0x080c8194
-.global ReadCurrentContentIndex
-.thumb_set ReadCurrentContentIndex, 0x0800a018
-.global ReadSelectedContentIndex
-.thumb_set ReadSelectedContentIndex, 0x0800a024
 .global GetRecord70Property
 .thumb_set GetRecord70Property, 0x080ce4dd
 .ifndef OMIT_LoadText
@@ -848,6 +914,10 @@
 .equ gSaveSection21A0, 0x020021a0
 .global gCopyRecordMemory
 .equ gCopyRecordMemory, 0x0836d4bc
+.ifndef OMIT_gCopyBytes
+.global gCopyBytes
+.equ gCopyBytes, 0x0836d4bc
+.endif
 
 .global UnitHasIndexedRecord
 .thumb_set UnitHasIndexedRecord, 0x080c817d
@@ -858,8 +928,10 @@
 .global gUnitRecords14
 .set gUnitRecords14, 0x085273d8
 
-.global gRecordCopyBuffer
-.set gRecordCopyBuffer, 0x03003a60
+.ifndef OMIT_gSpritePalette
+.global gSpritePalette
+.set gSpritePalette, 0x03003a60
+.endif
 
 .ifndef OMIT_ApplyUnitJob
 .global ApplyUnitJob
@@ -890,6 +962,10 @@
 .endif
 .global gClearMemory
 .equ gClearMemory, 0x0836d4b8
+.ifndef OMIT_gClearBytes
+.global gClearBytes
+.equ gClearBytes, 0x0836d4b8
+.endif
 .global _call_via_r3
 .thumb_set _call_via_r3, 0x08142251
 .global _call_via_r4
@@ -898,9 +974,9 @@
 .global MeasureTextWidth
 .thumb_set MeasureTextWidth, 0x08014779
 .endif
-.ifndef OMIT_TraceBattlePathSegment
-.global TraceBattlePathSegment
-.thumb_set TraceBattlePathSegment, 0x08148a0c
+.ifndef OMIT_TracePath
+.global TracePath
+.thumb_set TracePath, 0x08148a0d
 .endif
 .global _call_via_r2
 .thumb_set _call_via_r2, 0x0814224d
@@ -1044,8 +1120,10 @@
 .global CompactSaveRecords64
 .thumb_set CompactSaveRecords64, 0x080caa74
 .endif
-.global DispatchCompactSaveRecords
-.thumb_set DispatchCompactSaveRecords, 0x080028c8
+.ifndef OMIT_SortArray
+.global SortArray
+.thumb_set SortArray, 0x080028c9
+.endif
 
 .ifndef OMIT_GetMissionProperty
 .global GetMissionProperty
@@ -1077,14 +1155,16 @@
 .thumb_set GetCellFlags, 0x0801cd09
 .endif
 
-.global Routine_08141540
-.thumb_set Routine_08141540, 0x08141540
 
-.global GetBattleCoordinateOccupant
-.thumb_set GetBattleCoordinateOccupant, 0x08149384
+.ifndef OMIT_IsSquareReachable
+.global IsSquareReachable
+.thumb_set IsSquareReachable, 0x08149385
+.endif
 
-.global GetBattleCoordinateValue
-.thumb_set GetBattleCoordinateValue, 0x081493ac
+.ifndef OMIT_GetPathCost
+.global GetPathCost
+.thumb_set GetPathCost, 0x081493ad
+.endif
 
 .ifndef OMIT_IsMissionRequirementStateSatisfied
 .global IsMissionRequirementStateSatisfied
@@ -1128,11 +1208,7 @@
 .global CheckEquipmentSet
 .thumb_set CheckEquipmentSet, 0x080caba9
 
-.global ReleaseEventRuntimeObject
-.thumb_set ReleaseEventRuntimeObject, 0x08005a25
 
-.global GetEventRuntimePayload
-.thumb_set GetEventRuntimePayload, 0x08005bfd
 
 .global GetInventoryPartition
 .thumb_set GetInventoryPartition, 0x080cb211
@@ -1448,37 +1524,37 @@
 .thumb_set DrawCaptionFrame, 0x0801692d
 .endif
 
-.ifndef OMIT_DetachFreePoolBlock_08006DA0
-.global DetachFreePoolBlock_08006DA0
-.thumb_set DetachFreePoolBlock_08006DA0, 0x08006da1
+.ifndef OMIT_UnlinkFreeBlock
+.global UnlinkFreeBlock
+.thumb_set UnlinkFreeBlock, 0x08006da1
 .endif
-.ifndef OMIT_InsertFreePoolBlock_08006E28
-.global InsertFreePoolBlock_08006E28
-.thumb_set InsertFreePoolBlock_08006E28, 0x08006e29
+.ifndef OMIT_LinkFreeBlock
+.global LinkFreeBlock
+.thumb_set LinkFreeBlock, 0x08006e29
 .endif
-.ifndef OMIT_AllocatePoolBlockWords_08006EC0
-.global AllocatePoolBlockWords_08006EC0
-.thumb_set AllocatePoolBlockWords_08006EC0, 0x08006ec1
+.ifndef OMIT_AllocateBlock
+.global AllocateBlock
+.thumb_set AllocateBlock, 0x08006ec1
 .endif
-.ifndef OMIT_CoalesceReleasedPoolBlock_08006FCC
-.global CoalesceReleasedPoolBlock_08006FCC
-.thumb_set CoalesceReleasedPoolBlock_08006FCC, 0x08006fcd
+.ifndef OMIT_ReleaseBlock
+.global ReleaseBlock
+.thumb_set ReleaseBlock, 0x08006fcd
 .endif
-.ifndef OMIT_InitializePool_080070C8
-.global InitializePool_080070C8
-.thumb_set InitializePool_080070C8, 0x080070c9
+.ifndef OMIT_InitializeHeap
+.global InitializeHeap
+.thumb_set InitializeHeap, 0x080070c9
 .endif
-.ifndef OMIT_GetPoolAllocationSize_0800717C
-.global GetPoolAllocationSize_0800717C
-.thumb_set GetPoolAllocationSize_0800717C, 0x0800717d
+.ifndef OMIT_GetAllocationSize
+.global GetAllocationSize
+.thumb_set GetAllocationSize, 0x0800717d
 .endif
-.ifndef OMIT_FindIndexedTreeNeighbors
-.global FindIndexedTreeNeighbors
-.thumb_set FindIndexedTreeNeighbors, 0x08006c89
+.ifndef OMIT_FindFreeBlockBySize
+.global FindFreeBlockBySize
+.thumb_set FindFreeBlockBySize, 0x08006c89
 .endif
-.ifndef OMIT_RecoveredInitializeIndexedTreeFreeHead
-.global RecoveredInitializeIndexedTreeFreeHead
-.thumb_set RecoveredInitializeIndexedTreeFreeHead, 0x08006d39
+.ifndef OMIT_FindMiddleFreeBlock
+.global FindMiddleFreeBlock
+.thumb_set FindMiddleFreeBlock, 0x08006d39
 .endif
 .global _call_via_r5
 .thumb_set _call_via_r5, 0x08142259
@@ -1491,37 +1567,25 @@
 .global RunSceneCommandLoop_08122ABC
 .thumb_set RunSceneCommandLoop_08122ABC, 0x08122abd
 .endif
-.ifndef OMIT_SceneHelper_08004C40
-.global SceneHelper_08004C40
-.thumb_set SceneHelper_08004C40, 0x08004c41
+.ifndef OMIT_DestroyFirstTask
+.global DestroyFirstTask
+.thumb_set DestroyFirstTask, 0x08005b19
 .endif
-.ifndef OMIT_SceneHelper_080058A4
-.global SceneHelper_080058A4
-.thumb_set SceneHelper_080058A4, 0x080058a5
+.ifndef OMIT_SendTaskEvent
+.global SendTaskEvent
+.thumb_set SendTaskEvent, 0x08005c05
 .endif
-.ifndef OMIT_SceneHelper_08005B18
-.global SceneHelper_08005B18
-.thumb_set SceneHelper_08005B18, 0x08005b19
+.ifndef OMIT_CreateTaskList
+.global CreateTaskList
+.thumb_set CreateTaskList, 0x08005c15
 .endif
-.ifndef OMIT_SceneHelper_08005BFC
-.global SceneHelper_08005BFC
-.thumb_set SceneHelper_08005BFC, 0x08005bfd
+.ifndef OMIT_DestroyTaskList
+.global DestroyTaskList
+.thumb_set DestroyTaskList, 0x08005c35
 .endif
-.ifndef OMIT_SceneHelper_08005C04
-.global SceneHelper_08005C04
-.thumb_set SceneHelper_08005C04, 0x08005c05
-.endif
-.ifndef OMIT_SceneHelper_08005C14
-.global SceneHelper_08005C14
-.thumb_set SceneHelper_08005C14, 0x08005c15
-.endif
-.ifndef OMIT_SceneHelper_08005C34
-.global SceneHelper_08005C34
-.thumb_set SceneHelper_08005C34, 0x08005c35
-.endif
-.ifndef OMIT_SceneHelper_08009A14
-.global SceneHelper_08009A14
-.thumb_set SceneHelper_08009A14, 0x08009a15
+.ifndef OMIT_GetStorySceneInfo
+.global GetStorySceneInfo
+.thumb_set GetStorySceneInfo, 0x08009a15
 .endif
 .ifndef OMIT_SceneHelper_08022E90
 .global SceneHelper_08022E90
@@ -1690,10 +1754,6 @@
 .ifndef OMIT_DetermineSceneFacing_08124ACC
 .global DetermineSceneFacing_08124ACC
 .thumb_set DetermineSceneFacing_08124ACC, 0x8124acd
-.endif
-.ifndef OMIT_PlacementHelper_08002804
-.global PlacementHelper_08002804
-.thumb_set PlacementHelper_08002804, 0x8002805
 .endif
 .ifndef OMIT_PlacementHelper_08092440
 .global PlacementHelper_08092440
@@ -1968,9 +2028,9 @@
 .global BattleDependency_00133BC4
 .thumb_set BattleDependency_00133BC4, 0x08133bc5
 .endif
-.ifndef OMIT_BattleRuntimeDependency_00141520
-.global BattleRuntimeDependency_00141520
-.thumb_set BattleRuntimeDependency_00141520, 0x08141521
+.ifndef OMIT_PlaySoundOnOwnPlayer
+.global PlaySoundOnOwnPlayer
+.thumb_set PlaySoundOnOwnPlayer, 0x08141521
 .endif
 .ifndef OMIT_CoreDependency29_000CB808
 .global CoreDependency29_000CB808
@@ -1987,10 +2047,6 @@
 .ifndef OMIT_CoreFrontier_000CB928
 .global CoreFrontier_000CB928
 .thumb_set CoreFrontier_000CB928, 0x080cb929
-.endif
-.ifndef OMIT_CoreFrontier_001443FC
-.global CoreFrontier_001443FC
-.thumb_set CoreFrontier_001443FC, 0x081443fd
 .endif
 .ifndef OMIT_CoreGlobal36_00088CDC
 .global CoreGlobal36_00088CDC
@@ -2087,10 +2143,6 @@
 .ifndef OMIT_OpenHelpDialog
 .global OpenHelpDialog
 .thumb_set OpenHelpDialog, 0x08019a8d
-.endif
-.ifndef OMIT_SceneTaskDependency_00141540
-.global SceneTaskDependency_00141540
-.thumb_set SceneTaskDependency_00141540, 0x08141541
 .endif
 .ifndef OMIT_ContinueDialog
 .global ContinueDialog
@@ -2314,10 +2366,6 @@
 .global RetailCall_0812f194
 .thumb_set RetailCall_0812f194, 0x0812f195
 .endif
-.ifndef OMIT_RetailCall_08141520
-.global RetailCall_08141520
-.thumb_set RetailCall_08141520, 0x08141521
-.endif
 .ifndef OMIT_RetailCall_080a9528
 .global RetailCall_080a9528
 .thumb_set RetailCall_080a9528, 0x080a9529
@@ -2398,9 +2446,9 @@
 .endif
 
 /* Acquisition dialog transaction interfaces. */
-.ifndef OMIT_IT01_WaitForVBlank
-.global IT01_WaitForVBlank
-.thumb_set IT01_WaitForVBlank, 0x08003399
+.ifndef OMIT_WaitForVBlank
+.global WaitForVBlank
+.thumb_set WaitForVBlank, 0x08003399
 .endif
 .ifndef OMIT_ChangeDialogText
 .global ChangeDialogText
@@ -2454,10 +2502,6 @@
 .global IT01_ChangePanel
 .thumb_set IT01_ChangePanel, 0x0808a605
 .endif
-.ifndef OMIT_IT01_PlaySound
-.global IT01_PlaySound
-.thumb_set IT01_PlaySound, 0x08141541
-.endif
 
 /* Acquisition selection transaction interfaces. */
 .ifndef OMIT_IT02_BuildRecordList
@@ -2475,10 +2519,6 @@
 .ifndef OMIT_IT02_SetupDisplay
 .global IT02_SetupDisplay
 .thumb_set IT02_SetupDisplay, 0x0808a269
-.endif
-.ifndef OMIT_IT02_CpuSet
-.global IT02_CpuSet
-.thumb_set IT02_CpuSet, 0x0814186d
 .endif
 .ifndef OMIT_IT02_GetDisplayRegion
 .global IT02_GetDisplayRegion
@@ -2524,23 +2564,15 @@
 .global IT02_SetDisplayObjectMode
 .thumb_set IT02_SetDisplayObjectMode, 0x0804c7a1
 .endif
-.ifndef OMIT_IT02_SelectionSound
-.global IT02_SelectionSound
-.thumb_set IT02_SelectionSound, 0x081416dd
-.endif
-.ifndef OMIT_IT02_ApplyRecordType
-.global IT02_ApplyRecordType
-.thumb_set IT02_ApplyRecordType, 0x0800a041
+.ifndef OMIT_StartSceneOfMissionInRegion_Maybe
+.global StartSceneOfMissionInRegion_Maybe
+.thumb_set StartSceneOfMissionInRegion_Maybe, 0x0800a041
 .endif
 
 /* Inventory removal/staging transaction interfaces. */
 .ifndef OMIT_IT03_EmitInterfaceEvent
 .global IT03_EmitInterfaceEvent
 .thumb_set IT03_EmitInterfaceEvent, 0x08031709
-.endif
-.ifndef OMIT_IT03_SetAudioParameter
-.global IT03_SetAudioParameter
-.thumb_set IT03_SetAudioParameter, 0x08141571
 .endif
 .ifndef OMIT_IT03_SetInterfaceParameter
 .global IT03_SetInterfaceParameter
@@ -2586,16 +2618,8 @@
 .global IT03_SetMessageAmount
 .thumb_set IT03_SetMessageAmount, 0x0803e2e1
 .endif
-.ifndef OMIT_IT03_SignedRemainder
-.global IT03_SignedRemainder
-.thumb_set IT03_SignedRemainder, 0x08142951
-.endif
 
 /* Inventory progression controller interfaces. */
-.ifndef OMIT_IP03_StopSound
-.global IP03_StopSound
-.thumb_set IP03_StopSound, 0x08141521
-.endif
 .ifndef OMIT_IP03_ResetInterface
 .global IP03_ResetInterface
 .thumb_set IP03_ResetInterface, 0x08031715
@@ -2624,13 +2648,9 @@
 .global IP03_BuildAlternateList
 .thumb_set IP03_BuildAlternateList, 0x08045d91
 .endif
-.ifndef OMIT_IP03_RandomWord
-.global IP03_RandomWord
-.thumb_set IP03_RandomWord, 0x08002805
-.endif
-.ifndef OMIT_IP03_DrawIndicator
-.global IP03_DrawIndicator
-.thumb_set IP03_DrawIndicator, 0x08001f35
+.ifndef OMIT_DrawSprite
+.global DrawSprite
+.thumb_set DrawSprite, 0x08001f35
 .endif
 .ifndef OMIT_IP03_TestUnitCondition
 .global IP03_TestUnitCondition
@@ -2640,9 +2660,9 @@
 .global IP03_SignedDivide
 .thumb_set IP03_SignedDivide, 0x081426b9
 .endif
-.ifndef OMIT_IP03_ClearBuffer
-.global IP03_ClearBuffer
-.thumb_set IP03_ClearBuffer, 0x08144461
+.ifndef OMIT_memset
+.global memset
+.thumb_set memset, 0x08144461
 .endif
 .ifndef OMIT_IP03_ReadStagePrimary
 .global IP03_ReadStagePrimary
@@ -2847,14 +2867,14 @@
 .thumb_set RetailCall_0800a5c8, 0x0800a5c9
 .endif
 
-.ifndef OMIT_RetailCall_08009fd0
-.global RetailCall_08009fd0
-.thumb_set RetailCall_08009fd0, 0x08009fd1
+.ifndef OMIT_StartQueuedStoryScene
+.global StartQueuedStoryScene
+.thumb_set StartQueuedStoryScene, 0x08009fd1
 .endif
 
-.ifndef OMIT_RetailCall_08009fbc
-.global RetailCall_08009fbc
-.thumb_set RetailCall_08009fbc, 0x08009fbd
+.ifndef OMIT_IsStorySceneRunning_Maybe
+.global IsStorySceneRunning_Maybe
+.thumb_set IsStorySceneRunning_Maybe, 0x08009fbd
 .endif
 
 .ifndef OMIT_RetailCall_0802b880
@@ -2877,10 +2897,6 @@
 .thumb_set RetailCall_080255fc, 0x080255fd
 .endif
 
-.ifndef OMIT_RetailCall_0800a024
-.global RetailCall_0800a024
-.thumb_set RetailCall_0800a024, 0x0800a025
-.endif
 
 .ifndef OMIT_RetailCall_0808f8e8
 .global RetailCall_0808f8e8
@@ -2912,10 +2928,6 @@
 .thumb_set RetailCall_080ba6d0, 0x080ba6d1
 .endif
 
-.ifndef OMIT_RetailCall_0800a018
-.global RetailCall_0800a018
-.thumb_set RetailCall_0800a018, 0x0800a019
-.endif
 
 .ifndef OMIT_RetailCall_080bc780
 .global RetailCall_080bc780
@@ -3102,9 +3114,9 @@
 .thumb_set RetailCall_08025448, 0x08025449
 .endif
 
-.ifndef RetailCall_08005028
-.global RetailCall_08005028
-.thumb_set RetailCall_08005028, 0x08005029
+.ifndef OMIT_ResetLinkPhrase
+.global ResetLinkPhrase
+.thumb_set ResetLinkPhrase, 0x08005029
 .endif
 
 .ifndef RetailCall_080c75f4
@@ -3157,9 +3169,9 @@
 .thumb_set RetailCall_0809a5e0, 0x0809a5e1
 .endif
 
-.ifndef RetailCall_08149368
-.global RetailCall_08149368
-.thumb_set RetailCall_08149368, 0x08149369
+.ifndef OMIT_IsPathSearchDone
+.global IsPathSearchDone
+.thumb_set IsPathSearchDone, 0x08149369
 .endif
 
 .ifndef OMIT_ClearRangeOverlay
@@ -3239,9 +3251,9 @@
 .thumb_set RetailCall_0802966c, 0x0802966d
 .endif
 
-.ifndef RetailCall_08009afc
-.global RetailCall_08009afc
-.thumb_set RetailCall_08009afc, 0x08009afd
+.ifndef OMIT_QueueStoryScene
+.global QueueStoryScene
+.thumb_set QueueStoryScene, 0x08009afd
 .endif
 
 .ifndef RetailCall_080c1920
@@ -3499,10 +3511,6 @@
 .thumb_set RetailCall_080b7f4c, 0x080b7f4d
 .endif
 
-.ifndef RetailCall_08141540
-.global RetailCall_08141540
-.thumb_set RetailCall_08141540, 0x08141541
-.endif
 
 .ifndef RetailCall_08099fb0
 .global RetailCall_08099fb0
@@ -3658,10 +3666,6 @@
 .global MR04_FillRewardArea
 .thumb_set MR04_FillRewardArea, 0x08089369
 .endif
-.ifndef OMIT_MR04_CpuSet
-.global MR04_CpuSet
-.thumb_set MR04_CpuSet, 0x0814186d
-.endif
 .ifndef OMIT_MR04_UpdateRecordOutcome
 .global MR04_UpdateRecordOutcome
 .thumb_set MR04_UpdateRecordOutcome, 0x080cf119
@@ -3781,10 +3785,6 @@
 .global EquipmentCall_8C9C4
 .thumb_set EquipmentCall_8C9C4, 0x0808c9c5
 .endif
-.ifndef OMIT_EquipmentWaitForNextVBlank
-.global EquipmentWaitForNextVBlank
-.thumb_set EquipmentWaitForNextVBlank, 0x08003399
-.endif
 .ifndef OMIT_EquipmentScanMask81
 .global EquipmentScanMask81
 .thumb_set EquipmentScanMask81, 0x080cb54d
@@ -3803,17 +3803,17 @@
 .global SaveCall_CA1F0
 .thumb_set SaveCall_CA1F0, 0x080ca1f1
 .endif
-.ifndef OMIT_SaveCall_13B57C
-.global SaveCall_13B57C
-.thumb_set SaveCall_13B57C, 0x0813b57d
+.ifndef OMIT_ReadSaveSlot
+.global ReadSaveSlot
+.thumb_set ReadSaveSlot, 0x0813b57d
 .endif
-.ifndef OMIT_SaveCall_13B2A8
-.global SaveCall_13B2A8
-.thumb_set SaveCall_13B2A8, 0x0813b2a9
+.ifndef OMIT_WriteSaveSlot
+.global WriteSaveSlot
+.thumb_set WriteSaveSlot, 0x0813b2a9
 .endif
-.ifndef OMIT_SaveCall_13BC7C
-.global SaveCall_13BC7C
-.thumb_set SaveCall_13BC7C, 0x0813bc7d
+.ifndef OMIT_EraseSave
+.global EraseSave
+.thumb_set EraseSave, 0x0813bc7d
 .endif
 .ifndef OMIT_SaveCall_C95D8
 .global SaveCall_C95D8
@@ -3827,13 +3827,13 @@
 .global SaveCall_12C030
 .thumb_set SaveCall_12C030, 0x0812c031
 .endif
-.ifndef OMIT_SaveCall_1457FC
-.global SaveCall_1457FC
-.thumb_set SaveCall_1457FC, 0x081457fd
+.ifndef OMIT_m4aSoundVSyncOn
+.global m4aSoundVSyncOn
+.thumb_set m4aSoundVSyncOn, 0x081457fd
 .endif
-.ifndef OMIT_SaveCall_33C8
-.global SaveCall_33C8
-.thumb_set SaveCall_33C8, 0x080033c9
+.ifndef OMIT_WaitForVBlanks
+.global WaitForVBlanks
+.thumb_set WaitForVBlanks, 0x080033c9
 .endif
 .ifndef OMIT_StopBackdrop
 .global StopBackdrop
@@ -3847,127 +3847,127 @@
 .global SaveCall_231C0
 .thumb_set SaveCall_231C0, 0x080231c1
 .endif
-.ifndef OMIT_SaveCall_13B9F8
-.global SaveCall_13B9F8
-.thumb_set SaveCall_13B9F8, 0x0813b9f9
+.ifndef OMIT_CountCompletedMissions
+.global CountCompletedMissions
+.thumb_set CountCompletedMissions, 0x0813b9f9
 .endif
-.ifndef OMIT_SaveCall_13BA5C
-.global SaveCall_13BA5C
-.thumb_set SaveCall_13BA5C, 0x0813ba5d
+.ifndef OMIT_GetSavedPlace
+.global GetSavedPlace
+.thumb_set GetSavedPlace, 0x0813ba5d
 .endif
-.ifndef OMIT_ReadDecodedGameImage
-.global ReadDecodedGameImage
-.thumb_set ReadDecodedGameImage, 0x0813b481
+.ifndef OMIT_LoadGame
+.global LoadGame
+.thumb_set LoadGame, 0x0813b481
 .endif
-.ifndef OMIT_WriteEncodedGameImage
-.global WriteEncodedGameImage
-.thumb_set WriteEncodedGameImage, 0x0813b0d5
+.ifndef OMIT_SaveGame
+.global SaveGame
+.thumb_set SaveGame, 0x0813b0d5
 .endif
 .ifndef OMIT_PrepareTransitionGameImage
 .global PrepareTransitionGameImage
 .thumb_set PrepareTransitionGameImage, 0x0812c171
 .endif
-.ifndef OMIT_PrepareGameImageHeader
-.global PrepareGameImageHeader
-.thumb_set PrepareGameImageHeader, 0x0813bb05
+.ifndef OMIT_FillSaveHeader
+.global FillSaveHeader
+.thumb_set FillSaveHeader, 0x0813bb05
 .endif
 
 /* Connected game-image restoration controller interfaces. */
-.ifndef OMIT_RestoreCall_137B50
-.global RestoreCall_137B50
-.thumb_set RestoreCall_137B50, 0x08137b51
+.ifndef OMIT_InitializeSaveScreenWindows
+.global InitializeSaveScreenWindows
+.thumb_set InitializeSaveScreenWindows, 0x08137b51
 .endif
-.ifndef OMIT_RestoreCall_137CC4
-.global RestoreCall_137CC4
-.thumb_set RestoreCall_137CC4, 0x08137cc5
+.ifndef OMIT_InitializeSaveScreenDisplay
+.global InitializeSaveScreenDisplay
+.thumb_set InitializeSaveScreenDisplay, 0x08137cc5
 .endif
-.ifndef OMIT_RestoreCall_137EC4
-.global RestoreCall_137EC4
-.thumb_set RestoreCall_137EC4, 0x08137ec5
+.ifndef OMIT_LoadSaveScreenGraphics
+.global LoadSaveScreenGraphics
+.thumb_set LoadSaveScreenGraphics, 0x08137ec5
 .endif
-.ifndef OMIT_RestoreCall_1380A8
-.global RestoreCall_1380A8
-.thumb_set RestoreCall_1380A8, 0x081380a9
+.ifndef OMIT_DrawSaveScreenBackground
+.global DrawSaveScreenBackground
+.thumb_set DrawSaveScreenBackground, 0x081380a9
 .endif
-.ifndef OMIT_RestoreCall_1380B8
-.global RestoreCall_1380B8
-.thumb_set RestoreCall_1380B8, 0x081380b9
+.ifndef OMIT_DrawLoadScreenMenu
+.global DrawLoadScreenMenu
+.thumb_set DrawLoadScreenMenu, 0x081380b9
 .endif
-.ifndef OMIT_RestoreCall_138284
-.global RestoreCall_138284
-.thumb_set RestoreCall_138284, 0x08138285
+.ifndef OMIT_DrawSaveScreenMessageWindow
+.global DrawSaveScreenMessageWindow
+.thumb_set DrawSaveScreenMessageWindow, 0x08138285
 .endif
 .ifndef OMIT_RestoreCall_4C834
 .global RestoreCall_4C834
 .thumb_set RestoreCall_4C834, 0x0804c835
 .endif
-.ifndef OMIT_RestoreCall_6B8C
-.global RestoreCall_6B8C
-.thumb_set RestoreCall_6B8C, 0x08006b8d
+.ifndef OMIT_RemoveRoutine
+.global RemoveRoutine
+.thumb_set RemoveRoutine, 0x08006b8d
 .endif
-.ifndef OMIT_RestoreCall_141748
-.global RestoreCall_141748
-.thumb_set RestoreCall_141748, 0x08141749
+.ifndef OMIT_FadeOutMusic
+.global FadeOutMusic
+.thumb_set FadeOutMusic, 0x08141749
 .endif
-.ifndef OMIT_RestoreCall_138354
-.global RestoreCall_138354
-.thumb_set RestoreCall_138354, 0x08138355
+.ifndef OMIT_DrawSaveScreenMessage
+.global DrawSaveScreenMessage
+.thumb_set DrawSaveScreenMessage, 0x08138355
 .endif
-.ifndef OMIT_RestoreCall_13839C
-.global RestoreCall_13839C
-.thumb_set RestoreCall_13839C, 0x0813839d
+.ifndef OMIT_FadeSaveScreen
+.global FadeSaveScreen
+.thumb_set FadeSaveScreen, 0x0813839d
 .endif
-.ifndef OMIT_RestoreCall_1384B0
-.global RestoreCall_1384B0
-.thumb_set RestoreCall_1384B0, 0x081384b1
+.ifndef OMIT_DrawFirstSaveWindow
+.global DrawFirstSaveWindow
+.thumb_set DrawFirstSaveWindow, 0x081384b1
 .endif
-.ifndef OMIT_RestoreCall_1385CC
-.global RestoreCall_1385CC
-.thumb_set RestoreCall_1385CC, 0x081385cd
+.ifndef OMIT_PlaceSaveWindowTexts
+.global PlaceSaveWindowTexts
+.thumb_set PlaceSaveWindowTexts, 0x081385cd
 .endif
-.ifndef OMIT_RestoreCall_1386BC
-.global RestoreCall_1386BC
-.thumb_set RestoreCall_1386BC, 0x081386bd
+.ifndef OMIT_DrawSaveInfo
+.global DrawSaveInfo
+.thumb_set DrawSaveInfo, 0x081386bd
 .endif
-.ifndef OMIT_RestoreCall_138A3C
-.global RestoreCall_138A3C
-.thumb_set RestoreCall_138A3C, 0x08138a3d
+.ifndef OMIT_DrawSecondSaveWindow
+.global DrawSecondSaveWindow
+.thumb_set DrawSecondSaveWindow, 0x08138a3d
 .endif
-.ifndef OMIT_RestoreCall_138B4C
-.global RestoreCall_138B4C
-.thumb_set RestoreCall_138B4C, 0x08138b4d
+.ifndef OMIT_DrawSuspendSaveWindow
+.global DrawSuspendSaveWindow
+.thumb_set DrawSuspendSaveWindow, 0x08138b4d
 .endif
-.ifndef OMIT_RestoreCall_138DA4
-.global RestoreCall_138DA4
-.thumb_set RestoreCall_138DA4, 0x08138da5
+.ifndef OMIT_HighlightSave
+.global HighlightSave
+.thumb_set HighlightSave, 0x08138da5
 .endif
-.ifndef OMIT_RestoreCall_138E80
-.global RestoreCall_138E80
-.thumb_set RestoreCall_138E80, 0x08138e81
+.ifndef OMIT_HighlightLoadRow
+.global HighlightLoadRow
+.thumb_set HighlightLoadRow, 0x08138e81
 .endif
-.ifndef OMIT_RestoreCall_9920
-.global RestoreCall_9920
-.thumb_set RestoreCall_9920, 0x08009921
+.ifndef OMIT_SetCursorSpeed
+.global SetCursorSpeed
+.thumb_set SetCursorSpeed, 0x08009921
 .endif
-.ifndef OMIT_RestoreCall_137C48
-.global RestoreCall_137C48
-.thumb_set RestoreCall_137C48, 0x08137c49
+.ifndef OMIT_CloseSaveScreen
+.global CloseSaveScreen
+.thumb_set CloseSaveScreen, 0x08137c49
 .endif
-.ifndef OMIT_RestoreCall_3888
-.global RestoreCall_3888
-.thumb_set RestoreCall_3888, 0x08003889
+.ifndef OMIT_ResetGameModeStack
+.global ResetGameModeStack
+.thumb_set ResetGameModeStack, 0x08003889
 .endif
-.ifndef OMIT_RestoreCall_39E8
-.global RestoreCall_39E8
-.thumb_set RestoreCall_39E8, 0x080039e9
+.ifndef OMIT_SetGameModeAt
+.global SetGameModeAt
+.thumb_set SetGameModeAt, 0x080039e9
 .endif
-.ifndef OMIT_RestoreCall_38C8
-.global RestoreCall_38C8
-.thumb_set RestoreCall_38C8, 0x080038c9
+.ifndef OMIT_SetGameMode
+.global SetGameMode
+.thumb_set SetGameMode, 0x080038c9
 .endif
-.ifndef OMIT_RestoreCall_13B6A4
-.global RestoreCall_13B6A4
-.thumb_set RestoreCall_13B6A4, 0x0813b6a5
+.ifndef OMIT_DrawSaveScreenSprites
+.global DrawSaveScreenSprites
+.thumb_set DrawSaveScreenSprites, 0x0813b6a5
 .endif
 
 /* Battle action calculation typed interfaces. */
@@ -4294,17 +4294,13 @@
 .endif
 
 /* Mission/event controller: source-decoded Thumb interfaces. */
-.ifndef OWN_MissionEventCall_08006ADC
-.global MissionEventCall_08006ADC
-.thumb_set MissionEventCall_08006ADC, 0x08006add
+.ifndef OMIT_StartOptions
+.global StartOptions
+.thumb_set StartOptions, 0x08008819
 .endif
-.ifndef OWN_MissionEventCall_08008818
-.global MissionEventCall_08008818
-.thumb_set MissionEventCall_08008818, 0x08008819
-.endif
-.ifndef OWN_MissionEventCall_08008880
-.global MissionEventCall_08008880
-.thumb_set MissionEventCall_08008880, 0x08008881
+.ifndef OMIT_UpdateOptions
+.global UpdateOptions
+.thumb_set UpdateOptions, 0x08008881
 .endif
 .ifndef OMIT_SetDialogCallbacks
 .global SetDialogCallbacks
@@ -4434,14 +4430,14 @@
 .global MissionEventCall_080D2E6C
 .thumb_set MissionEventCall_080D2E6C, 0x080d2e6d
 .endif
-.ifndef OWN_MissionEventCall_081417E8
-.global MissionEventCall_081417E8
-.thumb_set MissionEventCall_081417E8, 0x081417e9
+.ifndef OMIT_GetPlayingMusic
+.global GetPlayingMusic
+.thumb_set GetPlayingMusic, 0x081417e9
 .endif
 
-.ifndef OMIT_BattleActivationCall_0800397C
-.global BattleActivationCall_0800397C
-.thumb_set BattleActivationCall_0800397C, 0x0800397d
+.ifndef OMIT_SetGameModeStackToBattle
+.global SetGameModeStackToBattle
+.thumb_set SetGameModeStackToBattle, 0x0800397d
 .endif
 
 .ifndef OMIT_BattleActivationCall_08096BA0
@@ -4484,10 +4480,6 @@
 .thumb_set ActivateBattleSceneModeSeven, 0x08123d51
 .endif
 
-.ifndef OMIT_SelectionCall_0800A018
-.global SelectionCall_0800A018
-.thumb_set SelectionCall_0800A018, 0x800a019
-.endif
 
 
 
@@ -4712,15 +4704,7 @@
 .thumb_set SelectionCall_08133BC4, 0x8133bc5
 .endif
 
-.ifndef OMIT_SelectionCall_08141540
-.global SelectionCall_08141540
-.thumb_set SelectionCall_08141540, 0x8141541
-.endif
 
-.ifndef OMIT_SelectionCall_08141570
-.global SelectionCall_08141570
-.thumb_set SelectionCall_08141570, 0x8141571
-.endif
 
 .ifndef OMIT_AdvanceBattleSceneRecordBody
 .global AdvanceBattleSceneRecordBody
@@ -4742,10 +4726,6 @@
 .thumb_set WorldToScreen, 0x0801c985
 .endif
 
-.ifndef OMIT_DirectionPlaySound
-.global DirectionPlaySound
-.thumb_set DirectionPlaySound, 0x08141541
-.endif
 
 .ifndef OMIT_InitializeDirectionChoiceObjectBody
 .global InitializeDirectionChoiceObjectBody
@@ -4757,9 +4737,9 @@
 .thumb_set AdvanceDirectionChoiceObjectBody, 0x08a415a1
 .endif
 
-.ifndef OMIT_RetailCall_08007c84
-.global RetailCall_08007c84
-.thumb_set RetailCall_08007c84, 0x08007c85
+.ifndef OMIT_StepPathSmoothing
+.global StepPathSmoothing
+.thumb_set StepPathSmoothing, 0x08007c85
 .endif
 
 .ifndef OMIT_RetailCall_0809a398
@@ -4822,9 +4802,9 @@
 .thumb_set RetailCall_081426b8, 0x081426b9
 .endif
 
-.ifndef OMIT_RetailCall_081438bc
-.global RetailCall_081438bc
-.thumb_set RetailCall_081438bc, 0x081438bd
+.ifndef OMIT___fixdfsi
+.global __fixdfsi
+.thumb_set __fixdfsi, 0x081438bd
 .endif
 
 .ifndef OMIT_RetailCall_0809b014
@@ -4832,9 +4812,9 @@
 .thumb_set RetailCall_0809b014, 0x0809b015
 .endif
 
-.ifndef OMIT_RetailCall_08148a98
-.global RetailCall_08148a98
-.thumb_set RetailCall_08148a98, 0x08148a99
+.ifndef OMIT_SplitLongPathSteps
+.global SplitLongPathSteps
+.thumb_set SplitLongPathSteps, 0x08148a99
 .endif
 
 
@@ -4996,10 +4976,6 @@
 .global RetailCall_080a92e4
 .thumb_set RetailCall_080a92e4, 0x080a92e5
 .endif
-.ifndef OMIT_RetailCall_08141570
-.global RetailCall_08141570
-.thumb_set RetailCall_08141570, 0x08141571
-.endif
 
 .ifndef OMIT_RetailCall_0809ccd4
 .global RetailCall_0809ccd4
@@ -5007,773 +4983,565 @@
 .endif
 
 /* Upstream address-only aliases, PR18 ece7856b4816550174d46a7e6e9b246a5a70a54c */
-.ifndef OMIT_func_080007C8
-.global func_080007C8
-.thumb_set func_080007C8, 0x080007c9
-.endif
-.ifndef OMIT_func_080008E0
-.global func_080008E0
-.thumb_set func_080008E0, 0x080008e1
-.endif
-.ifndef OMIT_func_080009AC
-.global func_080009AC
-.thumb_set func_080009AC, 0x080009ad
-.endif
-.ifndef OMIT_func_08000A48
-.global func_08000A48
-.thumb_set func_08000A48, 0x08000a49
-.endif
-.ifndef OMIT_func_08000A98
-.global func_08000A98
-.thumb_set func_08000A98, 0x08000a99
-.endif
-.ifndef OMIT_func_08000ADC
-.global func_08000ADC
-.thumb_set func_08000ADC, 0x08000add
-.endif
-.ifndef OMIT_func_08000B20
-.global func_08000B20
-.thumb_set func_08000B20, 0x08000b21
-.endif
-.ifndef OMIT_func_08000B68
-.global func_08000B68
-.thumb_set func_08000B68, 0x08000b69
-.endif
-.ifndef OMIT_func_08000BAC
-.global func_08000BAC
-.thumb_set func_08000BAC, 0x08000bad
-.endif
-.ifndef OMIT_func_08000C08
-.global func_08000C08
-.thumb_set func_08000C08, 0x08000c09
-.endif
-.ifndef OMIT_func_08000C64
-.global func_08000C64
-.thumb_set func_08000C64, 0x08000c65
-.endif
-.ifndef OMIT_func_08000CB8
-.global func_08000CB8
-.thumb_set func_08000CB8, 0x08000cb9
-.endif
-.ifndef OMIT_func_08000D08
-.global func_08000D08
-.thumb_set func_08000D08, 0x08000d09
-.endif
-.ifndef OMIT_func_08000D48
-.global func_08000D48
-.thumb_set func_08000D48, 0x08000d49
-.endif
-.ifndef OMIT_func_08000D90
-.global func_08000D90
-.thumb_set func_08000D90, 0x08000d91
-.endif
-.ifndef OMIT_func_08000E40
-.global func_08000E40
-.thumb_set func_08000E40, 0x08000e41
-.endif
-.ifndef OMIT_func_08000EC8
-.global func_08000EC8
-.thumb_set func_08000EC8, 0x08000ec9
-.endif
-.ifndef OMIT_func_08000F48
-.global func_08000F48
-.thumb_set func_08000F48, 0x08000f49
-.endif
-.ifndef OMIT_func_080014C8
-.global func_080014C8
-.thumb_set func_080014C8, 0x080014c9
-.endif
-.ifndef OMIT_func_080016D4
-.global func_080016D4
-.thumb_set func_080016D4, 0x080016d5
-.endif
-.ifndef OMIT_func_080018A0
-.global func_080018A0
-.thumb_set func_080018A0, 0x080018a1
-.endif
-.ifndef OMIT_func_08001CF0
-.global func_08001CF0
-.thumb_set func_08001CF0, 0x08001cf1
-.endif
-.ifndef OMIT_func_08001DAC
-.global func_08001DAC
-.thumb_set func_08001DAC, 0x08001dad
-.endif
-.ifndef OMIT_func_08001E18
-.global func_08001E18
-.thumb_set func_08001E18, 0x08001e19
-.endif
-.ifndef OMIT_func_08001ED0
-.global func_08001ED0
-.thumb_set func_08001ED0, 0x08001ed1
-.endif
-.ifndef OMIT_func_08001F34
-.global func_08001F34
-.thumb_set func_08001F34, 0x08001f35
-.endif
-.ifndef OMIT_func_08001FEC
-.global func_08001FEC
-.thumb_set func_08001FEC, 0x08001fed
-.endif
-.ifndef OMIT_func_08002050
-.global func_08002050
-.thumb_set func_08002050, 0x08002051
-.endif
-.ifndef OMIT_func_08002108
-.global func_08002108
-.thumb_set func_08002108, 0x08002109
-.endif
-.ifndef OMIT_func_080023D0
-.global func_080023D0
-.thumb_set func_080023D0, 0x080023d1
-.endif
-.ifndef OMIT_func_08002480
-.global func_08002480
-.thumb_set func_08002480, 0x08002481
-.endif
-.ifndef OMIT_func_08002524
-.global func_08002524
-.thumb_set func_08002524, 0x08002525
-.endif
-.ifndef OMIT_func_08002710
-.global func_08002710
-.thumb_set func_08002710, 0x08002711
-.endif
-.ifndef OMIT_func_08002768
-.global func_08002768
-.thumb_set func_08002768, 0x08002769
-.endif
-.ifndef OMIT_func_080027B8
-.global func_080027B8
-.thumb_set func_080027B8, 0x080027b9
-.endif
-.ifndef OMIT_func_080027E4
-.global func_080027E4
-.thumb_set func_080027E4, 0x080027e5
-.endif
-.ifndef OMIT_func_08002800
-.global func_08002800
-.thumb_set func_08002800, 0x08002801
-.endif
-.ifndef OMIT_func_08002804
-.global func_08002804
-.thumb_set func_08002804, 0x08002805
-.endif
-.ifndef OMIT_func_08002824
-.global func_08002824
-.thumb_set func_08002824, 0x08002825
-.endif
-.ifndef OMIT_func_08002830
-.global func_08002830
-.thumb_set func_08002830, 0x08002831
-.endif
-.ifndef OMIT_func_080028C8
-.global func_080028C8
-.thumb_set func_080028C8, 0x080028c9
-.endif
-.ifndef OMIT_func_080029CC
-.global func_080029CC
-.thumb_set func_080029CC, 0x080029cd
-.endif
-.ifndef OMIT_func_08002A08
-.global func_08002A08
-.thumb_set func_08002A08, 0x08002a09
-.endif
-.ifndef OMIT_func_08002A3C
-.global func_08002A3C
-.thumb_set func_08002A3C, 0x08002a3d
-.endif
-.ifndef OMIT_func_08002A78
-.global func_08002A78
-.thumb_set func_08002A78, 0x08002a79
-.endif
-.ifndef OMIT_func_08002A90
-.global func_08002A90
-.thumb_set func_08002A90, 0x08002a91
-.endif
-.ifndef OMIT_func_08002AAC
-.global func_08002AAC
-.thumb_set func_08002AAC, 0x08002aad
-.endif
-.ifndef OMIT_func_08002AC8
-.global func_08002AC8
-.thumb_set func_08002AC8, 0x08002ac9
-.endif
-.ifndef OMIT_func_08002AE4
-.global func_08002AE4
-.thumb_set func_08002AE4, 0x08002ae5
-.endif
-.ifndef OMIT_func_08002B28
-.global func_08002B28
-.thumb_set func_08002B28, 0x08002b29
-.endif
-.ifndef OMIT_func_08002B4C
-.global func_08002B4C
-.thumb_set func_08002B4C, 0x08002b4d
-.endif
-.ifndef OMIT_func_08002B68
-.global func_08002B68
-.thumb_set func_08002B68, 0x08002b69
-.endif
-.ifndef OMIT_func_08002B90
-.global func_08002B90
-.thumb_set func_08002B90, 0x08002b91
-.endif
-.ifndef OMIT_func_08002BB8
-.global func_08002BB8
-.thumb_set func_08002BB8, 0x08002bb9
-.endif
-.ifndef OMIT_func_08002C38
-.global func_08002C38
-.thumb_set func_08002C38, 0x08002c39
-.endif
-.ifndef OMIT_func_08002C6C
-.global func_08002C6C
-.thumb_set func_08002C6C, 0x08002c6d
-.endif
-.ifndef OMIT_func_08002CB0
-.global func_08002CB0
-.thumb_set func_08002CB0, 0x08002cb1
-.endif
-.ifndef OMIT_func_08002D04
-.global func_08002D04
-.thumb_set func_08002D04, 0x08002d05
-.endif
-.ifndef OMIT_func_08002D60
-.global func_08002D60
-.thumb_set func_08002D60, 0x08002d61
-.endif
-.ifndef OMIT_func_08002DA4
-.global func_08002DA4
-.thumb_set func_08002DA4, 0x08002da5
-.endif
-.ifndef OMIT_func_08003088
-.global func_08003088
-.thumb_set func_08003088, 0x08003089
-.endif
-.ifndef OMIT_func_080030D8
-.global func_080030D8
-.thumb_set func_080030D8, 0x080030d9
-.endif
-.ifndef OMIT_func_0800323C
-.global func_0800323C
-.thumb_set func_0800323C, 0x0800323d
-.endif
-.ifndef OMIT_func_08003398
-.global func_08003398
-.thumb_set func_08003398, 0x08003399
-.endif
-.ifndef OMIT_func_080033C8
-.global func_080033C8
-.thumb_set func_080033C8, 0x080033c9
-.endif
-.ifndef OMIT_func_08003410
-.global func_08003410
-.thumb_set func_08003410, 0x08003411
-.endif
-.ifndef OMIT_func_08003508
-.global func_08003508
-.thumb_set func_08003508, 0x08003509
-.endif
-.ifndef OMIT_func_08003558
-.global func_08003558
-.thumb_set func_08003558, 0x08003559
-.endif
-.ifndef OMIT_func_080035A8
-.global func_080035A8
-.thumb_set func_080035A8, 0x080035a9
-.endif
-.ifndef OMIT_func_08003620
-.global func_08003620
-.thumb_set func_08003620, 0x08003621
-.endif
-.ifndef OMIT_func_080038C8
-.global func_080038C8
-.thumb_set func_080038C8, 0x080038c9
-.endif
-.ifndef OMIT_func_080038E8
-.global func_080038E8
-.thumb_set func_080038E8, 0x080038e9
-.endif
-.ifndef OMIT_func_08003900
-.global func_08003900
-.thumb_set func_08003900, 0x08003901
-.endif
-.ifndef OMIT_func_08003918
-.global func_08003918
-.thumb_set func_08003918, 0x08003919
-.endif
-.ifndef OMIT_func_08003934
-.global func_08003934
-.thumb_set func_08003934, 0x08003935
-.endif
-.ifndef OMIT_func_0800395C
-.global func_0800395C
-.thumb_set func_0800395C, 0x0800395d
-.endif
-.ifndef OMIT_func_0800397C
-.global func_0800397C
-.thumb_set func_0800397C, 0x0800397d
-.endif
-.ifndef OMIT_func_080039E8
-.global func_080039E8
-.thumb_set func_080039E8, 0x080039e9
-.endif
-.ifndef OMIT_func_08003A08
-.global func_08003A08
-.thumb_set func_08003A08, 0x08003a09
-.endif
-.ifndef OMIT_func_08003A74
-.global func_08003A74
-.thumb_set func_08003A74, 0x08003a75
-.endif
-.ifndef OMIT_func_08003A80
-.global func_08003A80
-.thumb_set func_08003A80, 0x08003a81
-.endif
-.ifndef OMIT_func_08004C40
-.global func_08004C40
-.thumb_set func_08004C40, 0x08004c41
-.endif
-.ifndef OMIT_func_08004CD4
-.global func_08004CD4
-.thumb_set func_08004CD4, 0x08004cd5
-.endif
-.ifndef OMIT_func_08004D68
-.global func_08004D68
-.thumb_set func_08004D68, 0x08004d69
-.endif
-.ifndef OMIT_func_08004FF4
-.global func_08004FF4
-.thumb_set func_08004FF4, 0x08004ff5
-.endif
-.ifndef OMIT_func_08005318
-.global func_08005318
-.thumb_set func_08005318, 0x08005319
-.endif
-.ifndef OMIT_func_080053D4
-.global func_080053D4
-.thumb_set func_080053D4, 0x080053d5
-.endif
-.ifndef OMIT_func_0800543C
-.global func_0800543C
-.thumb_set func_0800543C, 0x0800543d
-.endif
-.ifndef OMIT_func_0800588C
-.global func_0800588C
-.thumb_set func_0800588C, 0x0800588d
-.endif
-.ifndef OMIT_func_080058A4
-.global func_080058A4
-.thumb_set func_080058A4, 0x080058a5
-.endif
-.ifndef OMIT_func_08005954
-.global func_08005954
-.thumb_set func_08005954, 0x08005955
-.endif
-.ifndef OMIT_func_08005A24
-.global func_08005A24
-.thumb_set func_08005A24, 0x08005a25
-.endif
-.ifndef OMIT_func_08005B00
-.global func_08005B00
-.thumb_set func_08005B00, 0x08005b01
-.endif
-.ifndef OMIT_func_08005B0C
-.global func_08005B0C
-.thumb_set func_08005B0C, 0x08005b0d
-.endif
-.ifndef OMIT_func_08005B18
-.global func_08005B18
-.thumb_set func_08005B18, 0x08005b19
-.endif
-.ifndef OMIT_func_08005B28
-.global func_08005B28
-.thumb_set func_08005B28, 0x08005b29
-.endif
-.ifndef OMIT_func_08005B40
-.global func_08005B40
-.thumb_set func_08005B40, 0x08005b41
-.endif
-.ifndef OMIT_func_08005B58
-.global func_08005B58
-.thumb_set func_08005B58, 0x08005b59
-.endif
-.ifndef OMIT_func_08005B6C
-.global func_08005B6C
-.thumb_set func_08005B6C, 0x08005b6d
-.endif
-.ifndef OMIT_func_08005BA8
-.global func_08005BA8
-.thumb_set func_08005BA8, 0x08005ba9
-.endif
-.ifndef OMIT_func_08005BAC
-.global func_08005BAC
-.thumb_set func_08005BAC, 0x08005bad
-.endif
-.ifndef OMIT_func_08005BB0
-.global func_08005BB0
-.thumb_set func_08005BB0, 0x08005bb1
-.endif
-.ifndef OMIT_func_08005BC4
-.global func_08005BC4
-.thumb_set func_08005BC4, 0x08005bc5
-.endif
-.ifndef OMIT_func_08005BF8
-.global func_08005BF8
-.thumb_set func_08005BF8, 0x08005bf9
-.endif
-.ifndef OMIT_func_08005BFC
-.global func_08005BFC
-.thumb_set func_08005BFC, 0x08005bfd
-.endif
-.ifndef OMIT_func_08005C00
-.global func_08005C00
-.thumb_set func_08005C00, 0x08005c01
-.endif
-.ifndef OMIT_func_08005C04
-.global func_08005C04
-.thumb_set func_08005C04, 0x08005c05
-.endif
-.ifndef OMIT_func_08005C14
-.global func_08005C14
-.thumb_set func_08005C14, 0x08005c15
-.endif
-.ifndef OMIT_func_08005C34
-.global func_08005C34
-.thumb_set func_08005C34, 0x08005c35
-.endif
-.ifndef OMIT_func_080068AC
-.global func_080068AC
-.thumb_set func_080068AC, 0x080068ad
-.endif
-.ifndef OMIT_func_08006904
-.global func_08006904
-.thumb_set func_08006904, 0x08006905
-.endif
-.ifndef OMIT_func_08006940
-.global func_08006940
-.thumb_set func_08006940, 0x08006941
-.endif
-.ifndef OMIT_func_08006954
-.global func_08006954
-.thumb_set func_08006954, 0x08006955
-.endif
-.ifndef OMIT_func_080069F4
-.global func_080069F4
-.thumb_set func_080069F4, 0x080069f5
-.endif
-.ifndef OMIT_func_08006A7C
-.global func_08006A7C
-.thumb_set func_08006A7C, 0x08006a7d
-.endif
-.ifndef OMIT_func_08006AB8
-.global func_08006AB8
-.thumb_set func_08006AB8, 0x08006ab9
+.ifndef OMIT_RunDmaQueue
+.global RunDmaQueue
+.thumb_set RunDmaQueue, 0x080007c9
+.endif
+.ifndef OMIT_UpdateHBlankDmas
+.global UpdateHBlankDmas
+.thumb_set UpdateHBlankDmas, 0x080008e1
+.endif
+.ifndef OMIT_StartHBlankDmaOnFreeChannel
+.global StartHBlankDmaOnFreeChannel
+.thumb_set StartHBlankDmaOnFreeChannel, 0x080009ad
+.endif
+.ifndef OMIT_InitializeDma
+.global InitializeDma
+.thumb_set InitializeDma, 0x08000a49
+.endif
+.ifndef OMIT_QueueDmaFill16
+.global QueueDmaFill16
+.thumb_set QueueDmaFill16, 0x08000b21
+.endif
+.ifndef OMIT_QueueDmaCopyRows32
+.global QueueDmaCopyRows32
+.thumb_set QueueDmaCopyRows32, 0x08000c09
+.endif
+.ifndef OMIT_QueueDmaFillRows16
+.global QueueDmaFillRows16
+.thumb_set QueueDmaFillRows16, 0x08000c65
+.endif
+.ifndef OMIT_QueueDmaFillRows32
+.global QueueDmaFillRows32
+.thumb_set QueueDmaFillRows32, 0x08000cb9
+.endif
+.ifndef OMIT_StopHBlankDmasForVBlank
+.global StopHBlankDmasForVBlank
+.thumb_set StopHBlankDmasForVBlank, 0x08000d09
+.endif
+.ifndef OMIT_StartHBlankDma
+.global StartHBlankDma
+.thumb_set StartHBlankDma, 0x08000d49
+.endif
+.ifndef OMIT_StopHBlankDma
+.global StopHBlankDma
+.thumb_set StopHBlankDma, 0x08000d91
+.endif
+.ifndef OMIT_DmaFill16
+.global DmaFill16
+.thumb_set DmaFill16, 0x08000e41
+.endif
+.ifndef OMIT_DmaCopy32
+.global DmaCopy32
+.thumb_set DmaCopy32, 0x08000ec9
+.endif
+.ifndef OMIT_DmaCopy16
+.global DmaCopy16
+.thumb_set DmaCopy16, 0x08000f49
+.endif
+.ifndef OMIT_DrawScaledSprite
+.global DrawScaledSprite
+.thumb_set DrawScaledSprite, 0x080018a1
+.endif
+.ifndef OMIT_DrawFrontSprite
+.global DrawFrontSprite
+.thumb_set DrawFrontSprite, 0x08001cf1
+.endif
+.ifndef OMIT_DrawFrontSpritePlain
+.global DrawFrontSpritePlain
+.thumb_set DrawFrontSpritePlain, 0x08001dad
+.endif
+.ifndef OMIT_DrawUpperSprite
+.global DrawUpperSprite
+.thumb_set DrawUpperSprite, 0x08001e19
+.endif
+.ifndef OMIT_DrawUpperSpritePlain
+.global DrawUpperSpritePlain
+.thumb_set DrawUpperSpritePlain, 0x08001ed1
+.endif
+.ifndef OMIT_DrawSpritePlain
+.global DrawSpritePlain
+.thumb_set DrawSpritePlain, 0x08001fed
+.endif
+.ifndef OMIT_DrawBackSprite
+.global DrawBackSprite
+.thumb_set DrawBackSprite, 0x08002051
+.endif
+.ifndef OMIT_DrawBackSpritePlain
+.global DrawBackSpritePlain
+.thumb_set DrawBackSpritePlain, 0x08002109
+.endif
+.ifndef OMIT_CopyCodeToRamAligned
+.global CopyCodeToRamAligned
+.thumb_set CopyCodeToRamAligned, 0x08002481
+.endif
+.ifndef OMIT_QuickSort
+.global QuickSort
+.thumb_set QuickSort, 0x08002525
+.endif
+.ifndef OMIT_ClearMemoryAtBoot
+.global ClearMemoryAtBoot
+.thumb_set ClearMemoryAtBoot, 0x08002711
+.endif
+.ifndef OMIT_ClearWorkMemory
+.global ClearWorkMemory
+.thumb_set ClearWorkMemory, 0x08002769
+.endif
+.ifndef OMIT_SumBytes
+.global SumBytes
+.thumb_set SumBytes, 0x080027b9
+.endif
+.ifndef OMIT_UpdateNoMode
+.global UpdateNoMode
+.thumb_set UpdateNoMode, 0x08002801
+.endif
+.ifndef OMIT_SetRandomSeed
+.global SetRandomSeed
+.thumb_set SetRandomSeed, 0x08002825
+.endif
+.ifndef OMIT_CompareStringsLimited
+.global CompareStringsLimited
+.thumb_set CompareStringsLimited, 0x080029cd
+.endif
+.ifndef OMIT_IsAlphanumeric
+.global IsAlphanumeric
+.thumb_set IsAlphanumeric, 0x08002a09
+.endif
+.ifndef OMIT_IsAlphabetic
+.global IsAlphabetic
+.thumb_set IsAlphabetic, 0x08002a3d
+.endif
+.ifndef OMIT_IsControlCharacter
+.global IsControlCharacter
+.thumb_set IsControlCharacter, 0x08002a79
+.endif
+.ifndef OMIT_IsDigit
+.global IsDigit
+.thumb_set IsDigit, 0x08002a91
+.endif
+.ifndef OMIT_IsLowerCase
+.global IsLowerCase
+.thumb_set IsLowerCase, 0x08002aad
+.endif
+.ifndef OMIT_IsPrintable
+.global IsPrintable
+.thumb_set IsPrintable, 0x08002ac9
+.endif
+.ifndef OMIT_IsPunctuation
+.global IsPunctuation
+.thumb_set IsPunctuation, 0x08002ae5
+.endif
+.ifndef OMIT_IsWhitespace
+.global IsWhitespace
+.thumb_set IsWhitespace, 0x08002b29
+.endif
+.ifndef OMIT_IsUpperCase
+.global IsUpperCase
+.thumb_set IsUpperCase, 0x08002b4d
+.endif
+.ifndef OMIT_AppendString
+.global AppendString
+.thumb_set AppendString, 0x08002b69
+.endif
+.ifndef OMIT_AppendWideString
+.global AppendWideString
+.thumb_set AppendWideString, 0x08002b91
+.endif
+.ifndef OMIT_CompareWideStrings
+.global CompareWideStrings
+.thumb_set CompareWideStrings, 0x08002bb9
+.endif
+.ifndef OMIT_CopyWideString
+.global CopyWideString
+.thumb_set CopyWideString, 0x08002c39
+.endif
+.ifndef OMIT_AppendWideStringLimited
+.global AppendWideStringLimited
+.thumb_set AppendWideStringLimited, 0x08002c6d
+.endif
+.ifndef OMIT_CompareWideStringsLimited
+.global CompareWideStringsLimited
+.thumb_set CompareWideStringsLimited, 0x08002cb1
+.endif
+.ifndef OMIT_CopyWideStringPadded
+.global CopyWideStringPadded
+.thumb_set CopyWideStringPadded, 0x08002d05
+.endif
+.ifndef OMIT_ToLowerCase
+.global ToLowerCase
+.thumb_set ToLowerCase, 0x08002d61
+.endif
+.ifndef OMIT_SwapBytePairs
+.global SwapBytePairs
+.thumb_set SwapBytePairs, 0x08002da5
+.endif
+.ifndef OMIT_FormatOctal
+.global FormatOctal
+.thumb_set FormatOctal, 0x08003089
+.endif
+.ifndef OMIT_FormatWideOctal
+.global FormatWideOctal
+.thumb_set FormatWideOctal, 0x080030d9
+.endif
+.ifndef OMIT_InitializeBackgrounds
+.global InitializeBackgrounds
+.thumb_set InitializeBackgrounds, 0x0800323d
+.endif
+.ifndef OMIT_ClearVideoMemory
+.global ClearVideoMemory
+.thumb_set ClearVideoMemory, 0x08003411
+.endif
+.ifndef OMIT_SetBackgroundScrollX
+.global SetBackgroundScrollX
+.thumb_set SetBackgroundScrollX, 0x08003509
+.endif
+.ifndef OMIT_SetBackgroundScrollY
+.global SetBackgroundScrollY
+.thumb_set SetBackgroundScrollY, 0x08003559
+.endif
+.ifndef OMIT_GetBackgroundDisplayBit
+.global GetBackgroundDisplayBit
+.thumb_set GetBackgroundDisplayBit, 0x080035a9
+.endif
+.ifndef OMIT_SetDisplayMode
+.global SetDisplayMode
+.thumb_set SetDisplayMode, 0x08003621
+.endif
+.ifndef OMIT_PushGameMode
+.global PushGameMode
+.thumb_set PushGameMode, 0x080038e9
+.endif
+.ifndef OMIT_PushGameModeAt
+.global PushGameModeAt
+.thumb_set PushGameModeAt, 0x08003901
+.endif
+.ifndef OMIT_PopGameMode
+.global PopGameMode
+.thumb_set PopGameMode, 0x08003919
+.endif
+.ifndef OMIT_PopGameModeAt
+.global PopGameModeAt
+.thumb_set PopGameModeAt, 0x08003935
+.endif
+.ifndef OMIT_HasGameModeBelow
+.global HasGameModeBelow
+.thumb_set HasGameModeBelow, 0x0800395d
+.endif
+.ifndef OMIT_GetMapBaseBits
+.global GetMapBaseBits
+.thumb_set GetMapBaseBits, 0x08003a75
+.endif
+.ifndef OMIT_GetTileBaseBits
+.global GetTileBaseBits
+.thumb_set GetTileBaseBits, 0x08003a81
+.endif
+.ifndef OMIT_StartCableCheck
+.global StartCableCheck
+.thumb_set StartCableCheck, 0x08004cd5
+.endif
+.ifndef OMIT_IsCableAlive
+.global IsCableAlive
+.thumb_set IsCableAlive, 0x08004d69
+.endif
+.ifndef OMIT_IsLinkMessage
+.global IsLinkMessage
+.thumb_set IsLinkMessage, 0x08004ff5
+.endif
+.ifndef OMIT_CountDictionaryEntries
+.global CountDictionaryEntries
+.thumb_set CountDictionaryEntries, 0x080053d5
+.endif
+.ifndef OMIT_GetDecompressedSize
+.global GetDecompressedSize
+.thumb_set GetDecompressedSize, 0x0800588d
+.endif
+.ifndef OMIT_AllocateTaskMemoryIn
+.global AllocateTaskMemoryIn
+.thumb_set AllocateTaskMemoryIn, 0x08005b01
+.endif
+.ifndef OMIT_FreeTaskMemoryIn
+.global FreeTaskMemoryIn
+.thumb_set FreeTaskMemoryIn, 0x08005b0d
+.endif
+.ifndef OMIT_DestroyTask
+.global DestroyTask
+.thumb_set DestroyTask, 0x08005b59
+.endif
+.ifndef OMIT_SetTaskState
+.global SetTaskState
+.thumb_set SetTaskState, 0x08005ba9
+.endif
+.ifndef OMIT_GetTaskState
+.global GetTaskState
+.thumb_set GetTaskState, 0x08005bad
+.endif
+.ifndef OMIT_IsTaskDone
+.global IsTaskDone
+.thumb_set IsTaskDone, 0x08005bb1
+.endif
+.ifndef OMIT_CountTaskChildren
+.global CountTaskChildren
+.thumb_set CountTaskChildren, 0x08005bc5
+.endif
+.ifndef OMIT_GetTaskParent
+.global GetTaskParent
+.thumb_set GetTaskParent, 0x08005bf9
+.endif
+.ifndef OMIT_GetTaskCallback
+.global GetTaskCallback
+.thumb_set GetTaskCallback, 0x08005c01
+.endif
+.ifndef OMIT_SetVideoCopyChunkSize
+.global SetVideoCopyChunkSize
+.thumb_set SetVideoCopyChunkSize, 0x080068ad
+.endif
+.ifndef OMIT_SetTileMapTaskFill
+.global SetTileMapTaskFill
+.thumb_set SetTileMapTaskFill, 0x08006905
+.endif
+.ifndef OMIT_SetBlendKeyframesLoop
+.global SetBlendKeyframesLoop
+.thumb_set SetBlendKeyframesLoop, 0x08006941
+.endif
+.ifndef OMIT_RestartBlendKeyframes
+.global RestartBlendKeyframes
+.thumb_set RestartBlendKeyframes, 0x08006955
+.endif
+.ifndef OMIT_ReplaceCurrentRoutine
+.global ReplaceCurrentRoutine
+.thumb_set ReplaceCurrentRoutine, 0x08006ab9
 .endif
 .ifndef OMIT_func_08006ADC
 .global func_08006ADC
 .thumb_set func_08006ADC, 0x08006add
 .endif
-.ifndef OMIT_func_08006AF8
-.global func_08006AF8
-.thumb_set func_08006AF8, 0x08006af9
-.endif
-.ifndef OMIT_func_08006B14
-.global func_08006B14
-.thumb_set func_08006B14, 0x08006b15
-.endif
-.ifndef OMIT_func_08006B5C
-.global func_08006B5C
-.thumb_set func_08006B5C, 0x08006b5d
-.endif
-.ifndef OMIT_func_08006B8C
-.global func_08006B8C
-.thumb_set func_08006B8C, 0x08006b8d
-.endif
-.ifndef OMIT_func_08006B9C
-.global func_08006B9C
-.thumb_set func_08006B9C, 0x08006b9d
-.endif
-.ifndef OMIT_func_08006BB4
-.global func_08006BB4
-.thumb_set func_08006BB4, 0x08006bb5
-.endif
-.ifndef OMIT_func_08006BE0
-.global func_08006BE0
-.thumb_set func_08006BE0, 0x08006be1
-.endif
-.ifndef OMIT_func_08006C04
-.global func_08006C04
-.thumb_set func_08006C04, 0x08006c05
-.endif
-.ifndef OMIT_func_08006C24
-.global func_08006C24
-.thumb_set func_08006C24, 0x08006c25
-.endif
-.ifndef OMIT_func_08006C48
-.global func_08006C48
-.thumb_set func_08006C48, 0x08006c49
-.endif
-.ifndef OMIT_func_08006C6C
-.global func_08006C6C
-.thumb_set func_08006C6C, 0x08006c6d
-.endif
-.ifndef OMIT_func_08006EC0
-.global func_08006EC0
-.thumb_set func_08006EC0, 0x08006ec1
-.endif
-.ifndef OMIT_func_08006FCC
-.global func_08006FCC
-.thumb_set func_08006FCC, 0x08006fcd
-.endif
-.ifndef OMIT_func_080070C8
-.global func_080070C8
-.thumb_set func_080070C8, 0x080070c9
-.endif
-.ifndef OMIT_func_08007138
-.global func_08007138
-.thumb_set func_08007138, 0x08007139
-.endif
-.ifndef OMIT_func_08007170
-.global func_08007170
-.thumb_set func_08007170, 0x08007171
-.endif
-.ifndef OMIT_func_0800717C
-.global func_0800717C
-.thumb_set func_0800717C, 0x0800717d
-.endif
-.ifndef OMIT_func_0800718C
-.global func_0800718C
-.thumb_set func_0800718C, 0x0800718d
-.endif
-.ifndef OMIT_func_080071A8
-.global func_080071A8
-.thumb_set func_080071A8, 0x080071a9
-.endif
-.ifndef OMIT_func_080071E4
-.global func_080071E4
-.thumb_set func_080071E4, 0x080071e5
-.endif
-.ifndef OMIT_func_080071E8
-.global func_080071E8
-.thumb_set func_080071E8, 0x080071e9
-.endif
-.ifndef OMIT_func_08007244
-.global func_08007244
-.thumb_set func_08007244, 0x08007245
-.endif
-.ifndef OMIT_func_08007258
-.global func_08007258
-.thumb_set func_08007258, 0x08007259
-.endif
-.ifndef OMIT_func_08007270
-.global func_08007270
-.thumb_set func_08007270, 0x08007271
-.endif
-.ifndef OMIT_func_0800749C
-.global func_0800749C
-.thumb_set func_0800749C, 0x0800749d
-.endif
-.ifndef OMIT_func_080075CC
-.global func_080075CC
-.thumb_set func_080075CC, 0x080075cd
-.endif
-.ifndef OMIT_func_08007620
-.global func_08007620
-.thumb_set func_08007620, 0x08007621
-.endif
-.ifndef OMIT_func_080076A0
-.global func_080076A0
-.thumb_set func_080076A0, 0x080076a1
-.endif
-.ifndef OMIT_func_080076F4
-.global func_080076F4
-.thumb_set func_080076F4, 0x080076f5
-.endif
-.ifndef OMIT_func_0800777C
-.global func_0800777C
-.thumb_set func_0800777C, 0x0800777d
-.endif
-.ifndef OMIT_func_080077E4
-.global func_080077E4
-.thumb_set func_080077E4, 0x080077e5
-.endif
-.ifndef OMIT_func_08007880
-.global func_08007880
-.thumb_set func_08007880, 0x08007881
-.endif
-.ifndef OMIT_func_08007894
-.global func_08007894
-.thumb_set func_08007894, 0x08007895
-.endif
-.ifndef OMIT_func_08007A4C
-.global func_08007A4C
-.thumb_set func_08007A4C, 0x08007a4d
-.endif
-.ifndef OMIT_func_08007A60
-.global func_08007A60
-.thumb_set func_08007A60, 0x08007a61
-.endif
-.ifndef OMIT_func_08007A74
-.global func_08007A74
-.thumb_set func_08007A74, 0x08007a75
-.endif
-.ifndef OMIT_func_08007AD0
-.global func_08007AD0
-.thumb_set func_08007AD0, 0x08007ad1
-.endif
-.ifndef OMIT_func_08007B70
-.global func_08007B70
-.thumb_set func_08007B70, 0x08007b71
-.endif
-.ifndef OMIT_func_080082EC
-.global func_080082EC
-.thumb_set func_080082EC, 0x080082ed
-.endif
-.ifndef OMIT_func_08008818
-.global func_08008818
-.thumb_set func_08008818, 0x08008819
-.endif
-.ifndef OMIT_func_08008880
-.global func_08008880
-.thumb_set func_08008880, 0x08008881
-.endif
-.ifndef OMIT_func_080088D8
-.global func_080088D8
-.thumb_set func_080088D8, 0x080088d9
-.endif
-.ifndef OMIT_func_08008938
-.global func_08008938
-.thumb_set func_08008938, 0x08008939
-.endif
-.ifndef OMIT_func_08008954
-.global func_08008954
-.thumb_set func_08008954, 0x08008955
-.endif
-.ifndef OMIT_func_08008D50
-.global func_08008D50
-.thumb_set func_08008D50, 0x08008d51
-.endif
-.ifndef OMIT_func_08008DFC
-.global func_08008DFC
-.thumb_set func_08008DFC, 0x08008dfd
-.endif
-.ifndef OMIT_func_08008E78
-.global func_08008E78
-.thumb_set func_08008E78, 0x08008e79
-.endif
-.ifndef OMIT_func_080096B0
-.global func_080096B0
-.thumb_set func_080096B0, 0x080096b1
-.endif
-.ifndef OMIT_func_0800975C
-.global func_0800975C
-.thumb_set func_0800975C, 0x0800975d
-.endif
-.ifndef OMIT_func_080098C4
-.global func_080098C4
-.thumb_set func_080098C4, 0x080098c5
-.endif
-.ifndef OMIT_func_080098F4
-.global func_080098F4
-.thumb_set func_080098F4, 0x080098f5
-.endif
-.ifndef OMIT_func_08009964
-.global func_08009964
-.thumb_set func_08009964, 0x08009965
-.endif
-.ifndef OMIT_func_08009990
-.global func_08009990
-.thumb_set func_08009990, 0x08009991
-.endif
-.ifndef OMIT_func_080099A4
-.global func_080099A4
-.thumb_set func_080099A4, 0x080099a5
-.endif
-.ifndef OMIT_func_080099C4
-.global func_080099C4
-.thumb_set func_080099C4, 0x080099c5
-.endif
-.ifndef OMIT_func_08009A14
-.global func_08009A14
-.thumb_set func_08009A14, 0x08009a15
-.endif
-.ifndef OMIT_func_08009AFC
-.global func_08009AFC
-.thumb_set func_08009AFC, 0x08009afd
-.endif
-.ifndef OMIT_func_08009C04
-.global func_08009C04
-.thumb_set func_08009C04, 0x08009c05
-.endif
-.ifndef OMIT_func_08009C18
-.global func_08009C18
-.thumb_set func_08009C18, 0x08009c19
-.endif
-.ifndef OMIT_func_08009C94
-.global func_08009C94
-.thumb_set func_08009C94, 0x08009c95
-.endif
-.ifndef OMIT_func_08009CE0
-.global func_08009CE0
-.thumb_set func_08009CE0, 0x08009ce1
-.endif
-.ifndef OMIT_func_08009DD0
-.global func_08009DD0
-.thumb_set func_08009DD0, 0x08009dd1
-.endif
-.ifndef OMIT_func_08009E9C
-.global func_08009E9C
-.thumb_set func_08009E9C, 0x08009e9d
-.endif
-.ifndef OMIT_func_08009FBC
-.global func_08009FBC
-.thumb_set func_08009FBC, 0x08009fbd
-.endif
-.ifndef OMIT_func_08009FD0
-.global func_08009FD0
-.thumb_set func_08009FD0, 0x08009fd1
-.endif
-.ifndef OMIT_func_0800A018
-.global func_0800A018
-.thumb_set func_0800A018, 0x0800a019
-.endif
-.ifndef OMIT_func_0800A024
-.global func_0800A024
-.thumb_set func_0800A024, 0x0800a025
-.endif
-.ifndef OMIT_func_0800A040
-.global func_0800A040
-.thumb_set func_0800A040, 0x0800a041
-.endif
-.ifndef OMIT_func_0800A06C
-.global func_0800A06C
-.thumb_set func_0800A06C, 0x0800a06d
-.endif
-.ifndef OMIT_func_0800A0B4
-.global func_0800A0B4
-.thumb_set func_0800A0B4, 0x0800a0b5
-.endif
-.ifndef OMIT_func_0800A0B8
-.global func_0800A0B8
-.thumb_set func_0800A0B8, 0x0800a0b9
-.endif
-.ifndef OMIT_func_0800A1AC
-.global func_0800A1AC
-.thumb_set func_0800A1AC, 0x0800a1ad
-.endif
-.ifndef OMIT_func_0800A1BC
-.global func_0800A1BC
-.thumb_set func_0800A1BC, 0x0800a1bd
-.endif
-.ifndef OMIT_func_0800A1D0
-.global func_0800A1D0
-.thumb_set func_0800A1D0, 0x0800a1d1
-.endif
-.ifndef OMIT_func_0800A1E4
-.global func_0800A1E4
-.thumb_set func_0800A1E4, 0x0800a1e5
+.ifndef OMIT_SetRoutineAtStep
+.global SetRoutineAtStep
+.thumb_set SetRoutineAtStep, 0x08006af9
+.endif
+.ifndef OMIT_AddRoutine
+.global AddRoutine
+.thumb_set AddRoutine, 0x08006b15
+.endif
+.ifndef OMIT_DisposeRoutines
+.global DisposeRoutines
+.thumb_set DisposeRoutines, 0x08006b5d
+.endif
+.ifndef OMIT_RemoveCurrentRoutine
+.global RemoveCurrentRoutine
+.thumb_set RemoveCurrentRoutine, 0x08006b9d
+.endif
+.ifndef OMIT_RemoveAllRoutines
+.global RemoveAllRoutines
+.thumb_set RemoveAllRoutines, 0x08006bb5
+.endif
+.ifndef OMIT_PauseRoutine
+.global PauseRoutine
+.thumb_set PauseRoutine, 0x08006be1
+.endif
+.ifndef OMIT_PauseCurrentRoutine
+.global PauseCurrentRoutine
+.thumb_set PauseCurrentRoutine, 0x08006c05
+.endif
+.ifndef OMIT_ResumeRoutine
+.global ResumeRoutine
+.thumb_set ResumeRoutine, 0x08006c25
+.endif
+.ifndef OMIT_ResumeCurrentRoutine
+.global ResumeCurrentRoutine
+.thumb_set ResumeCurrentRoutine, 0x08006c49
+.endif
+.ifndef OMIT_SetCurrentRoutineStep
+.global SetCurrentRoutineStep
+.thumb_set SetCurrentRoutineStep, 0x08006c6d
+.endif
+.ifndef OMIT_DisposeHeap
+.global DisposeHeap
+.thumb_set DisposeHeap, 0x0800718d
+.endif
+.ifndef OMIT_SinDegrees
+.global SinDegrees
+.thumb_set SinDegrees, 0x080071e9
+.endif
+.ifndef OMIT_DivideFixed16
+.global DivideFixed16
+.thumb_set DivideFixed16, 0x08007245
+.endif
+.ifndef OMIT_ReciprocalFixed16
+.global ReciprocalFixed16
+.thumb_set ReciprocalFixed16, 0x08007259
+.endif
+.ifndef OMIT_SolveSpline
+.global SolveSpline
+.thumb_set SolveSpline, 0x08007271
+.endif
+.ifndef OMIT_EvaluateSpline
+.global EvaluateSpline
+.thumb_set EvaluateSpline, 0x0800749d
+.endif
+.ifndef OMIT_InitializeLine
+.global InitializeLine
+.thumb_set InitializeLine, 0x080075cd
+.endif
+.ifndef OMIT_InitializeLine16
+.global InitializeLine16
+.thumb_set InitializeLine16, 0x08007621
+.endif
+.ifndef OMIT_StepLine
+.global StepLine
+.thumb_set StepLine, 0x080076a1
+.endif
+.ifndef OMIT_StepLine16
+.global StepLine16
+.thumb_set StepLine16, 0x080076f5
+.endif
+.ifndef OMIT_AdvanceLine
+.global AdvanceLine
+.thumb_set AdvanceLine, 0x0800777d
+.endif
+.ifndef OMIT_AdvanceLine16
+.global AdvanceLine16
+.thumb_set AdvanceLine16, 0x080077e5
+.endif
+.ifndef OMIT_IsLineDone
+.global IsLineDone
+.thumb_set IsLineDone, 0x08007881
+.endif
+.ifndef OMIT_IsLineDone16
+.global IsLineDone16
+.thumb_set IsLineDone16, 0x08007895
+.endif
+.ifndef OMIT_Sin
+.global Sin
+.thumb_set Sin, 0x08007a4d
+.endif
+.ifndef OMIT_Cos
+.global Cos
+.thumb_set Cos, 0x08007a61
+.endif
+.ifndef OMIT_CosDegrees
+.global CosDegrees
+.thumb_set CosDegrees, 0x08007a75
+.endif
+.ifndef OMIT_StepHoming
+.global StepHoming
+.thumb_set StepHoming, 0x08007ad1
+.endif
+.ifndef OMIT_StartPathSmoothing
+.global StartPathSmoothing
+.thumb_set StartPathSmoothing, 0x08007b71
+.endif
+.ifndef OMIT_StartFixedSplineSampling
+.global StartFixedSplineSampling
+.thumb_set StartFixedSplineSampling, 0x080082ed
+.endif
+.ifndef OMIT_LoadOptionValues
+.global LoadOptionValues
+.thumb_set LoadOptionValues, 0x080088d9
+.endif
+.ifndef OMIT_CloseOptions
+.global CloseOptions
+.thumb_set CloseOptions, 0x08008939
+.endif
+.ifndef OMIT_UpdateOptionsMenu
+.global UpdateOptionsMenu
+.thumb_set UpdateOptionsMenu, 0x08008955
+.endif
+.ifndef OMIT_OpenOptionsWindow
+.global OpenOptionsWindow
+.thumb_set OpenOptionsWindow, 0x08008d51
+.endif
+.ifndef OMIT_StepOptionsWindowOpening
+.global StepOptionsWindowOpening
+.thumb_set StepOptionsWindowOpening, 0x08008dfd
+.endif
+.ifndef OMIT_StepOptionsWindowClosing
+.global StepOptionsWindowClosing
+.thumb_set StepOptionsWindowClosing, 0x08008e79
+.endif
+.ifndef OMIT_AreBytesDifferent
+.global AreBytesDifferent
+.thumb_set AreBytesDifferent, 0x080096b1
+.endif
+.ifndef OMIT_StartOptionsOnMenuLayers
+.global StartOptionsOnMenuLayers
+.thumb_set StartOptionsOnMenuLayers, 0x0800975d
+.endif
+.ifndef OMIT_UpdateVBlankJobs
+.global UpdateVBlankJobs
+.thumb_set UpdateVBlankJobs, 0x080098c5
+.endif
+.ifndef OMIT_StartVBlankJob
+.global StartVBlankJob
+.thumb_set StartVBlankJob, 0x080098f5
+.endif
+.ifndef OMIT_StartVBlankJobs
+.global StartVBlankJobs
+.thumb_set StartVBlankJobs, 0x08009965
+.endif
+.ifndef OMIT_StopVBlankJobs
+.global StopVBlankJobs
+.thumb_set StopVBlankJobs, 0x08009991
+.endif
+.ifndef OMIT_IsVBlankJobDone
+.global IsVBlankJobDone
+.thumb_set IsVBlankJobDone, 0x080099a5
+.endif
+.ifndef OMIT_SetDefaultNames
+.global SetDefaultNames
+.thumb_set SetDefaultNames, 0x080099c5
+.endif
+.ifndef OMIT_SetCurrentMission
+.global SetCurrentMission
+.thumb_set SetCurrentMission, 0x08009c05
+.endif
+.ifndef OMIT_StartSceneOfMission
+.global StartSceneOfMission
+.thumb_set StartSceneOfMission, 0x08009c19
+.endif
+.ifndef OMIT_CheckLeaderKnockedOut
+.global CheckLeaderKnockedOut
+.thumb_set CheckLeaderKnockedOut, 0x08009c95
+.endif
+.ifndef OMIT_CheckMainCharacters
+.global CheckMainCharacters
+.thumb_set CheckMainCharacters, 0x08009ce1
+.endif
+.ifndef OMIT_CheckSpecialGameOver
+.global CheckSpecialGameOver
+.thumb_set CheckSpecialGameOver, 0x08009dd1
+.endif
+.ifndef OMIT_ResolveBattleResult
+.global ResolveBattleResult
+.thumb_set ResolveBattleResult, 0x08009e9d
+.endif
+.ifndef OMIT_RunBattleEvents
+.global RunBattleEvents
+.thumb_set RunBattleEvents, 0x0800a06d
+.endif
+.ifndef OMIT_BeginBattleEvents
+.global BeginBattleEvents
+.thumb_set BeginBattleEvents, 0x0800a0b5
+.endif
+.ifndef OMIT_RunBattleEventScript
+.global RunBattleEventScript
+.thumb_set RunBattleEventScript, 0x0800a0b9
+.endif
+.ifndef OMIT_BattleEventJump
+.global BattleEventJump
+.thumb_set BattleEventJump, 0x0800a1ad
+.endif
+.ifndef OMIT_BattleEventSetFlag
+.global BattleEventSetFlag
+.thumb_set BattleEventSetFlag, 0x0800a1bd
+.endif
+.ifndef OMIT_BattleEventSetValue
+.global BattleEventSetValue
+.thumb_set BattleEventSetValue, 0x0800a1d1
+.endif
+.ifndef OMIT_BattleEventJumpIfFlag
+.global BattleEventJumpIfFlag
+.thumb_set BattleEventJumpIfFlag, 0x0800a1e5
 .endif
 .ifndef OMIT_func_0800A210
 .global func_0800A210
@@ -17103,433 +16871,353 @@
 .global func_08135FFC
 .thumb_set func_08135FFC, 0x08135ffd
 .endif
-.ifndef OMIT_func_08136028
-.global func_08136028
-.thumb_set func_08136028, 0x08136029
-.endif
-.ifndef OMIT_func_08136538
-.global func_08136538
-.thumb_set func_08136538, 0x08136539
-.endif
-.ifndef OMIT_func_08136868
-.global func_08136868
-.thumb_set func_08136868, 0x08136869
-.endif
-.ifndef OMIT_func_08136944
-.global func_08136944
-.thumb_set func_08136944, 0x08136945
-.endif
-.ifndef OMIT_func_081369EC
-.global func_081369EC
-.thumb_set func_081369EC, 0x081369ed
-.endif
-.ifndef OMIT_func_08137040
-.global func_08137040
-.thumb_set func_08137040, 0x08137041
-.endif
-.ifndef OMIT_func_08137194
-.global func_08137194
-.thumb_set func_08137194, 0x08137195
-.endif
-.ifndef OMIT_func_081371DC
-.global func_081371DC
-.thumb_set func_081371DC, 0x081371dd
-.endif
-.ifndef OMIT_func_081374DC
-.global func_081374DC
-.thumb_set func_081374DC, 0x081374dd
-.endif
-.ifndef OMIT_func_08137774
-.global func_08137774
-.thumb_set func_08137774, 0x08137775
-.endif
-.ifndef OMIT_func_0813777C
-.global func_0813777C
-.thumb_set func_0813777C, 0x0813777d
-.endif
-.ifndef OMIT_func_081378EC
-.global func_081378EC
-.thumb_set func_081378EC, 0x081378ed
-.endif
-.ifndef OMIT_func_081379C8
-.global func_081379C8
-.thumb_set func_081379C8, 0x081379c9
-.endif
-.ifndef OMIT_func_08137A7C
-.global func_08137A7C
-.thumb_set func_08137A7C, 0x08137a7d
-.endif
-.ifndef OMIT_func_08137A80
-.global func_08137A80
-.thumb_set func_08137A80, 0x08137a81
-.endif
-.ifndef OMIT_func_08137A9C
-.global func_08137A9C
-.thumb_set func_08137A9C, 0x08137a9d
-.endif
-.ifndef OMIT_func_08137AD0
-.global func_08137AD0
-.thumb_set func_08137AD0, 0x08137ad1
-.endif
-.ifndef OMIT_func_08137AEC
-.global func_08137AEC
-.thumb_set func_08137AEC, 0x08137aed
-.endif
-.ifndef OMIT_func_08137B00
-.global func_08137B00
-.thumb_set func_08137B00, 0x08137b01
-.endif
-.ifndef OMIT_func_08137C48
-.global func_08137C48
-.thumb_set func_08137C48, 0x08137c49
-.endif
-.ifndef OMIT_func_08137C4C
-.global func_08137C4C
-.thumb_set func_08137C4C, 0x08137c4d
-.endif
-.ifndef OMIT_func_08138014
-.global func_08138014
-.thumb_set func_08138014, 0x08138015
-.endif
-.ifndef OMIT_func_081380A8
-.global func_081380A8
-.thumb_set func_081380A8, 0x081380a9
-.endif
-.ifndef OMIT_func_081385CC
-.global func_081385CC
-.thumb_set func_081385CC, 0x081385cd
-.endif
-.ifndef OMIT_func_08138D60
-.global func_08138D60
-.thumb_set func_08138D60, 0x08138d61
-.endif
-.ifndef OMIT_func_08138DA4
-.global func_08138DA4
-.thumb_set func_08138DA4, 0x08138da5
-.endif
-.ifndef OMIT_func_0813AE30
-.global func_0813AE30
-.thumb_set func_0813AE30, 0x0813ae31
-.endif
-.ifndef OMIT_func_0813AF98
-.global func_0813AF98
-.thumb_set func_0813AF98, 0x0813af99
-.endif
-.ifndef OMIT_func_0813B0D4
-.global func_0813B0D4
-.thumb_set func_0813B0D4, 0x0813b0d5
-.endif
-.ifndef OMIT_func_0813B2A8
-.global func_0813B2A8
-.thumb_set func_0813B2A8, 0x0813b2a9
-.endif
-.ifndef OMIT_func_0813B480
-.global func_0813B480
-.thumb_set func_0813B480, 0x0813b481
-.endif
-.ifndef OMIT_func_0813B57C
-.global func_0813B57C
-.thumb_set func_0813B57C, 0x0813b57d
-.endif
-.ifndef OMIT_func_0813B9B8
-.global func_0813B9B8
-.thumb_set func_0813B9B8, 0x0813b9b9
-.endif
-.ifndef OMIT_func_0813B9F8
-.global func_0813B9F8
-.thumb_set func_0813B9F8, 0x0813b9f9
-.endif
-.ifndef OMIT_func_0813BB04
-.global func_0813BB04
-.thumb_set func_0813BB04, 0x0813bb05
-.endif
-.ifndef OMIT_func_0813BBB8
-.global func_0813BBB8
-.thumb_set func_0813BBB8, 0x0813bbb9
-.endif
-.ifndef OMIT_func_0813BC30
-.global func_0813BC30
-.thumb_set func_0813BC30, 0x0813bc31
-.endif
-.ifndef OMIT_func_0813BC7C
-.global func_0813BC7C
-.thumb_set func_0813BC7C, 0x0813bc7d
-.endif
-.ifndef OMIT_func_0813BCF0
-.global func_0813BCF0
-.thumb_set func_0813BCF0, 0x0813bcf1
-.endif
-.ifndef OMIT_func_0813BDD0
-.global func_0813BDD0
-.thumb_set func_0813BDD0, 0x0813bdd1
-.endif
-.ifndef OMIT_func_0813BEEC
-.global func_0813BEEC
-.thumb_set func_0813BEEC, 0x0813beed
-.endif
-.ifndef OMIT_func_0813BF5C
-.global func_0813BF5C
-.thumb_set func_0813BF5C, 0x0813bf5d
-.endif
-.ifndef OMIT_func_0813C064
-.global func_0813C064
-.thumb_set func_0813C064, 0x0813c065
-.endif
-.ifndef OMIT_func_0813C0A8
-.global func_0813C0A8
-.thumb_set func_0813C0A8, 0x0813c0a9
-.endif
-.ifndef OMIT_func_0813C0C4
-.global func_0813C0C4
-.thumb_set func_0813C0C4, 0x0813c0c5
-.endif
-.ifndef OMIT_func_0813C0D8
-.global func_0813C0D8
-.thumb_set func_0813C0D8, 0x0813c0d9
-.endif
-.ifndef OMIT_func_0813C0EC
-.global func_0813C0EC
-.thumb_set func_0813C0EC, 0x0813c0ed
-.endif
-.ifndef OMIT_func_0813D4A0
-.global func_0813D4A0
-.thumb_set func_0813D4A0, 0x0813d4a1
-.endif
-.ifndef OMIT_func_0813DAFC
-.global func_0813DAFC
-.thumb_set func_0813DAFC, 0x0813dafd
-.endif
-.ifndef OMIT_func_0813DB34
-.global func_0813DB34
-.thumb_set func_0813DB34, 0x0813db35
-.endif
-.ifndef OMIT_func_0813DB44
-.global func_0813DB44
-.thumb_set func_0813DB44, 0x0813db45
-.endif
-.ifndef OMIT_func_0813DC3C
-.global func_0813DC3C
-.thumb_set func_0813DC3C, 0x0813dc3d
-.endif
-.ifndef OMIT_func_0813DF5C
-.global func_0813DF5C
-.thumb_set func_0813DF5C, 0x0813df5d
-.endif
-.ifndef OMIT_func_0813E030
-.global func_0813E030
-.thumb_set func_0813E030, 0x0813e031
-.endif
-.ifndef OMIT_func_0813E1DC
-.global func_0813E1DC
-.thumb_set func_0813E1DC, 0x0813e1dd
-.endif
-.ifndef OMIT_func_0813E750
-.global func_0813E750
-.thumb_set func_0813E750, 0x0813e751
-.endif
-.ifndef OMIT_func_0813E9F4
-.global func_0813E9F4
-.thumb_set func_0813E9F4, 0x0813e9f5
-.endif
-.ifndef OMIT_func_0813EBC0
-.global func_0813EBC0
-.thumb_set func_0813EBC0, 0x0813ebc1
-.endif
-.ifndef OMIT_func_0813EC04
-.global func_0813EC04
-.thumb_set func_0813EC04, 0x0813ec05
-.endif
-.ifndef OMIT_func_0813EC28
-.global func_0813EC28
-.thumb_set func_0813EC28, 0x0813ec29
-.endif
-.ifndef OMIT_func_0813EC5C
-.global func_0813EC5C
-.thumb_set func_0813EC5C, 0x0813ec5d
-.endif
-.ifndef OMIT_func_0813EC64
-.global func_0813EC64
-.thumb_set func_0813EC64, 0x0813ec65
-.endif
-.ifndef OMIT_func_0813EDFC
-.global func_0813EDFC
-.thumb_set func_0813EDFC, 0x0813edfd
-.endif
-.ifndef OMIT_func_0813EE18
-.global func_0813EE18
-.thumb_set func_0813EE18, 0x0813ee19
-.endif
-.ifndef OMIT_func_0813EE20
-.global func_0813EE20
-.thumb_set func_0813EE20, 0x0813ee21
-.endif
-.ifndef OMIT_func_0813EEF8
-.global func_0813EEF8
-.thumb_set func_0813EEF8, 0x0813eef9
-.endif
-.ifndef OMIT_func_0813EF2C
-.global func_0813EF2C
-.thumb_set func_0813EF2C, 0x0813ef2d
-.endif
-.ifndef OMIT_func_0813EF34
-.global func_0813EF34
-.thumb_set func_0813EF34, 0x0813ef35
-.endif
-.ifndef OMIT_func_0813EF38
-.global func_0813EF38
-.thumb_set func_0813EF38, 0x0813ef39
-.endif
-.ifndef OMIT_func_0813EF4C
-.global func_0813EF4C
-.thumb_set func_0813EF4C, 0x0813ef4d
-.endif
-.ifndef OMIT_func_0813EFDC
-.global func_0813EFDC
-.thumb_set func_0813EFDC, 0x0813efdd
-.endif
-.ifndef OMIT_func_0813F080
-.global func_0813F080
-.thumb_set func_0813F080, 0x0813f081
-.endif
-.ifndef OMIT_func_0813F124
-.global func_0813F124
-.thumb_set func_0813F124, 0x0813f125
-.endif
-.ifndef OMIT_func_0813F12C
-.global func_0813F12C
-.thumb_set func_0813F12C, 0x0813f12d
-.endif
-.ifndef OMIT_func_0813F134
-.global func_0813F134
-.thumb_set func_0813F134, 0x0813f135
-.endif
-.ifndef OMIT_func_0813F13C
-.global func_0813F13C
-.thumb_set func_0813F13C, 0x0813f13d
-.endif
-.ifndef OMIT_func_0813F19C
-.global func_0813F19C
-.thumb_set func_0813F19C, 0x0813f19d
-.endif
-.ifndef OMIT_func_0813F1D8
-.global func_0813F1D8
-.thumb_set func_0813F1D8, 0x0813f1d9
-.endif
-.ifndef OMIT_func_0813FB0C
-.global func_0813FB0C
-.thumb_set func_0813FB0C, 0x0813fb0d
-.endif
-.ifndef OMIT_func_0813FBD4
-.global func_0813FBD4
-.thumb_set func_0813FBD4, 0x0813fbd5
-.endif
-.ifndef OMIT_func_0814011C
-.global func_0814011C
-.thumb_set func_0814011C, 0x0814011d
-.endif
-.ifndef OMIT_func_08140A20
-.global func_08140A20
-.thumb_set func_08140A20, 0x08140a21
-.endif
-.ifndef OMIT_func_08141474
-.global func_08141474
-.thumb_set func_08141474, 0x08141475
-.endif
-.ifndef OMIT_func_08141500
-.global func_08141500
-.thumb_set func_08141500, 0x08141501
-.endif
-.ifndef OMIT_func_08141520
-.global func_08141520
-.thumb_set func_08141520, 0x08141521
-.endif
-.ifndef OMIT_func_08141540
-.global func_08141540
-.thumb_set func_08141540, 0x08141541
-.endif
-.ifndef OMIT_func_08141570
-.global func_08141570
-.thumb_set func_08141570, 0x08141571
-.endif
-.ifndef OMIT_func_081415C0
-.global func_081415C0
-.thumb_set func_081415C0, 0x081415c1
-.endif
-.ifndef OMIT_func_08141620
-.global func_08141620
-.thumb_set func_08141620, 0x08141621
-.endif
-.ifndef OMIT_func_0814164C
-.global func_0814164C
-.thumb_set func_0814164C, 0x0814164d
-.endif
-.ifndef OMIT_func_0814168C
-.global func_0814168C
-.thumb_set func_0814168C, 0x0814168d
-.endif
-.ifndef OMIT_func_081416DC
-.global func_081416DC
-.thumb_set func_081416DC, 0x081416dd
-.endif
-.ifndef OMIT_func_08141708
-.global func_08141708
-.thumb_set func_08141708, 0x08141709
-.endif
-.ifndef OMIT_func_08141728
-.global func_08141728
-.thumb_set func_08141728, 0x08141729
-.endif
-.ifndef OMIT_func_08141780
-.global func_08141780
-.thumb_set func_08141780, 0x08141781
-.endif
-.ifndef OMIT_func_0814180C
-.global func_0814180C
-.thumb_set func_0814180C, 0x0814180d
-.endif
-.ifndef OMIT_func_08141838
-.global func_08141838
-.thumb_set func_08141838, 0x08141839
-.endif
-.ifndef OMIT_func_08141860
-.global func_08141860
-.thumb_set func_08141860, 0x08141861
-.endif
-.ifndef OMIT_func_08141868
-.global func_08141868
-.thumb_set func_08141868, 0x08141869
-.endif
-.ifndef OMIT_func_0814186C
-.global func_0814186C
-.thumb_set func_0814186C, 0x0814186d
-.endif
-.ifndef OMIT_func_08141870
-.global func_08141870
-.thumb_set func_08141870, 0x08141871
-.endif
-.ifndef OMIT_func_08141874
-.global func_08141874
-.thumb_set func_08141874, 0x08141875
-.endif
-.ifndef OMIT_func_08141890
-.global func_08141890
-.thumb_set func_08141890, 0x08141891
-.endif
-.ifndef OMIT_func_08141898
-.global func_08141898
-.thumb_set func_08141898, 0x08141899
-.endif
-.ifndef OMIT_func_08141AF0
-.global func_08141AF0
-.thumb_set func_08141AF0, 0x08141af1
-.endif
-.ifndef OMIT_func_08141BB0
-.global func_08141BB0
-.thumb_set func_08141BB0, 0x08141bb1
-.endif
-.ifndef OMIT_func_0814220C
-.global func_0814220C
-.thumb_set func_0814220C, 0x0814220d
+.ifndef OMIT_StepTitleAnimation
+.global StepTitleAnimation
+.thumb_set StepTitleAnimation, 0x08136029
+.endif
+.ifndef OMIT_UpdateTitleLetters
+.global UpdateTitleLetters
+.thumb_set UpdateTitleLetters, 0x08136539
+.endif
+.ifndef OMIT_StepTitleLetter
+.global StepTitleLetter
+.thumb_set StepTitleLetter, 0x08136869
+.endif
+.ifndef OMIT_DrawTitleLetter
+.global DrawTitleLetter
+.thumb_set DrawTitleLetter, 0x08136945
+.endif
+.ifndef OMIT_SlowTitleFade
+.global SlowTitleFade
+.thumb_set SlowTitleFade, 0x081369ed
+.endif
+.ifndef OMIT_StepTitleMenuOpening
+.global StepTitleMenuOpening
+.thumb_set StepTitleMenuOpening, 0x08137041
+.endif
+.ifndef OMIT_InterpolateSine
+.global InterpolateSine
+.thumb_set InterpolateSine, 0x08137195
+.endif
+.ifndef OMIT_UpdateTitleFlyers
+.global UpdateTitleFlyers
+.thumb_set UpdateTitleFlyers, 0x081371dd
+.endif
+.ifndef OMIT_StepTitleFlyer
+.global StepTitleFlyer
+.thumb_set StepTitleFlyer, 0x081374dd
+.endif
+.ifndef OMIT_ResetFlyerColors
+.global ResetFlyerColors
+.thumb_set ResetFlyerColors, 0x08137775
+.endif
+.ifndef OMIT_StartFlyerColors
+.global StartFlyerColors
+.thumb_set StartFlyerColors, 0x0813777d
+.endif
+.ifndef OMIT_StopFlyerColors
+.global StopFlyerColors
+.thumb_set StopFlyerColors, 0x081378ed
+.endif
+.ifndef OMIT_StopAllFlyerColors
+.global StopAllFlyerColors
+.thumb_set StopAllFlyerColors, 0x081379c9
+.endif
+.ifndef OMIT_SetTitleRandomSeed
+.global SetTitleRandomSeed
+.thumb_set SetTitleRandomSeed, 0x08137a7d
+.endif
+.ifndef OMIT_NextTitleRandom
+.global NextTitleRandom
+.thumb_set NextTitleRandom, 0x08137a81
+.endif
+.ifndef OMIT_InitializeTitleHeap
+.global InitializeTitleHeap
+.thumb_set InitializeTitleHeap, 0x08137a9d
+.endif
+.ifndef OMIT_DisposeTitleHeap
+.global DisposeTitleHeap
+.thumb_set DisposeTitleHeap, 0x08137ad1
+.endif
+.ifndef OMIT_AllocateTitleMemory
+.global AllocateTitleMemory
+.thumb_set AllocateTitleMemory, 0x08137aed
+.endif
+.ifndef OMIT_FreeTitleMemory
+.global FreeTitleMemory
+.thumb_set FreeTitleMemory, 0x08137b01
+.endif
+.ifndef OMIT_LoadSaveScreenPalette
+.global LoadSaveScreenPalette
+.thumb_set LoadSaveScreenPalette, 0x08137c4d
+.endif
+.ifndef OMIT_FillSaveScreenPattern
+.global FillSaveScreenPattern
+.thumb_set FillSaveScreenPattern, 0x08138015
+.endif
+.ifndef OMIT_FindReadableSaves
+.global FindReadableSaves
+.thumb_set FindReadableSaves, 0x08138d61
+.endif
+.ifndef OMIT_FindSaves
+.global FindSaves
+.thumb_set FindSaves, 0x0813ae31
+.endif
+.ifndef OMIT_ListSectorsForSave
+.global ListSectorsForSave
+.thumb_set ListSectorsForSave, 0x0813af99
+.endif
+.ifndef OMIT_HasSavedItem17F_Maybe
+.global HasSavedItem17F_Maybe
+.thumb_set HasSavedItem17F_Maybe, 0x0813b9b9
+.endif
+.ifndef OMIT_CountPlayTime
+.global CountPlayTime
+.thumb_set CountPlayTime, 0x0813bbb9
+.endif
+.ifndef OMIT_EraseAllSaves
+.global EraseAllSaves
+.thumb_set EraseAllSaves, 0x0813bc31
+.endif
+.ifndef OMIT_UpdateLogoScreen
+.global UpdateLogoScreen
+.thumb_set UpdateLogoScreen, 0x0813bcf1
+.endif
+.ifndef OMIT_InitializeLogoDisplay
+.global InitializeLogoDisplay
+.thumb_set InitializeLogoDisplay, 0x0813bdd1
+.endif
+.ifndef OMIT_LoadLogoGraphics
+.global LoadLogoGraphics
+.thumb_set LoadLogoGraphics, 0x0813beed
+.endif
+.ifndef OMIT_UpdateOpening
+.global UpdateOpening
+.thumb_set UpdateOpening, 0x0813bf5d
+.endif
+.ifndef OMIT_InitializeOpeningHeap
+.global InitializeOpeningHeap
+.thumb_set InitializeOpeningHeap, 0x0813c065
+.endif
+.ifndef OMIT_DisposeOpeningHeap
+.global DisposeOpeningHeap
+.thumb_set DisposeOpeningHeap, 0x0813c0a9
+.endif
+.ifndef OMIT_AllocateOpeningMemory
+.global AllocateOpeningMemory
+.thumb_set AllocateOpeningMemory, 0x0813c0c5
+.endif
+.ifndef OMIT_FreeOpeningMemory
+.global FreeOpeningMemory
+.thumb_set FreeOpeningMemory, 0x0813c0d9
+.endif
+.ifndef OMIT_UpdateSnowOpening
+.global UpdateSnowOpening
+.thumb_set UpdateSnowOpening, 0x0813c0ed
+.endif
+.ifndef OMIT_StartOpeningActor
+.global StartOpeningActor
+.thumb_set StartOpeningActor, 0x0813d4a1
+.endif
+.ifndef OMIT_SlowOpeningFade
+.global SlowOpeningFade
+.thumb_set SlowOpeningFade, 0x0813dafd
+.endif
+.ifndef OMIT_UpdateOpeningEnd
+.global UpdateOpeningEnd
+.thumb_set UpdateOpeningEnd, 0x0813db35
+.endif
+.ifndef OMIT_StepOpeningWindow
+.global StepOpeningWindow
+.thumb_set StepOpeningWindow, 0x0813db45
+.endif
+.ifndef OMIT_SetOpeningWindow
+.global SetOpeningWindow
+.thumb_set SetOpeningWindow, 0x0813dc3d
+.endif
+.ifndef OMIT_StartOpeningAnimation
+.global StartOpeningAnimation
+.thumb_set StartOpeningAnimation, 0x0813df5d
+.endif
+.ifndef OMIT_StepOpeningAnimation
+.global StepOpeningAnimation
+.thumb_set StepOpeningAnimation, 0x0813e031
+.endif
+.ifndef OMIT_FillWithSnow
+.global FillWithSnow
+.thumb_set FillWithSnow, 0x0813e1dd
+.endif
+.ifndef OMIT_StartSnowflakeSwing
+.global StartSnowflakeSwing
+.thumb_set StartSnowflakeSwing, 0x0813e751
+.endif
+.ifndef OMIT_StartOpeningGlow
+.global StartOpeningGlow
+.thumb_set StartOpeningGlow, 0x0813e9f5
+.endif
+.ifndef OMIT_InitializeOpeningWindow
+.global InitializeOpeningWindow
+.thumb_set InitializeOpeningWindow, 0x0813ebc1
+.endif
+.ifndef OMIT_MoveOpeningWindow
+.global MoveOpeningWindow
+.thumb_set MoveOpeningWindow, 0x0813ec05
+.endif
+.ifndef OMIT_ShowOpeningWindow
+.global ShowOpeningWindow
+.thumb_set ShowOpeningWindow, 0x0813ec29
+.endif
+.ifndef OMIT_SetOpeningWindowState
+.global SetOpeningWindowState
+.thumb_set SetOpeningWindowState, 0x0813ec5d
+.endif
+.ifndef OMIT_GetOpeningWindow
+.global GetOpeningWindow
+.thumb_set GetOpeningWindow, 0x0813ec65
+.endif
+.ifndef OMIT_IsOpeningAnimationDone
+.global IsOpeningAnimationDone
+.thumb_set IsOpeningAnimationDone, 0x0813edfd
+.endif
+.ifndef OMIT_SetOpeningAnimationLoop
+.global SetOpeningAnimationLoop
+.thumb_set SetOpeningAnimationLoop, 0x0813ee19
+.endif
+.ifndef OMIT_InitializeSnow
+.global InitializeSnow
+.thumb_set InitializeSnow, 0x0813ee21
+.endif
+.ifndef OMIT_StartSnow
+.global StartSnow
+.thumb_set StartSnow, 0x0813eef9
+.endif
+.ifndef OMIT_SetSnowSwing
+.global SetSnowSwing
+.thumb_set SetSnowSwing, 0x0813ef2d
+.endif
+.ifndef OMIT_SetSnowDrawMode
+.global SetSnowDrawMode
+.thumb_set SetSnowDrawMode, 0x0813ef35
+.endif
+.ifndef OMIT_SetSnowRegion
+.global SetSnowRegion
+.thumb_set SetSnowRegion, 0x0813ef39
+.endif
+.ifndef OMIT_StartSnowflakeAtTop
+.global StartSnowflakeAtTop
+.thumb_set StartSnowflakeAtTop, 0x0813ef4d
+.endif
+.ifndef OMIT_StartSnowflakeAt
+.global StartSnowflakeAt
+.thumb_set StartSnowflakeAt, 0x0813efdd
+.endif
+.ifndef OMIT_StartSnowflakeInside
+.global StartSnowflakeInside
+.thumb_set StartSnowflakeInside, 0x0813f081
+.endif
+.ifndef OMIT_ResetOpeningGlow
+.global ResetOpeningGlow
+.thumb_set ResetOpeningGlow, 0x0813f125
+.endif
+.ifndef OMIT_StopOpeningGlow
+.global StopOpeningGlow
+.thumb_set StopOpeningGlow, 0x0813f12d
+.endif
+.ifndef OMIT_ResetOpeningBrightness
+.global ResetOpeningBrightness
+.thumb_set ResetOpeningBrightness, 0x0813f135
+.endif
+.ifndef OMIT_SetOpeningBrightnessState
+.global SetOpeningBrightnessState
+.thumb_set SetOpeningBrightnessState, 0x0813f13d
+.endif
+.ifndef OMIT_InterpolateOpening
+.global InterpolateOpening
+.thumb_set InterpolateOpening, 0x0813f19d
+.endif
+.ifndef OMIT_SetSnowflakeShape
+.global SetSnowflakeShape
+.thumb_set SetSnowflakeShape, 0x0813f1d9
+.endif
+.ifndef OMIT_CopyOpeningMap
+.global CopyOpeningMap
+.thumb_set CopyOpeningMap, 0x0813fb0d
+.endif
+.ifndef OMIT_ClearOpeningMapRectangle
+.global ClearOpeningMapRectangle
+.thumb_set ClearOpeningMapRectangle, 0x0813fbd5
+.endif
+.ifndef OMIT_UpdateOpeningSlides
+.global UpdateOpeningSlides
+.thumb_set UpdateOpeningSlides, 0x0814011d
+.endif
+.ifndef OMIT_MoveZoomParticle
+.global MoveZoomParticle
+.thumb_set MoveZoomParticle, 0x08140a21
+.endif
+.ifndef OMIT_FreeSlides
+.global FreeSlides
+.thumb_set FreeSlides, 0x08141475
+.endif
+.ifndef OMIT_AreSoundEffectsEnabled
+.global AreSoundEffectsEnabled
+.thumb_set AreSoundEffectsEnabled, 0x08141501
+.endif
+.ifndef OMIT_SetSoundVolume
+.global SetSoundVolume
+.thumb_set SetSoundVolume, 0x081415c1
+.endif
+.ifndef OMIT_StopAllSounds
+.global StopAllSounds
+.thumb_set StopAllSounds, 0x08141621
+.endif
+.ifndef OMIT_StopSound
+.global StopSound
+.thumb_set StopSound, 0x0814164d
+.endif
+.ifndef OMIT_IsSoundPlaying
+.global IsSoundPlaying
+.thumb_set IsSoundPlaying, 0x0814168d
+.endif
+.ifndef OMIT_SetMusicVolume
+.global SetMusicVolume
+.thumb_set SetMusicVolume, 0x08141781
+.endif
+.ifndef OMIT_IsMusicPlaying
+.global IsMusicPlaying
+.thumb_set IsMusicPlaying, 0x0814180d
+.endif
+.ifndef OMIT_IsMusicPaused
+.global IsMusicPaused
+.thumb_set IsMusicPaused, 0x08141839
+.endif
+.ifndef OMIT_ArcTan2
+.global ArcTan2
+.thumb_set ArcTan2, 0x08141861
+.endif
+.ifndef OMIT_Div
+.global Div
+.thumb_set Div, 0x08141871
+.endif
+.ifndef OMIT_Mod
+.global Mod
+.thumb_set Mod, 0x08141875
+.endif
+.ifndef OMIT_Sqrt
+.global Sqrt
+.thumb_set Sqrt, 0x08141899
+.endif
+.ifndef OMIT_ReadFlash_Core
+.global ReadFlash_Core
+.thumb_set ReadFlash_Core, 0x08141af1
+.endif
+.ifndef OMIT_VerifyFlashSector_Core
+.global VerifyFlashSector_Core
+.thumb_set VerifyFlashSector_Core, 0x08141bb1
+.endif
+.ifndef OMIT___ashldi3
+.global __ashldi3
+.thumb_set __ashldi3, 0x0814220d
 .endif
 .ifndef OMIT_func_08142248
 .global func_08142248
@@ -17539,377 +17227,341 @@
 .global func_08142280
 .thumb_set func_08142280, 0x08142281
 .endif
-.ifndef OMIT_func_08142750
-.global func_08142750
-.thumb_set func_08142750, 0x08142751
+.ifndef OMIT___fixdfdi
+.global __fixdfdi
+.thumb_set __fixdfdi, 0x08142751
 .endif
-.ifndef OMIT_func_0814278C
-.global func_0814278C
-.thumb_set func_0814278C, 0x0814278d
+.ifndef OMIT___fixunsdfdi
+.global __fixunsdfdi
+.thumb_set __fixunsdfdi, 0x0814278d
 .endif
-.ifndef OMIT_func_08142950
-.global func_08142950
-.thumb_set func_08142950, 0x08142951
+.ifndef OMIT___muldi3
+.global __muldi3
+.thumb_set __muldi3, 0x08142a21
 .endif
-.ifndef OMIT_func_08142A20
-.global func_08142A20
-.thumb_set func_08142A20, 0x08142a21
+.ifndef OMIT___negdi2
+.global __negdi2
+.thumb_set __negdi2, 0x08142a95
 .endif
-.ifndef OMIT_func_08142A94
-.global func_08142A94
-.thumb_set func_08142A94, 0x08142a95
+.ifndef OMIT___fpcmp_parts_d
+.global __fpcmp_parts_d
+.thumb_set __fpcmp_parts_d, 0x08143529
 .endif
-.ifndef OMIT_func_08143528
-.global func_08143528
-.thumb_set func_08143528, 0x08143529
+.ifndef OMIT___pack_f
+.global __pack_f
+.thumb_set __pack_f, 0x081439c9
 .endif
-.ifndef OMIT_func_081439C8
-.global func_081439C8
-.thumb_set func_081439C8, 0x081439c9
-.endif
-.ifndef OMIT_func_08143A84
-.global func_08143A84
-.thumb_set func_08143A84, 0x08143a85
+.ifndef OMIT___unpack_f
+.global __unpack_f
+.thumb_set __unpack_f, 0x08143a85
 .endif
 .ifndef OMIT_func_08143B04
 .global func_08143B04
 .thumb_set func_08143B04, 0x08143b05
 .endif
-.ifndef OMIT_func_08143F44
-.global func_08143F44
-.thumb_set func_08143F44, 0x08143f45
+.ifndef OMIT___fpcmp_parts_f
+.global __fpcmp_parts_f
+.thumb_set __fpcmp_parts_f, 0x08143f45
 .endif
-.ifndef OMIT_func_08144378
-.global func_08144378
-.thumb_set func_08144378, 0x08144379
+.ifndef OMIT___lshrdi3
+.global __lshrdi3
+.thumb_set __lshrdi3, 0x08144379
 .endif
-.ifndef OMIT_func_081443B0
-.global func_081443B0
-.thumb_set func_081443B0, 0x081443b1
+.ifndef OMIT_memcmp
+.global memcmp
+.thumb_set memcmp, 0x081443b1
 .endif
-.ifndef OMIT_func_081443FC
-.global func_081443FC
-.thumb_set func_081443FC, 0x081443fd
-.endif
-.ifndef OMIT_func_08144460
-.global func_08144460
-.thumb_set func_08144460, 0x08144461
-.endif
-.ifndef OMIT_func_081444B8
-.global func_081444B8
-.thumb_set func_081444B8, 0x081444b9
-.endif
-.ifndef OMIT_func_08144500
-.global func_08144500
-.thumb_set func_08144500, 0x08144501
+.ifndef OMIT_umul3232H32
+.global umul3232H32
+.thumb_set umul3232H32, 0x08144501
 .endif
 .ifndef OMIT_func_08144510
 .global func_08144510
 .thumb_set func_08144510, 0x08144511
 .endif
-.ifndef OMIT_func_08144D94
-.global func_08144D94
-.thumb_set func_08144D94, 0x08144d95
-.endif
-.ifndef OMIT_func_08145098
-.global func_08145098
-.thumb_set func_08145098, 0x08145099
-.endif
-.ifndef OMIT_func_0814511C
-.global func_0814511C
-.thumb_set func_0814511C, 0x0814511d
-.endif
-.ifndef OMIT_func_081451B4
-.global func_081451B4
-.thumb_set func_081451B4, 0x081451b5
-.endif
-.ifndef OMIT_func_081451C0
-.global func_081451C0
-.thumb_set func_081451C0, 0x081451c1
-.endif
-.ifndef OMIT_func_081452C0
-.global func_081452C0
-.thumb_set func_081452C0, 0x081452c1
-.endif
-.ifndef OMIT_func_081452F4
-.global func_081452F4
-.thumb_set func_081452F4, 0x081452f5
-.endif
-.ifndef OMIT_func_08145358
-.global func_08145358
-.thumb_set func_08145358, 0x08145359
-.endif
-.ifndef OMIT_func_08145388
-.global func_08145388
-.thumb_set func_08145388, 0x08145389
-.endif
-.ifndef OMIT_func_08145798
-.global func_08145798
-.thumb_set func_08145798, 0x08145799
-.endif
-.ifndef OMIT_func_081457FC
-.global func_081457FC
-.thumb_set func_081457FC, 0x081457fd
-.endif
-.ifndef OMIT_func_081458AC
-.global func_081458AC
-.thumb_set func_081458AC, 0x081458ad
-.endif
-.ifndef OMIT_func_08145990
-.global func_08145990
-.thumb_set func_08145990, 0x08145991
-.endif
-.ifndef OMIT_func_08145B4C
-.global func_08145B4C
-.thumb_set func_08145B4C, 0x08145b4d
-.endif
-.ifndef OMIT_func_08146120
-.global func_08146120
-.thumb_set func_08146120, 0x08146121
-.endif
-.ifndef OMIT_func_081464C4
-.global func_081464C4
-.thumb_set func_081464C4, 0x081464c5
-.endif
-.ifndef OMIT_func_081465E8
-.global func_081465E8
-.thumb_set func_081465E8, 0x081465e9
-.endif
-.ifndef OMIT_func_08146BB0
-.global func_08146BB0
-.thumb_set func_08146BB0, 0x08146bb1
-.endif
-.ifndef OMIT_func_08146C8C
-.global func_08146C8C
-.thumb_set func_08146C8C, 0x08146c8d
-.endif
-.ifndef OMIT_func_08146D38
-.global func_08146D38
-.thumb_set func_08146D38, 0x08146d39
-.endif
-.ifndef OMIT_func_08146DC8
-.global func_08146DC8
-.thumb_set func_08146DC8, 0x08146dc9
-.endif
-.ifndef OMIT_func_08146FB8
-.global func_08146FB8
-.thumb_set func_08146FB8, 0x08146fb9
-.endif
-.ifndef OMIT_func_08147068
-.global func_08147068
-.thumb_set func_08147068, 0x08147069
-.endif
-.ifndef OMIT_func_081471E0
-.global func_081471E0
-.thumb_set func_081471E0, 0x081471e1
-.endif
-.ifndef OMIT_func_08147288
-.global func_08147288
-.thumb_set func_08147288, 0x08147289
-.endif
-.ifndef OMIT_func_081477DC
-.global func_081477DC
-.thumb_set func_081477DC, 0x081477dd
-.endif
-.ifndef OMIT_func_08147830
-.global func_08147830
-.thumb_set func_08147830, 0x08147831
-.endif
-.ifndef OMIT_func_081478DC
-.global func_081478DC
-.thumb_set func_081478DC, 0x081478dd
-.endif
-.ifndef OMIT_func_08147958
-.global func_08147958
-.thumb_set func_08147958, 0x08147959
-.endif
-.ifndef OMIT_func_081479DC
-.global func_081479DC
-.thumb_set func_081479DC, 0x081479dd
-.endif
-.ifndef OMIT_func_08147A7C
-.global func_08147A7C
-.thumb_set func_08147A7C, 0x08147a7d
-.endif
-.ifndef OMIT_func_08147AD0
-.global func_08147AD0
-.thumb_set func_08147AD0, 0x08147ad1
-.endif
-.ifndef OMIT_func_08147B28
-.global func_08147B28
-.thumb_set func_08147B28, 0x08147b29
-.endif
-.ifndef OMIT_func_08147D2C
-.global func_08147D2C
-.thumb_set func_08147D2C, 0x08147d2d
-.endif
-.ifndef OMIT_func_08147D94
-.global func_08147D94
-.thumb_set func_08147D94, 0x08147d95
-.endif
-.ifndef OMIT_func_08148104
-.global func_08148104
-.thumb_set func_08148104, 0x08148105
-.endif
-.ifndef OMIT_func_0814814C
-.global func_0814814C
-.thumb_set func_0814814C, 0x0814814d
-.endif
-.ifndef OMIT_func_081481AC
-.global func_081481AC
-.thumb_set func_081481AC, 0x081481ad
-.endif
-.ifndef OMIT_func_08148214
-.global func_08148214
-.thumb_set func_08148214, 0x08148215
-.endif
-.ifndef OMIT_func_08148274
-.global func_08148274
-.thumb_set func_08148274, 0x08148275
-.endif
-.ifndef OMIT_func_081482D4
-.global func_081482D4
-.thumb_set func_081482D4, 0x081482d5
-.endif
-.ifndef OMIT_func_08148318
-.global func_08148318
-.thumb_set func_08148318, 0x08148319
-.endif
-.ifndef OMIT_func_0814835C
-.global func_0814835C
-.thumb_set func_0814835C, 0x0814835d
-.endif
-.ifndef OMIT_func_08148384
-.global func_08148384
-.thumb_set func_08148384, 0x08148385
-.endif
-.ifndef OMIT_func_081483EC
-.global func_081483EC
-.thumb_set func_081483EC, 0x081483ed
-.endif
-.ifndef OMIT_func_0814846C
-.global func_0814846C
-.thumb_set func_0814846C, 0x0814846d
-.endif
-.ifndef OMIT_func_08148498
-.global func_08148498
-.thumb_set func_08148498, 0x08148499
-.endif
-.ifndef OMIT_func_081484CC
-.global func_081484CC
-.thumb_set func_081484CC, 0x081484cd
-.endif
-.ifndef OMIT_func_08148518
-.global func_08148518
-.thumb_set func_08148518, 0x08148519
-.endif
-.ifndef OMIT_func_0814852C
-.global func_0814852C
-.thumb_set func_0814852C, 0x0814852d
-.endif
-.ifndef OMIT_func_08148540
-.global func_08148540
-.thumb_set func_08148540, 0x08148541
-.endif
-.ifndef OMIT_func_08148588
-.global func_08148588
-.thumb_set func_08148588, 0x08148589
-.endif
-.ifndef OMIT_func_081485AC
-.global func_081485AC
-.thumb_set func_081485AC, 0x081485ad
-.endif
-.ifndef OMIT_func_081485D4
-.global func_081485D4
-.thumb_set func_081485D4, 0x081485d5
-.endif
-.ifndef OMIT_func_081485E8
-.global func_081485E8
-.thumb_set func_081485E8, 0x081485e9
-.endif
-.ifndef OMIT_func_08148600
-.global func_08148600
-.thumb_set func_08148600, 0x08148601
-.endif
-.ifndef OMIT_func_0814863C
-.global func_0814863C
-.thumb_set func_0814863C, 0x0814863d
-.endif
-.ifndef OMIT_func_08148684
-.global func_08148684
-.thumb_set func_08148684, 0x08148685
-.endif
-.ifndef OMIT_func_081486C8
-.global func_081486C8
-.thumb_set func_081486C8, 0x081486c9
-.endif
-.ifndef OMIT_func_08148704
-.global func_08148704
-.thumb_set func_08148704, 0x08148705
-.endif
-.ifndef OMIT_func_08148738
-.global func_08148738
-.thumb_set func_08148738, 0x08148739
-.endif
-.ifndef OMIT_func_0814873C
-.global func_0814873C
-.thumb_set func_0814873C, 0x0814873d
-.endif
-.ifndef OMIT_func_08148740
-.global func_08148740
-.thumb_set func_08148740, 0x08148741
-.endif
-.ifndef OMIT_func_08148788
-.global func_08148788
-.thumb_set func_08148788, 0x08148789
-.endif
-.ifndef OMIT_func_08148830
-.global func_08148830
-.thumb_set func_08148830, 0x08148831
-.endif
-.ifndef OMIT_func_08148860
-.global func_08148860
-.thumb_set func_08148860, 0x08148861
-.endif
-.ifndef OMIT_func_08148914
-.global func_08148914
-.thumb_set func_08148914, 0x08148915
-.endif
-.ifndef OMIT_func_0814913C
-.global func_0814913C
-.thumb_set func_0814913C, 0x0814913d
-.endif
-.ifndef OMIT_func_0814914C
-.global func_0814914C
-.thumb_set func_0814914C, 0x0814914d
-.endif
-.ifndef OMIT_func_081491C0
-.global func_081491C0
-.thumb_set func_081491C0, 0x081491c1
-.endif
-.ifndef OMIT_func_08149230
-.global func_08149230
-.thumb_set func_08149230, 0x08149231
-.endif
-.ifndef OMIT_func_081492A8
-.global func_081492A8
-.thumb_set func_081492A8, 0x081492a9
-.endif
-.ifndef OMIT_func_08149368
-.global func_08149368
-.thumb_set func_08149368, 0x08149369
-.endif
-.ifndef OMIT_func_081493AC
-.global func_081493AC
-.thumb_set func_081493AC, 0x081493ad
-.endif
-.ifndef OMIT_func_081493C0
-.global func_081493C0
-.thumb_set func_081493C0, 0x081493c1
-.endif
-.ifndef OMIT_func_0814941C
-.global func_0814941C
-.thumb_set func_0814941C, 0x0814941d
+.ifndef OMIT_TrackStop
+.global TrackStop
+.thumb_set TrackStop, 0x08144d95
+.endif
+.ifndef OMIT_MidiKeyToFreq
+.global MidiKeyToFreq
+.thumb_set MidiKeyToFreq, 0x08145099
+.endif
+.ifndef OMIT_MPlayFadeOut
+.global MPlayFadeOut
+.thumb_set MPlayFadeOut, 0x0814511d
+.endif
+.ifndef OMIT_m4aSoundMain
+.global m4aSoundMain
+.thumb_set m4aSoundMain, 0x081451b5
+.endif
+.ifndef OMIT_m4aSongNumStart
+.global m4aSongNumStart
+.thumb_set m4aSongNumStart, 0x081451c1
+.endif
+.ifndef OMIT_m4aSongNumContinue
+.global m4aSongNumContinue
+.thumb_set m4aSongNumContinue, 0x081452c1
+.endif
+.ifndef OMIT_m4aMPlayFadeOut
+.global m4aMPlayFadeOut
+.thumb_set m4aMPlayFadeOut, 0x08145359
+.endif
+.ifndef OMIT_m4aMPlayFadeIn
+.global m4aMPlayFadeIn
+.thumb_set m4aMPlayFadeIn, 0x08145389
+.endif
+.ifndef OMIT_MPlayStart
+.global MPlayStart
+.thumb_set MPlayStart, 0x081458ad
+.endif
+.ifndef OMIT_MPlayStop
+.global MPlayStop
+.thumb_set MPlayStop, 0x08145991
+.endif
+.ifndef OMIT_MidiKeyToCgbFreq
+.global MidiKeyToCgbFreq
+.thumb_set MidiKeyToCgbFreq, 0x08145b4d
+.endif
+.ifndef OMIT_m4aMPlayVolumeControl
+.global m4aMPlayVolumeControl
+.thumb_set m4aMPlayVolumeControl, 0x08146121
+.endif
+.ifndef OMIT_MP2K_event_xcmd
+.global MP2K_event_xcmd
+.thumb_set MP2K_event_xcmd, 0x081464c5
+.endif
+.ifndef OMIT_StepPaletteFade
+.global StepPaletteFade
+.thumb_set StepPaletteFade, 0x081465e9
+.endif
+.ifndef OMIT_StepPaletteScroll
+.global StepPaletteScroll
+.thumb_set StepPaletteScroll, 0x08146bb1
+.endif
+.ifndef OMIT_StepPaletteFrames
+.global StepPaletteFrames
+.thumb_set StepPaletteFrames, 0x08146c8d
+.endif
+.ifndef OMIT_StepPaletteSequence
+.global StepPaletteSequence
+.thumb_set StepPaletteSequence, 0x08146d39
+.endif
+.ifndef OMIT_StopPaletteEffectsInRange
+.global StopPaletteEffectsInRange
+.thumb_set StopPaletteEffectsInRange, 0x08146dc9
+.endif
+.ifndef OMIT_AddPaletteRotation
+.global AddPaletteRotation
+.thumb_set AddPaletteRotation, 0x08146fb9
+.endif
+.ifndef OMIT_AddPaletteScroll
+.global AddPaletteScroll
+.thumb_set AddPaletteScroll, 0x08147069
+.endif
+.ifndef OMIT_AddPaletteSequence
+.global AddPaletteSequence
+.thumb_set AddPaletteSequence, 0x081471e1
+.endif
+.ifndef OMIT_UpdatePaletteEffects
+.global UpdatePaletteEffects
+.thumb_set UpdatePaletteEffects, 0x08147289
+.endif
+.ifndef OMIT_GetGrayOfColor
+.global GetGrayOfColor
+.thumb_set GetGrayOfColor, 0x081477dd
+.endif
+.ifndef OMIT_MixColors
+.global MixColors
+.thumb_set MixColors, 0x08147831
+.endif
+.ifndef OMIT_LightenColor
+.global LightenColor
+.thumb_set LightenColor, 0x081478dd
+.endif
+.ifndef OMIT_DarkenColor
+.global DarkenColor
+.thumb_set DarkenColor, 0x08147959
+.endif
+.ifndef OMIT_InitializePaletteEffects
+.global InitializePaletteEffects
+.thumb_set InitializePaletteEffects, 0x081479dd
+.endif
+.ifndef OMIT_FadePaletteToBlack
+.global FadePaletteToBlack
+.thumb_set FadePaletteToBlack, 0x08147a7d
+.endif
+.ifndef OMIT_FadePaletteToWhite
+.global FadePaletteToWhite
+.thumb_set FadePaletteToWhite, 0x08147ad1
+.endif
+.ifndef OMIT_FadePaletteToGray
+.global FadePaletteToGray
+.thumb_set FadePaletteToGray, 0x08147b29
+.endif
+.ifndef OMIT_FadePaletteToColors
+.global FadePaletteToColors
+.thumb_set FadePaletteToColors, 0x08147d2d
+.endif
+.ifndef OMIT_FadePaletteToMix
+.global FadePaletteToMix
+.thumb_set FadePaletteToMix, 0x08147d95
+.endif
+.ifndef OMIT_ScaleColors
+.global ScaleColors
+.thumb_set ScaleColors, 0x08148105
+.endif
+.ifndef OMIT_ScaleColorsRgb
+.global ScaleColorsRgb
+.thumb_set ScaleColorsRgb, 0x0814814d
+.endif
+.ifndef OMIT_MakeGrayColors
+.global MakeGrayColors
+.thumb_set MakeGrayColors, 0x081481ad
+.endif
+.ifndef OMIT_TintColors
+.global TintColors
+.thumb_set TintColors, 0x08148215
+.endif
+.ifndef OMIT_MixColorArray
+.global MixColorArray
+.thumb_set MixColorArray, 0x08148275
+.endif
+.ifndef OMIT_LightenColors
+.global LightenColors
+.thumb_set LightenColors, 0x081482d5
+.endif
+.ifndef OMIT_DarkenColors
+.global DarkenColors
+.thumb_set DarkenColors, 0x08148319
+.endif
+.ifndef OMIT_FillColors
+.global FillColors
+.thumb_set FillColors, 0x0814835d
+.endif
+.ifndef OMIT_ScaleColor
+.global ScaleColor
+.thumb_set ScaleColor, 0x08148385
+.endif
+.ifndef OMIT_TintColor
+.global TintColor
+.thumb_set TintColor, 0x081483ed
+.endif
+.ifndef OMIT_IsPaletteEffect
+.global IsPaletteEffect
+.thumb_set IsPaletteEffect, 0x0814846d
+.endif
+.ifndef OMIT_StopPaletteEffect
+.global StopPaletteEffect
+.thumb_set StopPaletteEffect, 0x08148499
+.endif
+.ifndef OMIT_FreeFinishedPaletteEffect
+.global FreeFinishedPaletteEffect
+.thumb_set FreeFinishedPaletteEffect, 0x081484cd
+.endif
+.ifndef OMIT_PausePaletteEffect
+.global PausePaletteEffect
+.thumb_set PausePaletteEffect, 0x08148519
+.endif
+.ifndef OMIT_ResumePaletteEffect
+.global ResumePaletteEffect
+.thumb_set ResumePaletteEffect, 0x0814852d
+.endif
+.ifndef OMIT_StopAllPaletteEffects
+.global StopAllPaletteEffects
+.thumb_set StopAllPaletteEffects, 0x08148541
+.endif
+.ifndef OMIT_PauseAllPaletteEffects
+.global PauseAllPaletteEffects
+.thumb_set PauseAllPaletteEffects, 0x08148589
+.endif
+.ifndef OMIT_ResumeAllPaletteEffects
+.global ResumeAllPaletteEffects
+.thumb_set ResumeAllPaletteEffects, 0x081485ad
+.endif
+.ifndef OMIT_IsPaletteEffectFinished
+.global IsPaletteEffectFinished
+.thumb_set IsPaletteEffectFinished, 0x081485d5
+.endif
+.ifndef OMIT_GetPaletteEffectKind
+.global GetPaletteEffectKind
+.thumb_set GetPaletteEffectKind, 0x081485e9
+.endif
+.ifndef OMIT_FreePaletteEffectWhenDone
+.global FreePaletteEffectWhenDone
+.thumb_set FreePaletteEffectWhenDone, 0x08148601
+.endif
+.ifndef OMIT_SetPaletteEffectDurations
+.global SetPaletteEffectDurations
+.thumb_set SetPaletteEffectDurations, 0x0814863d
+.endif
+.ifndef OMIT_SetPaletteFadeWithBackdrop
+.global SetPaletteFadeWithBackdrop
+.thumb_set SetPaletteFadeWithBackdrop, 0x08148685
+.endif
+.ifndef OMIT_SetPaletteFadeHalfSpeed
+.global SetPaletteFadeHalfSpeed
+.thumb_set SetPaletteFadeHalfSpeed, 0x081486c9
+.endif
+.ifndef OMIT_SetPaletteFadePhases
+.global SetPaletteFadePhases
+.thumb_set SetPaletteFadePhases, 0x08148705
+.endif
+.ifndef OMIT_GetPaletteEffect
+.global GetPaletteEffect
+.thumb_set GetPaletteEffect, 0x08148739
+.endif
+.ifndef OMIT_GetPaletteEffectHandle
+.global GetPaletteEffectHandle
+.thumb_set GetPaletteEffectHandle, 0x0814873d
+.endif
+.ifndef OMIT_StepPaletteFadeAtSpeed
+.global StepPaletteFadeAtSpeed
+.thumb_set StepPaletteFadeAtSpeed, 0x08148741
+.endif
+.ifndef OMIT_SetPathCellFromMap
+.global SetPathCellFromMap
+.thumb_set SetPathCellFromMap, 0x08148789
+.endif
+.ifndef OMIT_ResetPathSearchQueue
+.global ResetPathSearchQueue
+.thumb_set ResetPathSearchQueue, 0x08148831
+.endif
+.ifndef OMIT_QueuePathSearch
+.global QueuePathSearch
+.thumb_set QueuePathSearch, 0x08148861
+.endif
+.ifndef OMIT_RunQueuedPathSearches
+.global RunQueuedPathSearches
+.thumb_set RunQueuedPathSearches, 0x08148915
+.endif
+.ifndef OMIT_GetPathSearchOffset
+.global GetPathSearchOffset
+.thumb_set GetPathSearchOffset, 0x0814913d
+.endif
+.ifndef OMIT_InitializePathSearches
+.global InitializePathSearches
+.thumb_set InitializePathSearches, 0x0814914d
+.endif
+.ifndef OMIT_SetPathCell
+.global SetPathCell
+.thumb_set SetPathCell, 0x081491c1
+.endif
+.ifndef OMIT_SetPathSearchLimits
+.global SetPathSearchLimits
+.thumb_set SetPathSearchLimits, 0x08149231
+.endif
+.ifndef OMIT_RestartPathSearch
+.global RestartPathSearch
+.thumb_set RestartPathSearch, 0x081492a9
+.endif
+.ifndef OMIT_AllocatePathSearch
+.global AllocatePathSearch
+.thumb_set AllocatePathSearch, 0x081493c1
+.endif
+.ifndef OMIT_FreePathSearch
+.global FreePathSearch
+.thumb_set FreePathSearch, 0x0814941d
 .endif
 .global data_02001EE4
 .set data_02001EE4, 0x02001ee4
@@ -17977,8 +17629,10 @@
 .global gBackdropColors
 .set gBackdropColors, 0x02008390
 .endif
-.global data_020084D8
-.set data_020084D8, 0x020084d8
+.ifndef OMIT_gSoundEnabled
+.global gSoundEnabled
+.set gSoundEnabled, 0x020084d8
+.endif
 .global data_02008FF8
 .set data_02008FF8, 0x02008ff8
 .global data_02009024
@@ -18037,26 +17691,38 @@
 .set data_0200F23A, 0x0200f23a
 .global data_0200F23B
 .set data_0200F23B, 0x0200f23b
-.global data_0200F2A0
-.set data_0200F2A0, 0x0200f2a0
-.global data_0200F2E0
-.set data_0200F2E0, 0x0200f2e0
-.global data_0200F320
-.set data_0200F320, 0x0200f320
+.ifndef OMIT_gMusicPlayer
+.global gMusicPlayer
+.set gMusicPlayer, 0x0200f2a0
+.endif
+.ifndef OMIT_gSoundPlayer1
+.global gSoundPlayer1
+.set gSoundPlayer1, 0x0200f2e0
+.endif
+.ifndef OMIT_gSoundPlayer2
+.global gSoundPlayer2
+.set gSoundPlayer2, 0x0200f320
+.endif
 .global data_0200F37C
 .set data_0200F37C, 0x0200f37c
-.global data_0200F3A0
-.set data_0200F3A0, 0x0200f3a0
+.ifndef OMIT_gTitleRoutines
+.global gTitleRoutines
+.set gTitleRoutines, 0x0200f3a0
+.endif
 .global data_0200F3AC
 .set data_0200F3AC, 0x0200f3ac
-.global data_0200F3B0
-.set data_0200F3B0, 0x0200f3b0
+.ifndef OMIT_gTitleWork
+.global gTitleWork
+.set gTitleWork, 0x0200f3b0
+.endif
 .global data_0200F3B4
 .set data_0200F3B4, 0x0200f3b4
 .global data_0200F3B8
 .set data_0200F3B8, 0x0200f3b8
-.global data_0200F3BC
-.set data_0200F3BC, 0x0200f3bc
+.ifndef OMIT_gOpeningHeap
+.global gOpeningHeap
+.set gOpeningHeap, 0x0200f3bc
+.endif
 .global data_0200F3C4
 .set data_0200F3C4, 0x0200f3c4
 .global data_0200F3C8
@@ -18141,8 +17807,10 @@
 .set data_020159C8, 0x020159c8
 .global data_020159CC
 .set data_020159CC, 0x020159cc
-.global data_0201C3C8
-.set data_0201C3C8, 0x0201c3c8
+.ifndef OMIT_gTitleHeap
+.global gTitleHeap
+.set gTitleHeap, 0x0201c3c8
+.endif
 .global data_0201F488
 .set data_0201F488, 0x0201f488
 .global data_0201F489
@@ -18167,42 +17835,66 @@
 .set data_0201F54C, 0x0201f54c
 .global data_0201F550
 .set data_0201F550, 0x0201f550
-.global data_03000000
-.set data_03000000, 0x03000000
-.global data_03000020
-.set data_03000020, 0x03000020
-.global data_03000028
-.set data_03000028, 0x03000028
-.global data_03000030
-.set data_03000030, 0x03000030
-.global data_030008B0
-.set data_030008B0, 0x030008b0
+.ifndef OMIT_gKeys
+.global gKeys
+.set gKeys, 0x03000000
+.endif
+.ifndef OMIT_gSpriteCounts
+.global gSpriteCounts
+.set gSpriteCounts, 0x03000020
+.endif
+.ifndef OMIT_gSpriteBuffer
+.global gSpriteBuffer
+.set gSpriteBuffer, 0x03000028
+.endif
+.ifndef OMIT_gSprites
+.global gSprites
+.set gSprites, 0x03000030
+.endif
+.ifndef OMIT_gBackground2
+.global gBackground2
+.set gBackground2, 0x030008b0
+.endif
 .global data_03000930
 .set data_03000930, 0x03000930
 .global data_03000942
 .set data_03000942, 0x03000942
-.global data_03000990
-.set data_03000990, 0x03000990
-.global data_030009C4
-.set data_030009C4, 0x030009c4
+.ifndef OMIT_gBackground3
+.global gBackground3
+.set gBackground3, 0x03000990
+.endif
+.ifndef OMIT_gSoftReset
+.global gSoftReset
+.set gSoftReset, 0x030009c4
+.endif
 .global data_030009E0
 .set data_030009E0, 0x030009e0
-.global data_03000E10
-.set data_03000E10, 0x03000e10
+.ifndef OMIT_gMainRoutines
+.global gMainRoutines
+.set gMainRoutines, 0x03000e10
+.endif
 .global data_03000E30
 .set data_03000E30, 0x03000e30
 .global data_03000E54
 .set data_03000E54, 0x03000e54
-.global data_03000E60
-.set data_03000E60, 0x03000e60
-.global data_03000E80
-.set data_03000E80, 0x03000e80
+.ifndef OMIT_gBackground0
+.global gBackground0
+.set gBackground0, 0x03000e60
+.endif
+.ifndef OMIT_gBackground1
+.global gBackground1
+.set gBackground1, 0x03000e80
+.endif
 .global data_03000E98
 .set data_03000E98, 0x03000e98
-.global data_03000EB4
-.set data_03000EB4, 0x03000eb4
-.global data_03000ED0
-.set data_03000ED0, 0x03000ed0
+.ifndef OMIT_gVBlankCount
+.global gVBlankCount
+.set gVBlankCount, 0x03000eb4
+.endif
+.ifndef OMIT_gSystem
+.global gSystem
+.set gSystem, 0x03000ed0
+.endif
 .global data_03002710
 .set data_03002710, 0x03002710
 .global data_03002730
@@ -18213,88 +17905,148 @@
 .set data_03002778, 0x03002778
 .global data_030027A4
 .set data_030027A4, 0x030027a4
-.global data_030027B0
-.set data_030027B0, 0x030027b0
+.ifndef OMIT_gSaveSectors
+.global gSaveSectors
+.set gSaveSectors, 0x030027b0
+.endif
 .global data_030027D4
 .set data_030027D4, 0x030027d4
-.global data_030027D8
-.set data_030027D8, 0x030027d8
-.global data_030027E0
-.set data_030027E0, 0x030027e0
+.ifndef OMIT_gSaveScreen
+.global gSaveScreen
+.set gSaveScreen, 0x030027d8
+.endif
+.ifndef OMIT_gVBlankRoutine2
+.global gVBlankRoutine2
+.set gVBlankRoutine2, 0x030027e0
+.endif
 .global data_030027F0
 .set data_030027F0, 0x030027f0
 .global data_030027F4
 .set data_030027F4, 0x030027f4
-.global data_0300280C
-.set data_0300280C, 0x0300280c
+.ifndef OMIT_gOpeningSkipped
+.global gOpeningSkipped
+.set gOpeningSkipped, 0x0300280c
+.endif
 .global data_03002818
 .set data_03002818, 0x03002818
-.global data_0300284C
-.set data_0300284C, 0x0300284c
+.ifndef OMIT_gLoadScreenOrigin
+.global gLoadScreenOrigin
+.set gLoadScreenOrigin, 0x0300284c
+.endif
 .global data_03002892
 .set data_03002892, 0x03002892
-.global data_030028A0
-.set data_030028A0, 0x030028a0
-.global data_03002BB0
-.set data_03002BB0, 0x03002bb0
+.ifndef OMIT_gLink
+.global gLink
+.set gLink, 0x030028a0
+.endif
+.ifndef OMIT_gDecodedSize
+.global gDecodedSize
+.set gDecodedSize, 0x03002bb0
+.endif
 .global data_03002BB4
 .set data_03002BB4, 0x03002bb4
-.global data_03002BB8
-.set data_03002BB8, 0x03002bb8
-.global data_03002BC0
-.set data_03002BC0, 0x03002bc0
-.global data_03002BC8
-.set data_03002BC8, 0x03002bc8
-.global data_03002BCC
-.set data_03002BCC, 0x03002bcc
-.global data_03002BD0
-.set data_03002BD0, 0x03002bd0
-.global data_03002C10
-.set data_03002C10, 0x03002c10
-.global data_03002C50
-.set data_03002C50, 0x03002c50
-.global data_03002C58
-.set data_03002C58, 0x03002c58
-.global data_03002F58
-.set data_03002F58, 0x03002f58
-.global data_03002F60
-.set data_03002F60, 0x03002f60
-.global data_03002F68
-.set data_03002F68, 0x03002f68
-.global data_03003168
-.set data_03003168, 0x03003168
-.global data_03003170
-.set data_03003170, 0x03003170
-.global data_030034B8
-.set data_030034B8, 0x030034b8
-.global data_030034C0
-.set data_030034C0, 0x030034c0
-.global data_030034D0
-.set data_030034D0, 0x030034d0
-.global data_030034D1
-.set data_030034D1, 0x030034d1
-.global data_030034D2
-.set data_030034D2, 0x030034d2
-.global data_030034D4
-.set data_030034D4, 0x030034d4
-.global data_03003860
-.set data_03003860, 0x03003860
+.ifndef OMIT_gDecodeOutput
+.global gDecodeOutput
+.set gDecodeOutput, 0x03002bb8
+.endif
+.ifndef OMIT_gDmaReserved
+.global gDmaReserved
+.set gDmaReserved, 0x03002bc0
+.endif
+.ifndef OMIT_gDmaFillValue
+.global gDmaFillValue
+.set gDmaFillValue, 0x03002bc8
+.endif
+.ifndef OMIT_gDmaQueue
+.global gDmaQueue
+.set gDmaQueue, 0x03002bcc
+.endif
+.ifndef OMIT_gHBlankDmaRequests
+.global gHBlankDmaRequests
+.set gHBlankDmaRequests, 0x03002bd0
+.endif
+.ifndef OMIT_gHBlankDmas
+.global gHBlankDmas
+.set gHBlankDmas, 0x03002c10
+.endif
+.ifndef OMIT_gFrontSpriteCounts
+.global gFrontSpriteCounts
+.set gFrontSpriteCounts, 0x03002c50
+.endif
+.ifndef OMIT_gFrontSprites
+.global gFrontSprites
+.set gFrontSprites, 0x03002c58
+.endif
+.ifndef OMIT_gLateSpriteBuffer
+.global gLateSpriteBuffer
+.set gLateSpriteBuffer, 0x03002f58
+.endif
+.ifndef OMIT_gUpperSpriteCounts
+.global gUpperSpriteCounts
+.set gUpperSpriteCounts, 0x03002f60
+.endif
+.ifndef OMIT_gUpperSprites
+.global gUpperSprites
+.set gUpperSprites, 0x03002f68
+.endif
+.ifndef OMIT_gBackSpriteCounts
+.global gBackSpriteCounts
+.set gBackSpriteCounts, 0x03003168
+.endif
+.ifndef OMIT_gBackSprites
+.global gBackSprites
+.set gBackSprites, 0x03003170
+.endif
+.ifndef OMIT_gGameModeTop
+.global gGameModeTop
+.set gGameModeTop, 0x030034b8
+.endif
+.ifndef OMIT_gGameModeStack
+.global gGameModeStack
+.set gGameModeStack, 0x030034c0
+.endif
+.ifndef OMIT_gGameModeDepth
+.global gGameModeDepth
+.set gGameModeDepth, 0x030034d0
+.endif
+.ifndef OMIT_gGameModeFirstStep
+.global gGameModeFirstStep
+.set gGameModeFirstStep, 0x030034d1
+.endif
+.ifndef OMIT_gGameModeRequest
+.global gGameModeRequest
+.set gGameModeRequest, 0x030034d2
+.endif
+.ifndef OMIT_gGameMode
+.global gGameMode
+.set gGameMode, 0x030034d4
+.endif
+.ifndef OMIT_gPaletteBuffer
+.global gPaletteBuffer
+.set gPaletteBuffer, 0x03003860
+.endif
 .global data_030039C8
 .set data_030039C8, 0x030039c8
-.global data_03003A60
-.set data_03003A60, 0x03003a60
 .global data_03003A62
 .set data_03003A62, 0x03003a62
 .global data_03003BA4
 .set data_03003BA4, 0x03003ba4
-.global data_03003C60
-.set data_03003C60, 0x03003c60
-.global data_03003C68
-.set data_03003C68, 0x03003c68
-.global data_03003E68
-.set data_03003E68, 0x03003e68
-.global data_03005668
-.set data_03005668, 0x03005668
+.ifndef OMIT_gPaletteEffects
+.global gPaletteEffects
+.set gPaletteEffects, 0x03003c60
+.endif
+.ifndef OMIT_gPaletteEffectHeap
+.global gPaletteEffectHeap
+.set gPaletteEffectHeap, 0x03003c68
+.endif
+.ifndef OMIT_gPaletteFades
+.global gPaletteFades
+.set gPaletteFades, 0x03003e68
+.endif
+.ifndef OMIT_gPaletteEffectsBusy
+.global gPaletteEffectsBusy
+.set gPaletteEffectsBusy, 0x03005668
+.endif
 .global data_03005E68
 .set data_03005E68, 0x03005e68
 .global data_03005F28
@@ -18357,12 +18109,14 @@
 .set data_0836D2C0, 0x0836d2c0
 .global data_0836D340
 .set data_0836D340, 0x0836d340
-.global data_0836D470
-.set data_0836D470, 0x0836d470
-.global data_0836D4BC
-.set data_0836D4BC, 0x0836d4bc
-.global data_0836D4C0
-.set data_0836D4C0, 0x0836d4c0
+.ifndef OMIT_gDmaRegisters
+.global gDmaRegisters
+.set gDmaRegisters, 0x0836d470
+.endif
+.ifndef OMIT_gFillBytes
+.global gFillBytes
+.set gFillBytes, 0x0836d4c0
+.endif
 .global data_0836D62C
 .set data_0836D62C, 0x0836d62c
 .global data_0836D6E4
@@ -19837,8 +19591,10 @@
 .set data_089A0390, 0x089a0390
 .global data_089A040C
 .set data_089A040C, 0x089a040c
-.global data_089A5CF8
-.set data_089A5CF8, 0x089a5cf8
+.ifndef OMIT_gPaletteEffectSteps
+.global gPaletteEffectSteps
+.set gPaletteEffectSteps, 0x089a5cf8
+.endif
 .global data_08A19D18
 .set data_08A19D18, 0x08a19d18
 .global data_08A38ADC
@@ -19871,8 +19627,10 @@
 .set data_0200F368, 0x200f368
 .global data_0200F36C
 .set data_0200F36C, 0x200f36c
-.global data_0200F370
-.set data_0200F370, 0x200f370
+.ifndef OMIT_gFlash
+.global gFlash
+.set gFlash, 0x200f370
+.endif
 .global data_0200F378
 .set data_0200F378, 0x200f378
 .global data_0200F380
@@ -19917,20 +19675,24 @@
 .set data_0201F538, 0x201f538
 .global data_0201F539
 .set data_0201F539, 0x201f539
-.global data_03000830
-.set data_03000830, 0x3000830
-.global data_03000880
-.set data_03000880, 0x3000880
+.ifndef OMIT_gGameModeRoutines
+.global gGameModeRoutines
+.set gGameModeRoutines, 0x3000830
+.endif
+.ifndef OMIT_gVBlankRoutines
+.global gVBlankRoutines
+.set gVBlankRoutines, 0x3000880
+.endif
 .global data_030009A8
 .set data_030009A8, 0x30009a8
 .global data_03000E4C
 .set data_03000E4C, 0x3000e4c
-.global data_03000EA0
-.set data_03000EA0, 0x3000ea0
+.ifndef OMIT_gInterrupts
+.global gInterrupts
+.set gInterrupts, 0x3000ea0
+.endif
 .global data_03000EB8
 .set data_03000EB8, 0x3000eb8
-.global data_03000EE0
-.set data_03000EE0, 0x3000ee0
 .global data_030027D0
 .set data_030027D0, 0x30027d0
 .global data_03002800
@@ -19943,12 +19705,18 @@
 .set data_03002B44, 0x3002b44
 .global data_03002B60
 .set data_03002B60, 0x3002b60
-.global data_03002BBC
-.set data_03002BBC, 0x3002bbc
-.global data_03003270
-.set data_03003270, 0x3003270
-.global data_030032B0
-.set data_030032B0, 0x30032b0
+.ifndef OMIT_gSavedDisplayControl
+.global gSavedDisplayControl
+.set gSavedDisplayControl, 0x3002bbc
+.endif
+.ifndef OMIT_gSpriteMatrixUsed
+.global gSpriteMatrixUsed
+.set gSpriteMatrixUsed, 0x3003270
+.endif
+.ifndef OMIT_gSpriteMatrices
+.global gSpriteMatrices
+.set gSpriteMatrices, 0x30032b0
+.endif
 .global data_03003920
 .set data_03003920, 0x3003920
 .global data_030039F8
@@ -19963,10 +19731,14 @@
 .set data_03005E42, 0x3005e42
 .global data_03005E44
 .set data_03005E44, 0x3005e44
-.global data_03006168
-.set data_03006168, 0x3006168
-.global data_0300616C
-.set data_0300616C, 0x300616c
+.ifndef OMIT_gPathSearchCount
+.global gPathSearchCount
+.set gPathSearchCount, 0x3006168
+.endif
+.ifndef OMIT_gPathSearches
+.global gPathSearches
+.set gPathSearches, 0x300616c
+.endif
 .global data_03007FF0
 .set data_03007FF0, 0x3007ff0
 .global data_04000008
@@ -20033,8 +19805,6 @@
 .set data_06010000, 0x6010000
 .global data_07FFFFFF
 .set data_07FFFFFF, 0x7ffffff
-.global data_080000FC
-.set data_080000FC, 0x80000fc
 .global data_0800023C
 .set data_0800023C, 0x800023c
 .global data_0836CE38
@@ -20167,10 +19937,10 @@
 .set data_08951550, 0x8951550
 .global gUnknown_083992B8
 .set gUnknown_083992B8, 0x83992b8
-.global g_callbacks_0836D4B8
-.set g_callbacks_0836D4B8, 0x836d4b8
-.global g_control_flags_03000940
-.set g_control_flags_03000940, 0x3000940
+.ifndef OMIT_gDisplayRegisters
+.global gDisplayRegisters
+.set gDisplayRegisters, 0x3000940
+.endif
 .global g_count_0854D1B4
 .set g_count_0854D1B4, 0x854d1b4
 .global g_event_parameters_08399418
@@ -20213,26 +19983,40 @@
 .endif
 .global g_state_0200F1D4
 .set g_state_0200F1D4, 0x200f1d4
-.global g_state_0200F390
-.set g_state_0200F390, 0x200f390
+.ifndef OMIT_gTitleResult
+.global gTitleResult
+.set gTitleResult, 0x200f390
+.endif
 .global g_state_03002810
 .set g_state_03002810, 0x3002810
-.global g_state_030034B0
-.set g_state_030034B0, 0x30034b0
-.global g_state_03005F30
-.set g_state_03005F30, 0x3005f30
-.global g_table_08149568
-.set g_table_08149568, 0x8149568
+.ifndef OMIT_gRandomSeed
+.global gRandomSeed
+.set gRandomSeed, 0x30034b0
+.endif
+.ifndef OMIT_gPathSearchQueue
+.global gPathSearchQueue
+.set gPathSearchQueue, 0x3005f30
+.endif
+.ifndef OMIT_gSineTable
+.global gSineTable
+.set gSineTable, 0x8149568
+.endif
 .global g_table_08149B88
 .set g_table_08149B88, 0x8149b88
 .global g_table_0814BB24
 .set g_table_0814BB24, 0x814bb24
-.global g_table_0814BB48
-.set g_table_0814BB48, 0x814bb48
-.global g_table_0836D4D4
-.set g_table_0836D4D4, 0x836d4d4
-.global g_table_0836D5A4
-.set g_table_0836D5A4, 0x836d5a4
+.ifndef OMIT_gSongs
+.global gSongs
+.set gSongs, 0x814bb48
+.endif
+.ifndef OMIT_gOptionDefinitions
+.global gOptionDefinitions
+.set gOptionDefinitions, 0x836d4d4
+.endif
+.ifndef OMIT_gBattleEventCommands
+.global gBattleEventCommands
+.set gBattleEventCommands, 0x836d5a4
+.endif
 .global g_table_08390E44
 .set g_table_08390E44, 0x8390e44
 .global g_table_08394778
@@ -20249,8 +20033,10 @@
 .set g_table_083A86F8, 0x83a86f8
 .global g_table_084E8FD4
 .set g_table_084E8FD4, 0x84e8fd4
-.global g_table_0851BA4E
-.set g_table_0851BA4E, 0x851ba4e
+.ifndef OMIT_gDefaultSettings
+.global gDefaultSettings
+.set gDefaultSettings, 0x851ba4e
+.endif
 .global g_table_0851BA84
 .set g_table_0851BA84, 0x851ba84
 .global g_table_0851D180
@@ -20321,33 +20107,31 @@
 .set g_table_089C1484, 0x89c1484
 .global g_table_08A19970
 .set g_table_08A19970, 0x8a19970
-.global g_table_08A1A908
-.set g_table_08A1A908, 0x8a1a908
+.ifndef OMIT_gBattleEventScripts
+.global gBattleEventScripts
+.set gBattleEventScripts, 0x8a1a908
+.endif
 
 /* Authenticated original runtime call targets. */
 .ifndef OMIT___subdf3
 .global __subdf3
-.thumb_set __subdf3, 0x81430b5
+.thumb_set __subdf3, 0x081430b5
 .endif
 .ifndef OMIT___divdf3
 .global __divdf3
-.thumb_set __divdf3, 0x814339d
+.thumb_set __divdf3, 0x0814339d
 .endif
 .ifndef OMIT___muldf3
 .global __muldf3
-.thumb_set __muldf3, 0x81430f1
+.thumb_set __muldf3, 0x081430f1
 .endif
 .ifndef OMIT___adddf3
 .global __adddf3
-.thumb_set __adddf3, 0x8143081
+.thumb_set __adddf3, 0x08143081
 .endif
 .ifndef OMIT___ltdf2
 .global __ltdf2
-.thumb_set __ltdf2, 0x814379d
-.endif
-.ifndef OMIT___ashldi3
-.global __ashldi3
-.thumb_set __ashldi3, 0x814220d
+.thumb_set __ltdf2, 0x0814379d
 .endif
 .ifndef OMIT___umodsi3
 .global __umodsi3
@@ -20363,57 +20147,1489 @@
 .endif
 .ifndef OMIT___floatsidf
 .global __floatsidf
-.thumb_set __floatsidf, 0x814383d
-.endif
-.ifndef OMIT___fixdfsi
-.global __fixdfsi
-.thumb_set __fixdfsi, 0x81438bd
-.endif
-.ifndef OMIT___modsi3
-.global __modsi3
-.thumb_set __modsi3, 0x8142951
+.thumb_set __floatsidf, 0x0814383d
 .endif
 .ifndef OMIT___truncdfsf2
 .global __truncdfsf2
-.thumb_set __truncdfsf2, 0x8143981
+.thumb_set __truncdfsf2, 0x08143981
 .endif
 .ifndef OMIT___mulsf3
 .global __mulsf3
-.thumb_set __mulsf3, 0x8143ced
+.thumb_set __mulsf3, 0x08143ced
 .endif
 .ifndef OMIT___fixunssfsi
 .global __fixunssfsi
-.thumb_set __fixunssfsi, 0x81428ad
+.thumb_set __fixunssfsi, 0x081428ad
 .endif
 .ifndef OMIT___extendsfdf2
 .global __extendsfdf2
-.thumb_set __extendsfdf2, 0x814432d
-.endif
-.ifndef OMIT___fixunsdfdi
-.global __fixunsdfdi
-.thumb_set __fixunsdfdi, 0x814278d
+.thumb_set __extendsfdf2, 0x0814432d
 .endif
 .ifndef OMIT___negdf2
 .global __negdf2
-.thumb_set __negdf2, 0x8143931
-.endif
-.ifndef OMIT___negdi2
-.global __negdi2
-.thumb_set __negdi2, 0x8142a95
+.thumb_set __negdf2, 0x08143931
 .endif
 .ifndef OMIT___fixunsdfsi
 .global __fixunsdfsi
-.thumb_set __fixunsdfsi, 0x8142865
+.thumb_set __fixunsdfsi, 0x08142865
 .endif
 .ifndef OMIT___cmpdi2
 .global __cmpdi2
-.thumb_set __cmpdi2, 0x814435d
+.thumb_set __cmpdi2, 0x0814435d
 .endif
 .ifndef OMIT___floatdidf
 .global __floatdidf
-.thumb_set __floatdidf, 0x81428e5
+.thumb_set __floatdidf, 0x081428e5
 .endif
 .ifndef OMIT__call_via_r9
 .global _call_via_r9
 .thumb_set _call_via_r9, 0x8142269
+.endif
+.ifndef OMIT_AgbMain
+.global AgbMain
+.thumb_set AgbMain, 0x08000255
+.endif
+.ifndef OMIT_RunVBlankRoutines
+.global RunVBlankRoutines
+.thumb_set RunVBlankRoutines, 0x08000439
+.endif
+.ifndef OMIT_UpdateFrame
+.global UpdateFrame
+.thumb_set UpdateFrame, 0x08000461
+.endif
+.ifndef OMIT_OnVBlank
+.global OnVBlank
+.thumb_set OnVBlank, 0x080004b1
+.endif
+.ifndef OMIT_InitializeRoutineLists
+.global InitializeRoutineLists
+.thumb_set InitializeRoutineLists, 0x0800052d
+.endif
+.ifndef OMIT_InstallInterruptCode
+.global InstallInterruptCode
+.thumb_set InstallInterruptCode, 0x0800058d
+.endif
+.ifndef OMIT_EnableInterrupts
+.global EnableInterrupts
+.thumb_set EnableInterrupts, 0x080005cd
+.endif
+.ifndef OMIT_InitializeKeyRepeat
+.global InitializeKeyRepeat
+.thumb_set InitializeKeyRepeat, 0x08000671
+.endif
+.ifndef OMIT_BeginVBlankTransfers
+.global BeginVBlankTransfers
+.thumb_set BeginVBlankTransfers, 0x080006d1
+.endif
+.ifndef OMIT_UploadDisplayRegisters
+.global UploadDisplayRegisters
+.thumb_set UploadDisplayRegisters, 0x08000719
+.endif
+.ifndef OMIT_EndVBlankTransfers
+.global EndVBlankTransfers
+.thumb_set EndVBlankTransfers, 0x08000789
+.endif
+.ifndef OMIT_DmaFill32
+.global DmaFill32
+.thumb_set DmaFill32, 0x08000dbd
+.endif
+.ifndef OMIT_InitializeSpriteLists
+.global InitializeSpriteLists
+.thumb_set InitializeSpriteLists, 0x0800105d
+.endif
+.ifndef OMIT_UploadSprites
+.global UploadSprites
+.thumb_set UploadSprites, 0x080012bd
+.endif
+.ifndef OMIT_GetFrontSpriteCount
+.global GetFrontSpriteCount
+.thumb_set GetFrontSpriteCount, 0x08001bbd
+.endif
+.ifndef OMIT_GetUpperSpriteCount
+.global GetUpperSpriteCount
+.thumb_set GetUpperSpriteCount, 0x08001bd5
+.endif
+.ifndef OMIT_GetSpriteCount
+.global GetSpriteCount
+.thumb_set GetSpriteCount, 0x08001bed
+.endif
+.ifndef OMIT_GetBackSpriteCount
+.global GetBackSpriteCount
+.thumb_set GetBackSpriteCount, 0x08001c05
+.endif
+.ifndef OMIT_SetFrontSpriteCount
+.global SetFrontSpriteCount
+.thumb_set SetFrontSpriteCount, 0x08001c1d
+.endif
+.ifndef OMIT_SetUpperSpriteCount
+.global SetUpperSpriteCount
+.thumb_set SetUpperSpriteCount, 0x08001c35
+.endif
+.ifndef OMIT_SetSpriteCount
+.global SetSpriteCount
+.thumb_set SetSpriteCount, 0x08001c4d
+.endif
+.ifndef OMIT_SetBackSpriteCount
+.global SetBackSpriteCount
+.thumb_set SetBackSpriteCount, 0x08001c65
+.endif
+.ifndef OMIT_GetFrontSprites
+.global GetFrontSprites
+.thumb_set GetFrontSprites, 0x08001c7d
+.endif
+.ifndef OMIT_GetUpperSprites
+.global GetUpperSprites
+.thumb_set GetUpperSprites, 0x08001c95
+.endif
+.ifndef OMIT_GetSprites
+.global GetSprites
+.thumb_set GetSprites, 0x08001ca9
+.endif
+.ifndef OMIT_GetBackSprites
+.global GetBackSprites
+.thumb_set GetBackSprites, 0x08001cbd
+.endif
+.ifndef OMIT_ResetOnRequest
+.global ResetOnRequest
+.thumb_set ResetOnRequest, 0x0800216d
+.endif
+.ifndef OMIT_IgnoreInterrupt
+.global IgnoreInterrupt
+.thumb_set IgnoreInterrupt, 0x080027fd
+.endif
+.ifndef OMIT_RandomSpread
+.global RandomSpread
+.thumb_set RandomSpread, 0x08002839
+.endif
+.ifndef OMIT_ParseDecimal
+.global ParseDecimal
+.thumb_set ParseDecimal, 0x080028e5
+.endif
+.ifndef OMIT_ParseWideDecimal
+.global ParseWideDecimal
+.thumb_set ParseWideDecimal, 0x08002951
+.endif
+.ifndef OMIT_IsAscii
+.global IsAscii
+.thumb_set IsAscii, 0x08002a65
+.endif
+.ifndef OMIT_WidenString
+.global WidenString
+.thumb_set WidenString, 0x08002be1
+.endif
+.ifndef OMIT_WidenStringDoubleEnd
+.global WidenStringDoubleEnd
+.thumb_set WidenStringDoubleEnd, 0x08002c09
+.endif
+.ifndef OMIT_GetWideStringLength
+.global GetWideStringLength
+.thumb_set GetWideStringLength, 0x08002c51
+.endif
+.ifndef OMIT_ToUpperCase
+.global ToUpperCase
+.thumb_set ToUpperCase, 0x08002d85
+.endif
+.ifndef OMIT_FormatDecimal
+.global FormatDecimal
+.thumb_set FormatDecimal, 0x08002de9
+.endif
+.ifndef OMIT_FormatWideDecimal
+.global FormatWideDecimal
+.thumb_set FormatWideDecimal, 0x08002e4d
+.endif
+.ifndef OMIT_FormatDecimalWidth
+.global FormatDecimalWidth
+.thumb_set FormatDecimalWidth, 0x08002ecd
+.endif
+.ifndef OMIT_FormatWideDecimalWidth
+.global FormatWideDecimalWidth
+.thumb_set FormatWideDecimalWidth, 0x08002f35
+.endif
+.ifndef OMIT_FormatWideUnsignedDecimal
+.global FormatWideUnsignedDecimal
+.thumb_set FormatWideUnsignedDecimal, 0x08003015
+.endif
+.ifndef OMIT_FormatHex
+.global FormatHex
+.thumb_set FormatHex, 0x08003135
+.endif
+.ifndef OMIT_FormatWideHex
+.global FormatWideHex
+.thumb_set FormatWideHex, 0x08003189
+.endif
+.ifndef OMIT_FormatHexWidth
+.global FormatHexWidth
+.thumb_set FormatHexWidth, 0x080031e9
+.endif
+.ifndef OMIT_InitializeDisplayRegisters
+.global InitializeDisplayRegisters
+.thumb_set InitializeDisplayRegisters, 0x080032b1
+.endif
+.ifndef OMIT_SetBackgroundMatrix
+.global SetBackgroundMatrix
+.thumb_set SetBackgroundMatrix, 0x080032f9
+.endif
+.ifndef OMIT_BlankScreenAtBoot
+.global BlankScreenAtBoot
+.thumb_set BlankScreenAtBoot, 0x0800337d
+.endif
+.ifndef OMIT_SetBackgroundControl
+.global SetBackgroundControl
+.thumb_set SetBackgroundControl, 0x080034b9
+.endif
+.ifndef OMIT_GetFirstBlendTargetBit
+.global GetFirstBlendTargetBit
+.thumb_set GetFirstBlendTargetBit, 0x080035d1
+.endif
+.ifndef OMIT_GetFirstBlendTargetBit2
+.global GetFirstBlendTargetBit2
+.thumb_set GetFirstBlendTargetBit2, 0x080035f9
+.endif
+.ifndef OMIT_BlackenScreen
+.global BlackenScreen
+.thumb_set BlackenScreen, 0x0800363d
+.endif
+.ifndef OMIT_UpdateGameMode
+.global UpdateGameMode
+.thumb_set UpdateGameMode, 0x08003661
+.endif
+.ifndef OMIT_GetGameMode
+.global GetGameMode
+.thumb_set GetGameMode, 0x08003951
+.endif
+.ifndef OMIT_StopDma
+.global StopDma
+.thumb_set StopDma, 0x08003a41
+.endif
+.ifndef OMIT_GetPaletteOfAddress
+.global GetPaletteOfAddress
+.thumb_set GetPaletteOfAddress, 0x08003a6d
+.endif
+.ifndef OMIT_TileToByteOffset
+.global TileToByteOffset
+.thumb_set TileToByteOffset, 0x08003a89
+.endif
+.ifndef OMIT_ByteOffsetToTile
+.global ByteOffsetToTile
+.thumb_set ByteOffsetToTile, 0x08003a91
+.endif
+.ifndef OMIT_StartLink
+.global StartLink
+.thumb_set StartLink, 0x08003a99
+.endif
+.ifndef OMIT_ExchangeLinkPhrase
+.global ExchangeLinkPhrase
+.thumb_set ExchangeLinkPhrase, 0x08003b1d
+.endif
+.ifndef OMIT_SendLinkData
+.global SendLinkData
+.thumb_set SendLinkData, 0x08003d21
+.endif
+.ifndef OMIT_SwapLinkData
+.global SwapLinkData
+.thumb_set SwapLinkData, 0x08003d9d
+.endif
+.ifndef OMIT_SendLinkMessage
+.global SendLinkMessage
+.thumb_set SendLinkMessage, 0x08003e89
+.endif
+.ifndef OMIT_UpdateLink
+.global UpdateLink
+.thumb_set UpdateLink, 0x08003f11
+.endif
+.ifndef OMIT_InitializeLinkAtBoot
+.global InitializeLinkAtBoot
+.thumb_set InitializeLinkAtBoot, 0x08004ac1
+.endif
+.ifndef OMIT_InitializeLink
+.global InitializeLink
+.thumb_set InitializeLink, 0x08004b9d
+.endif
+.ifndef OMIT_ExchangePackets
+.global ExchangePackets
+.thumb_set ExchangePackets, 0x08004e11
+.endif
+.ifndef OMIT_PreparePacket
+.global PreparePacket
+.thumb_set PreparePacket, 0x08004ec9
+.endif
+.ifndef OMIT_ReadPackets
+.global ReadPackets
+.thumb_set ReadPackets, 0x08004f35
+.endif
+.ifndef OMIT_DecodeDictionaryEntry
+.global DecodeDictionaryEntry
+.thumb_set DecodeDictionaryEntry, 0x080051c5
+.endif
+.ifndef OMIT_AppendDecodedByte
+.global AppendDecodedByte
+.thumb_set AppendDecodedByte, 0x08005409
+.endif
+.ifndef OMIT_ReadBigEndianWord
+.global ReadBigEndianWord
+.thumb_set ReadBigEndianWord, 0x08005425
+.endif
+.ifndef OMIT_GetTaskChild
+.global GetTaskChild
+.thumb_set GetTaskChild, 0x08005bdd
+.endif
+.ifndef OMIT_UpdateBlendFadeTask
+.global UpdateBlendFadeTask
+.thumb_set UpdateBlendFadeTask, 0x0800664d
+.endif
+.ifndef OMIT_UpdateBlendKeyframesTask
+.global UpdateBlendKeyframesTask
+.thumb_set UpdateBlendKeyframesTask, 0x08006721
+.endif
+.ifndef OMIT_CreateBlendKeyframesTask
+.global CreateBlendKeyframesTask
+.thumb_set CreateBlendKeyframesTask, 0x08006921
+.endif
+.ifndef OMIT_CreateBlendFadeTask
+.global CreateBlendFadeTask
+.thumb_set CreateBlendFadeTask, 0x08006971
+.endif
+.ifndef OMIT_CreateBlendFadeTaskFromCurrent
+.global CreateBlendFadeTaskFromCurrent
+.thumb_set CreateBlendFadeTaskFromCurrent, 0x080069b1
+.endif
+.ifndef OMIT_MultiplyHigh16
+.global MultiplyHigh16
+.thumb_set MultiplyHigh16, 0x08007235
+.endif
+.ifndef OMIT_ListLinePoints
+.global ListLinePoints
+.thumb_set ListLinePoints, 0x080078a9
+.endif
+.ifndef OMIT_TanDegrees
+.global TanDegrees
+.thumb_set TanDegrees, 0x08007a8d
+.endif
+.ifndef OMIT_GetLineRemaining
+.global GetLineRemaining
+.thumb_set GetLineRemaining, 0x08007ac5
+.endif
+.ifndef OMIT_GetLineRemaining16
+.global GetLineRemaining16
+.thumb_set GetLineRemaining16, 0x08007ac9
+.endif
+.ifndef OMIT_BuildFixedSpline
+.global BuildFixedSpline
+.thumb_set BuildFixedSpline, 0x08007f9d
+.endif
+.ifndef OMIT_StepFixedSplineSampling
+.global StepFixedSplineSampling
+.thumb_set StepFixedSplineSampling, 0x08008359
+.endif
+.ifndef OMIT_SolveFixedSpline
+.global SolveFixedSpline
+.thumb_set SolveFixedSpline, 0x08008481
+.endif
+.ifndef OMIT_EvaluateFixedSpline
+.global EvaluateFixedSpline
+.thumb_set EvaluateFixedSpline, 0x080086d1
+.endif
+.ifndef OMIT_DrawOptionsMenu
+.global DrawOptionsMenu
+.thumb_set DrawOptionsMenu, 0x08008e95
+.endif
+.ifndef OMIT_DrawOptionRow
+.global DrawOptionRow
+.thumb_set DrawOptionRow, 0x08008f95
+.endif
+.ifndef OMIT_DrawOptionValue
+.global DrawOptionValue
+.thumb_set DrawOptionValue, 0x08009031
+.endif
+.ifndef OMIT_HandleOptionsKeys
+.global HandleOptionsKeys
+.thumb_set HandleOptionsKeys, 0x08009141
+.endif
+.ifndef OMIT_MoveOptionsCursor
+.global MoveOptionsCursor
+.thumb_set MoveOptionsCursor, 0x0800927d
+.endif
+.ifndef OMIT_ScrollOptions
+.global ScrollOptions
+.thumb_set ScrollOptions, 0x08009395
+.endif
+.ifndef OMIT_DrawOptionHelp
+.global DrawOptionHelp
+.thumb_set DrawOptionHelp, 0x08009415
+.endif
+.ifndef OMIT_GetOrChangeOption
+.global GetOrChangeOption
+.thumb_set GetOrChangeOption, 0x080094bd
+.endif
+.ifndef OMIT_ShowOptionsQuestionWindow
+.global ShowOptionsQuestionWindow
+.thumb_set ShowOptionsQuestionWindow, 0x080096e1
+.endif
+.ifndef OMIT_HideOptionsQuestionWindow
+.global HideOptionsQuestionWindow
+.thumb_set HideOptionsQuestionWindow, 0x08009729
+.endif
+.ifndef OMIT_InitializeGame
+.global InitializeGame
+.thumb_set InitializeGame, 0x0800977d
+.endif
+.ifndef OMIT_ResetPlayTime
+.global ResetPlayTime
+.thumb_set ResetPlayTime, 0x08009889
+.endif
+.ifndef OMIT_GetStoryTextBank
+.global GetStoryTextBank
+.thumb_set GetStoryTextBank, 0x08009a25
+.endif
+.ifndef OMIT_GetStoryTextNumber
+.global GetStoryTextNumber
+.thumb_set GetStoryTextNumber, 0x08009a91
+.endif
+.ifndef OMIT_EndStoryScene_Maybe
+.global EndStoryScene_Maybe
+.thumb_set EndStoryScene_Maybe, 0x08009ff9
+.endif
+.ifndef OMIT_StartBattleEventScript
+.global StartBattleEventScript
+.thumb_set StartBattleEventScript, 0x0800a10d
+.endif
+.ifndef OMIT_RunBattleEventCommands
+.global RunBattleEventCommands
+.thumb_set RunBattleEventCommands, 0x0800a155
+.endif
+.ifndef OMIT_BattleEventEnd
+.global BattleEventEnd
+.thumb_set BattleEventEnd, 0x0800a1a9
+.endif
+.ifndef OMIT_UpdateTitleScreen
+.global UpdateTitleScreen
+.thumb_set UpdateTitleScreen, 0x08136085
+.endif
+.ifndef OMIT_InterpolateTitle
+.global InterpolateTitle
+.thumb_set InterpolateTitle, 0x081369b1
+.endif
+.ifndef OMIT_UpdateTitleMenu
+.global UpdateTitleMenu
+.thumb_set UpdateTitleMenu, 0x08136a11
+.endif
+.ifndef OMIT_UpdatePushStart
+.global UpdatePushStart
+.thumb_set UpdatePushStart, 0x08136ded
+.endif
+.ifndef OMIT_StepFlyerColors
+.global StepFlyerColors
+.thumb_set StepFlyerColors, 0x0813785d
+.endif
+.ifndef OMIT_RestartFlyerColors
+.global RestartFlyerColors
+.thumb_set RestartFlyerColors, 0x0813790d
+.endif
+.ifndef OMIT_BlendTitle
+.global BlendTitle
+.thumb_set BlendTitle, 0x081379f1
+.endif
+.ifndef OMIT_GetLoadScreenOrigin
+.global GetLoadScreenOrigin
+.thumb_set GetLoadScreenOrigin, 0x08137b15
+.endif
+.ifndef OMIT_SetSaveScreenWork
+.global SetSaveScreenWork
+.thumb_set SetSaveScreenWork, 0x08137b21
+.endif
+.ifndef OMIT_UpdateSaveScreen
+.global UpdateSaveScreen
+.thumb_set UpdateSaveScreen, 0x08138efd
+.endif
+.ifndef OMIT_UpdateLoadScreen
+.global UpdateLoadScreen
+.thumb_set UpdateLoadScreen, 0x08139c71
+.endif
+.ifndef OMIT_UpdateCrc32
+.global UpdateCrc32
+.thumb_set UpdateCrc32, 0x0813adf1
+.endif
+.ifndef OMIT_ListSectorsOfSave
+.global ListSectorsOfSave
+.thumb_set ListSectorsOfSave, 0x0813b061
+.endif
+.ifndef OMIT_FindNameNumber
+.global FindNameNumber
+.thumb_set FindNameNumber, 0x0813b0a9
+.endif
+.ifndef OMIT_GetLastSaveSlot
+.global GetLastSaveSlot
+.thumb_set GetLastSaveSlot, 0x0813b699
+.endif
+.ifndef OMIT_GetExistingSaves
+.global GetExistingSaves
+.thumb_set GetExistingSaves, 0x0813bce5
+.endif
+.ifndef OMIT_UpdateOpeningActors
+.global UpdateOpeningActors
+.thumb_set UpdateOpeningActors, 0x0813d519
+.endif
+.ifndef OMIT_UpdateOpeningTitles
+.global UpdateOpeningTitles
+.thumb_set UpdateOpeningTitles, 0x0813d6a1
+.endif
+.ifndef OMIT_ScrollOpeningBackground
+.global ScrollOpeningBackground
+.thumb_set ScrollOpeningBackground, 0x0813dd59
+.endif
+.ifndef OMIT_BlendBetweenLines
+.global BlendBetweenLines
+.thumb_set BlendBetweenLines, 0x0813de39
+.endif
+.ifndef OMIT_UpdateSnow
+.global UpdateSnow
+.thumb_set UpdateSnow, 0x0813e349
+.endif
+.ifndef OMIT_MoveSnowflake
+.global MoveSnowflake
+.thumb_set MoveSnowflake, 0x0813e7a5
+.endif
+.ifndef OMIT_MoveLoneSnowflake
+.global MoveLoneSnowflake
+.thumb_set MoveLoneSnowflake, 0x0813e8fd
+.endif
+.ifndef OMIT_StepOpeningGlow
+.global StepOpeningGlow
+.thumb_set StepOpeningGlow, 0x0813ead5
+.endif
+.ifndef OMIT_StepOpeningBrightness
+.global StepOpeningBrightness
+.thumb_set StepOpeningBrightness, 0x0813eb65
+.endif
+.ifndef OMIT_CopyRectangle
+.global CopyRectangle
+.thumb_set CopyRectangle, 0x0813ebb5
+.endif
+.ifndef OMIT_GetOpeningWindowState
+.global GetOpeningWindowState
+.thumb_set GetOpeningWindowState, 0x0813ec61
+.endif
+.ifndef OMIT_BlendIn
+.global BlendIn
+.thumb_set BlendIn, 0x0813ec75
+.endif
+.ifndef OMIT_BlendOut
+.global BlendOut
+.thumb_set BlendOut, 0x0813ecc5
+.endif
+.ifndef OMIT_BlendBetween
+.global BlendBetween
+.thumb_set BlendBetween, 0x0813ed15
+.endif
+.ifndef OMIT_SetDisplayControlBelowLine
+.global SetDisplayControlBelowLine
+.thumb_set SetDisplayControlBelowLine, 0x0813eda1
+.endif
+.ifndef OMIT_GetSnowDrawMode
+.global GetSnowDrawMode
+.thumb_set GetSnowDrawMode, 0x0813ef31
+.endif
+.ifndef OMIT_StartOpeningBrightness
+.global StartOpeningBrightness
+.thumb_set StartOpeningBrightness, 0x0813f141
+.endif
+.ifndef OMIT_InitializeOpeningDisplay
+.global InitializeOpeningDisplay
+.thumb_set InitializeOpeningDisplay, 0x0813f22d
+.endif
+.ifndef OMIT_InitializeOpeningPictures
+.global InitializeOpeningPictures
+.thumb_set InitializeOpeningPictures, 0x0813f439
+.endif
+.ifndef OMIT_LoadOpeningTown
+.global LoadOpeningTown
+.thumb_set LoadOpeningTown, 0x0813f605
+.endif
+.ifndef OMIT_LoadOpeningPicture1
+.global LoadOpeningPicture1
+.thumb_set LoadOpeningPicture1, 0x0813f795
+.endif
+.ifndef OMIT_LoadOpeningPicture2
+.global LoadOpeningPicture2
+.thumb_set LoadOpeningPicture2, 0x0813f899
+.endif
+.ifndef OMIT_LoadOpeningPicture3
+.global LoadOpeningPicture3
+.thumb_set LoadOpeningPicture3, 0x0813f935
+.endif
+.ifndef OMIT_LoadOpeningPicture4
+.global LoadOpeningPicture4
+.thumb_set LoadOpeningPicture4, 0x0813f9f9
+.endif
+.ifndef OMIT_FrameOpeningPicture
+.global FrameOpeningPicture
+.thumb_set FrameOpeningPicture, 0x0813faa1
+.endif
+.ifndef OMIT_ClearPaletteColor
+.global ClearPaletteColor
+.thumb_set ClearPaletteColor, 0x0813fb69
+.endif
+.ifndef OMIT_FillTile
+.global FillTile
+.thumb_set FillTile, 0x0813fb7d
+.endif
+.ifndef OMIT_FillOpeningMap
+.global FillOpeningMap
+.thumb_set FillOpeningMap, 0x0813fbb1
+.endif
+.ifndef OMIT_ShowOpeningTown
+.global ShowOpeningTown
+.thumb_set ShowOpeningTown, 0x0813fc25
+.endif
+.ifndef OMIT_LoadOpeningTownSecondHalf_Maybe
+.global LoadOpeningTownSecondHalf_Maybe
+.thumb_set LoadOpeningTownSecondHalf_Maybe, 0x0813fc8d
+.endif
+.ifndef OMIT_LoadOpeningPicture5
+.global LoadOpeningPicture5
+.thumb_set LoadOpeningPicture5, 0x0813fcf1
+.endif
+.ifndef OMIT_InitializeSlidesDisplay
+.global InitializeSlidesDisplay
+.thumb_set InitializeSlidesDisplay, 0x0813fd79
+.endif
+.ifndef OMIT_InitializeZoomDisplay
+.global InitializeZoomDisplay
+.thumb_set InitializeZoomDisplay, 0x0813fec9
+.endif
+.ifndef OMIT_InitializeStripDisplay
+.global InitializeStripDisplay
+.thumb_set InitializeStripDisplay, 0x08140011
+.endif
+.ifndef OMIT_UpdateRisingLights
+.global UpdateRisingLights
+.thumb_set UpdateRisingLights, 0x081401c1
+.endif
+.ifndef OMIT_UpdateSlideLogo_Maybe
+.global UpdateSlideLogo_Maybe
+.thumb_set UpdateSlideLogo_Maybe, 0x08140311
+.endif
+.ifndef OMIT_UpdateSlideFrames
+.global UpdateSlideFrames
+.thumb_set UpdateSlideFrames, 0x08140639
+.endif
+.ifndef OMIT_SetBackground2Matrix
+.global SetBackground2Matrix
+.thumb_set SetBackground2Matrix, 0x081409b5
+.endif
+.ifndef OMIT_StartZoomParticle
+.global StartZoomParticle
+.thumb_set StartZoomParticle, 0x08140ab5
+.endif
+.ifndef OMIT_UpdateSlideZoom
+.global UpdateSlideZoom
+.thumb_set UpdateSlideZoom, 0x08140bad
+.endif
+.ifndef OMIT_UpdateSlideStrip
+.global UpdateSlideStrip
+.thumb_set UpdateSlideStrip, 0x08140eb9
+.endif
+.ifndef OMIT_RunSlides
+.global RunSlides
+.thumb_set RunSlides, 0x08141319
+.endif
+.ifndef OMIT_CreateSlides
+.global CreateSlides
+.thumb_set CreateSlides, 0x081413f9
+.endif
+.ifndef OMIT_UpdateSlides
+.global UpdateSlides
+.thumb_set UpdateSlides, 0x0814143d
+.endif
+.ifndef OMIT_SwapSlideBackgrounds
+.global SwapSlideBackgrounds
+.thumb_set SwapSlideBackgrounds, 0x08141481
+.endif
+.ifndef OMIT_InitializeSound
+.global InitializeSound
+.thumb_set InitializeSound, 0x081414bd
+.endif
+.ifndef OMIT_IsMusicEnabled
+.global IsMusicEnabled
+.thumb_set IsMusicEnabled, 0x081414f1
+.endif
+.ifndef OMIT_SetSoundEnabled
+.global SetSoundEnabled
+.thumb_set SetSoundEnabled, 0x08141515
+.endif
+.ifndef OMIT_GetMusicPlayer
+.global GetMusicPlayer
+.thumb_set GetMusicPlayer, 0x081416d5
+.endif
+.ifndef OMIT_BgAffineSet
+.global BgAffineSet
+.thumb_set BgAffineSet, 0x08141865
+.endif
+.ifndef OMIT_IntrWait
+.global IntrWait
+.thumb_set IntrWait, 0x08141885
+.endif
+.ifndef OMIT_LZ77UnCompVram
+.global LZ77UnCompVram
+.thumb_set LZ77UnCompVram, 0x0814188d
+.endif
+.ifndef OMIT_SwitchFlashBank
+.global SwitchFlashBank
+.thumb_set SwitchFlashBank, 0x0814189d
+.endif
+.ifndef OMIT_ReadFlashId
+.global ReadFlashId
+.thumb_set ReadFlashId, 0x081418c1
+.endif
+.ifndef OMIT_FlashTimerIntr
+.global FlashTimerIntr
+.thumb_set FlashTimerIntr, 0x0814195d
+.endif
+.ifndef OMIT_SetFlashTimerIntr
+.global SetFlashTimerIntr
+.thumb_set SetFlashTimerIntr, 0x08141985
+.endif
+.ifndef OMIT_StartFlashTimer
+.global StartFlashTimer
+.thumb_set StartFlashTimer, 0x081419c1
+.endif
+.ifndef OMIT_StopFlashTimer
+.global StopFlashTimer
+.thumb_set StopFlashTimer, 0x08141a69
+.endif
+.ifndef OMIT_ReadFlash1
+.global ReadFlash1
+.thumb_set ReadFlash1, 0x08141aad
+.endif
+.ifndef OMIT_SetReadFlash1
+.global SetReadFlash1
+.thumb_set SetReadFlash1, 0x08141ab1
+.endif
+.ifndef OMIT_ReadFlash
+.global ReadFlash
+.thumb_set ReadFlash, 0x08141b15
+.endif
+.ifndef OMIT_VerifyFlashSector
+.global VerifyFlashSector
+.thumb_set VerifyFlashSector, 0x08141be1
+.endif
+.ifndef OMIT_VerifyFlashSectorNBytes
+.global VerifyFlashSectorNBytes
+.thumb_set VerifyFlashSectorNBytes, 0x08141c79
+.endif
+.ifndef OMIT_ProgramFlashSectorAndVerify
+.global ProgramFlashSectorAndVerify
+.thumb_set ProgramFlashSectorAndVerify, 0x08141d11
+.endif
+.ifndef OMIT_ProgramFlashSectorAndVerifyNBytes
+.global ProgramFlashSectorAndVerifyNBytes
+.thumb_set ProgramFlashSectorAndVerifyNBytes, 0x08141d55
+.endif
+.ifndef OMIT_IdentifyFlash
+.global IdentifyFlash
+.thumb_set IdentifyFlash, 0x08141d9d
+.endif
+.ifndef OMIT_WaitForFlashWrite512K_Common
+.global WaitForFlashWrite512K_Common
+.thumb_set WaitForFlashWrite512K_Common, 0x08141e31
+.endif
+.ifndef OMIT_EraseFlashChip_LE
+.global EraseFlashChip_LE
+.thumb_set EraseFlashChip_LE, 0x08141eb9
+.endif
+.ifndef OMIT_EraseFlashSector_LE
+.global EraseFlashSector_LE
+.thumb_set EraseFlashSector_LE, 0x08141f2d
+.endif
+.ifndef OMIT_ProgramByte
+.global ProgramByte
+.thumb_set ProgramByte, 0x08141fc9
+.endif
+.ifndef OMIT_ProgramFlashSector_LE
+.global ProgramFlashSector_LE
+.thumb_set ProgramFlashSector_LE, 0x08142001
+.endif
+.ifndef OMIT_VerifyEraseSector_Core
+.global VerifyEraseSector_Core
+.thumb_set VerifyEraseSector_Core, 0x08142125
+.endif
+.ifndef OMIT_VerifyEraseSector
+.global VerifyEraseSector
+.thumb_set VerifyEraseSector, 0x08142149
+.endif
+.ifndef OMIT_ProgramFlashSector_MX
+.global ProgramFlashSector_MX
+.thumb_set ProgramFlashSector_MX, 0x08142161
+.endif
+.ifndef OMIT___div0
+.global __div0
+.thumb_set __div0, 0x0814274d
+.endif
+.ifndef OMIT___pack_d
+.global __pack_d
+.thumb_set __pack_d, 0x08142be9
+.endif
+.ifndef OMIT___unpack_d
+.global __unpack_d
+.thumb_set __unpack_d, 0x08142d35
+.endif
+.ifndef OMIT___cmpdf2
+.global __cmpdf2
+.thumb_set __cmpdf2, 0x0814362d
+.endif
+.ifndef OMIT___eqdf2
+.global __eqdf2
+.thumb_set __eqdf2, 0x0814365d
+.endif
+.ifndef OMIT___nedf2
+.global __nedf2
+.thumb_set __nedf2, 0x081436ad
+.endif
+.ifndef OMIT___gtdf2
+.global __gtdf2
+.thumb_set __gtdf2, 0x081436fd
+.endif
+.ifndef OMIT___gedf2
+.global __gedf2
+.thumb_set __gedf2, 0x0814374d
+.endif
+.ifndef OMIT___ledf2
+.global __ledf2
+.thumb_set __ledf2, 0x081437ed
+.endif
+.ifndef OMIT___make_dp
+.global __make_dp
+.thumb_set __make_dp, 0x08143959
+.endif
+.ifndef OMIT___addsf3
+.global __addsf3
+.thumb_set __addsf3, 0x08143c85
+.endif
+.ifndef OMIT___subsf3
+.global __subsf3
+.thumb_set __subsf3, 0x08143cb5
+.endif
+.ifndef OMIT___divsf3
+.global __divsf3
+.thumb_set __divsf3, 0x08143e55
+.endif
+.ifndef OMIT___cmpsf2
+.global __cmpsf2
+.thumb_set __cmpsf2, 0x0814402d
+.endif
+.ifndef OMIT___eqsf2
+.global __eqsf2
+.thumb_set __eqsf2, 0x08144059
+.endif
+.ifndef OMIT___nesf2
+.global __nesf2
+.thumb_set __nesf2, 0x081440a5
+.endif
+.ifndef OMIT___gtsf2
+.global __gtsf2
+.thumb_set __gtsf2, 0x081440f1
+.endif
+.ifndef OMIT___lesf2
+.global __lesf2
+.thumb_set __lesf2, 0x081441d5
+.endif
+.ifndef OMIT___floatsisf
+.global __floatsisf
+.thumb_set __floatsisf, 0x08144221
+.endif
+.ifndef OMIT___fixsfsi
+.global __fixsfsi
+.thumb_set __fixsfsi, 0x08144281
+.endif
+.ifndef OMIT___negsf2
+.global __negsf2
+.thumb_set __negsf2, 0x081442ed
+.endif
+.ifndef OMIT___make_fp
+.global __make_fp
+.thumb_set __make_fp, 0x08144315
+.endif
+.ifndef OMIT_SoundMainBTM
+.global SoundMainBTM
+.thumb_set SoundMainBTM, 0x081448c5
+.endif
+.ifndef OMIT_RealClearChain
+.global RealClearChain
+.thumb_set RealClearChain, 0x081448dd
+.endif
+.ifndef OMIT_MP2K_event_fine
+.global MP2K_event_fine
+.thumb_set MP2K_event_fine, 0x081448fd
+.endif
+.ifndef OMIT_MPlayJumpTableCopy
+.global MPlayJumpTableCopy
+.thumb_set MPlayJumpTableCopy, 0x0814492d
+.endif
+.ifndef OMIT_ldrb_r3_r2
+.global ldrb_r3_r2
+.thumb_set ldrb_r3_r2, 0x08144961
+.endif
+.ifndef OMIT_MP2K_event_goto
+.global MP2K_event_goto
+.thumb_set MP2K_event_goto, 0x0814496d
+.endif
+.ifndef OMIT_MP2K_event_patt
+.global MP2K_event_patt
+.thumb_set MP2K_event_patt, 0x0814498d
+.endif
+.ifndef OMIT_MP2K_event_pend
+.global MP2K_event_pend
+.thumb_set MP2K_event_pend, 0x081449a9
+.endif
+.ifndef OMIT_MP2K_event_rept
+.global MP2K_event_rept
+.thumb_set MP2K_event_rept, 0x081449bd
+.endif
+.ifndef OMIT_MP2K_event_prio
+.global MP2K_event_prio
+.thumb_set MP2K_event_prio, 0x081449ed
+.endif
+.ifndef OMIT_MP2K_event_tempo
+.global MP2K_event_tempo
+.thumb_set MP2K_event_tempo, 0x081449f9
+.endif
+.ifndef OMIT_MP2K_event_keysh
+.global MP2K_event_keysh
+.thumb_set MP2K_event_keysh, 0x08144a0d
+.endif
+.ifndef OMIT_MP2K_event_voice
+.global MP2K_event_voice
+.thumb_set MP2K_event_voice, 0x08144a21
+.endif
+.ifndef OMIT_MP2K_event_vol
+.global MP2K_event_vol
+.thumb_set MP2K_event_vol, 0x08144a51
+.endif
+.ifndef OMIT_MP2K_event_pan
+.global MP2K_event_pan
+.thumb_set MP2K_event_pan, 0x08144a65
+.endif
+.ifndef OMIT_MP2K_event_bend
+.global MP2K_event_bend
+.thumb_set MP2K_event_bend, 0x08144a79
+.endif
+.ifndef OMIT_MP2K_event_bendr
+.global MP2K_event_bendr
+.thumb_set MP2K_event_bendr, 0x08144a8d
+.endif
+.ifndef OMIT_MP2K_event_lfodl
+.global MP2K_event_lfodl
+.thumb_set MP2K_event_lfodl, 0x08144aa1
+.endif
+.ifndef OMIT_MP2K_event_modt
+.global MP2K_event_modt
+.thumb_set MP2K_event_modt, 0x08144aad
+.endif
+.ifndef OMIT_MP2K_event_tune
+.global MP2K_event_tune
+.thumb_set MP2K_event_tune, 0x08144ac5
+.endif
+.ifndef OMIT_MP2K_event_port
+.global MP2K_event_port
+.thumb_set MP2K_event_port, 0x08144ad9
+.endif
+.ifndef OMIT_m4aSoundVSync
+.global m4aSoundVSync
+.thumb_set m4aSoundVSync, 0x08144af1
+.endif
+.ifndef OMIT_MPlayMain
+.global MPlayMain
+.thumb_set MPlayMain, 0x08144b2d
+.endif
+.ifndef OMIT_ChnVolSetAsm
+.global ChnVolSetAsm
+.thumb_set ChnVolSetAsm, 0x08144dd9
+.endif
+.ifndef OMIT_ply_note
+.global ply_note
+.thumb_set ply_note, 0x08144e09
+.endif
+.ifndef OMIT_MP2K_event_endtie
+.global MP2K_event_endtie
+.thumb_set MP2K_event_endtie, 0x08145009
+.endif
+.ifndef OMIT_clear_modM
+.global clear_modM
+.thumb_set clear_modM, 0x08145049
+.endif
+.ifndef OMIT_ld_r3_tp_adr_i
+.global ld_r3_tp_adr_i
+.thumb_set ld_r3_tp_adr_i, 0x08145065
+.endif
+.ifndef OMIT_MP2K_event_lfos
+.global MP2K_event_lfos
+.thumb_set MP2K_event_lfos, 0x08145071
+.endif
+.ifndef OMIT_MP2K_event_mod
+.global MP2K_event_mod
+.thumb_set MP2K_event_mod, 0x08145085
+.endif
+.ifndef OMIT_UnusedFunc
+.global UnusedFunc
+.thumb_set UnusedFunc, 0x081450fd
+.endif
+.ifndef OMIT_MPlayContinue
+.global MPlayContinue
+.thumb_set MPlayContinue, 0x08145101
+.endif
+.ifndef OMIT_m4aSoundInit
+.global m4aSoundInit
+.thumb_set m4aSoundInit, 0x0814513d
+.endif
+.ifndef OMIT_m4aSongNumStartOrChange
+.global m4aSongNumStartOrChange
+.thumb_set m4aSongNumStartOrChange, 0x081451ed
+.endif
+.ifndef OMIT_m4aSongNumStartOrContinue
+.global m4aSongNumStartOrContinue
+.thumb_set m4aSongNumStartOrContinue, 0x08145239
+.endif
+.ifndef OMIT_m4aSongNumStop
+.global m4aSongNumStop
+.thumb_set m4aSongNumStop, 0x0814528d
+.endif
+.ifndef OMIT_m4aMPlayContinue
+.global m4aMPlayContinue
+.thumb_set m4aMPlayContinue, 0x08145321
+.endif
+.ifndef OMIT_m4aMPlayAllContinue
+.global m4aMPlayAllContinue
+.thumb_set m4aMPlayAllContinue, 0x0814532d
+.endif
+.ifndef OMIT_m4aMPlayFadeOutTemporarily
+.global m4aMPlayFadeOutTemporarily
+.thumb_set m4aMPlayFadeOutTemporarily, 0x08145369
+.endif
+.ifndef OMIT_m4aMPlayImmInit
+.global m4aMPlayImmInit
+.thumb_set m4aMPlayImmInit, 0x081453b1
+.endif
+.ifndef OMIT_MPlayExtender
+.global MPlayExtender
+.thumb_set MPlayExtender, 0x081453f9
+.endif
+.ifndef OMIT_MusicPlayerJumpTableCopy
+.global MusicPlayerJumpTableCopy
+.thumb_set MusicPlayerJumpTableCopy, 0x08145511
+.endif
+.ifndef OMIT_ClearChain
+.global ClearChain
+.thumb_set ClearChain, 0x08145515
+.endif
+.ifndef OMIT_Clear64byte
+.global Clear64byte
+.thumb_set Clear64byte, 0x08145529
+.endif
+.ifndef OMIT_SoundInit
+.global SoundInit
+.thumb_set SoundInit, 0x0814553d
+.endif
+.ifndef OMIT_SampleFreqSet
+.global SampleFreqSet
+.thumb_set SampleFreqSet, 0x08145609
+.endif
+.ifndef OMIT_m4aSoundMode
+.global m4aSoundMode
+.thumb_set m4aSoundMode, 0x081456ad
+.endif
+.ifndef OMIT_SoundClear
+.global SoundClear
+.thumb_set SoundClear, 0x08145745
+.endif
+.ifndef OMIT_MPlayOpen
+.global MPlayOpen
+.thumb_set MPlayOpen, 0x08145835
+.endif
+.ifndef OMIT_FadeOutBody
+.global FadeOutBody
+.thumb_set FadeOutBody, 0x081459d1
+.endif
+.ifndef OMIT_TrkVolPitSet
+.global TrkVolPitSet
+.thumb_set TrkVolPitSet, 0x08145a99
+.endif
+.ifndef OMIT_CgbOscOff
+.global CgbOscOff
+.thumb_set CgbOscOff, 0x08145bf5
+.endif
+.ifndef OMIT_CgbModVol
+.global CgbModVol
+.thumb_set CgbModVol, 0x08145c45
+.endif
+.ifndef OMIT_CgbSound
+.global CgbSound
+.thumb_set CgbSound, 0x08145cad
+.endif
+.ifndef OMIT_m4aMPlayTempoControl
+.global m4aMPlayTempoControl
+.thumb_set m4aMPlayTempoControl, 0x081460f9
+.endif
+.ifndef OMIT_m4aMPlayPitchControl
+.global m4aMPlayPitchControl
+.thumb_set m4aMPlayPitchControl, 0x08146189
+.endif
+.ifndef OMIT_m4aMPlayPanpotControl
+.global m4aMPlayPanpotControl
+.thumb_set m4aMPlayPanpotControl, 0x081461fd
+.endif
+.ifndef OMIT_ClearModM
+.global ClearModM
+.thumb_set ClearModM, 0x08146265
+.endif
+.ifndef OMIT_m4aMPlayModDepthSet
+.global m4aMPlayModDepthSet
+.thumb_set m4aMPlayModDepthSet, 0x08146285
+.endif
+.ifndef OMIT_m4aMPlayLFOSpeedSet
+.global m4aMPlayLFOSpeedSet
+.thumb_set m4aMPlayLFOSpeedSet, 0x081462f9
+.endif
+.ifndef OMIT_MP2K_event_memacc
+.global MP2K_event_memacc
+.thumb_set MP2K_event_memacc, 0x0814636d
+.endif
+.ifndef OMIT_MP2K_event_xxx
+.global MP2K_event_xxx
+.thumb_set MP2K_event_xxx, 0x081464e5
+.endif
+.ifndef OMIT_MP2K_event_xwave
+.global MP2K_event_xwave
+.thumb_set MP2K_event_xwave, 0x081464f9
+.endif
+.ifndef OMIT_MP2K_event_xtype
+.global MP2K_event_xtype
+.thumb_set MP2K_event_xtype, 0x08146541
+.endif
+.ifndef OMIT_MP2K_event_xatta
+.global MP2K_event_xatta
+.thumb_set MP2K_event_xatta, 0x08146555
+.endif
+.ifndef OMIT_MP2K_event_xdeca
+.global MP2K_event_xdeca
+.thumb_set MP2K_event_xdeca, 0x08146569
+.endif
+.ifndef OMIT_MP2K_event_xsust
+.global MP2K_event_xsust
+.thumb_set MP2K_event_xsust, 0x0814657d
+.endif
+.ifndef OMIT_MP2K_event_xrele
+.global MP2K_event_xrele
+.thumb_set MP2K_event_xrele, 0x08146591
+.endif
+.ifndef OMIT_MP2K_event_xiecv
+.global MP2K_event_xiecv
+.thumb_set MP2K_event_xiecv, 0x081465a5
+.endif
+.ifndef OMIT_MP2K_event_xiecl
+.global MP2K_event_xiecl
+.thumb_set MP2K_event_xiecl, 0x081465b1
+.endif
+.ifndef OMIT_MP2K_event_xleng
+.global MP2K_event_xleng
+.thumb_set MP2K_event_xleng, 0x081465bd
+.endif
+.ifndef OMIT_MP2K_event_xswee
+.global MP2K_event_xswee
+.thumb_set MP2K_event_xswee, 0x081465d1
+.endif
+.ifndef OMIT_MP2K_event_null
+.global MP2K_event_null
+.thumb_set MP2K_event_null, 0x081465e5
+.endif
+.ifndef OMIT_StepPaletteRotation
+.global StepPaletteRotation
+.thumb_set StepPaletteRotation, 0x08146865
+.endif
+.ifndef OMIT_AddPaletteFade
+.global AddPaletteFade
+.thumb_set AddPaletteFade, 0x08146e55
+.endif
+.ifndef OMIT_AddPaletteFrames
+.global AddPaletteFrames
+.thumb_set AddPaletteFrames, 0x08147125
+.endif
+.ifndef OMIT_FadePaletteByScale
+.global FadePaletteByScale
+.thumb_set FadePaletteByScale, 0x0814731d
+.endif
+.ifndef OMIT_FadePaletteByScales
+.global FadePaletteByScales
+.thumb_set FadePaletteByScales, 0x081473e5
+.endif
+.ifndef OMIT_FadeToScaledColors
+.global FadeToScaledColors
+.thumb_set FadeToScaledColors, 0x081474bd
+.endif
+.ifndef OMIT_AddToPalette
+.global AddToPalette
+.thumb_set AddToPalette, 0x081475a5
+.endif
+.ifndef OMIT_MakeSepiaColors
+.global MakeSepiaColors
+.thumb_set MakeSepiaColors, 0x0814774d
+.endif
+.ifndef OMIT_DisposePaletteEffects
+.global DisposePaletteEffects
+.thumb_set DisposePaletteEffects, 0x08147a2d
+.endif
+.ifndef OMIT_UploadPalette
+.global UploadPalette
+.thumb_set UploadPalette, 0x08147a45
+.endif
+.ifndef OMIT_FadePaletteToSepia
+.global FadePaletteToSepia
+.thumb_set FadePaletteToSepia, 0x08147ba5
+.endif
+.ifndef OMIT_FadePaletteToTint
+.global FadePaletteToTint
+.thumb_set FadePaletteToTint, 0x08147c2d
+.endif
+.ifndef OMIT_FadePaletteToColor
+.global FadePaletteToColor
+.thumb_set FadePaletteToColor, 0x08147cc1
+.endif
+.ifndef OMIT_FadeToMixedColors
+.global FadeToMixedColors
+.thumb_set FadeToMixedColors, 0x08147e29
+.endif
+.ifndef OMIT_FadePaletteLighter
+.global FadePaletteLighter
+.thumb_set FadePaletteLighter, 0x08147ec9
+.endif
+.ifndef OMIT_FadePaletteDarker
+.global FadePaletteDarker
+.thumb_set FadePaletteDarker, 0x08147f51
+.endif
+.ifndef OMIT_StartPaletteRotation
+.global StartPaletteRotation
+.thumb_set StartPaletteRotation, 0x08147fd9
+.endif
+.ifndef OMIT_StartPaletteScroll
+.global StartPaletteScroll
+.thumb_set StartPaletteScroll, 0x08148035
+.endif
+.ifndef OMIT_StartPaletteFrames
+.global StartPaletteFrames
+.thumb_set StartPaletteFrames, 0x08148085
+.endif
+.ifndef OMIT_StartPaletteSequence
+.global StartPaletteSequence
+.thumb_set StartPaletteSequence, 0x081480c5
+.endif
+.ifndef OMIT_GetPaletteEffectState
+.global GetPaletteEffectState
+.thumb_set GetPaletteEffectState, 0x081485d1
+.endif
+.ifndef OMIT_SetPaletteRotationDurations
+.global SetPaletteRotationDurations
+.thumb_set SetPaletteRotationDurations, 0x0814860d
+.endif
+.ifndef OMIT_SetPaletteRotationDistance
+.global SetPaletteRotationDistance
+.thumb_set SetPaletteRotationDistance, 0x0814862d
+.endif
+.ifndef OMIT_SetPaletteEffectLoop
+.global SetPaletteEffectLoop
+.thumb_set SetPaletteEffectLoop, 0x081486a9
+.endif
+.ifndef OMIT_IgnorePathSearch
+.global IgnorePathSearch
+.thumb_set IgnorePathSearch, 0x08148a09
+.endif
+.ifndef OMIT_StepPathSearch
+.global StepPathSearch
+.thumb_set StepPathSearch, 0x08148b61
+.endif
+.ifndef OMIT_GetPathSearches
+.global GetPathSearches
+.thumb_set GetPathSearches, 0x08149131
+.endif
+.ifndef OMIT_SetPathCellBlocked
+.global SetPathCellBlocked
+.thumb_set SetPathCellBlocked, 0x08149195
+.endif
+.ifndef OMIT_RestartPathSearchIfStarted
+.global RestartPathSearchIfStarted
+.thumb_set RestartPathSearchIfStarted, 0x08149269
+.endif
+.ifndef OMIT_GetPath
+.global GetPath
+.thumb_set GetPath, 0x081492d1
+.endif
+.ifndef OMIT_ClearBytes
+.global ClearBytes
+.thumb_set ClearBytes, 0x08a38a2d
+.endif
+.ifndef OMIT_FillBytes
+.global FillBytes
+.thumb_set FillBytes, 0x08a38a61
+.endif
+.ifndef OMIT_CopyBytes
+.global CopyBytes
+.thumb_set CopyBytes, 0x08a38a9d
+.endif
+.ifndef OMIT_ResolveObjectPriorities
+.global ResolveObjectPriorities
+.thumb_set ResolveObjectPriorities, 0x08a38d25
+.endif
+.ifndef OMIT_IsSpriteOnScreen
+.global IsSpriteOnScreen
+.thumb_set IsSpriteOnScreen, 0x08a38ea1
+.endif
+.ifndef OMIT_GetSpritePartBounds
+.global GetSpritePartBounds
+.thumb_set GetSpritePartBounds, 0x08a38fc9
+.endif
+.ifndef OMIT_IsObjectBehind
+.global IsObjectBehind
+.thumb_set IsObjectBehind, 0x08a390f5
+.endif
+.ifndef OMIT_DrawSpriteWithPriorities
+.global DrawSpriteWithPriorities
+.thumb_set DrawSpriteWithPriorities, 0x08a3915d
+.endif
+.ifndef OMIT_AppendMappedSpriteParts
+.global AppendMappedSpriteParts
+.thumb_set AppendMappedSpriteParts, 0x08a39459
+.endif
+.ifndef OMIT_InsertObjectByDepth
+.global InsertObjectByDepth
+.thumb_set InsertObjectByDepth, 0x08a39775
+.endif
+.ifndef OMIT_DrawMappedSprite
+.global DrawMappedSprite
+.thumb_set DrawMappedSprite, 0x08a397d9
+.endif
+.ifndef OMIT_GetShiftedRegister
+.global GetShiftedRegister
+.thumb_set GetShiftedRegister, 0x08fe1639
+.endif
+.ifndef OMIT_PlantStepBreakpoint
+.global PlantStepBreakpoint
+.thumb_set PlantStepBreakpoint, 0x08fe176d
+.endif
+.ifndef OMIT_IsConditionMet
+.global IsConditionMet
+.thumb_set IsConditionMet, 0x08fe1811
+.endif
+.ifndef OMIT_GetNextThumbAddress
+.global GetNextThumbAddress
+.thumb_set GetNextThumbAddress, 0x08fe18f1
+.endif
+.ifndef OMIT_GetNextArmAddress
+.global GetNextArmAddress
+.thumb_set GetNextArmAddress, 0x08fe1b05
+.endif
+.ifndef OMIT_PlantNextStep
+.global PlantNextStep
+.thumb_set PlantNextStep, 0x08fe1ec9
+.endif
+.ifndef OMIT_HandleStepBreakpoint
+.global HandleStepBreakpoint
+.thumb_set HandleStepBreakpoint, 0x08fe1f05
+.endif
+.ifndef OMIT_EndStep
+.global EndStep
+.thumb_set EndStep, 0x08fe1fcd
+.endif
+.ifndef OMIT_DetectFlashCartridge
+.global DetectFlashCartridge
+.thumb_set DetectFlashCartridge, 0x08fe211d
+.endif
+.ifndef OMIT_EraseFlashCartridgeBottomBoot
+.global EraseFlashCartridgeBottomBoot
+.thumb_set EraseFlashCartridgeBottomBoot, 0x08fe2251
+.endif
+.ifndef OMIT_EraseFlashCartridgeTopBoot
+.global EraseFlashCartridgeTopBoot
+.thumb_set EraseFlashCartridgeTopBoot, 0x08fe2381
+.endif
+.ifndef OMIT_FillMonitorMemory
+.global FillMonitorMemory
+.thumb_set FillMonitorMemory, 0x08fe24b5
+.endif
+.ifndef OMIT_EraseFlashCartridge
+.global EraseFlashCartridge
+.thumb_set EraseFlashCartridge, 0x08fe2615
+.endif
+.ifndef OMIT_gCurrentMusic
+.global gCurrentMusic
+.set gCurrentMusic, 0x020084d4
+.endif
+.ifndef OMIT_gCurrentTasks
+.global gCurrentTasks
+.set gCurrentTasks, 0x02008ff0
+.endif
+.ifndef OMIT_gOptionsMenu
+.global gOptionsMenu
+.set gOptionsMenu, 0x02009188
+.endif
+.ifndef OMIT_gSaveSequence
+.global gSaveSequence
+.set gSaveSequence, 0x03000860
+.endif
+.ifndef OMIT_gLinkPacketOut
+.global gLinkPacketOut
+.set gLinkPacketOut, 0x03000870
+.endif
+.ifndef OMIT_gVBlankJobs
+.global gVBlankJobs
+.set gVBlankJobs, 0x03000890
+.endif
+.ifndef OMIT_gIntrTable
+.global gIntrTable
+.set gIntrTable, 0x030008d0
+.endif
+.ifndef OMIT_gExistingSaves
+.global gExistingSaves
+.set gExistingSaves, 0x030009c8
+.endif
+.ifndef OMIT_gLastSaveSlot
+.global gLastSaveSlot
+.set gLastSaveSlot, 0x030009cc
+.endif
+.ifndef OMIT_gLinkReceivedBefore
+.global gLinkReceivedBefore
+.set gLinkReceivedBefore, 0x030009d0
+.endif
+.ifndef OMIT_gInterruptEnable
+.global gInterruptEnable
+.set gInterruptEnable, 0x03000e50
+.endif
+.ifndef OMIT_gLinkReceived
+.global gLinkReceived
+.set gLinkReceived, 0x03000e58
+.endif
+.ifndef OMIT_gLinkPacketsIn
+.global gLinkPacketsIn
+.set gLinkPacketsIn, 0x03002780
+.endif
+.ifndef OMIT_gLinkMessageIn
+.global gLinkMessageIn
+.set gLinkMessageIn, 0x03002890
+.endif
+.ifndef OMIT_gLinkMessageOut
+.global gLinkMessageOut
+.set gLinkMessageOut, 0x03002b50
+.endif
+.ifndef OMIT_gSpriteSizes
+.global gSpriteSizes
+.set gSpriteSizes, 0x08149510
+.endif
+.ifndef OMIT_gSaveSignature
+.global gSaveSignature
+.set gSaveSignature, 0x08149ff8
+.endif
+.ifndef OMIT_gCrc32Table
+.global gCrc32Table
+.set gCrc32Table, 0x08393318
+.endif
+.ifndef OMIT_gPathDirections
+.global gPathDirections
+.set gPathDirections, 0x089a5d3c
 .endif

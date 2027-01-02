@@ -32,7 +32,7 @@ typedef struct {
     void *scanline_task;
 } Wave080ED3B8;
 
-extern s32 func_08007A4C(u8 angle);
+extern s32 Sin(u8 angle);
 extern u16 *func_080D996C(void *task);
 extern void func_080E0608(InterpolationState *state, s16 start, s16 end, s16 duration);
 extern void func_080E064C(InterpolationState *state);
@@ -56,13 +56,13 @@ void func_080ED3B8(Wave080ED3B8 *wave)
     wave->phase_b = phase_b + 2;
     angle = wave->phase_c >> 8;
     wave->phase_c += 0x180;
-    start = ((s16)func_08007A4C(angle) >> 3) + ((s16)func_08007A4C(angle) >> 4);
+    start = ((s16)Sin(angle) >> 3) + ((s16)Sin(angle) >> 4);
     func_080E0608(&interpolation, start, 0, 160);
 
     for (i = 0; i < 160; i++) {
-        x = (s16)func_08007A4C(phase_a) >> ((i >> 6) + 5);
+        x = (s16)Sin(phase_a) >> ((i >> 6) + 5);
         phase_a += (i >> 3) + 0x4D;
-        sample = (s16)func_08007A4C(phase_b) >> 5;
+        sample = (s16)Sin(phase_b) >> 5;
         phase_b += (i >> 4) + 1;
         sample += interpolation.current;
         func_080E064C(&interpolation);

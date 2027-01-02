@@ -75,7 +75,7 @@ extern void *data_02008FF8;
 extern u8 data_02009050;
 extern Transfer data_02009058[];
 
-extern void func_08141868(const void *source, void *destination, u32 control);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
 extern u16 func_0800AEA0(Node *node);
 extern void func_0800ACA8(Node *node, s16 index, u16 *first, u16 *second,
                           u16 *third, u16 *fourth);
@@ -84,10 +84,10 @@ extern void func_0800ADD8(Node *node, u16 index, u32 *offset, u16 *first,
 extern void func_0800A71C(const u8 *layout, Node *node, u8 x, u8 y, u16 flip);
 extern void func_0800AA54(const u8 *layout, Node *node, u8 x, u8 y);
 extern u8 func_0800AF04(Node *node, u16 delay);
-extern void func_08007170(void *owner, u8 *object);
-extern void func_08000ADC(Transfer *transfer, const void *source,
+extern void FreeMemory(void *owner, u8 *object);
+extern void QueueDmaCopy32(Transfer *transfer, const void *source,
                           void *destination, u16 words);
-extern void func_08000C08(Transfer *transfer, const void *source,
+extern void QueueDmaCopyRows32(Transfer *transfer, const void *source,
                           void *destination, u16 count, u16 first, u16 second,
                           u16 third);
 extern void func_0800B0AC(u8 index);
@@ -108,7 +108,7 @@ static inline void free_node(Node *node)
             g_records_02009000[node->index].head = next;
         if (next != 0)
             next->previous = previous;
-        func_08007170(data_02008FF8, (u8 *)node);
+        FreeMemory(data_02008FF8, (u8 *)node);
         node = 0;
     }
 }
@@ -309,7 +309,7 @@ void func_0800B568(void)
              * them (sp+0x1C). */
             {
                 volatile u32 tmp = record->fill;
-                func_08141868((void *)&tmp, record->buffer,
+                CpuFastSet((void *)&tmp, record->buffer,
                               (record->byte_count / 4 & 0x1FFFFF) | 0x01000000);
             }
             record->flags &= 0xFFFD;
@@ -337,7 +337,7 @@ void func_0800B568(void)
                 count = 4;
         }
         if (count == 0) {
-            func_08000ADC(next_transfer(), record->buffer, record->destination,
+            QueueDmaCopy32(next_transfer(), record->buffer, record->destination,
                           record->byte_count >> 2);
         } else {
             /* A map two screens wide is stored 64 tiles to the row: each of
@@ -350,7 +350,7 @@ void func_0800B568(void)
                 offset += (j & 1) << 6;
                 source = record->buffer + offset;
                 destination = record->destination + (u16)(j << 11);
-                func_08000C08(next_transfer(), source, destination, 0x10, 0x20,
+                QueueDmaCopyRows32(next_transfer(), source, destination, 0x10, 0x20,
                               0x80, 0x40);
             }
         }

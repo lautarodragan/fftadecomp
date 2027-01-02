@@ -6,7 +6,7 @@ union ControllerState {
  struct {u8 unknown00[78];u16 message;u8 mode;u8 pending;u8 unknown52[2];u32 flags;s32 selection;u32 unknown5c[2];u16 signature;u16 value;u8 unknown68[233-104];u8 option;} dispatch;
 };
 extern union ControllerState *controller;
-extern u8 context_flags;
+extern u8 gLink;
 extern void PrepareSaveSnapshot(void);
 extern void ClearSelectionSlot(u8 slot);
 typedef char ControllerLayout[sizeof(union ControllerState)==236?1:-1];
@@ -20,7 +20,7 @@ void DispatchSelectionMessagePolicy(void)
     union ControllerState *selected_state;
     controller->dispatch.flags &= ~64;
     PrepareSaveSnapshot();
-    if (context_flags & 8) {
+    if (gLink & 8) {
         selected_state = controller;
         switch (selected_state->dispatch.selection) {
         case 1: {

@@ -150,13 +150,13 @@ CHECK(i, OFF(Root, unknown_1d06) == 0x1d06);
 
 extern Root *data_03002818;
 extern Window76 data_030009E0[];
-extern u16 data_03000000[];
+extern u16 gKeys[];
 extern u8 data_0200F298;
 extern u8 data_0200F299;
 extern u8 gTextContext[];
 extern u8 data_02003CB0[];
-extern u8 data_03000990[];
-extern u8 data_03000E80[];
+extern u8 gBackground3[];
+extern u8 gBackground1[];
 extern u8 data_03003A00[];
 extern u32 data_02000000[];
 extern void *data_08526680[];
@@ -171,9 +171,9 @@ extern void func_0808BF24(void);
 extern void func_0808C16C(void);
 extern void func_0808CACC(void);
 extern void func_0808C9C4(void);
-extern void func_08141540(u32 sound);
+extern void PlaySound(u32 sound);
 extern void func_0808AA18(u32 a);
-extern void func_081443FC(void *dst, const void *src, u32 size);
+extern void memcpy(void *dst, const void *src, u32 size);
 extern u8 func_0808D5BC(void);
 extern u8 func_0808D554(void);
 extern void func_0808D0C4(u8 owner, void *buffer);
@@ -196,7 +196,7 @@ extern void func_08087660(void *a, void *b, u32 c, u32 d);
 extern u16 GetTextWidthInTiles(void);
 extern u32 func_080CB99C(u16 id);
 extern void func_080CB980(void *buffer, u16 id);
-extern void func_0814186C(const void *src, void *dst, u32 control);
+extern void CpuSet(const void *src, void *dst, u32 control);
 extern u16 *func_0808B8E4(u32 a, u32 b, u32 x, u32 y);
 extern void func_0808B7C0(u32 a, u16 *p, u32 tile, u32 count, u32 attr);
 extern void func_0808B80C(u32 a, u16 *p, u32 tile, u32 count, u32 attr);
@@ -228,7 +228,7 @@ static inline u16 selected_row(Selection32 *selection, s8 row)
 
 static inline void fill16(u16 value, void *destination, u32 control)
 {
-    func_0814186C(&value, destination, control);
+    CpuSet(&value, destination, control);
 }
 
 #define CURSOR_ROW() (((Cursor20 *)((u8 *)data_03002818 + 0x2d20))->row)
@@ -302,7 +302,7 @@ void Registered39_0008D624(u32 unused, u8 *state)
             *state = 1;
             break;
         }
-        StartDialog(buffer, 1, 40, data_03000990, data_03000E80, 2, 2,
+        StartDialog(buffer, 1, 40, gBackground3, gBackground1, 2, 2,
                       24, 4, 928);
         SetDialogConfirmKeys(4);
         *state = 3;
@@ -313,7 +313,7 @@ void Registered39_0008D624(u32 unused, u8 *state)
             break;
         data_03002818->unknown_42a &= 0x7f;
         if (gTextContext[182]) {
-            func_08141540(105);
+            PlaySound(105);
             data_03002818->unknown_1d06 = 0;
             func_0808A604(6, 5);
             func_0808A604(9, 5);
@@ -350,7 +350,7 @@ void Registered39_0008D624(u32 unused, u8 *state)
         if (!data_03002818->timer) {
             if (data_03002818->record.keys == 0x100) {
                 data_03002818->record.keys = 0;
-                func_08141540(100);
+                PlaySound(100);
                 data_03002818->unknown_c20 = 1;
                 data_03002818->unknown_42b = 10;
                 data_03002818->record.phase = 5;
@@ -359,7 +359,7 @@ void Registered39_0008D624(u32 unused, u8 *state)
                 *state = 12;
                 break;
             } else if (data_03002818->record.keys == 2) {
-                func_08141540(105);
+                PlaySound(105);
                 data_03002818->unknown_1d06 = 0;
                 func_0808A604(6, 5);
                 func_0808A604(9, 5);
@@ -377,12 +377,12 @@ void Registered39_0008D624(u32 unused, u8 *state)
                 data_03002818->record.keys = 0;
                 if (data_03002818->owner_count == 1)
                     break;
-                func_081443FC(SAVED(),
+                memcpy(SAVED(),
                               &data_03002818->record, 204);
                 data_03002818->owner_state[data_03002818->owner] = 2;
                 data_03002818->owner = func_0808D5BC();
                 if (data_03002818->owner_state[data_03002818->owner] > 1) {
-                    func_081443FC(&data_03002818->record,
+                    memcpy(&data_03002818->record,
                                   SAVED(), 204);
                     data_03002818->record.unknown_40 = 0;
                     func_0808BE0C(data_03002818->owner, data_03002818->owner_state);
@@ -398,12 +398,12 @@ void Registered39_0008D624(u32 unused, u8 *state)
                 data_03002818->record.keys = 0;
                 if (data_03002818->owner_count == 1)
                     break;
-                func_081443FC(SAVED(),
+                memcpy(SAVED(),
                               &data_03002818->record, 204);
                 data_03002818->owner_state[data_03002818->owner] = 2;
                 data_03002818->owner = func_0808D554();
                 if (data_03002818->owner_state[data_03002818->owner] > 1) {
-                    func_081443FC(&data_03002818->record,
+                    memcpy(&data_03002818->record,
                                   SAVED(), 204);
                     data_03002818->record.unknown_40 = 0;
                     func_0808BE0C(data_03002818->owner, data_03002818->owner_state);
@@ -424,10 +424,10 @@ void Registered39_0008D624(u32 unused, u8 *state)
             } else if (data_03002818->record.keys == 1) {
                 data_03002818->record.keys = 0;
                 if (data_03002818->owner == 5) {
-                    func_08141540(106);
+                    PlaySound(106);
                     break;
                 }
-                func_08141540(105);
+                PlaySound(105);
                 data_03002818->unknown_1d06 = 0;
                 data_03002818->unknown_42a = data_03002818->unknown_1d04;
                 func_0808A604(6, 5);
@@ -494,10 +494,10 @@ void Registered39_0008D624(u32 unused, u8 *state)
                     data_03002818->unknown_964 = 0;
                     func_08089CAC(data_03002818->unknown_45c);
                     data_03002818->record.phase = 4;
-                    func_08141540(100);
+                    PlaySound(100);
                     data_03002818->record.keys = 0;
                 } else if (data_03002818->record.keys == 2) {
-                    func_08141540(104);
+                    PlaySound(104);
                     SET_CURSOR(4);
                     data_03002818->unknown_964 = 0;
                     func_08089CAC(data_03002818->unknown_45c);
@@ -536,15 +536,15 @@ void Registered39_0008D624(u32 unused, u8 *state)
                     data_03002818->unknown_968 =
                         details->rows[data_03002818->unknown_966].slot;
                     data_03002818->unknown_1d04 = 0;
-                    func_08141540(100);
+                    PlaySound(100);
                     func_08088DF0(data_03002818->unknown_45c, data_08393FEC, 6, 31, 1,
                                   0, 0, 3, 0, 0,
                                   data_03002818->unknown_966 - --position);
-                    func_08141540(100);
+                    PlaySound(100);
                     data_03002818->record.keys = 0;
                 } else if (data_03002818->record.keys == 2) {
                     data_03002818->record.keys = 0;
-                    func_08141540(104);
+                    PlaySound(104);
                     data_03002818->unknown_1d06 = 4;
                     SET_CURSOR(4);
                     data_03002818->unknown_964 = 0;
@@ -557,12 +557,12 @@ void Registered39_0008D624(u32 unused, u8 *state)
                     data_03002818->record.keys = 0;
                     if (data_03002818->owner_count == 1)
                         break;
-                    func_081443FC(SAVED(),
+                    memcpy(SAVED(),
                                   &data_03002818->record, 204);
                     data_03002818->owner_state[data_03002818->owner] = 2;
                     data_03002818->owner = func_0808D5BC();
                     if (data_03002818->owner_state[data_03002818->owner] > 1) {
-                        func_081443FC(&data_03002818->record,
+                        memcpy(&data_03002818->record,
                                       SAVED(), 204);
                         data_03002818->record.unknown_40 = 0;
                         func_0808BE0C(data_03002818->owner, data_03002818->owner_state);
@@ -578,12 +578,12 @@ void Registered39_0008D624(u32 unused, u8 *state)
                     data_03002818->record.keys = 0;
                     if (data_03002818->owner_count == 1)
                         break;
-                    func_081443FC(SAVED(),
+                    memcpy(SAVED(),
                                   &data_03002818->record, 204);
                     data_03002818->owner_state[data_03002818->owner] = 2;
                     data_03002818->owner = func_0808D554();
                     if (data_03002818->owner_state[data_03002818->owner] > 1) {
-                        func_081443FC(&data_03002818->record,
+                        memcpy(&data_03002818->record,
                                       SAVED(), 204);
                         data_03002818->record.unknown_40 = 0;
                         func_0808BE0C(data_03002818->owner, data_03002818->owner_state);
@@ -625,7 +625,7 @@ void Registered39_0008D624(u32 unused, u8 *state)
         vram = (u8 *)0x6002a20;
         attr = (func_080CB99C(id) << 12) + 0xd000;
         func_080CB980(buffer, id);
-        func_0814186C(buffer, vram, 64);
+        CpuSet(buffer, vram, 64);
         p = func_0808B8E4(1, 1, n + 8, 0);
         p[0] = attr | 0x151;
         p[1] = attr | 0x152;
@@ -634,7 +634,7 @@ void Registered39_0008D624(u32 unused, u8 *state)
         func_0808B7C0(1, func_0808B8E4(1, 1, n + 10, 0), 0x155, 12, 0xc000);
         zero = 0;
         vram += 0x80;
-        func_0814186C(&zero, vram, 0x1000180);
+        CpuSet(&zero, vram, 0x1000180);
         DrawTextLine(data_03002818->unknown_68c, vram, text, 0, 1);
         for (n = 0; n <= 41; n++) {
             if (func_080CB5A8(n + 2, id))
@@ -662,12 +662,12 @@ void Registered39_0008D624(u32 unused, u8 *state)
     }
     case 20: {
 
-        if (!(data_03000000[1] & 3))
+        if (!(gKeys[1] & 3))
             break;
-        func_08141540(105);
+        PlaySound(105);
         {
             volatile u16 zero = 0;
-            func_0814186C((void *)&zero, func_0808B8E4(1, 1, 0, 0), 0x1000200);
+            CpuSet((void *)&zero, func_0808B8E4(1, 1, 0, 0), 0x1000200);
         }
         func_08089570();
         func_080876F4(2, 0xffff, 1);
@@ -688,7 +688,7 @@ void Registered39_0008D624(u32 unused, u8 *state)
         data_03002818->unknown_43b = data_03002818->unknown_43a;
         data_03002818->unknown_43a = 3;
         data_03002818->unknown_1d04 = 0;
-        StartDialog(buffer, 1, 39, data_03000990, data_03000E80, 2, 2,
+        StartDialog(buffer, 1, 39, gBackground3, gBackground1, 2, 2,
                       24, 4, 928);
         *state = 9;
         break;
@@ -725,7 +725,7 @@ void Registered39_0008D624(u32 unused, u8 *state)
     }
     case 10:
         data_03002818->unknown_25 = 10;
-        func_08141540(156);
+        PlaySound(156);
         SET_CURSOR(4);
         func_0808D0C4(data_03002818->owner, data_02003CB0);
         data_03002818->record.unknown_40 = 0;
@@ -836,26 +836,26 @@ void Registered39_0008D624(u32 unused, u8 *state)
             data_03002818->record.keys = 0;
             data_030009E0[5].unknown_32 = 24;
             data_030009E0[11].unknown_32 = 23;
-            func_08141540(104);
+            PlaySound(104);
             *state = 13;
         } else if (keys == 2) {
             data_03002818->unknown_c20 = 0;
             data_03002818->unknown_c38 = 0;
             data_030009E0[5].unknown_32 = 24;
             data_030009E0[11].unknown_32 = 23;
-            func_08141540(104);
+            PlaySound(104);
             data_03002818->record.keys = 0;
             *state = 13;
         } else if (keys == 0x20) {
             data_03002818->record.keys = 0;
             if (data_03002818->owner_count == 1)
                 break;
-            func_081443FC(SAVED(),
+            memcpy(SAVED(),
                           &data_03002818->record, 204);
             data_03002818->owner_state[data_03002818->owner] = 2;
             data_03002818->owner = func_0808D5BC();
             if (data_03002818->owner_state[data_03002818->owner] > 1) {
-                func_081443FC(&data_03002818->record,
+                memcpy(&data_03002818->record,
                               SAVED(), 204);
                 data_03002818->record.unknown_40 = 0;
                 func_0808BE0C(data_03002818->owner, data_03002818->owner_state);
@@ -871,12 +871,12 @@ void Registered39_0008D624(u32 unused, u8 *state)
             data_03002818->record.keys = 0;
             if (data_03002818->owner_count == 1)
                 break;
-            func_081443FC(SAVED(),
+            memcpy(SAVED(),
                           &data_03002818->record, 204);
             data_03002818->owner_state[data_03002818->owner] = 2;
             data_03002818->owner = func_0808D554();
             if (data_03002818->owner_state[data_03002818->owner] > 1) {
-                func_081443FC(&data_03002818->record,
+                memcpy(&data_03002818->record,
                               SAVED(), 204);
                 data_03002818->record.unknown_40 = 0;
                 func_0808BE0C(data_03002818->owner, data_03002818->owner_state);

@@ -11,8 +11,8 @@ typedef char WorkSize[sizeof(struct Work)==52?1:-1];
 struct Shadow {u16 control;u8 unknown2[56];volatile u8 b58,b59,b60,b61;u8 b62;volatile u8 b63;volatile s8 b64;volatile u8 b65,b66,b67,b68;};
 #define SHADOW ((struct Shadow *)ADDRESS_03000940)
 extern void ProjectRecord(void *,s16 *,s16 *);
-extern u32 ReadLowMask(u32);
-extern u32 ReadHighMask(u32);
+extern u32 GetFirstBlendTargetBit(u32);
+extern u32 GetBackgroundDisplayBit(u32);
 extern void InitializeRamp(struct Ramp *,u16,u16,u16);
 extern void AdvanceRamp(struct Ramp *);
 extern u32 RampComplete(struct Ramp *);
@@ -37,9 +37,9 @@ u32 AdvanceAuthoredInitialTarget(void *parent,struct Event *event,struct Work *w
         work->y-=8;
         break;
     case 256:
-        SHADOW->b66=63&~ReadLowMask(3);
+        SHADOW->b66=63&~GetFirstBlendTargetBit(3);
         SHADOW->b67=63;
-        SHADOW->b68=63&~ReadLowMask(3);
+        SHADOW->b68=63&~GetFirstBlendTargetBit(3);
         SHADOW->b59=0;SHADOW->b58=0;SHADOW->b63=0;SHADOW->b62=255;
         SHADOW->b61=0;SHADOW->b60=0;SHADOW->b65=0;SHADOW->b64=-1;
         SHADOW->control|=0x6000;
@@ -68,7 +68,7 @@ u32 AdvanceAuthoredInitialTarget(void *parent,struct Event *event,struct Work *w
         if((u8)RampComplete(first) && (u8)RampComplete(second)) {
             u32 mask;
             SHADOW->control&=0x9fff;
-            mask=ReadHighMask(3);
+            mask=GetBackgroundDisplayBit(3);
             SHADOW->control&=~mask;
             ++event->phase;
         }

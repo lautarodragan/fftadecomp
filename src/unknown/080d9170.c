@@ -53,9 +53,9 @@ extern const Pointers data_08149AF4;
 extern void func_0800C668(void *object);
 extern void func_0800C6C0(void *object);
 extern void *func_0800CE08(u32, s32, u32);
-extern void func_080075CC(LineState *, s32, s32, s32, s32);
-extern void func_080076A0(LineState *);
-extern u32 func_08007880(const LineState *);
+extern void InitializeLine(LineState *, s32, s32, s32, s32);
+extern void StepLine(LineState *);
+extern u32 IsLineDone(const LineState *);
 extern void func_0800D95C(void *, u8, u8, u8, u8, s16);
 
 u32 func_080D9170(void *task, Descriptor *descriptor, Payload *payload)
@@ -89,7 +89,7 @@ u32 func_080D9170(void *task, Descriptor *descriptor, Payload *payload)
 
         payload->object = func_0800CE08(0, base, values.values[index]);
         for (i = 0; i < payload->count; i++)
-            func_080075CC(&payload->lines[i], base, 0,
+            InitializeLine(&payload->lines[i], base, 0,
                 base + payload->slots[i].offset,
                 payload->slots[i].duration - 1);
         descriptor->phase++;
@@ -101,9 +101,9 @@ u32 func_080D9170(void *task, Descriptor *descriptor, Payload *payload)
         for (i = 0; i < payload->count; i++) {
             Slot *slot = &payload->slots[i];
 
-            func_080076A0(&payload->lines[i]);
-            if (func_08007880(&payload->lines[i]))
-                func_080075CC(&payload->lines[i], (s16)payload->lines[i].x, 0,
+            StepLine(&payload->lines[i]);
+            if (IsLineDone(&payload->lines[i]))
+                InitializeLine(&payload->lines[i], (s16)payload->lines[i].x, 0,
                     (s16)payload->lines[i].x + slot->offset, slot->duration - 1);
             func_0800D95C(payload->object, 0, 0, slot->column, slot->count,
                 (s16)payload->lines[i].x);

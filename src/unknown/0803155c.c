@@ -18,7 +18,7 @@ typedef struct {
 extern u8 data_030027A4;
 extern u16 data_030027F0;
 extern u16 data_04000050;
-extern Display3155C data_03000EA0;
+extern Display3155C gInterrupts;
 
 void func_0803155C(void)
 {
@@ -26,22 +26,22 @@ void func_0803155C(void)
     if (*mode == 0xff)
         return;
     if (*mode == 0xfe) {
-        g_control_flags_03000940.bldcnt_lo = 0x46;
-        g_control_flags_03000940.bldcnt_hi = 0x13;
+        gDisplayRegisters.bldcnt_lo = 0x46;
+        gDisplayRegisters.bldcnt_hi = 0x13;
         data_030027F0 = 0x1346;
         data_04000050 = 0x1346;
-        data_03000EA0.control &= 0xff;
+        gInterrupts.control &= 0xff;
     } else if (*mode == 0xfd) {
-        g_control_flags_03000940.bldcnt_lo = 0x42;
-        g_control_flags_03000940.bldcnt_hi = 1;
+        gDisplayRegisters.bldcnt_lo = 0x42;
+        gDisplayRegisters.bldcnt_hi = 1;
         data_030027F0 = 0x142;
         data_04000050 = 0x142;
-        data_03000EA0.control &= 0xff;
+        gInterrupts.control &= 0xff;
     } else {
-        g_control_flags_03000940.bldcnt_lo = 0x42;
-        g_control_flags_03000940.bldcnt_hi = 1;
+        gDisplayRegisters.bldcnt_lo = 0x42;
+        gDisplayRegisters.bldcnt_hi = 1;
         data_04000050 = 0x142;
         data_030027F0 = 0x1346;
-        data_03000EA0.control = (data_03000EA0.control & 0xff) | ((*mode << 8) | 0x20);
+        gInterrupts.control = (gInterrupts.control & 0xff) | ((*mode << 8) | 0x20);
     }
 }

@@ -68,8 +68,8 @@ extern void func_080DE10C(void *, u16);
 extern void func_080D7220(const void *, u8, u8, s16, s16, u16);
 extern void *func_080D9A24(u8, u8, u8, const void *, void *);
 extern void GetMapBackgrounds(u8 *, u8 *);
-extern u16 func_080035F8(u8);
-extern u16 func_080035A8(u8);
+extern u16 GetFirstBlendTargetBit2(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
 extern void func_080E064C(InterpolationState *);
 extern u8 func_080E0690(InterpolationState *);
@@ -133,11 +133,11 @@ u32 func_080F5BE4(void *task, Descriptor080F5BE4 *descriptor,
         func_080D7220(data_088F5A54, 0, 2, state->x, state->y, 0);
         state->scanline_task = func_080D9A24(0, 16, 0, 0, task);
         GetMapBackgrounds(&first, &second);
-        g_control_flags_03000940.bldcnt_lo = func_080035F8(2) | 0x40;
-        g_control_flags_03000940.bldcnt_hi =
-            func_080035F8(first) | func_080035F8(second) | 0x30;
-        g_control_flags_03000940.bldalpha_lo = 0;
-        g_control_flags_03000940.bldalpha_hi = 16;
+        gDisplayRegisters.bldcnt_lo = GetFirstBlendTargetBit2(2) | 0x40;
+        gDisplayRegisters.bldcnt_hi =
+            GetFirstBlendTargetBit2(first) | GetFirstBlendTargetBit2(second) | 0x30;
+        gDisplayRegisters.bldalpha_lo = 0;
+        gDisplayRegisters.bldalpha_hi = 16;
         func_080E0608(&state->fade, 96, 0, 20);
         state->record_child = func_080DFD8C(data_0839B5E4, 1, 4, 0, task);
         descriptor->phase++;
@@ -192,7 +192,7 @@ u32 func_080F5BE4(void *task, Descriptor080F5BE4 *descriptor,
         func_080D9B98(state->scanline_task);
         if (!func_080E0690(&state->fade))
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         state->output_child = func_080DBB14(state->unit, 2, 12, 0, task);
         descriptor->phase++;
         break;

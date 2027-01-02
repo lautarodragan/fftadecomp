@@ -50,17 +50,17 @@ typedef struct {
 } Sound08011860;
 
 extern Window08011860 *gDialog;
-extern Input08011860 data_03000000;
+extern Input08011860 gKeys;
 extern Sound08011860 gTextContext;
 extern void LayOutDialog(void);
 extern void OpenDialogWindow(void);
-extern u8 func_080099A4(u8 message);
+extern u8 IsVBlankJobDone(u8 message);
 extern void StartDialogText(void);
 extern void UpdateDialogText(void);
 extern void ShowPreviousDialogPage(void);
 extern void DrawDialogMoreArrow(void);
 extern void DrawDialogChoiceCursor(void);
-extern void func_08141540(u32 sound);
+extern void PlaySound(u32 sound);
 extern void func_080C95C0(u16 index, u32 value);
 
 u32 UpdateDialog(void)
@@ -95,7 +95,7 @@ u32 UpdateDialog(void)
         gDialog->state = 2;
         break;
     case 2:
-        if (!func_080099A4(gDialog->message))
+        if (!IsVBlankJobDone(gDialog->message))
             break;
         if (gDialog->mark_closed)
             gDialog->options |= 0x100;
@@ -103,7 +103,7 @@ u32 UpdateDialog(void)
         break;
     case 3:
         if (!(gDialog->flags & 0x1000) &&
-            !func_080099A4(gDialog->message))
+            !IsVBlankJobDone(gDialog->message))
             break;
         if (gDialog->on_close)
             gDialog->on_close();
@@ -122,7 +122,7 @@ u32 UpdateDialog(void)
             if (gDialog->timer)
                 goto update;
         }
-        pressed = data_03000000.pressed;
+        pressed = gKeys.pressed;
         if ((keys = gDialog->confirm_keys & pressed)) {
             if (keys & 4)
                 gTextContext.confirm_sound = 1;
@@ -130,19 +130,19 @@ u32 UpdateDialog(void)
                 (keys & 0xf0))
                 goto update;
             if (gDialog->options & 0x40)
-                func_08141540(0x64);
+                PlaySound(0x64);
             gDialog->state = gDialog->next_state;
         } else if ((keys = gDialog->cancel_keys & pressed)) {
             if (gDialog->cursor == 0 && (keys & 0xf0))
                 goto update;
-            func_08141540(0x69);
+            PlaySound(0x69);
             gDialog->state = 10;
         }
     update:
         DrawDialogMoreArrow();
         break;
     case 7:
-        if (data_03000000.pressed & gDialog->confirm_keys)
+        if (gKeys.pressed & gDialog->confirm_keys)
             gDialog->timer = 0;
         if (gDialog->timer) {
             gDialog->timer--;
@@ -156,24 +156,24 @@ u32 UpdateDialog(void)
             if (gDialog->timer)
                 goto choose;
         }
-        if (data_03000000.pressed & 1) {
-            func_08141540(0x64);
+        if (gKeys.pressed & 1) {
+            PlaySound(0x64);
             gDialog->state = gDialog->next_state;
             func_080C95C0(0x13, gDialog->choice);
-        } else if (data_03000000.pressed & 2) {
-            func_08141540(0x69);
+        } else if (gKeys.pressed & 2) {
+            PlaySound(0x69);
             gDialog->choice = 0xff;
             gDialog->state = gDialog->next_state;
             func_080C95C0(0x13, gDialog->choice);
             break;
-        } else if (data_03000000.repeated & 0x30) {
+        } else if (gKeys.repeated & 0x30) {
             if (!gDialog->locked) {
-                func_08141540(0x6d);
+                PlaySound(0x6d);
                 gDialog->choice ^= 1;
             }
-        } else if (data_03000000.repeated & 0xc0) {
+        } else if (gKeys.repeated & 0xc0) {
             if (gDialog->locked) {
-                func_08141540(0x6d);
+                PlaySound(0x6d);
                 gDialog->choice ^= 1;
             }
         }

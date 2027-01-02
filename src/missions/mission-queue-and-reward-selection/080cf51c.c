@@ -34,7 +34,7 @@ typedef char MissionDefinitionSize[(sizeof(struct MissionDefinition) == 70) ? 1 
 extern struct MissionRuntime MissionRuntime __asm__("Import_080CF51C_RuntimeView");
 extern struct MissionQueueNode MissionQueuePool[64] __asm__("Import_080CF51C_NodePool");
 extern const struct MissionDefinition MissionDefinitions[] __asm__("Import_080CF51C_Definitions");
-extern const u32 MissionRecordClearCallback __asm__("gDmaRamInitRoutineAddress");
+extern const u32 gClearBytes;
 
 void AdvanceMissionQueueTimers(void);
 
@@ -103,7 +103,7 @@ expired:
         {
             s32 pool_index = 0;
             struct MissionQueueNode *scan_cursor = MissionQueuePool;
-            clear_callback = &MissionRecordClearCallback;
+            clear_callback = &gClearBytes;
             for (; pool_index <= 63; ++pool_index, ++scan_cursor) {
                 if (scan_cursor->record == record) {
                     removed = scan_cursor;
@@ -123,7 +123,7 @@ found_renewal_slot:
         {
             s32 pool_index = 0;
             struct MissionQueueNode *scan_cursor = MissionQueuePool;
-            clear_callback = &MissionRecordClearCallback;
+            clear_callback = &gClearBytes;
             for (; pool_index <= 63; ++pool_index, ++scan_cursor) {
                 if (scan_cursor->record == record) {
                     removed = scan_cursor;

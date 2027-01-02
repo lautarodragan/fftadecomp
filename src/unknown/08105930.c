@@ -84,7 +84,7 @@ u32 AdvanceRepeatedActorSequence(TaskNode *parent,ActorEvent *event,RepeatedActo
   SequenceDescriptor *descriptor;
   u16 *code;
   u32 code_value;
-  CopyBytes(selectors,DescriptorSelectors,8);
+  memcpy(selectors,DescriptorSelectors,8);
   child=PollPositionedDefinition(work->positioned);
   work->positioned=child;
   if(child!=0) break;
@@ -101,7 +101,7 @@ u32 AdvanceRepeatedActorSequence(TaskNode *parent,ActorEvent *event,RepeatedActo
   if(value==3 || value==5 || value==7) variant+=2;
   work->sprite=CreateSpriteDefinition(SpriteResource,variant,(s16)work->x,(s16)work->y,
                                       0x37F,6,1,0);
-  InitializeDescriptor(descriptor,8);
+  gClearBytes(descriptor,8);
   descriptor->selector=selectors[variant-3];
   code_value=298;
   /* This initialized value is immediately consumed by the real halfword store. */
@@ -126,7 +126,7 @@ u32 AdvanceRepeatedActorSequence(TaskNode *parent,ActorEvent *event,RepeatedActo
   if(readiness!=0) break;
   /* Only the original selector field is written in this distinct event. */
   leading_event.selector=work->variant;
-  work->leading=CreateOppositePhaseTask(LeadingActorCallback,24,&leading_event,parent);
+  work->leading=CreateTask(LeadingActorCallback,24,&leading_event,parent);
   ReleaseReadyTransition(work->ready_child);
   work->ready_child=(void *)(u32)readiness;
   work->counter=120;
@@ -163,7 +163,7 @@ u32 AdvanceRepeatedActorSequence(TaskNode *parent,ActorEvent *event,RepeatedActo
   repeated_event.mode=counter;
   repeated_event.source=ReadSequenceTarget(work->source,(u8)counter);
   repeated_event.output=&work->ready;
-  children[slot]=CreateOppositePhaseTask(RepeatedActorCallback,64,&repeated_event,parent);
+  children[slot]=CreateTask(RepeatedActorCallback,64,&repeated_event,parent);
   {
    u32 next=work->counter+1;
    work->counter=next;

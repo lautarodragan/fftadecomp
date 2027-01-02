@@ -32,7 +32,7 @@ typedef struct {
     u8 types[0];
 } State080664E0;
 
-extern u8 func_080099A4(u8);
+extern u8 IsVBlankJobDone(u8);
 extern void func_08066ED8(State080664E0 *);
 extern void *func_0806517C(u8, void *, State080664E0 *);
 extern void func_080669B4(State080664E0 *);
@@ -40,7 +40,7 @@ extern void func_080669B4(State080664E0 *);
 /* Complete [0x080664E0, 0x08066570): 144 bytes, 61 instructions. */
 u8 func_080664E0(State080664E0 *state)
 {
-    if (func_080099A4(state->id)) {
+    if (IsVBlankJobDone(state->id)) {
         func_08066ED8(state);
         if (state->mode == 7 || state->mode == 4) {
             Range080664E0 *range;

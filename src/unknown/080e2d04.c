@@ -28,9 +28,9 @@ struct Resource080E2D04 {
 } __attribute__((packed));
 
 extern const u8 data_08395E9C[];
-extern struct Global080E2D04 data_03003860;
+extern struct Global080E2D04 gPaletteBuffer;
 extern const struct Resource080E2D04 data_088F38BC;
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080D7A70(const void *data, u32 count, void *context);
 extern void *func_080D7ABC(void *child);
@@ -45,7 +45,7 @@ extern void func_0800BED8(void *object, s16 value);
 extern void func_0800BF04(void *object, u8 first, u8 second);
 extern void func_0800BE78(void *object, s16 x, s16 y, u16 width, u16 height);
 extern void func_0800BDD0(void *object, u8 enabled);
-extern u32 func_080035A8(u16 value);
+extern u32 GetBackgroundDisplayBit(u16 value);
 extern u32 func_080D4D08(void *object);
 
 /* Complete [0x080E2D04, 0x080E2E24): 288 bytes, 120 instructions. */
@@ -55,7 +55,7 @@ u32 func_080E2D04(void *context, struct Command080E2D04 *command,
     switch (command->state) {
     case 0:
         runtime->child = func_080D7A70(data_08395E9C, 1, context);
-        data_03003860.value = 0;
+        gPaletteBuffer.value = 0;
         break;
     case 1:
         func_080D4D14(runtime->object, 0);
@@ -82,10 +82,10 @@ u32 func_080E2D04(void *context, struct Command080E2D04 *command,
         func_0800BF04(runtime->object, resource->flags & 4, resource->flags & 8);
         func_0800BE78(runtime->object, 0, 0, 30, 20);
         func_0800BDD0(runtime->object, 1);
-        flags = func_080035A8(2);
-        control = g_control_flags_03000940;
+        flags = GetBackgroundDisplayBit(2);
+        control = gDisplayRegisters;
         control |= flags;
-        g_control_flags_03000940 = control;
+        gDisplayRegisters = control;
         command->state++;
         break;
     }

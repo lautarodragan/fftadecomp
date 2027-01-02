@@ -46,7 +46,7 @@ extern void DrawNoticeWindow(void *destination, u8 width, u8 height, u16 flags,
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_0808B7C0(s32 index, u16 *destination, u16 tile,
     u16 count, u16 flags);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* Complete target 0x0803E078..0x0803E1C0: 328 bytes. */
 void func_0803E078(s32 inset)
@@ -63,7 +63,7 @@ void func_0803E078(s32 inset)
     data_030009E0[5].content_width = 16 - inset;
     data_030009E0[5].content_height = 4;
     zero = 0;
-    func_0814186C(&zero, data_0600AFE0,
+    CpuSet(&zero, data_0600AFE0,
         (((16 - inset) << 6) & 0x1fffff) | 0x01000000);
     DrawNoticeWindow(data_030009E0[5].second_plane,
         data_030009E0[5].width, data_030009E0[5].height,

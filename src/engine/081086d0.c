@@ -72,16 +72,16 @@ extern const u8 data_08149EDC[5];
 extern void *memcpy(void *, const void *, u32);
 extern const u8 data_0894D69C[];
 /* The control block of include/control_flags.h, viewed as its display
- * halfword.  Through the header, `g_control_flags_03000940.display |=
- * func_080035A8(2);` (the spelling of src/0811C2E8.c) is byte-identical
+ * halfword.  Through the header, `gDisplayRegisters.display |=
+ * GetBackgroundDisplayBit(2);` (the spelling of src/0811C2E8.c) is byte-identical
  * without the temporaries below, but at kit 5a221e410 the volatile check the
  * header brings refuses this function: it cannot compare the arguments of
  * the memcpy that copies the delays initialiser.  Until it can, the block is
  * declared here, which needs the temporaries. */
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern u32 func_08108630(void *, void *, void *);
-extern void *func_08005B6C(Callback, u16, void *, void *);
+extern void *CreateTask(Callback, u16, void *, void *);
 extern void *func_080DD47C(void *);
 extern s8 func_080DBC88(void *);
 extern void *func_080E03F8(void *, const void *, u8, u8, const s16 *, void *);
@@ -97,7 +97,7 @@ extern void *func_080D4B64(u8, const void *, u16, u8);
 extern void func_0800BE10(void *, u32);
 /* u32 with the halfword view above: src/080035A8.c returns u16, which is
  * 310 bytes off here. */
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D4704(const void *, void *);
 extern void *func_080D4724(const void *, void *, u16);
 extern void *func_080D3E9C(const void *, void *);
@@ -176,11 +176,11 @@ u32 func_081086D0(void *task, Descriptor *descriptor, State *state)
         if (state->kind > 1)
             func_0800BE10(state->effect_object, 1);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
 
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         state->resource_child = func_080D4704(data_0894A26C, task);
         state->timed_child = func_080D4724(data_083A1094[state->type], task,
@@ -193,7 +193,7 @@ u32 func_081086D0(void *task, Descriptor *descriptor, State *state)
             child.delay = delay;
             child.selector = state->type;
             child.actor = func_080DD4B4(state->object, i);
-            state->tasks[i] = func_08005B6C(func_08108630, 0x10, &child, task);
+            state->tasks[i] = CreateTask(func_08108630, 0x10, &child, task);
             delay += 10;
         }
         state->record_child = func_080DFD8C(&data_083A10C4[state->type >> 1],
@@ -206,9 +206,9 @@ u32 func_081086D0(void *task, Descriptor *descriptor, State *state)
         if (state->effect_object)
             break;
         {
-            u32 mask = func_080035A8(2);
+            u32 mask = GetBackgroundDisplayBit(2);
 
-            g_control_flags_03000940 &= ~mask;
+            gDisplayRegisters &= ~mask;
         }
         state->script_child = func_080D3F08(state->script_child);
         if (state->script_child)

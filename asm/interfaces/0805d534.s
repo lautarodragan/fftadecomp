@@ -20,9 +20,5 @@
 .thumb_set ResetMissionMenuInput, 0x08022b25
 .global SetMissionMenuMessage
 .thumb_set SetMissionMenuMessage, 0x080610f9
-.global gMissionKeys
-.set gMissionKeys, 0x03000000
 .global gMissionMenu
 .set gMissionMenu, 0x0200f448
-.global gMissionRuntime
-.set gMissionRuntime, 0x030008b0

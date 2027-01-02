@@ -2,8 +2,6 @@
 .thumb
 .global AdvanceRamp
 .thumb_set AdvanceRamp, 0x080e064d
-.global BiosBackgroundAffineSet
-.thumb_set BiosBackgroundAffineSet, 0x08141865
 .global CleanupDefinitionInputs
 .thumb_set CleanupDefinitionInputs, 0x080d38b5
 .global ConfigureObjectIndex
@@ -30,8 +28,6 @@
 .thumb_set InitializeRamp, 0x080e0609
 .global IsRampComplete
 .thumb_set IsRampComplete, 0x080e0691
-.global MergeDisplayControlByte
-.thumb_set MergeDisplayControlByte, 0x08003621
 .global PollAndReleaseMotion
 .thumb_set PollAndReleaseMotion, 0x080dba5d
 .global PollAuxiliary
@@ -46,22 +42,16 @@
 .thumb_set QueryDefinitionTargetAvailability, 0x080d8859
 .global QueryEffectReadiness
 .thumb_set QueryEffectReadiness, 0x080d8b4d
-.global ReadDisplayMask
-.thumb_set ReadDisplayMask, 0x080035a9
 .global RemoveResource
 .thumb_set RemoveResource, 0x080d4d15
 .global SetDefinitionTargetCoordinateMode
 .thumb_set SetDefinitionTargetCoordinateMode, 0x080dc12d
-.global SetDisplayShadowBank
-.thumb_set SetDisplayShadowBank, 0x080032f9
 .global SetResourceEnabled
 .thumb_set SetResourceEnabled, 0x0800bda5
 .global TestTargetRecordFlag7
 .thumb_set TestTargetRecordFlag7, 0x080dd581
 .global gAuxiliary
 .set gAuxiliary, 0x0894debc
-.global gDisplayControl
-.set gDisplayControl, 0x03000940
 .global gFlaggedStage
 .set gFlaggedStage, 0x083a6620
 .global gInitialStage

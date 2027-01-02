@@ -1,12 +1,12 @@
 #include "ffta/unsigned_types.h"
 struct DmaRequest;
 struct EffectSurfaceConfig { u8 unaccessed0[20]; u32 destination; };
-extern struct EffectSurfaceConfig gEffectSurfaceConfig;
+extern struct EffectSurfaceConfig gBackground2;
 extern struct DmaRequest gEffectClearRequest;
-extern void QueueDmaFixedSource16(struct DmaRequest *, u16 value, u32 destination, u16 count);
+extern void QueueDmaFill16(struct DmaRequest *, u16 value, u32 destination, u16 count);
 
 void QueueEffectSurfaceClear(void)
 {
-    QueueDmaFixedSource16(&gEffectClearRequest, 0,
-                          gEffectSurfaceConfig.destination, 1024);
+    QueueDmaFill16(&gEffectClearRequest, 0,
+                          gBackground2.destination, 1024);
 }

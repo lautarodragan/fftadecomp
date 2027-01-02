@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global CopyMemory
-.thumb_set CopyMemory, 0x081443fd
 .global CreatePositionedObject
 .thumb_set CreatePositionedObject, 0x080d5cc1
 .global CreateRecordEffect

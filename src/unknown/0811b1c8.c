@@ -7,7 +7,7 @@ struct SceneContext {u16 state;};
 struct PaletteSceneSequence {u8 unknown00[8];void *asset,*overlay;};
 struct ScenePalette {u8 unknown00[318];u16 entry159;};
 struct SceneRecord {u8 bytes[12];};
-extern struct ScenePalette gScenePalette;
+extern struct ScenePalette gPaletteBuffer;
 extern const struct SceneRecord gCompletionRecords[];
 
 extern u32 ResumeScene(void) asm("RetailCall_080D35D8");
@@ -16,9 +16,9 @@ extern void *StartSceneOverlay(const void*,u32,u32,u32,void*) asm("RetailCall_08
 extern void *PollSceneAsset(void*) asm("RetailCall_080D4774");
 extern u32 HasScenePalette(void) asm("RetailCall_080D39F0");
 extern void *GetScenePalette(void) asm("RetailCall_080D3904");
-extern u32 TransferScenePalette(const void*,void*,u32) asm("RetailCall_0814186C");
+extern u32 CpuSet(const void*,void*,u32);
 extern void *GetSceneTransferSource(void) asm("RetailCall_080D3AF8");
-extern u32 TransferSceneData(const void*,u32,void*,u32) asm("RetailCall_08000B68");
+extern u32 QueueDmaFill32(const void*,u32,void*,u32);
 extern u32 FillMapRectangle(const struct SceneRecord*,u32,u32);
 typedef char WorkSize[(sizeof(struct PaletteSceneSequence)==16)?1:-1];
 typedef char RecordSize[(sizeof(struct SceneRecord)==12)?1:-1];
@@ -45,11 +45,11 @@ u32 AdvancePaletteCompletionScene(void *owner,struct SceneContext *context,struc
         if((u8)HasScenePalette()) {
             u8 *destination=GetScenePalette();
             destination+=158;
-            TransferScenePalette((void*)ADDRESS_03003900,destination,16);
+            CpuSet((void*)ADDRESS_03003900,destination,16);
         }
-        TransferSceneData(GetSceneTransferSource(),0xFFFFFFFF,(void*)0x06004FE0,8);
+        QueueDmaFill32(GetSceneTransferSource(),0xFFFFFFFF,(void*)0x06004FE0,8);
         /* The original reuses the completed asset's actual zero value. */
-        gScenePalette.entry159=(u16)(u32)pending;
+        gPaletteBuffer.entry159=(u16)(u32)pending;
         {
             u32 record_parameter=0x927F;
             for(ordinal=0;ordinal<2;ordinal++)

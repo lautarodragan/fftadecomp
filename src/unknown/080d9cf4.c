@@ -45,9 +45,9 @@ extern void func_080DADFC(void *task);
 extern void func_080DAD74(void *task, SwingPoints *points);
 extern void func_080D9B98(void *task);
 extern void *func_080D9B64(void *task);
-extern s16 func_08007A60(u8 angle);
-extern s16 func_08007A4C(u8 angle);
-extern s32 func_08141870(s32 numerator, s32 denominator);
+extern s16 Cos(u8 angle);
+extern s16 Sin(u8 angle);
+extern s32 Div(s32 numerator, s32 denominator);
 
 u32 func_080D9CF4(void *task, SwingDescriptor *descriptor, SwingPayload *payload)
 {
@@ -93,39 +93,39 @@ u32 func_080D9CF4(void *task, SwingDescriptor *descriptor, SwingPayload *payload
             second_angle = ~second_angle + 1;
         }
         if (payload->mode == 0) {
-            first_x = func_08007A60(first_angle);
+            first_x = Cos(first_angle);
             first_x <<= 5;
             first_x += first_x * 4;
-            first_x = func_08141870(first_x, 0x100);
-            first_y = func_08007A4C(first_angle);
+            first_x = Div(first_x, 0x100);
+            first_y = Sin(first_angle);
             first_y <<= 5;
             first_y += first_y * 4;
-            first_y = func_08141870(first_y, 0x100);
-            second_x = func_08007A60(second_angle);
+            first_y = Div(first_y, 0x100);
+            second_x = Cos(second_angle);
             second_x <<= 5;
             second_x += second_x * 4;
-            second_x = func_08141870(second_x, 0x100);
-            second_y = func_08007A4C(second_angle);
+            second_x = Div(second_x, 0x100);
+            second_y = Sin(second_angle);
             second_y <<= 5;
             second_y += second_y * 4;
-            second_y = func_08141870(second_y, 0x100);
+            second_y = Div(second_y, 0x100);
         } else if (payload->mode == 1) {
-            first_x = func_08007A60(first_angle);
+            first_x = Cos(first_angle);
             first_x <<= 6;
             first_x += first_x * 2;
-            first_x = func_08141870(first_x, 0x100);
-            first_y = func_08007A4C(first_angle);
+            first_x = Div(first_x, 0x100);
+            first_y = Sin(first_angle);
             first_y <<= 6;
             first_y += first_y * 2;
-            first_y = func_08141870(first_y, 0x100);
-            second_x = func_08007A60(second_angle);
+            first_y = Div(first_y, 0x100);
+            second_x = Cos(second_angle);
             second_x <<= 6;
             second_x += second_x * 2;
-            second_x = func_08141870(second_x, 0x100);
-            second_y = func_08007A4C(second_angle);
+            second_x = Div(second_x, 0x100);
+            second_y = Sin(second_angle);
             second_y <<= 6;
             second_y += second_y * 2;
-            second_y = func_08141870(second_y, 0x100);
+            second_y = Div(second_y, 0x100);
         }
         points.x = payload->x;
         points.y = payload->y;

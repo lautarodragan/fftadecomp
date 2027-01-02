@@ -8,12 +8,12 @@
 #include "abi/upstream/shubshub/ffta.h"
 
 /* 0x080D7ABC..0x080D7AE8: 44 bytes. */
-extern u32 IsTaskStateTwo(u32 handle) __asm__("func_08005BB0");
-extern void RemoveCurrentGroupTask(u32 handle) __asm__("func_08005B58");
+extern u32 IsTaskDone(u32 handle);
+extern void DestroyTask(u32 handle);
 
 static inline u8 TaskHandleWordIsStateTwo(u32 handle)
 {
-    if (IsTaskStateTwo(handle) != 0)
+    if (IsTaskDone(handle) != 0)
         return 1;
     return 0;
 }
@@ -22,7 +22,7 @@ u32 PollAndReleaseTaskHandleWord(u32 handle) __asm__("func_080D7ABC");
 u32 PollAndReleaseTaskHandleWord(u32 handle)
 {
     if (handle != 0 && TaskHandleWordIsStateTwo(handle)) {
-        RemoveCurrentGroupTask(handle);
+        DestroyTask(handle);
         return 0;
     }
     return handle;

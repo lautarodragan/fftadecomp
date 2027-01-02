@@ -24,7 +24,7 @@ static inline s32 can_stop(Actor *actor, s8 x, s8 y, u8 range)
     return 1;
 }
 
-extern u32 func_08149368(const void *grid);
+extern u32 IsPathSearchDone(const void *grid);
 extern u8 IsRangeOverlayReady(void);
 extern void ClearRangeOverlay(void);
 extern s32 func_080CA3EC(const void *unit);
@@ -42,7 +42,7 @@ s32 func_08098A88(Actor *actor)
 {
     s32 x, y;
 
-    if (!func_08149368(actor->grid) || !IsRangeOverlayReady())
+    if (!IsPathSearchDone(actor->grid) || !IsRangeOverlayReady())
         return 0;
     switch (actor->phase) {
     case 0:

@@ -13,10 +13,10 @@ typedef struct {
     void *resource;
 } ResourceObject;
 
-extern ResourceObject *func_08005BFC(int index);
+extern ResourceObject *GetTaskData(int index);
 extern u8 *func_0800C614(void *resource);
 
 u8 *func_080D996C(int index)
 {
-    return func_0800C614(func_08005BFC(index)->resource);
+    return func_0800C614(GetTaskData(index)->resource);
 }

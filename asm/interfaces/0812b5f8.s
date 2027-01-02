@@ -4,18 +4,10 @@
 .thumb_set AdvanceAnimation, 0x0802b3d5
 .global CallCopy
 .thumb_set CallCopy, 0x08142251
-.global CurrentCopyRoutine
-.set CurrentCopyRoutine, 0x0836d4bc
-.global DrawFrame
-.thumb_set DrawFrame, 0x08002051
 .global GameSettings
 .set GameSettings, 0x02000000
 .global InitializeAnimation
 .thumb_set InitializeAnimation, 0x0802b3a9
-.global InitializeCopy
-.thumb_set InitializeCopy, 0x08000add
-.global LoadResource
-.thumb_set LoadResource, 0x0800543d
 .global data_06013C00
 .set data_06013C00, 0x06013c00
 .global data_083C5C6C

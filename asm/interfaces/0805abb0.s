@@ -8,8 +8,6 @@
 .thumb_set RenderSelectionText, 0x0805c3d5
 .global gCommonTextPointers
 .set gCommonTextPointers, 0x085567f0
-.global gMenuKeyShadow
-.set gMenuKeyShadow, 0x03000000
 .global gMenuOwner
 .set gMenuOwner, 0x0200f428
 .global gSelectionState

@@ -50,11 +50,11 @@ typedef struct {
     u8 *tiles;
 } Graphics0804FBB0;
 
-extern Graphics0804FBB0 data_030008B0;
+extern Graphics0804FBB0 gBackground2;
 extern void *gTextContext;
 extern u8 data_084C3798[];
-extern u8 *func_08005B28(u32);
-extern void func_08005B40(void *);
+extern u8 *AllocateTaskMemory(u32);
+extern void FreeTaskMemory(void *);
 extern void LoadText(void *, void *, void *, u32, u32, u32);
 extern void InitializeMenuListForWindow(void *, void *, u16, u16);
 extern u16 CountVisibleListRows(Menu0804FBB0 *);
@@ -73,8 +73,8 @@ void func_0804FBB0(State0804FBB0 *state)
     u8 *panel = state->panel;
     Settings0804FBB0 *settings = &state->settings;
     Menu0804FBB0 *menu = &state->menu;
-    u8 *destination = data_030008B0.tiles + (settings->tile + 0x140) * 32;
-    u8 *buffer = func_08005B28(0x200);
+    u8 *destination = gBackground2.tiles + (settings->tile + 0x140) * 32;
+    u8 *buffer = AllocateTaskMemory(0x200);
     u8 *work = buffer + 0x100;
     u32 depth;
 
@@ -90,7 +90,7 @@ void func_0804FBB0(State0804FBB0 *state)
     ClearTextTiles(destination, menu->row_height * CountVisibleListRows(menu) * 2);
     RedrawList(menu);
     DrawTextBlock(state->source->data, destination, buffer, settings->rows - 2,
-                  settings->width, settings->height, 0, &data_030008B0,
+                  settings->width, settings->height, 0, &gBackground2,
                   settings->palette);
     if (state->mode == 2) {
         if (func_080CECF4() == 30) {
@@ -113,5 +113,5 @@ void func_0804FBB0(State0804FBB0 *state)
             func_080C9574(0x5ae, 1);
         }
     }
-    func_08005B40(buffer);
+    FreeTaskMemory(buffer);
 }

@@ -6,7 +6,7 @@ typedef int s32;
 struct ProgressionRuntimeContext { u8 unknown_000[0x4dd]; u8 laws_per_day; };
 
 extern u8 GetGameFlag(u16 flag);
-extern s32 SignedModulo(s32 dividend, s32 divisor);
+extern s32 __modsi3(s32 dividend, s32 divisor);
 extern struct ProgressionRuntimeContext *gContextPointer_03002810
     __asm__("Import_08035E04_ContextPointer");
 
@@ -41,7 +41,7 @@ void UpdateLawSetAndDay(void)
         else
             gGame.law_set = second_law;
     }
-    gGame.law_day = SignedModulo(gGame.day - 1, DAYS_PER_LAW_SET);
+    gGame.law_day = __modsi3(gGame.day - 1, DAYS_PER_LAW_SET);
     if (old_set != gGame.law_set)
         RestockCardTrader();
 }

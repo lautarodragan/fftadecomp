@@ -55,7 +55,7 @@ typedef struct {
     u16 tile;
 } State080B2F20;
 
-extern BufferInitializer const g_callbacks_0836D4B8[];
+extern BufferInitializer const gClearBytes[];
 extern s32 func_0812F0D8(const void *object, u16 *entries);
 extern s32 func_080CA7A4(u16 entry, u8 selector);
 extern u32 func_080A9F24(void *, void *, u32, const void *);
@@ -66,7 +66,7 @@ extern u32 func_080AB358(void *, void *, u32, const void *);
 
 static inline void InitEntry(Entry080B2F20 *entry, Owner080B2F20 *owner)
 {
-    g_callbacks_0836D4B8[0](entry, sizeof(*entry));
+    gClearBytes[0](entry, sizeof(*entry));
     entry->owner = owner;
     entry->active = 1;
     entry->unknown_03C = 0;

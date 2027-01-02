@@ -13,11 +13,11 @@ struct TaskPayload0804E9DC {
     u16 flags;
 };
 
-extern struct TaskPayload0804E9DC *func_08005BFC(void *task);
+extern struct TaskPayload0804E9DC *GetTaskData(void *task);
 
 void func_0804E9DC(void *task)
 {
-    struct TaskPayload0804E9DC *payload = func_08005BFC(task);
+    struct TaskPayload0804E9DC *payload = GetTaskData(task);
 
     payload->flags |= 1;
 }

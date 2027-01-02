@@ -52,17 +52,17 @@ extern const u8 data_0894A3A4[], data_0894A3C8[];
 extern const u8 data_0894D93C[], data_0894D94C[];
 extern u8 data_06005000[];
 
-extern void *func_081443FC(void *destination, const void *source, u32 bytes);
+extern void *memcpy(void *destination, const void *source, u32 bytes);
 extern void *func_080D3AF8(void);
-extern void func_08000B20(void *, u16, u32, u16);
+extern void QueueDmaFill16(void *, u16, u32, u16);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void func_0800BC90(u32, u32, u32);
 extern void func_0800BC4C(u32, u32);
 extern void func_0800BD24(u32, u32);
 extern void *func_080D4B64(u8, const void *, u16, u8);
 extern void func_0800BDD0(void *, u8);
-extern u32 func_080035A8(u8);
-extern u32 func_080035D0(u8);
+extern u32 GetBackgroundDisplayBit(u8);
+extern u32 GetFirstBlendTargetBit(u8);
 extern void func_080D72C8(const void *, u8, u8, s16, s16, u16, u8);
 extern void *func_080D4704(const void *, void *);
 extern void func_080D47A0(void *, u8);
@@ -83,7 +83,7 @@ extern void func_080D4D14(void *, u8);
 extern void func_080D3FF8(void *, u8);
 extern void *func_080D9B64(void *);
 extern void func_080D4768(void *);
-extern void func_08003558(s16, u8);
+extern void SetBackgroundScrollY(s16, u8);
 
 u32 func_081160E4(void *task, Descriptor *descriptor, State *s)
 {
@@ -114,13 +114,13 @@ u32 func_081160E4(void *task, Descriptor *descriptor, State *s)
          * 0x08116172..0x0811617C, before the func_080D3AF8 call at
          * 0x0811617E, and copied to r1 at 0x08116188 (as in 080E0A8C). */
         entry = (s->palette << 12) | s->tile;
-        func_08000B20(func_080D3AF8(), entry, (u32)data_06005000, 0x400);
+        QueueDmaFill16(func_080D3AF8(), entry, (u32)data_06005000, 0x400);
         descriptor->phase++;
         break;
     }
     case 0x101:
-        func_081443FC(first, data_08149F60, sizeof(first));
-        func_081443FC(second, data_08149F66, sizeof(second));
+        memcpy(first, data_08149F60, sizeof(first));
+        memcpy(second, data_08149F66, sizeof(second));
         func_080D49FC(0, 2, 0, 0, 0);
         func_0800BC90(0, 0, 2);
         func_0800BC4C(0, 1);
@@ -130,11 +130,11 @@ u32 func_081160E4(void *task, Descriptor *descriptor, State *s)
         /* The copy of DISPCNT is loaded into r1 (0x081161F4) and the
          * layer mask ORed into it (0x081161F6), as in 080E317C. */
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940.display;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters.display;
 
             flags |= mask;
-            g_control_flags_03000940.display = flags;
+            gDisplayRegisters.display = flags;
         }
         func_080D72C8(data_088F46CC, 1, 3, 0, 0, 0, 1);
         s->first_object = func_080D4704(data_0894A3A4, task);
@@ -143,19 +143,19 @@ u32 func_081160E4(void *task, Descriptor *descriptor, State *s)
         s->script = func_080D3E9C(data_0894D93C, task);
         s->first_window = func_080DAB84(0, 0, 0, task);
         s->second_window = func_080DAB84(1, 0, 0, task);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 160;
-        g_control_flags_03000940.win1h_hi = 0;
-        g_control_flags_03000940.win1h_lo = 0;
-        g_control_flags_03000940.win1v_hi = 0;
-        g_control_flags_03000940.win1v_lo = 160;
-        g_control_flags_03000940.winin_lo = 0x3f;
-        g_control_flags_03000940.winin_hi = 0x3f & ~func_080035D0(3);
-        g_control_flags_03000940.winout_lo =
-            0x3f & ~(func_080035D0(2) | func_080035D0(3));
-        g_control_flags_03000940.display |= 0x6000;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 160;
+        gDisplayRegisters.win1h_hi = 0;
+        gDisplayRegisters.win1h_lo = 0;
+        gDisplayRegisters.win1v_hi = 0;
+        gDisplayRegisters.win1v_lo = 160;
+        gDisplayRegisters.winin_lo = 0x3f;
+        gDisplayRegisters.winin_hi = 0x3f & ~GetFirstBlendTargetBit(3);
+        gDisplayRegisters.winout_lo =
+            0x3f & ~(GetFirstBlendTargetBit(2) | GetFirstBlendTargetBit(3));
+        gDisplayRegisters.display |= 0x6000;
         func_080E0608(&s->motion, 0, first[s->kind], second[s->kind]);
         descriptor->phase++;
         break;
@@ -182,9 +182,9 @@ u32 func_081160E4(void *task, Descriptor *descriptor, State *s)
             *s->done = 1;
             func_080D4D14(s->display, 0);
             s->display = 0;
-            g_control_flags_03000940.display &= ~func_080035A8(2);
-            g_control_flags_03000940.display &= ~func_080035A8(3);
-            g_control_flags_03000940.display &= 0x9fff;
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
+            gDisplayRegisters.display &= 0x9fff;
             if (s->kind == 1) {
                 func_080D3FF8(s->script, 1);
                 s->timer = 50;
@@ -214,7 +214,7 @@ u32 func_081160E4(void *task, Descriptor *descriptor, State *s)
     }
     if (descriptor->phase > 0x101) {
         s->counter++;
-        func_08003558(s->counter >> 1, 2);
+        SetBackgroundScrollY(s->counter >> 1, 2);
     }
     return 0;
 }

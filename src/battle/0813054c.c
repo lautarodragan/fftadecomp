@@ -6,7 +6,7 @@ typedef signed int s32;
 extern u8 UnitStateECBit1(const u8 *unit);
 extern s32 ComputeBaseUnitEffect(const u8 *unit, const u8 *target, u16 ability_id, u16 item_id, u16 extra, u8 mode, u8 flags);
 extern u32 ReadUnitField(const u8 *unit, u8 selector);
-extern u32 NextRandom15(void);
+extern u32 NextRandom(void);
 
 
 
@@ -37,9 +37,9 @@ s32 ComputeLimitedUnitEffectAmount(const u8 *unit, const u8 *target, u16 unused_
         amount = -amount;
     if (!(flags & variance_mask)) {
         if (base_amount > 0)
-            amount += (s16)((s16)NextRandom15() % 11);
+            amount += (s16)((s16)NextRandom() % 11);
         else if (base_amount < 0)
-            amount -= (s16)((s16)NextRandom15() % 11);
+            amount -= (s16)((s16)NextRandom() % 11);
     }
     if (amount < -EFFECT_MAGNITUDE(base_amount))
         amount = -EFFECT_MAGNITUDE(base_amount);

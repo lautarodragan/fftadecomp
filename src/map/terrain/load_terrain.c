@@ -1,7 +1,7 @@
 /* 0x0801F438 LoadTerrain */
 #include "ffta/unsigned_types.h"
-extern void BiosCpuFastSet(const void *,void *,u32);
-extern void BiosLz77UnCompWram(const void *,void *);
+extern void CpuFastSet(const void *,void *,u32);
+extern void LZ77UnCompWram(const void *,void *);
 extern void WriteTerrainRuns(const u8 *,const u16 *);
 struct TerrainSourceHeader { u32 format:8; u32 index:24; } __attribute__((packed));
 struct TerrainMapRecord { u8 unknown00[16]; u32 terrain_relative; u8 unknown14[68]; } __attribute__((packed));
@@ -18,7 +18,7 @@ void LoadTerrain(const u8 *source)
     const u8 *runs;
     u32 empty;
     if(header->format==16) {
-        BiosLz77UnCompWram(source,gMapCells);
+        LZ77UnCompWram(source,gMapCells);
         return;
     }
     if(header->format==1) {
@@ -29,7 +29,7 @@ void LoadTerrain(const u8 *source)
             LoadTerrain((const u8 *)gMapResources+offset);
         } else {
             empty=0;
-            BiosCpuFastSet(&empty,gMapCells,0x01000080);
+            CpuFastSet(&empty,gMapCells,0x01000080);
         }
         runs=source+4;
         goto apply_runs;
@@ -43,16 +43,16 @@ void LoadTerrain(const u8 *source)
             LoadTerrain((const u8 *)gMapResources+offset);
         } else {
             empty=0;
-            BiosCpuFastSet(&empty,gMapCells,0x01000080);
+            CpuFastSet(&empty,gMapCells,0x01000080);
         }
-        BiosLz77UnCompWram(source+4,gMapTerrainScratch);
+        LZ77UnCompWram(source+4,gMapTerrainScratch);
         runs=gMapTerrainScratch;
     }
 apply_runs:
     WriteTerrainRuns(runs,0);
     goto done;
 raw_copy:
-    BiosCpuFastSet(source+4,gMapCells,128);
+    CpuFastSet(source+4,gMapCells,128);
 done:
     return;
 }

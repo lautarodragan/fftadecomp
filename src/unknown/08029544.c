@@ -5,13 +5,13 @@ struct TurnSelectionWorkspace {
     u32 unknown_0036;
     void *allocation;
 };
-extern u16 gBattleStateFlags;
+extern u16 gDisplayRegisters;
 extern struct TurnSelectionWorkspace *gTurnSelectionWorkspace;
-extern u8 gSelectionOutput[];
-extern u8 gSelectionState[];
+extern u8 gBackground2[];
+extern u8 gBackground3[];
 extern const u8 gFirstSelectionCallback[];
 extern const u8 gSecondSelectionCallback[];
-extern void *AllocateSelectionMemory(void *handle,u32 size);
+extern void *AllocateTaskMemoryIn(void *handle,u32 size);
 extern void StartDialog(void *record,u8 layout,u16 code,
     void *output,void *state,u16 first,u16 second,u8 width,u8 option,u16 limit);
 extern void SetDialogConfirmKeys(u16 state);
@@ -24,8 +24,8 @@ void ConfigureBattleSelectionRecord(u8 mode)
     void *allocation;
     u32 merged_flags;
     /* Preserve the observed old-halfword operand across mask formation. */
-    merged_flags = 0x0c00 | gBattleStateFlags;
-    gBattleStateFlags = merged_flags;
+    merged_flags = 0x0c00 | gDisplayRegisters;
+    gDisplayRegisters = merged_flags;
     switch (mode) {
     case 1: expanded = 1; code = 1; break;
     case 2: expanded = 1; code = 13; break;
@@ -36,15 +36,15 @@ void ConfigureBattleSelectionRecord(u8 mode)
     case 8: code = 35; break;
     case 11: code = 12; break;
     }
-    allocation = AllocateSelectionMemory(gTurnSelectionWorkspace->handle,2564);
+    allocation = AllocateTaskMemoryIn(gTurnSelectionWorkspace->handle,2564);
     gTurnSelectionWorkspace->allocation = allocation;
     if (expanded) {
-        StartDialog(allocation,2,code,gSelectionOutput,
-                                 gSelectionState,2,2,24,0,928);
+        StartDialog(allocation,2,code,gBackground2,
+                                 gBackground3,2,2,24,0,928);
         SetDialogConfirmKeys(2);
     } else {
-        StartDialog(allocation,1,code,gSelectionOutput,
-                                 gSelectionState,2,2,24,4,928);
+        StartDialog(allocation,1,code,gBackground2,
+                                 gBackground3,2,2,24,4,928);
         SetDialogConfirmKeys(2);
     }
     SetDialogCallbacks(gFirstSelectionCallback,gSecondSelectionCallback);

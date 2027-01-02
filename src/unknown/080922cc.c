@@ -16,7 +16,7 @@ struct BattleCoordinateTransition {
 };
 extern void WorldToMap(s16, s16, s16, u16 *, u16 *, u16 *);
 extern void GetCamera(u16 *, u16 *);
-extern u32 BiosArcTan2(s32, s32);
+extern u32 ArcTan2(s32, s32);
 
 static inline void SetTransitionTarget(struct BattleCoordinateTransition *state, s16 x, s16 height, s16 y, s32 offset_x, s32 offset_y)
 {
@@ -56,6 +56,6 @@ void InitializeBattleCoordinateTransition(struct BattleCoordinateTransition *sta
         state->maximum_delta = delta_x;
     else
         state->maximum_delta = delta_y;
-    state->angle = (u16)BiosArcTan2((s16)(delta_x >> 8), (s16)(delta_y >> 8)) >> 8;
+    state->angle = (u16)ArcTan2((s16)(delta_x >> 8), (s16)(delta_y >> 8)) >> 8;
     state->step = 256;
 }

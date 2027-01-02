@@ -22,7 +22,7 @@ typedef struct {
 extern const ScanlineLayoutCallbackTable ScanlineLayoutCallbacks __asm__("data_0814980C");
 extern const u16 ScanlinePayloadByteCounts[3] __asm__("data_08149818");
 extern const u16 ScanlineElementByteCounts[3] __asm__("data_08149806");
-extern void *CopyScanlineLayoutBytes(void *destination, const void *source, u32 size) __asm__("func_081443FC");
+extern void *memcpy(void *destination, const void *source, u32 size);
 extern void *CreateBufferedScanlineTransfer(LineCallback callback, u16 payload_bytes,
                            u16 element_size, u16 *destination) __asm__("func_0800C3CC");
 extern ScanlineComponentTable *GetScanlineTransferPayload(void *object) __asm__("func_0800C614");
@@ -40,8 +40,8 @@ void *CreateUniformScanlineTransfer(u8 mode, u16 value, u16 *destination)
     s32 i;
     s32 j;
 
-    CopyScanlineLayoutBytes(payload_bytes, ScanlinePayloadByteCounts, sizeof(payload_bytes));
-    CopyScanlineLayoutBytes(element_sizes, ScanlineElementByteCounts, sizeof(element_sizes));
+    memcpy(payload_bytes, ScanlinePayloadByteCounts, sizeof(payload_bytes));
+    memcpy(element_sizes, ScanlineElementByteCounts, sizeof(element_sizes));
     object = CreateBufferedScanlineTransfer(callbacks.callbacks[mode], payload_bytes[mode],
                            element_sizes[mode], destination);
     switch (mode) {

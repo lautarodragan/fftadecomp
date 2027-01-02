@@ -92,7 +92,7 @@ typedef struct {
 } MapControl;
 /* The selection record at 0x0200F6A0 (src/08092638.c's State08092638). */
 typedef struct { Unit *unit; u8 x, y; u8 unknown_06[0x4e]; } SelectionState;
-extern MapControl g_state_0200F390;
+extern MapControl gTitleResult;
 extern u8 g_state_02000080[];
 /* The battle record at 0x02000000 (src/08024108.c reads flags at 0x3C24). */
 typedef struct {
@@ -116,19 +116,19 @@ typedef struct {
        load and its pop reuses it (0x08095C6E, 0x08095CB2). */
     u32 mode;
 } LinkState;
-extern LinkState data_030028A0;
+extern LinkState gLink;
 extern u8 data_0200F4C0[];
 extern SelectionState data_0200F6A0;
 extern u8 g_table_0854CD54[][40];
 extern void (*data_0839403C)(void *);
 extern void (*data_08394054)(void *, u32);
-extern void (*const g_callbacks_0836D4B8[])(void *, u32);
+extern void (*const gClearBytes[])(void *, u32);
 
 /* The cursor tile, taken by address as src/0804CBB4.c takes SELECTION: the
    ROM loads the position's own address 0x0200F3B8 and reads [r,#0] and
    [r,#4] (0x08094520, 0x080945B0), and forms the cursor object as that
    address - 0xC (0x08094772).  Member reads go through 0x0200F390 + 0x28. */
-#define CURSOR_TILE (&g_state_0200F390.cursor.position)
+#define CURSOR_TILE (&gTitleResult.cursor.position)
 
 /* Centre the map cursor on a unit.  Each copy builds the packed position in a
    stack slot of its own (0x08092D72, 0x08093036, ...), as a block-scope local
@@ -141,8 +141,8 @@ extern void (*const g_callbacks_0836D4B8[])(void *, u32);
         position.x = (unit)->x >> 5;                                        \
         position.y = (unit)->y >> 5;                                        \
         position.z = (unit)->z >> 4;                                        \
-        g_state_0200F390.cursor.position = g_state_0200F390.cursor.destination = position; \
-        g_state_0200F390.cursor.position_changed = 1;                              \
+        gTitleResult.cursor.position = gTitleResult.cursor.destination = position; \
+        gTitleResult.cursor.position_changed = 1;                              \
     }
 
 /* Close a unit's turn.  The ROM repeats these three calls six times with the
@@ -166,11 +166,11 @@ extern void (*const g_callbacks_0836D4B8[])(void *, u32);
 #define SAVE_STATE() PushState(&s->phase)
 #define POP_STATE() PopState(&s->phase)
 
-extern u32 *func_08002830(void);
-extern void func_08004C40(void), func_08005028(void), func_08009FD0(void);
-extern void func_08009AFC(u16);
-extern u8 func_08009FBC(void);
-extern u16 func_0800A018(void), func_0800A024(void), UpdateDialog(void);
+extern u32 *GetRandomSeed(void);
+extern void StopLink(void), ResetLinkPhrase(void), StartQueuedStoryScene(void);
+extern void QueueStoryScene(u16);
+extern u8 IsStorySceneRunning_Maybe(void);
+extern u16 GetCurrentMission(void), GetCurrentMissionOrVariant(void), UpdateDialog(void);
 extern u32 func_0800A5C8(u32);
 extern s8 GetDialogChoice(void);
 extern u8 GetCellHeight(u8,u8), IsMapCell(u8,u8), IsRangeOverlayReady(void);
@@ -284,8 +284,8 @@ extern u32 func_080CCD50(u16,u8),func_080CD584(void *);
 extern u8 func_080CD944(void *),func_080CD95C(void *),func_080CDA7C(void *),func_080CDB54(void *),func_080CDB6C(void *),func_080CDB9C(void *),func_080CDBB4(void *);
 extern void func_080CDEA4(void *,u8),func_081219F4(void);
 extern u8 func_0812E4A8(void *),func_0812F1AC(u16),GiveCardAtTurnEnd(void *),JudgeAction(void *,u8,u8),BreaksTurnEndLaw(void *);
-extern void func_08141540(u16);
-extern u32 func_08149368(void *);
+extern void PlaySound(u16);
+extern u32 IsPathSearchDone(void *);
 extern u8 func_0808FA98(void *,u16,u16);
 extern u8 func_08091930(void *,u16,u16);
 extern u8 func_08091E48(void *);
@@ -336,7 +336,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
         }
         if (!(s->flags & 0x2000)) {
             if (s->flags & 0x1000) {
-                func_08004C40();
+                StopLink();
                 func_081219F4();
                 s->flags |= 0x6000;
             }
@@ -387,9 +387,9 @@ u32 func_08092784(void *object, u16 first, u16 second)
 
     switch (s->phase.current) {
     case 8:
-        if (g_state_0200F390.cursor.flags & 1)
+        if (gTitleResult.cursor.flags & 1)
             break;
-        if (g_state_0200F390.cursor.flags & 2) {
+        if (gTitleResult.cursor.flags & 2) {
             s->phase.current = 13;
             if (func_080C95A8(13)) {
                 SAVE_STATE();
@@ -397,7 +397,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
             }
             break;
         }
-        if (!(g_state_0200F390.cursor.flags & 4))
+        if (!(gTitleResult.cursor.flags & 4))
             break;
         s->phase.current = 11;
         SAVE_STATE(); s->phase.current = 9;
@@ -414,16 +414,16 @@ u32 func_08092784(void *object, u16 first, u16 second)
         POP_STATE();
         break;
     case 11:
-        func_080BC780(s->actor, func_0800A018());
+        func_080BC780(s->actor, GetCurrentMission());
         s->phase.current = 12;
         break;
     case 12: {
         if (func_080BC798())
             break;
         if (func_080C95A8(13))
-            func_080C9574(0x42, (data_030028A0.flags >> 3) & 1);
+            func_080C9574(0x42, (gLink.flags >> 3) & 1);
         s->tracking = func_08099544(s->actor);
-        if (!(g_state_0200F390.cursor.flags & 0x80)) {
+        if (!(gTitleResult.cursor.flags & 0x80)) {
             Unit **units;
             s32 n, i;
 
@@ -463,12 +463,12 @@ u32 func_08092784(void *object, u16 first, u16 second)
             break;
         }
         s->flags &= ~0xc0;
-        func_08009FD0();
+        StartQueuedStoryScene();
         s->phase.current = 7;
         break;
     case 7:
-        if (func_08009FBC()) {
-            if (!(g_state_0200F390.cursor.flags & 8))
+        if (IsStorySceneRunning_Maybe()) {
+            if (!(gTitleResult.cursor.flags & 8))
                 break;
             SAVE_STATE(); s->phase.current = 106;
             break;
@@ -477,7 +477,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
         POP_STATE();
         break;
     case 15:
-        s->text = func_0808F8E8(g_table_0854CD54[func_0800A024()]);
+        s->text = func_0808F8E8(g_table_0854CD54[GetCurrentMissionOrVariant()]);
         s->phase.current = 16;
         break;
     case 16:
@@ -497,7 +497,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
         if (func_080B8414(s->sub_menu, first, second))
             break;
         func_080BA6D0(s->sub_menu);
-        g_state_0200F390.cursor.flags &= 0xfffd;
+        gTitleResult.cursor.flags &= 0xfffd;
         s->phase.current = 8;
         break;
     case 0:
@@ -530,7 +530,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
             if ((func_0802B880(func_0802D72C(1)) & ~0x10) != 3)
                 break;
         }
-        func_08024ABC(&g_state_0200F390.cursor, 0);
+        func_08024ABC(&gTitleResult.cursor, 0);
         ClearStates(&s->phase);
         s->saved_mode_count = 0;
         func_080C9574(3, 0);
@@ -696,14 +696,14 @@ u32 func_08092784(void *object, u16 first, u16 second)
         func_080C15C0();
         func_080C17C8();
         func_080C19BC(1);
-        func_080C1980(*func_08002830());
+        func_080C1980(*GetRandomSeed());
         func_080C17B8();
         SAVE_STATE();
         s->phase.current = 42;
         func_080C71B4(1);
         break;
     case 98:
-        func_08141540(100);
+        PlaySound(100);
         MarkRangeCell(s->target_x, s->target_y, 2);
         RequestRangeRedraw();
         s->phase.current = 99;
@@ -745,7 +745,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
             s->flags &= ~4;
             ClearStates(&s->phase);
             s->phase.current = 19;
-            if (func_080C95A8(13) && (data_030028A0.flags & 8)) {
+            if (func_080C95A8(13) && (gLink.flags & 8)) {
                 func_080C15C0();
                 func_080C1700(s->current->direction);
                 func_080C19BC(1);
@@ -867,7 +867,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
         break;
     case 78:
         func_0809A5E0(s->actor, 1, s->other);
-        if (!func_08149368(s->other->render))
+        if (!IsPathSearchDone(s->other->render))
             break;
         s->other->height = s->saved_height;
         func_0809A5C0(func_08096D7C(), 1);
@@ -902,7 +902,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
         }
         s->flags &= ~1;
         FOCUS_ON_UNIT(s->current);
-        func_08024ABC(&g_state_0200F390.cursor, 4);
+        func_08024ABC(&gTitleResult.cursor, 4);
         s->other = s->current;
         s->phase.current = 35;
         if (!(s->flags & 0x10)) {
@@ -941,7 +941,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
         break;
     case 36:
         FOCUS_ON_UNIT(s->current);
-        func_08024ABC(&g_state_0200F390.cursor, 4);
+        func_08024ABC(&gTitleResult.cursor, 4);
         s->flags &= ~0x22;
         func_080294E4(s->current->record);
         func_08025448(4);
@@ -955,7 +955,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
                 SAVE_STATE(); s->phase.current = 82;
                 s->flags |= 0x10;
             } else {
-                func_08024ABC(&g_state_0200F390.cursor, 0);
+                func_08024ABC(&gTitleResult.cursor, 0);
                 POP_STATE();
                 SAVE_STATE(); s->phase.current = 33;
             }
@@ -1033,8 +1033,8 @@ u32 func_08092784(void *object, u16 first, u16 second)
         break;
     case 113:
         func_0809A260(s->actor, 0);
-        s->saved_modes[s->saved_mode_count++] = g_state_0200F390.cursor.view;
-        func_08024ABC(&g_state_0200F390.cursor, 0);
+        s->saved_modes[s->saved_mode_count++] = gTitleResult.cursor.view;
+        func_08024ABC(&gTitleResult.cursor, 0);
         s->unit_menu = func_080A8A90(s->current);
         s->phase.current = 114;
         break;
@@ -1043,7 +1043,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
             break;
         func_080A8AAC(s->unit_menu);
         s->unit_menu = 0;
-        func_08024ABC(&g_state_0200F390.cursor, s->saved_modes[--s->saved_mode_count]);
+        func_08024ABC(&gTitleResult.cursor, s->saved_modes[--s->saved_mode_count]);
         func_0809A260(s->actor, 1);
         POP_STATE();
         break;
@@ -1051,31 +1051,31 @@ u32 func_08092784(void *object, u16 first, u16 second)
         if (!func_080A9588())
             break;
         func_080C7214();
-        g_state_0200F390.cursor.flags &= 0xffdf;
-        g_state_0200F390.cursor.flags &= 0xffbf;
+        gTitleResult.cursor.flags &= 0xffdf;
+        gTitleResult.cursor.flags &= 0xffbf;
         s->chain_index = 0;
-        g_state_0200F390.mode = 1;
-        func_08024ABC(&g_state_0200F390.cursor, 0);
+        gTitleResult.mode = 1;
+        func_08024ABC(&gTitleResult.cursor, 0);
         s->phase.current = 75;
         break;
     case 73: case 74:
         s->phase.current = 74;
-        g_state_0200F390.mode = 2;
-        func_08024ABC(&g_state_0200F390.cursor, 0);
+        gTitleResult.mode = 2;
+        func_08024ABC(&gTitleResult.cursor, 0);
         s->phase.current = 75;
         break;
     case 75:
-        if (g_state_0200F390.mode & 0x80) {
-            g_state_0200F390.mode = 0;
+        if (gTitleResult.mode & 0x80) {
+            gTitleResult.mode = 0;
             func_080C71B4(7);
             func_080A9528();
             POP_STATE();
             break;
         }
-        if (g_state_0200F390.mode)
+        if (gTitleResult.mode)
             break;
         s->phase.current = 73;
-        if (!(g_state_0200F390.cursor.flags & 0x40))
+        if (!(gTitleResult.cursor.flags & 0x40))
             s->chain_index = 0;
         if (s->chain_index)
             s->chain_ability[s->chain_index] = func_080254A0();
@@ -1100,11 +1100,11 @@ u32 func_08092784(void *object, u16 first, u16 second)
     case 93:
         func_0802542C(10);
         s->action = 1;
-        func_08024ABC(&g_state_0200F390.cursor, 4);
+        func_08024ABC(&gTitleResult.cursor, 4);
         s->phase.current = 95;
         break;
     case 94:
-        func_08024ABC(&g_state_0200F390.cursor, 4);
+        func_08024ABC(&gTitleResult.cursor, 4);
         func_08025448(10);
         s->action = 1;
         s->phase.current = 95;
@@ -1112,7 +1112,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
     case 95:
         if (!s->action) {
             POP_STATE();
-            func_08024ABC(&g_state_0200F390.cursor, s->saved_modes[--s->saved_mode_count]);
+            func_08024ABC(&gTitleResult.cursor, s->saved_modes[--s->saved_mode_count]);
             s->selection = -1;
             break;
         }
@@ -1130,16 +1130,16 @@ u32 func_08092784(void *object, u16 first, u16 second)
             position.x = s->other->x >> 5;
             position.y = s->other->y >> 5;
             position.z = s->other->z >> 4;
-            g_state_0200F390.cursor.position = g_state_0200F390.cursor.destination = position;
-            g_state_0200F390.cursor.position_changed = 1;
-            g_callbacks_0836D4B8[0](&data_0200F6A0, sizeof(data_0200F6A0));
+            gTitleResult.cursor.position = gTitleResult.cursor.destination = position;
+            gTitleResult.cursor.position_changed = 1;
+            gClearBytes[0](&data_0200F6A0, sizeof(data_0200F6A0));
             data_0200F6A0.unit = s->other;
             data_0200F6A0.x = position.x;
             data_0200F6A0.y = position.y;
         }
     case 83:
         func_080A9528();
-        func_08024ABC(&g_state_0200F390.cursor, 1);
+        func_08024ABC(&gTitleResult.cursor, 1);
         s->phase.current = 84;
         s->action = 0;
         break;
@@ -1150,7 +1150,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
                 s->flags |= 0x400;
             else
                 s->flags &= ~0x400;
-            func_08024ABC(&g_state_0200F390.cursor, 0);
+            func_08024ABC(&gTitleResult.cursor, 0);
             SAVE_STATE(); s->phase.current = 101;
             break;
         }
@@ -1165,7 +1165,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
                 if (data_0200F6A0.unit != s->current)
                     s->flags &= ~0x10;
                 SAVE_STATE(); s->phase.current = 21;
-                func_08024ABC(&g_state_0200F390.cursor, 4);
+                func_08024ABC(&gTitleResult.cursor, 4);
                 if (data_0200F6A0.unit) {
                     if (data_0200F6A0.unit != s->current) {
                         SAVE_STATE(); s->phase.current = 33;
@@ -1173,13 +1173,13 @@ u32 func_08092784(void *object, u16 first, u16 second)
                 } else {
                     SAVE_STATE(); s->phase.current = 34;
                 }
-                func_08024ABC(&g_state_0200F390.cursor, 4);
+                func_08024ABC(&gTitleResult.cursor, 4);
                 FOCUS_ON_UNIT(s->other);
                 break;
             }
             func_080294E4(unit->record);
-            s->saved_modes[s->saved_mode_count++] = g_state_0200F390.cursor.view;
-            func_08024ABC(&g_state_0200F390.cursor, 4);
+            s->saved_modes[s->saved_mode_count++] = gTitleResult.cursor.view;
+            func_08024ABC(&gTitleResult.cursor, 4);
             SAVE_STATE(); s->phase.current = 93;
             s->other = unit;
             SAVE_STATE(); s->phase.current = 32;
@@ -1190,13 +1190,13 @@ u32 func_08092784(void *object, u16 first, u16 second)
             Unit *unit = func_08099644(s->actor, CURSOR_TILE->x, CURSOR_TILE->y);
 
             func_080A9548();
-            func_08024ABC(&g_state_0200F390.cursor, 0);
+            func_08024ABC(&gTitleResult.cursor, 0);
             if (unit && func_080C8298(unit->record))
                 unit = 0;
             if (!unit) {
                 s->phase.current = 83;
                 SAVE_STATE(); s->phase.current = 87;
-                g_callbacks_0836D4B8[0](&data_0200F6A0, sizeof(data_0200F6A0));
+                gClearBytes[0](&data_0200F6A0, sizeof(data_0200F6A0));
                 data_0200F6A0.y = data_0200F6A0.x = -1;
                 SAVE_STATE(); s->phase.current = 33;
                 break;
@@ -1218,13 +1218,13 @@ u32 func_08092784(void *object, u16 first, u16 second)
         }
         break;
     case 85:
-        func_08024ABC(&g_state_0200F390.cursor, 3);
+        func_08024ABC(&gTitleResult.cursor, 3);
         s->phase.current = 86;
         break;
     case 86:
         if (second & 2)
             break;
-        func_08024ABC(&g_state_0200F390.cursor, 0);
+        func_08024ABC(&gTitleResult.cursor, 0);
         s->selection3 = s->selection2 = s->selection = -1;
         POP_STATE();
         break;
@@ -1232,7 +1232,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
         func_080A9548();
         if (!func_080A9588())
             break;
-        func_08024ABC(&g_state_0200F390.cursor, 0);
+        func_08024ABC(&gTitleResult.cursor, 0);
         s->phase.current = 102;
         SAVE_STATE(); s->phase.current = 33;
         break;
@@ -1249,13 +1249,13 @@ u32 func_08092784(void *object, u16 first, u16 second)
         if (s->action == 2) {
             switch (func_080254A0() - 1) {
             case 0:
-                g_state_0200F390.mode = 1;
+                gTitleResult.mode = 1;
                 s->action = 0;
                 SAVE_STATE(); s->phase.current = 104;
                 s->other = 0;
                 break;
             case 1: case 3:
-                g_state_0200F390.mode = 1;
+                gTitleResult.mode = 1;
                 SAVE_STATE(); s->phase.current = 105;
                 break;
             case 4:
@@ -1266,14 +1266,14 @@ u32 func_08092784(void *object, u16 first, u16 second)
                 s->phase.current = 120;
                 break;
             case 2:
-                g_state_0200F390.mode = 1;
+                gTitleResult.mode = 1;
                 s->action = 0;
                 SAVE_STATE(); s->phase.current = 105;
                 break;
             }
         } else if (!s->action) {
-            func_08024ABC(&g_state_0200F390.cursor, 1);
-            g_callbacks_0836D4B8[0](&data_0200F6A0, sizeof(data_0200F6A0));
+            func_08024ABC(&gTitleResult.cursor, 1);
+            gClearBytes[0](&data_0200F6A0, sizeof(data_0200F6A0));
             data_0200F6A0.y = data_0200F6A0.x = -1;
             func_08092638(s->actor, CURSOR_TILE->x, CURSOR_TILE->y);
             func_080A9528();
@@ -1284,9 +1284,9 @@ u32 func_08092784(void *object, u16 first, u16 second)
     case 105: {
         s32 result;
 
-        if (g_state_0200F390.mode & 0x80) {
+        if (gTitleResult.mode & 0x80) {
             s->action = 1;
-            g_state_0200F390.mode = 0;
+            gTitleResult.mode = 0;
             if (!(s->flags & 0x400)) {
                 func_08025448(1);
                 POP_STATE();
@@ -1298,12 +1298,12 @@ u32 func_08092784(void *object, u16 first, u16 second)
             SAVE_STATE(); s->phase.current = 71;
             break;
         }
-        if (g_state_0200F390.mode)
+        if (gTitleResult.mode)
             break;
         result = (s8)func_08025560();
         if (result < 0) {
             s->action = 1;
-            g_state_0200F390.mode = 0;
+            gTitleResult.mode = 0;
             if (!(s->flags & 0x400)) {
                 func_08025448(1);
                 POP_STATE();
@@ -1329,7 +1329,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
             SAVE_STATE(); s->phase.current = 117;
             func_080C15C0();
             func_080C1AD4(s->message_id);
-            func_080C1980(*func_08002830());
+            func_080C1980(*GetRandomSeed());
             func_080C19BC(1);
             func_080C17B8();
             SAVE_STATE(); s->phase.current = 42;
@@ -1349,11 +1349,11 @@ u32 func_08092784(void *object, u16 first, u16 second)
             SAVE_STATE(); s->phase.current = 21;
             break;
         }
-        if (g_state_0200F390.mode & 0x80) {
+        if (gTitleResult.mode & 0x80) {
             s->other = func_08099560(s->actor, record);
             FOCUS_ON_UNIT(s->other);
             s->action = 1;
-            g_state_0200F390.mode = 0;
+            gTitleResult.mode = 0;
             if (!(s->flags & 0x400)) {
                 func_08025448(1);
                 POP_STATE();
@@ -1365,15 +1365,15 @@ u32 func_08092784(void *object, u16 first, u16 second)
             SAVE_STATE(); s->phase.current = 71;
             break;
         }
-        if (g_state_0200F390.mode)
+        if (gTitleResult.mode)
             break;
         s->other = func_08099560(s->actor, record);
         FOCUS_ON_UNIT(s->other);
         func_080A9528();
         POP_STATE();
         POP_STATE();
-        func_08024ABC(&g_state_0200F390.cursor, 1);
-        g_callbacks_0836D4B8[0](&data_0200F6A0, sizeof(data_0200F6A0));
+        func_08024ABC(&gTitleResult.cursor, 1);
+        gClearBytes[0](&data_0200F6A0, sizeof(data_0200F6A0));
         data_0200F6A0.y = data_0200F6A0.x = -1;
         break;
     }
@@ -1407,9 +1407,9 @@ u32 func_08092784(void *object, u16 first, u16 second)
         func_0802966C();
         break;
     case 126:
-        func_08009AFC(0xaa);
+        QueueStoryScene(0xaa);
         s->flags &= ~0xc0;
-        func_08009FD0();
+        StartQueuedStoryScene();
         s->phase.current = 7;
         break;
     case 120:
@@ -1426,8 +1426,8 @@ u32 func_08092784(void *object, u16 first, u16 second)
             }
         case 2:
             func_080BD340(s->system_menu);
-            func_08024ABC(&g_state_0200F390.cursor, 1);
-            g_callbacks_0836D4B8[0](&data_0200F6A0, sizeof(data_0200F6A0));
+            func_08024ABC(&gTitleResult.cursor, 1);
+            gClearBytes[0](&data_0200F6A0, sizeof(data_0200F6A0));
             data_0200F6A0.y = data_0200F6A0.x = -1;
             func_08092638(s->actor, CURSOR_TILE->x, CURSOR_TILE->y);
             func_080A9528();
@@ -1451,9 +1451,9 @@ u32 func_08092784(void *object, u16 first, u16 second)
         POP_STATE();
         break;
     case 71:
-        func_08024ABC(&g_state_0200F390.cursor, 1);
+        func_08024ABC(&gTitleResult.cursor, 1);
         func_080A9528();
-        g_callbacks_0836D4B8[0](&data_0200F6A0, sizeof(data_0200F6A0));
+        gClearBytes[0](&data_0200F6A0, sizeof(data_0200F6A0));
         data_0200F6A0.y = data_0200F6A0.x = -1;
         POP_STATE();
         break;
@@ -1476,12 +1476,12 @@ u32 func_08092784(void *object, u16 first, u16 second)
         switch (func_0809A900(s->actor)) {
         case 1:
             g_state_02000000.flags |= 1;
-            s->outcome_menu = func_0809185C(g_state_0200F390.cursor.flags & 0x10 ? 0x80 : 0);
+            s->outcome_menu = func_0809185C(gTitleResult.cursor.flags & 0x10 ? 0x80 : 0);
             SAVE_STATE(); s->phase.current = 109;
             break;
         case 2:
             g_state_02000000.flags &= ~1;
-            s->outcome_menu = func_0809185C(g_state_0200F390.cursor.flags & 0x10 ? 0x81 : 1);
+            s->outcome_menu = func_0809185C(gTitleResult.cursor.flags & 0x10 ? 0x81 : 1);
             SAVE_STATE(); s->phase.current = 109;
             break;
         case 3:
@@ -1501,18 +1501,18 @@ u32 func_08092784(void *object, u16 first, u16 second)
             break;
         func_08092288(s->transition);
         func_0809A950(g_state_02000080, 0x18);
-        g_state_0200F390.cursor.flags &= 0xfff7;
+        gTitleResult.cursor.flags &= 0xfff7;
         s->phase.current = 110;
         break;
     case 109:
         if (func_08091930(s->outcome_menu, first, second))
             break;
         func_080917F8(s->outcome_menu);
-        g_state_0200F390.cursor.flags &= 0xfff7;
+        gTitleResult.cursor.flags &= 0xfff7;
         s->phase.current = 110;
         break;
     case 87:
-        func_08024ABC(&g_state_0200F390.cursor, 3);
+        func_08024ABC(&gTitleResult.cursor, 3);
         s->phase.current = 88;
         break;
     case 88:
@@ -1556,7 +1556,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
                 func_080B7EDC(s->ability_menu, &s->chain_x[s->chain_index], &s->chain_y[s->chain_index]);
                 if (!s->chain_index) {
                     s->chain_index++;
-                    g_state_0200F390.cursor.flags |= 0x40;
+                    gTitleResult.cursor.flags |= 0x40;
                     func_080B7E7C(s->ability_menu);
                     s->ability_menu = 0;
                     POP_STATE();
@@ -1588,7 +1588,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
             if (s->ability == 0x21 || (s->ability && func_080CCD50(s->ability, 0x1b)) || s->ability == 0x109) {
                 func_080A9548();
                 s->chain_index = 0;
-                g_state_0200F390.cursor.flags &= 0xffbf;
+                gTitleResult.cursor.flags &= 0xffbf;
             } else {
                 func_080A9528();
             }
@@ -1600,7 +1600,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
         break;
     case 46:
         func_080C71B4(7);
-        func_08024ABC(&g_state_0200F390.cursor, 0);
+        func_08024ABC(&gTitleResult.cursor, 0);
         func_080A8288(s->current, -1, -1, -1, s->current->direction);
         s->phase.current = 47;
         break;
@@ -1683,7 +1683,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
     case 50:
         func_080C71B4(2);
     case 51:
-        func_08005028();
+        ResetLinkPhrase();
         POP_STATE();
         break;
     case 52:
@@ -1694,7 +1694,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
         s->phase.current = 53;
         break;
     case 53:
-        if ((data_030028A0.mode & 0xFFFF) != 0x101 || data_030028A0.type != 3)
+        if ((gLink.mode & 0xFFFF) != 0x101 || gLink.type != 3)
             break;
         s->frame_delay = 0;
         s->phase.current = 54;
@@ -1720,7 +1720,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
             func_080C1A04(j, s->chain_ability[j], s->chain_x[j], s->chain_y[j]);
         func_080C1654(s->target_x, s->target_y, s->ability, s->ability_argument, (s->flags >> 1) & 1);
         func_080C1748();
-        func_080C1980(*func_08002830());
+        func_080C1980(*GetRandomSeed());
         s->saved_random = func_080C1994();
         func_080C19BC(2);
         func_080C17B8();
@@ -1760,8 +1760,8 @@ u32 func_08092784(void *object, u16 first, u16 second)
         func_08099E68(s->current, s->current->x >> 5, s->current->y >> 5);
     case 58:
         if (func_080C95A8(13)) {
-            *func_08002830() = func_080C1994();
-            s->saved_random = *func_08002830();
+            *GetRandomSeed() = func_080C1994();
+            s->saved_random = *GetRandomSeed();
         }
         func_080CDEA4(s->current->record, 0);
         s->current->appearance &= ~0x20000;
@@ -1778,7 +1778,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
                 func_080A8264(s->ability_effect);
         }
         if (func_080C95A8(13))
-            func_080C1980(*func_08002830());
+            func_080C1980(*GetRandomSeed());
         func_0809993C(s->actor, 1);
         if (s->flags & 0x20)
             s->current->record->unknown_d6 = 0;
@@ -1794,7 +1794,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
         SAVE_STATE(); s->phase.current = 59;
         break;
     case 59:
-        if ((data_030028A0.mode & 0xFFFF) != 0x101 || data_030028A0.type != 3)
+        if ((gLink.mode & 0xFFFF) != 0x101 || gLink.type != 3)
             break;
         if (s->delay > 0) {
             s->delay--;
@@ -2016,7 +2016,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
     case 38:
         func_080C9574(4, 0);
         FOCUS_ON_UNIT(s->current);
-        func_08024ABC(&g_state_0200F390.cursor, 1);
+        func_08024ABC(&gTitleResult.cursor, 1);
         func_080B7F4C();
         s->phase.current = 39;
         break;
@@ -2025,16 +2025,16 @@ u32 func_08092784(void *object, u16 first, u16 second)
             func_0802D704(func_0802D72C(1));
             func_0802D704(func_0802D72C(0));
             s->other = s->current;
-            func_08141540(104);
+            PlaySound(104);
             if (CURSOR_TILE->x == s->current->record->x &&
                 CURSOR_TILE->y == s->current->record->y) {
-                func_08024ABC(&g_state_0200F390.cursor, 4);
+                func_08024ABC(&gTitleResult.cursor, 4);
                 POP_STATE();
                 SAVE_STATE(); s->phase.current = 21;
                 SAVE_STATE(); s->phase.current = 79;
             } else {
                 s->phase.current = 38;
-                func_08024ABC(&g_state_0200F390.cursor, 0);
+                func_08024ABC(&gTitleResult.cursor, 0);
                 SAVE_STATE(); s->phase.current = 21;
             }
             break;
@@ -2042,7 +2042,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
         if (first & 1) {
             if (!func_08099FB0(s->current, (s8)CURSOR_TILE->x,
                                          (s8)CURSOR_TILE->y)) {
-                func_08141540(106);
+                PlaySound(106);
                 break;
             }
             s->target_x = CURSOR_TILE->x;
@@ -2051,10 +2051,10 @@ u32 func_08092784(void *object, u16 first, u16 second)
             func_0802D704(func_0802D72C(0));
             if (CURSOR_TILE->x == s->current->record->x &&
                 CURSOR_TILE->y == s->current->record->y) {
-                func_08141540(100);
+                PlaySound(100);
                 func_0802D704(func_0802D72C(1));
                 func_0802D704(func_0802D72C(0));
-                func_08024ABC(&g_state_0200F390.cursor, 4);
+                func_08024ABC(&gTitleResult.cursor, 4);
                 s->other = s->current;
                 if (CURSOR_TILE->x == s->current->record->x &&
                     CURSOR_TILE->y == s->current->record->y) {
@@ -2068,7 +2068,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
             }
             s->path_count = func_0809A604(s->current, CURSOR_TILE->x, CURSOR_TILE->y,
                               (u32)func_080CA3EC(s->current->record) / 10, s->path);
-            func_08024ABC(&g_state_0200F390.cursor, 0);
+            func_08024ABC(&gTitleResult.cursor, 0);
             s->other = s->current;
             s->phase.current = 38;
             SAVE_STATE(); s->phase.current = 21;
@@ -2088,7 +2088,7 @@ u32 func_08092784(void *object, u16 first, u16 second)
             SAVE_STATE(); s->phase.current = 44;
             SAVE_STATE(); s->phase.current = 21;
             SAVE_STATE(); s->phase.current = 99;
-            func_08141540(100);
+            PlaySound(100);
             break;
         }
         func_080B5880(s->actor, CURSOR_TILE->x, CURSOR_TILE->y);

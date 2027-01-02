@@ -50,12 +50,12 @@ typedef struct {
     u16 repeated;
 } InputState;
 
-extern InputState data_03000000;
+extern InputState gKeys;
 extern MenuState *data_03002818;
 extern u16 GetListIndex(MenuList *list, u32 row);
 extern u16 CountVisibleListRows(MenuList *list);
 extern u8 CanScrollList(MenuList *list, u16 direction);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 extern void func_08081D28(u32 index, u8 option, s8 row, u8 refresh);
 
 /* The target forms the cursor's address (record + 0x98) at each of its four
@@ -64,15 +64,15 @@ extern void func_08081D28(u32 index, u8 option, s8 row, u8 refresh);
 
 s32 func_08081DEC(u32 index)
 {
-    if (data_03000000.pressed == 4) {
+    if (gKeys.pressed == 4) {
         s8 selected = GetListIndex(&data_03002818->records[index].list, RECORD_CURSOR(index)->row);
 
         if ((data_03002818->records[index].value =
              data_03002818->records[index].primary->entries[selected].value) != 0)
             return 10;
-        func_08141540(0x6A);
+        PlaySound(0x6A);
     }
-    if (data_03000000.pressed == 1) {
+    if (gKeys.pressed == 1) {
         EntryTable *table = data_03002818->records[index].secondary;
         s8 row = RECORD_CURSOR(index)->row;
         u16 selected = GetListIndex(&data_03002818->records[index].list, row);
@@ -82,10 +82,10 @@ s32 func_08081DEC(u32 index)
             data_03002818->records[index].action = 1;
         }
     }
-    if (data_03000000.pressed == 2)
+    if (gKeys.pressed == 2)
         data_03002818->records[index].action = 2;
 
-    if (data_03000000.repeated == 0x80) {
+    if (gKeys.repeated == 0x80) {
         s8 row = RECORD_CURSOR(index)->row + 1;
 
         if (row < CountVisibleListRows(&data_03002818->records[index].list)) {
@@ -94,7 +94,7 @@ s32 func_08081DEC(u32 index)
             func_08081D28(index, 0x80, row, 1);
             return 7;
         }
-    } else if (data_03000000.repeated == 0x40) {
+    } else if (gKeys.repeated == 0x40) {
         s8 row = RECORD_CURSOR(index)->row - 1;
 
         if (row < 0) {

@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_080035A8
-.thumb_set RetailCall_080035A8, 0x080035a9
 .global RetailCall_080D35D8
 .thumb_set RetailCall_080D35D8, 0x080d35d9
 .global RetailCall_080D3E9C
@@ -32,16 +30,12 @@
 .thumb_set RetailCall_080DE10C, 0x080de10d
 .global RetailCall_080DFD8C
 .thumb_set RetailCall_080DFD8C, 0x080dfd8d
-.global RetailCall_0814186C
-.thumb_set RetailCall_0814186C, 0x0814186d
 .global gProjectedOverlay
 .set gProjectedOverlay, 0x083a72a8
 .global gProjectedSequence
 .set gProjectedSequence, 0x083a7278
 .global gSceneCoordinateEffect
 .set gSceneCoordinateEffect, 0x088f4e9c
-.global gSceneDisplay
-.set gSceneDisplay, 0x03000940
 .global gScenePrelude
 .set gScenePrelude, 0x083a7248
 .global gScenePreludeOverlay

@@ -1,11 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_08000b20
-.thumb_set RetailCall_08000b20, 0x08000b21
-.global RetailCall_08000b68
-.thumb_set RetailCall_08000b68, 0x08000b69
-.global RetailCall_080035a8
-.thumb_set RetailCall_080035a8, 0x080035a9
 .global RetailCall_0808f79c
 .thumb_set RetailCall_0808f79c, 0x0808f79d
 .global RetailCall_0808f7cc
@@ -22,8 +16,6 @@
 .thumb_set RetailCall_080d7a9c, 0x080d7a9d
 .global RetailCall_080d7ab0
 .thumb_set RetailCall_080d7ab0, 0x080d7ab1
-.global RetailCall_08141868
-.thumb_set RetailCall_08141868, 0x08141869
 .global data_0600C800
 .set data_0600C800, 0x0600c800
 .global data_0600FFC0

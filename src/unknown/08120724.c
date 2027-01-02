@@ -36,10 +36,10 @@ typedef struct {
 } State;
 
 typedef int (*TaskCallback)(Task *, TaskRequest *, void *);
-extern Task *func_08005B6C(TaskCallback callback, u16 size,
+extern Task *CreateTask(TaskCallback callback, u16 size,
                           TaskRequest *request, Task *parent);
-extern u16 *func_08005BFC(Task *task);
-extern int func_080035A8(int);
+extern u16 *GetTaskData(Task *task);
+extern int GetBackgroundDisplayBit(int);
 extern void func_080D4020(void);
 extern void func_080D3AC0(u8 enabled);
 extern void func_080D35D8(void);
@@ -47,7 +47,7 @@ extern Task *func_080E051C(Task *task);
 extern int func_0811EF58(Task *, TaskRequest *, void *);
 extern int func_0811F5E0(Task *, TaskRequest *, void *);
 extern int func_081204A8(Task *, TaskRequest *, void *);
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 
 static inline u8 IsSet(u16 value)
 {
@@ -63,37 +63,37 @@ int func_08120724(Task *parent, TaskRequest *request, State *state)
 
     switch (request->phase) {
     case 0:
-        g_control_flags_03000940.display &= ~func_080035A8(0);
-        g_control_flags_03000940.display &= ~func_080035A8(1);
-        g_control_flags_03000940.display &= ~func_080035A8(2);
-        g_control_flags_03000940.display &= ~func_080035A8(3);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(0);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(1);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
         func_080D4020();
-        data_03003860[0] = 0;
+        gPaletteBuffer[0] = 0;
         func_080D3AC0(0);
         break;
     case 1:
         func_080D35D8();
         break;
     case 0x100:
-        state->fade = func_08005B6C(func_0811EF58, 0x7C, &fade, parent);
+        state->fade = CreateTask(func_0811EF58, 0x7C, &fade, parent);
         request->phase++;
         break;
     case 0x101:
-        if (IsSet(*func_08005BFC(state->fade) &= 1)) {
-            *func_08005BFC(state->fade) &= 0x7FFF;
+        if (IsSet(*GetTaskData(state->fade) &= 1)) {
+            *GetTaskData(state->fade) &= 0x7FFF;
             request->phase++;
         }
         break;
     case 0x102:
-        if (state->first == 0 && IsSet(*func_08005BFC(state->fade) &= 2))
-            state->first = func_08005B6C(func_0811F5E0, 0x2C, &child, parent);
+        if (state->first == 0 && IsSet(*GetTaskData(state->fade) &= 2))
+            state->first = CreateTask(func_0811F5E0, 0x2C, &child, parent);
         state->fade = func_080E051C(state->fade);
         if (state->fade == 0)
             request->phase++;
         break;
     case 0x103:
-        if (state->second == 0 && IsSet(*func_08005BFC(state->first) &= 2))
-            state->second = func_08005B6C(func_081204A8, 0x44, &child, parent);
+        if (state->second == 0 && IsSet(*GetTaskData(state->first) &= 2))
+            state->second = CreateTask(func_081204A8, 0x44, &child, parent);
         state->first = func_080E051C(state->first);
         if (state->first == 0)
             request->phase++;

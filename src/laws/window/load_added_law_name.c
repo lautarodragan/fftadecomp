@@ -25,14 +25,14 @@ typedef struct {
 extern u8 IwramBytesView[] __asm__("Import_0802EC24_Bytes03003B80");
 extern u8 data_02005D30[2][0x300];
 extern Panel0802EC24 *gLawWindow;
-extern BufferCopier data_0836D4BC[];
-extern BufferInitializer g_callbacks_0836D4B8[];
+extern BufferCopier gCopyBytes[];
+extern BufferInitializer gClearBytes[];
 extern const u8 *func_080CB4E0(u32 identifier);
 extern void DrawTextLine(void *context, void *destination, const u8 *text,
                           u32 mode, u32 reset);
 extern void ArrangeAddedLawNameTiles(u8 *destination, const u8 *source);
 extern TransferRecord *NextLawWindowTransfer(void);
-extern void func_08000ADC(TransferRecord *entry, const void *source,
+extern void QueueDmaCopy32(TransferRecord *entry, const void *source,
                           void *destination, u16 words);
 extern const u8 *func_080CBABC(u32 index);
 
@@ -44,12 +44,12 @@ void LoadAddedLawName(u8 identifier)
     u8 *tiles = data_02005D30[1];
     Panel0802EC24 *panel;
 
-    g_callbacks_0836D4B8[0](text, 0x300);
+    gClearBytes[0](text, 0x300);
     DrawTextLine((u8 *)gLawWindow + 0x10, text,
                   func_080CB4E0(identifier), 0, 1);
     ArrangeAddedLawNameTiles(tiles, text);
-    func_08000ADC(NextLawWindowTransfer(), tiles, (void *)0x06015C80, 0xC0);
-    data_0836D4BC[0]((void *)IwramBytesView, func_080CBABC(0x15), 0x20);
+    QueueDmaCopy32(NextLawWindowTransfer(), tiles, (void *)0x06015C80, 0xC0);
+    gCopyBytes[0]((void *)IwramBytesView, func_080CBABC(0x15), 0x20);
 
     panel = gLawWindow;
     panel->x = 0xFF98;

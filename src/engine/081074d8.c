@@ -1,7 +1,7 @@
 #include "abi/upstream/shubshub/headers-abf21d825bd8-a36df498/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit a36df49823c136dff16ff4dca748caa6d83a113d; src/081074D8.c; SHA256 c75f4a310b887e3258cbcd23c1997632dc2a5bb6814f810813233461de62708f; original notices retained. */
 
 /* Complete [0x081074D8, 0x0810781A): 834 bytes, 378 instructions.
- * Callback of func_08005B6C, created by func_0810781C with a 0x19C-byte
+ * Callback of CreateTask, created by func_0810781C with a 0x19C-byte
  * state.  Its twin is func_08107DA8: the two compile to the same code and
  * differ only in their offset table, the sprite's tile and palette, the
  * target's height offset and the closing sequence. */
@@ -45,7 +45,7 @@ extern const u8 data_08149E5C[];
 extern const u8 data_08507114[];
 extern const u8 data_083A0D20[];
 
-extern void *func_081443FC(void *destination, const void *source, u32 byte_count);
+extern void *memcpy(void *destination, const void *source, u32 byte_count);
 extern Struct080DBD5C *func_080DD47C(void *actor);
 extern s8 func_080DBC88(Struct080DBD5C *object);
 extern void func_080D8B7C(void *actor, s16 *x, s16 *y, s16 *z);
@@ -56,8 +56,8 @@ extern void *func_080D5E80(const void *header, u16 index, s16 x, s16 y, s16 z,
 extern void func_08010884(void *object, u8 hidden);
 extern void SetSpriteVisible(void *object, u8 visible);
 extern void SetSpriteRepeatCount(void *object, s16 flag);
-extern u16 func_08141898(u32 value);
-extern s32 func_08141870(s32 numerator, s32 denominator);
+extern u16 Sqrt(u32 value);
+extern s32 Div(s32 numerator, s32 denominator);
 extern void *func_080D6238(void *scene, const Position *from, const Position *to,
                            u16 delay, u16 duration, s16 *x, s16 *y, s16 *z,
                            u16 behavior, void *parent);
@@ -82,7 +82,7 @@ static inline void place(int facing, int mode, const Position *base,
 {
     Position table[2][4];
 
-    func_081443FC(table, data_08149E5C, sizeof(table));
+    memcpy(table, data_08149E5C, sizeof(table));
     out->x = base->x + table[mode][facing].x;
     out->y = base->y + table[mode][facing].y;
     out->z = base->z + table[mode][facing].z;
@@ -105,7 +105,7 @@ static inline void *create(u16 facing, u16 mode, const Position *base)
     return object;
 }
 
-/* The same distance code (two square roots through func_08141898) is
+/* The same distance code (two square roots through Sqrt) is
  * inlined in func_081023E8 (0x08102568-0x081025BC) and func_080FDF90, and in
  * the twin func_08107DA8, each followed by its own duration clamp. */
 static inline s32 distance(const Position *from, const Position *to)
@@ -119,12 +119,12 @@ static inline s32 distance(const Position *from, const Position *to)
     square = dx * dx;
     square += dz * dz;
     square <<= 8;
-    length = func_08141898(square);
+    length = Sqrt(square);
     length >>= 4;
     square = length * length;
     square += dy * dy;
     square <<= 8;
-    length = func_08141898(square);
+    length = Sqrt(square);
     length >>= 4;
     return length;
 }
@@ -135,7 +135,7 @@ static inline s32 distance(const Position *from, const Position *to)
  * func_08107DA8; func_080FDF90 clamps its distance differently. */
 static inline u8 travel(const Position *to, const Position *from)
 {
-    u8 duration = func_08141870(distance(from, to), 5);
+    u8 duration = Div(distance(from, to), 5);
 
     duration += 12;
     if (duration < 3)

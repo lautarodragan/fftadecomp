@@ -36,8 +36,6 @@
 .thumb_set InitializeDirection, 0x80a8289
 .global PendingEffect
 .thumb_set PendingEffect, 0x80b4c91
-.global PlaySound
-.thumb_set PlaySound, 0x8141541
 .global PollCoordinateTransition
 .thumb_set PollCoordinateTransition, 0x8096f7d
 .global PreparePairTasks
@@ -90,5 +88,3 @@
 .thumb_set PollDirection, 0x80a82c1
 .global QueryCursorUnitFlags
 .thumb_set QueryCursorUnitFlags, 0x809de01
-.global data_0200F390
-.set data_0200F390, 0x0200F390

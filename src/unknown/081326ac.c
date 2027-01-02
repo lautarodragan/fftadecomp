@@ -36,7 +36,7 @@ typedef struct {
 #define ApplicationClear(destination, count) \
     (*(void (**)(void *, u32))ADDRESS_0836D4B8)((destination), (count))
 
-u32 IP03_RandomWord(void);
+u32 NextRandom(void);
 void * RetailCall_08022840(u32 bytes);
 void RetailCall_08022854(void *allocation);
 void SetLawsOfTheDay(u32 choice);
@@ -148,12 +148,12 @@ u32 EffectApplicationCall_08132E2C(void *unit, void *abilities, u32 count, u32 *
 void EffectApplicationCall_0813325C(volatile ApplicationContext *context);
 u32 EffectResolutionCall_08133A58(void *unit, u32 effect);
 u32 EffectApplicationCall_08133CC8(void *output, void *unit);
-s32 IT03_SignedRemainder(s32 numerator, s32 denominator);
+s32 __modsi3(s32 numerator, s32 denominator);
 
 #endif
 
 /* Source ASM calls this Thumb entry with no arguments. */
-extern u32 RetailCall_08002804(void);
+extern u32 NextRandom(void);
 
 
 /* Keep each threshold block in the source order and lifetime observed in the
@@ -179,8 +179,8 @@ void EffectCallback_001326AC(ApplicationContext *context)
         s32 threshold;
     threshold = (s32)(EffectResolutionCall_0812F008(
         context->actor, context->affected, 51) * 10U);
-    random_value = (s16)RetailCall_08002804();
-    roll = (s16)IT03_SignedRemainder((s32)random_value, 1001);
+    random_value = (s16)NextRandom();
+    roll = (s16)__modsi3((s32)random_value, 1001);
     if (threshold >= roll) {
         successful_effects = (u8)(successful_effects + 1);
         EffectApplicationCall_08131DD4(context, 22);
@@ -194,8 +194,8 @@ void EffectCallback_001326AC(ApplicationContext *context)
         s32 threshold;
     threshold = (s32)(EffectResolutionCall_0812F008(
         context->actor, context->affected, 35) * 10U);
-    random_value = (s16)RetailCall_08002804();
-    roll = (s16)IT03_SignedRemainder((s32)random_value, 1001);
+    random_value = (s16)NextRandom();
+    roll = (s16)__modsi3((s32)random_value, 1001);
     if (threshold >= roll) {
         successful_effects = (u8)(successful_effects + 1);
         EffectApplicationCall_08131DD4(context, 10);
@@ -209,8 +209,8 @@ void EffectCallback_001326AC(ApplicationContext *context)
         s32 threshold;
     threshold = (s32)(EffectResolutionCall_0812F008(
         context->actor, context->affected, 41) * 10U);
-    random_value = (s16)RetailCall_08002804();
-    roll = (s16)IT03_SignedRemainder((s32)random_value, 1001);
+    random_value = (s16)NextRandom();
+    roll = (s16)__modsi3((s32)random_value, 1001);
     if (threshold >= roll) {
         successful_effects = (u8)(successful_effects + 1);
         EffectApplicationCall_08131DD4(context, 28);
@@ -224,8 +224,8 @@ void EffectCallback_001326AC(ApplicationContext *context)
         s32 threshold;
     threshold = (s32)(EffectResolutionCall_0812F008(
         context->actor, context->affected, 56) * 10U);
-    random_value = (s16)RetailCall_08002804();
-    roll = (s16)IT03_SignedRemainder((s32)random_value, 1001);
+    random_value = (s16)NextRandom();
+    roll = (s16)__modsi3((s32)random_value, 1001);
     if (threshold >= roll) {
         successful_effects = (u8)(successful_effects + 1);
         EffectApplicationCall_08131DD4(context, 27);
@@ -239,8 +239,8 @@ void EffectCallback_001326AC(ApplicationContext *context)
         s32 threshold;
     threshold = (s32)(EffectResolutionCall_0812F008(
         context->actor, context->affected, 12) * 10U);
-    random_value = (s16)RetailCall_08002804();
-    roll = (s16)IT03_SignedRemainder((s32)random_value, 1001);
+    random_value = (s16)NextRandom();
+    roll = (s16)__modsi3((s32)random_value, 1001);
     if (threshold >= roll) {
         successful_effects = (u8)(successful_effects + 1);
         EffectApplicationCall_08131DD4(context, 8);
@@ -254,8 +254,8 @@ void EffectCallback_001326AC(ApplicationContext *context)
         s32 threshold;
     threshold = (s32)(EffectResolutionCall_0812F008(
         context->actor, context->affected, 61) * 10U);
-    random_value = (s16)RetailCall_08002804();
-    roll = (s16)IT03_SignedRemainder((s32)random_value, 1001);
+    random_value = (s16)NextRandom();
+    roll = (s16)__modsi3((s32)random_value, 1001);
     if (threshold >= roll) {
         successful_effects = (u8)(successful_effects + 1);
         EffectApplicationCall_08131DD4(context, 9);
@@ -269,8 +269,8 @@ void EffectCallback_001326AC(ApplicationContext *context)
         s32 threshold;
     threshold = (s32)(EffectResolutionCall_0812F008(
         context->actor, context->affected, 45) * 10U);
-    random_value = (s16)RetailCall_08002804();
-    roll = (s16)IT03_SignedRemainder((s32)random_value, 1001);
+    random_value = (s16)NextRandom();
+    roll = (s16)__modsi3((s32)random_value, 1001);
     if (threshold >= roll) {
         successful_effects = (u8)(successful_effects + 1);
         EffectApplicationCall_08131DD4(context, 26);

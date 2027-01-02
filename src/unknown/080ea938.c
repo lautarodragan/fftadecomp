@@ -11,14 +11,14 @@ extern TaskNode * PollDefinitionFadeTask(TaskNode *);
 extern void PlaceDefinitionResource(const void *,u32,u32,s32,s32,u32);
 extern TaskNode * CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
 extern TaskNode * CreateDefinitionControlTask(u8,u8,u8,const void *,TaskNode *);
-extern TaskNode * CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode * CreateTask(const void *,u16,const void *,TaskNode *);
 extern TaskNode * CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
 extern void ClearRelatedRecordFlags(void *);
 extern TaskNode * PollDefinitionAuxiliary(TaskNode *);
-extern u32 IsTaskStateTwo(const TaskNode *);
+extern u32 IsTaskDone(const TaskNode *);
 extern void BeginDefinitionControlRelease(TaskNode *);
-extern u32 ReadDisplayHighMaskWord(u8);
-extern void RemoveCurrentGroupTask(TaskNode *);
+extern u32 GetBackgroundDisplayBit(u8);
+extern void DestroyTask(TaskNode *);
 extern void RemoveDefinitionControlTask(TaskNode *);
 extern u32 CountDefinitionTargets(void *,u16);
 extern TaskNode * CreateActionEffectChild(void *,u8,TaskNode *);
@@ -62,7 +62,7 @@ s32 AdvanceAuthoredOwnerFlagCountdown(TaskNode *input_parent,struct SequenceEven
   work->auxiliary=CreateDefinitionAuxiliaryTask(gAuxiliarySequence,parent);
   work->control=CreateDefinitionControlTask(3,0,8,gControlSequence,parent);
   /* Original passes untouched independent event storage; payload84 is distinct. */
-  work->child=CreateDefinitionTask(gChildEntry,84,child_event,parent);
+  work->child=CreateTask(gChildEntry,84,child_event,parent);
   work->stage=CreateDefinitionStageTask(gStageSequence,1,4,0,parent);
   work->timer=322;++event->phase;break;
  }
@@ -76,7 +76,7 @@ s32 AdvanceAuthoredOwnerFlagCountdown(TaskNode *input_parent,struct SequenceEven
   u32 previous;
   /* Unlike the guarded EA4A0 timer, zero entry wraps and is published here. */
   if(--work->timer!=0)break;
-  mask=ReadDisplayHighMaskWord(3);shadow=(u16 *)ADDRESS_03000940;
+  mask=GetBackgroundDisplayBit(3);shadow=(u16 *)ADDRESS_03000940;
   previous=*shadow;*shadow=previous&~mask;
   work->fade=CreateDefinitionFadeTask(0,30,parent);
   ClearRelatedRecordFlags(work->owner);
@@ -87,8 +87,8 @@ s32 AdvanceAuthoredOwnerFlagCountdown(TaskNode *input_parent,struct SequenceEven
   TaskNode *cleared;
   cleared=PollDefinitionFadeTask(work->fade);
   work->fade=cleared;if(cleared!=0)break;
-  if(IsTaskStateTwo(work->child)==0)break;
-  RemoveCurrentGroupTask(work->child);work->child=cleared;
+  if(IsTaskDone(work->child)==0)break;
+  DestroyTask(work->child);work->child=cleared;
   RemoveDefinitionControlTask(work->control);
   if((u8)CountDefinitionTargets(work->owner,0)==0)event->phase=2;else ++event->phase;
   break;

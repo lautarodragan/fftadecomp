@@ -48,7 +48,7 @@ extern const ScrollRegisters BackgroundScrollRegisters __asm__("data_08149AD4");
 extern const ScrollShadows BackgroundScrollShadows __asm__("data_08149AF4");
 extern void *CreateUniformScanlineTransfer(u8 mode, s16 value, u16 *reg) __asm__("func_0800CE08");
 extern void *GetScanlineTransferComponent(void *object, u8 mode, u8 index) __asm__("func_0800DA48");
-extern void FillScanlineHalfwords(const void *source, void *destination, u32 control) __asm__("func_0814186C");
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void ReleaseBufferedScanlineTransfer(void *object) __asm__("func_0800C668");
 extern void SuspendBufferedScanlineTransfer(void *object) __asm__("func_0800C6C0");
 
@@ -93,7 +93,7 @@ u32 UpdateBackgroundScanlineScrollCommand(void *task, ScrollCommand *command, Sc
                 part = 3;
             destination = GetScanlineTransferComponent(state->object, state->mode, part);
             fill = *shadows.shadows[index + i + 1];
-            FillScanlineHalfwords(&fill, destination, SCANLINE_FIXED_FILL_160_HALFWORDS);
+            CpuSet(&fill, destination, SCANLINE_FIXED_FILL_160_HALFWORDS);
         }
         break;
     }

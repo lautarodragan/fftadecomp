@@ -8,5 +8,3 @@
 .thumb_set PrepareNativeMenuRowGraphic, 0x0805fea9
 .global gNativeMenuRoot
 .set gNativeMenuRoot, 0x0200f44c
-.global gSelectionRuntimeWords
-.set gSelectionRuntimeWords, 0x030008b0

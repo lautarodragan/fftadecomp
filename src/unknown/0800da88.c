@@ -8,7 +8,7 @@
  * func_0800C64C.
  */
 extern u16 *func_0800C614(void *object);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_0800C64C(void *object);
 
 void func_0800DA88(void *object, s16 index, u8 count, const u16 *source)
@@ -18,7 +18,7 @@ void func_0800DA88(void *object, s16 index, u8 count, const u16 *source)
 
         /* CpuCopy16-style control word: (byte size >> 1) & 0x1FFFFF, the
          * shape src/08041FB4.c and src/08085558.c use for this wrapper. */
-        func_0814186C(source, values + index,
+        CpuSet(source, values + index,
                       ((count * sizeof(u16)) >> 1) & 0x1FFFFF);
         func_0800C64C(object);
     }

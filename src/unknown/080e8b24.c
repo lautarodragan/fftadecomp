@@ -15,13 +15,13 @@ extern TaskNode *PollDefinitionEffectTask(TaskNode *);
 extern u32 QueryDefinitionTargets(void *,u16,u16,TaskNode *);
 extern void ConfigureDefinitionResource(u8,u8,u8,s32,s32);
 extern TaskNode *CreateDefinitionResource(u8,const void *,u16,u16);
-extern u32 ReadDisplayHighMaskWord(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern TaskNode *CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
 extern TaskNode *CreateDefinitionPaletteTask(const void *,TaskNode *);
 extern TaskNode *CreateDefinitionSequence(const void *,u8,u16,u16,TaskNode *);
 extern u32 PollDefinitionTaskArray(TaskNode **,u16);
 extern void *GetDefinitionTargetRecord(void *,u8);
-extern TaskNode *CreateDefinitionTask(const void *,u16,const void *,TaskNode *);
+extern TaskNode *CreateTask(const void *,u16,const void *,TaskNode *);
 extern TaskNode *PollDefinitionAuxiliary(TaskNode *);
 extern TaskNode *PollDefinitionResource(TaskNode *,u8);
 extern u32 PollDefinitionPaletteArray(TaskNode **,u16);
@@ -57,7 +57,7 @@ s32 AdvanceAuthoredResourceTargetSequence(TaskNode *parent,struct SequenceEvent 
   ConfigureDefinitionResource(0,2,0,120,96);
   work->resource=CreateDefinitionResource(0,gResource,0x3c7,6);
   {
-   u32 mask=ReadDisplayHighMaskWord(2);
+   u32 mask=GetBackgroundDisplayBit(2);
    u16 *display=(u16 *)ADDRESS_03000940;
    u32 control=*display;
    /* The native fresh H0 word is the destructive OR accumulator. */
@@ -88,7 +88,7 @@ s32 AdvanceAuthoredResourceTargetSequence(TaskNode *parent,struct SequenceEvent 
   slot=((0U-pointer_snapshot)|pointer_snapshot)>>31;
   child.ordinal=work->ordinal;
   child.record=GetDefinitionTargetRecord(work->actor,work->ordinal);
-  created=CreateDefinitionTask(gChildEntry,32,&child,parent);
+  created=CreateTask(gChildEntry,32,&child,parent);
   offset=slot<<2;
   offset+=saved_base;
   *(TaskNode **)offset=created;

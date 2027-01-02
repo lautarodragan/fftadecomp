@@ -33,9 +33,9 @@ typedef struct RequestNode {
 
 extern State0801CE6C gRangeOverlay;
 extern RequestNode data_02007EB0[];
-extern void func_08141868(const void *source, void *destination, u32 control);
-extern void func_08000B68(RequestNode *entry, u32 first, void *second, u16 count);
-extern u16 func_080035A8(u8 layer);
+extern void CpuFastSet(const void *source, void *destination, u32 control);
+extern void QueueDmaFill32(RequestNode *entry, u32 first, void *second, u16 count);
+extern u16 GetBackgroundDisplayBit(u8 layer);
 
 void UpdateRangeOverlay(void)
 {
@@ -47,8 +47,8 @@ void UpdateRangeOverlay(void)
     {
         u32 word = fill;
 
-        func_08141868(&word, state->destination, 0x01000800);
-        func_08000B68(&data_02007EB0[0], fill, state->first_request, 0x200);
+        CpuFastSet(&word, state->destination, 0x01000800);
+        QueueDmaFill32(&data_02007EB0[0], fill, state->first_request, 0x200);
         state->mode = 1;
         break;
     }
@@ -56,14 +56,14 @@ void UpdateRangeOverlay(void)
     {
         u32 word = fill;
 
-        func_08141868(&word, state->destination + 0x2000, 0x01000800);
-        func_08000B68(&data_02007EB0[1], fill, state->second_request, 0x200);
+        CpuFastSet(&word, state->destination + 0x2000, 0x01000800);
+        QueueDmaFill32(&data_02007EB0[1], fill, state->second_request, 0x200);
         state->mode = 2;
         break;
     }
     case 2:
-        g_control_flags_03000940.display |= func_080035A8(1);
-        g_control_flags_03000940.display |= func_080035A8(0);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(1);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(0);
         state->mode = 3;
         break;
     }

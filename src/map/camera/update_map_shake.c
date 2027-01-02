@@ -40,7 +40,7 @@ struct Control0801DE88 {
 extern struct State0801DE88 gMapShake;
 extern struct Second0801DE88 data_0200815C;
 extern struct Control0801DE88 gMapView;
-extern s16 func_08002804(void);
+extern s16 NextRandom(void);
 
 void UpdateMapShake(void)
 {
@@ -58,7 +58,7 @@ void UpdateMapShake(void)
         }
         if (first->value2 != 0) {
             int range = first->value2 * 2;
-            u16 value = func_08002804() % (range + 1);
+            u16 value = NextRandom() % (range + 1);
             s16 delta = value - first->value2;
             gMapView.x += delta;
         }
@@ -76,7 +76,7 @@ void UpdateMapShake(void)
         }
         if (second->parameters.value2 != 0) {
             int range = second->parameters.value2 * 2;
-            u16 value = func_08002804() % (range + 1);
+            u16 value = NextRandom() % (range + 1);
             s16 delta = value - second->parameters.value2;
             gMapView.y += delta;
         }

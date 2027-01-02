@@ -41,10 +41,10 @@ extern const u8 data_083A9CA4[];
 extern void CopyText(void *, const void *);
 extern void WriteZeroPaddedNumber(void *, u32, u32);
 extern void DrawTextLine(void *, void *, const void *, u32, u32);
-extern void *func_08005B28(u32);
-extern void func_08005318(const void *, void *, u32, u32);
-extern void func_0814186C(const void *, void *, u32);
-extern void func_08005B40(void *);
+extern void *AllocateTaskMemory(u32);
+extern void DecodeDictionaryEntries(const void *, void *, u32, u32);
+extern void CpuSet(const void *, void *, u32);
+extern void FreeTaskMemory(void *);
 
 /* Complete [0x080675A0, 0x080676F8): 344 bytes, 155 instructions. */
 void func_080675A0(State080675A0 *state, void *context, u8 *tiles, u16 index)
@@ -76,10 +76,10 @@ void func_080675A0(State080675A0 *state, void *context, u8 *tiles, u16 index)
     tiles += 0x40;
     if (digits == 2 || digits == 3)
         tiles += 0x40;
-    temporary = func_08005B28(0x40);
-    func_08005318(data_083A9CA4, temporary, 0x20, 1);
-    func_0814186C(temporary, tiles, 0x20);
-    func_08005B40(temporary);
+    temporary = AllocateTaskMemory(0x40);
+    DecodeDictionaryEntries(data_083A9CA4, temporary, 0x20, 1);
+    CpuSet(temporary, tiles, 0x20);
+    FreeTaskMemory(temporary);
 
     tiles += 0x40;
     digits = entry->second <= 9 ? 1 : 2;

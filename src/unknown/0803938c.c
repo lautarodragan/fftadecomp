@@ -2,13 +2,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 struct MenuSelection { u8 opaque[0xf1c]; u8 count; u8 opaque1[2]; u8 selected; u8 mirror; };
 extern struct MenuSelection *gMenuSelection;
-extern u16 gMenuKeys[];
+extern u16 gKeys[];
 
 unsigned StepMenuSelection(unsigned unused0,void *unused1,unsigned unused2,unsigned flags)
 {
     unsigned result=0;
     if(flags&1) {
-        unsigned keys=gMenuKeys[2]&192;
+        unsigned keys=gKeys[2]&192;
         if(keys&128) {
             unsigned next=gMenuSelection->selected+1;
             struct MenuSelection *context;

@@ -17,13 +17,13 @@ struct SelectionStartTemplate {
     u16 unknown_tail[3];
 };
 extern struct ManagedSelectionView *gManagedSelection;
-extern struct TaskNode *CreateTaskNode(struct TaskGroup *, TaskCallback, u32,
+extern struct TaskNode *CreateTaskIn(struct TaskGroup *, TaskCallback, u32,
                                        const u32 *, struct TaskNode *);
 extern u32 CheckSavedSelectionEligibility(struct TaskNode *, u16 *, u8 *);
 extern u32 RunSelectionController(struct TaskNode *, u16 *, u8 *);
 extern void PrepareSelectionDisplay(u32 ignored_mode_index);
 extern const u8 *GetSelectionPalette(u8 index);
-extern void (*gCopySelectionBytes)(void *, const void *, u32);
+extern void (*gCopyBytes)(void *, const void *, u32);
 extern u16 gSelectionPaletteColor;
 
 typedef char template_size_check[sizeof(struct SelectionStartTemplate) == 28 ? 1 : -1];
@@ -36,7 +36,7 @@ void BeginManagedSelectionMode(u8 mode, struct TaskNode *parent)
     gManagedSelection->result = 0;
     if (mode == 17) {
         /* The original special branch supplies an uninitialized template. */
-        CreateTaskNode(gManagedSelection->group, CheckSavedSelectionEligibility,
+        CreateTaskIn(gManagedSelection->group, CheckSavedSelectionEligibility,
                        164, (const u32 *)&request, parent);
     } else {
         u32 mode_index;
@@ -48,13 +48,13 @@ void BeginManagedSelectionMode(u8 mode, struct TaskNode *parent)
         request_fields->mode_index = mode_index;
         /* This callee ignores R0; preserve the observed full caller value. */
         PrepareSelectionDisplay(mode_index);
-        copy_service = &gCopySelectionBytes;
+        copy_service = &gCopyBytes;
         destination = &gSelectionPaletteColor;
         /* The native frame retains these addresses across the palette query;
          * the callback itself is still read only after that query returns. */
         palette = GetSelectionPalette(12);
         (*copy_service)(destination, palette + 24, 2);
-        CreateTaskNode(gManagedSelection->group, RunSelectionController,
+        CreateTaskIn(gManagedSelection->group, RunSelectionController,
                        164, (const u32 *)&request, parent);
     }
 }

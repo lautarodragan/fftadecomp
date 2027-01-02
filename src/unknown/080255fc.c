@@ -29,7 +29,7 @@ typedef struct {
 } MenuState;
 
 extern MenuControl *data_0200F438;
-extern MenuState g_state_0200F390;
+extern MenuState gTitleResult;
 
 void func_080255FC(u8 index)
 {
@@ -54,7 +54,7 @@ void func_080255FC(u8 index)
                 position->top = 0;
                 position->row = 0;
             }
-            g_state_0200F390.flags &= ~0x20;
+            gTitleResult.flags &= ~0x20;
         } else if (index == 2) {
             data_0200F438->selected = 0;
         }

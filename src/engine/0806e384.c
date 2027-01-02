@@ -41,11 +41,11 @@ typedef struct {
 typedef void (*Callback0806E384)(void *);
 
 extern Root0806E384 *data_0200F428;
-extern Display0806E384 data_030008B0;
+extern Display0806E384 gBackground2;
 extern u8 data_0600C800[];
 extern u16 func_080CC7F8(Item0806E384 *output, u8 selector);
 extern void InitializeMenuListForWindow(void *window, const void *content, u16 tile, u16 count);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void InitializeMenuCursors(void *window, Callback0806E384 draw, Callback0806E384 cursor);
 extern void func_0806EB48(void *cursor);
 extern void func_0806E170(u16 top, u8 row, u8 mode);
@@ -58,13 +58,13 @@ void func_0806E384(u8 entry, u8 position, u8 row)
 
     data_0200F428->count = func_080CC7F8(data_0200F428->items, entry);
     InitializeMenuListForWindow(data_0200F428->window, data_0200F428->content,
-                  (data_0600C800 - data_030008B0.destination) / 32,
+                  (data_0600C800 - gBackground2.destination) / 32,
                   data_0200F428->count);
     grid = &data_0200F428->grid;
     /* CpuFill16(0, grid->buffer, width * height << 2): the byte size,
      * halved to halfwords; the * 2 and * 4 spellings give other bytes. */
     fill = 0;
-    func_0814186C(&fill, grid->buffer,
+    CpuSet(&fill, grid->buffer,
                   ((grid->width * grid->height << 2) / 2 & 0x1FFFFF) | 0x01000000);
     InitializeMenuCursors(data_0200F428->window, func_0806EB48, 0);
     if (data_0200F428->count <= position + 4) {

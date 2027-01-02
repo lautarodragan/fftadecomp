@@ -29,7 +29,7 @@ typedef struct {
 } TileRenderer;
 
 extern TileRenderer data_030009E0[];
-extern void func_08000F48(const u16 *source, u16 *destination, u16 count);
+extern void DmaCopy16(const u16 *source, u16 *destination, u16 count);
 
 /* Complete target: 0x0808ADD4..0x0808B0EE, 794 bytes. */
 void func_0808ADD4(u32 index, s32 height, s32 width)
@@ -79,12 +79,12 @@ void func_0808ADD4(u32 index, s32 height, s32 width)
     }
 
     if ((data_030009E0[index].mode & 3) == 0) {
-        func_08000F48(source_first, destination_first, count);
-        func_08000F48(source_second, destination_second, count);
+        DmaCopy16(source_first, destination_first, count);
+        DmaCopy16(source_second, destination_second, count);
     } else if ((data_030009E0[index].mode & 3) == 1) {
-        func_08000F48(source_second, destination_second, data_030009E0[index].width);
+        DmaCopy16(source_second, destination_second, data_030009E0[index].width);
     } else if ((data_030009E0[index].mode & 3) == 2) {
-        func_08000F48(source_first, destination_first, data_030009E0[index].width);
+        DmaCopy16(source_first, destination_first, data_030009E0[index].width);
     }
 
     if (width >= data_030009E0[index].width) {
@@ -111,24 +111,24 @@ void func_0808ADD4(u32 index, s32 height, s32 width)
 
     if ((data_030009E0[index].mode & 3) == 0) {
         for (row = 0; row < height - 1; row++) {
-            func_08000F48(source_first, destination_first, count);
+            DmaCopy16(source_first, destination_first, count);
             destination_first += 32;
             source_first += data_030009E0[index].stride;
-            func_08000F48(source_second, destination_second, count);
+            DmaCopy16(source_second, destination_second, count);
             destination_second += 32;
             source_second += data_030009E0[index].stride;
         }
     } else if ((data_030009E0[index].mode & 3) == 1) {
         for (row = 0; row < height - 1; row++) {
             width = (u16)data_030009E0[index].width;
-            func_08000F48(source_second, destination_second, width);
+            DmaCopy16(source_second, destination_second, width);
             destination_second += 32;
             source_second += data_030009E0[index].stride;
         }
     } else if ((data_030009E0[index].mode & 3) == 2) {
         for (row = 0; row < height - 1; row++) {
             width = (u16)data_030009E0[index].width;
-            func_08000F48(source_first, destination_first, width);
+            DmaCopy16(source_first, destination_first, width);
             destination_first += 32;
             source_first += data_030009E0[index].stride;
         }

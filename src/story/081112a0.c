@@ -74,7 +74,7 @@ extern void func_0800BC90(u8, u8, u8);
 extern void func_0800BD24(u8, u8);
 extern void *func_080D4B64(u8, const void *, u16, u8);
 extern void *func_080D3E9C(const void *, void *);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void GetMapBackgrounds(u8 *, u8 *);
 extern void func_080DBED4(u8, u8, void *, void *);
 extern void GetMapPixelBounds(s16 *);
@@ -89,9 +89,9 @@ extern void func_0800BD90(void *);
 extern void func_080D72C8(const void *, u8, u8, s16, s16, u16, u8);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
 extern void *func_080D3AF8(void);
-extern void func_08000B20(void *, u16, u32, u16);
+extern void QueueDmaFill16(void *, u16, u32, u16);
 extern u8 *GetBackdropColors(void);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
 extern void func_080E064C(InterpolationState *);
 extern void *func_080D3F08(void *);
@@ -139,13 +139,13 @@ u32 func_081112A0(void *task, Descriptor *descriptor, Payload *payload)
         func_0800BD24(1, 0);
         payload->window = func_080D4B64(1, data_088F11D0, 0x3A2, 7);
         payload->script = func_080D3E9C(data_0894DBC0, task);
-        g_control_flags_03000940.display |= func_080035A8(3);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(3);
         descriptor->phase++;
         break;
     case 0x102:
         GetMapBackgrounds(&first_layer, &second_layer);
-        g_control_flags_03000940.display &= ~func_080035A8(first_layer);
-        g_control_flags_03000940.display &= ~func_080035A8(second_layer);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(first_layer);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(second_layer);
         func_080DBED4(0, 0, 0, 0);
         payload->map_task = create_map_task(task);
         func_080D8B18((u32)payload->map_task, (u32)&payload->rows);
@@ -170,7 +170,7 @@ u32 func_081112A0(void *task, Descriptor *descriptor, Payload *payload)
         func_080D72C8(data_088F5D28, 0, 2, 0, 0, 0, 3);
         *payload->object_out = func_080D5CC0(data_08504C6C, 0, 120, 64, 0x38F,
                                              6, 1, 0);
-        func_08000B20(func_080D3AF8(), 0x3FF, (u32)data_06007800, 0x400);
+        QueueDmaFill16(func_080D3AF8(), 0x3FF, (u32)data_06007800, 0x400);
         payload->sound_task = func_080DFD8C(data_083A33B4, 1, 4, 0, task);
         descriptor->phase++;
         break;
@@ -188,7 +188,7 @@ u32 func_081112A0(void *task, Descriptor *descriptor, Payload *payload)
          * the colour apart from its store). */
         fill_source = &fill;
         *fill_source = 0;
-        func_0814186C(fill_source, palette, 0x01000040);
+        CpuSet(fill_source, palette, 0x01000040);
         func_080E0608(&red, 0, 4, 72);
         func_080E0608(&green, 0, 14, 72);
         func_080E0608(&blue, 0, 19, 72);
@@ -201,7 +201,7 @@ u32 func_081112A0(void *task, Descriptor *descriptor, Payload *payload)
         }
         color_source = &color;
         *color_source = 0x4DC4;
-        func_0814186C(color_source, palette + 0x88, 0x01000018);
+        CpuSet(color_source, palette + 0x88, 0x01000018);
         descriptor->phase++;
         break;
     }

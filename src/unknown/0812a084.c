@@ -15,9 +15,9 @@ struct SaveNameContext {
 struct NameEvent { u16 state; u16 unknown_02; u8 *caller; u8 unknown_08[12]; u16 name_kind; };
 struct DisplayResource { u8 unknown_00[20]; void *data; };
 extern u8 PrimaryLiveName[], SecondaryLiveName[];
-extern struct DisplayResource DisplayA, DisplayB;
-extern u16 InputState[];
-extern void BiosCpuSet(const void *,void *,u32);
+extern struct DisplayResource gBackground2, gBackground3;
+extern u16 gKeys[];
+extern void CpuSet(const void *,void *,u32);
 extern void *SelectNameResource(u32);
 extern void *GetEditorResource(void);
 extern void *Allocate(u32);
@@ -25,7 +25,7 @@ extern void Free(void *);
 extern void *CreateWindow(u32);
 extern void DestroyWindow(void *);
 extern void InitializeEditor(void);
-extern u32 NameByteLength(const u8 *);
+extern u32 strlen(const u8 *);
 extern void PadEditedSaveName(u8 *);
 extern u32 UnsignedModulo(u32,u32);
 extern void LoadEditorPage(struct SaveNameContext *,u32);
@@ -61,10 +61,10 @@ u32 AdvanceSaveNameEditor(u32 unused,struct NameEvent *event,struct SaveNameCont
         u32 resource_kind;
         u8 *edited;
         if(context->name_kind!=0) {
-            BiosCpuSet(PrimaryLiveName,context->edited_name,10);
+            CpuSet(PrimaryLiveName,context->edited_name,10);
             resource_kind=15;
         } else {
-            BiosCpuSet(SecondaryLiveName,context->edited_name,10);
+            CpuSet(SecondaryLiveName,context->edited_name,10);
             resource_kind=8;
         }
         context->name_resource=SelectNameResource(resource_kind);
@@ -82,7 +82,7 @@ u32 AdvanceSaveNameEditor(u32 unused,struct NameEvent *event,struct SaveNameCont
         context->editor_flag_a=0;
         context->unknown_327=0;
         edited=context->edited_name;
-        context->name_length=NameByteLength(edited)>>1;
+        context->name_length=strlen(edited)>>1;
         PadEditedSaveName(edited);
         context->primary_cursor=0;
         context->secondary_cursor=0;
@@ -106,14 +106,14 @@ u32 AdvanceSaveNameEditor(u32 unused,struct NameEvent *event,struct SaveNameCont
         UpdateEditor(context);
         CopyEditorPage(GetEditorPage(context),(void *)0x06016300,(u8)context->page);
         CopyEditorTiles(GetEditorPage(context),context->buffer_large,(void *)0x0600a280,(u8)context->page);
-        PlaceTextTiles(DisplayA.data,2,4,21,6,32,276,11);
+        PlaceTextTiles(gBackground2.data,2,4,21,6,32,276,11);
         event->state=259;
         break;
     case 259:
         if((u8)PollEditorOpen(context)!=0) event->state=260;
         break;
     case 260:
-        if(InputState[1]&8) {
+        if(gKeys[1]&8) {
             event->state=262;
             context->phase=0;
         }
@@ -140,9 +140,9 @@ u32 AdvanceSaveNameEditor(u32 unused,struct NameEvent *event,struct SaveNameCont
         DestroyWindow(context->window);
         RestoreNameResource((u8)context->name_kind);
         fill_a=0;
-        BiosCpuSet(&fill_a,DisplayA.data,0x01000400);
+        CpuSet(&fill_a,gBackground2.data,0x01000400);
         fill_b=0;
-        BiosCpuSet(&fill_b,DisplayB.data,0x01000400);
+        CpuSet(&fill_b,gBackground3.data,0x01000400);
         RestoreDisplay();
         SetUpBackground(2,1,0,0,0,(void *)0x06008000,(void *)0x0600e000);
         SetUpBackground(3,1,1,0,0,(void *)0x06008000,(void *)0x06005000);

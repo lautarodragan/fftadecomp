@@ -19,7 +19,7 @@ extern void *func_080E03F8(void *, void *, int, int, int, void *);
 extern void *func_080E05DC(void *);
 extern void *func_080DFD8C(void *, int, int, int, void *);
 extern void *func_080DDF68(void *, void *, int, int, void *, void *, int, int, void *);
-extern void *func_08005B6C(Callback *, int, SchedulerDescriptor *, void *);
+extern void *CreateTask(Callback *, int, SchedulerDescriptor *, void *);
 extern void *func_080DD4A4(void *, int);
 extern void *func_080DD748(void *, s16 *, s16 *, int);
 extern void *func_080D6098(int, int, int, int, int, void *, void *, void *);
@@ -35,7 +35,7 @@ extern void func_080D38B4(void);
 extern void func_080D7220(void *, int, int, int, int, int);
 extern u8 func_080D3B54(void *);
 extern u8 func_080D8858(void *, int);
-extern u16 func_080035A8(int);
+extern u16 GetBackgroundDisplayBit(int);
 int func_081080EC(void *owner, Descriptor *d, State *s)
 {
     SchedulerDescriptor next;
@@ -64,7 +64,7 @@ int func_081080EC(void *owner, Descriptor *d, State *s)
         next.mode=s->mode;
         next.resource=s->input;
         next.unknown_08=(u32)&s->status;
-        s->task=func_08005B6C(func_08107DA8,0x19c,&next,owner);
+        s->task=CreateTask(func_08107DA8,0x19c,&next,owner);
         d->phase++;
         break;
     case 0x101:
@@ -87,7 +87,7 @@ int func_081080EC(void *owner, Descriptor *d, State *s)
     case 0x103:
         s->effect=func_080D3F08(s->effect); if(s->effect) break;
         s->first=func_080D4774(s->first); if(s->first) break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         s->second=func_080D4774(s->second); if(s->second) break;
         s->position=func_080D6134(s->position); if(s->position) break;
         s->closing=func_080DBA5C(s->closing); if(s->closing) break;

@@ -29,10 +29,10 @@ typedef struct {
     void *task;
 } AnimationState;
 
-extern void func_08148498(void *handle);
-extern u32 func_081485D4(void *handle);
-extern u32 func_08005BB0(void *task);
-extern void func_08005B58(void *task);
+extern void StopPaletteEffect(void *handle);
+extern u32 IsPaletteEffectFinished(void *handle);
+extern u32 IsTaskDone(void *task);
+extern void DestroyTask(void *task);
 extern void func_080D4444(AnimationState *animation);
 extern void func_080D4224(AnimationState *animation);
 
@@ -58,7 +58,7 @@ u32 func_080D449C(void *context, AnimationCommand *command, AnimationState *anim
     }
     case 1:
         if (animation->handle) {
-            func_08148498(animation->handle);
+            StopPaletteEffect(animation->handle);
             animation->handle = 0;
         }
         break;
@@ -88,13 +88,13 @@ u32 func_080D449C(void *context, AnimationCommand *command, AnimationState *anim
                     finished = 1;
                 }
             } else if (animation->handle) {
-                if (func_081485D4(animation->handle)) {
-                    func_08148498(animation->handle);
+                if (IsPaletteEffectFinished(animation->handle)) {
+                    StopPaletteEffect(animation->handle);
                     animation->handle = 0;
                     finished = 1;
                 }
-            } else if (func_08005BB0(animation->task)) {
-                func_08005B58(animation->task);
+            } else if (IsTaskDone(animation->task)) {
+                DestroyTask(animation->task);
                 animation->task = 0;
                 finished = 1;
             }

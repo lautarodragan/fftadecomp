@@ -117,25 +117,25 @@ extern const WindowShape *const data_083A2DDC[];
 extern const u8 data_083A2DC4[];
 extern const u8 data_0894B9DC[];
 extern const u8 data_088F46CC[];
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 extern u8 data_03003862[];
 extern u8 data_06008000[];
 extern u8 data_06007000[];
 
 extern u32 func_0810EC04(void *task, void *request, void *payload);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                            void *descriptor, void *parent);
 extern void GetMapPixelBounds(s16 *out);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void *func_080D3904(void);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
 extern void func_080E064C(InterpolationState *);
 extern u8 func_080E0690(InterpolationState *);
 extern void func_080D74E0(u8, u8, u8, s16, s16, void *, void *);
-extern u16 func_080035A8(u8);
-extern u16 func_080035D0(u8);
-extern void func_08003508(s16, u8);
-extern void func_08003558(s16, u8);
+extern u16 GetBackgroundDisplayBit(u8);
+extern u16 GetFirstBlendTargetBit(u8);
+extern void SetBackgroundScrollX(s16, u8);
+extern void SetBackgroundScrollY(s16, u8);
 extern void *func_080D5CC0(const void *, u16, s16, s16, u16, u8, u8, u32);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void func_080107D4(void *, s16, s16, u8);
@@ -209,9 +209,9 @@ u32 func_0810EF0C(void *owner, Request *request, State *s)
         break;
     case 0x100:
         descriptor.done = &s->done;
-        s->child = func_08005B6C(func_0810EC04, 0x2F8, &descriptor, owner);
-        func_0814186C(data_03003862, s->palette, 0x5F);
-        func_0814186C(func_080D3904(), data_03003862, 0x5F);
+        s->child = CreateTask(func_0810EC04, 0x2F8, &descriptor, owner);
+        CpuSet(data_03003862, s->palette, 0x5F);
+        CpuSet(func_080D3904(), data_03003862, 0x5F);
         s->timer = 0x21;
         request->phase++;
         break;
@@ -221,14 +221,14 @@ u32 func_0810EF0C(void *owner, Request *request, State *s)
         func_080E0608(&s->scroll, 0xE0, 0x50, 0x50);
         func_080D74E0(1, 2, 2, s->x - 0x78, s->y - s->scroll.current,
                       data_06008000, data_06007000);
-        g_control_flags_03000940.display |= func_080035A8(1);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(1);
         s->timer = 0x14;
         request->phase++;
         break;
     case 0x102:
         if (!func_080E0690(&s->scroll)) {
             func_080E064C(&s->scroll);
-            func_08003558(s->y - s->scroll.current, 1);
+            SetBackgroundScrollY(s->y - s->scroll.current, 1);
             break;
         }
         if (s->done == 0)
@@ -250,8 +250,8 @@ u32 func_0810EF0C(void *owner, Request *request, State *s)
         func_080E064C(&s->scroll);
         func_080E064C(&s->scroll_y);
         func_080E064C(&s->sprite_y);
-        func_08003508(s->x - s->scroll.current, 1);
-        func_08003558(s->y - s->scroll_y.current, 1);
+        SetBackgroundScrollX(s->x - s->scroll.current, 1);
+        SetBackgroundScrollY(s->y - s->scroll_y.current, 1);
         func_080107D4(s->sprite, 0xBA, s->sprite_y.current, 0);
         if (!func_080E0690(&s->scroll))
             break;
@@ -275,19 +275,19 @@ u32 func_0810EF0C(void *owner, Request *request, State *s)
         windows = s->windows;
         windows[0] = func_080DAB84(1, 0, 0, owner);
         windows[1] = func_080DAB84(0, 0, 0, owner);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 0xA0;
-        g_control_flags_03000940.win1h_hi = 0;
-        g_control_flags_03000940.win1h_lo = 0;
-        g_control_flags_03000940.win1v_hi = 0;
-        g_control_flags_03000940.win1v_lo = 0xA0;
-        g_control_flags_03000940.winin_lo = 0x3F;
-        g_control_flags_03000940.winin_hi = 0x3F & ~func_080035D0(3);
-        g_control_flags_03000940.winout_lo =
-            0x3F & ~(func_080035D0(2) | func_080035D0(3) | 0x20);
-        g_control_flags_03000940.display |= 0x6000;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 0xA0;
+        gDisplayRegisters.win1h_hi = 0;
+        gDisplayRegisters.win1h_lo = 0;
+        gDisplayRegisters.win1v_hi = 0;
+        gDisplayRegisters.win1v_lo = 0xA0;
+        gDisplayRegisters.winin_lo = 0x3F;
+        gDisplayRegisters.winin_hi = 0x3F & ~GetFirstBlendTargetBit(3);
+        gDisplayRegisters.winout_lo =
+            0x3F & ~(GetFirstBlendTargetBit(2) | GetFirstBlendTargetBit(3) | 0x20);
+        gDisplayRegisters.display |= 0x6000;
         s->script = func_080D3E9C(data_0894DB94, owner);
         func_080DAC40(windows[0], 0x82, 0x30, s->radius.current);
         func_080D9B98(windows[0]);
@@ -314,7 +314,7 @@ u32 func_0810EF0C(void *owner, Request *request, State *s)
         s->x_phase = 0xB;
         s->y_phase = 0xD;
         func_080E0608(&s->radius, 0xA, 3, 0x1E);
-        g_control_flags_03000940.bldy_lo = 0xC;
+        gDisplayRegisters.bldy_lo = 0xC;
         request->phase++;
         break;
     case 0x106: {
@@ -396,8 +396,8 @@ u32 func_0810EF0C(void *owner, Request *request, State *s)
 
         if (s->timer != 0) {
             if (--s->timer == 0) {
-                g_control_flags_03000940.display &= 0x9FFF;
-                g_control_flags_03000940.bldcnt_lo = 0;
+                gDisplayRegisters.display &= 0x9FFF;
+                gDisplayRegisters.bldcnt_lo = 0;
             }
         }
         s->script = func_080D3F08(s->script);
@@ -409,19 +409,19 @@ u32 func_0810EF0C(void *owner, Request *request, State *s)
         windows = s->windows;
         windows[0] = func_080DAB84(1, 0, 0, owner);
         windows[1] = func_080DAB84(0, 0, 0, owner);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 0xA0;
-        g_control_flags_03000940.win1h_hi = 0;
-        g_control_flags_03000940.win1h_lo = 0;
-        g_control_flags_03000940.win1v_hi = 0;
-        g_control_flags_03000940.win1v_lo = 0xA0;
-        g_control_flags_03000940.winin_lo = 0x3F;
-        g_control_flags_03000940.winin_hi = 0x3F & ~func_080035D0(3);
-        g_control_flags_03000940.winout_lo =
-            0x3F & ~(func_080035D0(2) | func_080035D0(3) | 0x20);
-        g_control_flags_03000940.display |= 0x6000;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 0xA0;
+        gDisplayRegisters.win1h_hi = 0;
+        gDisplayRegisters.win1h_lo = 0;
+        gDisplayRegisters.win1v_hi = 0;
+        gDisplayRegisters.win1v_lo = 0xA0;
+        gDisplayRegisters.winin_lo = 0x3F;
+        gDisplayRegisters.winin_hi = 0x3F & ~GetFirstBlendTargetBit(3);
+        gDisplayRegisters.winout_lo =
+            0x3F & ~(GetFirstBlendTargetBit(2) | GetFirstBlendTargetBit(3) | 0x20);
+        gDisplayRegisters.display |= 0x6000;
         func_080D72C8(data_088F5D1C, 0, 2, 0, 0, 0, 1);
         s->script = func_080D3E9C(data_0894D79C, owner);
         set_window_shape(windows[0], s->shape);
@@ -469,7 +469,7 @@ u32 func_0810EF0C(void *owner, Request *request, State *s)
         scroll_background(&s->bg_x, &s->bg_y, &s->bg_delay);
         if (--s->timer != 0)
             break;
-        data_03003860[0x71] = 0x7FFF;
+        gPaletteBuffer[0x71] = 0x7FFF;
         func_080D72C8(data_088F46CC, 1, 3, 0, 0, 0, 0);
         func_080E0608(&s->radius, 0, 0xD2, 0x3C);
         request->phase++;
@@ -481,8 +481,8 @@ u32 func_0810EF0C(void *owner, Request *request, State *s)
         func_080D9B98(s->windows[1]);
         if (!func_080E0690(&s->radius))
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
-        g_control_flags_03000940.display &= 0x9FFF;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+        gDisplayRegisters.display &= 0x9FFF;
         request->phase++;
         break;
     case 0x10D:
@@ -503,7 +503,7 @@ u32 func_0810EF0C(void *owner, Request *request, State *s)
             break;
         RemoveSprite(s->sprite);
         s->sprite = 0;
-        func_0814186C(s->palette, data_03003862, 0x5F);
+        CpuSet(s->palette, data_03003862, 0x5F);
         request->phase = 2;
         break;
     }

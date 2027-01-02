@@ -33,9 +33,9 @@ typedef void (*DirectionEffect)(u32 object, u32 enabled);
 extern DirectionEffect DirectionEffectSlot;
 extern const void *const DirectionIndicatorLists[];
 extern void WorldToScreen(s32 x,s32 height,s32 y,s16 *screen_x,s16 *screen_y);
-extern void DrawDirectionIndicator(const void *list,s32 x,s32 y,u32 attributes,u32 attribute_12,u32 attribute_13,u32 mirror_x,u32 mirror_y,s32 tile_offset,u32 priority,u32 palette);
+extern void DrawSprite(const void *list,s32 x,s32 y,u32 attributes,u32 attribute_12,u32 attribute_13,u32 mirror_x,u32 mirror_y,s32 tile_offset,u32 priority,u32 palette);
 extern void ApplyDirectionToNode(DirectionNode *node,u32 code,s32 direction,u32 value);
-extern void PlayDirectionSound(u32 sound);
+extern void PlaySound(u32 sound);
 
 s32 StepBattleDirectionChoice(
     DirectionChoice *choice, u32 input) __asm__("CoreFrontier_000A1BE8");
@@ -53,7 +53,7 @@ s32 StepBattleDirectionChoice(
     screen_y -= 8;
     if (choice->draw_enabled != 0) {
         for (index = 0; index < 4; ++index) {
-            DrawDirectionIndicator(DirectionIndicatorLists[index], screen_x, screen_y, 0,
+            DrawSprite(DirectionIndicatorLists[index], screen_x, screen_y, 0,
                 0, 0, 0, 0, index == (s8)choice->direction ? (s8)choice->animation_offset : 0, 0, 0);
         }
     }
@@ -67,7 +67,7 @@ s32 StepBattleDirectionChoice(
     /* Confirmation precedes both cancellation and a pending direction write.
      * The final direction load is after the observable helper calls. */
     if (pressed & DIRECTION_CHOICE_CONFIRM) {
-        PlayDirectionSound(100);
+        PlaySound(100);
         DirectionEffectSlot(choice->node->effect_target, 0);
         return (s8)choice->direction;
     }
@@ -76,12 +76,12 @@ s32 StepBattleDirectionChoice(
             ApplyDirectionToNode(choice->node, 0, (s8)choice->initial_direction, 0);
             choice->direction = choice->initial_direction;
         }
-        PlayDirectionSound(104);
+        PlaySound(104);
         DirectionEffectSlot(choice->node->effect_target, 0);
         return DIRECTION_CHOICE_CANCELLED;
     }
     if (next_direction != old_direction) {
-        PlayDirectionSound(109);
+        PlaySound(109);
         choice->direction = next_direction;
         if (choice->node != 0)
             ApplyDirectionToNode(choice->node, 0, (s8)choice->direction, 0);

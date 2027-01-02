@@ -29,7 +29,7 @@ typedef int (*TaskCallback)(void *, void *, void *);
 
 extern void *data_0200F430;
 extern int func_080D7B08(void *, void *, void *);
-extern void *func_08005954(void *, TaskCallback, u16, void *, void *);
+extern void *CreateTaskIn(void *, TaskCallback, u16, void *, void *);
 
 void *func_080D89D0(u8 a0, u8 a1, u8 a2, u8 a3, u16 a4, u16 a5,
                     void *a6, void *a7, u16 a8, u8 a9, u8 a10, u8 a11,
@@ -52,6 +52,6 @@ void *func_080D89D0(u8 a0, u8 a1, u8 a2, u8 a3, u16 a4, u16 a5,
     payload.unknown_16 = a11;
     payload.unknown_17 = a12;
     descriptor.payload = &payload;
-    return func_08005954(data_0200F430, func_080D7B08, 0x103C,
+    return CreateTaskIn(data_0200F430, func_080D7B08, 0x103C,
                          &descriptor, parent);
 }

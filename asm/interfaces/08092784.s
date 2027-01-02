@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global func_08005028
-.thumb_set func_08005028, 0x08005029
 .global func_08021854
 .thumb_set func_08021854, 0x08021855
 .global func_0802192C

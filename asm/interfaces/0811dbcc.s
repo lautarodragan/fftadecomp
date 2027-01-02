@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_080035A8
-.thumb_set RetailCall_080035A8, 0x080035a9
 .global RetailCall_080D35D8
 .thumb_set RetailCall_080D35D8, 0x080d35d9
 .global RetailCall_080D3E9C
@@ -38,8 +36,6 @@
 .thumb_set RetailCall_080E0690, 0x080e0691
 .global gActorPrelude
 .set gActorPrelude, 0x083a711c
-.global gDisplayFlags
-.set gDisplayFlags, 0x03000940
 .global gFirstPositioned
 .set gFirstPositioned, 0x083a7170
 .global gFirstProgram

@@ -25,8 +25,8 @@ typedef struct {
 
 /* Conditional ordinary ABI views from complete root and helper entries. */
 extern u16 CountVisibleListRows(CopyState *state);
-extern s32 func_08142950(s32 dividend, s32 divisor);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern s32 __modsi3(s32 dividend, s32 divisor);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 void func_080401F4(CopyState *state, u16 index)
 {
@@ -36,8 +36,8 @@ void func_080401F4(CopyState *state, u16 index)
     s32 count = rows;
 
     while (count) {
-        index = func_08142950(index, state->columns * 2);
-        func_0814186C(state->source + index * width,
+        index = __modsi3(index, state->columns * 2);
+        CpuSet(state->source + index * width,
             destination, ((u32)(width * 2) >> 1) & 0x001FFFFF);
         destination += state->stride;
         count--;

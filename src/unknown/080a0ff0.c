@@ -25,7 +25,7 @@ typedef struct {
 } State080A0FF0;
 
 extern void (*data_08394030[])(void *, void *);
-extern BufferCopier const data_0836D4BC[];
+extern BufferCopier const gCopyBytes[];
 extern const u8 data_083943B4[8];
 extern const void *const data_083943BC[];
 extern void *func_08021B1C(void *owner);
@@ -37,9 +37,9 @@ extern u32 func_08021DA0(void *object, void *value);
 extern void func_08021D98(void *menu, void *object);
 extern void func_08021DE4(void *object, u16 clear, u16 set);
 extern void *func_08022840(u32 size);
-extern u16 func_08141860(s16 horizontal, s16 vertical);
-extern s32 func_08005318(const void *data, u8 *output, u16 start, u16 count);
-extern void func_08000ADC(TransferRecord *entry, const void *source,
+extern u16 ArcTan2(s16 horizontal, s16 vertical);
+extern s32 DecodeDictionaryEntries(const void *data, u8 *output, u16 start, u16 count);
+extern void QueueDmaCopy32(TransferRecord *entry, const void *source,
                           void *destination, u16 words);
 
 /* Complete [0x080A0FF0, 0x080A10D4): 228 bytes.
@@ -60,7 +60,7 @@ void func_080A0FF0(State080A0FF0 *state)
     func_08021C84(state->object, tile, 0x20);
     state->sprite = func_0808F79C();
     data_08394030[0](state->sprite, state->menu);
-    data_0836D4BC[0](state->palette, data_083943B4, sizeof(state->palette));
+    gCopyBytes[0](state->palette, data_083943B4, sizeof(state->palette));
     func_08021DA0(state->object, state->palette);
     func_08021D98(state->menu, state->object);
     func_08021DE4(state->object, 0, 0x40);
@@ -69,9 +69,9 @@ void func_080A0FF0(State080A0FF0 *state)
     from_x = state->from[0];
     to_z = state->to[2];
     from_z = state->from[2];
-    direction = func_08141860(to_x - from_x, to_z - from_z) >> 8;
+    direction = ArcTan2(to_x - from_x, to_z - from_z) >> 8;
     direction = ((direction + 8) & 0xFF) >> 4;
-    func_08005318(data_083943BC[direction], state->graphics, 0, 0);
-    func_08000ADC((TransferRecord *)state->transfer, state->graphics,
+    DecodeDictionaryEntries(data_083943BC[direction], state->graphics, 0, 0);
+    QueueDmaCopy32((TransferRecord *)state->transfer, state->graphics,
                   (u8 *)0x06010000 + (state->tile << 5), 0x100);
 }

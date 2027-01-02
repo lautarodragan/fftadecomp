@@ -5,6 +5,6 @@ void EffectChangeLaws(volatile ApplicationContext *context)
 {
     s32 choice;
     if (context->flags & 16) return;
-    choice = IT03_SignedRemainder((s16)IP03_RandomWord(), 20);
+    choice = __modsi3((s16)NextRandom(), 20);
     SetLawsOfTheDay((u8)choice);
 }

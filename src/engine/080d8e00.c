@@ -56,7 +56,7 @@ typedef struct { u8 unknown_00[0xC]; u16 flags; } Struct0800C6C0;
 extern const ScrollRegisters data_08149AD4;
 extern const ScrollShadows data_08149AF4;
 
-s32 func_08007A4C(u8 phase);
+s32 Sin(u8 phase);
 void func_0800C668(u8 *object);
 void func_0800C6C0(Struct0800C6C0 *object);
 void *func_0800CE08(u32 mode, s16 value, u16 *reg);
@@ -147,7 +147,7 @@ u32 func_080D8E00(void *task, SchedulerDescriptor080D979C *descriptor,
                     line = state->ranges.line.first;
                 if (wave->amplitude == 1) {
                     while (line < 160) {
-                        s16 value = (s16)func_08007A4C(angle) >> 8;
+                        s16 value = (s16)Sin(angle) >> 8;
 
                         value += state->base[i];
                         lines->values[line] = value;
@@ -160,7 +160,7 @@ u32 func_080D8E00(void *task, SchedulerDescriptor080D979C *descriptor,
                     }
                 } else if (wave->amplitude == 2) {
                     while (line < 160) {
-                        s16 value = (s16)func_08007A4C(angle) >> 7;
+                        s16 value = (s16)Sin(angle) >> 7;
 
                         value += state->base[i];
                         lines->values[line] = value;
@@ -173,7 +173,7 @@ u32 func_080D8E00(void *task, SchedulerDescriptor080D979C *descriptor,
                     }
                 } else if (wave->amplitude == 12) {
                     while (line < 160) {
-                        s16 value = (s16)func_08007A4C(angle) >> 5;
+                        s16 value = (s16)Sin(angle) >> 5;
 
                         value += value >> 1;
                         value += state->base[i];

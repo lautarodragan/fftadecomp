@@ -18,7 +18,7 @@ typedef struct {
 /* Scheduler 08005954 copies a 28-byte descriptor (docs/audio-duration-helpers.md). */
 typedef struct {u32 unknown_00; void *actor; u8 unknown_08[12]; u16 index,unknown_16; u32 unknown_18;} Child;
 extern const u8 data_083A0EF4[],data_083A0F34[],data_083A0F38[],data_088F5B18[],data_0894DC70[],data_0894BF74[],data_0894848C[],data_083A0F40[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 extern u32 func_0810835C();
 extern void *func_080E03F8(void *,const void *,u8,u8,u32,void *);
 extern void func_080D38B4(void);
@@ -32,10 +32,10 @@ extern void *func_080D3E9C(const void *,void *);
 extern void *func_080D4704(const void *,void *);
 extern void *func_080D3F08(void *);
 extern void *func_080D4774(void *);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern u8 func_080E0570(void **, u16);
 extern void *func_080DD4A4(void *,u8);
-extern void *func_08005B6C(u32 (*)(),u32,void *,void *);
+extern void *CreateTask(u32 (*)(),u32,void *,void *);
 extern u8 func_080DE1F0(void *);
 u32 func_081083EC(void *task,Descriptor *descriptor,Payload *payload)
 {
@@ -64,7 +64,7 @@ u32 func_081083EC(void *task,Descriptor *descriptor,Payload *payload)
  case 0x102:
  payload->timeline=func_080D3F08(payload->timeline);if(payload->timeline)break;
  payload->effect=func_080D4774(payload->effect);if(payload->effect)break;
- {u32 mask=func_080035A8(2);u16 flags=g_control_flags_03000940;flags&=~mask;g_control_flags_03000940=flags;}
+ {u32 mask=GetBackgroundDisplayBit(2);u16 flags=gDisplayRegisters;flags&=~mask;gDisplayRegisters=flags;}
  payload->other=func_080D4774(payload->other);if(payload->other)break;
  payload->timer=1;descriptor->phase++;break;
  case 0x103:
@@ -72,7 +72,7 @@ u32 func_081083EC(void *task,Descriptor *descriptor,Payload *payload)
  if(--payload->timer)break;
  child.index=payload->index;
  child.actor=func_080DD4A4(payload->actor,(u8)payload->index);
- payload->children[payload->index]=func_08005B6C(func_0810835C,24,&child,task);
+ payload->children[payload->index]=CreateTask(func_0810835C,24,&child,task);
  payload->timer=30;
  if(++payload->index==payload->count) descriptor->phase++;
  break;

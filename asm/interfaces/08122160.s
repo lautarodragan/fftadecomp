@@ -20,5 +20,3 @@
 .set live_save, 0x02000000
 .global result_records
 .set result_records, 0x08563a70
-.global transition
-.set transition, 0x0200f390

@@ -2,8 +2,6 @@
 .thumb
 .global Actor
 .thumb_set Actor, 0x08099561
-.global Flag
-.thumb_set Flag, 0x08148601
 .global Prepare
 .thumb_set Prepare, 0x08126765
 .global Registry

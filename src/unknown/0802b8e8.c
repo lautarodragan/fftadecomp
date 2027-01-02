@@ -3,9 +3,9 @@ extern const u8 SceneBaseGraphics[];
 extern const u8 SceneFlagGraphics[];
 extern u8 SceneVramBase[];
 extern u8 SceneVramFlag[];
-extern u8 SceneRuntime[];
+extern u8 gTitleResult[];
 extern u8 *SceneResourceRoot;
-extern void CopySceneWords(const void *,void *,u32);
+extern void CpuFastSet(const void *,void *,u32);
 extern u32 ReadGameFlag(u32);
 extern void RefreshSceneTiles(void *,u32,u32);
 void InitializeFlaggedSceneGraphics(void) asm("CoreFrontier_0002B8E8");
@@ -17,15 +17,15 @@ void InitializeFlaggedSceneGraphics(void)
     const u8 *first_source = SceneBaseGraphics;
     u8 *runtime;
     source = SceneBaseGraphics;
-    CopySceneWords(first_source,SceneVramBase,528);
+    CpuFastSet(first_source,SceneVramBase,528);
     source = SceneFlagGraphics;
     bytes = 384;
     if ((u8)ReadGameFlag(2)) {
         source += bytes;
         bytes = 640;
     }
-    CopySceneWords(source,SceneVramFlag,bytes >> 2);
-    runtime = SceneRuntime;
+    CpuFastSet(source,SceneVramFlag,bytes >> 2);
+    runtime = gTitleResult;
     if ((*(u16 *)(runtime + 148) & 2) != 0) {
         root = SceneResourceRoot;
         if (root != 0)

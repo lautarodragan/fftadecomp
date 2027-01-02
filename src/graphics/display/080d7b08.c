@@ -22,23 +22,23 @@ typedef struct { u16 phase,unknown; const TileDescriptor *parameters; } TileEven
 typedef struct { u8 *tile_dest,*map_dest; u16 tile_progress,tile_base,tile_limit,x,y,map_x,map_y; u8 flip_x,flip_y,format,transparent,x_begin,x_end,y_begin,y_end; u16 fill_tile; u16 *progress; u8 tile_scratch[0x800]; u16 map_scratch[0x400]; u8 ring; u8 pad1025[3]; const u8 *tile_source; u16 load_progress; u16 pad102E; u8 *bank0,*bank1; u16 delay; u16 pad103A; } TilePayload;
 struct TransferContext;
 extern struct TransferContext *RetailCall_080d3af8(void);
-extern void RetailCall_08000a98(struct TransferContext*,const void*,void*,u32);
-extern void RetailCall_08000adc(struct TransferContext*,const void*,void*,u32);
-extern void RetailCall_08000b68(struct TransferContext*,u32,void*,u32);
+extern void QueueDmaCopy16(struct TransferContext*,const void*,void*,u32);
+extern void QueueDmaCopy32(struct TransferContext*,const void*,void*,u32);
+extern void QueueDmaFill32(struct TransferContext*,u32,void*,u32);
 extern u8 *RetailCall_0800a654(u32);
 extern void RetailCall_0800a668(u8*);
-extern u8 *RetailCall_08005b28(u32);
-extern void RetailCall_08005b40(u8*);
+extern u8 *AllocateTaskMemory(u32);
+extern void FreeTaskMemory(u8*);
 extern const u8 *GetMapTileVram(void);
 extern const u16 *GetMapTilemap(u32);
 extern u32 HasFrontMapLayer(void);
 extern u32 HasBackMapLayer(void);
 extern u32 GetEmptyMapTile(void);
-extern void RetailCall_08141868(const void*,void*,u32);
-extern void RetailCall_0814186c(const void*,void*,u32);
+extern void CpuFastSet(const void*,void*,u32);
+extern void CpuSet(const void*,void*,u32);
 extern void RetailCall_0814224c(void*,u32,u32);
 typedef void (*TileClearCallback)(void *,u32);
-extern TileClearCallback const data_0836D4B8;
+extern TileClearCallback const gClearBytes;
 extern const u8 data_083954D8[]; extern const u8 data_08395500[];
 extern const u8 data_08395528[]; extern const u8 data_0839552A[]; extern const u8 data_0839552C[];
 u32 RemainingBand43_000D7B08(struct TaskNode*,TileEvent*,TilePayload*);
@@ -48,7 +48,7 @@ typedef char TilePayloadSizeCheck[(sizeof(TilePayload)==0x103C)?1:-1];
 static inline void FillHalfwords(u16 value, void *destination, u32 control)
 {
     volatile u16 source = value;
-    RetailCall_0814186c((const void *)&source, destination, control);
+    CpuSet((const void *)&source, destination, control);
 }
 
 /* bank1 holds the source tiles from 0x4000 on. */
@@ -100,7 +100,7 @@ static inline u32 RenderMapTile(u16 x, u32 y, u32 format, u32 flip_x, u32 flip_y
     u32 palette;
     u16 index;
 
-    data_0836D4B8(palette_counts, sizeof(palette_counts));
+    gClearBytes(palette_counts, sizeof(palette_counts));
     if (format == 0)
         FillHalfwords(0, out, 0x01000010U);
     else
@@ -212,9 +212,9 @@ u32 RemainingBand43_000D7B08(struct TaskNode *task, TileEvent *event, TilePayloa
         if (work->format == 1)
             fill |= fill << 8;
         source = fill | (fill << 16);
-        RetailCall_08141868((const void *)&source, work->map_scratch, 0x01000200U);
+        CpuFastSet((const void *)&source, work->map_scratch, 0x01000200U);
         work->bank0 = RetailCall_0800a654(0x4000);
-        work->bank1 = RetailCall_08005b28(0x1000);
+        work->bank1 = AllocateTaskMemory(0x1000);
         work->tile_source = GetMapTileVram();
         work->x = work->x_begin;
         work->y = work->y_begin;
@@ -227,10 +227,10 @@ u32 RemainingBand43_000D7B08(struct TaskNode *task, TileEvent *event, TilePayloa
             event->phase = 0x101;
         } else {
             if (work->load_progress > 0x3FFF)
-                RetailCall_08000adc(RetailCall_080d3af8(), work->tile_source + work->load_progress,
+                QueueDmaCopy32(RetailCall_080d3af8(), work->tile_source + work->load_progress,
                                     Bank1Window(work->bank1) + work->load_progress, 0x200);
             else
-                RetailCall_08000adc(RetailCall_080d3af8(), work->tile_source + work->load_progress,
+                QueueDmaCopy32(RetailCall_080d3af8(), work->tile_source + work->load_progress,
                                     work->bank0 + work->load_progress, 0x200);
             work->load_progress += 0x800;
         }
@@ -242,7 +242,7 @@ u32 RemainingBand43_000D7B08(struct TaskNode *task, TileEvent *event, TilePayloa
             pattern |= pattern << 8;
             pattern |= color << 16;
             pattern |= color << 24;
-            RetailCall_08000b68(RetailCall_080d3af8(), pattern, work->tile_dest, 16);
+            QueueDmaFill32(RetailCall_080d3af8(), pattern, work->tile_dest, 16);
             work->tile_progress = 1;
         }
         if (work->progress != NULL)
@@ -265,7 +265,7 @@ u32 RemainingBand43_000D7B08(struct TaskNode *task, TileEvent *event, TilePayloa
             work->delay--;
             break;
         }
-        data_0836D4B8(work->tile_scratch, 0x800);
+        gClearBytes(work->tile_scratch, 0x800);
         tile_progress = work->tile_progress;
         out = work->tile_scratch + (work->ring << 9);
         map_bytes = (u8 *)work->map_scratch;
@@ -334,7 +334,7 @@ u32 RemainingBand43_000D7B08(struct TaskNode *task, TileEvent *event, TilePayloa
                 break;
         }
         if (uploaded != 0 && (s32)(tile_progress - 8) < work->tile_limit) {
-            RetailCall_08000a98(RetailCall_080d3af8(), work->tile_scratch + (work->ring << 9), upload_dest,
+            QueueDmaCopy16(RetailCall_080d3af8(), work->tile_scratch + (work->ring << 9), upload_dest,
                                 (u16)((uploaded << data_0839552A[work->format]) >> 1));
             if (++work->ring > 3)
                 work->ring = 0;
@@ -352,14 +352,14 @@ u32 RemainingBand43_000D7B08(struct TaskNode *task, TileEvent *event, TilePayloa
         break;
     }
     case 0x103:
-        RetailCall_08000a98(RetailCall_080d3af8(), work->map_scratch, work->map_dest, 0x400);
+        QueueDmaCopy16(RetailCall_080d3af8(), work->map_scratch, work->map_dest, 0x400);
         work->delay = 4;
         event->phase++;
         break;
     case 0x104:
         if (--work->delay == 0) {
             RetailCall_0800a668(work->bank0);
-            RetailCall_08005b40(work->bank1);
+            FreeTaskMemory(work->bank1);
             event->phase = 2;
         }
         break;

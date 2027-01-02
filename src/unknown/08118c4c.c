@@ -4,7 +4,7 @@
 #include "ffta/unsigned_types.h"
 typedef struct {u16 phase; u16 unused2; void *owner;} SceneEvent;
 typedef struct {u16 timer; u16 unused2; void *effect; void *owner; void *child;} SceneWork;
-extern void FillHalfwords(const u16 *,void *,u32) __asm__("FillHalfwords");
+extern void CpuSet(const u16 *,void *,u32);
 extern void *CreateAuthoredChild(void *,const void *,u32,u32,const u32 *,void *) __asm__("CreateAuthoredChild");
 extern void *AdvanceAuthoredChild(void *) __asm__("AdvanceAuthoredChild");
 extern void *CreateTimedChild(void *) __asm__("CreateTimedChild");
@@ -23,10 +23,10 @@ u32 RemainingBand43_00118C4C(void *task,SceneEvent *event,SceneWork *work)
   position=0x00f80078;
   zeroA=phase;
   palette=(u8 *)ADDRESS_03003920;
-  FillHalfwords(&zeroA,palette,0x01000040);
+  CpuSet(&zeroA,palette,0x01000040);
   zeroB=phase;
   palette+=512;
-  FillHalfwords(&zeroB,palette,0x01000070);
+  CpuSet(&zeroB,palette,0x01000070);
   work->child=CreateAuthoredChild(work->owner,(const void *)ADDRESS_083A6208,4,6,&position,task);
   break;
  }

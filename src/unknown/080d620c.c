@@ -2,10 +2,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 struct Task;
 struct PositionedTaskPrefix {u8 unknown0[12];u16 halfword12;};
-extern struct PositionedTaskPrefix *GetTaskPayload(struct Task*);
+extern struct PositionedTaskPrefix *GetTaskData(struct Task*);
 void SetPositionedTaskHalfword12(struct Task*,u16) __asm__("RemainingBand43_000D620C");
 void SetPositionedTaskHalfword12(struct Task *task,u16 value)
 {
-    struct PositionedTaskPrefix *payload=GetTaskPayload(task);
+    struct PositionedTaskPrefix *payload=GetTaskData(task);
     payload->halfword12=value;
 }

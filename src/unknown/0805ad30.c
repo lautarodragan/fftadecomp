@@ -5,7 +5,7 @@ void SelectInventoryContinuation(u8 *flow_state)
 {
     struct InventoryFlowRoot *root;
     struct InventorySelection *selection;
-    PlayInventoryCue(100);
+    PlaySound(100);
     root = gInventoryFlowRoot;
     selection = &root->selection;
     switch (selection->mode) {

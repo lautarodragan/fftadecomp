@@ -5,7 +5,7 @@ struct ActionContext { u16 result; u8 ready, active, mode; u8 unknown[27]; struc
 struct Request { u32 unknown[5]; u16 payload; u16 tail[3]; };
 extern struct ActionContext *gActionContext;
 extern u32 AdvanceActionChoice(struct TaskNode *, u16 *, u8 *);
-extern struct TaskNode *CreateTaskNode(struct TaskGroup *, u32 (*)(struct TaskNode *,u16 *,u8 *),u32,const u32 *,struct TaskNode *);
+extern struct TaskNode *CreateTaskIn(struct TaskGroup *, u32 (*)(struct TaskNode *,u16 *,u8 *),u32,const u32 *,struct TaskNode *);
 
 typedef char request_size_check[sizeof(struct Request)==28?1:-1];
 typedef char group_offset_check[(u32)&((struct ActionContext *)0)->group==32?1:-1];
@@ -18,5 +18,5 @@ void BeginBattleActionChoice(void)
     gActionContext->result = 0;
     /* Only payload is initialized in the native 28-byte event template. */
     request.payload = 10;
-    CreateTaskNode(gActionContext->group, AdvanceActionChoice,164,(const u32 *)&request,0);
+    CreateTaskIn(gActionContext->group, AdvanceActionChoice,164,(const u32 *)&request,0);
 }

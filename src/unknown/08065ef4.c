@@ -28,8 +28,8 @@ struct CommandContext {
 };
 
 extern void *data_0200F454;
-extern u8 data_030008B0[];
-extern u8 data_03000990[];
+extern u8 gBackground2[];
+extern u8 gBackground3[];
 extern void func_08066C98(struct CommandContext *context);
 extern void func_08068998(struct CommandContext *context);
 extern void func_0806890C(struct CommandContext *context);
@@ -46,8 +46,8 @@ int func_08065EF4(void *owner, struct Command *command, struct CommandContext *c
         context->argument_04 = command->argument_08;
         context->argument_B8 = command->argument_04;
         context->global = data_0200F454;
-        context->resources = data_030008B0;
-        context->graphics = data_03000990;
+        context->resources = gBackground2;
+        context->graphics = gBackground3;
         break;
     case 1:
         break;

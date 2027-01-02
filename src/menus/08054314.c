@@ -13,7 +13,7 @@ struct TileLayer {
     u8 unknown_prefix[16];
     u8 *tiles;
 };
-extern struct TileLayer MenuTileLayer;
+extern struct TileLayer gBackground2;
 struct MenuContent {
     u8 unknown_000[0x9c4];
     const u8 *categories[1];
@@ -22,7 +22,7 @@ extern const struct MenuContent MenuContentArchive;
 enum { OFFSET_OF_CATEGORIES = 0x9c4 };
 extern void LoadItemIconGraphic(u16 *output, u16 entry_index);
 extern u32 GetListIndex(struct MenuTileRows *, int row);
-extern int SignedModulo(int value, int divisor);
+extern int __modsi3(int value, int divisor);
 extern void ClearTextTiles(u8 *output, u16 count);
 extern void DrawTextLine(void *context, u8 *destination, const u8 *text,
                         u8 glyph, u32 mode);
@@ -55,11 +55,11 @@ void RenderMenuCategoryText(struct MenuTileRows *rows, void *text_context,
     else
         LoadItemIconGraphic(icon_pixels, 393);
     row = GetListIndex(rows, (s8)requested_row);
-    tile = SignedModulo(row, rows->last_row + 1) * rows->width * 2;
-    row_tiles = MenuTileLayer.tiles + (rows->first_tile + tile) * 32;
+    tile = __modsi3(row, rows->last_row + 1) * rows->width * 2;
+    row_tiles = gBackground2.tiles + (rows->first_tile + tile) * 32;
     text_tiles = row_tiles + 128;
     ClearTextTiles(text_tiles, (u16)((rows->width - 2) * 2));
-    BiosCpuSet(icon_pixels, row_tiles, 64);
+    CpuSet(icon_pixels, row_tiles, 64);
     text_id = category > 85 ? category - 85 : category;
     DrawTextLine(text_context, text_tiles, CategoryText(text_id), glyph, 1);
 }

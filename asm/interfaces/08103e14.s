@@ -4,8 +4,6 @@
 .thumb_set CleanupVariantInputs, 0x080d38b5
 .global ConfigureVariantRecord
 .thumb_set ConfigureVariantRecord, 0x080dc12d
-.global CopyVariantOffsets
-.thumb_set CopyVariantOffsets, 0x081443fd
 .global CountVariantTargets
 .thumb_set CountVariantTargets, 0x080d8859
 .global CreateVariantActorSequence

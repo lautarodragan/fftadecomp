@@ -8,7 +8,7 @@
   "retained_original_bytes": 15425274,
   "compiler_starts": 5607,
   "module_cache_hits": 0,
-  "elapsed_seconds": 636.781377790001,
+  "elapsed_seconds": 710.780181877999,
   "scope": "Compiled published modules; unrecovered code and resources retained from private reference. Not full source recovery.",
   "final_file_verification": {
     "verified": true,
@@ -21,14 +21,14 @@
   "source_module_count": 5607,
   "independent_cmp_passed": true,
   "published_input_hashes": {
-    "src/completed-index.json": "bf68d2e089fccd4cf98a248c60d3b5f62fb0f555bf28afc9cc5a05342d63b08c",
-    "config/completed-build.json": "02f2769df0f7a56e31e01dbed3f975808b531611131b49da058d7c0b94747cd8",
+    "src/completed-index.json": "1e67820ac5c6c4b6407f7af0c894c665c1702001da841b615d03207e4c0cfa10",
+    "config/completed-build.json": "04b4beb62f049d10757521a0073697549dd59fa801d185f253d63333df7f11cd",
     "tools/build_rom.py": "fd3a6d1bc869d75d3eae93936d5db460d1553dd93a726990ab814838809e8971",
     "tools/build_completed.py": "7cf562bf1b9b4c72cd8ee507d7cbb23f3d44c76a9ff7861a9673cea4036ee962",
     "tools/verify_completed_rom.py": "24ce6181dd7d0f47e8cf5f73f6aa3989aad84ba0e27b21d2afa692d95730565e",
-    "data/completed-module-hashes.json": "7ad923aaa2a4571145804e46fed8741f1fd182eeb14a25592c8ded451f21c474",
-    "data/completed-function-hashes.csv": "bccdaf733aeef499c06eeeb0100fed91f4729cff30d88d6a0948c4cc8e44bfc1",
-    "config/source-layout.json": "6cf535e5d8d37709b2f4dc0fb6252a579185774b30f46308a1c4e18ba3c0c228"
+    "data/completed-module-hashes.json": "e8900b9349b654a94ff8ed6e1deb2c92798ee35b2d5d5779eca2c2668bb9f29a",
+    "data/completed-function-hashes.csv": "e1c8e35f1002a03f8aeddecc58a27c2c9439c25706d0a4c9573bc6ba50c128d7",
+    "config/source-layout.json": "9fad4206829679dba0e613e990406a0920da9685c0c3592d8f146cbb9ccf601f"
   },
   "historical_contribution": {
     "contributor": "gg",
@@ -40,15 +40,15 @@
   },
   "historical_contribution_note": "Original contribution-input digest retained as historical provenance, not the relocated source-set digest.",
   "toolchain": {
-    "agbcc_revision": "5958082a0a6db1ce9ad0aa9b874ddeb635e53d57",
+    "agbcc_revision": "bf7b19c62de7da404e17d9b870c00a8281cdf951",
     "compiler_sha256": "e3a1ae60bdce00699a3a27bdf926b065f448ad31b9da111b1d550a3d964d49ec",
     "old_compiler_sha256": "260407e57d0d0e7ed36aa0ad8d6c6a108c9f90567bf6d8f341bddd73cf864bfd"
   },
   "build_jobs": 2,
   "prior_complete_validation": {
-    "commit": "5958082a0a6db1ce9ad0aa9b874ddeb635e53d57",
+    "commit": "bf7b19c62de7da404e17d9b870c00a8281cdf951",
     "path": "data/completed-build-validation.json",
-    "sha256": "eefa9c696cdc23b88eb2d19f903b0a50a9398c7fd65f9506a3d94be6963d3596",
+    "sha256": "1b727107cec629b8937c4378e194510df6826012912542aa8c7299c6817e7f34",
     "source_module_count": 5607,
     "compiled_original_bytes": 1351942
   }

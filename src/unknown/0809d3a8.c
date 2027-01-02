@@ -20,7 +20,7 @@ typedef struct {
     s8 ticks;
 } TurnState;
 
-u16 func_08002804(void);
+u16 NextRandom(void);
 s32 abs(s32 value);
 
 u32 func_0809D3A8(TurnState *state)
@@ -46,7 +46,7 @@ u32 func_0809D3A8(TurnState *state)
             return 0;
         }
 
-        random = func_08002804();
+        random = NextRandom();
         if (random & 1)
             difference = current - 1;
         else

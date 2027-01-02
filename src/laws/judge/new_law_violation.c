@@ -8,7 +8,7 @@
 /* 0x0802DF50 NewLawViolation */
 #include "laws/functions.h"
 
-extern void (*const gClearBytes[])(void *destination, u32 size) __asm__("g_callbacks_0836D4B8");
+extern void (*const gClearBytes[])(void *destination, u32 size);
 
 /* The first free entry, cleared, or 0. */
 LawViolation *NewLawViolation(void)

@@ -44,7 +44,7 @@ extern void DrawDefinitionTaskRegion(void *,int,int,int,int,int) __asm__("func_0
 extern void ClearDefinitionTaskDrawingBuffer(void *) __asm__("func_080DADFC");
 extern void DrawDefinitionTaskCircle(void *,int,int,int) __asm__("func_080DAC40");
 typedef void SchedulerCallback(void);
-extern void *CreateTaskInCurrentGroup(SchedulerCallback *,int,SchedulerDescriptor *,void *) __asm__("func_08005B6C");
+extern void *CreateTask(SchedulerCallback *,int,SchedulerDescriptor *,void *);
 extern void *CreateDefinitionStageTask(const void *,int,int,int,void *) __asm__("func_080DFD8C");
 extern void *PollAndReleaseDefinitionChild(void *) __asm__("func_080E051C");
 extern void *PollAndReleaseDefinitionObjectTask(void *) __asm__("func_080D9B64");
@@ -75,18 +75,18 @@ int StepPairedMaskAndObjectTransition(void *owner, Event *event, State *state)
         state->second_mask_task=CreateDefinitionObjectTask(0,0,0,owner);
         SetDefinitionTaskFlagFour(state->first_mask_task,1);
         SetDefinitionTaskFlagFour(state->second_mask_task,1);
-        g_control_flags_03000940.win0h_hi=0;
-        g_control_flags_03000940.win0h_lo=0;
-        g_control_flags_03000940.win0v_hi=0;
-        g_control_flags_03000940.win0v_lo=160;
-        g_control_flags_03000940.win1h_hi=0;
-        g_control_flags_03000940.win1h_lo=0;
-        g_control_flags_03000940.win1v_hi=0;
-        g_control_flags_03000940.win1v_lo=160;
-        g_control_flags_03000940.winin_lo=63;
-        g_control_flags_03000940.winin_hi=63;
-        g_control_flags_03000940.winout_lo=31;
-        g_control_flags_03000940.display |= 0x6000;
+        gDisplayRegisters.win0h_hi=0;
+        gDisplayRegisters.win0h_lo=0;
+        gDisplayRegisters.win0v_hi=0;
+        gDisplayRegisters.win0v_lo=160;
+        gDisplayRegisters.win1h_hi=0;
+        gDisplayRegisters.win1h_lo=0;
+        gDisplayRegisters.win1v_hi=0;
+        gDisplayRegisters.win1v_lo=160;
+        gDisplayRegisters.winin_lo=63;
+        gDisplayRegisters.winin_hi=63;
+        gDisplayRegisters.winout_lo=31;
+        gDisplayRegisters.display |= 0x6000;
         state->auxiliary_task=CreateDefinitionAuxiliaryTask(gPairedMaskAuxiliarySequence,owner);
         InitializeDefinitionRamp(state->edge_motion,12,0,4);
         InitializeDefinitionRamp(state->radius_motion,40,12,4);
@@ -102,11 +102,11 @@ int StepPairedMaskAndObjectTransition(void *owner, Event *event, State *state)
         if (++state->counter>5) {
             ReleaseOwnedEffectTask(state->auxiliary_task);
             state->auxiliary_task=0;
-            state->jitter_child=CreateTaskInCurrentGroup(StepShortJitterDefinitionObject,28,&first,owner);
+            state->jitter_child=CreateTask(StepShortJitterDefinitionObject,28,&first,owner);
             first.argument=state->argument;
-            state->offset_child=CreateTaskInCurrentGroup(StepFiveOffsetObjectMotion,16,&first,owner);
+            state->offset_child=CreateTask(StepFiveOffsetObjectMotion,16,&first,owner);
             first.argument=&state->first_mask_task;
-            state->ellipse_child=CreateTaskInCurrentGroup(StepStaggeredEllipseWindowTransition,68,&first,owner);
+            state->ellipse_child=CreateTask(StepStaggeredEllipseWindowTransition,68,&first,owner);
             state->stage_task=CreateDefinitionStageTask(gPairedMaskStageSequence,1,4,0,owner);
             state->counter=0;
             event->phase++;
@@ -126,7 +126,7 @@ int StepPairedMaskAndObjectTransition(void *owner, Event *event, State *state)
     case MASK_OBJECT_TRANSITION_START_REMOVAL:
         if (--state->counter==0) {
             second.argument=state->argument;
-            state->removal_child=CreateTaskInCurrentGroup(StepStaggeredDefinitionObjectRemoval,40,&second,owner);
+            state->removal_child=CreateTask(StepStaggeredDefinitionObjectRemoval,40,&second,owner);
             event->phase++;
         }
         break;

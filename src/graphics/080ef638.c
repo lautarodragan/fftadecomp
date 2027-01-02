@@ -39,14 +39,14 @@ extern void *func_080DD4C4(void *);
 extern void *func_080DC1E8(void *object, u8 first, u8 second, u8 mode,
                           void *source, void *destination, void *parent);
 extern void *func_080DBA5C(void *);
-extern u32 func_08003A74(u32);
-extern u32 func_08003A80(u32);
-extern void func_080034B8(u16, u8);
-extern u32 func_080035A8(u8);
+extern u32 GetMapBaseBits(u32);
+extern u32 GetTileBaseBits(u32);
+extern void SetBackgroundControl(u16, u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void func_080DBDC8(void *object, s16 *x, s16 *y);
 extern void func_080DC224(void *object, s16 width, s16 height, s16 *x, s16 *y);
-extern void func_08003508(s16, u8);
-extern void func_08003558(s16, u8);
+extern void SetBackgroundScrollX(s16, u8);
+extern void SetBackgroundScrollY(s16, u8);
 extern void func_080E0608(Interpolation *state, s16 start, s16 end, s16 duration);
 extern void func_080E064C(Interpolation *state);
 extern u8 func_080E0690(Interpolation *state);
@@ -84,19 +84,19 @@ u32 RemainingBand43_000EF638(void *context, Message *message, State *state)
         if (state->transfer == 0 && state->timer == 0) {
             s16 a, b;
 
-            func_080034B8(func_08003A74((u32)data_06005800)
-                | func_08003A80((u32)data_06008000), 2);
+            SetBackgroundControl(GetMapBaseBits((u32)data_06005800)
+                | GetTileBaseBits((u32)data_06008000), 2);
             {
-                u32 mask = func_080035A8(2);
-                u32 display = g_control_flags_03000940.display;
+                u32 mask = GetBackgroundDisplayBit(2);
+                u32 display = gDisplayRegisters.display;
 
                 display |= mask;
-                g_control_flags_03000940.display = display;
+                gDisplayRegisters.display = display;
             }
             func_080DBDC8(state->object, &state->x, &state->y);
             func_080DC224(state->object, state->x, state->y, &a, &b);
-            func_08003508(a, 2);
-            func_08003558(b, 2);
+            SetBackgroundScrollX(a, 2);
+            SetBackgroundScrollY(b, 2);
             func_080E0608(&state->interpolation, state->y, (s16)(state->y - 24), 72);
             state->fade = func_080D3E9C(data_0894D810, context);
             message->phase++;
@@ -107,7 +107,7 @@ u32 RemainingBand43_000EF638(void *context, Message *message, State *state)
 
         func_080E064C(&state->interpolation);
         func_080DC224(state->object, state->x, state->interpolation.value, 0, &c);
-        func_08003558(c, 2);
+        SetBackgroundScrollY(c, 2);
         if (func_080E0690(&state->interpolation)) {
             state->timer = 8;
             message->phase++;
@@ -158,7 +158,7 @@ u32 RemainingBand43_000EF638(void *context, Message *message, State *state)
             state->timer += 2;
         }
         if (func_080E0690(&state->interpolation)) {
-            g_control_flags_03000940.display &= ~func_080035A8(2);
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
             message->phase++;
         }
         break;
@@ -168,9 +168,9 @@ u32 RemainingBand43_000EF638(void *context, Message *message, State *state)
 
         func_080E064C(&state->interpolation);
         func_080DC224(state->object, state->x, state->interpolation.value, 0, &d);
-        func_08003558(d, 2);
+        SetBackgroundScrollY(d, 2);
         if (func_080E0690(&state->interpolation)) {
-            g_control_flags_03000940.display &= ~func_080035A8(2);
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
             message->phase++;
         }
         break;

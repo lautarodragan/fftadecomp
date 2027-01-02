@@ -45,8 +45,8 @@ typedef struct ActionState {
 typedef char EventHasOriginalSize[sizeof(ControlEvent)==28?1:-1];
 typedef char StateHasOriginalSize[sizeof(ActionState)==52?1:-1];
 /* This caller consumes the full R0 mask. Retail helper ends LDRH R0; upper16 are zero. */
-extern u32 RetailCall_080035a8(u8 index);
-extern TaskNode *RetailCall_08005b6c(TaskCallback, u16, const u32 *, TaskNode *);
+extern u32 GetBackgroundDisplayBit(u8 index);
+extern TaskNode *CreateTask(TaskCallback, u16, const u32 *, TaskNode *);
 extern void RetailCall_080d38b4(void);
 extern TaskNode *RetailCall_080d3e9c(const void *, TaskNode *);
 extern void *RetailCall_080d3f08(void *);
@@ -131,7 +131,7 @@ int OriginalActionCallback_0010973C(TaskNode *owner, ControlEvent *event, Action
         state->animation = RetailCall_080d3f08(state->animation);
         if (state->animation != 0)
             break;
-        mask = RetailCall_080035a8(2);
+        mask = GetBackgroundDisplayBit(2);
         *(u16 *)ADDRESS_03000940 &= ~mask;
         state->motion = RetailCall_080d9b64(state->motion);
         if (state->motion != 0)
@@ -155,7 +155,7 @@ int OriginalActionCallback_0010973C(TaskNode *owner, ControlEvent *event, Action
         slot = state->targets[0] != 0;
         childEvent.record = RetailCall_080dd4a4(state->record, state->index);
         childEvent.first = state->index;
-        targets[slot] = RetailCall_08005b6c((TaskCallback)ADDRESS_08109665, 40,
+        targets[slot] = CreateTask((TaskCallback)ADDRESS_08109665, 40,
             (const u32 *)&childEvent, owner);
         state->delay = 40;
         state->index++;

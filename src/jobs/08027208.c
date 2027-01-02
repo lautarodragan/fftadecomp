@@ -38,7 +38,7 @@ struct AbilityListDescriptor {
 typedef char DescriptorSize[(sizeof(struct AbilityListDescriptor)==12)?1:-1];
 typedef char LayoutOffset[((unsigned)&((struct AbilitySelectionContext *)0)->layout==128)?1:-1];
 extern struct AbilitySelectionState *gAbilitySelection;
-extern void (*const gClearSelectionBytes)(void *,u32);
+extern void (*const gClearBytes)(void *,u32);
 extern u8 UnitStateEAHasBit2(const void *);
 extern u32 ReadUnitCounterE6(const void *);
 extern void ResolveClassJobCodes(u16,u8 *);
@@ -70,7 +70,7 @@ void PrepareBattleAbilitySelection(struct AbilitySelectionContext *context)
     u8 width;
     u16 visible_count;
     u8 selected_job;
-    gClearSelectionBytes(&descriptor,12);
+    gClearBytes(&descriptor,12);
     descriptor.base_width = 7;
     if (UnitStateEAHasBit2(gAbilitySelection->unit)) {
         ResolveClassJobCodes((u16)((u8)ReadUnitCounterE6(gAbilitySelection->unit)+202),jobs);

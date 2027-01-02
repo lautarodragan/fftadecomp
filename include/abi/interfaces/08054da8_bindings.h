@@ -9,4 +9,4 @@ struct UnitPoolFlowRoot {
 };
 typedef char UnitPoolPendingOffset[((u32)&((struct UnitPoolFlowRoot *)0)->pending_state == 0x2d38) ? 1 : -1];
 extern struct UnitPoolFlowRoot *gUnitPoolFlowRoot;
-extern void PlayUnitPoolCue(u32);
+extern void PlaySound(u32);

@@ -43,16 +43,16 @@ typedef struct {
     u8 disabled;
 } CursorState08037428;
 
-extern u16 data_03000000;
+extern u16 gKeys;
 extern CursorState08037428 *g_state_03002810;
 
 #define CLAMP_LOW(value, limit) ((value) > (limit) ? (value) : (limit))
 #define CLAMP_HIGH(value, limit) ((value) > (limit) ? (limit) : (value))
-#define CURSOR_STEP (!(data_03000000 & 2) ? 1 + g_state_03002810->acceleration : 4)
+#define CURSOR_STEP (!(gKeys & 2) ? 1 + g_state_03002810->acceleration : 4)
 
 void func_08037428(void)
 {
-    u16 directions = data_03000000 & 0xf0;
+    u16 directions = gKeys & 0xf0;
     u8 locked;
 
     if (g_state_03002810->disabled)

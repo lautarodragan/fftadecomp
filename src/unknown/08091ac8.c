@@ -13,16 +13,16 @@ struct TransitionShadowBytes {
     volatile u8 enable, mask, level, fade;
 };
 struct TransitionBufferOwner { u8 unknown00[20]; u8 *buffer; };
-extern struct TransitionShadowBytes SavedTransitionShadow;
-extern struct TransitionBufferOwner SavedTransitionBuffers;
-extern void (*const SavedTransitionClear)(void *, u32);
-extern void (*const SavedTransitionCopy)(void *, const void *, u32);
+extern struct TransitionShadowBytes gDisplayRegisters;
+extern struct TransitionBufferOwner gBackground2;
+extern void (*const gClearBytes)(void *, u32);
+extern void (*const gCopyBytes)(void *, const void *, u32);
 extern const u8 TransitionPackedTiles[], TransitionMapRows[];
 extern u8 TransitionPaletteDestination[];
 extern void *AllocateSavedTransition(u32);
-extern void DecodeSavedTransition(void *, const u8 *);
-extern void QueueSavedTransitionCopy(void *, const void *, void *, u16);
-extern void QueueSavedTransitionSequence(void *, const void *, void *, u16, u16, u16, u16);
+extern void DecompressLz(void *, const u8 *);
+extern void QueueDmaCopy16(void *, const void *, void *, u16);
+extern void QueueDmaCopyRows16(void *, const void *, void *, u16, u16, u16, u16);
 extern const u8 *GetSavedTransitionPalette(u32);
 typedef char saved_state_size[(sizeof(struct BattleTransitionSavedState) == 148) ? 1 : -1];
 
@@ -30,15 +30,15 @@ struct BattleTransitionSavedState *CreateBattleTransitionSavedState(void)
 {
     struct BattleTransitionSavedState *state;
     state = AllocateSavedTransition(148);
-    SavedTransitionClear(state, 148);
+    gClearBytes(state, 148);
     state->owned_buffer = AllocateSavedTransition(1920);
-    DecodeSavedTransition(state->owned_buffer, TransitionPackedTiles);
-    QueueSavedTransitionCopy(state->transfer_request, state->owned_buffer,
+    DecompressLz(state->owned_buffer, TransitionPackedTiles);
+    QueueDmaCopy16(state->transfer_request, state->owned_buffer,
                              (void *)0x06009c00, 960);
-    QueueSavedTransitionSequence(state->sequence_request, TransitionMapRows,
-                                 SavedTransitionBuffers.buffer + 652, 20, 3, 40, 64);
+    QueueDmaCopyRows16(state->sequence_request, TransitionMapRows,
+                                 gBackground2.buffer + 652, 20, 3, 40, 64);
     {
-        struct TransitionShadowBytes *shadow = &SavedTransitionShadow;
+        struct TransitionShadowBytes *shadow = &gDisplayRegisters;
         u32 enable_offset;
         volatile u8 *first_address;
         volatile u8 *enable;
@@ -84,7 +84,7 @@ struct BattleTransitionSavedState *CreateBattleTransitionSavedState(void)
         *fade = 16;
     }
     {
-        void (*const *copy)(void *, const void *, u32) = &SavedTransitionCopy;
+        void (*const *copy)(void *, const void *, u32) = &gCopyBytes;
         u8 *destination = TransitionPaletteDestination;
         const u8 *palette = GetSavedTransitionPalette(10);
         (*copy)(destination, palette, 32);

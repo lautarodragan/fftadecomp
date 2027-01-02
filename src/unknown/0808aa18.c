@@ -22,9 +22,9 @@ typedef struct {
 } Tilemap0808AA18;
 
 extern Tilemap0808AA18 data_030009E0[];
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
-/* func_0814186C is the BIOS CpuSet call (`swi 0x0B; bx lr`).  A 16-bit copy
+/* CpuSet is the BIOS CpuSet call (`swi 0x0B; bx lr`).  A 16-bit copy
  * in the CpuCopy16 shape: it takes a size in bytes and halves it into the
  * halfword count of the control word, as the fill16 helper of
  * src/080817F8.c does for fills.  The size is signed: the ROM masks the
@@ -32,7 +32,7 @@ extern void func_0814186C(const void *source, void *destination, u32 control);
  * size does not produce. */
 static inline void CopyRow0808AA18(const u16 *source, u16 *destination, s32 size)
 {
-    func_0814186C(source, destination, (size / 2) & 0x1FFFFF);
+    CpuSet(source, destination, (size / 2) & 0x1FFFFF);
 }
 
 /* 0x0808AA18..0x0808AAF0: 216 bytes, 101 instructions. */

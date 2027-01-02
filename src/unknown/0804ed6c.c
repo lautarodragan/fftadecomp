@@ -44,12 +44,12 @@ typedef struct State0804ED6C {
     u16 *row;
 } State0804ED6C;
 
-extern void (*const data_0836D4BC)(void *, const void *, u32);
-extern void (*const data_0836D4C0)(void *, u32, u32);
-extern void (*const g_callbacks_0836D4B8[])(void *, u32);
+extern void (*const gCopyBytes)(void *, const void *, u32);
+extern void (*const gFillBytes)(void *, u32, u32);
+extern void (*const gClearBytes[])(void *, u32);
 extern const Layout0804ED6C data_08393718[];
 extern const u8 data_083937A8[8];
-extern void *func_08005B28(u32);
+extern void *AllocateTaskMemory(u32);
 extern u32 func_08050C38(u32 *output);
 extern u32 func_080D0AB0(void *entries, u32 size);
 extern s32 func_08050C74(void *entries);
@@ -57,13 +57,13 @@ extern u32 func_08050CA4(void *entries);
 extern u32 func_08050CE8(struct State0804ED6C *state, void *entries);
 extern u32 func_080504BC(struct State0804ED6C *state);
 /* u16 at its definition, but this caller does not re-narrow the result
-   (no lsls/lsrs #16 before func_08005B28), so its view is a full word. */
+   (no lsls/lsrs #16 before AllocateTaskMemory), so its view is a full word. */
 extern u32 SizeWindowForText(Layout0804ED6C *);
 extern void InitializeWindowOnDefaultLayers(void *, u8, u8, u8, u8, u16, u16, u16, u8);
 extern void SetUpWindowLabels(const Layout0804ED6C *, void *, const void *);
 extern void OpenWindow(void *, u8);
 extern u8 func_0804F938(struct State0804ED6C *);
-extern u8 func_080098F4(u8 (*)(struct State0804ED6C *), struct State0804ED6C *);
+extern u8 StartVBlankJob(u8 (*)(struct State0804ED6C *), struct State0804ED6C *);
 
 void func_0804ED6C(State0804ED6C *state)
 {
@@ -71,10 +71,10 @@ void func_0804ED6C(State0804ED6C *state)
     void *window;
 
     layout = &state->layout;
-    data_0836D4BC(layout, &data_08393718[state->kind], sizeof(*layout));
-    state->enabled = func_08005B28(layout->count);
-    data_0836D4C0(state->enabled, layout->count, 1);
-    g_callbacks_0836D4B8[0](state->table->entries, 0x100);
+    gCopyBytes(layout, &data_08393718[state->kind], sizeof(*layout));
+    state->enabled = AllocateTaskMemory(layout->count);
+    gFillBytes(state->enabled, layout->count, 1);
+    gClearBytes[0](state->table->entries, 0x100);
     state->table->count = 0;
 
     switch (state->kind) {
@@ -125,10 +125,10 @@ void func_0804ED6C(State0804ED6C *state)
 
     func_080504BC(state);
     window = state->window;
-    state->row = func_08005B28(SizeWindowForText(layout));
+    state->row = AllocateTaskMemory(SizeWindowForText(layout));
     InitializeWindowOnDefaultLayers(window, layout->x, layout->y, layout->width, layout->height,
                   layout->flags, 5, 1, 12);
     SetUpWindowLabels(layout, window, state->table->blocks);
     OpenWindow(window, layout->appearance);
-    state->handle = func_080098F4(func_0804F938, state);
+    state->handle = StartVBlankJob(func_0804F938, state);
 }

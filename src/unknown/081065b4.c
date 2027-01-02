@@ -39,7 +39,7 @@ extern const u8 data_083A04E8[];
 extern const u8 data_083A04FC[];
 extern const u8 data_088ED3F0[];
 extern const u8 data_0894D6B4[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void func_080D38B4(void);
@@ -52,7 +52,7 @@ extern void *func_080DCFE4(void *, const void *, u8, u16, u16, void *, u16);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void func_080D49FC(u8, u8, u16, s16, s16);
 extern void *func_080D4B64(u8, const void *, u16, u8);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void *func_080D3E9C(const void *, void *);
 extern void func_080DF8CC(void *);
 extern void *func_080D3F08(void *);
@@ -101,10 +101,10 @@ int func_081065B4(void *parent, SequenceEvent *event, SequenceWork *work)
         func_080D49FC(0, 2, 0, work->x, work->y);
         work->screen = func_080D4B64(0, data_088ED3F0, 0x3AF, 6);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         work->resource = func_080D3E9C(data_0894D6B4, parent);
         work->timer = 16;
@@ -123,8 +123,8 @@ int func_081065B4(void *parent, SequenceEvent *event, SequenceWork *work)
         if (work->screen)
             break;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         work->effect = func_080D6134(work->effect);
         if (work->effect)

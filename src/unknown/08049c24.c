@@ -62,7 +62,7 @@ extern void DrawWindowBorder(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
 extern void FillWindow(u16 *tiles, u8 width, u8 height, u16 flags,
                          u8 stride, u16 tile, u8 palette);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_08037C84(u32 index, void *panel, u32 renderer, u32 x,
                          u32 y, u32 row, u8 value, u32 enabled);
 extern u32 func_0808A604(u32 renderer, u16 command);
@@ -79,9 +79,9 @@ void func_08049C24(u32 index, u32 height, u32 alternate)
         data_03002740.tiles + 0xD2, 0, 0, 4, 1, 14, height,
         4, 1, 14, height, 14, height);
     first_fill = 0;
-    func_0814186C(&first_fill, data_030009E0[4].second_plane, 0x010000D2);
+    CpuSet(&first_fill, data_030009E0[4].second_plane, 0x010000D2);
     second_fill = 0;
-    func_0814186C(&second_fill, data_030009E0[4].first_plane, 0x010000D2);
+    CpuSet(&second_fill, data_030009E0[4].first_plane, 0x010000D2);
     DrawWindowBorder(data_030009E0[4].second_plane, data_030009E0[4].width,
         data_030009E0[4].height, 0xC0, data_030009E0[4].width, 5, 12);
     FillWindow(data_030009E0[4].first_plane, 14, height, 0xC0, 14, 1, 12);
@@ -89,7 +89,7 @@ void func_08049C24(u32 index, u32 height, u32 alternate)
     data_030009E0[4].source_width = 14;
     data_030009E0[4].source_height = height;
     graphics_fill = 0;
-    func_0814186C(&graphics_fill, data_06009960,
+    CpuSet(&graphics_fill, data_06009960,
                  ((height * 14 * 32 / 2) & 0x1FFFFF) | 0x01000000);
     data_030009E0[4].x = 4;
     data_030009E0[4].y = 1;

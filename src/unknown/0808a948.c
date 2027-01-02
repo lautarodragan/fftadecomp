@@ -29,7 +29,7 @@ typedef struct {
 } Tilemap0808A948;
 
 extern Tilemap0808A948 data_030009E0[];
-extern void func_08000F48(const void *source, void *destination, u16 count);
+extern void DmaCopy16(const void *source, void *destination, u16 count);
 
 /* 0x0808A948..0x0808AA18: 208 bytes, 99 instructions. */
 void func_0808A948(u32 index)
@@ -46,10 +46,10 @@ void func_0808A948(u32 index)
         s32 height = data_030009E0[index].current.bottom - y;
 
         while (height != 0) {
-            func_08000F48(first_source, first_destination, width);
+            DmaCopy16(first_source, first_destination, width);
             first_source += 32;
             first_destination += width;
-            func_08000F48(second_source, second_destination, width);
+            DmaCopy16(second_source, second_destination, width);
             second_source += 32;
             second_destination += width;
             height--;

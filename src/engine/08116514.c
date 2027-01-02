@@ -50,7 +50,7 @@ extern void SetSpriteDoubleSize(void *object, u8 value);
 extern void SetSpriteFlipX(void *object, u8 value);
 extern void SetSpriteFlipY(void *object, u8 value);
 extern void SetSpriteScale(void *object, s16 scale_x, s16 scale_y, u16 angle);
-extern u32 func_080035D0(u8);
+extern u32 GetFirstBlendTargetBit(u8);
 extern void func_080D7468(const void *, u8, u16, u16);
 extern void func_080107D4(void *, s16, s16, s16);
 extern void func_080D5F74(void **, u16);
@@ -127,9 +127,9 @@ u32 func_08116514(void *task, Descriptor08116514 *descriptor,
                 SetSpriteScale(payload->objects[i], sx, sy, angle);
             }
         }
-        g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(2);
-        g_control_flags_03000940.winout_hi = 0x3F;
-        g_control_flags_03000940.display |= 0x8000;
+        gDisplayRegisters.winout_lo = 0x3F & ~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.winout_hi = 0x3F;
+        gDisplayRegisters.display |= 0x8000;
         payload->timer = 10;
         break;
     }
@@ -178,7 +178,7 @@ u32 func_08116514(void *task, Descriptor08116514 *descriptor,
 #endif
         if (payload->timer > 0x95) {
             func_080D5F74(payload->objects, 24);
-            g_control_flags_03000940.display &= 0x7FFF;
+            gDisplayRegisters.display &= 0x7FFF;
             descriptor->phase++;
         }
         break;

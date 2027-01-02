@@ -19,17 +19,17 @@ typedef struct {
 typedef void (*BufferInitializer08121E9C)(void *destination, u32 size);
 
 extern State08121E9C *data_020159CC;
-extern GlobalState08121E9C g_state_0200F390;
-extern BufferInitializer08121E9C const g_callbacks_0836D4B8[];
-extern void *func_08007138(void *owner, u32 size);
-extern void *func_08005C14(void *storage, u32 byte_count);
+extern GlobalState08121E9C gTitleResult;
+extern BufferInitializer08121E9C const gClearBytes[];
+extern void *AllocateMemory(void *owner, u32 size);
+extern void *CreateTaskList(void *storage, u32 byte_count);
 
 /* An inlined copy of func_08121B64 (src/08121B64.c). */
 static inline void *inlined_08121B64(u32 size)
 {
     void **owner = (void **)ADDRESS_020159C4;
 
-    return func_08007138(*owner, size);
+    return AllocateMemory(*owner, size);
 }
 
 /* Complete [0x08121E9C, 0x08121EF0): 84 bytes, 28 instructions.
@@ -42,8 +42,8 @@ static inline void *inlined_08121B64(u32 size)
 void func_08121E9C(void)
 {
     data_020159CC = inlined_08121B64(0x958);
-    g_callbacks_0836D4B8[0](data_020159CC, 0x958);
+    gClearBytes[0](data_020159CC, 0x958);
     data_020159CC->allocation = inlined_08121B64(0x1000);
-    data_020159CC->manager = func_08005C14(data_020159CC->allocation, 0x1000);
-    data_020159CC->saved_mode = g_state_0200F390.mode;
+    data_020159CC->manager = CreateTaskList(data_020159CC->allocation, 0x1000);
+    data_020159CC->saved_mode = gTitleResult.mode;
 }

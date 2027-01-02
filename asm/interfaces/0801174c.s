@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global ManagedDialogClearCallback
-.set ManagedDialogClearCallback, 0x0836d4b8
 .global LoadDialogText
 .thumb_set LoadDialogText, 0x08011cd1
 .global ManagedDialogReadFlag

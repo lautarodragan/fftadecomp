@@ -91,8 +91,8 @@ u32 func_080E2750(void *task, Command080E2750 *command, State080E2750 *state)
         if (fade) {
             break;
         }
-        g_control_flags_03000940.bldcnt_lo = 0;
-        g_control_flags_03000940.bldy_lo = 0;
+        gDisplayRegisters.bldcnt_lo = 0;
+        gDisplayRegisters.bldy_lo = 0;
         state->active = 0;
         command->state = 2;
         break;

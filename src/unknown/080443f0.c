@@ -25,7 +25,7 @@ typedef struct {
 
 extern ChoiceState *g_state_03002810;
 extern u32 TestSceneSelectorState(u8 value, u32 mode) __asm__("func_08036440");
-extern s16 NextRandom(void) __asm__("func_08002804");
+extern s16 NextRandom(void);
 
 #define COLLECT_CHOICE(n)                                                   \
     id = g_state_03002810->records[index].slots[n].id;                      \

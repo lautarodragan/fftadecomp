@@ -7,8 +7,10 @@
  * is visible in the compiled code: use the one that the function at hand uses.
  * Only reviewed fields have names; see docs/naming.md before adding one. */
 
+#include "game/settings.h"
 #include "game/unit.h"
 #include "laws/law.h"
+#include "saves/save.h"
 
 typedef struct Battle {
     Unit units[12];                         /* 0x0000: the other side */
@@ -23,9 +25,11 @@ typedef struct Battle {
 } Battle;
 
 typedef struct Game {
-    u8 unknown_0000[0x80];
+    SaveHeader save_header;                 /* 0x0000 */
     Unit units[24];                         /* 0x0080: the clan */
-    u8 unknown_1940[0x1F3C - 0x1940];
+    u8 unknown_1940[0x1F1C - 0x1940];
+    u8 player_name[20];                     /* 0x1F1C */
+    u8 unknown_1f30[0x1F3C - 0x1F30];
     u16 law_cards[CARRIED_LAW_CARDS_MAX];   /* 0x1F3C: cards carried, 0: free */
     u32 gil;                                /* 0x1F64 */
     u8 unknown_1f68[2];
@@ -33,16 +37,26 @@ typedef struct Game {
     u8 law_day;                             /* 0x1F6B: column of gDayLaws, day % 20 */
     u8 unknown_1f6c[4];
     u8 flags[0x2030 - 0x1F70];              /* 0x1F70: GetGameFlag bits */
-    u8 unknown_2030[0x2190 - 0x2030];
+    u8 scene_values[0x2190 - 0x2030];       /* 0x2030: numbers of the scripts */
     u8 story_phase;                         /* 0x2190 */
-    u8 unknown_2191[0x2E5E - 0x2191];
+    u8 story_step;                          /* 0x2191: chooses the battle script */
+    u16 story_scene;                        /* 0x2192: the one that runs or ran last */
+    u16 queued_scenes[4];                   /* 0x2194 */
+    u8 queue_position;                      /* 0x219C */
+    u8 unknown_219d[3];
+    u8 clan_name[20];                       /* 0x21A0 */
+    u8 clan_level;                          /* 0x21B4 */
+    u8 unknown_21b5[0x2E5E - 0x21B5];
     u8 card_trader_likes[2];                /* 0x2E5E: Law.trade_category */
     u8 card_trader_likes_next[2];           /* 0x2E60 */
     u8 unknown_2e62[2];
     u8 card_trader_stock[20];               /* 0x2E64: card numbers */
     u8 unknown_2e78[0x2FBB - 0x2E78];
     u8 day;                                 /* 0x2FBB */
-    u8 unknown_2fbc[0x2FC4 - 0x2FBC];
+    u16 play_hours;                         /* 0x2FBC: play time, stops at 999:59:59 */
+    u8 play_minutes;
+    u8 play_seconds;
+    Settings settings;                      /* 0x2FC0 */
     Battle battle;                          /* 0x2FC4 */
 } Game;
 
@@ -51,6 +65,9 @@ typedef char GameLawCardsCheck[GAME_OFFSET(law_cards) == 0x1F3C ? 1 : -1];
 typedef char GameLawSetCheck[GAME_OFFSET(law_set) == 0x1F6A ? 1 : -1];
 typedef char GameStoryPhaseCheck[GAME_OFFSET(story_phase) == 0x2190 ? 1 : -1];
 typedef char GameTraderStockCheck[GAME_OFFSET(card_trader_stock) == 0x2E64 ? 1 : -1];
+typedef char GameClanNameCheck[GAME_OFFSET(clan_name) == 0x21A0 ? 1 : -1];
+typedef char GamePlayTimeCheck[GAME_OFFSET(play_hours) == 0x2FBC ? 1 : -1];
+typedef char GameSettingsCheck[GAME_OFFSET(settings) == 0x2FC0 ? 1 : -1];
 typedef char GameBattleCheck[GAME_OFFSET(battle) == 0x2FC4 ? 1 : -1];
 typedef char GameMissionCheck[GAME_OFFSET(battle.mission) == 0x3C28 ? 1 : -1];
 typedef char GameLawsCheck[GAME_OFFSET(battle.laws) == 0x3C34 ? 1 : -1];

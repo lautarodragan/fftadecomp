@@ -29,7 +29,7 @@ typedef struct {
 } Tilemap0808AC34;
 
 extern Tilemap0808AC34 data_030009E0[];
-extern s32 func_08000F48(const void *source, void *destination, u16 count);
+extern s32 DmaCopy16(const void *source, void *destination, u16 count);
 
 /* Complete target [0x0808AC34, 0x0808ADD4), 416 bytes. */
 void func_0808AC34(u32 index)
@@ -48,10 +48,10 @@ void func_0808AC34(u32 index)
         height = data_030009E0[index].clipped_height;
 
         while (height != 0) {
-            func_08000F48(first_source, first_destination, data_030009E0[index].clipped_width);
+            DmaCopy16(first_source, first_destination, data_030009E0[index].clipped_width);
             first_destination += 32;
             first_source += data_030009E0[index].source_stride;
-            func_08000F48(second_source, second_destination, data_030009E0[index].clipped_width);
+            DmaCopy16(second_source, second_destination, data_030009E0[index].clipped_width);
             second_destination += 32;
             second_source += data_030009E0[index].source_stride;
             height--;
@@ -62,7 +62,7 @@ void func_0808AC34(u32 index)
         height = data_030009E0[index].clipped_height;
 
         while (height != 0) {
-            func_08000F48(second_source, second_destination, data_030009E0[index].clipped_width);
+            DmaCopy16(second_source, second_destination, data_030009E0[index].clipped_width);
             second_destination += 32;
             second_source += data_030009E0[index].source_stride;
             height--;
@@ -73,7 +73,7 @@ void func_0808AC34(u32 index)
         height = data_030009E0[index].clipped_height;
 
         while (height != 0) {
-            func_08000F48(first_source, first_destination, data_030009E0[index].clipped_width);
+            DmaCopy16(first_source, first_destination, data_030009E0[index].clipped_width);
             first_destination += 32;
             first_source += data_030009E0[index].source_stride;
             height--;

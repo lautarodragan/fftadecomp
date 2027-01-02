@@ -54,7 +54,7 @@ extern MenuRowState *NativeMenuRowRoot;
 extern MenuRowDisplay NativeMenuRowDisplays[];
 extern u32 NativeRowOffset(void *,s8,u16) asm("RetailCall_08037f40");
 extern u32 GetListIndex(void *,u32);
-extern void NativeRowFastFill(const void *,void *,u32) asm("RetailCall_08141868");
+extern void CpuFastSet(const void *,void *,u32);
 extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
 
 /* A halfword-sized mask, so that the test keeps the flags in their own register. */
@@ -77,7 +77,7 @@ void RedrawNativeMenuRow(u32 slot,s8 row)
     u16 row_offset=NativeRowOffset(NativeMenuRowRoot->records[slot].list,row,width);
     destination=NativeMenuRowRoot->records[slot].tiles+row_offset*32;
     zero=0;
-    NativeRowFastFill(&zero,destination,0x01000000|(width<<4));
+    CpuFastSet(&zero,destination,0x01000000|(width<<4));
     selected=(u16)GetListIndex(NativeMenuRowRoot->records[slot].list,row);
     row_flags=NativeMenuRowRoot->records[slot].flags;
     marker.value=128;

@@ -46,11 +46,11 @@ typedef struct {
     s64 step_q16;
 } BattlePlanarMotionState;
 
-extern u32 BiosSqrt(u32 value) __asm__("func_08141898");
+extern u32 Sqrt(u32 value);
 extern s32 SignedDivide32(s32 numerator, s32 denominator) __asm__("func_081426B8");
 extern s64 SignedDivide64(s64 numerator, s64 denominator) __asm__("func_08142280");
-extern void InitializeCoordinateStep(PlanarMotionCoordinateStep *state, s16 first, s16 second,
-                          s16 target_first, s16 target_second) __asm__("func_08007620");
+extern void InitializeLine16(PlanarMotionCoordinateStep *state, s16 first, s16 second,
+                          s16 target_first, s16 target_second);
 extern void ConfigureBattleActorVisualAction(void *object, u16 action, s8 direction, u16 option) __asm__("func_0809836C");
 extern void UpdateBattlePendingHandleFlags(void *object, u32 clear, u32 set) __asm__("func_0809A570");
 extern u32 ReadBattleActorSequenceIndex(PlanarMotionObjectView *object) __asm__("func_0809A53C");
@@ -75,7 +75,7 @@ void InitializeBattleObjectPlanarMotion(BattlePlanarMotionState *state)
     delta_y = state->y;
     target_x = start_x + delta_x;
     target_y = start_y + delta_y;
-    distance = BiosSqrt(delta_x * delta_x + delta_y * delta_y);
+    distance = Sqrt(delta_x * delta_x + delta_y * delta_y);
     if (mode) {
         /* One load (ldrh r4 at 0x081274AC) feeds both the divisor and,
          * after the call, the step_q16 at 0x081274BA. */
@@ -91,8 +91,8 @@ void InitializeBattleObjectPlanarMotion(BattlePlanarMotionState *state)
         state->step_q16 = SignedDivide64(((s64)distance << 16) << 16,
                                     (s64)duration << 16);
     }
-    InitializeCoordinateStep(&state->x_step, start_x, 0, target_x, duration);
-    InitializeCoordinateStep(&state->y_step, start_y, 0, target_y, duration);
+    InitializeLine16(&state->x_step, start_x, 0, target_x, duration);
+    InitializeLine16(&state->y_step, start_y, 0, target_y, duration);
     state->direction_x = (s16)state->x_step.target_first -
                          (s16)state->x_step.first < 0 ? -1 : 1;
     state->direction_y = (s16)state->y_step.target_first -

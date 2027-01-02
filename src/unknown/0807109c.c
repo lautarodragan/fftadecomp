@@ -32,9 +32,9 @@ extern u32 data_03000E54;
 extern u8 *data_03000E98;
 extern ResourceOwner0807109C *data_03002818;
 extern SharedResource0807109C data_03000E30;
-extern u8 *func_080070C8(u8 *arena, u32 bytes);
-extern void *func_08007138(void *arena, u32 bytes);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern u8 *InitializeHeap(u8 *arena, u32 bytes);
+extern void *AllocateMemory(void *arena, u32 bytes);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* Complete [0x0807109C, 0x08071234): 408 bytes, 137 instructions. */
 void func_0807109C(u32 mode)
@@ -44,30 +44,30 @@ void func_0807109C(u32 mode)
     u16 shared_zero;
 
     if (mode == 0) {
-        data_03000E98 = func_080070C8(data_03002778, data_03000E54);
-        data_03002818 = func_08007138(data_03000E98, 0x7240);
+        data_03000E98 = InitializeHeap(data_03002778, data_03000E54);
+        data_03002818 = AllocateMemory(data_03000E98, 0x7240);
         first_zero = 0;
-        func_0814186C(&first_zero, data_03002818, 0x01003920);
+        CpuSet(&first_zero, data_03002818, 0x01003920);
         data_03002818->arena = data_03000E98;
-        data_03002818->second_buffer = func_08007138(data_03002818->arena, 0x440);
-        data_03002818->object = func_080070C8(data_03002818->second_buffer, 0x400);
+        data_03002818->second_buffer = AllocateMemory(data_03002818->arena, 0x440);
+        data_03002818->object = InitializeHeap(data_03002818->second_buffer, 0x400);
         data_03000E30.capacity = 0x40;
-        data_03000E30.entries = func_08007138(data_03002818->arena, 0x740);
-        data_03002818->first_buffer = func_08007138(data_03002818->arena, 0x3800);
+        data_03000E30.entries = AllocateMemory(data_03002818->arena, 0x740);
+        data_03002818->first_buffer = AllocateMemory(data_03002818->arena, 0x3800);
     } else {
-        data_03000E98 = func_080070C8(data_03002778, data_03000E54);
-        data_03002818 = func_08007138(data_03000E98, 0x7240);
+        data_03000E98 = InitializeHeap(data_03002778, data_03000E54);
+        data_03002818 = AllocateMemory(data_03000E98, 0x7240);
         second_zero = 0;
-        func_0814186C(&second_zero, data_03002818, 0x01003920);
+        CpuSet(&second_zero, data_03002818, 0x01003920);
         data_03002818->arena = data_03000E98;
-        data_03002818->second_buffer = func_08007138(data_03002818->arena, 0x440);
-        data_03002818->object = func_080070C8(data_03002818->second_buffer, 0x400);
+        data_03002818->second_buffer = AllocateMemory(data_03002818->arena, 0x440);
+        data_03002818->object = InitializeHeap(data_03002818->second_buffer, 0x400);
         data_03000E30.capacity = 0x40;
-        data_03000E30.entries = func_08007138(data_03002818->arena, 0x740);
-        data_03002818->first_buffer = func_08007138(data_03002818->arena, 0x2800);
+        data_03000E30.entries = AllocateMemory(data_03002818->arena, 0x740);
+        data_03002818->first_buffer = AllocateMemory(data_03002818->arena, 0x2800);
     }
     shared_zero = 0;
-    func_0814186C(&shared_zero, data_03000E30.entries, 0x010003A0);
+    CpuSet(&shared_zero, data_03000E30.entries, 0x010003A0);
     data_03002818->first_workspace[0] = data_03002818->workspace;
     data_03002818->second_workspace[0] = data_03002818->workspace + 0x4B0;
     data_03002818->first_workspace[1] = data_03002818->workspace + 0x960;

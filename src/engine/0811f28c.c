@@ -33,7 +33,7 @@ extern void func_080E064C(InterpolationState *);
 extern void func_080D4020(void);
 extern void *func_080D3EC0(const void *, u16, void *);
 extern void func_080DADFC(void *);
-extern s16 func_08007A60(u8);
+extern s16 Cos(u8);
 extern void func_080DAC80(void *, s16, s16, u16, u16);
 extern void func_080DAA10(void *, u16, u16, u16, u16);
 extern void func_080DAAC4(void *, s16, s16, u16, u8);
@@ -51,8 +51,8 @@ int func_0811F28C(void *owner, Event *event, State *s)
             func_080E0608(&s->first, src->x0, src->y0, src->count - 1);
             func_080E0608(&s->second, src->x1, src->y1, src->count - 1);
             func_080E0608(&s->third, src->x2, src->y2, src->count - 1);
-            g_control_flags_03000940.bldcnt_lo = 0xbf;
-            g_control_flags_03000940.bldy_lo = 0x10;
+            gDisplayRegisters.bldcnt_lo = 0xbf;
+            gDisplayRegisters.bldy_lo = 0x10;
             if (s->flag == 0)
                 s->task = func_080D3EC0(data_0894DEE8, src->count - 11, owner);
             s->counter = src->count - 1;
@@ -68,10 +68,10 @@ int func_0811F28C(void *owner, Event *event, State *s)
             case 0: {
                 s16 a, b, c, d;
                 a = s->first.current;
-                b = (s16)(a * func_08007A60(s->third.current)) >> 8;
+                b = (s16)(a * Cos(s->third.current)) >> 8;
                 if (b < 0) b = -b;
                 c = s->second.current;
-                d = (s16)(c * func_08007A60(s->third.current)) >> 8;
+                d = (s16)(c * Cos(s->third.current)) >> 8;
                 if (d < 0) d = -d;
                 func_080DAC80(s->pair->top, 0x78, 0x50, a, b);
                 func_080DAC80(s->pair->bottom, 0x78, 0x50, c, d);
@@ -80,10 +80,10 @@ int func_0811F28C(void *owner, Event *event, State *s)
             case 1: {
                 s16 a, b, c, d;
                 a = s->first.current;
-                b = (s16)(a * func_08007A60(s->third.current)) >> 8;
+                b = (s16)(a * Cos(s->third.current)) >> 8;
                 if (b < 0) b = -b;
                 c = s->second.current;
-                d = (s16)(c * func_08007A60(s->third.current)) >> 8;
+                d = (s16)(c * Cos(s->third.current)) >> 8;
                 if (d < 0) d = -d;
                 func_080DAC80(s->pair->top, 0x78, 0x50, b, a);
                 func_080DAC80(s->pair->bottom, 0x78, 0x50, d, c);
@@ -92,10 +92,10 @@ int func_0811F28C(void *owner, Event *event, State *s)
             case 2: {
                 s16 a, b, c, d;
                 a = s->first.current;
-                b = (s16)(a * func_08007A60(s->third.current)) >> 8;
+                b = (s16)(a * Cos(s->third.current)) >> 8;
                 if (b < 0) b = -b;
                 c = s->second.current;
-                d = (s16)(c * func_08007A60(s->third.current)) >> 8;
+                d = (s16)(c * Cos(s->third.current)) >> 8;
                 if (d < 0) d = -d;
                 if (d >= b) d = 0;
                 func_080DAA10(s->pair->top, 0x78, 0x50, a, b);
@@ -105,10 +105,10 @@ int func_0811F28C(void *owner, Event *event, State *s)
             case 3: {
                 s16 a, b, c, d;
                 a = s->first.current;
-                b = (s16)(a * func_08007A60(s->third.current)) >> 8;
+                b = (s16)(a * Cos(s->third.current)) >> 8;
                 if (b < 0) b = -b;
                 c = s->second.current;
-                d = (s16)(c * func_08007A60(s->third.current)) >> 8;
+                d = (s16)(c * Cos(s->third.current)) >> 8;
                 if (d < 0) d = -d;
                 if (d >= b) d = 0;
                 func_080DAA10(s->pair->top, 0x78, 0x50, b, a);

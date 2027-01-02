@@ -38,7 +38,7 @@ extern Context0808118C *data_03002818;
 extern Render0808118C data_030009E0[];
 extern const u8 data_0851BA62[];
 extern u16 GetDownArrowY(const Control0808118C *control);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
+extern void DrawSprite(const void *source, s32 x, s32 y, u8 variant,
                          u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
                          u32 value, u8 mode, const void *transform);
 
@@ -54,7 +54,7 @@ void func_0808118C(u32 index, void *context)
         return;
 
     if (control->flags & 4) {
-        func_08001F34(data_0851BA62,
+        DrawSprite(data_0851BA62,
             (data_030009E0[index].x + data_030009E0[index].x_offset - 1) * 8 +
                 control->x,
             (data_030009E0[index].y + data_030009E0[index].y_offset - 1) * 8 +
@@ -62,7 +62,7 @@ void func_0808118C(u32 index, void *context)
             0, 0, 0, 0, 0, 0, data_030009E0[index].layer, 0);
     }
     if (control->flags & 8) {
-        func_08001F34(data_0851BA62,
+        DrawSprite(data_0851BA62,
             (data_030009E0[index].x + data_030009E0[index].x_offset - 1) * 8 +
                 control->x,
             GetDownArrowY(control) +

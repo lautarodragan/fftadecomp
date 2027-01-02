@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global data_03003860
-.set data_03003860, 0x03003860
 .global data_06005000
 .set data_06005000, 0x06005000
 .global data_06005800
@@ -44,12 +42,6 @@
 .set data_0894DA50, 0x0894da50
 .global data_0894DD18
 .set data_0894DD18, 0x0894dd18
-.global func_08000B20
-.thumb_set func_08000B20, 0x08000b21
-.global func_080035A8
-.thumb_set func_080035A8, 0x080035a9
-.global func_080035D0
-.thumb_set func_080035D0, 0x080035d1
 .global func_080D38B4
 .thumb_set func_080D38B4, 0x080d38b5
 .global func_080D3AF8
@@ -130,7 +122,3 @@
 .thumb_set func_080E064C, 0x080e064d
 .global func_080E0690
 .thumb_set func_080E0690, 0x080e0691
-.global g_control_flags_03000940
-.set g_control_flags_03000940, 0x03000940
-.global memcpy
-.thumb_set memcpy, 0x081443fd

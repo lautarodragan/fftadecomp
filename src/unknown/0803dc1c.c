@@ -44,7 +44,7 @@ extern Transfer data_030009E0[];
 extern u8 data_02003CB0[];
 extern u8 data_0201F48D;
 extern u8 data_0201F48E;
-extern u16 data_03000000[];
+extern u16 gKeys[];
 extern u8 data_06009960[];
 extern u8 data_0600A160[];
 extern const u8 *data_085668B0[];
@@ -103,7 +103,7 @@ void func_0803DC1C(u32 index)
         break;
     }
     case 1:
-        if (data_03000000[1] & 1) {
+        if (gKeys[1] & 1) {
             Transfer *transfer;
             data_0201F48E = 4;
             transfer = data_030009E0;

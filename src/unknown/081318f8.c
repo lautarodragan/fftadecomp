@@ -4,9 +4,9 @@ u32 ReadEffectBaseTenthWithRandomOffset(struct EffectRuleContext *context)
 {
     s32 final_amount;
     s32 amount = CalculateEffectBase(context);
-    s32 random_value = NextEffectRandom();
+    s32 random_value = NextRandom();
     amount = DivideEffectSigned(amount, 10);
-    final_amount = (s32)((u32)amount + (u32)(s16)RemainderEffectSigned((s16)random_value, 11));
+    final_amount = (s32)((u32)amount + (u32)(s16)__modsi3((s16)random_value, 11));
     if (final_amount <= 0)
         final_amount = 1;
     return final_amount;

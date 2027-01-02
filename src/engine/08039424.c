@@ -128,12 +128,12 @@ typedef struct {
 extern MenuContext08039424 *g_state_03002810;
 extern TileWindow08039424 data_030009E0[];
 extern TileStorage08039424 data_03002740;
-extern KeyState08039424 data_03000000;
+extern KeyState08039424 gKeys;
 extern GlobalState08039424 g_state_02000000;
 extern u8 data_030027A4;
 extern u8 data_02003CB0[];
-extern u8 data_03000990[];
-extern u8 data_030008B0[];
+extern u8 gBackground3[];
+extern u8 gBackground2[];
 extern u8 data_06009960[];
 extern const u16 data_08955EB8[];
 extern const u16 data_08955F24[];
@@ -141,14 +141,14 @@ extern const u16 gDayLaws[][20];
 extern const Info08039424 gLaws[];
 
 extern void func_08031674(void);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 extern TileWindow08039424 *func_0808A268(u32 index, u8 mode,
     u16 *first_resource, u16 *second_resource, u16 *first_tiles,
     u16 *second_tiles, u16 *first_output, u16 *second_output,
     u8 x, u8 y, u8 width, u8 height,
     u8 source_x, u8 source_y, u8 source_width, u8 source_height,
     u8 stride, u8 rows);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern void func_080355E4(const u16 *source, u16 *destination, u32 height,
                           u16 width, u16 stride, u16 offset);
@@ -163,7 +163,7 @@ extern void func_08038ECC(void);
 extern u32 func_0808A604(u32 renderer, u16 command);
 extern u32 func_0803938C(u32 index, Style08039424 *styles, u32 arg2,
                          u32 flags);
-extern void func_08003398(void);
+extern void WaitForVBlank(void);
 extern void OpenHelpDialogAtRow(void *context, u16 value, void *first, void *second,
                           u16 field);
 extern void SetDialogCursorTile(s16 value);
@@ -186,7 +186,7 @@ void UpdateLawListScreen(u32 index)
         s32 count;
 
         func_08031674();
-        func_08141540(0x65);
+        PlaySound(0x65);
         g_state_03002810->markers[index] = 0;
         g_state_03002810->window->flag_20 = 0;
         data_030009E0[3].mode = 6;
@@ -203,7 +203,7 @@ void UpdateLawListScreen(u32 index)
         data_030009E0[4].field_4A = 14;
         data_030009E0[4].field_4B = 14;
         clear = 0;
-        func_0814186C(&clear, data_06009960, 0x01001880);
+        CpuSet(&clear, data_06009960, 0x01001880);
         func_080355E4(data_08955EB8, func_0808B8E4(4, 1, 0, 0), 2, 27, 27,
                       0x56);
         func_080355E4(data_08955F24, func_0808B8E4(4, 1, 0, 16), 1, 27, 27,
@@ -271,7 +271,7 @@ void UpdateLawListScreen(u32 index)
     }
     case 2:
         if (data_030009E0[2].mode == 0 && data_030009E0[4].busy == 0) {
-            func_08141540(0x74);
+            PlaySound(0x74);
             g_state_03002810->slots[index].state = 1;
         }
         break;
@@ -283,9 +283,9 @@ void UpdateLawListScreen(u32 index)
 
         g_state_03002810->field_F21 = 11;
         result = func_0803938C(4, g_state_03002810->styles, 0, 1);
-        if (!(data_03000000.held & 0xC0) && (data_03000000.repeated & 0x30)) {
+        if (!(gKeys.held & 0xC0) && (gKeys.repeated & 0x30)) {
             count = 7;
-            func_08141540(0x6D);
+            PlaySound(0x6D);
             if (g_state_03002810->enabled) {
                 g_state_03002810->enabled = 0;
                 for (i = 0; i < count; i++)
@@ -308,14 +308,14 @@ void UpdateLawListScreen(u32 index)
         }
         if (result) {
             if (g_state_03002810->selection >= g_state_03002810->visible - 1) {
-                if (data_03000000.repeated & 0x80) {
+                if (gKeys.repeated & 0x80) {
                     if (g_state_03002810->first < 19)
                         g_state_03002810->first++;
                     else
                         g_state_03002810->first = 0;
-                    func_08141540(0x74);
+                    PlaySound(0x74);
                     func_0803920C();
-                    func_08003398();
+                    WaitForVBlank();
                     func_08038DCC();
                     func_08038ECC();
                     func_0808A604(4, 2);
@@ -323,38 +323,38 @@ void UpdateLawListScreen(u32 index)
                 }
             } else if (g_state_03002810->selection == 0
                        && g_state_03002810->displayed_selection == 0
-                       && (data_03000000.repeated & 0x40)) {
+                       && (gKeys.repeated & 0x40)) {
                 if (g_state_03002810->first == 0)
                     g_state_03002810->first = 19;
                 else
                     g_state_03002810->first--;
-                func_08141540(0x74);
+                PlaySound(0x74);
                 func_0803920C();
-                func_08003398();
+                WaitForVBlank();
                 func_08038DCC();
                 func_08038ECC();
                 func_0808A604(4, 2);
                 break;
             }
-        } else if (data_03000000.repeated & 0xC0) {
-            func_08141540(0x6D);
+        } else if (gKeys.repeated & 0xC0) {
+            PlaySound(0x6D);
             func_08038ECC();
             func_0808A604(4, 2);
             break;
         }
         if (data_030009E0[4].busy == 0) {
-            if (data_03000000.pressed & 3) {
-                if (data_03000000.pressed & 1)
-                    func_08141540(0x64);
+            if (gKeys.pressed & 3) {
+                if (gKeys.pressed & 1)
+                    PlaySound(0x64);
                 else
-                    func_08141540(0x69);
+                    PlaySound(0x69);
                 g_state_03002810->field_F21 = 0;
                 g_state_03002810->slots[index].state = 0xFD;
                 data_030009E0[4].status = 3;
                 func_0808A604(4, 12);
                 break;
             }
-            if (data_03000000.pressed & 4) {
+            if (gKeys.pressed & 4) {
                 g_state_03002810->field_F21 &= ~2;
                 g_state_03002810->slots[index].state = 3;
                 break;
@@ -372,9 +372,9 @@ void UpdateLawListScreen(u32 index)
         else
             tile = g_state_03002810->records[(g_state_03002810->first + g_state_03002810->selection) % 20].second_tile;
         if (g_state_03002810->selection < 4)
-            OpenHelpDialogAtRow(data_02003CB0, tile, data_03000990, data_030008B0, 12);
+            OpenHelpDialogAtRow(data_02003CB0, tile, gBackground3, gBackground2, 12);
         else
-            OpenHelpDialogAtRow(data_02003CB0, tile, data_03000990, data_030008B0, 4);
+            OpenHelpDialogAtRow(data_02003CB0, tile, gBackground3, gBackground2, 4);
         SetDialogCursorTile(-0x120);
         g_state_03002810->slots[index].state = 4;
         func_0808A604(4, 2);

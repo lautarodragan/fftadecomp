@@ -4,7 +4,7 @@ struct Selection {u16 state;u16 depth;u16 stack[38];u8 unknown;u8 pending;u8 gap
 struct Game {u8 gap[0x1f64];u32 currency;};
 extern struct Selection *gSelection;
 extern struct Game gGame;
-extern u8 gFeedback[];
+extern u8 gBackground2[];
 extern void UpdateChargeFeedback(int,void *,void *,u16,u16);
 
 
@@ -14,7 +14,7 @@ void ChargeSelectionFeeAndResume(void)
     u16 previous;
     gSelection->flags &= ~1u;
     if (gGame.currency > 4999) {
-        UpdateChargeFeedback(-5000,gFeedback,0,20,16);
+        UpdateChargeFeedback(-5000,gBackground2,0,20,16);
         gGame.currency -= 5000;
         gSelection->flags |= 64;
     }

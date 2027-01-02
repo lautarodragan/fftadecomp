@@ -15,11 +15,11 @@ typedef struct {
     u8 unknown_09[0x17];
 } ItemDefinition;
 
-extern GraphicsState data_030008B0;
+extern GraphicsState gBackground2;
 extern const ItemDefinition g_table_0851D180[];
 extern const u8 *const g_table_08526680[];
 extern void func_080CB980(void *output, u32 item);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u16 DrawTextLine(void *text_state, void *tiles, const u8 *string, u8 style, u8 spacing);
 extern u16 GetTextWidthInTiles(const u8 *string);
 extern void ClearTextTiles(void *destination, u16 tiles);
@@ -49,8 +49,8 @@ void func_0805C220(MenuList *list, u16 item, u8 quantity, u32 row_arg, u32 style
     func_080CB980(icon, item);
     selection = GetListIndex(list, row);
     offset = selection % (list->columns + 1) * list->rows * 2;
-    tiles = data_030008B0.tiles + (list->first_tile + offset) * 32;
-    func_0814186C(icon, tiles, 64);
+    tiles = gBackground2.tiles + (list->first_tile + offset) * 32;
+    CpuSet(icon, tiles, 64);
     render_name(data_0200F428->panel, tiles, item, style);
     func_0802979C(data_0200F428->panel, tiles + 14 * 64, quantity, 2, style);
     func_0805C340(list, row, selection, func_080CB99C(item) + 13);

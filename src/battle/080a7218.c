@@ -71,7 +71,7 @@ typedef struct {
 } ProgressPresentationInput;
 
 extern u8 g_state_02000000[];
-extern ProgressPresentationInput g_state_0200F390;
+extern ProgressPresentationInput gTitleResult;
 
 extern s32 ServiceManagedRecordResult(void) __asm__("func_08025464");
 extern void SetManagedRecordHalfwords(void) __asm__("func_08029514");
@@ -84,8 +84,8 @@ extern s32 func_080C7EA4(const void *object, u32 selector);
 extern void BeginBattleCoordinateTransition(s16 x, s16 y, s16 z) __asm__("func_08096F3C");
 extern u32 PollBattleCoordinateTransition(void) __asm__("func_08096F7C");
 extern void func_080A92E4(u16 mode, s16 x, s16 y, s16 z, u32 effect);
-extern void func_08141780(float volume);
-extern void func_08141570(s32 player_id, u16 song_id);
+extern void SetMusicVolume(float volume);
+extern void PlaySoundOn(s32 player_id, u16 song_id);
 /* The call sign-extends both bytes (0x080A748C-0x080A7494), as the other
  * callers' s8 declarations do; the definition (src/0812F0E4.c) has u8. */
 extern u8 func_0812F0E4(const ProgressUnit *unit, s8 x, s8 z);
@@ -100,7 +100,7 @@ u8 StepUnitProgressPresentation(UnitProgressPresentation *result)
     switch (result->phase) {
     case PROGRESS_PHASE_HOLD:
         ServiceManagedRecordResult();
-        if (++result->timer > 15 && (g_state_0200F390.filtered_pressed & 3))
+        if (++result->timer > 15 && (gTitleResult.filtered_pressed & 3))
             result->timer = 120;
         if (result->timer >= 120) {
             result->timer = 0;
@@ -192,8 +192,8 @@ u8 StepUnitProgressPresentation(UnitProgressPresentation *result)
         func_080A92E4(0, result->advanced_references[result->advanced_index]->x,
                       result->advanced_references[result->advanced_index]->y + 0x30,
                       result->advanced_references[result->advanced_index]->z, 0x17);
-        func_08141780(0.5f);
-        func_08141570(1, 8);
+        SetMusicVolume(0.5f);
+        PlaySoundOn(1, 8);
         if (!func_0812F0E4(result->advanced_references[result->advanced_index]->unit,
                            result->advanced_references[result->advanced_index]->x >> 5,
                            result->advanced_references[result->advanced_index]->z >> 5) ||
@@ -221,7 +221,7 @@ u8 StepUnitProgressPresentation(UnitProgressPresentation *result)
             break;
         if (HasPendingRecord() != 0)
             break;
-        func_08141780(1.0f);
+        SetMusicVolume(1.0f);
         func_0809836C(result->advanced_references[result->advanced_index], 0,
                       result->advanced_references[result->advanced_index]->direction, 0);
         result->state = result->return_states[--result->return_depth];

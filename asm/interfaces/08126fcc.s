@@ -22,8 +22,6 @@
 .thumb_set WriteSceneWorkOwnedByte, 0x0809d9d9
 .global WriteSceneWorkOwnedHalfwords
 .thumb_set WriteSceneWorkOwnedHalfwords, 0x0809d98d
-.global gIWRAMClear
-.set gIWRAMClear, 0x0836d4b8
 .global func_0809D128
 .thumb_set func_0809D128, 0x0809d129
 .global func_0809D98C

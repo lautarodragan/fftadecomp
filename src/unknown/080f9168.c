@@ -48,11 +48,11 @@ extern u32 CountMotionGateEligibleTargets(void *,u8);
 extern u32 PollMotionGateChildren(TaskNode **,u32);
 extern void *GetMotionGateTarget(void *,u8);
 extern u32 MotionGateTargetChild(TaskNode *,struct MotionGateEvent *,void *);
-extern TaskNode *CreateMotionGateTask(u32 (*)(TaskNode *,struct MotionGateEvent *,void *),u32,struct MotionGateEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct MotionGateEvent *,void *),u32,struct MotionGateEvent *,TaskNode *);
 extern u32 IsMotionGateActorFinished(void *);
 extern TaskNode *PollMotionGateFilter(TaskNode *);
-extern u32 MotionGateControlMask(u8);
-extern u16 MotionGateDisplayFlags;
+extern u32 GetBackgroundDisplayBit(u8);
+extern u16 gDisplayRegisters;
 extern u32 PollMotionGateSequences(TaskNode **,u32);
 
 u32 AdvanceActorMotionGatedTargetSequence(TaskNode *,struct MotionGateEvent *,struct MotionGateWork *)
@@ -138,7 +138,7 @@ u32 AdvanceActorMotionGatedTargetSequence(TaskNode *task,struct MotionGateEvent 
         if((u8)raw_delay!=0) break;
         child_event.definition=work->phase_counter;
         child_event.record=GetMotionGateTarget(work->record,(u8)work->phase_counter);
-        child=CreateMotionGateTask(MotionGateTargetChild,32,&child_event,task);
+        child=CreateTask(MotionGateTargetChild,32,&child_event,task);
         *(TaskNode **)((u32)children+((u32)work->phase_counter<<2))=child;
         work->delay=30;
         work->phase_counter++;
@@ -149,8 +149,8 @@ u32 AdvanceActorMotionGatedTargetSequence(TaskNode *task,struct MotionGateEvent 
         if((u8)IsMotionGateActorFinished(work->actor)==0) break;
         work->filter=PollMotionGateFilter(work->filter);
         if(work->filter!=0) break;
-        mask=MotionGateControlMask(2);
-        MotionGateDisplayFlags&=~mask;
+        mask=GetBackgroundDisplayBit(2);
+        gDisplayRegisters&=~mask;
         if((u8)PollMotionGateSequences(&work->sequences[0],2)==0) break;
         if((u8)PollMotionGateChildren(&work->children[0],4)!=0) event->phase=2;
         break;

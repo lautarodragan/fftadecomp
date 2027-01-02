@@ -6,8 +6,8 @@ struct BattleWorkOwner {
     u8 unknown_000[28];
     void *work_record;
 };
-extern void QueueRecordWork(void *, s32, PositionCallback, void *);
-extern void AdvanceRecordWork(u8 advance);
+extern void QueuePathSearch(void *, s32, PositionCallback, void *);
+extern void RunQueuedPathSearches(u8 advance);
 extern void ApplyBattlePositionCallback(void *, s16, s16, void *);
 
 
@@ -18,7 +18,7 @@ void QueueBattleRecordPositionCallback(struct BattleWorkOwner *owner, u8 advance
 void QueueBattleRecordPositionCallback(struct BattleWorkOwner *owner, u8 advance,
                                       void *callback_context)
 {
-    QueueRecordWork(owner->work_record, 255, ApplyBattlePositionCallback,
+    QueuePathSearch(owner->work_record, 255, ApplyBattlePositionCallback,
                     callback_context);
-    AdvanceRecordWork(advance);
+    RunQueuedPathSearches(advance);
 }

@@ -8,12 +8,12 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern u32 IsTaskStateTwo(void *object) __asm__("func_08005BB0");
-extern void RemoveCurrentGroupTask(void *object) __asm__("func_08005B58");
+extern u32 IsTaskDone(void *object);
+extern void DestroyTask(void *object);
 
 static inline u8 DefinitionTaskIsStateTwo(void *object)
 {
-    if (IsTaskStateTwo(object))
+    if (IsTaskDone(object))
         return 1;
     return 0;
 }
@@ -23,7 +23,7 @@ void *PollAndReleaseDefinitionTask(void *object) __asm__("func_080D3F08");
 void *PollAndReleaseDefinitionTask(void *object)
 {
     if (object && DefinitionTaskIsStateTwo(object)) {
-        RemoveCurrentGroupTask(object);
+        DestroyTask(object);
         return 0;
     }
     return object;

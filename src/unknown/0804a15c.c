@@ -42,7 +42,7 @@ extern Window data_030009E0[];
 extern u8 data_02003CB0[];
 extern u8 data_06009960[];
 
-void func_0814186C(const void *source, void *destination, u32 control);
+void CpuSet(const void *source, void *destination, u32 control);
 void *func_0808A268(s32 index, u8 kind, void *first, void *second,
                     void *third, void *fourth, void *fifth, void *sixth,
                     u8 x, u8 y, u8 width, u8 height,
@@ -72,9 +72,9 @@ void func_0804A15C(s32 first_row, s32 rows)
                     data_03002740.tiles, data_03002740.tiles + 0x268,
                     0, 0, 1, (u8)(first_row + 1), 28, 11, 1, (s8)(first_row + 1), 28, 11, 28, 11);
     zero_second = 0;
-    func_0814186C(&zero_second, data_030009E0[4].second_plane, 0x01000134);
+    CpuSet(&zero_second, data_030009E0[4].second_plane, 0x01000134);
     zero_first = 0;
-    func_0814186C(&zero_first, data_030009E0[4].first_plane, 0x01000134);
+    CpuSet(&zero_first, data_030009E0[4].first_plane, 0x01000134);
     data_030009E0[4].status = 203;
     data_030009E0[4].field_2C = 26;
     data_030009E0[4].field_2D = 6;
@@ -92,5 +92,5 @@ void func_0804A15C(s32 first_row, s32 rows)
                         (u16)(203 + 26 * row), 26, 0xC000);
     }
     zero_vram = 0;
-    func_0814186C(&zero_vram, data_06009960, 0x01000D00);
+    CpuSet(&zero_vram, data_06009960, 0x01000D00);
 }

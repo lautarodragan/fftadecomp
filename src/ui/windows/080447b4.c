@@ -86,7 +86,7 @@ extern u32 func_080D17C4(u32 filter, u8 selection, u8 *kind_out);
 extern u32 func_080D1C94(struct Item **items, u32 limit, u8 advance);
 extern void func_08035F8C(void);
 extern u32 func_08044158(u32 mode);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 
 /* Phase 3 counts calls in data_0201F4E8 and resumes at the phase kept in
  * data_0201F4E9; both bytes are referenced only from this function. */
@@ -239,7 +239,7 @@ void func_080447B4(void *task, u8 *phase)
             if (func_08036350(g_state_03002810->entries[0].slot + 1) == 0x1E) {
                 g_state_03002810->panel->unknown_8E_4 = 1;
                 g_state_03002810->panel->unknown_01_1 = 1;
-                func_08141540(0x68);
+                PlaySound(0x68);
             } else {
                 g_state_03002810->panel->unknown_01_1 = 0;
             }

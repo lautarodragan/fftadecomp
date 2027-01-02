@@ -12,5 +12,3 @@
 .thumb_set CreateAuthoredOverlay, 0x080d4705
 .global CreateModeEffect
 .thumb_set CreateModeEffect, 0x080f2e41
-.global FillHalfwords
-.thumb_set FillHalfwords, 0x0814186d

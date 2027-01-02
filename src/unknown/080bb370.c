@@ -6,7 +6,7 @@
 
 /* The entry and motion layouts of src/080BB424.c, which calls this function
  * for every entry with flags bit 0 set and then steps both motions with
- * func_08007AD0.  That file leaves +9 unknown; this function counts it as a
+ * StepHoming.  That file leaves +9 unknown; this function counts it as a
  * signed byte. */
 typedef struct Motion080BB370 {
     s32 target_x;

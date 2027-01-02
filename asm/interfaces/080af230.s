@@ -1,17 +1,7 @@
 .syntax unified
 .thumb
-.global AdvanceStep
-.thumb_set AdvanceStep, 0x08007ad1
-.global Random
-.thumb_set Random, 0x08002805
-.global SignedRemainder
-.thumb_set SignedRemainder, 0x08142951
-.global Draw
-.thumb_set Draw, 0x080018a1
 .global Emit
 .thumb_set Emit, 0x080e2c01
-.global Cue
-.thumb_set Cue, 0x08141521
 .global Animate
 .thumb_set Animate, 0x0809836d
 .global ChangeFlags

@@ -1,4 +1,4 @@
 .syntax unified
 .thumb
-.global RunTaskTree
-.thumb_set RunTaskTree, 0x08005a25
+.global UpdateTasks
+.thumb_set UpdateTasks, 0x08005a25

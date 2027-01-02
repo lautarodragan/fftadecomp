@@ -9,12 +9,12 @@ typedef char BattleTargetResultMustBe80Bytes[
     sizeof(struct BattleTargetResultRecord) == 80 ? 1 : -1];
 typedef void (*ClearBattleRecordBytes)(void *destination, u32 byte_count);
 extern void *AllocateBattleRecordBytes(u32 byte_count);
-extern ClearBattleRecordBytes const gBattleRecordClearFunction;
+extern ClearBattleRecordBytes const gClearBytes;
 
 struct BattleTargetResultRecord *CreateBattleTargetResultRecord(void *target_context)
 {
     struct BattleTargetResultRecord *result = AllocateBattleRecordBytes(80);
-    ClearBattleRecordBytes clear_bytes = gBattleRecordClearFunction;
+    ClearBattleRecordBytes clear_bytes = gClearBytes;
     clear_bytes(result, 80);
     result->target_context = target_context;
     return result;

@@ -24,10 +24,10 @@ extern struct UnitTaskContextView *gUnitTaskContext;
 extern void PrepareUnitTaskDisplay(void *ignored_request);
 extern struct UnitTaskRingRecord *TakeUnitTaskRingRecord(void);
 extern void ApplyUnitTaskVisualBuffer(struct UnitTaskRingRecord *);
-extern u16 ReadTaskState(struct TaskNode *);
-extern void WriteTaskState(struct TaskNode *, u16);
-extern u32 InvokeTaskCallback(struct TaskNode *, const struct UnitTaskRequest *);
-extern struct TaskNode *CreateTaskNode(struct TaskGroup *, UnitTaskCallback, u32,
+extern u16 GetTaskState(struct TaskNode *);
+extern void SetTaskState(struct TaskNode *, u16);
+extern u32 SendTaskEvent(struct TaskNode *, const struct UnitTaskRequest *);
+extern struct TaskNode *CreateTaskIn(struct TaskGroup *, UnitTaskCallback, u32,
                                        const u32 *, struct TaskNode *);
 extern u32 PrimaryUnitTask(struct TaskNode *, u16 *, u8 *);
 extern u32 SecondaryUnitTask(struct TaskNode *, u16 *, u8 *);
@@ -57,37 +57,37 @@ struct TaskNode *CreateOrReuseUnitTask(struct UnitRecord *unit, u16 flags)
         }
         task = gUnitTaskContext->secondary;
         if (task != 0) {
-            task_state = ReadTaskState(task);
+            task_state = GetTaskState(task);
             if ((flags & 32) && task_state == 0x102) {
                 request.operation = 0x10a;
-                InvokeTaskCallback(gUnitTaskContext->secondary, &request);
-                WriteTaskState(gUnitTaskContext->secondary, 0x10b);
+                SendTaskEvent(gUnitTaskContext->secondary, &request);
+                SetTaskState(gUnitTaskContext->secondary, 0x10b);
             } else {
                 request.operation = 0;
-                InvokeTaskCallback(gUnitTaskContext->secondary, &request);
-                WriteTaskState(gUnitTaskContext->secondary, 0x10d);
+                SendTaskEvent(gUnitTaskContext->secondary, &request);
+                SetTaskState(gUnitTaskContext->secondary, 0x10d);
             }
         } else {
-            gUnitTaskContext->secondary = CreateTaskNode(gUnitTaskContext->group, SecondaryUnitTask,
+            gUnitTaskContext->secondary = CreateTaskIn(gUnitTaskContext->group, SecondaryUnitTask,
                                   1576, (const u32 *)&request, task);
         }
         return gUnitTaskContext->secondary;
     } else {
         task = gUnitTaskContext->primary;
         if (task != 0) {
-            task_state = ReadTaskState(task);
+            task_state = GetTaskState(task);
             if ((primary_flags & 32) &&
                 (task_state == 0x102 || task_state == 0x10c)) {
                 request.operation = 0x10a;
-                InvokeTaskCallback(gUnitTaskContext->primary, &request);
-                WriteTaskState(gUnitTaskContext->primary, 0x10b);
+                SendTaskEvent(gUnitTaskContext->primary, &request);
+                SetTaskState(gUnitTaskContext->primary, 0x10b);
             } else {
                 request.operation = 0x104;
-                InvokeTaskCallback(gUnitTaskContext->primary, &request);
-                WriteTaskState(gUnitTaskContext->primary, 0x10d);
+                SendTaskEvent(gUnitTaskContext->primary, &request);
+                SetTaskState(gUnitTaskContext->primary, 0x10d);
             }
         } else {
-            gUnitTaskContext->primary = CreateTaskNode(gUnitTaskContext->group, PrimaryUnitTask,
+            gUnitTaskContext->primary = CreateTaskIn(gUnitTaskContext->group, PrimaryUnitTask,
                                   1576, (const u32 *)&request, task);
         }
         return gUnitTaskContext->primary;

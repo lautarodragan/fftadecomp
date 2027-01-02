@@ -11,7 +11,7 @@ extern void *PollScenePrelude(void*) asm("RetailCall_080D7ABC");
 extern void FirstActorStage(void) asm("FirstActorStageSymbol");
 extern void MiddleActorStage(void) asm("MiddleActorStageSymbol");
 extern void FinalActorStage(void) asm("FinalActorStageSymbol");
-extern void *CreateSceneTask(void(*)(void),u32,const struct SceneEvent*,void*) asm("RetailCall_08005B6C");
+extern void *CreateTask(void(*)(void),u32,const struct SceneEvent*,void*);
 extern void *PollSceneTask(void*) asm("RetailCall_080E051C");
 extern u32 BeginActorPhase(void*) asm("RetailCall_080DE390");
 extern u8 IsActorPhaseReady(void*) asm("RetailCall_080DE488");
@@ -37,7 +37,7 @@ u32 AdvanceThreeStageActorSequence(void *owner,struct SceneContext *context,stru
         work->prelude=PollScenePrelude(work->prelude);
         if(work->prelude) break;
         first_event.record=work->actor;
-        work->child_a=CreateSceneTask(FirstActorStage,36,&first_event,owner);
+        work->child_a=CreateTask(FirstActorStage,36,&first_event,owner);
         context->state++;
         break;
     case 257:
@@ -51,7 +51,7 @@ u32 AdvanceThreeStageActorSequence(void *owner,struct SceneContext *context,stru
         work->resource=StartActorStageResource(work->actor,3,7,6,882,875,gStageVramA,gStageVramB,0,127,owner);
         second_event.record=work->actor;
         second_event.resource=&work->resource;
-        work->child_b=CreateSceneTask(MiddleActorStage,68,&second_event,owner);
+        work->child_b=CreateTask(MiddleActorStage,68,&second_event,owner);
         context->state++;
         break;
     case 259:
@@ -59,7 +59,7 @@ u32 AdvanceThreeStageActorSequence(void *owner,struct SceneContext *context,stru
         if(work->child_b) break;
         third_event.record=work->actor;
         third_event.resource=&work->resource;
-        work->child_c=CreateSceneTask(FinalActorStage,76,&third_event,owner);
+        work->child_c=CreateTask(FinalActorStage,76,&third_event,owner);
         context->state++;
         break;
     case 260:

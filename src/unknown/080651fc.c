@@ -43,11 +43,11 @@ typedef struct { u8 unknown_00[0x10]; const void *first, *second; } Graphics0806
 typedef struct { u8 unknown_000[0x1090]; s8 status; } TaskData080651FC;
 
 extern Saved080651FC *data_0200F454;
-extern u8 g_control_flags_03000940[];
+extern u8 gDisplayRegisters[];
 extern void *data_030027F4;
 extern u32 data_030027D4;
-extern Graphics080651FC data_03000990;
-extern u8 g_state_0200F390;
+extern Graphics080651FC gBackground3;
+extern u8 gTitleResult;
 extern u8 data_02003CB0[];
 extern const u8 data_083B53A4[];
 extern u8 data_06012700[];
@@ -64,17 +64,17 @@ extern void func_080664C4(Context080651FC *);
 extern void func_080651C8(void *);
 extern void func_080687D8(Context080651FC *);
 extern u8 func_08066570(Context080651FC *);
-extern void *func_08005BFC(void *);
-extern u32 func_08005BB0(const void *);
-extern void func_08005B58(void *);
-extern void *func_081443FC(void *, const void *, u32);
+extern void *GetTaskData(void *);
+extern u32 IsTaskDone(const void *);
+extern void DestroyTask(void *);
+extern void *memcpy(void *, const void *, u32);
 extern u16 GetListIndex(Cursor080651FC *, u32);
 extern void *func_08022840(u32);
 extern void func_08022854(u8 *);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern void func_08022E90(u16, u8);
 extern void func_080C7214(void);
-extern u8 *func_0800543C(void *, const void *);
+extern u8 *DecompressLz(void *, const void *);
 extern void func_080C71B4(u16);
 extern void func_08068864(Context080651FC *);
 
@@ -165,12 +165,12 @@ u32 func_080651FC(void *task, Event080651FC *event, Context080651FC *context)
         }
         break;
     case 0x10B:
-        if (((TaskData080651FC *)func_08005BFC(context->task))->status == 1)
+        if (((TaskData080651FC *)GetTaskData(context->task))->status == 1)
             event->state = 0x104;
         break;
     case 0x10C:
-        if (func_08005BB0(context->task)) {
-            func_08005B58(context->task);
+        if (IsTaskDone(context->task)) {
+            DestroyTask(context->task);
             context->task = 0;
             context->flags &= 0xFFBF;
             func_080687D8(context);
@@ -178,33 +178,33 @@ u32 func_080651FC(void *task, Event080651FC *event, Context080651FC *context)
         }
         break;
     case 0x10E:
-        func_081443FC(context->saved->control_flags, g_control_flags_03000940, 0x50);
+        memcpy(context->saved->control_flags, gDisplayRegisters, 0x50);
         data_030027F4 = context->saved->entries[GetListIndex(&context->cursor, context->position)];
         data_030027D4 = 0;
         context->saved->backup_first = func_08022840(0x6C00);
         context->saved->backup_second = func_08022840(0x1000);
-        func_0814186C(data_03000990.first, context->saved->backup_first, 0x3600);
-        func_0814186C(data_03000990.second, context->saved->backup_second, 0x800);
+        CpuSet(gBackground3.first, context->saved->backup_first, 0x3600);
+        CpuSet(gBackground3.second, context->saved->backup_second, 0x800);
         func_08022E90(4, 16);
-        g_state_0200F390 = 0x1B;
+        gTitleResult = 0x1B;
         func_080C7214();
         event->state = 0x10F;
         break;
     case 0x10F:
-        if (g_state_0200F390 == 0x20) {
-            func_0814186C(context->saved->backup_first, (void *)data_03000990.first, 0x3600);
-            func_0814186C(context->saved->backup_second, (void *)data_03000990.second, 0x800);
+        if (gTitleResult == 0x20) {
+            CpuSet(context->saved->backup_first, (void *)gBackground3.first, 0x3600);
+            CpuSet(context->saved->backup_second, (void *)gBackground3.second, 0x800);
             func_08022854(context->saved->backup_first);
             func_08022854(context->saved->backup_second);
-            func_081443FC(g_control_flags_03000940, context->saved->control_flags, 0x50);
-            func_0800543C(data_02003CB0, data_083B53A4);
-            func_0814186C(data_02003CB0 + 0x300, data_06012700, 0x80);
+            memcpy(gDisplayRegisters, context->saved->control_flags, 0x50);
+            DecompressLz(data_02003CB0, data_083B53A4);
+            CpuSet(data_02003CB0 + 0x300, data_06012700, 0x80);
             func_080C71B4(3);
             event->state = 0x110;
         }
         break;
     case 0x110:
-        if (g_state_0200F390 == 0)
+        if (gTitleResult == 0)
             event->state = 0x104;
         break;
     }

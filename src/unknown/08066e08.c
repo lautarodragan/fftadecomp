@@ -36,8 +36,8 @@ typedef struct {
     TileRegion08066E08 region;
 } MenuContext08066E08;
 
-extern TileMap08066E08 data_03000990;
-extern TileMap08066E08 data_030008B0;
+extern TileMap08066E08 gBackground3;
+extern TileMap08066E08 gBackground2;
 extern u16 GetTilemapIndex(u8 x, u8 y, u8 width);
 extern u8 UpdateWindow(TileRegion08066E08 *region);
 
@@ -49,13 +49,13 @@ u8 func_08066E08(MenuContext08066E08 *context)
     s32 column;
 
     if (context->mode == 4 && context->counter == 0) {
-        destination = data_03000990.tiles + GetTilemapIndex(1, 11, 32);
+        destination = gBackground3.tiles + GetTilemapIndex(1, 11, 32);
         for (row = 0; row < 8; row++) {
             for (column = 0; column < 28; column++)
                 destination[column + row * 32] = 0;
         }
 
-        destination = data_030008B0.tiles + GetTilemapIndex(1, 11, 32);
+        destination = gBackground2.tiles + GetTilemapIndex(1, 11, 32);
         for (row = 0; row < 8; row++) {
             for (column = 0; column < 28; column++)
                 destination[column + row * 32] = 0;

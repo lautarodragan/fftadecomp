@@ -67,7 +67,7 @@ typedef struct {
     u16 repeated;
 } InputState;
 
-extern InputState data_03000000;
+extern InputState gKeys;
 extern MenuState *data_03002818;
 extern u16 GetListIndex(MenuList *list, u32 row);
 extern u16 CountVisibleListRows(MenuList *list);
@@ -75,7 +75,7 @@ extern u8 CanScrollList(MenuList *list, u16 direction);
 extern void UpdateScrollArrowFlags(void *control);
 extern void func_08080F68(MenuList *list, s8 row, u8 palette, u8 count);
 extern void func_08082254(u32 index, u8 direction, s8 row, u8 refresh);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 
 s32 func_080823B0(u32 index)
 {
@@ -86,7 +86,7 @@ s32 func_080823B0(u32 index)
         data_03002818->delay--;
         return 6;
     }
-    if (data_03000000.pressed == 4) {
+    if (gKeys.pressed == 4) {
         u16 selected = GetListIndex(&data_03002818->records[index].list,
                                      (s8)(&data_03002818->records[index].cursor)->row);
         /* The ROM stores the entry's value (strh at 0x0808242E) and tests
@@ -100,11 +100,11 @@ s32 func_080823B0(u32 index)
         data_03002818->records[index].value = value;
         if (value != 0)
             return 10;
-        func_08141540(0x6A);
+        PlaySound(0x6A);
     }
-    if (data_03000000.pressed == 8) {
+    if (gKeys.pressed == 8) {
         data_03002818->records[index].action = 8;
-    } else if (data_03000000.pressed == 1) {
+    } else if (gKeys.pressed == 1) {
         EntryTable *table = data_03002818->records[index].secondary;
         s8 row = (&data_03002818->records[index].cursor)->row;
         u16 selected = GetListIndex(&data_03002818->records[index].list, row);
@@ -116,11 +116,11 @@ s32 func_080823B0(u32 index)
             data_03002818->records[index].field_46 = table->entries[selected].field_12;
             data_03002818->records[index].action = 1;
         } else {
-            func_08141540(0x6A);
+            PlaySound(0x6A);
         }
-    } else if (data_03000000.pressed == 2) {
+    } else if (gKeys.pressed == 2) {
         data_03002818->records[index].action = 2;
-    } else if (data_03000000.repeated == 0x80) {
+    } else if (gKeys.repeated == 0x80) {
         data_03002818->records[index].action = 0x80;
         old_row = (&data_03002818->records[index].cursor)->row;
         {
@@ -133,7 +133,7 @@ s32 func_080823B0(u32 index)
 
             next = row + 1;
         }
-        if (data_03000000.held & 0x200) {
+        if (gKeys.held & 0x200) {
             u16 page = data_03002818->records[index].list.page_size;
             u16 offset = data_03002818->records[index].list.offset;
             u16 count = data_03002818->records[index].list.count;
@@ -152,7 +152,7 @@ s32 func_080823B0(u32 index)
                     else
                         data_03002818->records[index].list.offset =
                             offset + page - (offset + span - count);
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                     UpdateScrollArrowFlags(data_03002818->records[index].settings);
                     return 4;
                 } else {
@@ -165,16 +165,16 @@ s32 func_080823B0(u32 index)
         }
 
         if ((s8)next < CountVisibleListRows(&data_03002818->records[index].list)) {
-            func_08141540(0x6D);
+            PlaySound(0x6D);
             func_08080F68(&data_03002818->records[index].list, old_row, 12, 17);
             func_08082254(index, 0x80, (s8)next, 0);
         } else if (CanScrollList(&data_03002818->records[index].list, 0x80)) {
-            func_08141540(0x6D);
+            PlaySound(0x6D);
             func_08080F68(&data_03002818->records[index].list, old_row, 12, 17);
             func_08082254(index, 0x80, (s8)next, 1);
             return 7;
         }
-    } else if (data_03000000.repeated == 0x40) {
+    } else if (gKeys.repeated == 0x40) {
         data_03002818->records[index].action = 0x40;
         old_row = (&data_03002818->records[index].cursor)->row;
         {
@@ -186,7 +186,7 @@ s32 func_080823B0(u32 index)
 
             next = row - 1;
         }
-        if (data_03000000.held & 0x200) {
+        if (gKeys.held & 0x200) {
             u16 page = data_03002818->records[index].list.page_size;
             u16 offset = data_03002818->records[index].list.offset;
             u16 cursor = data_03002818->records[index].cursor.row;
@@ -199,29 +199,29 @@ s32 func_080823B0(u32 index)
                     data_03002818->records[index].list.offset = offset - page;
                 else
                     data_03002818->records[index].list.offset = 0;
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 UpdateScrollArrowFlags(data_03002818->records[index].settings);
                 return 4;
             }
         }
 
         if ((s8)next >= 0) {
-            func_08141540(0x6D);
+            PlaySound(0x6D);
             func_08080F68(&data_03002818->records[index].list, old_row, 12, 17);
             func_08082254(index, 0x40, (s8)next, 0);
         } else if (CanScrollList(&data_03002818->records[index].list, 0x40)) {
-            func_08141540(0x6D);
+            PlaySound(0x6D);
             func_08080F68(&data_03002818->records[index].list, old_row, 12, 17);
             func_08082254(index, 0x40, (s8)next, 1);
             return 7;
         }
-    } else if (data_03000000.pressed == 0x20) {
+    } else if (gKeys.pressed == 0x20) {
         data_03002818->records[index].action = 0x20;
-    } else if (data_03000000.pressed == 0x10) {
+    } else if (gKeys.pressed == 0x10) {
         data_03002818->records[index].action = 0x10;
-    } else if (data_03000000.pressed == 0x100) {
+    } else if (gKeys.pressed == 0x100) {
         data_03002818->records[index].action = 0x100;
-    } else if (data_03000000.pressed == 0x200) {
+    } else if (gKeys.pressed == 0x200) {
         data_03002818->records[index].action = 0x200;
     } else {
         EntryTable *table = data_03002818->records[index].secondary;

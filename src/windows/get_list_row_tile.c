@@ -6,7 +6,7 @@ struct SelectionTileRows {
     u8 unknown_00[21]; u8 width; u8 unknown_16; u8 period;
     s16 total; u16 top; u16 tile_base;
 };
-extern int SelectionRowSignedModulo(int, int);
+extern int __modsi3(int, int);
 u32 GetListRowTile(struct SelectionTileRows *list, u32 input_row)
 {
     s16 sum;
@@ -22,7 +22,7 @@ u32 GetListRowTile(struct SelectionTileRows *list, u32 input_row)
     else
         index = (u16)sum;
     index = (u16)index;
-    remainder = (u16)SelectionRowSignedModulo(index, list->period);
+    remainder = (u16)__modsi3(index, list->period);
     /* Native materializes each factor separately before the product. */
     row_stride = (u32)list->width * 2;
     return (u16)(remainder * row_stride + list->tile_base);

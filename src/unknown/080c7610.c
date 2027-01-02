@@ -9,11 +9,11 @@ struct BattleActionSubmission {
 typedef char SubmissionSize[sizeof(struct BattleActionSubmission) == 172 ? 1 : -1];
 typedef char StateOffset[(u32)&((struct BattleActionSubmission *)0)->state == 100 ? 1 : -1];
 extern struct BattleActionSubmission gBattleActionSubmission;
-extern void (*const ClearBattleActionMemory)(void *destination, u32 bytes);
+extern void (*const gClearBytes)(void *destination, u32 bytes);
 
 void InitializeBattleActionSubmission(void *record)
 {
-    ClearBattleActionMemory(&gBattleActionSubmission, 172);
+    gClearBytes(&gBattleActionSubmission, 172);
     gBattleActionSubmission.record = record;
     gBattleActionSubmission.state = 2;
 }

@@ -19,7 +19,7 @@ struct UnitDisplayTask {
 };
 typedef char GraphicsAt40[((u32)&((struct UnitDisplayTask *)0)->graphics) == 40 ? 1 : -1];
 typedef void (*MemoryCopy)(void *, const void *, u32);
-extern void RetailCall_0814186c(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern void RetailCall_08142250(void *, const void *, u32, MemoryCopy);
 extern void RetailCall_0802c830(void *, s16);
 extern void *RetailCall_08022840(u32);
@@ -28,7 +28,7 @@ extern u32 RetailCall_080c7ea4(const void *, u8);
 extern u32 DrawTextLine(void *, u32, const u8 *, u32, u32);
 extern void RetailCall_0802baf8(void *, const void *);
 extern struct DmaRequest *RetailCall_0802ba08(void);
-extern void RetailCall_08000adc(struct DmaRequest *, u32, u32, u16);
+extern void QueueDmaCopy32(struct DmaRequest *, u32, u32, u16);
 
 #define ABS(value) ((value) < 0 ? -(value) : (value))
 
@@ -43,7 +43,7 @@ void TaskConstructor45_0002C8C4(struct UnitDisplayTask *state)
             u16 *source = &zero;
 
             *source = 0;
-            RetailCall_0814186c(source, destination, 0x01000180);
+            CpuSet(source, destination, 0x01000180);
         }
         copy = (MemoryCopy *)ADDRESS_0836D4BC;
         RetailCall_08142250(state->graphics, *(u8 **)ADDRESS_0200F440 + 0x8fc, 256, *copy);
@@ -61,7 +61,7 @@ void TaskConstructor45_0002C8C4(struct UnitDisplayTask *state)
             u16 *source = &zero;
 
             *source = 0;
-            RetailCall_0814186c(source, temporary, 0x01000180);
+            CpuSet(source, temporary, 0x01000180);
         }
 
         DrawTextLine(*(u8 **)ADDRESS_0200F440 + 972, (u32)temporary,
@@ -69,5 +69,5 @@ void TaskConstructor45_0002C8C4(struct UnitDisplayTask *state)
         RetailCall_0802baf8(state->graphics, temporary);
         RetailCall_08022854(temporary);
     }
-    RetailCall_08000adc(RetailCall_0802ba08(), (u32)state->graphics, 0x060097c0, 192);
+    QueueDmaCopy32(RetailCall_0802ba08(), (u32)state->graphics, 0x060097c0, 192);
 }

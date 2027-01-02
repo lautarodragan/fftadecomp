@@ -68,8 +68,8 @@ typedef void (*TargetGroupBufferInitializer)(void *destination, u32 size);
 typedef void (*TargetGroupBufferCopier)(void *destination, const void *source,
                                      u32 size);
 
-extern TargetGroupBufferInitializer gTargetGroupClearCallbacks[] __asm__("g_callbacks_0836D4B8");
-extern TargetGroupBufferCopier gTargetGroupCopyCallbacks[] __asm__("data_0836D4BC");
+extern TargetGroupBufferInitializer gClearBytes[];
+extern TargetGroupBufferCopier gCopyBytes[];
 extern const TargetRankingAbilityView gTargetRankingAbilityDefinitions[] __asm__("data_0855187C");
 
 /* The ability record, as the siblings take it (`&gTargetRankingAbilityDefinitions[id]`,
@@ -80,7 +80,7 @@ extern const TargetRankingAbilityView gTargetRankingAbilityDefinitions[] __asm__
 extern void *AllocateGlobalPoolBytes(u32 size) __asm__("func_08022840");
 extern void ReleaseGlobalPoolAllocation(void *allocation) __asm__("func_08022854");
 extern void *GetSharedAllocationPool(void) __asm__("func_08022868");
-extern u32 NextRandom15(void) __asm__("func_08002804");
+extern u32 NextRandom(void);
 extern void *ContainerCreate(void *owner) __asm__("func_080C799C");
 extern void *InsertContainerTreeNode(void *tree, void *value, s32 key) __asm__("func_080C7AB4");
 extern s32 TreeCollectInOrder(void *tree, void **nodes) __asm__("func_080C7B9C");
@@ -179,7 +179,7 @@ void BuildOrderedBattleTargetGroup(void *object, u8 mode, u8 side, BattleTargetC
     BattleTargetCandidateEntry *entry;
     s32 key;
 
-    gTargetGroupClearCallbacks[0](out, sizeof(*out));
+    gClearBytes[0](out, sizeof(*out));
     nodes = AllocateGlobalPoolBytes(13 * sizeof(*nodes));
     if (side)
         group = &context->groups[1];
@@ -193,19 +193,19 @@ void BuildOrderedBattleTargetGroup(void *object, u8 mode, u8 side, BattleTargetC
         side = 0x80;
         for (n = 0; n < context->choice_count; n++) {
             if (n >= context->choice_count - 1 ||
-                (s16)((s16)NextRandom15() % 101) > 50) {
+                (s16)((s16)NextRandom() % 101) > 50) {
                 switch (context->choices[n]) {
                 case 0:
                     mode = 0x80;
                     break;
                 case 1:
-                    if ((s16)((s16)NextRandom15() % 101) <= 50)
+                    if ((s16)((s16)NextRandom() % 101) <= 50)
                         mode = 0x80;
                     else
                         mode = 0x81;
                     break;
                 case 2:
-                    if ((s16)((s16)NextRandom15() % 101) <= 50)
+                    if ((s16)((s16)NextRandom() % 101) <= 50)
                         mode = 0x80;
                     else
                         mode = 0x82;
@@ -294,7 +294,7 @@ void BuildOrderedBattleTargetGroup(void *object, u8 mode, u8 side, BattleTargetC
                 InsertContainerTreeNode(tree, &group->entries[i], hp);
             else
                 InsertContainerTreeNode(tree, &group->entries[i],
-                              (s16)((s16)NextRandom15() % 0x201) + 0x10000);
+                              (s16)((s16)NextRandom() % 0x201) + 0x10000);
             break;
         }
         case 6: {
@@ -336,7 +336,7 @@ void BuildOrderedBattleTargetGroup(void *object, u8 mode, u8 side, BattleTargetC
                                     continue;
                             } else {
                                 if (!CandidateHealsHp(&group->entries[i].results[k]) &&
-                                    (s16)((s16)NextRandom15() % 101) > 49)
+                                    (s16)((s16)NextRandom() % 101) > 49)
                                     continue;
                             }
                         }
@@ -358,14 +358,14 @@ void BuildOrderedBattleTargetGroup(void *object, u8 mode, u8 side, BattleTargetC
                             continue;
                         if (group->entries[i].results[j].candidate_chance ==
                                 group->entries[i].results[k].candidate_chance &&
-                            (s16)((s16)NextRandom15() % 101) > 49)
+                            (s16)((s16)NextRandom() % 101) > 49)
                             continue;
                     }
                 }
-                gTargetGroupCopyCallbacks[0](&swap, &group->entries[i].results[j], sizeof(swap));
-                gTargetGroupCopyCallbacks[0](&group->entries[i].results[j],
+                gCopyBytes[0](&swap, &group->entries[i].results[j], sizeof(swap));
+                gCopyBytes[0](&group->entries[i].results[j],
                                  &group->entries[i].results[k], sizeof(swap));
-                gTargetGroupCopyCallbacks[0](&group->entries[i].results[k], &swap, sizeof(swap));
+                gCopyBytes[0](&group->entries[i].results[k], &swap, sizeof(swap));
             }
         }
 
@@ -375,7 +375,7 @@ void BuildOrderedBattleTargetGroup(void *object, u8 mode, u8 side, BattleTargetC
             group->entries[i].result_count = 10;
             if (unused >= 10) {
                 if (unused > 10)
-                    gTargetGroupCopyCallbacks[0](&group->entries[i].results[10],
+                    gCopyBytes[0](&group->entries[i].results[10],
                                      &group->entries[i].results[unused],
                                      sizeof(BattleTargetCandidateResult));
                 group->entries[i].result_count++;
@@ -392,7 +392,7 @@ void BuildOrderedBattleTargetGroup(void *object, u8 mode, u8 side, BattleTargetC
         ReadTreeNodePayloadAndKey(nodes[i], &entry, &key);
         out->entries[out->count].owner = entry->owner;
         out->entries[out->count].result_count = entry->result_count;
-        gTargetGroupCopyCallbacks[0](out->entries[out->count].results, entry->results,
+        gCopyBytes[0](out->entries[out->count].results, entry->results,
                          entry->result_count * sizeof(BattleTargetCandidateResult));
         out->count++;
     }
@@ -413,10 +413,10 @@ void BuildOrderedBattleTargetGroup(void *object, u8 mode, u8 side, BattleTargetC
             if (pos > 0) {
                 BattleTargetCandidateEntry *saved = AllocateGlobalPoolBytes(sizeof(BattleTargetCandidateEntry));
 
-                gTargetGroupCopyCallbacks[0](saved, &out->entries[0], sizeof(BattleTargetCandidateEntry));
-                gTargetGroupCopyCallbacks[0](&out->entries[0], &out->entries[pos],
+                gCopyBytes[0](saved, &out->entries[0], sizeof(BattleTargetCandidateEntry));
+                gCopyBytes[0](&out->entries[0], &out->entries[pos],
                                  sizeof(BattleTargetCandidateEntry));
-                gTargetGroupCopyCallbacks[0](&out->entries[pos], saved,
+                gCopyBytes[0](&out->entries[pos], saved,
                                  sizeof(BattleTargetCandidateEntry));
                 ReleaseGlobalPoolAllocation(saved);
             }

@@ -48,7 +48,7 @@ extern u8 func_0804BDB0(u8 a, u8 b);
 extern u8 func_0804BDC4(u8 a, u8 b);
 extern Offset func_0804BD4C(u8 a, u8 b, u8 index);
 extern u8 func_08044D90(u8 a, u8 b, u8 start);
-extern void func_08141570(s32 player_id, u16 song_id);
+extern void PlaySoundOn(s32 player_id, u16 song_id);
 
 u8 func_08045260(u8 index)
 {
@@ -70,7 +70,7 @@ u8 func_08045260(u8 index)
         w->px = g_state_03002810->nodes[w->from].x << 3;
         w->py = g_state_03002810->nodes[w->from].y << 3;
         if (index == 0)
-            func_08141570(1, 0x72);
+            PlaySoundOn(1, 0x72);
         return 1;
     }
     step = w->step;

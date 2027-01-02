@@ -33,7 +33,7 @@ typedef struct {
 } MenuContext;
 
 extern MenuContext *data_0200F428;
-extern InputState data_03000000;
+extern InputState gKeys;
 typedef struct {
     u8 unknown_0000[0x2E64];
     u8 values[256];
@@ -54,7 +54,7 @@ void func_080524E8(void)
 {
     MenuControls *controls = &data_0200F428->controls;
     u8 row = controls->row;
-    u16 up = data_03000000.held & 0x40;
+    u16 up = gKeys.held & 0x40;
     u8 selected;
 
     if (up) {
@@ -68,7 +68,7 @@ void func_080524E8(void)
         func_08052790();
         func_0802B108(&data_0200F428->list);
         UpdateScrollArrowFlags(data_0200F428->cursor);
-    } else if (data_03000000.held & 0x80) {
+    } else if (gKeys.held & 0x80) {
         row++;
         func_08017FBC(data_0200F428->cursor, 0x80);
         selected = GetListIndex(&data_0200F428->list, (s8)row);

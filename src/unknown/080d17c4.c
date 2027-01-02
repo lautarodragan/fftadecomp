@@ -63,7 +63,7 @@ typedef struct {
 
 extern ItemListState g_state_02000000;
 extern const ItemMetadata g_table_0855AE4C[];
-extern void (*g_callbacks_0836D4B8[])(void *, u32);
+extern void (*gClearBytes[])(void *, u32);
 extern u8 func_080C9540(u16 bitIndex);
 extern u32 func_0800A5D4(u8 enabled);
 
@@ -140,7 +140,7 @@ u32 func_080D17C4(u32 filter, u8 selection, u8 *kind_out)
                             next->previous = previous;
                         g_state_02000000.head = next;
                     }
-                    g_callbacks_0836D4B8[0](node->item, sizeof(*node->item));
+                    gClearBytes[0](node->item, sizeof(*node->item));
                     node->item = 0;
                 }
             } else if (metadata->unknown_45 != 0) {

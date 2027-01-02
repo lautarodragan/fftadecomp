@@ -48,8 +48,8 @@ extern void UpdateEightObjectOrbitPositions(OrbitObjectView *, u8) __asm__("func
 extern u16 MoveCameraInFrames(s16, s16, u16);
 extern void ProjectTargetRecordPosition(void *, s16 *, s16 *) __asm__("func_080DBDC8");
 extern void ComputeTargetBackgroundScroll(void *, s16, s16, s16 *, s16 *) __asm__("func_080DC224");
-extern void SetBackgroundHorizontalOffset(s16, u8) __asm__("func_08003508");
-extern void SetBackgroundVerticalOffset(s16, u8) __asm__("func_08003558");
+extern void SetBackgroundScrollX(s16, u8);
+extern void SetBackgroundScrollY(s16, u8);
 extern u8 IsCameraMoving(void);
 extern void RemoveSprite(void *);
 
@@ -97,8 +97,8 @@ int RunEightObjectOrbitEffectTask(void *owner, EightObjectOrbitDescriptor *comma
         UpdateEightObjectOrbitPositions(state->orbits, state->radius_ramp.current);
         ProjectTargetRecordPosition(state->object, &x, &y);
         ComputeTargetBackgroundScroll(state->object, x, y, &x, &y);
-        SetBackgroundHorizontalOffset(x, 3);
-        SetBackgroundVerticalOffset(y, 3);
+        SetBackgroundScrollX(x, 3);
+        SetBackgroundScrollY(y, 3);
         if (!IsCameraMoving()) {
             InitializeOrbitRadiusRamp(&state->radius_ramp, 64, 0, 44);
             command->phase++;

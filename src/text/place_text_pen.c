@@ -27,7 +27,7 @@ typedef struct {
     u16 glyph_scratch_halfwords[0x40];
 } TextContextResetView;
 
-extern void BiosCpuSet(const void *source, void *destination, u32 control) __asm__("func_0814186C");
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* Complete target: [0x08013528, 0x08013570), 72 bytes. */
 void PlaceTextPen(TextContextResetView *context, const void *output_base);
@@ -45,7 +45,7 @@ void PlaceTextPen(TextContextResetView *context, const void *output_base)
     context->row_stride_columns = 0;
     context->row_index = 0;
     first_zero = 0;
-    BiosCpuSet(&first_zero, context->column_workspace_halfwords, TEXT_CPUSET_FIXED_SOURCE | TEXT_COLUMN_WORKSPACE_HALFWORDS);
+    CpuSet(&first_zero, context->column_workspace_halfwords, TEXT_CPUSET_FIXED_SOURCE | TEXT_COLUMN_WORKSPACE_HALFWORDS);
     second_zero = 0;
-    BiosCpuSet(&second_zero, context->glyph_scratch_halfwords, TEXT_CPUSET_FIXED_SOURCE | TEXT_GLYPH_SCRATCH_HALFWORDS);
+    CpuSet(&second_zero, context->glyph_scratch_halfwords, TEXT_CPUSET_FIXED_SOURCE | TEXT_GLYPH_SCRATCH_HALFWORDS);
 }

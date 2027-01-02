@@ -62,14 +62,14 @@ extern u8 func_080D8B4C(void);
 extern void func_080D8C58(void *, s16 *, s16 *);
 extern void func_080D49FC(u8 kind, u8 mode, u16 option, s16 x, s16 y);
 extern void *func_080D4B64(u8 kind, const void *data, u16 value, u8 mode);
-extern u32 func_080035A8(u8 layer);
+extern u32 GetBackgroundDisplayBit(u8 layer);
 extern void *func_080D3E9C(const void *data, void *parent);
 extern void *func_080D4704(const void *data, void *parent);
 extern void *func_080DFD8C(const void *data, u8 mode, u16 flags, u16 delay,
                            void *parent);
 extern u8 func_080D8924(void *, u8, u16, void *);
 extern u32 func_080E7C04(void *, void *, void *);
-extern void *func_08005B6C(u32 (*callback)(void *, void *, void *), u32 size,
+extern void *CreateTask(u32 (*callback)(void *, void *, void *), u32 size,
                            Request0810DE24 *descriptor, void *parent);
 extern void *func_080D4D2C(void *display, u8 mode);
 extern void *func_080D3F08(void *script);
@@ -141,11 +141,11 @@ u32 func_0810DE24(void *task, Request0810DE24 *request, State0810DE24 *state)
         func_080D49FC(0, 2, 0, state->x, state->y);
         state->display = func_080D4B64(0, data_088F06B0, 0x320, 6);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940.display;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters.display;
 
             flags |= mask;
-            g_control_flags_03000940.display = flags;
+            gDisplayRegisters.display = flags;
         }
         state->script = func_080D3E9C(data_0894DE34, task);
         state->auxiliary = func_080D4704(data_0894AC40, task);
@@ -167,7 +167,7 @@ u32 func_0810DE24(void *task, Request0810DE24 *request, State0810DE24 *state)
         child.actor = state->actor;
         child.unknown_08 = 0;
         child.flags = 1;
-        state->handle = func_08005B6C(func_080E7C04, 0x14, &child, task);
+        state->handle = CreateTask(func_080E7C04, 0x14, &child, task);
         request->phase++;
         break;
     case 0x104:
@@ -175,11 +175,11 @@ u32 func_0810DE24(void *task, Request0810DE24 *request, State0810DE24 *state)
         if (state->display)
             break;
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940.display;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters.display;
 
             flags &= ~mask;
-            g_control_flags_03000940.display = flags;
+            gDisplayRegisters.display = flags;
         }
         state->script = func_080D3F08(state->script);
         if (state->script)

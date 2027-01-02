@@ -4,7 +4,7 @@ extern void Label(void*,int,int,u32,u32) asm("RetailCall_0804ffb8");
 extern void Empty(void*,int,int) asm("RetailCall_0804ff48");
 extern u32 GetTilemapIndex(u32,u32,u32);
 extern u32 PrepareCopy(void) asm("RetailCall_0804ca8c");
-extern void Copy(u32,void*,void*,u32,u32,u32,u32) asm("RetailCall_08000bac");
+extern void QueueDmaCopyRows16(u32,void*,void*,u32,u32,u32,u32);
 extern void Page(void*,u32) asm("RetailCall_0804fd24");
 void BuildPageGrid(u8 *ctx) asm("CoreRegion_000501CC");
 void BuildPageGrid(u8 *ctx) {
@@ -25,7 +25,7 @@ void BuildPageGrid(u8 *ctx) {
  pos=(u16)GetTilemapIndex(0,3,32);
  src=*(u8**)(view+8)+2*pos;
  copy=PrepareCopy();
- Copy(copy,dst,src,view[21],(u16)(view[22]-3),2*view[21],64);
+ QueueDmaCopyRows16(copy,dst,src,view[21],(u16)(view[22]-3),2*view[21],64);
  pos=(u16)GetTilemapIndex(20,1,32);
  src=*(u8**)(view+8)+2*pos;
  Page(src,(*(u8**)ctx)[0x560]+1);

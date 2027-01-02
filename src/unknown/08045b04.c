@@ -23,7 +23,7 @@ extern void SnapshotNativeWindowRectangle(u32);
 extern void DrawNoticeWindow(u16*,u32,u32,u32,u32,u32,u32,u32);
 extern u16 *NativeLayerCell(u32,u32,u32,u32);
 extern void WriteNativeTilePairs(u32,u16*,u16,u16,u16);
-extern void CopyNativeHalfwords(const void*,void*,u32);
+extern void CpuSet(const void*,void*,u32);
 extern u32 DrawTextLine(void*,u32,const u8*,u32,u32);
 
 void InitializeNativeDetailCaptionPanel(void) __asm__("CoreRegion_00045B04");
@@ -40,7 +40,7 @@ static inline void ClearNativeTiles(void *destination,u32 halfwords)
 
     *source = 0;
     target = destination;
-    CopyNativeHalfwords(&zero, target, FillControl(halfwords));
+    CpuSet(&zero, target, FillControl(halfwords));
 }
 
 void InitializeNativeDetailCaptionPanel(void)

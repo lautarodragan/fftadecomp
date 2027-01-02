@@ -41,7 +41,7 @@ typedef struct {
 
 typedef void (*CopyCallback)(void *destination, const void *source, u32 size);
 
-extern const CopyCallback gMenuPaletteCopyCallbacks[] __asm__("data_0836D4BC");
+extern const CopyCallback gCopyBytes[];
 extern u8 gMenuPaletteRestoreBuffer[] __asm__("data_030039C8");
 extern MenuControl *gMenuWindowControl __asm__("data_0200F438");
 
@@ -92,7 +92,7 @@ u32 StepBattleMenuWindowLifecycle(void *owner, MenuEvent *event, MenuWork *work)
             u8 *destination;
 
             ConfigureWindow0TileBounds(0, 0, 0, 0);
-            callbacks = gMenuPaletteCopyCallbacks;
+            callbacks = gCopyBytes;
             destination = gMenuPaletteRestoreBuffer;
             callbacks[0](destination, GetSelectionPalette(11) + 8, 6);
             destination += 0x12;

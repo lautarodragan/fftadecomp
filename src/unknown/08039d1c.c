@@ -8,7 +8,7 @@ extern void FillWindow(volatile u16 *,u32,u32,u32,u32,u32,u32);
 extern u32 BeginNativeFixedPanelOperation(u32,u16) asm("RetailCall_0808a604");
 extern u16 *ResolveNativeWindowTilemap(u32,u32,u32,u32) asm("RetailCall_0808b8e4");
 extern void WriteNativeWindowTilePairs(u32,u16 *,u16,u16,u16) asm("RetailCall_0808b7c0");
-extern void FillNativeWindowHalfwords(const void *,void *,u32) asm("RetailCall_0814186c");
+extern void CpuSet(const void *,void *,u32);
 void InitializeNativeFixedPanelWindow(void) asm("CoreRegion_00039D1C");
 void InitializeNativeFixedPanelWindow(void)
 {
@@ -37,7 +37,7 @@ void InitializeNativeFixedPanelWindow(void)
     zero_address=&zero;
     *zero_address=0;
     fill_destination=(void *)0x0600afe0;
-    FillNativeWindowHalfwords(zero_address,fill_destination,0x01000180);
+    CpuSet(zero_address,fill_destination,0x01000180);
     tiles=ResolveNativeWindowTilemap(5,1,1,2);
     WriteNativeWindowTilePairs(5,tiles,0x185,10,0xc000);
     BeginNativeFixedPanelOperation(5,2);

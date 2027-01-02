@@ -34,5 +34,5 @@
 .thumb_set _call_via_r2, 0x0814224d
 .global gAbilitySelection
 .set gAbilitySelection, 0x0200f438
-.global gClearSelectionBytes
-.set gClearSelectionBytes, 0x0836d4b8
+.global gClearBytes
+.set gClearBytes, 0x0836d4b8

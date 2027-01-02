@@ -9,11 +9,11 @@ void RunBattleFrameTask(void *unused_context, u8 *state)
         *state = 1;
         break;
     case 1:
-        ResetBattleFrameCounters();
+        ResetPathSearchQueue();
         context = gBattleFrameContext;
         if (context != 0)
-            AdvanceExistingBattlePhase(context, gBattleFrameInput.pressed,
-                                       gBattleFrameInput.held);
+            AdvanceExistingBattlePhase(context, gTitleResult.pressed,
+                                       gTitleResult.held);
         UpdateExistingBattleFrameDisplay();
         UpdateExistingBattleFrameOverlay();
         actor = gBattleFrameOptionalActor;

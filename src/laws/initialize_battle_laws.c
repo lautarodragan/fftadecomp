@@ -11,7 +11,7 @@
 
 typedef void (*ClearBytes)(void *destination, u32 size);
 
-extern ClearBytes const gClearBytes[] __asm__("g_callbacks_0836D4B8");
+extern ClearBytes const gClearBytes[];
 extern u8 ReadSaveByte(u16 index) __asm__("func_080C95A8");
 extern void WriteSaveByte(u16 index, u32 value) __asm__("func_080C95C0");
 extern void *GetLinkBattle(void) __asm__("func_08096D7C");

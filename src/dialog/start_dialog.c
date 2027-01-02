@@ -40,7 +40,7 @@ struct DialogRecordInput {
     u16 record;
 };
 extern struct gDialog *gDialog;
-extern void (*const ManagedDialogClearCallback)(void *, u32);
+extern void (*const gClearBytes)(void *, u32);
 extern u8 ManagedDialogReadFlag(u16);
 extern const u8 *SetUpDialogKind(struct gDialog *, u32, u16 *, u8 *);
 extern void LoadDialogText(const u8 *, const u8 *, u32);
@@ -58,7 +58,7 @@ void StartDialog(struct gDialog *object,
 
     *record = record_input;
     gDialog = object;
-    ManagedDialogClearCallback(object, 1940);
+    gClearBytes(object, 1940);
     gDialog->x = x;
     gDialog->y = y;
     gDialog->first_data = first_data;

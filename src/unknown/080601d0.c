@@ -1,6 +1,6 @@
 #include "ffta/types.h"
 
-extern u8 *gSelectionRuntimeWords[];
+extern u8 *gBackground2[];
 extern u8 *gNativeMenuRoot;
 
 extern u32 GetListRowTile(void *view, u32 row);
@@ -24,7 +24,7 @@ void DrawNativeMenuRow(void *object, s8 input_row)
 
     mode = 0;
     row = input_row;
-    destination = gSelectionRuntimeWords[4]
+    destination = gBackground2[4]
         + ((u32)(u16)GetListRowTile(view, row) << 5);
     ClearTextTiles(destination, (u16)(view[21] * 2));
     index = (u16)GetListIndex(view, row);

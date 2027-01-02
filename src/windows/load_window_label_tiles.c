@@ -12,9 +12,9 @@
  */
 
 extern const u32 *GetWindowLabel(u32 index);
-extern s32 func_08005318(const void *source, u8 *output,
+extern s32 DecodeDictionaryEntries(const void *source, u8 *output,
                          u16 first, u16 count);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern const u8 data_083D5070[];
 extern u8 data_06008000[];
 
@@ -23,13 +23,13 @@ u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant)
     const u8 *entry = (const u8 *)GetWindowLabel(variant);
 
     if (variant == 30) {
-        func_08005318(data_083D5070, buffer, entry[2], 1);
-        func_0814186C(buffer, data_06008000 + tile * 32, 48);
-        func_08005318(data_083D5070, buffer, entry[1], 1);
-        func_0814186C(buffer, data_06008000 + (tile + 3) * 32, 48);
+        DecodeDictionaryEntries(data_083D5070, buffer, entry[2], 1);
+        CpuSet(buffer, data_06008000 + tile * 32, 48);
+        DecodeDictionaryEntries(data_083D5070, buffer, entry[1], 1);
+        CpuSet(buffer, data_06008000 + (tile + 3) * 32, 48);
     } else {
-        func_08005318(data_083D5070, buffer, entry[2], 1);
-        func_0814186C(buffer + entry[1] * 32,
+        DecodeDictionaryEntries(data_083D5070, buffer, entry[2], 1);
+        CpuSet(buffer + entry[1] * 32,
                        data_06008000 + tile * 32, entry[0] * 16);
     }
     return entry[0];

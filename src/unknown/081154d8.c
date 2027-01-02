@@ -6,7 +6,7 @@ typedef unsigned int u32;
 typedef struct {u16 counter,pad;u32 untouched;void *child;} TimedWork;
 extern void *CreateScript(const void *,void *) __asm__("CreateScript");
 extern void *PollScript(void *) __asm__("PollScript");
-extern u32 LayerMask(u32) __asm__("LayerMask");
+extern u32 GetBackgroundDisplayBit(u32);
 u32 RemainingBand43_001154D8(void *parent,u16 *event,TimedWork *work)
 {
     switch(*event) {
@@ -22,7 +22,7 @@ u32 RemainingBand43_001154D8(void *parent,u16 *event,TimedWork *work)
     case 257:
         work->child=PollScript(work->child);
         if(!work->child) {
-            *(u16 *)ADDRESS_03000940&=~LayerMask(3);
+            *(u16 *)ADDRESS_03000940&=~GetBackgroundDisplayBit(3);
             ++*event;
         }
         break;

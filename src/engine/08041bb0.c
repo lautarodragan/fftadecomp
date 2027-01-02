@@ -45,7 +45,7 @@ extern u8 data_02003CB0[];
 extern const u8 *const g_table_085567F0[];
 extern u16 GetListIndex(void *, u32);
 extern u16 func_08037F40(void *, s8, u16);
-extern void func_08141868(const void *, void *, u32);
+extern void CpuFastSet(const void *, void *, u32);
 extern void DrawTextLine(void *, void *, const u8 *, u32, u32);
 extern u16 WriteZeroPaddedNumber(void *destination, u32 number, u32 field_width);
 extern void func_08041848(u32, u16, u8 *, TextList08041BB0 *, void *);
@@ -70,7 +70,7 @@ void func_08041BB0(s32 slot, s16 row, void *map)
     const u8 *string;
     u8 number;
 
-    func_08141868(&fill, tiles, (width << 4) | 0x01000000);
+    CpuFastSet(&fill, tiles, (width << 4) | 0x01000000);
     selected = GetListIndex(g_state_03002810->records[slot].list, (s8)row);
     switch (text->entries[selected].type) {
     case 0:

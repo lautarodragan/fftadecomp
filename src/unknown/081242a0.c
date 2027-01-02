@@ -37,9 +37,9 @@ struct Actor *SceneActionDependency_001242A0(u8 id,u8 x,u8 y,u8 z,u8 flag_select
         if ((u8)(id-20)<=3) {
             const u8 **tables=gTemplateTables;
 
-            gCopyTemplate(&definition,tables[1]+(id*48-960),48);
+            gCopyBytes(&definition,tables[1]+(id*48-960),48);
         } else
-            gCopyTemplate(&definition,&gDefaultTemplate,48);
+            gCopyBytes(&definition,&gDefaultTemplate,48);
         if ((s8)id>=0) definition.id=id;
         if (job>1) definition.job=job;
         definition.x=x;

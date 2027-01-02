@@ -40,7 +40,7 @@ extern void RestoreVariantActorPresentation(void *);
 extern void ReadVariantActorPosition(void *,s16 *,s16 *);
 extern void *GetVariantTarget(void *,u8);
 extern int ReadVariantActorDirection(void *);
-extern void *CopyVariantOffsets(void *,const void *,u32);
+extern void *memcpy(void *,const void *,u32);
 extern s16 ReadVariantTargetDefinition(void *);
 extern DefinitionObject *CreateVariantIndexedObject(u16,u8,int,int,u16,const void *,u8,TaskNode *);
 extern DefinitionObject *CreateVariantObject(const void *,u8,int,int,u16,u8,u32,u32);
@@ -123,7 +123,7 @@ u32 AdvanceVariantActorResourceHandoff(TaskNode *task,struct VariantEvent *event
             u32 actor_x_working;
             int object_x,object_y;
             offset_address=(u32)offsets;
-            CopyVariantOffsets((void *)offset_address,VariantOffsetTable,8);
+            memcpy((void *)offset_address,VariantOffsetTable,8);
             definition=(u16)ReadVariantTargetDefinition(work->target);
             actor_x_working=(u32)&actor_x;
             offset_address+=(u32)work->direction*2;
@@ -140,7 +140,7 @@ u32 AdvanceVariantActorResourceHandoff(TaskNode *task,struct VariantEvent *event
             u32 actor_x_working;
             int object_x,object_y;
             offset_address=(u32)offsets;
-            CopyVariantOffsets((void *)offset_address,VariantOffsetTable,8);
+            memcpy((void *)offset_address,VariantOffsetTable,8);
             object_source=VariantIndexTwoObject;
             actor_x_working=(u32)&actor_x;
             offset_address+=(u32)work->direction*2;

@@ -6,8 +6,6 @@
 .thumb_set CreateOptionalEffect, 0x080df90d
 .global CreateRecordEffect
 .thumb_set CreateRecordEffect, 0x080dcfe5
-.global DispatchIndexedService
-.thumb_set DispatchIndexedService, 0x08141571
 .global PollEffect
 .thumb_set PollEffect, 0x080dba5d
 .global ReadActionCount

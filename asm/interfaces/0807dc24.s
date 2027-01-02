@@ -4,8 +4,6 @@
 .thumb_set BuildAbilityMenuContents, 0x0808136d
 .global ConfigureAbilityMenuGroup
 .thumb_set ConfigureAbilityMenuGroup, 0x0808a269
-.global CpuSetAbilityMenu
-.thumb_set CpuSetAbilityMenu, 0x0814186d
 .global DrawAbilityMenuTitle
 .thumb_set DrawAbilityMenuTitle, 0x08035679
 .global FillAbilityMenuRow

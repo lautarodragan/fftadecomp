@@ -22,12 +22,12 @@ typedef struct {
     u8 *flags;
 } TableSlot;
 
-extern InputState data_03000000;
+extern InputState gKeys;
 extern TableSlot data_03002710;
-extern TableSlot data_030027E0;
+extern TableSlot gVBlankRoutine2;
 extern void *data_03002778;
 extern u32 data_03000E54;
-extern void func_08006BE0(TableSlot *table, u8 index);
+extern void PauseRoutine(TableSlot *table, u8 index);
 extern void func_08022E24(void);
 extern void StopBackdrop(void);
 extern void *func_08022840(u32 size);
@@ -36,18 +36,18 @@ void func_080245DC(u8 reset)
 {
     TableSlot *table;
 
-    data_03000000.flags &= 0xfe;
+    gKeys.flags &= 0xfe;
     table = &data_03002710;
     table->index = 0;
-    func_08006BE0(table, 0);
-    func_08006BE0(table, 3);
-    func_08006BE0(table, 4);
-    func_08006BE0(table, 2);
-    func_08006BE0(table, 5);
-    func_08006BE0(table, 6);
-    func_08006BE0(table, 7);
-    data_030027E0.index = 0;
-    func_08006BE0(&data_030027E0, 0);
+    PauseRoutine(table, 0);
+    PauseRoutine(table, 3);
+    PauseRoutine(table, 4);
+    PauseRoutine(table, 2);
+    PauseRoutine(table, 5);
+    PauseRoutine(table, 6);
+    PauseRoutine(table, 7);
+    gVBlankRoutine2.index = 0;
+    PauseRoutine(&gVBlankRoutine2, 0);
     if (reset) {
         func_08022E24();
         StopBackdrop();

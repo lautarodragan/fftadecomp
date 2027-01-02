@@ -24,12 +24,12 @@ typedef struct {
 
 extern Window0808A604 data_030009E0[];
 extern int func_0808A424(int index);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* Complete target [0x0808A604, 0x0808A830), 556 bytes.
  *
  * Requests a state for one window; func_0808B288 (src/0808B288.c) later
- * dispatches on the stored state, one arm per state.  func_0814186C is the
+ * dispatches on the stored state, one arm per state.  CpuSet is the
  * BIOS CpuSet call (`swi 0x0B; bx lr`). */
 int func_0808A604(int index, u16 mode)
 {
@@ -77,23 +77,23 @@ int func_0808A604(int index, u16 mode)
         first_buffer = data_030009E0[index].first_buffer;
         if (first_buffer != 0) {
             first_zero = 0;
-            func_0814186C(&first_zero, first_buffer,
+            CpuSet(&first_zero, first_buffer,
                 (((data_030009E0[index].right - data_030009E0[index].left)
                   * (data_030009E0[index].bottom - data_030009E0[index].top))
                  & 0x1FFFFF) | 0x01000000);
             second_zero = 0;
-            func_0814186C(&second_zero, data_030009E0[index].second_buffer,
+            CpuSet(&second_zero, data_030009E0[index].second_buffer,
                 (((data_030009E0[index].right - data_030009E0[index].left)
                   * (data_030009E0[index].bottom - data_030009E0[index].top))
                  & 0x1FFFFF) | 0x01000000);
         } else {
             second_zero = 0;
-            func_0814186C(&second_zero, data_030009E0[index].source_first,
+            CpuSet(&second_zero, data_030009E0[index].source_first,
                 (((data_030009E0[index].right - data_030009E0[index].left)
                   * (data_030009E0[index].bottom - data_030009E0[index].top))
                  & 0x1FFFFF) | 0x01000000);
             first_zero = 0;
-            func_0814186C(&first_zero, data_030009E0[index].source_second,
+            CpuSet(&first_zero, data_030009E0[index].source_second,
                 (((data_030009E0[index].right - data_030009E0[index].left)
                   * (data_030009E0[index].bottom - data_030009E0[index].top))
                  & 0x1FFFFF) | 0x01000000);

@@ -14,7 +14,7 @@ typedef struct {
     void *object;
 } DrawingState;
 
-extern DrawingState *func_08005BFC(void *task);
+extern DrawingState *GetTaskData(void *task);
 extern void *func_0800C614(void *object);
 extern void func_080DA3B8(s16 first_x, s16 first_y, s16 second_x,
                          s16 second_y, void *context);
@@ -24,7 +24,7 @@ extern void func_080DA598(s16 first_x, s16 first_y, s16 second_x,
 /* 0x080DAA10: 178 bytes. Draw four sides around a center point. */
 void func_080DAA10(void *task, u16 x, u16 y, u16 width, u16 height)
 {
-    DrawingState *state = func_08005BFC(task);
+    DrawingState *state = GetTaskData(task);
     void *context = func_0800C614(state->object);
     int center_x = (s16)x;
     int center_y = (s16)y;

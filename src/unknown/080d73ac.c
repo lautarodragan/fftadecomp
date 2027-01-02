@@ -14,11 +14,11 @@ typedef struct AffineParameters080032F8 {
 
 extern const u32 data_083954C0[];
 extern const u8 data_0600C000[];
-extern u32 func_08003A74(u32 packed);
-extern u32 func_08003A80(u32 packed);
-extern void func_080034B8(u16 control, u8 layer);
-extern u16 func_080035A8(u8 layer);
-extern void func_080032F8(const AffineParameters080032F8 *transform, u32 layer);
+extern u32 GetMapBaseBits(u32 packed);
+extern u32 GetTileBaseBits(u32 packed);
+extern void SetBackgroundControl(u16 control, u8 layer);
+extern u16 GetBackgroundDisplayBit(u8 layer);
+extern void SetBackgroundMatrix(const AffineParameters080032F8 *transform, u32 layer);
 
 /* 080D73AC..080D7468: 188 bytes. */
 void func_080D73AC(const Position *position, u8 bank, u8 layer,
@@ -28,18 +28,18 @@ void func_080D73AC(const Position *position, u8 bank, u8 layer,
     s32 dx, dy;
     AffineParameters080032F8 transform;
 
-    u32 screen_base = func_08003A74(data_083954C0[bank]);
-    u32 char_base = func_08003A80((u32)data_0600C000);
+    u32 screen_base = GetMapBaseBits(data_083954C0[bank]);
+    u32 char_base = GetTileBaseBits((u32)data_0600C000);
 
     control = (u16)(char_base | 0x4000) | screen_base | 0x80;
     if (wrap)
         control |= 0x2000;
-    func_080034B8(control, layer);
+    SetBackgroundControl(control, layer);
     {
-        u32 mask = func_080035A8(layer);
-        u16 flags = g_control_flags_03000940.display;
+        u32 mask = GetBackgroundDisplayBit(layer);
+        u16 flags = gDisplayRegisters.display;
         flags |= mask;
-        g_control_flags_03000940.display = flags;
+        gDisplayRegisters.display = flags;
     }
     dx = (position->x - x) * 256;
     dy = (position->y - y) * 256;
@@ -49,5 +49,5 @@ void func_080D73AC(const Position *position, u8 bank, u8 layer,
     transform.pd = 0x100;
     transform.x = dx;
     transform.y = dy;
-    func_080032F8(&transform, layer);
+    SetBackgroundMatrix(&transform, layer);
 }

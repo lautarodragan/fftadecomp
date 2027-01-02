@@ -30,7 +30,7 @@ extern TaskNode *PollDirectionInitial(TaskNode *);
 extern u32 ShouldSkipDirectionSequence(void *);
 extern TaskNode *CreateDirectionActorSequence(void *,void **,u16,u8,u8 *,const void *,u32,u32,TaskNode *);
 extern void ConfigureDirectionRecord(void *,u8);
-extern void CopyDirectionTable(void *,const void *,u32);
+extern void memcpy(void *,const void *,u32);
 extern u32 IsDirectionQueueBusy(void);
 extern u32 CountDirectionTargets(void *,u8);
 extern void *GetDirectionTarget(void *,u8);
@@ -94,9 +94,9 @@ u32 OriginalActionCallback_000FB0B4(TaskNode *task,struct DirectionEvent *event,
         u8 *option_base;
         u32 queued;
         u8 direction;
-        CopyDirectionTable(choices,DirectionChoices,4);
+        memcpy(choices,DirectionChoices,4);
         option_base=options;
-        CopyDirectionTable(option_base,DirectionOptions,4);
+        memcpy(option_base,DirectionOptions,4);
         if(work->timer!=0) {
             u32 raw_timer;
             raw_timer=(u32)work->timer-1;

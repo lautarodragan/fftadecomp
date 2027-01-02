@@ -87,6 +87,6 @@ void CoreRegion_00038B58(void)
         OWNER->record->current = 192;
         OWNER->record->remaining = 0;
     }
-    g_control_flags_03000940.bg0vofs = OWNER->record->current;
-    g_control_flags_03000940.bg1vofs = OWNER->record->current;
+    gDisplayRegisters.bg0vofs = OWNER->record->current;
+    gDisplayRegisters.bg1vofs = OWNER->record->current;
 }

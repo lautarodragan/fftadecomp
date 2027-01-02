@@ -9,7 +9,7 @@ void SceneActionDependency_00123E00(u8 mode)
         return;
     }
     WriteSceneSaveByte(53, 0);
-    gSceneClearRoutine(gSceneUnitsToClear, 3168);
+    gClearBytes(gSceneUnitsToClear, 3168);
     ResetSceneUnits();
     ClearSceneObject(&gSceneObjectCell);
     for (index = 580; index <= 589; ++index)
@@ -24,17 +24,17 @@ void SceneActionDependency_00123E00(u8 mode)
         WriteSceneSaveByte(51, 0);
         InitializeSceneObject(&gSceneObjectCell, 0);
         EnsureSceneRuntimeObject();
-        AttachSceneContinuation(&gSceneTaskGroup, 4, SceneCoreCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 2, BattleFrameCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 5, SceneAuxiliaryCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 6, SceneFinishCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 7, 0);
+        SetRoutine(&gSceneTaskGroup, 4, SceneCoreCallback);
+        SetRoutine(&gSceneTaskGroup, 2, BattleFrameCallback);
+        SetRoutine(&gSceneTaskGroup, 5, SceneAuxiliaryCallback);
+        SetRoutine(&gSceneTaskGroup, 6, SceneFinishCallback);
+        SetRoutine(&gSceneTaskGroup, 7, 0);
         break;
     case 1:
         WriteSceneSaveByte(51, 0);
         EnsureSceneRuntimeObject();
-        gSceneRuntime.field_96 = 0;
-        gSceneRuntime.field_94 = 0;
+        gTitleResult.field_96 = 0;
+        gTitleResult.field_94 = 0;
         gSceneSave.pending_operations &= ~23u;
         gSceneSave.reference_3c2e = 0xffff;
         gSceneSave.reference_3c9c = -1;
@@ -52,63 +52,63 @@ void SceneActionDependency_00123E00(u8 mode)
         for (index = 544; index <= 550; ++index)
             SetSceneGameFlag((u16)index, 0);
         InitializeBattleLaws();
-        AttachSceneContinuation(&gSceneTaskGroup, 4, SceneCoreCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 2, BattleFrameCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 5, SceneAuxiliaryCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 6, SceneFinishCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 7, UnitSelectionCallback);
+        SetRoutine(&gSceneTaskGroup, 4, SceneCoreCallback);
+        SetRoutine(&gSceneTaskGroup, 2, BattleFrameCallback);
+        SetRoutine(&gSceneTaskGroup, 5, SceneAuxiliaryCallback);
+        SetRoutine(&gSceneTaskGroup, 6, SceneFinishCallback);
+        SetRoutine(&gSceneTaskGroup, 7, UnitSelectionCallback);
         break;
     case 2:
         WriteSceneSaveByte(51, 1);
         InitializeSceneObject(&gSceneObjectCell, 0);
         EnsureSceneRuntimeObject();
         gSceneSave.mode_marker = 0;
-        AttachSceneContinuation(&gSceneTaskGroup, 4, SceneCoreCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 2, BattleFrameCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 6, SceneFinishCallback);
+        SetRoutine(&gSceneTaskGroup, 4, SceneCoreCallback);
+        SetRoutine(&gSceneTaskGroup, 2, BattleFrameCallback);
+        SetRoutine(&gSceneTaskGroup, 6, SceneFinishCallback);
         if ((u8)ReadSceneGameFlag(64) != 0) {
-            AttachSceneContinuation(&gSceneTaskGroup, 5, MissionSceneCallback);
-            AttachSceneContinuation(&gSceneTaskGroup, 7, MissionSceneFinalCallback);
+            SetRoutine(&gSceneTaskGroup, 5, MissionSceneCallback);
+            SetRoutine(&gSceneTaskGroup, 7, MissionSceneFinalCallback);
         } else {
-            AttachSceneContinuation(&gSceneTaskGroup, 5, BattleSceneCallback);
-            AttachSceneContinuation(&gSceneTaskGroup, 7, BattleSceneFinalCallback);
+            SetRoutine(&gSceneTaskGroup, 5, BattleSceneCallback);
+            SetRoutine(&gSceneTaskGroup, 7, BattleSceneFinalCallback);
         }
         break;
     case 3:
         WriteSceneSaveByte(51, 3);
         InitializeSceneObject(&gSceneObjectCell, 0);
         gSceneSave.mode_marker = 0;
-        AttachSceneContinuation(&gSceneTaskGroup, 4, SceneCoreCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 2, BattleFrameCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 5, CollectionSceneCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 6, SceneFinishCallback);
+        SetRoutine(&gSceneTaskGroup, 4, SceneCoreCallback);
+        SetRoutine(&gSceneTaskGroup, 2, BattleFrameCallback);
+        SetRoutine(&gSceneTaskGroup, 5, CollectionSceneCallback);
+        SetRoutine(&gSceneTaskGroup, 6, SceneFinishCallback);
         break;
     case 4:
         WriteSceneSaveByte(51, 2);
         InitializeSceneObject(&gSceneObjectCell, 0);
         gSceneSave.mode_marker = 0;
-        AttachSceneContinuation(&gSceneTaskGroup, 4, SceneCoreCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 2, BattleFrameCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 5, SaveSceneCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 6, SceneFinishCallback);
+        SetRoutine(&gSceneTaskGroup, 4, SceneCoreCallback);
+        SetRoutine(&gSceneTaskGroup, 2, BattleFrameCallback);
+        SetRoutine(&gSceneTaskGroup, 5, SaveSceneCallback);
+        SetRoutine(&gSceneTaskGroup, 6, SceneFinishCallback);
         break;
     case 5:
         WriteSceneSaveByte(51, 4);
         InitializeSceneObject(&gSceneObjectCell, 0);
         gSceneSave.mode_marker = 0;
-        AttachSceneContinuation(&gSceneTaskGroup, 4, SceneCoreCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 2, BattleFrameCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 5, UpdatePrisonScene);
-        AttachSceneContinuation(&gSceneTaskGroup, 6, SceneFinishCallback);
+        SetRoutine(&gSceneTaskGroup, 4, SceneCoreCallback);
+        SetRoutine(&gSceneTaskGroup, 2, BattleFrameCallback);
+        SetRoutine(&gSceneTaskGroup, 5, UpdatePrisonScene);
+        SetRoutine(&gSceneTaskGroup, 6, SceneFinishCallback);
         break;
     case 6:
         WriteSceneSaveByte(51, 5);
         InitializeSceneObject(&gSceneObjectCell, 0);
         gSceneSave.mode_marker = 0;
-        AttachSceneContinuation(&gSceneTaskGroup, 4, SceneCoreCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 2, BattleFrameCallback);
-        AttachSceneContinuation(&gSceneTaskGroup, 5, UpdateCardTraderScene);
-        AttachSceneContinuation(&gSceneTaskGroup, 6, SceneFinishCallback);
+        SetRoutine(&gSceneTaskGroup, 4, SceneCoreCallback);
+        SetRoutine(&gSceneTaskGroup, 2, BattleFrameCallback);
+        SetRoutine(&gSceneTaskGroup, 5, UpdateCardTraderScene);
+        SetRoutine(&gSceneTaskGroup, 6, SceneFinishCallback);
         break;
     }
 }

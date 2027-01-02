@@ -79,18 +79,18 @@ typedef struct {
     u16 obj[16][16];
 } PaletteBuffer;
 
-extern PaletteBuffer data_03003860;
+extern PaletteBuffer gPaletteBuffer;
 
 extern void func_080DE33C(void *object, s8 value, u8 selector);
 extern u8 func_080DE488(void *object);
 extern u16 func_080DBD48(void *object);
 extern const SpriteFrame *func_080DBD30(void *object, u8 *hflip, u8 *vflip);
 extern TransferRecord *func_080D3AF8(void);
-extern void func_08000ADC(TransferRecord *entry, const void *source,
+extern void QueueDmaCopy32(TransferRecord *entry, const void *source,
                           void *destination, u16 words);
-extern void func_08000A98(TransferRecord *record, const void *source,
+extern void QueueDmaCopy16(TransferRecord *record, const void *source,
                           void *destination, u16 count);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u8 func_08099C10(const void *object);
 
 /* CpuFill16(value, destination, size): the SDK's vu16 temporary, spelled
@@ -101,7 +101,7 @@ extern u8 func_08099C10(const void *object);
     u16 fill; \
     u16 *fill_source = &fill; \
     *fill_source = (value); \
-    func_0814186C(fill_source, (destination), \
+    CpuSet(fill_source, (destination), \
                   0x01000000 | ((size) / 2 & 0x1FFFFF)); \
 } while (0)
 
@@ -139,7 +139,7 @@ u32 func_080DB00C(void *task, BackgroundTask *control, BackgroundState *state)
         tile = func_080DBD48(state->parameters.object);
         /* OBJ character VRAM, 0x06010000, as a plain address: the literal at
          * 0x080DB104 is reloaded at its use (0x080DB0EA). */
-        func_08000ADC(func_080D3AF8(), (u8 *)0x06010000 + tile * 32,
+        QueueDmaCopy32(func_080D3AF8(), (u8 *)0x06010000 + tile * 32,
                       state->source, 0xC0);
         control->state++;
         break;
@@ -287,18 +287,18 @@ u32 func_080DB00C(void *task, BackgroundTask *control, BackgroundState *state)
         break;
     }
     case 0x103:
-        func_08000ADC(func_080D3AF8(), state->tiles, state->parameters.tiles,
+        QueueDmaCopy32(func_080D3AF8(), state->tiles, state->parameters.tiles,
                       0x180);
         control->state++;
         break;
     case 0x104:
-        func_08000A98(func_080D3AF8(), state->map, state->parameters.map,
+        QueueDmaCopy16(func_080D3AF8(), state->map, state->parameters.map,
                       0x400);
         control->state++;
         break;
     case 0x105:
-        func_0814186C(data_03003860.obj[func_08099C10(state->parameters.object)],
-                      data_03003860.bg[state->parameters.palette], 16);
+        CpuSet(gPaletteBuffer.obj[func_08099C10(state->parameters.object)],
+                      gPaletteBuffer.bg[state->parameters.palette], 16);
         control->state = 2;
         break;
     }

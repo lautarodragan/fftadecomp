@@ -42,9 +42,9 @@ typedef struct {
 } CurveObject;
 
 extern u8 data_0200F6F8[];
-extern void func_08008480(s32 count, s64 *times, s64 *heights,
+extern void SolveFixedSpline(s32 count, s64 *times, s64 *heights,
                           s64 *coefficients, void *scratch);
-extern s64 func_080086D0(s64 time, s32 count, s64 *times,
+extern s64 EvaluateFixedSpline(s64 time, s32 count, s64 *times,
                          s64 *heights, s64 *coefficients);
 
 void func_0809B218(CurveObject *object)
@@ -103,11 +103,11 @@ void func_0809B218(CurveObject *object)
     object->progress = 0;
     object->distance = distance;
 
-    func_08008480(3, object->times, object->heights,
+    SolveFixedSpline(3, object->times, object->heights,
                   object->coefficients, data_0200F6F8);
     sample_index = 0;
     do {
-        object->samples[sample_index] = func_080086D0((s64)object->progress << 16, 3,
+        object->samples[sample_index] = EvaluateFixedSpline((s64)object->progress << 16, 3,
             object->times, object->heights, object->coefficients) >> 16;
         sample_index++;
         object->progress += object->step;

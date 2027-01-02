@@ -5,7 +5,7 @@ struct TreeContainer { void *pool; struct ListNode *head; struct TreeNode *root;
 typedef char HeadAt4[(u32)&((struct TreeContainer *)0)->head == 4 ? 1 : -1];
 typedef char RootAt8[(u32)&((struct TreeContainer *)0)->root == 8 ? 1 : -1];
 extern void FreeRemainingListNodes(void *pool, struct ListNode *node);
-extern void ReleaseContainerAllocation(void *pool, void *allocation);
+extern void FreeMemory(void *pool, void *allocation);
 
 static inline void ClearContainerListInline(struct TreeContainer *owner)
 {
@@ -18,7 +18,7 @@ static inline void ClearContainerListInline(struct TreeContainer *owner)
         struct ListNode *next = head->next;
         if (next != 0)
             FreeRemainingListNodes(pool, next);
-        ReleaseContainerAllocation(pool, head);
+        FreeMemory(pool, head);
     }
     clear_owner->head = 0;
 }
@@ -48,7 +48,7 @@ scan_node:
             node = right;
             goto scan_node;
         }
-        ReleaseContainerAllocation(pool, node);
+        FreeMemory(pool, node);
         if (node != root) {
             previous = node;
             node = node->parent;
@@ -71,6 +71,6 @@ void *DestroyTreeContainer(struct TreeContainer *container)
     ClearContainerListInline(container);
     FreeTreeNodesInline(container);
     pool = final_owner->pool;
-    ReleaseContainerAllocation(pool, container);
+    FreeMemory(pool, container);
     return pool;
 }

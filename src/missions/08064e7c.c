@@ -10,7 +10,7 @@ struct SaveImage {
 struct ControllerState {u8 unknown00[0x88c]; struct SaveImage snapshot;};
 extern struct ControllerState *controller;
 extern struct SaveImage live_save;
-extern const u32 copy_options;
+extern const u32 gCopyBytes;
 extern void InitializeBattleUnitRecord(void *,const void *,u32,u32);
 extern void SetGameFlagInBuffer(u16,u16,u8 *);
 typedef char SaveImageCopySize[sizeof(struct SaveImage)==0x3ca8?1:-1];
@@ -20,7 +20,7 @@ void CaptureClearedControllerSaveSnapshot(void)
 {
     struct ControllerState *state=controller;
     struct SaveImage *snapshot=&state->snapshot;
-    const u32 *options=&copy_options;
+    const u32 *options=&gCopyBytes;
     InitializeBattleUnitRecord(snapshot,&live_save,0x3ca8,*options);
     state->snapshot.field2191=state->snapshot.field2190;
     state->snapshot.field219e=0;

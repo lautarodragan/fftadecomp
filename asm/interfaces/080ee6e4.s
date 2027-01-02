@@ -44,8 +44,6 @@
 .thumb_set ProjectActorWithDefaultTransition, 0x080dd749
 .global ReadDefinitionTargetRowCount
 .thumb_set ReadDefinitionTargetRowCount, 0x080dd495
-.global ReadDisplayHighMaskWord
-.thumb_set ReadDisplayHighMaskWord, 0x080035a9
 .global gAuxiliarySequence
 .set gAuxiliarySequence, 0x0894d834
 .global gMotionRow

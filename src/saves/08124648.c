@@ -23,7 +23,7 @@ typedef struct {
 } State;
 
 extern State g_state_02000080;
-extern void (*RecordCallback)(void *, u32) asm("g_callbacks_0836D4B8");
+extern void (*gClearBytes)(void *, u32);
 
 struct SceneObject;
 
@@ -69,7 +69,7 @@ void func_08124648(void)
                     break;
                 }
             }
-            RecordCallback(record, sizeof(*record));
+            gClearBytes(record, sizeof(*record));
         }
     }
 }

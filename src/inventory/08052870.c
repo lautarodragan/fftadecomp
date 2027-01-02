@@ -103,10 +103,10 @@ typedef struct {
 } GraphicsState;
 
 extern MenuContext *data_0200F428;
-extern InputState data_03000000;
+extern InputState gKeys;
 extern GlobalState g_state_02000000;
-extern GraphicsState data_030008B0;
-extern u8 data_03000990[];
+extern GraphicsState gBackground2;
+extern u8 gBackground3[];
 extern const u16 data_0852A212[];
 extern const u8 data_08422764[];
 extern const u8 data_0841CE18[];
@@ -138,7 +138,7 @@ extern void func_08051084(TransitionRequest *request);
 extern void func_0802B3A8(void *animation, const void *frames,
                           const u8 *script, u16 index, u8 value);
 extern void *func_0802B3D4(void *animation);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
+extern void DrawSprite(const void *source, s32 x, s32 y, u8 variant,
                           u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
                           u32 value, u8 mode, const void *transform);
 extern void func_080530A0(u8 *state);
@@ -146,7 +146,7 @@ extern void SetCurrentDialog(void *window);
 extern void OpenHelpDialog(void *window, u16 value, GraphicsState *graphics,
                           u8 *scratch);
 extern void func_080543DC(MenuControls *controls, u8 row);
-extern void func_08141540(u16 sound);
+extern void PlaySound(u16 sound);
 extern u8 func_080543CC(MenuList *list, u8 row);
 extern void func_080534F4(void);
 extern void func_0802B108(MenuList *list);
@@ -157,7 +157,7 @@ extern void func_08053FE0(MenuWindow *window, void (*scroll)(void *),
 extern void func_080541B0(ScrollArrows *arrows, MenuControls *controls);
 extern void UpdateMenuCursors(void *window);
 extern s8 GetDialogChoice(void);
-extern void func_08141570(s32 player, u16 sound);
+extern void PlaySoundOn(s32 player, u16 sound);
 extern void func_08051048(void);
 extern void CompactLawCards(void);
 extern void AddLawCard(u16 item);
@@ -185,19 +185,19 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
         break;
     case 1:
         if (func_0802B548(data_0200F428->message) == 5 &&
-            (data_03000000.pressed & 1))
+            (gKeys.pressed & 1))
             *state = 255;
         break;
     case 20:
         func_0802A1FC(&data_0200F428->menu, 2, 5, 15, 15, 0xC0, 1);
         func_0802B368(&data_0200F428->menu, data_0200F428->text, 0, 10);
         func_0805391C(&data_0200F428->item, data_0200F428->item.buffer,
-                      ((u8 *)0x0600D000 - data_030008B0.tiles) / 32, 2, 1);
+                      ((u8 *)0x0600D000 - gBackground2.tiles) / 32, 2, 1);
         func_08053AA0(&data_0200F428->quantity,
                       data_0200F428->quantity.buffer,
-                      ((u8 *)0x0600D960 - data_030008B0.tiles) / 32, 18, 3);
+                      ((u8 *)0x0600D960 - gBackground2.tiles) / 32, 18, 3);
         func_08053BE0(&data_0200F428->totals, data_0200F428->totals.buffer,
-                      ((u8 *)0x0600E2C0 - data_030008B0.tiles) / 32, 18, 6);
+                      ((u8 *)0x0600E2C0 - gBackground2.tiles) / 32, 18, 6);
         func_0802A424(2, 6, 15, 15);
         *state = 21;
         break;
@@ -228,25 +228,25 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
         }
         break;
     case 22:
-        func_08001F34(func_0802B3D4(data_0200F428->animation), 70, 48, 0,
+        DrawSprite(func_0802B3D4(data_0200F428->animation), 70, 48, 0,
                       0, 0, 0, 0, 0x2C0, 0, 0);
-        if (data_03000000.pressed & 1) {
+        if (gKeys.pressed & 1) {
             func_080530A0(state);
-        } else if (data_03000000.pressed & 4) {
+        } else if (gKeys.pressed & 4) {
             SetCurrentDialog(data_0200F428);
             OpenHelpDialog(data_0200F428,
                           data_0852A212[g_state_02000000.entries[data_0200F428->active_index]],
-                          &data_030008B0, data_03000990);
+                          &gBackground2, gBackground3);
             func_0802A424(2, 8, 15, 12);
             *state = 220;
             data_0200F428->saved_state = 22;
-        } else if ((data_03000000.held & 0x200) &&
-                   (data_03000000.repeated & 0x40)) {
+        } else if ((gKeys.held & 0x200) &&
+                   (gKeys.repeated & 0x40)) {
             changed = 0;
             if (data_0200F428->menu.list.scroll == 0) {
                 if (data_0200F428->menu.controls->row != 0) {
                     func_080543DC(data_0200F428->menu.controls, 0);
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                     changed = 1;
                 }
             } else {
@@ -258,7 +258,7 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
                     data_0200F428->menu.list.scroll -= 4;
                 func_08053348(data_0200F428->menu.list.scroll,
                               data_0200F428->menu.controls->row);
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 changed = 1;
             }
             if (changed) {
@@ -272,21 +272,21 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
                 func_080534F4();
                 func_0802B108(&data_0200F428->menu.list);
             }
-        } else if ((data_03000000.held & 0x200) &&
-                   (data_03000000.repeated & 0x80)) {
+        } else if ((gKeys.held & 0x200) &&
+                   (gKeys.repeated & 0x80)) {
             changed = 0;
             if (data_0200F428->item_count <= 4 &&
                 data_0200F428->menu.controls->row !=
                     data_0200F428->item_count - 1) {
                 func_080543DC(data_0200F428->menu.controls,
                               data_0200F428->item_count - 1);
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 changed = 1;
             } else if (data_0200F428->menu.list.scroll ==
                        data_0200F428->item_count - 4) {
                 if (data_0200F428->menu.controls->row != 3) {
                     func_080543DC(data_0200F428->menu.controls, 3);
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                     changed = 1;
                 }
             } else if (data_0200F428->item_count > 4) {
@@ -298,7 +298,7 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
                     data_0200F428->menu.list.scroll += 4;
                 func_08053348(data_0200F428->menu.list.scroll,
                               data_0200F428->menu.controls->row);
-                func_08141540(0x6D);
+                PlaySound(0x6D);
                 changed = 1;
             }
             if (changed) {
@@ -344,7 +344,7 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
     case 102:
         if (func_0802B548(data_0200F428->message) == 5) {
             if (GetDialogChoice() == 0) {
-                func_08141570(1, 0x88);
+                PlaySoundOn(1, 0x88);
                 func_08051048();
                 CompactLawCards();
                 AddLawCard(g_state_02000000.item_types[data_0200F428->item_index]);
@@ -370,7 +370,7 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
         break;
     case 104:
         if (func_0802B548(data_0200F428->message) == 5 &&
-            (data_03000000.pressed & 1))
+            (gKeys.pressed & 1))
             *state = 255;
         break;
     case 200:
@@ -394,7 +394,7 @@ void UpdateCardTradeScreen(u8 index, u8 *state)
         }
         break;
     case 255:
-        func_08006ADC(&data_0200F428->runner, 0, (u32)UpdateCardTradeStart_Maybe);
+        SetRoutine(&data_0200F428->runner, 0, (u32)UpdateCardTradeStart_Maybe);
         break;
     }
 }

@@ -29,13 +29,13 @@ typedef struct MenuState {
     IndicatorState *indicators;
 } MenuState;
 
-extern MenuState g_state_0200F390;
+extern MenuState gTitleResult;
 extern void DrawCursorSprite(const DrawState *state);
 
 /* 08023E88..08023F00: 120 bytes, 54 instructions, including literal pools. */
 void func_08023E88(void)
 {
-    IndicatorState *state = g_state_0200F390.indicators;
+    IndicatorState *state = gTitleResult.indicators;
 
     if (state != 0 && state->active) {
         if (++state->indicators[0].timer > 5) {

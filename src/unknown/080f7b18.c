@@ -42,7 +42,7 @@ typedef char WorkSize[sizeof(struct ResourceSequenceWork)==80?1:-1];
 extern const u8 gOpening[],gPaletteA[],gPaletteB[],gPaletteC[],gRecordSequence[];
 extern const u8 gPositionedSequence[],gStageA[],gRecordFollowup[],gResource[];
 extern const u8 gAuxiliary[],gPaletteSequenceA[],gPaletteSequenceB[],gStageB[];
-extern u16 gDisplayControl;
+extern u16 gDisplayRegisters;
 extern TaskNode *CreateDefinitionEffectTask(void *,const void *,u8,u8,const s16 *,TaskNode *);
 extern void CleanupDefinitionInputs(void);
 extern TaskNode *PollDefinitionEffect(TaskNode *);
@@ -63,13 +63,13 @@ extern u32 QueryEffectReadiness(void);
 extern void ReadActorCoordinates(void *,s16 *,s16 *);
 extern void ConfigureResourceCoordinates(u8,u8,u16,s16,s16);
 extern void *CreateResource(u8,const void *,u16,u8);
-extern u32 ReadDisplayMask(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern TaskNode *CreateAuxiliary(const void *,TaskNode *);
 extern TaskNode *CreatePaletteSequence(const void *,TaskNode *);
 extern u32 QueryDefinitionTargets(void *,u16,u16,TaskNode *);
 extern u32 PollDefinitionTaskArray(TaskNode **,u16);
 extern void *GetDefinitionTarget(void *,u8);
-extern TaskNode *CreateOppositePhaseChild(TaskCallback,u16,const u32 *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const u32 *,TaskNode *);
 extern void RunResourceTargetChild(TaskNode *,u16 *,void *);
 extern void *PollResource(void *,u8);
 extern TaskNode *PollAuxiliary(TaskNode *);
@@ -169,11 +169,11 @@ s32 AdvanceAuthoredFiveTargetResourceSequence(TaskNode *parent,struct ResourceSe
         ConfigureResourceCoordinates(0,2,0,actor_x,actor_y);
         work->resource=CreateResource(0,gResource,0x39d,6);
         {
-            u32 mask=ReadDisplayMask(2);
-            u32 shadow =gDisplayControl;
+            u32 mask=GetBackgroundDisplayBit(2);
+            u32 shadow =gDisplayRegisters;
             shadow|=mask;
 
-            gDisplayControl=(u16)shadow;
+            gDisplayRegisters=(u16)shadow;
         }
         work->auxiliary=CreateAuxiliary(gAuxiliary,parent);
         if(work->special==0)
@@ -206,7 +206,7 @@ s32 AdvanceAuthoredFiveTargetResourceSequence(TaskNode *parent,struct ResourceSe
             child->ordinal=(u16)ordinal;
             child->special=work->special;
             child->target=GetDefinitionTarget(work->actor,(u8)ordinal);
-            work->children[work->ordinal]=CreateOppositePhaseChild(RunResourceTargetChild,36,
+            work->children[work->ordinal]=CreateTask(RunResourceTargetChild,36,
                                                                 (const u32 *)child,parent);
         }
         work->byte_delay=40;

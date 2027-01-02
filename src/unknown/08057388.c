@@ -2,14 +2,14 @@
 typedef signed char s8;
 typedef struct NativeTextList { u8 opaque00[21]; u8 row_width; } NativeTextList;
 typedef struct NativeRowWorkspace { u8 opaque00[16]; u8 *buffer; } NativeRowWorkspace;
-extern NativeRowWorkspace NativeRowBufferWorkspace;
+extern NativeRowWorkspace gBackground2;
 extern u8 *NativeRowTextRoot;
 extern u32 GetListRowTile(NativeTextList *,u32);
 extern void ClearTextTiles(void *,u16);
 extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
 static inline void DrawTextRow(const u8 *content,NativeTextList *list,s8 row,u8 style)
 {
-    u8 *buffer = NativeRowBufferWorkspace.buffer + ((u32)(u16)GetListRowTile(list,row) << 5);
+    u8 *buffer = gBackground2.buffer + ((u32)(u16)GetListRowTile(list,row) << 5);
     ClearTextTiles(buffer,2*list->row_width);
     DrawTextLine(NativeRowTextRoot+6600,(u32)buffer,content,style,1);
 }

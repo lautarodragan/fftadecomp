@@ -60,7 +60,7 @@ extern u8 func_080D8B4C(void);
 extern u8 func_080E0570(void **children, u32 count);
 extern void *func_080DBA5C(void *attachment);
 extern u32 func_0810E738(void *task, void *request, void *payload);
-extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
+extern void *CreateTask(TaskCallback callback, u16 payload_size,
                            void *descriptor, void *parent);
 
 u32 func_0810E8FC(void *task, Event *event, State *s)
@@ -124,7 +124,7 @@ u32 func_0810E8FC(void *task, Event *event, State *s)
         child.index = s->index;
         child.kind = s->kind;
         child.unknown_04 = s->unknown_1c;
-        s->children[slot] = func_08005B6C(func_0810E738, 44, &child, task);
+        s->children[slot] = CreateTask(func_0810E738, 44, &child, task);
         s->index++;
         if (s->index == s->count) {
             event->state++;

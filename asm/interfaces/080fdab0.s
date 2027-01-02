@@ -4,8 +4,6 @@
 .thumb_set AdvanceCurrentSequenceState, 0x080d38b5
 .global CreateInitialSequence
 .thumb_set CreateInitialSequence, 0x080e03f9
-.global CreateOppositePhaseTask
-.thumb_set CreateOppositePhaseTask, 0x08005b6d
 .global CreateRecordEffectContinuation
 .thumb_set CreateRecordEffectContinuation, 0x080fde59
 .global FollowupCallback

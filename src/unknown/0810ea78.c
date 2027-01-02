@@ -23,7 +23,7 @@ typedef struct {
 extern const u8 data_083A2E00[];
 extern const u8 data_088F46CC[];
 extern const u8 data_0894DBA4[];
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 extern u8 data_0600CC00[];
 extern u8 data_06007000[];
 extern u8 data_06007800[];
@@ -32,7 +32,7 @@ extern void GetMapBackgrounds(u8 *first, u8 *second);
 extern u16 MoveCameraAtSpeed(s16 x, s16 y, u16 speed);
 extern u8 IsCameraMoving(void);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
-extern u32 func_080035A8(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern void func_080DBED4(int, int, int, int);
 extern void func_080D72C8(const void *, u8, u8, s16, s16, u16, u8);
 extern void *func_080D3E9C(const void *, void *);
@@ -40,7 +40,7 @@ extern void *func_080D89D0(int, int, int, int, int, int, void *, void *, int, in
 extern void *func_080D3F08(void *);
 extern void *func_080D8AEC(void *);
 extern void *func_080D3AF8(void);
-extern void func_08000B20(void *, int, void *, unsigned);
+extern void QueueDmaFill16(void *, int, void *, unsigned);
 
 int func_0810EA78(void *owner, Event *event, State *s)
 {
@@ -66,10 +66,10 @@ int func_0810EA78(void *owner, Event *event, State *s)
         busy = IsCameraMoving();
         if (busy == 0) {
             GetMapBackgrounds(&a, &b);
-            g_control_flags_03000940.display &= ~func_080035A8(a);
-            g_control_flags_03000940.display &= ~func_080035A8(b);
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(a);
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(b);
             func_080DBED4(0, 0, 0, 0);
-            data_03003860[0x71] = 0x65C9;
+            gPaletteBuffer[0x71] = 0x65C9;
             func_080D72C8(data_088F46CC, 1, 3, 0, 0, 0, 3);
             s->script = func_080D3E9C(data_0894DBA4, owner);
             s->top = func_080D89D0(0, 0, 0, 0, 0x260, 0x100, data_0600CC00, data_06007000, 0x3FF, 0, 0, 0x40, 0x40, owner);
@@ -79,7 +79,7 @@ int func_0810EA78(void *owner, Event *event, State *s)
     case 0x102:
         if (!(s->script = func_080D3F08(s->script)) &&
             !(s->top = func_080D8AEC(s->top))) {
-            func_08000B20(func_080D3AF8(), 0x3FF, data_06007800, 0x400);
+            QueueDmaFill16(func_080D3AF8(), 0x3FF, data_06007800, 0x400);
             event->phase++;
         }
         break;

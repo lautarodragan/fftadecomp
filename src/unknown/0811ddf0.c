@@ -4,13 +4,13 @@ typedef signed int s32;
 struct SceneContext {u16 state;u8 unknown02[2];void *record,*other_record;};
 struct PairedRecordScene {u16 delay,x,y;u8 unknown06[2];void *record,*other_record,*child;u8 unknown_output20[8];void *script,*resource,*prelude,*overlay;};
 struct SceneDisplayShadow {u16 control;};
-extern struct SceneDisplayShadow gSceneDisplay;
+extern struct SceneDisplayShadow gDisplayRegisters;
 extern u16 gSceneZeroBuffer[16];
 extern const u8 gScenePrelude[],gScenePreludeOverlay[],gProjectedSequence[],gProjectedOverlay[];
 extern const u8 gSceneCoordinateEffect[],gSceneResource[],gSceneScript[];
 extern void ReadRecordCoordinates(void*,s16*,s16*) asm("RetailCall_080DBDC8");
 extern void *StartScenePrelude(const void*,u32,void*) asm("RetailCall_080D7A70");
-extern void CpuSetSceneData(const void*,void*,u32) asm("RetailCall_0814186C");
+extern void CpuSet(const void*,void*,u32);
 extern u32 ResumeScene(void) asm("RetailCall_080D35D8");
 extern void *PollScenePrelude(void*) asm("RetailCall_080D7ABC");
 extern u32 SetActorSequence(void*,u32) asm("RetailCall_080DE10C");
@@ -24,7 +24,7 @@ extern void *StartSceneScript(const void*,void*) asm("RetailCall_080D3E9C");
 extern void ChangeRecordFlag(void*,u8) asm("RetailCall_080DBEB4");
 extern void *PollSceneScript(void*) asm("RetailCall_080D3F08");
 extern void *PollSceneResource(void*) asm("RetailCall_080D4774");
-extern u32 SceneLayerMask(u32) asm("RetailCall_080035A8");
+extern u32 GetBackgroundDisplayBit(u32);
 extern u32 ClearSceneStage(void) asm("RetailCall_080D4020");
 extern void *PollPositionedSequence(void*) asm("RetailCall_080D6134");
 typedef char WorkSize[(sizeof(struct PairedRecordScene)==44)?1:-1];
@@ -41,7 +41,7 @@ u32 AdvancePairedRecordProjectedScene(void *owner,struct SceneContext *context,s
         work->prelude=StartScenePrelude(gScenePrelude,4,owner);
         /* The actual zero state snapshot survives the prelude call. */
         fill=state;
-        CpuSetSceneData(&fill,gSceneZeroBuffer,0x01000010);
+        CpuSet(&fill,gSceneZeroBuffer,0x01000010);
         break;
     case 1:
         ResumeScene();
@@ -86,10 +86,10 @@ u32 AdvancePairedRecordProjectedScene(void *owner,struct SceneContext *context,s
         work->resource=PollSceneResource(work->resource);
         if(work->resource) break;
         {
-            u32 mask=SceneLayerMask(2);
-            u32 control=gSceneDisplay.control;
+            u32 mask=GetBackgroundDisplayBit(2);
+            u32 control=gDisplayRegisters.control;
             control&=~mask;
-            gSceneDisplay.control=control;
+            gDisplayRegisters.control=control;
         }
         ClearSceneStage();
         work->child=PollPositionedSequence(work->child);

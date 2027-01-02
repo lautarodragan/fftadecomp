@@ -1,9 +1,9 @@
 #include "ffta/types.h"
-extern void SceneTaskDependency_00141540(u32 sound);
+extern void PlaySound(u32 sound);
 extern void CoreScene34_00080E00(void);
 extern void CoreScene34_00085678(u32 duration);
 extern void CoreRegion_00035578(u32 resource,u32 destination,u32 first,u32 second);
-extern void CoreFrontier_001443FC(void *destination,const void *source,u32 length);
+extern void memcpy(void *destination,const void *source,u32 length);
 extern void ApplyUnitJobWithFlag(u8 *unit,u8 job);
 extern void CoreScene34_00080DB4(u8 *unit);
 extern u32 UpdateDialog(void);
@@ -34,5 +34,5 @@ extern void CoreDependency29_000CB868(void *,u8 *);
 extern void CoreDependency29_000CB8D4(void *,u8);
 extern u32 CoreFrontier_000CB928(u8 *);
 extern u32 BattleDependency_00133BC4(u8 *);
-extern void BattleRuntimeDependency_00141520(u32);
-extern void BiosCpuSet(const void *,void *,u32);
+extern void PlaySoundOnOwnPlayer(u32);
+extern void CpuSet(const void *,void *,u32);

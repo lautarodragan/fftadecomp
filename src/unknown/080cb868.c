@@ -21,8 +21,8 @@ extern const u8 data_083E105C[];
 extern const u8 g_table_085273D8[][14];
 extern u8 func_080C817C(void *object);
 extern u32 func_080C92F0(void *object, u32 selector);
-extern const u8 *func_080071A8(const u8 *table, u16 index);
-extern u8 *func_0800543C(void *destination, const void *source);
+extern const u8 *GetArchiveEntry(const u8 *table, u16 index);
+extern u8 *DecompressLz(void *destination, const void *source);
 
 /* Target: 080CB868..080CB8B4, 76 bytes. */
 u8 *func_080CB868(u8 *buffer, struct Object *object)
@@ -35,5 +35,5 @@ u8 *func_080CB868(u8 *buffer, struct Object *object)
     else
         name = func_080C92F0(object, 9);
 
-    return func_0800543C(buffer, func_080071A8(names, (u8)name));
+    return DecompressLz(buffer, GetArchiveEntry(names, (u8)name));
 }

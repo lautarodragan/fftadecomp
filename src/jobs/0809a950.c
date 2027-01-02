@@ -22,7 +22,7 @@ typedef struct {
 
 typedef void (*BufferInitializer)(void *destination, u32 size);
 
-extern BufferInitializer g_callbacks_0836D4B8[];
+extern BufferInitializer gClearBytes[];
 extern s32 func_080C7EA4(const void *object, u32 selector);
 
 /* 0809A950..0809A9A8: 88 bytes. */
@@ -35,7 +35,7 @@ void func_0809A950(ResetRecord *record, s32 count)
         record->second = func_080C7EA4(record, 0x16);
         record->counters[0] = 0;
         record->counters[2] = 0;
-        g_callbacks_0836D4B8[0](record->buffer_E8, sizeof(record->buffer_E8));
-        g_callbacks_0836D4B8[0](record->buffer_D8, sizeof(record->buffer_D8));
+        gClearBytes[0](record->buffer_E8, sizeof(record->buffer_E8));
+        gClearBytes[0](record->buffer_D8, sizeof(record->buffer_D8));
     }
 }

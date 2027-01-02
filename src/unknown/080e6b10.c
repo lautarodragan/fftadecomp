@@ -56,7 +56,7 @@ extern void *func_080D6530(void *path);
 extern void RemoveSprite(void *object);
 extern u8 func_080D5F24(void **objects, u16 count);
 extern void *func_080D4774(void *overlay);
-extern void *func_081443FC(void *destination, const void *source, u32 bytes);
+extern void *memcpy(void *destination, const void *source, u32 bytes);
 
 u32 RemainingBand43_000E6B10(void *parent, Command080E6B10 *command,
                   Work080E6B10 *work)
@@ -104,7 +104,7 @@ u32 RemainingBand43_000E6B10(void *parent, Command080E6B10 *command,
         u8 steps[3];
         u8 i;
 
-        func_081443FC(steps, data_08149CA0, sizeof(steps));
+        memcpy(steps, data_08149CA0, sizeof(steps));
         for (i = 0; i <= 2; i++) {
             if (work->step == steps[i])
                 work->sparks[i] = func_080D5DD4(data_084FBA40, 3,

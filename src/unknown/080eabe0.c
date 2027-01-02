@@ -53,7 +53,7 @@ extern void func_080D5F74(void **slots, u16 count);
 extern s16 func_080D5FA4(void **slots, u16 count);
 extern void *func_080D5CC0(const void *resource, u16 kind, s16 x, s16 y,
                           s16 value, u8 first, u8 second, u8 third);
-extern s32 func_08007A4C(u8 angle);
+extern s32 Sin(u8 angle);
 extern void func_080107D4(void *object, s16 x, s16 y, s16 z);
 extern const Event080EABE0 g_table_08398C78[];
 extern const Velocity080EABE0 g_table_08398D68[];
@@ -104,7 +104,7 @@ u32 func_080EABE0(void *task, Descriptor080EABE0 *descriptor,
                 index++;
             } while (index < 30);
         }
-        trig_offset = (s16)func_08007A4C(payload->angle) >> 4;
+        trig_offset = (s16)Sin(payload->angle) >> 4;
         payload->angle += payload->step;
         for (index = 0; index < 30 && payload->slots[index] != 0; index++) {
             motion = &payload->motion[index];

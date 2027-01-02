@@ -6,10 +6,10 @@ struct NativeShopWindowPrefix {
     u8 opaque3c[10]; u16 field46;
     u8 opaque48[3]; u8 marker4b;
 };
-extern struct NativeWindowLayerPrefix gNativeWindowLayerA,gNativeWindowLayerB;
+extern struct NativeWindowLayerPrefix gBackground2,gBackground3;
 extern void InitializeWindow(struct NativeShopWindowPrefix*,u32,u32,u8,u8,u8,u8,u16,u8,u16,u16,u8);
 extern void InitializeMenuListForWindow(struct NativeShopWindowPrefix*,void*,u16,u16);
-extern void BiosCpuSet(const void*,void*,u32);
+extern void CpuSet(const void*,void*,u32);
 extern void OpenWindow(struct NativeShopWindowPrefix*,u32);
 
 void InitializeNativeShopWindow11x2(struct NativeShopWindowPrefix*,void*,u16,u8,u8) __asm__("CoreClosure31_00053AA0");
@@ -17,12 +17,12 @@ void InitializeNativeShopWindow11x2(struct NativeShopWindowPrefix *window,void *
                                    u16 first_value,u8 x,u8 y)
 {
     u16 zero;
-    InitializeWindow(window,gNativeWindowLayerA.buffer,gNativeWindowLayerB.buffer,
+    InitializeWindow(window,gBackground2.buffer,gBackground3.buffer,
                                   x,y,11,2,2048,32,13,3,11);
     InitializeMenuListForWindow(window,content,first_value,1);
     window->marker4b=11;
     window->field46=0;
     zero=0;
-    BiosCpuSet(&zero,window->tile_buffer,0x01000000u | ((u32)window->columns*window->rows));
+    CpuSet(&zero,window->tile_buffer,0x01000000u | ((u32)window->columns*window->rows));
     OpenWindow(window,1);
 }

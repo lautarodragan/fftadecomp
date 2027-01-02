@@ -24,8 +24,8 @@ typedef struct {
     u8 value_108b;
 } State08029864;
 
-extern Resource08029864 data_030008B0;
-extern Resource08029864 data_03000990;
+extern Resource08029864 gBackground2;
+extern Resource08029864 gBackground3;
 extern void InitializeWindow(void *, u32, u32, u8, u8, u8, u8,
                           u16, u8, u16, u16, u8);
 extern void OpenWindow(void *, u8);
@@ -34,7 +34,7 @@ extern void OpenWindow(void *, u8);
 void func_08029864(State08029864 *state, u8 a, u8 b, u8 c,
                    u8 d, u8 e, u8 f, u8 g, u8 h, u8 i)
 {
-    InitializeWindow(state, data_030008B0.value, data_03000990.value,
+    InitializeWindow(state, gBackground2.value, gBackground3.value,
                    a, b, 6, c, 0x800, 0x20, 13, 3, 11);
     OpenWindow(state, 1);
     state->value_108b = c;

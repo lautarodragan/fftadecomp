@@ -16,7 +16,7 @@ extern struct UnitTaskContext *gUnitTaskContext;
 extern void PrepareUnitTaskTransfer(void *, u16, u8);
 extern void RemoveGroupEntry(struct RecordGroup *, void *);
 extern void DestroyGroup(struct RecordGroup *);
-extern void ClearPoolFirstWord(void *);
+extern void DisposeHeap(void *);
 extern void FreeGlobalPoolBytes(void *);
 /* Match the initializer's one post-preparation root snapshot and callback reloads. */
 void ReleaseUnitTaskRecordState(void)
@@ -32,6 +32,6 @@ void ReleaseUnitTaskRecordState(void)
         DestroyGroup(state->group);
         state->group = 0;
     }
-    ClearPoolFirstWord(state->pool);
+    DisposeHeap(state->pool);
     FreeGlobalPoolBytes(state->backing);
 }

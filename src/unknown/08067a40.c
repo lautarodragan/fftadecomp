@@ -26,12 +26,12 @@ typedef struct {
     Selector selector;
 } SelectionState;
 
-extern u8 data_03000000[];
+extern u8 gKeys[];
 extern u8 func_08067994(SelectionState *, u16);
 extern s8 func_08067D6C(SelectionState *, u16);
 extern void func_08067E9C(SelectionState *, u8);
-extern void func_08141540(s32);
-extern void func_080023D0(void *);
+extern void PlaySound(s32);
+extern void CancelKeyRepeat(void *);
 extern void SetListCursorRow(Selector *, u8);
 extern void func_08067E48(SelectionState *, u8, s32);
 extern void func_08066C28(SelectionState *);
@@ -51,9 +51,9 @@ s32 func_08067A40(SelectionState *state, u16 input, u16 buttons, u16 modifiers)
         current = selector->current;
         if (state->count > 1) {
             func_08067E9C(state, current);
-            func_08141540(0x6d);
+            PlaySound(0x6d);
         }
-        func_080023D0(data_03000000);
+        CancelKeyRepeat(gKeys);
         ++current;
         if (current >= state->count)
             current = 0;
@@ -65,9 +65,9 @@ s32 func_08067A40(SelectionState *state, u16 input, u16 buttons, u16 modifiers)
         current = selector->current;
         if (state->count > 1) {
             func_08067E9C(state, current);
-            func_08141540(0x6d);
+            PlaySound(0x6d);
         }
-        func_080023D0(data_03000000);
+        CancelKeyRepeat(gKeys);
         --current;
         if (current < 0)
             current = state->count - 1;

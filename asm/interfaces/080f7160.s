@@ -12,8 +12,6 @@
 .thumb_set CreateActorSetupProjected, 0x080d6099
 .global CreateActorSetupStage
 .thumb_set CreateActorSetupStage, 0x080dfd8d
-.global CreateActorSetupTask
-.thumb_set CreateActorSetupTask, 0x08005b6d
 .global GetActorSetupActor
 .thumb_set GetActorSetupActor, 0x080dd47d
 .global IsActorSetupUnavailable

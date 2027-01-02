@@ -37,7 +37,7 @@ typedef struct {
 } UnitState;
 
 extern MenuState *data_0200F428;
-extern u16 data_03000000;
+extern u16 gKeys;
 extern UnitState g_state_02000000;
 extern u8 func_080543CC(MenuWindow *window, u8 row);
 extern void func_08053E4C(MenuWindow *window, MenuContent *content, u16 entry,
@@ -51,7 +51,7 @@ void func_080531F0(void)
     MenuCursor *cursor = &data_0200F428->cursor;
     u8 row = cursor->row;
 
-    if (data_03000000 & 0x40)
+    if (gKeys & 0x40)
     {
         row--;
         row = func_080543CC(window, row);
@@ -64,7 +64,7 @@ void func_080531F0(void)
                          g_state_02000000.entries[row], 0, 1);
         func_08054284(window, g_state_02000000.entries[row], 0, 0x40);
     }
-    else if (data_03000000 & 0x80)
+    else if (gKeys & 0x80)
     {
         row++;
         row = func_080543CC(window, row);

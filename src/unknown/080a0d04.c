@@ -40,7 +40,7 @@ typedef struct {
 } Position;
 
 extern s32 abs(s32 value);
-extern s64 func_080086D0(s64 time, s32 count, s64 *times,
+extern s64 EvaluateFixedSpline(s64 time, s32 count, s64 *times,
                          s64 *heights, void *coefficients);
 
 /* Samples the motion at step `progress`.  The height is the indexed curve
@@ -63,7 +63,7 @@ s32 func_080A0D04(Motion *motion, s32 index, s32 progress, Position *out)
         longest = abs_x;
     scaled = progress * longest;
     curve = &motion->curves[index];
-    out->y = func_080086D0((s64)(scaled >> 8) << 16, 3, curve->times,
+    out->y = EvaluateFixedSpline((s64)(scaled >> 8) << 16, 3, curve->times,
                            curve->heights, curve->coefficients) >> 16;
     out->y += motion->start_y;
     out->x = (motion->velocity_x[index] * progress) >> 8;

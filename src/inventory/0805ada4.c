@@ -27,7 +27,7 @@ typedef struct {
 } MessageArguments;
 
 /* The input word and the two BG layers are declared identically in
- * src/08055F10.c and src/0805ADA4.c; data_03000990 is the second layer,
+ * src/08055F10.c and src/0805ADA4.c; gBackground3 is the second layer,
  * whose stride (+0x0C) and map (+0x14) func_0802B164 reads.  The action
  * records, the list, its controls and the context come from
  * include/item_quantity_menu.h. */
@@ -53,16 +53,16 @@ typedef void (*MenuCallback)(void *argument);
 
 extern GameState g_state_02000000;
 extern MessageArguments gTextContext;
-extern MenuInput data_03000000;
-extern GraphicsState data_030008B0;
-extern GraphicsState data_03000990;
+extern MenuInput gKeys;
+extern GraphicsState gBackground2;
+extern GraphicsState gBackground3;
 extern u8 data_0600C000[];
 
 extern void func_080592D0(const ByteStore *store);
 extern void func_08059454(u8 index, u8 *state);
 extern void func_0805C10C(void);
 
-extern void func_08001CF0(const void *, s32, s32, u8, u8, u8, u8, u8, u32,
+extern void DrawFrontSprite(const void *, s32, s32, u8, u8, u8, u8, u8, u32,
                           u8, u32);
 extern u16 UpdateDialog(void);
 extern s8 GetDialogChoice(void);
@@ -123,7 +123,7 @@ extern s32 func_080CA7A4(u16 identifier, u8 selector);
 extern InventoryRecord *func_080CB210(u32 identifier, s32 *count);
 extern u16 func_080CC86C(u16 identifier);
 extern u8 func_080CCAD8(u8 index);
-extern void func_08141540(u16 song_id);
+extern void PlaySound(u16 song_id);
 
 /* Complete target: [0x0805ADA4, 0x0805BE68), 4292 bytes, 1181 instructions
  * (a 256-entry jump table at 0x0805ADCC dispatches the state byte).
@@ -167,22 +167,22 @@ void func_0805ADA4(u8 index, u8 *state)
         }
         break;
     case 0x16:
-        if (data_03000000.pressed & 1) {
+        if (gKeys.pressed & 1) {
             func_0805BFC0(state);
-        } else if (data_03000000.pressed & 4) {
+        } else if (gKeys.pressed & 4) {
             OpenHelpDialogAtRow(data_0200F428,
                           func_080CA7A4(data_0200F428->entries[data_0200F428->selected].identifier, 1),
-                          &data_030008B0, &data_03000990, 2);
+                          &gBackground2, &gBackground3, 2);
             SetCurrentDialog(data_0200F428);
             SaveFullRowsBehindDialog();
             *state = 0xC8;
             data_0200F428->resume = 0x16;
-        } else if ((data_03000000.held & 0x200) && (data_03000000.repeated & 0x40)) {
+        } else if ((gKeys.held & 0x200) && (gKeys.repeated & 0x40)) {
             if (data_0200F428->list.position == 0) {
                 if (CURSOR_ROW(&data_0200F428->controls) != 0) {
                     SetListCursorRow(&data_0200F428->controls, 0);
                     func_08017FBC(&data_0200F428->controls, 0x40);
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                 }
             } else {
                 /* The test reads the sum as an s16 (lsls at 0x0805B3FE); the
@@ -195,19 +195,19 @@ void func_0805ADA4(u8 index, u8 *state)
                 else
                     data_0200F428->saved_position = data_0200F428->list.position - 4;
                 func_0805BE68(data_0200F428->saved_position, CURSOR_ROW(&data_0200F428->controls));
-                func_08141540(0x6D);
+                PlaySound(0x6D);
             }
-        } else if ((data_03000000.held & 0x200) && (data_03000000.repeated & 0x80)) {
+        } else if ((gKeys.held & 0x200) && (gKeys.repeated & 0x80)) {
             if (data_0200F428->count <= 4
                 && CURSOR_ROW(&data_0200F428->controls) != data_0200F428->count - 1) {
                 SetListCursorRow(&data_0200F428->controls, data_0200F428->count - 1);
                 func_08017FBC(&data_0200F428->controls, 0x80);
-                func_08141540(0x6D);
+                PlaySound(0x6D);
             } else if (data_0200F428->list.position == data_0200F428->count - 4) {
                 if (CURSOR_ROW(&data_0200F428->controls) != 3) {
                     SetListCursorRow(&data_0200F428->controls, 3);
                     func_08017FBC(&data_0200F428->controls, 0x80);
-                    func_08141540(0x6D);
+                    PlaySound(0x6D);
                 }
             } else if (data_0200F428->count > 4) {
                 /* As above: lsls/asrs at 0x0805B4CE for the test, and the
@@ -219,7 +219,7 @@ void func_0805ADA4(u8 index, u8 *state)
                 else
                     data_0200F428->saved_position = data_0200F428->list.position + 4;
                 func_0805BE68(data_0200F428->saved_position, CURSOR_ROW(&data_0200F428->controls));
-                func_08141540(0x6D);
+                PlaySound(0x6D);
             }
         } else {
             u8 selected;
@@ -246,8 +246,8 @@ void func_0805ADA4(u8 index, u8 *state)
         func_0802A2C0(0, 0, 0, 0);
         func_0802A370(0, 0, 0, 0);
         func_0802A424(3, 11, 13, 2);
-        func_0802B164(data_0200F428->panel, &data_030008B0, &data_03000990,
-                      (data_0600C000 - data_030008B0.tiles) / 32,
+        func_0802B164(data_0200F428->panel, &gBackground2, &gBackground3,
+                      (data_0600C000 - gBackground2.tiles) / 32,
                       data_0200F428->entries[data_0200F428->selected].identifier, 3, 11);
         *state = 0x29;
         break;
@@ -256,14 +256,14 @@ void func_0805ADA4(u8 index, u8 *state)
             *state = 0x2A;
         break;
     case 0x2A:
-        if (data_03000000.pressed & 1) {
-            func_08141540(100);
+        if (gKeys.pressed & 1) {
+            PlaySound(100);
             func_0802AB4C(data_0200F428->dialog, 2);
             *state = 0x3C;
-        } else if (data_03000000.pressed & 2) {
-            func_08141540(0x69);
+        } else if (gKeys.pressed & 2) {
+            PlaySound(0x69);
             func_0802AB4C(data_0200F428->dialog, 5);
-            func_0802B2A8(&data_030008B0, &data_03000990, 3, 11);
+            func_0802B2A8(&gBackground2, &gBackground3, 3, 11);
             *state = 0x14;
         }
         break;
@@ -311,7 +311,7 @@ void func_0805ADA4(u8 index, u8 *state)
             *state = 0x50;
             data_0200F428->next = 0x40;
             func_0802AB4C(data_0200F428->dialog, 5);
-            func_0802B2A8(&data_030008B0, &data_03000990, 3, 11);
+            func_0802B2A8(&gBackground2, &gBackground3, 3, 11);
         }
         break;
     case 0x40:
@@ -319,13 +319,13 @@ void func_0805ADA4(u8 index, u8 *state)
         data_0200F428->next = 0x14;
         break;
     case 0x41:
-        if (func_0802B548(data_0200F428->message) == 5 && (data_03000000.pressed & 1)) {
+        if (func_0802B548(data_0200F428->message) == 5 && (gKeys.pressed & 1)) {
             if (func_08058C0C() == 0) {
                 func_0802B53C(data_0200F428->message, 4);
                 func_0802B554(data_0200F428->message, 0x99);
                 func_08029D20(data_0200F428->control, 2);
                 func_0802AB4C(data_0200F428->dialog, 5);
-                func_0802B2A8(&data_030008B0, &data_03000990, 3, 11);
+                func_0802B2A8(&gBackground2, &gBackground3, 3, 11);
                 *state = 0x42;
             } else {
                 func_0802B53C(data_0200F428->message, 6);
@@ -338,7 +338,7 @@ void func_0805ADA4(u8 index, u8 *state)
             && func_08029D2C(data_0200F428->control) == 4) {
             func_0802A370(0, 0, 0, 0);
             func_0802B590(data_0200F428->message, 1);
-            func_08006ADC(&data_0200F428->tasks, 0, (u32)func_08059454);
+            SetRoutine(&data_0200F428->tasks, 0, (u32)func_08059454);
             data_0200F428->handler_flags[0] = 0x3C;
         }
         break;
@@ -429,7 +429,7 @@ void func_0805ADA4(u8 index, u8 *state)
     case 0xFF:
         func_0802B590(data_0200F428->message, 1);
         func_0802A370(0, 0, 0, 0);
-        func_08006ADC(&data_0200F428->tasks, 0, (u32)func_08059454);
+        SetRoutine(&data_0200F428->tasks, 0, (u32)func_08059454);
         data_0200F428->handler_flags[0] = 0x3E;
         break;
     }
@@ -440,7 +440,7 @@ void func_0805ADA4(u8 index, u8 *state)
         && data_0200F428->unknown_338C == 0) {
         if (func_0802B430(data_0200F428->animation, 2))
             func_0805C4BC(g_state_02000000.templates[data_0200F428->unit].level, 0);
-        func_08001CF0(func_0802B3D4(data_0200F428->animation), 0xD4, 100, 0, 0,
+        DrawFrontSprite(func_0802B3D4(data_0200F428->animation), 0xD4, 100, 0, 0,
                       0, 0, 0, 800, 0, 0);
     }
     func_0802A6A0(data_0200F428->dialog);

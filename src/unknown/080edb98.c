@@ -25,7 +25,7 @@ typedef struct Descriptor080EDB98 {
 typedef u32 (*TaskCallback)(void *task, void *descriptor, void *payload);
 
 u32 func_080EDA00(void *task, void *descriptor, void *payload);
-void *func_08005B6C(TaskCallback callback, u16 payload_size,
+void *CreateTask(TaskCallback callback, u16 payload_size,
                   void *descriptor, void *parent);
 
 void *func_080EDB98(void *actor, u8 variant, void *parent)
@@ -34,5 +34,5 @@ void *func_080EDB98(void *actor, u8 variant, void *parent)
 
     descriptor.variant = variant;
     descriptor.actor = actor;
-    return func_08005B6C(func_080EDA00, 0x34, &descriptor, parent);
+    return CreateTask(func_080EDA00, 0x34, &descriptor, parent);
 }

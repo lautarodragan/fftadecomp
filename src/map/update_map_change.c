@@ -105,26 +105,26 @@ extern u32 GetMapTileVram(void);
 extern void SetUpBackground(u8 layer, u8 format, u8 mode, s16 x, s16 y,
                           void *source, void *destination);
 extern u8 HasFrontMapLayer(void);
-extern void BiosCpuFastSet(const void *source, void *destination, u32 control) __asm__("func_08141868");
-extern void BiosLz77UnCompWram(const void *source, void *destination) __asm__("func_08141890");
+extern void CpuFastSet(const void *source, void *destination, u32 control);
+extern void LZ77UnCompWram(const void *source, void *destination);
 extern void DrawMapTilemapAt(int x, int y, int layer, u16 *first, u16 *second);
 extern void DrawTilemapPatch(const u32 *resource, u16 index, s16 x, s16 y,
                           void *first, void *second, u8 clear);
 extern u16 GetMapTile(u8 layer, u16 x, u16 y);
 extern void SetMapTile(u8 layer, u16 x, u16 y, u16 value);
 extern void RequestMapRedraw(void);
-extern void QueueMapLayerDmaCopy32(MapLayerDmaRequestView *entry, const void *source,
-                          void *destination, u16 words) __asm__("func_08000ADC");
-extern void QueueMapLayerDmaFixedSource32(MapLayerDmaRequestView *entry, u32 value,
-                          void *destination, u16 count) __asm__("func_08000B68");
+extern void QueueDmaCopy32(MapLayerDmaRequestView *entry, const void *source,
+                          void *destination, u16 words);
+extern void QueueDmaFill32(MapLayerDmaRequestView *entry, u32 value,
+                          void *destination, u16 count);
 extern u32 ApplyTilemapPatch(const u32 *resource, u16 index);
 extern s32 ApplyFrontCellPatch(const u32 *table, u16 index);
 extern void GetMapBackgrounds(u8 *first, u8 *second);
-extern u16 GetDisplayShadowLowBitMaskB(u8 layer) __asm__("func_080035F8");
-extern u16 GetDisplayShadowHighBitMask(u8 layer) __asm__("func_080035A8");
-extern void InitializeMapLayerFadeLine(MapLayerFadeLineView *state, s32 x, s32 y, s32 endX, s32 endY) __asm__("func_080075CC");
-extern void AdvanceMapLayerFadeLine(MapLayerFadeLineView *state) __asm__("func_080076A0");
-extern u32 IsMapLayerFadeLineComplete(const MapLayerFadeLineView *state) __asm__("func_08007880");
+extern u16 GetFirstBlendTargetBit2(u8 layer);
+extern u16 GetBackgroundDisplayBit(u8 layer);
+extern void InitializeLine(MapLayerFadeLineView *state, s32 x, s32 y, s32 endX, s32 endY);
+extern void StepLine(MapLayerFadeLineView *state);
+extern u32 IsLineDone(const MapLayerFadeLineView *state);
 extern void WriteTerrainRuns(const u8 *data, const u8 *end);
 
 /* An inlined copy of func_08020490 (src/08020490.c). */
@@ -164,7 +164,7 @@ static inline void apply_layer(const u32 *table, u16 index)
         const u8 *payload = (const u8 *)table + offset;
 
         if (*payload) {
-            BiosLz77UnCompWram(payload, MapLayerResourceScratch);
+            LZ77UnCompWram(payload, MapLayerResourceScratch);
             payload = MapLayerResourceScratch;
         } else {
             payload += 4;
@@ -278,7 +278,7 @@ u32 UpdateMapChange(void)
              * declaration. */
             volatile u32 fill = 0;
 
-            BiosCpuFastSet((const void *)&fill, MapLayerTilemapBuffer, 0x01000400);
+            CpuFastSet((const void *)&fill, MapLayerTilemapBuffer, 0x01000400);
         }
         if (HasFrontMapLayer()) {
             DrawMapTilemapAt(request->tile_x, request->tile_y, 0, request->buffer, 0);
@@ -343,10 +343,10 @@ u32 UpdateMapChange(void)
                 }
             }
         }
-        QueueMapLayerDmaCopy32(&request->primary_transfer, request->buffer + 0x400,
+        QueueDmaCopy32(&request->primary_transfer, request->buffer + 0x400,
                       request->primary_destination, 0x200);
         if (HasFrontMapLayer())
-            QueueMapLayerDmaCopy32(&request->secondary_transfer, request->buffer,
+            QueueDmaCopy32(&request->secondary_transfer, request->buffer,
                           request->secondary_destination, 0x200);
         request->mode++;
         break;
@@ -359,37 +359,37 @@ u32 UpdateMapChange(void)
 
         ApplyTilemapPatch(request->table, request->first);
         GetMapBackgrounds(&first_layer, &second_layer);
-        g_control_flags_03000940.bldcnt_lo = GetDisplayShadowLowBitMaskB(3) | 0x40;
+        gDisplayRegisters.bldcnt_lo = GetFirstBlendTargetBit2(3) | 0x40;
         if (HasFrontMapLayer())
-            g_control_flags_03000940.bldcnt_lo |= GetDisplayShadowLowBitMaskB(2);
-        g_control_flags_03000940.bldcnt_hi = GetDisplayShadowLowBitMaskB(second_layer) | 0x20;
+            gDisplayRegisters.bldcnt_lo |= GetFirstBlendTargetBit2(2);
+        gDisplayRegisters.bldcnt_hi = GetFirstBlendTargetBit2(second_layer) | 0x20;
         if (HasFrontMapLayer())
-            g_control_flags_03000940.bldcnt_hi |= GetDisplayShadowLowBitMaskB(first_layer);
-        g_control_flags_03000940.bldalpha_lo = 0;
-        g_control_flags_03000940.bldalpha_hi = 16;
-        InitializeMapLayerFadeLine(&request->fade, 0, 0, 16, request->fade_frames);
-        g_control_flags_03000940.display |= GetDisplayShadowHighBitMask(3);
+            gDisplayRegisters.bldcnt_hi |= GetFirstBlendTargetBit2(first_layer);
+        gDisplayRegisters.bldalpha_lo = 0;
+        gDisplayRegisters.bldalpha_hi = 16;
+        InitializeLine(&request->fade, 0, 0, 16, request->fade_frames);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(3);
         if (HasFrontMapLayer())
-            g_control_flags_03000940.display |= GetDisplayShadowHighBitMask(2);
+            gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
         request->mode++;
         break;
     }
     case MAP_LAYER_ADVANCE_BLEND:
-        AdvanceMapLayerFadeLine(&request->fade);
-        g_control_flags_03000940.bldalpha_lo = request->fade.x;
-        g_control_flags_03000940.bldalpha_hi = 16 - request->fade.x;
-        if (!IsMapLayerFadeLineComplete(&request->fade))
+        StepLine(&request->fade);
+        gDisplayRegisters.bldalpha_lo = request->fade.x;
+        gDisplayRegisters.bldalpha_hi = 16 - request->fade.x;
+        if (!IsLineDone(&request->fade))
             break;
         if (!transfer_idle())
             break;
-        g_control_flags_03000940.bldcnt_lo = 0;
-        g_control_flags_03000940.display &= ~GetDisplayShadowHighBitMask(3);
+        gDisplayRegisters.bldcnt_lo = 0;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
         if (HasFrontMapLayer())
-            g_control_flags_03000940.display &= ~GetDisplayShadowHighBitMask(2);
+            gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         RequestMapRedraw();
         if (request->first == request->last) {
             ApplyFrontCellPatch(request->resources, request->phase);
-            QueueMapLayerDmaFixedSource32(&request->primary_transfer, 0,
+            QueueDmaFill32(&request->primary_transfer, 0,
                           request->primary_destination, 0x200);
             request->mode++;
         } else {
@@ -403,7 +403,7 @@ u32 UpdateMapChange(void)
         apply_layer(request->layers, request->phase);
         gMapView.flags &= ~0x800;
         if (HasFrontMapLayer())
-            QueueMapLayerDmaFixedSource32(&request->secondary_transfer, 0,
+            QueueDmaFill32(&request->secondary_transfer, 0,
                           request->secondary_destination, 0x200);
         return 1;
     }

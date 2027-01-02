@@ -52,7 +52,7 @@ extern const s16 data_083A7314[][5];
 extern const u8 data_083A7328[];
 extern const u8 data_083A732C[];
 
-extern u16 func_080035D0(u8);
+extern u16 GetFirstBlendTargetBit(u8);
 extern void ClearMapRectangle(const Region *, u8);
 extern void RequestMapRedraw(void);
 extern void SetMapTilemapOrigin(s16, s16);
@@ -71,8 +71,8 @@ extern WindowLine *func_080DABB4(void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
 extern void func_080E064C(InterpolationState *);
-extern void func_0814186C(const void *, void *, u32);
-extern void *func_081443FC(void *, const void *, u32);
+extern void CpuSet(const void *, void *, u32);
+extern void *memcpy(void *, const void *, u32);
 
 u32 func_0811E1F8(void *owner, Event *event, Context *context)
 {
@@ -106,7 +106,7 @@ u32 func_0811E1F8(void *owner, Event *event, Context *context)
             /* CpuFill16 source, as in sibling src/0811E034.c: the ROM takes
              * &fill twice (0x0811E292, 0x0811E29E). */
             volatile u16 fill = context->x;
-            func_0814186C((const void *)&fill, context->offsets, 0x010000A0);
+            CpuSet((const void *)&fill, context->offsets, 0x010000A0);
         }
         SetMapTilemapOrigin(0, context->y >> 3);
         event->state++;
@@ -119,20 +119,20 @@ u32 func_0811E1F8(void *owner, Event *event, Context *context)
         u8 second;
         u8 i;
 
-        func_081443FC(heights, data_08149FB4, sizeof(heights));
+        memcpy(heights, data_08149FB4, sizeof(heights));
         GetMapBackgrounds(&first, &second);
         context->window_a = func_080D993C(second > first ? first : second, 0, 2, owner);
         if (context->mode == 0)
             context->window_b = func_080DAB84(0, 0, 0, owner);
         else
             context->window_b = func_080DAB84(0, 0, 240, owner);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 160;
-        g_control_flags_03000940.winin_lo = 0x3F & ~(func_080035D0(first) | func_080035D0(second));
-        g_control_flags_03000940.winout_lo = 0x3F;
-        g_control_flags_03000940.display |= 0x2000;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 160;
+        gDisplayRegisters.winin_lo = 0x3F & ~(GetFirstBlendTargetBit(first) | GetFirstBlendTargetBit(second));
+        gDisplayRegisters.winout_lo = 0x3F;
+        gDisplayRegisters.display |= 0x2000;
         func_080D9BA8(context->window_a, 1);
         func_080D9BA8(context->window_b, 1);
         if (context->mode == 1) {
@@ -220,7 +220,7 @@ u32 func_0811E1F8(void *owner, Event *event, Context *context)
             }
         }
         if (--context->timer == 0) {
-            g_control_flags_03000940.display &= ~0x2000;
+            gDisplayRegisters.display &= ~0x2000;
             event->state++;
         }
         break;

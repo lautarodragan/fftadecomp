@@ -8,8 +8,6 @@
 .thumb_set CreateDefinitionEffectTask, 0x080e03f9
 .global CreateManagedTaskChild
 .thumb_set CreateManagedTaskChild, 0x080d7a71
-.global CreateTaskInCurrentGroup
-.thumb_set CreateTaskInCurrentGroup, 0x08005b6d
 .global GetRecordNestedPointer
 .thumb_set GetRecordNestedPointer, 0x080dd47d
 .global PollAndReleaseDefinitionChild

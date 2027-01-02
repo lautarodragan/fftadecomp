@@ -3,7 +3,7 @@
 #include "abi/upstream/shubshub/headers-abf21d825bd8-aac1e134/battle_position_search.h"
 
 typedef void (*Clear)(void *, u32);
-extern Clear const g_callbacks_0836D4B8[];
+extern Clear const gClearBytes[];
 extern void *func_08022840(u32 size);
 struct SceneObject08099544;
 extern struct SceneObject08099544 *FindContentEntryWithUnitFlag12(struct ObjectContext08099544 *context) __asm__("func_08099544");
@@ -32,7 +32,7 @@ PositionEvaluator InitializeBattlePositionSearchAndSelectEvaluator(
     u16 items[2];
     s32 uses_equipment;
 
-    g_callbacks_0836D4B8[0](state, sizeof(*state));
+    gClearBytes[0](state, sizeof(*state));
     state->actor = source;
     state->target = target;
     state->action = selection->action;

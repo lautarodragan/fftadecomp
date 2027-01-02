@@ -14,7 +14,7 @@ typedef struct {
 
 extern void *gSpriteHeap;
 extern ReleaseState gSpritePool;
-extern void func_08007170(void *allocator, void *allocation);
+extern void FreeMemory(void *allocator, void *allocation);
 
 /* 08011614..08011634: 32 bytes. */
 void ReleaseSprites(void)
@@ -22,6 +22,6 @@ void ReleaseSprites(void)
     void *allocator = gSpriteHeap;
     ReleaseState *state = &gSpritePool;
 
-    func_08007170(allocator, state->allocation);
+    FreeMemory(allocator, state->allocation);
     state->allocation = 0;
 }

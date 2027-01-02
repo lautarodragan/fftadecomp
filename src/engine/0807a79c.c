@@ -5,7 +5,7 @@
  *
  * The switch is a compare tree with far `bl` jumps into the case bodies.
  * The three page and unit copies are struct assignments: agbcc calls its
- * memcpy, the ROM routine func_081443FC, with the destination address formed
+ * memcpy, the ROM routine memcpy, with the destination address formed
  * as (state + index * 0xcc) + 0xc68 (0x0807B11A-0x0807B122). */
 
 typedef struct {
@@ -83,7 +83,7 @@ typedef struct {
 
 extern State0807A79C *data_03002818;
 extern Window0807A79C data_030009E0[];
-extern Input0807A79C data_03000000;
+extern Input0807A79C gKeys;
 extern u8 g_state_02000000[];
 extern Unit0807A79C g_state_02000080[];
 extern u8 data_0200F230;
@@ -96,12 +96,12 @@ extern void func_0808C16C(void);
 extern int func_080799C0(u16 index, void *context, u16 *result);
 extern void func_0807974C(s32 selected, const u16 *entries);
 extern int func_0807A094(u8 index, void *context);
-extern void func_08141540(u32 sound);
+extern void PlaySound(u32 sound);
 extern void func_0808A604(u32 object, u32 command);
 extern u8 func_08082AEC(u32, u32);
 extern void func_080CAF78(void *unit, u16 item, u8 slot);
 extern void func_080CA2E8(void *unit);
-extern void func_08003398(void);
+extern void WaitForVBlank(void);
 extern u8 func_0807A734(void);
 extern u8 func_0807A6CC(void);
 extern void func_0808EF4C(void);
@@ -197,7 +197,7 @@ void func_0807A79C(void *unused, u8 *state)
                     data_03002818->page.context, &data_03002818->page.value);
             }
             if (data_03002818->count == 0) {
-                func_08141540(0x6a);
+                PlaySound(0x6a);
                 data_03002818->unknown_1d04 = 0;
                 *state = 0xff;
             } else {
@@ -283,7 +283,7 @@ void func_0807A79C(void *unused, u8 *state)
                     data_03002818->page.context, &data_03002818->page.value);
             }
             if (data_03002818->count == 0) {
-                func_08141540(0x6a);
+                PlaySound(0x6a);
                 data_03002818->unknown_1d04 = 0;
                 *state = 0xff;
             } else {
@@ -311,7 +311,7 @@ void func_0807A79C(void *unused, u8 *state)
              * skip the second test. */
             if (result == 6) {
                 if (data_03002818->page.result & 1) {
-                    func_08141540(0x9b);
+                    PlaySound(0x9b);
                     data_03002818->previous_selection = data_03002818->selection;
                     data_03002818->unknown_0c38 = 0;
                     if (g_state_02000000[0x2fc1] & 2)
@@ -328,7 +328,7 @@ void func_0807A79C(void *unused, u8 *state)
                         data_030009E0[11].unknown_32 = 22;
                         func_0808A604(6, 5);
                     }
-                    func_08003398();
+                    WaitForVBlank();
                     data_030009E0[data_0200F232].unknown_05 = 3;
                     func_0808A604(data_0200F232, 12);
                     data_0200F230 = 0xff;
@@ -344,18 +344,18 @@ void func_0807A79C(void *unused, u8 *state)
                             data_0200F231 = data_03002818->unknown_1d04 = 0;
                         }
                         data_03002818->unknown_1d04 = data_0200F231;
-                        func_08141540(0x68);
+                        PlaySound(0x68);
                         data_03002818->unknown_0c20 = 0;
                         data_03002818->unknown_0c38 = 0;
                         data_03002818->unknown_043a = 3;
                         data_0200F232 = 6;
-                        func_08003398();
+                        WaitForVBlank();
                         func_0808A604(data_0200F232, 5);
                         data_0200F230 = 15;
                         *state = 26;
                     } else {
-                        if (data_03000000.pressed & 2)
-                            func_08141540(0x68);
+                        if (gKeys.pressed & 2)
+                            PlaySound(0x68);
                         data_03002818->unknown_1d04 = 0;
                         data_0200F232 = 5;
                         data_030009E0[data_0200F232].unknown_05 = 3;
@@ -364,8 +364,8 @@ void func_0807A79C(void *unused, u8 *state)
                         *state = 25;
                     }
                     break;
-                } else if (data_03000000.pressed & 0x20) {
-                    data_03000000.pressed = 0;
+                } else if (gKeys.pressed & 0x20) {
+                    gKeys.pressed = 0;
                     if (data_03002818->count == 1)
                         break;
                     data_03002818->pages[data_03002818->selection] = data_03002818->page;
@@ -390,8 +390,8 @@ void func_0807A79C(void *unused, u8 *state)
                         data_03002818->page.context, &data_03002818->page.value);
                     func_0808A604(11, 5);
                     data_03002818->page.phase = 1;
-                } else if (data_03000000.pressed & 0x10) {
-                    data_03000000.pressed = 0;
+                } else if (gKeys.pressed & 0x10) {
+                    gKeys.pressed = 0;
                     if (data_03002818->count == 1)
                         break;
                     data_03002818->pages[data_03002818->selection] = data_03002818->page;
@@ -416,16 +416,16 @@ void func_0807A79C(void *unused, u8 *state)
                         data_03002818->page.context, &data_03002818->page.value);
                     func_0808A604(11, 5);
                     data_03002818->page.phase = 1;
-                } else if (data_03000000.pressed & 8) {
+                } else if (gKeys.pressed & 8) {
                     data_03002818->unknown_1d04 = 0;
-                    func_08141540(0x6c);
+                    PlaySound(0x6c);
                     data_0200F232 = 5;
                     func_0808A604(data_0200F232, 5);
                     data_0200F230 = 6;
                     *state = 25;
-                } else if (data_03000000.pressed == 0x100) {
+                } else if (gKeys.pressed == 0x100) {
                     if (data_03002818->unknown_0c20) {
-                        func_08141540(0x68);
+                        PlaySound(0x68);
                         if (data_03002818->count > 1) {
                             data_0200F231 = 3;
                         } else {
@@ -440,7 +440,7 @@ void func_0807A79C(void *unused, u8 *state)
                         data_0200F230 = 13;
                         *state = 25;
                     } else {
-                        func_08141540(0x64);
+                        PlaySound(0x64);
                         if (data_03002818->count > 1) {
                             data_0200F231 = 8;
                             data_03002818->unknown_1d04 = data_0200F231;
@@ -514,7 +514,7 @@ void func_0807A79C(void *unused, u8 *state)
         *state = 7;
         break;
     case 7:
-        if (!(data_03000000.held & 8)) {
+        if (!(gKeys.held & 8)) {
             data_03002818->unknown_1d04 = data_0200F231;
             func_0807B858();
             func_0808A604(3, 5);

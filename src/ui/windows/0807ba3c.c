@@ -57,12 +57,12 @@ extern u16 *func_0808B8E4(u32 index, u32 plane, s32 x, s32 y);
 extern u8 data_02003CB0[];
 extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 tile, u16 *destination, u32 count, u16 step);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* This window uses the same halfword fill as the next window at 0807BB7C. */
 static inline void clear_tiles(u16 value)
 {
-    func_0814186C(&value, data_0600B4E0, 0x01000840);
+    CpuSet(&value, data_0600B4E0, 0x01000840);
 }
 
 void CoreScene34_0007BA3C(void)

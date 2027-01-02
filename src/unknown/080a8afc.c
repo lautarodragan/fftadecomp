@@ -28,7 +28,7 @@ typedef char SlotStride[sizeof(struct BattleWorkspaceSlot)==44?1:-1];
 typedef char SlotsOffset[(u32)&(((struct BattleActionWorkspace *)0)->records)==84?1:-1];
 typedef char RangeOffset[(u32)&(((struct BattleActionWorkspace *)0)->range)==74?1:-1];
 typedef char MarkerOffset[(u32)&(((struct BattleActionWorkspace *)0)->marker_1500)==1500?1:-1];
-extern void (*const gIWRAMClear)(void *, u32);
+extern void (*const gClearBytes)(void *, u32);
 extern struct ListContainer *ContainerCreate(void *pool);
 extern struct ListNode *AppendListNode(struct ListContainer *, void *value);
 extern struct TreeNode *InsertContainerTreeNode(struct ListContainer *, void *payload, s32 key);
@@ -36,8 +36,8 @@ extern struct Group *CreateBattleRecordGroup(struct Owner *owner);
 extern s32 SelectOwnerRecordRange(struct Owner *, u32 alternate, s32 width);
 extern struct Record *CreateBattleGroupRecord(struct Group *);
 extern void SetHandleHalfwords(struct HandleHalfwordView *, u16 first, u16 second);
-extern void *Allocate_08007138(void *pool, u32 bytes);
-extern u32 ReadResourceRecords(const u8 *resource, void *destination, u16 first, u16 limit);
+extern void *AllocateMemory(void *pool, u32 bytes);
+extern u32 DecodeDictionaryEntries(const u8 *resource, void *destination, u16 first, u16 limit);
 extern const u8 gBattleActionResource[];
 
 void InitializeBattleActionWorkspace(struct BattleActionWorkspace *workspace, void *pool, struct Owner *owner)
@@ -47,7 +47,7 @@ void InitializeBattleActionWorkspace(struct BattleActionWorkspace *workspace, vo
     struct Record *record;
     u16 *range_slot;
     void *buffer;
-    gIWRAMClear(workspace, sizeof(struct BattleActionWorkspace));
+    gClearBytes(workspace, sizeof(struct BattleActionWorkspace));
     workspace->marker_1500 = 1;
     workspace->slots = ContainerCreate(pool);
     ordinal = 0;
@@ -71,9 +71,9 @@ register_slot:
     SetHandleHalfwords((struct HandleHalfwordView *)record, (u16)range, 28);
     range_slot = &workspace->range;
     *range_slot = range;
-    buffer = Allocate_08007138(workspace->pool, 0x159c);
+    buffer = AllocateMemory(workspace->pool, 0x159c);
     workspace->buffer = buffer;
-    ReadResourceRecords(gBattleActionResource, buffer, 0, 0);
+    DecodeDictionaryEntries(gBattleActionResource, buffer, 0, 0);
     /* Both values are reloaded after resource processing; the range wraps to16bits. */
     QueueDmaCopy32(&workspace->transfer, (u32)workspace->buffer,
                    0x06010000U + ((u32)*range_slot << 5), 80);

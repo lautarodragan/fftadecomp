@@ -1,6 +1,6 @@
 #include "ffta/unsigned_types.h"
 typedef struct NativeRowWorkspace {u8 opaque00[16];u8 *buffer;} NativeRowWorkspace;
-extern NativeRowWorkspace NativeRowBufferWorkspace;
+extern NativeRowWorkspace gBackground2;
 extern const u8 *NativeWidgetLabelPointer;
 extern void ClearTextTiles(void *,u16);
 extern u32 DrawTextLine(void *,u32,const u8 *,u32,u32);
@@ -11,7 +11,7 @@ void DrawNativeWidgetLabelAndNumber(u8 *,void *,u32) asm("CoreClosure31_00053B34
 void DrawNativeWidgetLabelAndNumber(u8 *widget,void *context,u32 number_input)
 {
     u32 number=(u8)number_input;
-    NativeRowWorkspace *workspace=&NativeRowBufferWorkspace;
+    NativeRowWorkspace *workspace=&gBackground2;
     u16 *row_index;
     u8 *row_width;
     u8 *buffer;

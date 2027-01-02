@@ -28,7 +28,7 @@ typedef struct ActorPaletteEffectPayload {
 typedef struct { u16 colors[16]; } ActorPaletteBank;
 
 extern const u8 ActorPaletteEffectResource[] __asm__("data_0894AC90");
-extern const ActorPaletteBank ActorPaletteBanks[] __asm__("data_03003A60");
+extern const ActorPaletteBank gSpritePalette[];
 extern void *GetActorTargetRecord(void *, u8) __asm__("func_080DD4A4");
 extern void *ProjectActorWithDefaultTransition(void *, s16 *, s16 *, s16 *) __asm__("func_080DD748");
 extern u8 ExchangeActorPaletteSlot(void *, u32) __asm__("func_080DBC18");
@@ -36,16 +36,16 @@ extern void RemoveSprite(void *);
 /* The caller supplies an actor word; the retained callee ignores that word. */
 extern int ReadEffectStartGate(void *) __asm__("func_080DE488");
 extern u8 ExchangeActorPaletteSlotAndCopyBank(void *, u32) __asm__("func_080DBC58");
-extern void *BeginPaletteReferenceTransition(u16, u16, u16, u16, u8, u8) __asm__("func_08147D94");
+extern void *FadePaletteToMix(u16, u16, u16, u16, u8, u8);
 extern void *CreatePaletteEffectResourceTask(const void *, void *) __asm__("func_080D4704");
-extern void *ReleaseCompletedPaletteTransition(void *) __asm__("func_081484CC");
+extern void *FreeFinishedPaletteEffect(void *);
 extern u32 ReadActorResourceAndOptionBytes(void *, u8 *, u8 *) __asm__("func_080DBD30");
 extern u16 ReadActorHandleValue(void *) __asm__("func_080DBD48");
 extern u32 CreateAnimatedSprite(u32, u32, u16, u8, s16, s16, s16, s16, s16, u16);
 extern void SetSpriteFlipX(u8 *, u8);
 extern void SetSpriteFlipY(u8 *, u8);
 extern void SetSpriteOamPriority(u8 *, u8);
-extern void *BeginSavedPaletteTransition(u16, u16, u16, const u16 *) __asm__("func_08147D2C");
+extern void *FadePaletteToColors(u16, u16, u16, const u16 *);
 extern void *ReleaseCompletedPaletteResourceTask(void *) __asm__("func_080D4774");
 
 /* The byte signals object creation, before the final palette/resource release.
@@ -78,13 +78,13 @@ u32 RunActorPaletteObjectEffectTask(void *task, ActorPaletteEffectDescriptor *de
     case 0x100:
         if ((u8)ReadEffectStartGate(payload->actor)) {
             payload->palette = ExchangeActorPaletteSlotAndCopyBank(payload->actor, 7);
-            payload->palette_transition = BeginPaletteReferenceTransition(0x170, 16, 12, 0x7FFF, 16, 16);
+            payload->palette_transition = FadePaletteToMix(0x170, 16, 12, 0x7FFF, 16, 16);
             payload->resource = CreatePaletteEffectResourceTask(ActorPaletteEffectResource, task);
             descriptor->phase++;
         }
         break;
     case 0x101:
-        payload->palette_transition = ReleaseCompletedPaletteTransition(payload->palette_transition);
+        payload->palette_transition = FreeFinishedPaletteEffect(payload->palette_transition);
         if (!payload->palette_transition) {
             resource = ReadActorResourceAndOptionBytes(payload->actor, &primary_option, &secondary_option);
             handle_value = ReadActorHandleValue(payload->actor);
@@ -93,14 +93,14 @@ u32 RunActorPaletteObjectEffectTask(void *task, ActorPaletteEffectDescriptor *de
             SetSpriteFlipX(payload->object, primary_option);
             SetSpriteFlipY(payload->object, secondary_option);
             SetSpriteOamPriority(payload->object, 1);
-            payload->palette_transition = BeginSavedPaletteTransition(0x170, 16, 20,
-                ActorPaletteBanks[payload->palette].colors);
+            payload->palette_transition = FadePaletteToColors(0x170, 16, 20,
+                gSpritePalette[payload->palette].colors);
             *payload->object_ready = 1;
             descriptor->phase++;
         }
         break;
     case 0x102:
-        payload->palette_transition = ReleaseCompletedPaletteTransition(payload->palette_transition);
+        payload->palette_transition = FreeFinishedPaletteEffect(payload->palette_transition);
         if (!payload->palette_transition) {
             payload->resource = ReleaseCompletedPaletteResourceTask(payload->resource);
             if (!payload->resource)

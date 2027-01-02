@@ -67,7 +67,7 @@ extern void func_0808B7C0(s32 index, u16 *destination, u16 tile, u16 count,
     u16 flags);
 extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_080CB980(void *buffer, u32 id);
 extern u8 func_080CB99C(u32 id);
 extern void func_08089400(s32 index, u16 tile, u8 x, u8 y, u8 width,
@@ -76,7 +76,7 @@ extern void DrawTextLine(void *context, void *destination, const u8 *text,
     u8 mode, u8 reset);
 
 /* The SDK's CpuFill16 (pret include/gba/macro.h, CPU_FILL with 16 bits):
- * vu16 written out, func_0814186C is CpuSet and 0x01000000 is
+ * vu16 written out, CpuSet is CpuSet and 0x01000000 is
  * CPU_SET_16BIT | CPU_SET_SRC_FIXED.  Each fill forms its slot's address,
  * then stores the zero there (add r1, sp, #0x38 then movs r0, #0 at
  * 0x0804AB2C; the same at 0x0804ABE2, 0x0804AC5C and 0x0804ACD8).  The
@@ -88,7 +88,7 @@ extern void DrawTextLine(void *context, void *destination, const u8 *text,
 #define CpuFill16(value, dest, size)                                      \
 {                                                                         \
     volatile u16 tmp = (volatile u16)(value);                             \
-    func_0814186C((void *)&tmp, (dest),                                   \
+    CpuSet((void *)&tmp, (dest),                                   \
         0x01000000 | ((size) / (16 / 8) & 0x1FFFFF));                     \
 }
 
@@ -103,7 +103,7 @@ extern void DrawTextLine(void *context, void *destination, const u8 *text,
     func_080CB980(buffer, icon);                                          \
     tiles = (u8 *)0x0600A560 + i * 0x340;                                 \
     CpuFill16(0, tiles, clear_size);                                      \
-    func_0814186C(buffer, tiles, 0x40);                                   \
+    CpuSet(buffer, tiles, 0x40);                                   \
     palette = (func_080CB99C(icon) + 13) << 12;                           \
     func_08089400(5, palette, 0, i * 2 + 2, 2, 2);                        \
 }

@@ -41,8 +41,8 @@ typedef struct {
     void *result;
 } Payload080EE948;
 
-extern u16 g_control_flags_03000940;
-extern u32 func_080035A8(u8 index);
+extern u16 gDisplayRegisters;
+extern u32 GetBackgroundDisplayBit(u8 index);
 extern void func_080D38B4(void);
 extern void *func_080DD4A4(void *primary, u8 mode);
 extern void *func_080DD748(void *entity, s16 *x, s16 *y, u32 mode);
@@ -122,10 +122,10 @@ u32 func_080EE948(void *task, Descriptor080EE948 *descriptor,
             payload->object = func_080D4B64(0, (const void *)DisplayResource,
                                           0x3C4, 6);
             {
-                u32 mask = func_080035A8(2);
-                u16 flags = g_control_flags_03000940;
+                u32 mask = GetBackgroundDisplayBit(2);
+                u16 flags = gDisplayRegisters;
                 flags |= mask;
-                g_control_flags_03000940 = flags;
+                gDisplayRegisters = flags;
             }
             payload->resource_task = func_080D3E9C((const void *)AuthoredSequence,
                                                   task);
@@ -147,8 +147,8 @@ u32 func_080EE948(void *task, Descriptor080EE948 *descriptor,
         if (payload->object)
             break;
         {
-            u32 mask = func_080035A8(2);
-            g_control_flags_03000940 &= ~mask;
+            u32 mask = GetBackgroundDisplayBit(2);
+            gDisplayRegisters &= ~mask;
         }
         payload->effect = func_080D6134(payload->effect);
         if (payload->effect)

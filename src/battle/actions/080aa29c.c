@@ -91,15 +91,15 @@ typedef char check_entry_size[sizeof(struct MotionEntry) == 0x18c ? 1 : -1];
 extern void RetailCall_0809d66c(s8, s8 *, s8 *);
 extern void RetailCall_0809836c(struct Actor *, u16, s8, u16);
 extern s32 RetailCall_080a9e6c(struct MotionEntry *, s32);
-extern void RetailCall_08141520(u16);
+extern void PlaySoundOnOwnPlayer(u16);
 extern void RetailCall_080e2c00(void *, s16, s16, s16, u8, u8);
 extern void RetailCall_080a92e4(s32, s32, s32, s32, s32);
-extern void RetailCall_08141570(s32, s32);
+extern void PlaySoundOn(s32, s32);
 extern void RetailCall_080a7ec4(u32);
 extern void RetailCall_0809a570(struct Actor *, u16, u16);
 extern void RetailCall_080a8390(s32, s32, s8 *, s8 *);
-extern u32 RetailCall_08002804(void);
-extern s32 RetailCall_08142950(s32, s32);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32, s32);
 extern s32 RetailCall_08099c34(struct Actor *);
 
 
@@ -178,7 +178,7 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
         motion->velocity = 0x1800;
         motion->actor->height = motion->height >> 8;
         RetailCall_0809836c(motion->actor, 3, *direction, 0);
-        RetailCall_08141520(145);
+        PlaySoundOnOwnPlayer(145);
         motion->effect_x = motion->actor->x;
         motion->effect_height = motion->actor->height;
         motion->effect_z = motion->actor->z;
@@ -199,7 +199,7 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
             break;
         if (!motion->special) {
             RetailCall_080a92e4(0, (s16)unit->x, unit->height, (s16)unit->z, 21);
-            RetailCall_08141570(2, 141);
+            PlaySoundOn(2, 141);
         } else {
             RetailCall_080a7ec4(motion->item);
             RetailCall_0809836c(unit, 5, unit->direction, 0);
@@ -211,7 +211,7 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
                 RetailCall_0809a570(unit, 0, 0x400);
             motion->effect_x = unit->x;
             {
-                s32 random_height = RetailCall_08142950((s16)RetailCall_08002804(), 9) + 8;
+                s32 random_height = __modsi3((s16)NextRandom(), 9) + 8;
                 motion->effect_height = random_height + (u16)unit->height;
             }
             motion->effect_z = unit->z;
@@ -245,7 +245,7 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
             break;
         if (!motion->special) {
             RetailCall_080a92e4(0, (s16)unit->x, unit->height, (s16)unit->z, 21);
-            RetailCall_08141570(2, 141);
+            PlaySoundOn(2, 141);
         } else {
             RetailCall_080a7ec4(motion->item);
             RetailCall_0809836c(unit, 5, unit->direction, 0);
@@ -257,7 +257,7 @@ u32 BattleRuntimeCallback_000AA29C(struct MotionEntry *motion,
                 RetailCall_0809a570(unit, 0, 0x400);
             motion->effect_x = unit->x - motion->dx * 16;
             {
-                s32 random_height = RetailCall_08142950((s16)RetailCall_08002804(), 9) + 8;
+                s32 random_height = __modsi3((s16)NextRandom(), 9) + 8;
                 motion->effect_height = random_height + (u16)unit->height;
             }
             motion->effect_z = unit->z - motion->dz * 16;

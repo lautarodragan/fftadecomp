@@ -39,8 +39,8 @@ typedef struct {
 } ScrollState;
 
 extern ScrollState gMapView;
-extern void func_08003508(s16 offset, u8 background);
-extern void func_08003558(s16 offset, u8 background);
+extern void SetBackgroundScrollX(s16 offset, u8 background);
+extern void SetBackgroundScrollY(s16 offset, u8 background);
 
 static inline s32 adjusted_coordinate(const u16 *adjustment, s16 coordinate)
 {
@@ -60,10 +60,10 @@ void ApplyCameraScroll(void)
         if (gMapView.vertical.enabled)
             y = adjusted_coordinate(&gMapView.offsetY, y);
     }
-    func_08003508(x, gMapView.background0);
-    func_08003558(y, gMapView.background0);
-    func_08003508(x, gMapView.background1);
-    func_08003558(y, gMapView.background1);
+    SetBackgroundScrollX(x, gMapView.background0);
+    SetBackgroundScrollY(y, gMapView.background0);
+    SetBackgroundScrollX(x, gMapView.background1);
+    SetBackgroundScrollY(y, gMapView.background1);
 
     if (gMapView.flags & 0x400)
     {
@@ -75,10 +75,10 @@ void ApplyCameraScroll(void)
                 x = secondary->x + gMapView.offsetX;
             if (gMapView.vertical.enabled)
                 y = secondary->y + gMapView.offsetY;
-            func_08003508(x, 2);
-            func_08003558(y, 2);
-            func_08003508(x, 3);
-            func_08003558(y, 3);
+            SetBackgroundScrollX(x, 2);
+            SetBackgroundScrollY(y, 2);
+            SetBackgroundScrollX(x, 3);
+            SetBackgroundScrollY(y, 3);
         }
     }
     gMapView.flags &= ~0x200;

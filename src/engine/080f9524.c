@@ -40,16 +40,16 @@ extern const ScanlineParameters data_0894E968;
 extern const s16 data_0839C554[];
 
 extern void func_080D73AC(const void *, u8, u8, s16, s16, u8);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void *func_080D3E9C(const void *, void *);
 extern void *func_080D4704(const void *, void *);
 extern void *func_080D4724(const u8 *, void *, u16);
 extern void *func_080DAB84(u8, u8, u8, void *);
 extern void func_080D9BA8(void *, u8);
-extern u16 func_080035D0(u8);
+extern u16 GetFirstBlendTargetBit(u8);
 extern void *func_080D99C0(u8, u32, u32, s16, s16, u16, u16, u16, void *);
 extern ScanlineBuffer *func_080D9A14(void *);
-extern void func_08003620(u8);
+extern void SetDisplayMode(u8);
 extern void func_080E0608(Interpolation *, s16, s16, s16);
 extern void func_080E064C(Interpolation *);
 extern void func_080DAC40(void *, s16, s16, u16);
@@ -95,7 +95,7 @@ static inline void *create_scanlines(s16 x, s16 y, void *owner)
         line->parameter = parameters->values[i];
     }
     func_080D9BA8(scanlines, 1);
-    func_08003620(1);
+    SetDisplayMode(1);
     return scanlines;
 }
 
@@ -111,19 +111,19 @@ int func_080F9524(void *owner, Descriptor *descriptor, Effect *effect)
         void *window;
 
         func_080D73AC(data_088F58D4, 0, 2, effect->x, effect->y, 1);
-        g_control_flags_03000940.display |= func_080035A8(2);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
         effect->sequence = func_080D3E9C(data_0894D69C, owner);
         effect->animation = func_080D4704(data_08949D10, owner);
         effect->timed_animation = func_080D4724(data_08949F18, owner, 80);
         window = func_080DAB84(0, 0, 0, owner);
         func_080D9BA8(window, 1);
-        g_control_flags_03000940.winin_lo = 0x3f;
-        g_control_flags_03000940.winout_lo = 0x3f & ~func_080035D0(2);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 255;
-        g_control_flags_03000940.display |= 0x2000;
+        gDisplayRegisters.winin_lo = 0x3f;
+        gDisplayRegisters.winout_lo = 0x3f & ~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 255;
+        gDisplayRegisters.display |= 0x2000;
         effect->window = window;
 
         effect->scanlines = create_scanlines(effect->x, effect->y, owner);
@@ -145,9 +145,9 @@ int func_080F9524(void *owner, Descriptor *descriptor, Effect *effect)
         if ((effect->timed_animation = func_080D4774(effect->timed_animation))) break;
         if ((effect->window = func_080D9B64(effect->window))) break;
         if ((effect->scanlines = func_080D9B64(effect->scanlines))) break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
-        func_08003620(0);
-        g_control_flags_03000940.display &= ~0x2000;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+        SetDisplayMode(0);
+        gDisplayRegisters.display &= ~0x2000;
         descriptor->phase = 2;
         break;
     }

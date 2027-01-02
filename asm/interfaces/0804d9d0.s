@@ -2,8 +2,6 @@
 .thumb
 .global CoreFrontier_000CBA84
 .thumb_set CoreFrontier_000CBA84, 0x080cba85
-.global QueueDmaFixedSource16
-.thumb_set QueueDmaFixedSource16, 0x08000b21
 .global data_02000000
 .set data_02000000, 0x02000000
 .global data_0841A780

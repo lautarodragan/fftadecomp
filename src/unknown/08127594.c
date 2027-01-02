@@ -44,8 +44,8 @@ typedef struct {
     MovementAxis y;
 } MovementState;
 
-extern void func_080076F4(MovementAxis *);
-extern u32 func_08007894(const void *);
+extern void StepLine16(MovementAxis *);
+extern u32 IsLineDone16(const void *);
 extern u8 GetCellHeight(u8, u8);
 extern int func_08127380(MovementState *);
 extern void func_081277C8(MovementState *, s32 height);
@@ -73,9 +73,9 @@ u32 func_08127594(MovementState *state)
     int done_y;
     s32 height;
 
-    func_080076F4(&state->x);
+    StepLine16(&state->x);
     old_x = state->entity->x;
-    func_080076F4(&state->y);
+    StepLine16(&state->y);
     old_y = state->entity->y;
     state->entity->x = state->x.current;
     state->entity->y = state->y.current;
@@ -101,8 +101,8 @@ u32 func_08127594(MovementState *state)
         result = 0x102;
     }
 
-    done_x = func_08007894(&state->x);
-    done_y = func_08007894(&state->y);
+    done_x = IsLineDone16(&state->x);
+    done_y = IsLineDone16(&state->y);
     if (done_x && done_y) {
         state->entity->height = GetCellHeight(state->entity->x >> 5,
                                            state->entity->y >> 5) * 16;

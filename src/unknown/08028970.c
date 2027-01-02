@@ -1,7 +1,7 @@
 #include "ffta/unsigned_types.h"
 typedef signed char s8;
 typedef signed short s16;
-extern u16 InputState[];
+extern u16 gKeys[];
 extern u8 *ContextCell;
 extern u8 *ChoiceTables[];
 extern u32 GetListIndex(u8 *,int);
@@ -12,17 +12,17 @@ extern void StartWindowClosing(u8 *);
 extern void SetListCursorFlags(u8 *,u32);
 extern u32 Call_08028708(u8 *,u32);
 extern u32 Call_08028584(u8 *,u32,u32);
-extern void Call_08141540(u32);
-extern void Call_08141570(u32,u32);
+extern void PlaySound(u32);
+extern void PlaySoundOn(u32,u32);
 
 u32 TaskConstructor45_00028970(u8 *input_request)
 {
  u8 *request=input_request;
  u8 *widget=request+12;
  u8 *row_control=request+88;
- u32 pressed=InputState[1];
- u32 repeated=InputState[2];
- u32 held=InputState[0];
+ u32 pressed=gKeys[1];
+ u32 repeated=gKeys[2];
+ u32 held=gKeys[0];
  if(pressed&4) {
    u32 index=GetListIndex(request+56,*(s8 *)(row_control+17));
    u32 value=Call_08028824(request,(s16)index);
@@ -37,7 +37,7 @@ u32 TaskConstructor45_00028970(u8 *input_request)
  }
  if(pressed&2) {
    if((u8)Call_080287F0(request)) goto reject;
-   Call_08141570(1,105);
+   PlaySoundOn(1,105);
    StartWindowClosing(widget);
    SetListCursorFlags(row_control,0);
    {
@@ -58,7 +58,7 @@ u32 TaskConstructor45_00028970(u8 *input_request)
    index=queried;
    if((u8)Call_080287C4(request)) {
 reject:
-     Call_08141570(1,107);
+     PlaySoundOn(1,107);
      return 0;
    }
    {
@@ -105,7 +105,7 @@ reject:
      *(u16 *)(context+16)=*(u32 *)shifted;
    }
    }
-   Call_08141540(100);
+   PlaySound(100);
    StartWindowClosing(widget);
    SetListCursorFlags(row_control,0);
    return 1;

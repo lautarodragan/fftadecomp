@@ -104,23 +104,23 @@ typedef struct {
     s8 blend;
 } ResourceBlock;
 
-extern u16 NativeInputWords_03000000[];
+extern u16 gKeys[];
 extern u32 NativeMenuResourceRoot_03000E30[];
 extern JobMenuState *gRegistrationRoot_03002818;
 extern u8 gRegistrationResourceBytes_030009E0[];
 extern u8 gRegistrationNext_0200F28C;
 extern u8 gRegistrationSlot_0200F28D;
 extern u8 gRegistrationScratch_02003CB0[];
-extern u8 gRegistrationGraphics_03000990[];
-extern u8 gRegistrationPrompt_03000E80[];
-extern u8 gRegistrationCopyBytes_03003860[];
+extern u8 gBackground3[];
+extern u8 gBackground1[];
+extern u8 gPaletteBuffer[];
 extern const u16 gRegistrationHalfwords_0894FF54[];
 extern const u8 gRegistrationGraphics_0894EAF4[];
 extern const u8 gRegistrationLayout_0894EB80[];
 
 #define ROOT gRegistrationRoot_03002818
 #define BLOCK ((ResourceBlock *)gRegistrationResourceBytes_030009E0)
-#define INPUT NativeInputWords_03000000
+#define INPUT gKeys
 
 static inline s32 FindJobRow(u8 job)
 {
@@ -139,14 +139,14 @@ static inline u16 BuildWheel(s32 count, WheelCenter *center)
 static inline void SetCursorStyle(u8 style) { ROOT->cursor_style = style; }
 
 #define PROMPT(dialog, message) \
-    StartDialog(dialog, 1, message, gRegistrationGraphics_03000990, \
-                                 gRegistrationPrompt_03000E80, 2, 2, 24, 4, 928)
+    StartDialog(dialog, 1, message, gBackground3, \
+                                 gBackground1, 2, 2, 24, 4, 928)
 
 void CoreRegistration33_00085AA8(u32 unused, u8 *state)
 {
     switch (*state) {
     case 0:
-        SceneTaskDependency_00141540(101);
+        PlaySound(101);
         ROOT->cursor_style = 4;
         ROOT->arrow_layout = 6;
         ROOT->unknown_1258 = 0;
@@ -157,7 +157,7 @@ void CoreRegistration33_00085AA8(u32 unused, u8 *state)
         CoreScene34_00085678(30);
         SetCursorStyle(4);
         CoreRegion_00035578((u32)gRegistrationHalfwords_0894FF54, BLOCK->destination, 26, 50);
-        CoreFrontier_001443FC(&ROOT->preview, ROOT->unit, 264);
+        memcpy(&ROOT->preview, ROOT->unit, 264);
         {
             u8 job = ROOT->preview.job;
             ApplyUnitJobWithFlag((u8 *)&ROOT->preview, job);
@@ -299,14 +299,14 @@ void CoreRegistration33_00085AA8(u32 unused, u8 *state)
                 else
                     *state = 12;
             } else {
-                SceneTaskDependency_00141540(106);
+                PlaySound(106);
             }
         } else if (INPUT[1] & 2) {
             s32 i;
             CoreScene34_00075E24((u8 *)ROOT->unit);
             CoreRegion_0008A604(3, 2);
             ROOT->button_shown = 0;
-            SceneTaskDependency_00141540(104);
+            PlaySound(104);
             for (i = 0; i < ROOT->job_count; i++)
                 CoreRegion_0004C7A0(NativeMenuResourceRoot_03000E30[1], i);
             CoreRegion_0004C7A0(NativeMenuResourceRoot_03000E30[1], 26);
@@ -315,11 +315,11 @@ void CoreRegistration33_00085AA8(u32 unused, u8 *state)
             break;
         } else if (INPUT[1] & 16) {
             ROOT->button_shown = 0;
-            SceneTaskDependency_00141540(116);
+            PlaySound(116);
             ROOT->scroll = 1;
             *state = 10;
         } else if (INPUT[1] & 32) {
-            SceneTaskDependency_00141540(116);
+            PlaySound(116);
             ROOT->button_shown = 0;
             ROOT->scroll = -1;
             *state = 9;
@@ -337,8 +337,8 @@ void CoreRegistration33_00085AA8(u32 unused, u8 *state)
         ROOT->saved_text_speed = ROOT->text_speed;
         ROOT->dialog_result = 0;
         ROOT->text_speed = 3;
-        OpenHelpDialog(gRegistrationScratch_02003CB0, text, gRegistrationGraphics_03000990,
-                                     gRegistrationPrompt_03000E80);
+        OpenHelpDialog(gRegistrationScratch_02003CB0, text, gBackground3,
+                                     gBackground1);
         *state = 18;
         break;
     }
@@ -410,7 +410,7 @@ void CoreRegistration33_00085AA8(u32 unused, u8 *state)
     case 6:
         if (ROOT->tick <= 38) {
             if (ROOT->tick == 10)
-                SceneTaskDependency_00141540(134);
+                PlaySound(134);
             if (ROOT->tick > 10)
                 ROOT->window_y -= 2;
             if (ROOT->icon_x > -64)
@@ -425,18 +425,18 @@ void CoreRegistration33_00085AA8(u32 unused, u8 *state)
         if (ROOT->tick == 39) {
             u8 *scratch = gRegistrationScratch_02003CB0;
             u32 size;
-            BattleRuntimeDependency_00141520(113);
+            PlaySoundOnOwnPlayer(113);
             ROOT->effect = 44;
             CoreRegion_000717CC((u8 *)ROOT->unit, 0, 3);
             CoreScene34_00075620(0, (u8 *)ROOT->unit, 2, 0);
             size = CoreDependency29_000CB808((u8 *)ROOT->unit);
             CoreDependency29_000CB868(scratch, (u8 *)ROOT->unit);
-            BiosCpuSet(scratch, (void *)0x06014300, size << 10 >> 11);
+            CpuSet(scratch, (void *)0x06014300, size << 10 >> 11);
             CoreDependency29_000CB8D4(ROOT->palette_02e8, ReadUnitRecordProperty10Or11((u8 *)ROOT->unit, 1));
             ROOT->icon = CoreFrontier_000CB928((u8 *)ROOT->unit);
             ROOT->icon_palette = 3;
-            BiosCpuSet(ROOT->palette_0028, gRegistrationCopyBytes_03003860, 0x04000080);
-            BiosCpuSet(ROOT->palette_0228, gRegistrationCopyBytes_03003860 + 512, 0x04000080);
+            CpuSet(ROOT->palette_0028, gPaletteBuffer, 0x04000080);
+            CpuSet(ROOT->palette_0228, gPaletteBuffer + 512, 0x04000080);
         }
         if (ROOT->tick++ > 99) {
             ROOT->effect = 0;

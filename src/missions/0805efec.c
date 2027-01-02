@@ -39,8 +39,8 @@ typedef struct {
 
 extern MenuState *data_0200F448;
 extern ResourceSelection gTextContext;
-extern Input data_03000000;
-extern u8 data_030008B0[];
+extern Input gKeys;
+extern u8 gBackground2[];
 extern void func_0802A2C0(u8 x, u8 y, u8 width, u8 height);
 extern void func_08029E48(void *graphics, void *source, const u16 *scratch,
                           s16 width, s16 height, u8 enabled);
@@ -84,7 +84,7 @@ u32 StepMissionConfirmation(void)
     case MISSION_CONFIRM_INITIALIZE:
         func_0802A2C0(0, 0, 0, 0);
         data_0200F448->current = 0;
-        func_08029E48(data_030008B0, 0, 0, 20, 17, 0);
+        func_08029E48(gBackground2, 0, 0, 20, 17, 0);
         func_0805F44C(7);
         func_0805F540(data_0200F448->resources, data_0200F448->count);
         data_0200F448->next = 4;
@@ -142,7 +142,7 @@ u32 StepMissionConfirmation(void)
         data_0200F448->state = MISSION_CONFIRM_SHOW_KIND_MESSAGE;
         break;
     case MISSION_CONFIRM_WAIT_ACKNOWLEDGEMENT:
-        if (data_03000000.pressed & 1) {
+        if (gKeys.pressed & 1) {
             data_0200F448->current = 0;
             func_08060DEC(7, 0);
             data_0200F448->state = 12;

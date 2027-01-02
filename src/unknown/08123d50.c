@@ -19,10 +19,10 @@ typedef struct {
 } Control08123D50;
 
 extern State08123D50 g_state_02000000;
-extern Control08123D50 g_state_0200F390;
+extern Control08123D50 gTitleResult;
 extern Table data_03002710;
 
-void func_0800397C(u8 value);
+void SetGameModeStackToBattle(u8 value);
 void func_08096BA0(void);
 u8 func_080C95A8(u16 index);
 void func_080BD11C(u8 value);
@@ -44,8 +44,8 @@ void func_08123D50(void)
     Control08123D50 *state;
     Table *table;
 
-    func_0800397C(g_state_02000000.field_2190 != 2);
-    state = &g_state_0200F390;
+    SetGameModeStackToBattle(g_state_02000000.field_2190 != 2);
+    state = &gTitleResult;
     state->field_94 |= 0x80;
     func_08096BA0();
     func_080BD11C(func_080C95A8(0x35));

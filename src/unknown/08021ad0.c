@@ -5,7 +5,7 @@ extern void VisitLinkedNodes(void *, NodeVisitor, void *);
 extern u32 ReleaseNodeOwnedContainer(void *, void *);
 extern u32 ReleaseNodeAllocation(void *, void *);
 extern void *DestroyTreeContainer(void *);
-extern void ReleasePoolAllocation(void *, void *);
+extern void FreeMemory(void *, void *);
 
 void *DestroyActorQueueLists(struct ActorQueueLists *queue)
     __asm__("CoreDependency29_00021AD0");
@@ -28,6 +28,6 @@ void *DestroyActorQueueLists(struct ActorQueueLists *queue)
     DestroyTreeContainer(queue->secondary);
     DestroyTreeContainer(queue->primary);
     final_pool = queue->pool;
-    ReleasePoolAllocation(final_pool, queue);
+    FreeMemory(final_pool, queue);
     return final_pool;
 }

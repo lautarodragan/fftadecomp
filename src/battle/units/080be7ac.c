@@ -51,7 +51,7 @@ typedef struct {
     s32 score;
 } Result080BE7AC;
 
-extern BufferCopier data_0836D4BC[];
+extern BufferCopier gCopyBytes[];
 extern s32 CollectBattleUnitEquipmentItems(const void *object, u16 *entries) __asm__("func_0812F0D8");
 extern int CollectBattleRangeTiles(RangeRequest *request, s8 direction, u8 mode,
                          Tile080BE7AC *output) __asm__("func_080B4A1C");
@@ -108,9 +108,9 @@ s32 CollectRankedBattleTileCandidates(Actor080BE7AC *actor, u8 x, u8 y,
     for (i = 0; i < last; i++) {
         for (j = i + 1; j < found; j++) {
             if (results[i].score < results[j].score) {
-                data_0836D4BC[0](&swap, &results[i], sizeof(swap));
-                data_0836D4BC[0](&results[i], &results[j], sizeof(swap));
-                data_0836D4BC[0](&results[j], &swap, sizeof(swap));
+                gCopyBytes[0](&swap, &results[i], sizeof(swap));
+                gCopyBytes[0](&results[i], &results[j], sizeof(swap));
+                gCopyBytes[0](&results[j], &swap, sizeof(swap));
             }
         }
     }

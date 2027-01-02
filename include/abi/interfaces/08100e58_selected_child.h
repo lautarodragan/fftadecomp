@@ -23,7 +23,7 @@ typedef char Event28[sizeof(SelectedChildEvent)==28?1:-1];
 typedef char Work24[sizeof(SelectedChildWork)==24?1:-1];
 extern NestedRecord *GetRecordNestedPointer(void *);
 extern void AdvanceCurrentSequenceState(void);
-extern TaskNode *CreateOppositePhaseTask(TaskCallback,u16,const SelectedChildEvent *,TaskNode *);
+extern TaskNode *CreateTask(TaskCallback,u16,const SelectedChildEvent *,TaskNode *);
 extern TaskNode *PollAndReleaseChild(TaskNode *);
 extern u32 SelectedRecordChildCallback(TaskNode *,SelectedChildEvent *,void *);
 #endif

@@ -54,7 +54,7 @@ typedef struct {
 extern const u8 data_0839CA84[], data_0839CB88[], data_0839CAB4[], data_0839CAFC[];
 extern const u8 data_0839CB8C[], data_0839CB74[], data_0894ABF0[];
 extern const u8 data_08149D70[];
-extern void *func_081443FC(void *destination, const void *source, u32 bytes);
+extern void *memcpy(void *destination, const void *source, u32 bytes);
 extern void *func_080E03F8(void *, const void *, u8, u8, u32, void *);
 extern void func_080D38B4(void);
 extern void *func_080E05DC(void *);
@@ -68,7 +68,7 @@ extern void *func_080D4724(const void *, void *, u16);
 extern u8 func_080D8924(void *, u8, u16, void *);
 extern void *func_080DD4A4(void *, u8);
 extern u32 func_080FACF8();
-extern void *func_08005B6C(u32 (*)(), u16, Params080FADA8 *, void *);
+extern void *CreateTask(u32 (*)(), u16, Params080FADA8 *, void *);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080D6134(void *);
 extern void *func_080D4774(void *);
@@ -127,7 +127,7 @@ u32 func_080FADA8(void *task, Descriptor080FADA8 *descriptor,
         descriptor->phase++;
         break;
     case 0x101:
-        func_081443FC(delays, data_08149D70, sizeof(delays));
+        memcpy(delays, data_08149D70, sizeof(delays));
         if (!payload->ready)
             break;
         func_080DBDC8(payload->visual, &payload->x, &payload->y);
@@ -145,7 +145,7 @@ u32 func_080FADA8(void *task, Descriptor080FADA8 *descriptor,
             params.selector = i;
             params.delay = delay;
             params.object = func_080DD4A4(payload->actor, i);
-            payload->children[i] = func_08005B6C(func_080FACF8, 0x20, &params, task);
+            payload->children[i] = CreateTask(func_080FACF8, 0x20, &params, task);
             delay += 10;
         }
         payload->result = func_080DFD8C(data_0839CB8C, 1, 4, 0, task);

@@ -2,7 +2,7 @@
 u32 InterpretInventorySelection(void *task) __asm__("IsolatedCore57_0004E224");
 u32 InterpretInventorySelection(void *task)
 {
-    struct InventoryChoiceState *state = GetInventoryChoiceState(task);
+    struct InventoryChoiceState *state = GetTaskData(task);
     u16 index = state->selection - 1;
     switch (state->mode) {
     case 1: {

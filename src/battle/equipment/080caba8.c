@@ -3,8 +3,8 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 struct EquipmentValidationUnitView { u8 unknown00[6]; u8 field_06; };
-extern void (*const ClearEquipmentCounters)(void *,int);
-extern void (*const CopyEquipmentItems)(void *,const void *,int);
+extern void (*const gClearBytes)(void *,int);
+extern void (*const gCopyBytes)(void *,const void *,int);
 extern const u32 gEquipmentClassMasks[];
 extern u32 ReadAbilitySlotBValue(const struct EquipmentValidationUnitView *);
 extern u32 GetUnitProperty(const struct EquipmentValidationUnitView *,u8);
@@ -50,8 +50,8 @@ u32 ValidateEquipmentCombination(const struct EquipmentValidationUnitView *unit,
     u8 type_counts[8];
     u32 slot_b_value;
     int slot;
-    ClearEquipmentCounters(type_counts,8);
-    CopyEquipmentItems(equipped_items,equipment,10);
+    gClearBytes(type_counts,8);
+    gCopyBytes(equipped_items,equipment,10);
     slot_b_value=(u8)ReadAbilitySlotBValue(unit);
     if (flags&EQUIPMENT_IGNORE_SLOT_B_VALUE) slot_b_value=0;
     for (slot=0;slot<5;slot++) {

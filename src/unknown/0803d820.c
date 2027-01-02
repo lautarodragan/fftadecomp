@@ -46,14 +46,14 @@ typedef struct {
 
 extern MenuContext *g_state_03002810;
 extern WindowCommand data_030009E0[];
-extern Input data_03000000;
+extern Input gKeys;
 extern u8 data_0201F48C;
 extern u16 data_06009960[];
 extern u16 data_06009F60[];
 extern const u8 *const data_085668B0[];
 extern const u8 *const g_table_08526680[];
 
-extern void func_08141540(u16 song);
+extern void PlaySound(u16 song);
 extern void func_0803DACC(u32 mode);
 extern u16 DrawTextLine(void *drawing, const void *source,
     const u8 *text, u8 palette, u8 reset);
@@ -74,7 +74,7 @@ void func_0803D820(u32 index)
             break;
         switch (((MenuContext *)record)->slots[0].result) {
         case 0:
-            func_08141540(0x65);
+            PlaySound(0x65);
             func_0803DACC(2);
             DrawTextLine(g_state_03002810->text_state,
                 data_06009960, data_085668B0[0x4C], 0, 1);
@@ -86,7 +86,7 @@ void func_0803D820(u32 index)
             g_state_03002810->slots[index].phase = 1;
             break;
         case 1:
-            func_08141540(0x6A);
+            PlaySound(0x6A);
             func_0803DACC(1);
             DrawTextLine(g_state_03002810->text_state,
                 data_06009960, data_085668B0[0x4D], 0, 1);
@@ -96,11 +96,11 @@ void func_0803D820(u32 index)
         }
         break;
     case 1:
-        if (data_03000000.pressed & 3) {
-            if (data_03000000.pressed & 1)
-                func_08141540(0x64);
+        if (gKeys.pressed & 3) {
+            if (gKeys.pressed & 1)
+                PlaySound(0x64);
             else
-                func_08141540(0x69);
+                PlaySound(0x69);
             func_0808A604(4, 1);
             data_0201F48C = 3;
             g_state_03002810->slots[index].result = 3;
@@ -108,11 +108,11 @@ void func_0803D820(u32 index)
         }
         break;
     case 2:
-        if (data_03000000.pressed & 3) {
-            if (data_03000000.pressed & 1)
-                func_08141540(0x64);
+        if (gKeys.pressed & 3) {
+            if (gKeys.pressed & 1)
+                PlaySound(0x64);
             else
-                func_08141540(0x69);
+                PlaySound(0x69);
             func_0808A604(4, 1);
             data_0201F48C = 3;
             g_state_03002810->slots[index].result = 3;
@@ -121,11 +121,11 @@ void func_0803D820(u32 index)
         break;
     case 3:
         if (context->detail->unknown_1A && !context->detail->unknown_11) {
-            if (data_03000000.pressed & 1)
+            if (gKeys.pressed & 1)
                 *phase = 0xFD;
         } else {
-            if (data_03000000.pressed & 1)
-                func_08141540(0x6A);
+            if (gKeys.pressed & 1)
+                PlaySound(0x6A);
         }
         break;
     case 4:

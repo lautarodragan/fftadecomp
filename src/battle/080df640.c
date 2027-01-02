@@ -11,8 +11,8 @@
 
 extern void *GetNestedRecordUnit(const void *) __asm__("func_080DD478");
 extern s32 ReadUnitField(const void *, u32) __asm__("func_080C7EA4");
-extern void StartPlayerSongDefinition(s32, u16) __asm__("func_08141570");
-extern void DispatchEnabledDefinition(u16) __asm__("func_08141520");
+extern void PlaySoundOn(s32, u16);
+extern void PlaySoundOnOwnPlayer(u16);
 
 void DispatchUnitProfileAudioDefinition(void *actor, u8 player_selector) __asm__("func_080DF640");
 void DispatchUnitProfileAudioDefinition(void *actor, u8 player_selector)
@@ -80,7 +80,7 @@ void DispatchUnitProfileAudioDefinition(void *actor, u8 player_selector)
         break;
     }
     if (player_selector)
-        StartPlayerSongDefinition(player_selector, definition_id);
+        PlaySoundOn(player_selector, definition_id);
     else
-        DispatchEnabledDefinition(definition_id);
+        PlaySoundOnOwnPlayer(definition_id);
 }

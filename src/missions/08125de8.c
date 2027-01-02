@@ -45,14 +45,14 @@ typedef struct {
 } ModeFiveDialogWork;
 extern void *AllocateSceneTaskBytes(u32) __asm__("Allocate");
 extern void ReleaseSceneTaskAllocation(void*) __asm__("Release");
-extern void CopyBytes(void*,const void*,u32) ;
+extern void memcpy(void*,const void*,u32) ;
 extern u8 GetGameFlag(u16) __asm__("ReadFlag");
 extern void SetGameFlag(u16,u16) __asm__("WriteFlag");
 extern void StartDialog(void*,u32,u32,void*,void*,s32,s32,u32,u32,u32);
 extern u32 UpdateDialog(void);
-extern void QueueDmaFixedSource16(void*,u32,void*,u32) __asm__("StartCopy");
-typedef __typeof__(g_control_flags_03000940) ModeFiveDialogDisplay;
-extern ModeFiveDialogDisplay DisplayShadow;
+extern void QueueDmaFill16(void*,u32,void*,u32);
+typedef __typeof__(gDisplayRegisters) ModeFiveDialogDisplay;
+extern ModeFiveDialogDisplay gDisplayRegisters;
 typedef struct {
     u8 unknown_0000[0x2174];
     u16 field_2174;
@@ -62,7 +62,7 @@ typedef struct {
 } ModeFiveDialogGameFields;
 extern ModeFiveDialogGameFields GameData ;
 typedef struct {u8 pad0[20];void *buffer;}DialogContext;
-extern DialogContext DialogState ;
+extern DialogContext gBackground2 ;
 #include "abi/symbolized/08125de8.h"
 s32 StepSceneModeFiveDialog(void *,ModeFiveDialogEvent *,ModeFiveDialogWork *) __asm__("CoreRegion_00125DE8");
 s32 StepSceneModeFiveDialog(void *unused,ModeFiveDialogEvent *event,ModeFiveDialogWork *work)
@@ -74,8 +74,8 @@ s32 StepSceneModeFiveDialog(void *unused,ModeFiveDialogEvent *event,ModeFiveDial
  case MODE5_DIALOG_INITIALIZE_DISPLAY:{
   ModeFiveDialogDisplay *display;
   work->owner=event->owner;work->dialog_record=event->dialog_record;
-  display=&DisplayShadow;
-  CopyBytes(work->saved_display,display,MODE5_DIALOG_SAVED_DISPLAY_BYTES);
+  display=&gDisplayRegisters;
+  memcpy(work->saved_display,display,MODE5_DIALOG_SAVED_DISPLAY_BYTES);
   display->display |= 0x0c00u;
   display->bldcnt_lo=display->bldcnt_lo&0xf3;
   if((u8)GetGameFlag(MODE5_DIALOG_RESTORE_FIELD_FLAG)){
@@ -86,7 +86,7 @@ s32 StepSceneModeFiveDialog(void *unused,ModeFiveDialogEvent *event,ModeFiveDial
  }
  case MODE5_DIALOG_CREATE:
   work->dialog_object=AllocateSceneTaskBytes(MODE5_DIALOG_WINDOW_BYTES);
-  StartDialog(work->dialog_object,5,work->dialog_record,&DialogState,&SecondaryDialogState,-1,-1,0,6,576);
+  StartDialog(work->dialog_object,5,work->dialog_record,&gBackground2,&gBackground3,-1,-1,0,6,576);
   event->phase=MODE5_DIALOG_STEP;break;
  case MODE5_DIALOG_STEP:
   if((u16)UpdateDialog()){
@@ -105,7 +105,7 @@ s32 StepSceneModeFiveDialog(void *unused,ModeFiveDialogEvent *event,ModeFiveDial
      *(u16*)((u8*)game+pending_offset)=0;
     }
    }
-   QueueDmaFixedSource16(work->fill_request_storage,0,DialogState.buffer,MODE5_DIALOG_CLEAR_HALFWORDS);
+   QueueDmaFill16(work->fill_request_storage,0,gBackground2.buffer,MODE5_DIALOG_CLEAR_HALFWORDS);
    work->timer=MODE5_DIALOG_RELEASE_TICKS;event->phase=MODE5_DIALOG_WAIT_RELEASE_DELAY;
   }
   break;
@@ -113,7 +113,7 @@ s32 StepSceneModeFiveDialog(void *unused,ModeFiveDialogEvent *event,ModeFiveDial
   if(work->timer){work->timer--;if(work->timer)break;}
   ReleaseSceneTaskAllocation(work->dialog_object);work->dialog_object=0;event->phase=MODE5_DIALOG_RESTORE_DISPLAY;break;
  case MODE5_DIALOG_RESTORE_DISPLAY:{
-  ModeFiveDialogDisplay *display=&DisplayShadow;
+  ModeFiveDialogDisplay *display=&gDisplayRegisters;
   display->display=*(u16*)work->saved_display;
   display->bldcnt_lo=work->saved_display[74];
   work->owner->done=1;event->phase=MODE5_DIALOG_COMPLETE;break;

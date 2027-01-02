@@ -1,13 +1,9 @@
 .syntax unified
 .thumb
-.global AllocateRecordBuffer_08005B28
-.thumb_set AllocateRecordBuffer_08005B28, 0x08005b29
 .global GetRecordProperty_080CCD50
 .thumb_set GetRecordProperty_080CCD50, 0x080ccd51
 .global PackedRecordBank
 .set PackedRecordBank, 0x08497418
-.global RecordCopyCell
-.set RecordCopyCell, 0x0836d4bc
 .global RecordPalette
 .set RecordPalette, 0x030039c8
 .global RecordPaletteSource_080CBABC

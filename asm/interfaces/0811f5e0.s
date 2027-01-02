@@ -1,15 +1,5 @@
 .syntax unified
 .thumb
-.global AuthoredStageDisplay
-.set AuthoredStageDisplay, 0x03000940
-.global RetailCall_080035a8
-.thumb_set RetailCall_080035a8, 0x080035a9
-.global RetailCall_08003620
-.thumb_set RetailCall_08003620, 0x08003621
-.global RetailCall_08005b58
-.thumb_set RetailCall_08005b58, 0x08005b59
-.global RetailCall_08005b6c
-.thumb_set RetailCall_08005b6c, 0x08005b6d
 .global RetailCall_080d3e9c
 .thumb_set RetailCall_080d3e9c, 0x080d3e9d
 .global RetailCall_080d3f08
@@ -38,8 +28,6 @@
 .thumb_set RetailCall_080d9ba8, 0x080d9ba9
 .global RetailCall_080dab84
 .thumb_set RetailCall_080dab84, 0x080dab85
-.global RetailCall_0814186c
-.thumb_set RetailCall_0814186c, 0x0814186d
 .global SecondStageScales
 .set SecondStageScales, 0x083a76a8
 .global SecondStageTimeline

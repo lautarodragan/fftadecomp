@@ -42,7 +42,7 @@ extern const u8 data_083A05D0[];
 extern const u8 data_083A05E4[];
 extern const u8 data_088ED4A4[];
 extern const u8 data_0894D6C4[];
-extern u16 g_control_flags_03000940;
+extern u16 gDisplayRegisters;
 
 extern void *func_080E03F8(void *object, const void *data, u32 option,
                           u32 mode, u32 flags, void *parent);
@@ -59,7 +59,7 @@ extern void *func_080DFD8C(const void *data, u32 mode, u32 count,
                           u32 flags, void *parent);
 extern void func_080D49FC(u8 index, u8 mode, u16 value, s16 x, s16 y);
 extern void *func_080D4B64(u8 index, const void *data, u16 value, u8 mode);
-extern u32 func_080035A8(u8 layer);
+extern u32 GetBackgroundDisplayBit(u8 layer);
 extern void *func_080D3E9C(const void *data, void *parent);
 extern void func_080DF8CC(void *entity);
 extern void *func_080D3F08(void *script);
@@ -115,11 +115,11 @@ u32 func_08106778(void *context, EffectCommand *command, EffectState *state)
         func_080D49FC(0, 2, 0, state->x, state->y);
         state->display = func_080D4B64(0, data_088ED4A4, 0x3DD, 6);
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
 
             flags |= mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         state->script = func_080D3E9C(data_0894D6C4, context);
         state->delay = 16;
@@ -139,11 +139,11 @@ u32 func_08106778(void *context, EffectCommand *command, EffectState *state)
         if (state->display)
             break;
         {
-            u32 mask = func_080035A8(2);
-            u16 flags = g_control_flags_03000940;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u16 flags = gDisplayRegisters;
 
             flags &= ~mask;
-            g_control_flags_03000940 = flags;
+            gDisplayRegisters = flags;
         }
         state->animation = func_080D6134(state->animation);
         if (state->animation)

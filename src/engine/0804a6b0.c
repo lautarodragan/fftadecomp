@@ -68,22 +68,22 @@ extern void func_0808B7C0(s32 index, u16 *destination, u16 tile, u16 count,
     u16 flags);
 extern u32 LoadWindowLabelTiles(u8 *buffer, u16 tile, u8 variant);
 extern void func_08035678(u16 value, u16 *destination, u32 count, u16 step);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_080CB980(void *buffer, u32 id);
 extern u8 func_080CB99C(u32 id);
 extern void func_08089400(s32 index, u16 tile, u8 x, u8 y, u8 width,
     u8 height);
-extern void func_08003398(void);
+extern void WaitForVBlank(void);
 extern void DrawTextLine(void *context, void *destination, const u8 *text,
     u8 mode, u8 reset);
 
 /* The SDK's CpuFill16 (pret include/gba/macro.h, CPU_FILL with 16 bits),
- * as src/0804AA20.c writes it: func_0814186C is CpuSet and 0x01000000 is
+ * as src/0804AA20.c writes it: CpuSet is CpuSet and 0x01000000 is
  * CPU_SET_16BIT | CPU_SET_SRC_FIXED. */
 #define CpuFill16(value, dest, size)                                      \
 {                                                                         \
     volatile u16 tmp = (volatile u16)(value);                             \
-    func_0814186C((void *)&tmp, (dest),                                   \
+    CpuSet((void *)&tmp, (dest),                                   \
         0x01000000 | ((size) / (16 / 8) & 0x1FFFFF));                     \
 }
 
@@ -97,7 +97,7 @@ extern void DrawTextLine(void *context, void *destination, const u8 *text,
                                                                           \
     func_080CB980(buffer, icon);                                          \
     tiles = (u8 *)0x0600A560 + i * 0x340;                                 \
-    func_0814186C(buffer, tiles, 0x40);                                   \
+    CpuSet(buffer, tiles, 0x40);                                   \
     palette = (func_080CB99C(icon) + 13) << 12;                           \
     func_08089400(5, palette, 0, i * 2 + 2, 2, 2);                        \
 }
@@ -147,7 +147,7 @@ void func_0804A6B0(s32 count, s32 mode)
                 category = &g_table_08521214[value - 375];
                 DRAW_ICON(category->category ? 0x18A + category->category : 0);
                 name = g_table_08526680[value + 0x7B];
-                func_08003398();
+                WaitForVBlank();
                 CpuFill16(0, (u8 *)0x0600A5E0 + i * 0x340, 0x2C0);
                 DrawTextLine(g_state_03002810->text_state,
                     (u8 *)0x0600A5E0 + i * 0x340, name, 0, 1);
@@ -161,7 +161,7 @@ void func_0804A6B0(s32 count, s32 mode)
                 }
                 DRAW_ICON(value);
                 name = g_table_08526680[index + 0x271];
-                func_08003398();
+                WaitForVBlank();
                 CpuFill16(0, (u8 *)0x0600A5E0 + i * 0x340, 0x2C0);
                 DrawTextLine(g_state_03002810->text_state,
                     (u8 *)0x0600A5E0 + i * 0x340, name, 0, 1);
@@ -178,7 +178,7 @@ void func_0804A6B0(s32 count, s32 mode)
         u8 *last = (u8 *)0x0600A560 + i * 0x340;
         const u8 *label = data_085668B0[46];
 
-        func_08003398();
+        WaitForVBlank();
         CpuFill16(0, last, 0x340);
         DrawTextLine(g_state_03002810->text_state,
             (u8 *)0x0600A5E0 + i * 0x340, label, 0, 1);

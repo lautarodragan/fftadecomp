@@ -65,31 +65,31 @@ typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 extern void *memcpy(void *, const void *, unsigned long);
 /* The initializer constant of `priorities`, at its ROM address. */
 extern const u16 data_08149B80[4];
-extern BufferCopier const data_0836D4BC[];
+extern BufferCopier const gCopyBytes[];
 extern const DF31CEntry data_0839562C[2];
 extern const u8 data_0839565C[];
 extern const u8 data_08395668[];
-extern u16 data_03003860[];
+extern u16 gPaletteBuffer[];
 
 extern void *func_080DC1E8(void *object, u8 first, u8 second, u8 mode,
                            void *source, void *destination, void *parent);
 extern void *func_080DBA5C(void *task);
-extern u32 func_08003A74(u32 packed);
-extern u32 func_08003A80(u32 packed);
-extern void func_080034B8(u16 control, u8 layer);
+extern u32 GetMapBaseBits(u32 packed);
+extern u32 GetTileBaseBits(u32 packed);
+extern void SetBackgroundControl(u16 control, u8 layer);
 extern void func_080DBDC8(void *object, s16 *x, s16 *y);
 extern void func_080DC224(void *object, s16 x, s16 y, s16 *out_x, s16 *out_y);
-extern void func_08003508(s16 offset, u8 layer);
-extern void func_08003558(s16 offset, u8 layer);
-extern void func_081482D4(const u16 *source, u16 *destination, u16 count,
+extern void SetBackgroundScrollX(s16 offset, u8 layer);
+extern void SetBackgroundScrollY(s16 offset, u8 layer);
+extern void LightenColors(const u16 *source, u16 *destination, u16 count,
                           u8 amount);
 extern void *func_080D3E9C(const void *data, void *parent);
-extern u16 func_080035A8(u8 layer);
+extern u16 GetBackgroundDisplayBit(u8 layer);
 extern void *func_080D3F08(void *script);
 extern void func_080DBEB4(void *object, u8 value);
 extern void *func_080D6098(s16 x, s16 y, u16 depth, u8 mode, u16 count,
                            void **outputs, const void *entries, void *parent);
-extern u16 func_080035D0(u8 layer);
+extern u16 GetFirstBlendTargetBit(u8 layer);
 extern void *func_080DFD8C(const void *data, u8 mode, u16 flags, u16 delay,
                            void *parent);
 extern void *func_080D6134(void *task);
@@ -112,7 +112,7 @@ u32 func_080DF31C(void *task, DF31CDescriptor *descriptor, DF31CState *state)
         state->height = source->height;
         state->source = source->source;
         state->destination = source->destination;
-        data_0836D4BC[0](state->entries, data_0839562C, sizeof(state->entries));
+        gCopyBytes[0](state->entries, data_0839562C, sizeof(state->entries));
         state->entries[0].size = state->width;
         state->entries[0].priority = state->priority;
         state->entries[1].size = state->height;
@@ -155,20 +155,20 @@ u32 func_080DF31C(void *task, DF31CDescriptor *descriptor, DF31CState *state)
 
             if (state->flags & 8)
                 priority = 1;
-            func_080034B8(func_08003A74((u32)state->destination)
-                          | func_08003A80(0x06008000) | priorities[priority],
+            SetBackgroundControl(GetMapBaseBits((u32)state->destination)
+                          | GetTileBaseBits(0x06008000) | priorities[priority],
                           state->layer);
         }
         func_080DBDC8(state->object, &state->x, &state->y);
         func_080DC224(state->object, state->x, state->y, &offset_x, &offset_y);
-        func_08003508(offset_x, state->layer);
-        func_08003558(offset_y, state->layer);
+        SetBackgroundScrollX(offset_x, state->layer);
+        SetBackgroundScrollY(offset_y, state->layer);
         if (!(state->flags & 4)) {
-            func_081482D4(&data_03003860[state->palette * 16],
-                          &data_03003860[state->palette * 16], 16, 8);
+            LightenColors(&gPaletteBuffer[state->palette * 16],
+                          &gPaletteBuffer[state->palette * 16], 16, 8);
             state->script = func_080D3E9C(data_0839565C, task);
         }
-        g_control_flags_03000940.display |= func_080035A8(state->layer);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(state->layer);
         descriptor->state++;
         break;
     }
@@ -191,10 +191,10 @@ u32 func_080DF31C(void *task, DF31CDescriptor *descriptor, DF31CState *state)
         state->coordinate_task = func_080D6098(state->x, offset + state->y, 0,
                                                1, 2, state->outputs,
                                                state->entries, task);
-        g_control_flags_03000940.winout_hi =
-            0x3F & ~func_080035D0(state->layer);
-        g_control_flags_03000940.winout_lo = 0x3F;
-        g_control_flags_03000940.display |= 0x8000;
+        gDisplayRegisters.winout_hi =
+            0x3F & ~GetFirstBlendTargetBit(state->layer);
+        gDisplayRegisters.winout_lo = 0x3F;
+        gDisplayRegisters.display |= 0x8000;
         if (!(state->flags & 0x40))
             state->effect = func_080DFD8C(data_08395668, 1, 4, 0, task);
         state->delay = 0x46;
@@ -205,9 +205,9 @@ u32 func_080DF31C(void *task, DF31CDescriptor *descriptor, DF31CState *state)
         if (state->delay != 0) {
             state->delay--;
             if (state->delay == 0) {
-                g_control_flags_03000940.display &=
-                    ~func_080035A8(state->layer);
-                g_control_flags_03000940.display &= ~0x8000;
+                gDisplayRegisters.display &=
+                    ~GetBackgroundDisplayBit(state->layer);
+                gDisplayRegisters.display &= ~0x8000;
             }
         }
         state->coordinate_task = func_080D6134(state->coordinate_task);

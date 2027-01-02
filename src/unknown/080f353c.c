@@ -59,8 +59,8 @@ extern const u8 data_08949D30[];
 extern const u8 g_object_0839ABA4[];
 extern const u8 g_object_0839ABDC[];
 extern const u8 g_object_0839ABC8[];
-extern ControlFlags080F353C g_control_flags_03000940;
-extern u32 func_080035A8(u8 index);
+extern ControlFlags080F353C gDisplayRegisters;
+extern u32 GetBackgroundDisplayBit(u8 index);
 extern void func_080D38B4(void);
 extern Task080F353C *func_080E03F8(u32 input, const void *resource,
                                   u8 mode, u8 flags, u16 value,
@@ -149,10 +149,10 @@ u32 func_080F353C(Task080F353C *task, Descriptor080F353C *descriptor,
             payload->handle = func_080D4B64(0, (const void *)data_088EF35C,
                                            0x3E6, 6);
             {
-                u32 mask = func_080035A8(2);
-                u32 display = g_control_flags_03000940.display;
+                u32 mask = GetBackgroundDisplayBit(2);
+                u32 display = gDisplayRegisters.display;
                 display |= mask;
-                g_control_flags_03000940.display = display;
+                gDisplayRegisters.display = display;
             }
             func_080E0608(&payload->interpolation,
                           (s16)(payload->y - 16),
@@ -176,10 +176,10 @@ u32 func_080F353C(Task080F353C *task, Descriptor080F353C *descriptor,
         if (payload->handle)
             break;
         {
-            u32 mask = func_080035A8(2);
-            u32 display = g_control_flags_03000940.display;
+            u32 mask = GetBackgroundDisplayBit(2);
+            u32 display = gDisplayRegisters.display;
             display &= ~mask;
-            g_control_flags_03000940.display = display;
+            gDisplayRegisters.display = display;
         }
         payload->timeline = func_080D3F08(payload->timeline);
         if (payload->timeline)

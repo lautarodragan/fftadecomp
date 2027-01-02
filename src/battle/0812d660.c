@@ -18,7 +18,7 @@ typedef struct {
 extern const WeightedRuleEntry gWeightedBattleRules8484[] __asm__("data_083A8484");
 extern s32 ComputeBattleRuleComplement(const BattleUnitPositionView *, const BattleUnitPositionView *, s8, s8,
                          s8, s8, s8, s32) __asm__("func_0812D1DC");
-extern u32 NextRandom15(void) __asm__("func_08002804");
+extern u32 NextRandom(void);
 
 /* The same helper as src/0812D7FC.c. */
 static inline s32 compute_rule_complement(const BattleUnitPositionView *source, const BattleUnitPositionView *target, s32 rule)
@@ -45,7 +45,7 @@ s32 EvaluateWeightedBattleRule8484(const BattleUnitPositionView *source, const B
         total += compute_rule_complement(source, target, 0x13);
         return total / 4;
     }
-    roll = (s16)NextRandom15() % 101;
+    roll = (s16)NextRandom() % 101;
     for (i = 0; ; i++) {
         roll -= gWeightedBattleRules8484[i].weight;
         if (roll <= 0) {

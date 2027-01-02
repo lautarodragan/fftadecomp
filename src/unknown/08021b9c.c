@@ -7,13 +7,13 @@ struct Group { u32 word0; struct Container *records; struct Owner *owner; u32 wo
 struct Record { u32 words[18]; };
 typedef char RecordSize72[sizeof(struct Record) == 72 ? 1 : -1];
 typedef void (*MemoryClear)(void *, u32);
-extern void *AllocateRecordMemory(void *, u32);
+extern void *AllocateMemory(void *, u32);
 extern void *AppendRecordPointer(struct Container *, u32);
 
 struct Record *CreateBattleGroupRecord(struct Group *group)
 {
     struct Owner *owner = group->owner;
-    struct Record *record = AllocateRecordMemory(owner->pool, 72);
+    struct Record *record = AllocateMemory(owner->pool, 72);
     (*(const MemoryClear *)ADDRESS_0836D4B8)(record, 72);
     AppendRecordPointer(owner->records, (u32)record);
     AppendRecordPointer(group->records, (u32)record);

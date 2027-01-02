@@ -1,9 +1,5 @@
 .syntax unified
 .thumb
-.global RetailCall_080035a8
-.thumb_set RetailCall_080035a8, 0x080035a9
-.global RetailCall_080035d0
-.thumb_set RetailCall_080035d0, 0x080035d1
 .global RetailCall_080d3e9c
 .thumb_set RetailCall_080d3e9c, 0x080d3e9d
 .global RetailCall_080d3f08
@@ -42,8 +38,6 @@
 .thumb_set RetailCall_080e064c, 0x080e064d
 .global RetailCall_080e0690
 .thumb_set RetailCall_080e0690, 0x080e0691
-.global gDisplayShadow
-.set gDisplayShadow, 0x03000940
 .global gEffectOverlay
 .set gEffectOverlay, 0x083a6e3c
 .global gEffectProgram
@@ -56,8 +50,6 @@
 .set data_083A6E24, 0x083a6e24
 .global data_083A6E3C
 .set data_083A6E3C, 0x083a6e3c
-.global func_080035D0
-.thumb_set func_080035D0, 0x080035d1
 .global func_080DAB84
 .thumb_set func_080DAB84, 0x080dab85
 .global func_080DADFC

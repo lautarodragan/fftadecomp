@@ -8,5 +8,3 @@
 .thumb_set UpdateSelectionPanel, 0x08029e49
 .global gSelectionFrameAddress
 .set gSelectionFrameAddress, 0x0200f448
-.global gSelectionPanel
-.set gSelectionPanel, 0x030008b0

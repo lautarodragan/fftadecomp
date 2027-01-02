@@ -53,7 +53,7 @@ extern s8 data_08394354[];
 extern s32 func_0809FA1C(u16 *indices, s32 count, PathPoint *path);
 extern u32 func_0809FBF4(PathPoint *path, s32 length, s32 scale_x,
                          s32 scale_y, s8 *offsets, Point *output);
-extern s32 func_08007B70(BoundaryState *state, double *horizontal,
+extern s32 StartPathSmoothing(BoundaryState *state, double *horizontal,
                          double *vertical, s32 count);
 
 void func_0809AEF8(PathState *state, PathInput *input, s32 count)
@@ -73,6 +73,6 @@ void func_0809AEF8(PathState *state, PathInput *input, s32 count)
         state->vertical[index + 2] =
             (double)(state->points[index].y - state->origin_y);
     }
-    state->steps = func_08007B70(&state->boundary, state->horizontal,
+    state->steps = StartPathSmoothing(&state->boundary, state->horizontal,
                                state->vertical, state->point_count);
 }

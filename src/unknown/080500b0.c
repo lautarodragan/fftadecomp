@@ -10,20 +10,20 @@ struct TextState {unsigned word0;u8 observed4[8];u16 id;u16 selection;};
 struct TextChannel {u8 observed0[16];u8 *buffer;};
 struct TextDefaults {u8 observed0[152];void *name;};
 extern struct TextState gTextContext;
-extern struct TextChannel gTextChannel;
+extern struct TextChannel gBackground2;
 extern const u16 TextIds[];
 extern const struct TextDefaults TextDefaults;
 extern unsigned QueryTextSelection(void *);
 extern void ClearTextTiles(void *,unsigned);
-extern void *AllocateText(unsigned);
+extern void *AllocateTaskMemory(unsigned);
 extern void LoadText(void *,void *,void *,unsigned,unsigned,unsigned);
 extern void CopyText(void *,void *);
 extern void DrawTextLine(void *,void *,void *,unsigned,unsigned);
-extern void ReleaseText(void *);
+extern void FreeTaskMemory(void *);
 extern void DrawTextNumber(void *,unsigned,unsigned,unsigned);
 extern void DrawPanelNumber(void *,unsigned,unsigned,unsigned,unsigned);
 extern void *QueryTextTransfer(void);
-extern void ScheduleTextTransfer(void *,void *,void *,unsigned,unsigned,unsigned,unsigned);
+extern void QueueDmaCopyRows16(void *,void *,void *,unsigned,unsigned,unsigned,unsigned);
 
 void InitializeMenuDynamicText(struct TextContext *ctx) {
  struct TextPanel *panel=&ctx->panel;
@@ -38,9 +38,9 @@ void InitializeMenuDynamicText(struct TextContext *ctx) {
  gTextContext.selection=selected;
  gTextContext.word0=0;
  gTextContext.id=TextIds[selected-1];
- destination=gTextChannel.buffer+32*panel->tile;
+ destination=gBackground2.buffer+32*panel->tile;
  ClearTextTiles(destination,28);
- buffer=AllocateText(512);
+ buffer=AllocateTaskMemory(512);
  if(ctx->choices[selected-1]) {
   tail_offset=256;
   tail=buffer+tail_offset;
@@ -51,7 +51,7 @@ void InitializeMenuDynamicText(struct TextContext *ctx) {
   CopyText(buffer+3,TextDefaults.name);
  }
  DrawTextLine(ctx->root+1,destination,buffer,0,1);
- ReleaseText(buffer);
+ FreeTaskMemory(buffer);
  DrawTextNumber(ctx,6,0,selected);
  DrawPanelNumber(panel,2,1,selected,0);
  first=panel->buffer;
@@ -59,5 +59,5 @@ void InitializeMenuDynamicText(struct TextContext *ctx) {
  first[2]=0xd0f9;
  second=panel->transfer;
  transfer=QueryTextTransfer();
- ScheduleTextTransfer(transfer,first,second,(u16)(panel->width-6),2,2*panel->width,64);
+ QueueDmaCopyRows16(transfer,first,second,(u16)(panel->width-6),2,2*panel->width,64);
 }

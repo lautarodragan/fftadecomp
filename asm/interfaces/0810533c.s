@@ -8,8 +8,6 @@
 .thumb_set CheckSourceStage, 0x080d8859
 .global ConfigureDefinitionCoordinates
 .thumb_set ConfigureDefinitionCoordinates, 0x080d49fd
-.global CopyBytes
-.thumb_set CopyBytes, 0x081443fd
 .global CopyCountedPaletteGroupsToShadow
 .thumb_set CopyCountedPaletteGroupsToShadow, 0x080d45d1
 .global CreateActorReadySequence
@@ -30,8 +28,6 @@
 .thumb_set CreateTargetSequence, 0x080dcfe5
 .global DisplayResourceRecord
 .set DisplayResourceRecord, 0x088edc04
-.global DisplayShadowControl
-.set DisplayShadowControl, 0x03000940
 .global FixedObjectPaletteRecord
 .set FixedObjectPaletteRecord, 0x088e9c70
 .global InitialGroupParameters
@@ -60,8 +56,6 @@
 .thumb_set QueryDefinitionReadiness, 0x080d8b4d
 .global QueryRecordPositionBoundary
 .thumb_set QueryRecordPositionBoundary, 0x080d8cd5
-.global ReadDisplayHighBitMask
-.thumb_set ReadDisplayHighBitMask, 0x080035a9
 .global ReadRecordPropertyLowByte
 .thumb_set ReadRecordPropertyLowByte, 0x080dd671
 .global ReadSequenceTarget

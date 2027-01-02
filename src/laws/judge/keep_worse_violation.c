@@ -7,7 +7,7 @@ typedef struct EffectSelectionRecord {
     u8 metadata[15]; /* The complete payload is copied without interpretation. */
 } EffectSelectionRecord;
 typedef void (*RecordCopy)(void *, const void *, u32);
-extern RecordCopy gRecordCopy;
+extern RecordCopy gCopyBytes;
 extern void CallRecordCopy(void *, const void *, u32, RecordCopy);
 
 
@@ -24,5 +24,5 @@ void KeepWorseViolation(EffectSelectionRecord *winner,
         return;
     if (winner_rank == candidate_rank)
         return;
-    CallRecordCopy(winner, candidate, 16, gRecordCopy);
+    CallRecordCopy(winner, candidate, 16, gCopyBytes);
 }

@@ -9,10 +9,10 @@ struct MenuTileRows {
     u16 first_tile;
 };
 struct TileLayer { u8 unknown_prefix[16]; u8 *tiles; };
-extern struct TileLayer MenuTileLayer;
+extern struct TileLayer gBackground2;
 extern u8 *MenuWorkspace;
 extern u32 GetListIndex(struct MenuTileRows *, int relative_row);
-extern int SignedModulo(int value, int divisor);
+extern int __modsi3(int value, int divisor);
 extern void ClearTextTiles(u8 *output, u16 count);
 extern u32 DrawTextLine(void *context, u8 *destination, const u8 *text,
                        u8 glyph, u32 mode);
@@ -36,11 +36,11 @@ void RenderMenuValueRow(struct MenuTileRows *rows, u8 icon_kind,
     int doubled_row;
 
     selection_index = (u16)GetListIndex(rows, (s8)relative_row);
-    selection_index = SignedModulo(selection_index, rows->last_row + 1);
+    selection_index = __modsi3(selection_index, rows->last_row + 1);
     {
         u32 tile_width = rows->width;
         first_tile = (u16)(selection_index * tile_width * 2 + rows->first_tile);
-        row_tiles = MenuTileLayer.tiles + ((u32)first_tile << 5);
+        row_tiles = gBackground2.tiles + ((u32)first_tile << 5);
         ClearTextTiles(row_tiles, tile_width * 2);
     }
     DrawTextLine(MenuWorkspace + 0x39f4, row_tiles + 128, label, 0, 1);

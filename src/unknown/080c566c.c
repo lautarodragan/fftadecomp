@@ -19,7 +19,7 @@ typedef struct {
 
 extern const u8 data_08419C60[];
 extern u8 data_06013800[];
-extern void func_08000A98(void *sprite, const void *image, void *destination,
+extern void QueueDmaCopy16(void *sprite, const void *image, void *destination,
                          u16 count);
 
 /* Complete [0x080C566C, 0x080C56E8): 124 bytes, 57 instructions. */
@@ -27,7 +27,7 @@ void func_080C566C(Animation080C566C *animation)
 {
     switch (animation->state) {
     case 1:
-        func_08000A98(animation->sprite, data_08419C60, data_06013800, 0x40);
+        QueueDmaCopy16(animation->sprite, data_08419C60, data_06013800, 0x40);
         animation->flags |= 8;
         animation->state = 2;
         break;

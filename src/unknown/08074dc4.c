@@ -40,7 +40,7 @@ extern TileRenderer PanelLayouts[];
 extern u8 ResourceScratch[];
 extern const u8 *const UnitMenuLabels[];
 extern void *ConfigureUnitPanel(u32,u32,void *,void *,void *,void *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32);
-extern void NativeCpuSet(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u16 *GetWindowCell(u32 index, u32 plane, s32 x, s32 y);
 extern void DrawWindowTileRun(u32 index, u16 *cell, u16 tile, u8 count, u16 flags);
 extern void DrawTextLine(u8 *state, u8 *destination, const u8 *label, u32 style, u32 mode);
@@ -70,7 +70,7 @@ void CoreScene34_00074DC4(void)
     PanelLayouts[4].width = 11;
     PanelLayouts[4].circular_rows = 8;
     zero = 0;
-    NativeCpuSet(&zero, (void *)0x0600B4E0, 0x01000580);
+    CpuSet(&zero, (void *)0x0600B4E0, 0x01000580);
 
     for (i = 0; i <= 7; i += 2) {
         DrawWindowTileRun(4, GetWindowCell(4, 1, 1, i + 2), i * 11 + 423, 11, 0xC000);

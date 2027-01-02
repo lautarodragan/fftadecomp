@@ -2,18 +2,8 @@
 .thumb
 .global CurveEnds
 .set CurveEnds, 0x083a793c
-.global CurveStageDisplay
-.set CurveStageDisplay, 0x03000940
 .global CurveStarts
 .set CurveStarts, 0x083a7928
-.global RetailCall_08003508
-.thumb_set RetailCall_08003508, 0x08003509
-.global RetailCall_08003558
-.thumb_set RetailCall_08003558, 0x08003559
-.global RetailCall_080035a8
-.thumb_set RetailCall_080035a8, 0x080035a9
-.global RetailCall_08005b6c
-.thumb_set RetailCall_08005b6c, 0x08005b6d
 .global RetailCall_080d4020
 .thumb_set RetailCall_080d4020, 0x080d4021
 .global RetailCall_080d74e0

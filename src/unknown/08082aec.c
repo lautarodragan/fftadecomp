@@ -104,15 +104,15 @@ extern void InitializeScrollArrows(void*,struct Selection32*,void*,u32);
 extern void func_0808286C(u32,u32);
 extern void func_08081960(struct Selection32*);
 extern void func_080814B4(u32,s32,struct Selection32*);
-extern s32 func_08142950(s32,s32);
+extern s32 __modsi3(s32,s32);
 extern void UpdateScrollArrowFlags(void*);
 extern u32 func_080823B0(u32);
 extern void func_080817F8(u32);
 extern u32 UpdateWindow(void*);
 extern void OpenHelpDialog(void*,u32,void*,void*);
 extern u32 UpdateDialog(void);
-extern void func_08141868(const void*,void*,u32);
-extern void func_0814186C(const void*,void*,u32);
+extern void CpuFastSet(const void*,void*,u32);
+extern void CpuSet(const void*,void*,u32);
 
 /* Address-only interfaces retain the demonstrated helper/opaque buffer ABI. */
 /* Same-ROM renderer layout: 08082924 and original 08083060..3070. */
@@ -120,9 +120,9 @@ struct Renderer76 { u8 unknown00[14]; u16 height; u8 unknown10[60]; };
 typedef char RendererSize[(sizeof(struct Renderer76)==76)?1:-1];
 extern struct Renderer76 data_030009E0[];
 extern u8 data_02003CB0[];
-extern u8 data_03000990[];
-extern u8 data_03000E80[];
-extern u16 data_03000000[3];
+extern u8 gBackground3[];
+extern u8 gBackground1[];
+extern u16 gKeys[3];
 extern void func_08081078(u32 index, void *geometry);
 extern void func_0808118C(u32 index, void *context);
 extern void func_08085378(void);
@@ -172,7 +172,7 @@ extern void func_08085378(void);
  * the volatile BIOS-source exception. No ordinary RAM field is qualified. */
 #define fill_selection16(VALUE, DESTINATION, SIZE) { \
     volatile u16 bios_source_half = (u16)(VALUE); \
-    func_0814186C((const void *)&bios_source_half, (DESTINATION), \
+    CpuSet((const void *)&bios_source_half, (DESTINATION), \
         (((SIZE) / 2) & 0x1FFFFF) | 0x01000000); \
 }
 
@@ -199,8 +199,8 @@ static inline void copy_visible_selection_rows(struct Selection32 *state, u16 in
     u32 remaining = rows;
 
     while (remaining != 0) {
-        index = (u16)func_08142950(index, state->circular_rows * 2);
-        func_0814186C(state->backing_buffer + width * index,
+        index = (u16)__modsi3(index, state->circular_rows * 2);
+        CpuSet(state->backing_buffer + width * index,
                       destination, ((u32)(width * sizeof(u16)) >> 1) & 0x001FFFFF);
         destination += state->stride;
         remaining--;
@@ -319,7 +319,7 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
         COPY_ORDERED(root_1);
         {
             volatile u32 bios_source_word=0;
-            func_08141868((const void *)&bios_source_word,(void*)0x0600c520,0x01000720);
+            CpuFastSet((const void *)&bios_source_word,(void*)0x0600c520,0x01000720);
         }
         clear_selection_rows(&((struct OwnerRoot82AEC *)data_03002818)->records[owner].menu.selection);
         {
@@ -337,7 +337,7 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
         COPY_ORDERED(entry_root);
         {
             volatile u32 bios_source_word=0;
-            func_08141868((const void *)&bios_source_word,(void*)0x0600c520,0x01000720);
+            CpuFastSet((const void *)&bios_source_word,(void*)0x0600c520,0x01000720);
         }
         clear_selection_rows(&((struct OwnerRoot82AEC *)data_03002818)->records[owner].menu.selection);
         {
@@ -372,7 +372,7 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
         COPY_ORDERED_BLOCK(entry_root);
         {
             volatile u32 bios_source_word=0;
-            func_08141868((const void *)&bios_source_word,(void*)0x0600c520,0x01000720);
+            CpuFastSet((const void *)&bios_source_word,(void*)0x0600c520,0x01000720);
         }
         clear_selection_rows(&((struct OwnerRoot82AEC *)data_03002818)->records[owner].menu.selection);
         func_08082924(owner,1);
@@ -600,7 +600,7 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
         ((u8 *)root_18)[0x43a]=3;
         }
         OpenHelpDialog(data_02003CB0,
-            HALF(((u8 *)data_03002818)+stride,0x2cc0),data_03000990,data_03000E80);
+            HALF(((u8 *)data_03002818)+stride,0x2cc0),gBackground3,gBackground1);
         *((u8 *)data_03002818+stride+0x2cba)=11;
         break;
     case 11:
@@ -616,8 +616,8 @@ u32 CoreScene34_00082AEC(u32 owner,u32 poll_widgets)
             if((s8)((u8 *)root_20)[0x42a]>=0) ((u8 *)root_20)[0x1d04]=metadata;
             *((u8 *)data_03002818+stride+0x2cba)=6;
         }
-        HALF(data_03000000,0)=0;
-        HALF(data_03000000,2)=0;
+        HALF(gKeys,0)=0;
+        HALF(gKeys,2)=0;
         break;
     case 12:
     case 255:

@@ -10,12 +10,12 @@
 
 /* Target 0x08102BA8..0x08102BD4 (44 bytes).
  */
-extern u32 func_08005BB0(const void *handle);
-extern void func_08005B58(void *handle);
+extern u32 IsTaskDone(const void *handle);
+extern void DestroyTask(void *handle);
 
 static inline u8 handle_predicate(const void *handle)
 {
-    if (func_08005BB0(handle))
+    if (IsTaskDone(handle))
         return 1;
     return 0;
 }
@@ -24,7 +24,7 @@ void *func_08102BA8(void *handle)
 {
     if (handle != 0) {
         if (handle_predicate(handle)) {
-            func_08005B58(handle);
+            DestroyTask(handle);
             return 0;
         }
     }

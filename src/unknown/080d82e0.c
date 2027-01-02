@@ -19,8 +19,8 @@ struct CoordinateStage {
     u16 options;
 };
 extern void RequestCoordinateCommand(u32, s32, s32, s32, u32);
-extern void DispatchEnabledDefinition(u16);
-extern void RouteDefinitionRequest(s32, s32);
+extern void PlaySoundOnOwnPlayer(u16);
+extern void PlaySoundOn(s32, s32);
 
 
 int ProcessDelayedCoordinateCommand(void *unused, struct CommandRecord *record,
@@ -58,10 +58,10 @@ int ProcessDelayedCoordinateCommand(void *unused, struct CommandRecord *record,
                     if (selector == 0)
                         goto default_definition;
                 }
-                RouteDefinitionRequest(selector, 141);
+                PlaySoundOn(selector, 141);
                 goto completed;
             default_definition:
-                DispatchEnabledDefinition(141);
+                PlaySoundOnOwnPlayer(141);
             }
         completed:
             record->state = 3;

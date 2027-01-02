@@ -24,7 +24,7 @@ void UpdateMissionProgressionSlot(u32 raw_index)
     }
     quantity_byte = definition[1];
     quantity = (u8)quantity_byte;
-    quantity = (u8)(quantity + SignedModulo((s16)NextRandom15(), (u8)quantity_byte >> 1));
+    quantity = (u8)(quantity + __modsi3((s16)NextRandom(), (u8)quantity_byte >> 1));
     if (quantity == 0) quantity = 1;
     WriteSaveByte((u16)save_index, quantity);
     for (slot = 1; slot <= 30; ++slot) {

@@ -18,8 +18,8 @@ extern u16 CurrencyTilemapScratch[] __asm__("data_02003CB0");
 extern const u16 CurrencyTilemapFrameTiles[30] __asm__("data_0895527C");
 extern struct CurrencyTilemapGameStateView CurrencyTilemapGameState __asm__("g_state_02000000");
 extern void WriteCurrencyNumberTilesNarrowArgsView(u16 *dst, u16 count, u32 value, u16 base) __asm__("func_08029DD4");
-extern void CopyOrFillCurrencyHalfwordsBiosView(const void *source, void *destination, u32 count) __asm__("func_0814186C");
-extern s32 TryStartCurrencyTileDma16PointerView(const void *source, void *destination, u16 count) __asm__("func_08000F48");
+extern void CpuSet(const void *source, void *destination, u32 count);
+extern s32 DmaCopy16(const void *source, void *destination, u16 count);
 
 /* This renderer uses the currency-specific blank-padded digit helper,
  * not WriteZeroPaddedDecimalTileRow. Keep the final DMA attempt unchecked. */
@@ -57,7 +57,7 @@ void UpdateCurrencyTilemapBox(void *layer, void *unused, u16 *buffer,
             u16 *fill = &clear;
 
             *fill = 0;
-            CopyOrFillCurrencyHalfwordsBiosView(fill, destination, CURRENCY_FRAME_ZERO_FILL_CONTROL);
+            CpuSet(fill, destination, CURRENCY_FRAME_ZERO_FILL_CONTROL);
             destination += CURRENCY_TILEMAP_ROW_COLUMNS;
         }
     } else {
@@ -70,13 +70,13 @@ void UpdateCurrencyTilemapBox(void *layer, void *unused, u16 *buffer,
         for (i = 0; i < sizeof(CurrencyTilemapFrameTiles) / sizeof(CurrencyTilemapFrameTiles[0]); i++)
             work[i] = CurrencyTilemapFrameTiles[i] + CURRENCY_FRAME_TILE_ADJUST;
         for (i = 0; i < CURRENCY_FRAME_ROWS; i++) {
-            CopyOrFillCurrencyHalfwordsBiosView(work, destination, CURRENCY_FRAME_COLUMNS);
+            CpuSet(work, destination, CURRENCY_FRAME_COLUMNS);
             work += CURRENCY_FRAME_COLUMNS;
             destination += CURRENCY_TILEMAP_ROW_COLUMNS;
         }
         WriteCurrencyNumberTilesNarrowArgsView(work, CURRENCY_DIGIT_COLUMNS, CurrencyTilemapGameState.currency, CURRENCY_DIGIT_TILE_BASE);
         row = y * CURRENCY_TILEMAP_ROW_COLUMNS + CURRENCY_DIGIT_ROW_COLUMN_OFFSET;
         destination = window->tilemap + (row + x);
-        TryStartCurrencyTileDma16PointerView(work, destination, CURRENCY_DIGIT_COLUMNS);
+        DmaCopy16(work, destination, CURRENCY_DIGIT_COLUMNS);
     }
 }

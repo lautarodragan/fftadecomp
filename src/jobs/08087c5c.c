@@ -8,13 +8,13 @@ typedef signed int s32;
 #define W2_OFFSETOF(type, member) ((u32)&(((type *)0)->member))
 extern void RetailCall_081443FC(void *destination, const void *source, u32 byte_count);
 typedef void (*UnitAreaInitializer)(void *, u32);
-extern UnitAreaInitializer UnitAreaInitializers[];
+extern UnitAreaInitializer gClearBytes[];
 extern u8 UnitField01AboveOne(const void *record);
 extern void ApplyUnitJob(void *record, u8 candidate_value);
 extern u32 ReadUnitRecordPropertyAndSlot(const void *record, u8 *slot);
-extern void BattleStateDependency_00005318(const void *source, void *destination,
+extern void DecodeDictionaryEntries(const void *source, void *destination,
                                           u8 table_value, u32 one);
-extern void BiosCpuSet(const void *source, void *destination, u32 halfword_count);
+extern void CpuSet(const void *source, void *destination, u32 halfword_count);
 
 /* Layout reference: shubshub/fftadecomp aac1e134, src/08087B30.c.
  * Only physical +0x80, stride0x108/+4 are transferred. Current accessed fields
@@ -68,7 +68,7 @@ void CoreScene34_00087C5C(u32 unit_selector, s32 candidate_count,
     threshold = 0;
     for (field = 0; field < 5; ++field)
         unit.clear_fields[field] = 0;
-    UnitAreaInitializers[0](unit.callback_area, 156);
+    gClearBytes[0](unit.callback_area, 156);
 
     job = unit.field04;
     if (UnitField01AboveOne(&unit)) {
@@ -98,9 +98,9 @@ void CoreScene34_00087C5C(u32 unit_selector, s32 candidate_count,
             u32 row = ReadUnitRecordPropertyAndSlot(&unit, &slot);
 
             *derived_bytes++ = slot;
-            BattleStateDependency_00005318(data_083B5A5C, data_02003CB0,
+            DecodeDictionaryEntries(data_083B5A5C, data_02003CB0,
                 PortraitVariantRows08087C5C[row][0], 1);
         }
-        BiosCpuSet(data_02003CB0, tiles, 320);
+        CpuSet(data_02003CB0, tiles, 320);
     }
 }

@@ -17,4 +17,4 @@ extern const struct ItemPriceDefinition gChoicePriceDefinitions[];
 extern const struct ItemPriceRow gChoicePriceRows[];
 extern struct ItemChoiceController *gItemChoiceController;
 /* Existing retail sound entry consumes low16 of a full caller register. */
-extern void PlayChoiceFeedbackSound(u32);
+extern void PlaySound(u32);

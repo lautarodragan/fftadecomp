@@ -9,4 +9,4 @@ struct CollectionFlowRoot {
 };
 typedef char CollectionPendingOffset[((u32)&((struct CollectionFlowRoot *)0)->pending_state == 0x2ca0) ? 1 : -1];
 extern struct CollectionFlowRoot *gCollectionFlowRoot;
-extern void PlayCollectionCue(u32);
+extern void PlaySound(u32);

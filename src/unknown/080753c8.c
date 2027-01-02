@@ -4,7 +4,7 @@ extern u8 NativeLabelPanelWorkspace[];
 extern u8 NativeLabelPanelLayouts[];
 extern const u8 NativeLabelPanelMap[];
 extern void *ConfigureNativeLabelPanel(u32,u8,u32,u32,u8 *,u8 *,u8 *,u8 *,u32,u32,u32,u32,u32,u32,u32,u32,u32,u32) asm("RetailCall_0808a268");
-extern void TransferNativeLabelPanelHalfwords(const void *,void *,u32) asm("RetailCall_0814186c");
+extern void CpuSet(const void *,void *,u32);
 extern u16 *ResolveNativeLabelPanelCell(u32,u32,u32,u32) asm("RetailCall_0808b8e4");
 extern void WriteNativeLabelPanelTilePairs(u32,u16 *,u32,u32,u32) asm("RetailCall_0808b7c0");
 extern void WriteNativeLabelPanelTileSequence(u32,u16 *,u32,u32) asm("RetailCall_08035678");
@@ -44,7 +44,7 @@ void InitializeNativePairedLabelPanels(void)
     layout_state[201]=cleared_flag;
     layout_state[202]=32;
     layout_state[203]=9;
-    TransferNativeLabelPanelHalfwords(NativeLabelPanelMap,*(void **)(layout_state+180),288);
+    CpuSet(NativeLabelPanelMap,*(void **)(layout_state+180),288);
     tiles=ResolveNativeLabelPanelCell(2,1,6,2);
     first_tile=0x177;
     pair_mask=0xc000;

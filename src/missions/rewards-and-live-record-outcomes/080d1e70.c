@@ -55,7 +55,7 @@ typedef struct {
 
 extern MissionOutcomeListState gMissionOutcomeRecordList __asm__("g_state_02000000");
 extern const MissionOutcomeDefinitionView gMissionOutcomeDefinitions[] __asm__("g_table_0855AE4C");
-extern void (*gMissionOutcomeClearCallbacks[])(void *, u32) __asm__("g_callbacks_0836D4B8");
+extern void (*gClearBytes[])(void *, u32);
 extern u8 GetGameFlag(u16 bitIndex) __asm__("func_080C9540");
 extern void SetGameFlag(u16 bitIndex, u16 enabled) __asm__("func_080C9574");
 extern u8 ReadSaveByte(u16 index) __asm__("func_080C95A8");
@@ -162,7 +162,7 @@ void ApplyMissionOutcomeAndFinalizeRecord(MissionOutcomeRecordView *mission, u16
                     next->previous = previous;
                 gMissionOutcomeRecordList.head = next;
             }
-            gMissionOutcomeClearCallbacks[0](node->mission, sizeof(*node->mission));
+            gClearBytes[0](node->mission, sizeof(*node->mission));
             node->mission = 0;
         }
     } else {
@@ -185,7 +185,7 @@ void ApplyMissionOutcomeAndFinalizeRecord(MissionOutcomeRecordView *mission, u16
                     next->previous = previous;
                 gMissionOutcomeRecordList.head = next;
             }
-            gMissionOutcomeClearCallbacks[0](node->mission, sizeof(*node->mission));
+            gClearBytes[0](node->mission, sizeof(*node->mission));
             node->mission = 0;
         }
     }

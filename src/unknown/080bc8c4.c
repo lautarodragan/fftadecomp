@@ -7,13 +7,13 @@ struct BattleNodeWorkspaceView {
     u8 unknown_78[72];
 };
 extern struct BattleNodeWorkspaceView gBattleNodeWorkspace;
-extern MemoryRoutine const gClearBytesRoutine;
+extern MemoryRoutine const gClearBytes;
 extern void CallMemoryRoutine(void *, u32, MemoryRoutine);
 
 
 void InitializeBattleNodeWorkspace(void *node)
 {
-    MemoryRoutine const *routine_cell = &gClearBytesRoutine;
+    MemoryRoutine const *routine_cell = &gClearBytes;
     struct BattleNodeWorkspaceView *workspace = &gBattleNodeWorkspace;
     CallMemoryRoutine(workspace, 192, *routine_cell);
     workspace->node = node;

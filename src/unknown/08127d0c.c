@@ -41,17 +41,17 @@ typedef struct {
 
 extern u32 func_08121D34(void);
 extern void func_08121D40(u32 value, u8 selected);
-extern u16 func_0814180C(void);
-extern u32 func_0814168C(u16 selector);
-extern void func_08007620(Ramp *ramp, u16 first, u16 second, u16 target,
+extern u16 IsMusicPlaying(void);
+extern u32 IsSoundPlaying(u16 selector);
+extern void InitializeLine16(Ramp *ramp, u16 first, u16 second, u16 target,
                           s16 duration);
-extern void func_080076F4(Ramp *ramp);
-extern u32 func_08007894(const void *ramp);
-extern void func_08141780(float volume);
-extern void func_081415C0(u16 selector, float volume);
-extern void func_081452F4(void);
-extern void func_08141708(void);
-extern void func_0814164C(u16 channel);
+extern void StepLine16(Ramp *ramp);
+extern u32 IsLineDone16(const void *ramp);
+extern void SetMusicVolume(float volume);
+extern void SetSoundVolume(u16 selector, float volume);
+extern void m4aMPlayAllStop(void);
+extern void StopMusic(void);
+extern void StopSound(u16 channel);
 
 s32 func_08127D0C(void *context, Command *command, Transition *transition)
 {
@@ -66,16 +66,16 @@ s32 func_08127D0C(void *context, Command *command, Transition *transition)
         {
             u32 current = func_08121D34();
 
-            if ((transition->channels & 1) && (u8)func_0814180C())
-                func_08007620(&transition->first, current & 0xFF, 0,
+            if ((transition->channels & 1) && (u8)IsMusicPlaying())
+                InitializeLine16(&transition->first, current & 0xFF, 0,
                               (u8)transition->target,
                               transition->duration);
-            if ((transition->channels & 2) && (u8)func_0814168C(1))
-                func_08007620(&transition->second, (current >> 8) & 0xFF, 0,
+            if ((transition->channels & 2) && (u8)IsSoundPlaying(1))
+                InitializeLine16(&transition->second, (current >> 8) & 0xFF, 0,
                               (transition->target >> 8) & 0xFF,
                               transition->duration);
-            if ((transition->channels & 4) && (u8)func_0814168C(2))
-                func_08007620(&transition->third, (current >> 16) & 0xFF, 0,
+            if ((transition->channels & 4) && (u8)IsSoundPlaying(2))
+                InitializeLine16(&transition->third, (current >> 16) & 0xFF, 0,
                               (transition->target >> 16) & 0xFF,
                               transition->duration);
             command->opcode = 257;
@@ -89,15 +89,15 @@ s32 func_08127D0C(void *context, Command *command, Transition *transition)
             u8 value;
 
             if (transition->channels & 1) {
-                if ((u8)func_0814180C()) {
+                if ((u8)IsMusicPlaying()) {
                     Ramp *ramp = &transition->first;
 
-                    func_080076F4(ramp);
+                    StepLine16(ramp);
                     value = transition->first.value;
                     if (value > 9)
-                        func_08141780((float)(value / 100.0));
+                        SetMusicVolume((float)(value / 100.0));
                     packed = value;
-                    finished = func_08007894(ramp);
+                    finished = IsLineDone16(ramp);
                 } else {
                     packed = (u8)transition->target;
                     inactive = 1;
@@ -107,15 +107,15 @@ s32 func_08127D0C(void *context, Command *command, Transition *transition)
                 inactive = 1;
             }
             if (transition->channels & 2) {
-                if ((u8)func_0814168C(1)) {
+                if ((u8)IsSoundPlaying(1)) {
                     Ramp *ramp = &transition->second;
 
-                    func_080076F4(ramp);
+                    StepLine16(ramp);
                     value = transition->second.value;
                     if (value > 9)
-                        func_081415C0(1, (float)(value / 100.0));
+                        SetSoundVolume(1, (float)(value / 100.0));
                     packed |= value << 8;
-                    finished = func_08007894(ramp);
+                    finished = IsLineDone16(ramp);
                 } else {
                     packed |= (u8)transition->target << 8;
                     inactive |= 2;
@@ -125,15 +125,15 @@ s32 func_08127D0C(void *context, Command *command, Transition *transition)
                 inactive |= 2;
             }
             if (transition->channels & 4) {
-                if ((u8)func_0814168C(2)) {
+                if ((u8)IsSoundPlaying(2)) {
                     Ramp *ramp = &transition->third;
 
-                    func_080076F4(ramp);
+                    StepLine16(ramp);
                     value = transition->third.value;
                     if (value > 9)
-                        func_081415C0(2, (float)(value / 100.0));
+                        SetSoundVolume(2, (float)(value / 100.0));
                     packed |= value << 16;
-                    finished = func_08007894(ramp);
+                    finished = IsLineDone16(ramp);
                 } else {
                     packed |= (u8)transition->target << 16;
                     inactive |= 4;
@@ -154,14 +154,14 @@ s32 func_08127D0C(void *context, Command *command, Transition *transition)
             u32 current = func_08121D34();
 
             if (current == 0) {
-                func_081452F4();
+                m4aMPlayAllStop();
             } else {
                 if ((transition->channels & 1) && !(current & 0xFF))
-                    func_08141708();
+                    StopMusic();
                 if ((transition->channels & 2) && !(current & 0xFF00))
-                    func_0814164C(1);
+                    StopSound(1);
                 if ((transition->channels & 4) && !(current & 0xFF0000))
-                    func_0814164C(2);
+                    StopSound(2);
             }
             transition->completion->complete = 1;
             command->opcode = 3;

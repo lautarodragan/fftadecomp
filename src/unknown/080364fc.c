@@ -1,13 +1,13 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern u32 SignedModulo(signed int dividend, signed int divisor);
+extern u32 __modsi3(signed int dividend, signed int divisor);
 extern u32 FindSceneSelectorFieldSlot(u32 selector_value);
 
 /* Return a nonreserved selector value only when no field slot already uses it. */
 u32 GetSceneSelectorValueIfUnused(u32 left_value, u32 right_value)
 {
-    u32 candidate = SignedModulo((signed int)(left_value + right_value), 31);
+    u32 candidate = __modsi3((signed int)(left_value + right_value), 31);
     u32 field_slot;
 
     if (candidate == 28 || candidate == 9) {

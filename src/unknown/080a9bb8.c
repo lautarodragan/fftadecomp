@@ -20,9 +20,9 @@ typedef struct {
     s16 timer[3];
 } TimedImages;
 
-extern void func_08001F34(const void *, s32, s32, u32, u32, u32,
+extern void DrawSprite(const void *, s32, s32, u32, u32, u32,
                           u32, u32, u32, u32, u32);
-extern void func_080018A0(const void *, s32, s32, u32, u32, u32, u32,
+extern void DrawScaledSprite(const void *, s32, s32, u32, u32, u32, u32,
                           u32, u32, s16, s16, u16, u32);
 
 /* 0x080A9BB8..0x080A9C7E: 198 bytes. */
@@ -35,10 +35,10 @@ void func_080A9BB8(TimedImages *state)
             if (state->timer[i] > 0) {
                 state->timer[i]--;
                 if (!(state->flags & 1))
-                    func_08001F34(state->image, state->x[i], state->y[i],
+                    DrawSprite(state->image, state->x[i], state->y[i],
                                    0, 0, 0, 0, 0, 0, 0, 0);
                 else
-                    func_080018A0(state->image, state->x[i], state->y[i],
+                    DrawScaledSprite(state->image, state->x[i], state->y[i],
                                    0, 0, 0, state->first, 0, state->second,
                                    0x100, 0x100, state->angle[i], 0);
             }

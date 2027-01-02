@@ -18,12 +18,8 @@
 .thumb_set CreateDefinitionFadeTask, 0x080dfd69
 .global CreateDefinitionStageTask
 .thumb_set CreateDefinitionStageTask, 0x080dfd8d
-.global CreateDefinitionTask
-.thumb_set CreateDefinitionTask, 0x08005b6d
 .global FinishDefinitionSequence
 .thumb_set FinishDefinitionSequence, 0x080d38b5
-.global IsTaskStateTwo
-.thumb_set IsTaskStateTwo, 0x08005bb1
 .global PlaceDefinitionResource
 .thumb_set PlaceDefinitionResource, 0x080d7221
 .global PollAndReleaseActionEffectChild
@@ -34,10 +30,6 @@
 .thumb_set PollDefinitionEffectTask, 0x080e05dd
 .global PollDefinitionFadeTask
 .thumb_set PollDefinitionFadeTask, 0x080dfed9
-.global ReadDisplayHighMaskWord
-.thumb_set ReadDisplayHighMaskWord, 0x080035a9
-.global RemoveCurrentGroupTask
-.thumb_set RemoveCurrentGroupTask, 0x08005b59
 .global RemoveDefinitionControlTask
 .thumb_set RemoveDefinitionControlTask, 0x080d9b59
 .global gAuxiliarySequence

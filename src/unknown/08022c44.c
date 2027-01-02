@@ -19,16 +19,16 @@ typedef struct {
     u8 timer;
 } State08022C44;
 
-extern InputState08022C44 data_03000000;
-extern State08022C44 g_state_0200F390;
+extern InputState08022C44 gKeys;
+extern State08022C44 gTitleResult;
 extern u32 func_08022C64(void);
 
 /* 0x08022C44 - 32 bytes.
  */
 void func_08022C44(u8 timer)
 {
-    data_03000000.pressed = 0;
-    data_03000000.repeated = 0;
-    g_state_0200F390.timer = timer;
+    gKeys.pressed = 0;
+    gKeys.repeated = 0;
+    gTitleResult.timer = timer;
     func_08022C64();
 }

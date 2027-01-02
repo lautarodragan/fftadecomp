@@ -5,7 +5,7 @@ void InitializeSortedTurnUnits(struct TurnContext *turn,const void *roster)
 {
     s32 outer_index;
     s32 inner_index;
-    gTurnContextClear((u8 *)turn,0xe1c);
+    gClearBytes((u8 *)turn,0xe1c);
     ((struct TurnRosterView *)turn)->roster = roster;
     turn->count = CollectTurnUnitRecords(roster,turn->records);
     for (outer_index = 0; outer_index < turn->count - 1; outer_index++) {
@@ -20,7 +20,7 @@ void InitializeSortedTurnUnits(struct TurnContext *turn,const void *roster)
         }
     }
     for (outer_index = 0; outer_index < turn->count; outer_index++) {
-        gTurnUnitCopy((u8 *)&turn->units[outer_index],
+        gCopyBytes((u8 *)&turn->units[outer_index],
             (const u8 *)turn->records[outer_index]->unit,264);
     }
 }

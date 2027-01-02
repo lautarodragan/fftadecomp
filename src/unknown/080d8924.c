@@ -10,7 +10,7 @@ extern unsigned RecordHasEffectFlag(void *,u16);
 extern struct GridRecord *GetEffectRecordIdentity(void *);
 extern unsigned GetCellHeight(u8,u8);
 extern void CellToWorld(s16,u8,s16,s16 *,s16 *,s16 *);
-extern void *CreateDelayedEffectTask(void *,u16,const struct PositionEffectEvent *,void *);
+extern void *CreateTask(void *,u16,const struct PositionEffectEvent *,void *);
 extern unsigned ReadEffectTargetRowCount(void *);
 static inline void ReadEffectGridPosition(void *record,s16 *x,s16 *y) {
  struct GridRecord *identity=GetEffectRecordIdentity(record);
@@ -32,7 +32,7 @@ unsigned TriggerRecordPositionEffect(void *record,u16 mask,u16 delay,void *paren
  event.point=world;
  event.delay=delay;
  event.mask=mask;
- CreateDelayedEffectTask((void *)ADDRESS_080D82E1,12,&event,parent);
+ CreateTask((void *)ADDRESS_080D82E1,12,&event,parent);
  }
  return 0;
 }

@@ -9,14 +9,14 @@ union ControllerState {
 extern struct SaveImage live_save;
 extern union ControllerState *controller;
 extern void WriteSaveByte(u16,u8);
-extern void ResetSceneHardware(void);
+extern void StopLink(void);
 typedef char SaveLayout[sizeof(struct SaveImage)==0x21a0?1:-1];
 
 void ResetSaveModeAndScheduleSelection(void)
 {
     union ControllerState *state;
     WriteSaveByte(13,0);
-    ResetSceneHardware();
+    StopLink();
     live_save.field219e=0;
     controller->dispatch.field78=166;
     controller->dispatch.enabled=1;

@@ -12,12 +12,8 @@
 .set ChoiceCursorFirst, 0x0851ba72
 .global ChoiceCursorSecond
 .set ChoiceCursorSecond, 0x0851ba7a
-.global ClearBytes
-.set ClearBytes, 0x0836d4b8
 .global ContextRules
 .set ContextRules, 0x08563a70
-.global CopyBytes
-.set CopyBytes, 0x0836d4bc
 .global DrawMissionIndicators
 .thumb_set DrawMissionIndicators, 0x08023e89
 .global FindLiveMissionRecord
@@ -30,8 +26,6 @@
 .thumb_set GetConsumerContext, 0x08096d7d
 .global GetSelectionPalette
 .thumb_set GetSelectionPalette, 0x080cba85
-.global MissionMenu
-.set MissionMenu, 0x0200f390
 .global PaletteDestination
 .set PaletteDestination, 0x030039f8
 .global PollMissionChoice
@@ -42,9 +36,5 @@
 .thumb_set ReleasePoolAllocation, 0x08022855
 .global SetRegistryFlagFromZero
 .thumb_set SetRegistryFlagFromZero, 0x0809a261
-.global TextLayer
-.set TextLayer, 0x03000990
-.global TileLayer
-.set TileLayer, 0x030008b0
 .global TransitionReady
 .thumb_set TransitionReady, 0x080a9589

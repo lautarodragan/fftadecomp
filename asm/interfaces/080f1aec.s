@@ -10,8 +10,6 @@
 .thumb_set CreateModel, 0x080d7221
 .global CreateScript
 .thumb_set CreateScript, 0x080d4705
-.global LayerControlMask
-.thumb_set LayerControlMask, 0x080035a9
 .global PollBlend
 .thumb_set PollBlend, 0x080d3f09
 .global PollScripts

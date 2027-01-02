@@ -6,8 +6,6 @@
 .thumb_set FirstActorStageSymbol, 0x0811d5fd
 .global MiddleActorStageSymbol
 .thumb_set MiddleActorStageSymbol, 0x0811d73d
-.global RetailCall_08005B6C
-.thumb_set RetailCall_08005B6C, 0x08005b6d
 .global RetailCall_080D35D8
 .thumb_set RetailCall_080D35D8, 0x080d35d9
 .global RetailCall_080D7A70

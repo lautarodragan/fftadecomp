@@ -29,19 +29,19 @@ typedef struct {
     u16 second[0x100];
 } Palette08135D6C;
 
-extern Palette08135D6C *data_0200F3B0;
-extern Layer08135D6C data_03000E60;
-extern Layer08135D6C data_03000E80;
-extern Layer08135D6C data_030008B0;
+extern Palette08135D6C *gTitleWork;
+extern Layer08135D6C gBackground0;
+extern Layer08135D6C gBackground1;
+extern Layer08135D6C gBackground2;
 extern const u8 *const data_083A8C54[];
-extern BufferCopier08135D6C data_0836D4BC[];
+extern BufferCopier08135D6C gCopyBytes[];
 extern const u8 data_08958DD8[];
 extern const u8 data_08960EC0[];
 extern const u8 data_08964838[];
 extern const u16 data_08957378[];
 extern const u16 data_08957878[];
 extern const u16 data_08957D28[];
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void func_08135FA0(const u16 *source, u16 *destination, u16 count,
                           u8 width, u16 offset);
 extern void func_08142250(void *destination, const void *source, u32 size,
@@ -53,18 +53,18 @@ void func_08135D6C(void)
 {
     BufferCopier08135D6C *copy;
 
-    func_0814186C(data_08958DD8, (void *)0x06000000, 0x4000);
-    func_0814186C(data_08960EC0, (void *)0x06008000, 0x1CD4);
-    func_0814186C(data_08964838, (void *)0x06010000, 0x16BC);
-    func_08135FA0(data_08957378, data_03000E60.tiles, 0x280, 32, 0);
-    func_08135FA0(data_08957878, data_03000E80.tiles, 600, 30, 0);
-    func_08135FA0(data_08957D28, data_030008B0.tiles, 600, 30, 0);
-    copy = data_0836D4BC;
-    func_08142250(data_0200F3B0->first,
+    CpuSet(data_08958DD8, (void *)0x06000000, 0x4000);
+    CpuSet(data_08960EC0, (void *)0x06008000, 0x1CD4);
+    CpuSet(data_08964838, (void *)0x06010000, 0x16BC);
+    func_08135FA0(data_08957378, gBackground0.tiles, 0x280, 32, 0);
+    func_08135FA0(data_08957878, gBackground1.tiles, 600, 30, 0);
+    func_08135FA0(data_08957D28, gBackground2.tiles, 600, 30, 0);
+    copy = gCopyBytes;
+    func_08142250(gTitleWork->first,
                   data_083A8C54[g_state_02000000.mode * 2], 0x200,
                   copy[0]);
-    func_08142250(data_0200F3B0->second,
+    func_08142250(gTitleWork->second,
                   data_083A8C54[g_state_02000000.mode * 2 + 1], 0x200,
                   copy[0]);
-    data_0200F3B0->first[0] = 0x7FFF;
+    gTitleWork->first[0] = 0x7FFF;
 }

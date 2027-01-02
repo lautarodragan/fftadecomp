@@ -12,8 +12,6 @@
 .thumb_set CreateRaster, 0x080d4b65
 .global Extra
 .thumb_set Extra, 0x080dfd8d
-.global LayerMask
-.thumb_set LayerMask, 0x080035a9
 .global LoadBackground
 .thumb_set LoadBackground, 0x080d45d1
 .global PlaceBackground

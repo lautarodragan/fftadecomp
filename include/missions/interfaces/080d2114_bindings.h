@@ -8,5 +8,5 @@ typedef char RewardFlagsOffset[(u32)&((struct RewardItemDefinition*)0)->reward_f
 typedef char RewardProgressOffset[(u32)&((struct RewardProgressState*)0)->progression==0x1f6c?1:-1];
 extern const struct RewardItemDefinition gRewardItemDefinitions[];
 extern struct RewardProgressState gRewardProgressState;
-extern u32 NextRandom15(void);
-extern s32 RewardSignedRemainder(s32,s32);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32,s32);

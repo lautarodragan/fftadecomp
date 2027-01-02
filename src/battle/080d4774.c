@@ -8,12 +8,12 @@
 #include "abi/upstream/shubshub/ffta.h"
 
 /* 0x080D4774..0x080D47A0: 44 bytes, 20 instructions. */
-extern u32 IsTaskStateTwo(void *task) __asm__("func_08005BB0");
-extern void RemoveCurrentGroupTask(void *task) __asm__("func_08005B58");
+extern u32 IsTaskDone(void *task);
+extern void DestroyTask(void *task);
 
 static inline u8 PaletteTaskIsStateTwo(void *task)
 {
-    if (IsTaskStateTwo(task)) {
+    if (IsTaskDone(task)) {
         return 1;
     }
     return 0;
@@ -23,7 +23,7 @@ void *PollAndReleaseDefinitionPaletteTask(void *task) __asm__("func_080D4774");
 void *PollAndReleaseDefinitionPaletteTask(void *task)
 {
     if (task && PaletteTaskIsStateTwo(task)) {
-        RemoveCurrentGroupTask(task);
+        DestroyTask(task);
         return 0;
     }
     return task;

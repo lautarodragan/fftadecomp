@@ -32,11 +32,11 @@ typedef struct MapMarkerCreateStateView {
     u32 unknown_A0;
 } MapMarkerCreateStateView;
 
-extern void (*MarkerStateInitializers[])(void *, u32) __asm__("g_callbacks_0836D4B8");
+extern void (*gClearBytes[])(void *, u32);
 extern void (*MarkerWorkSignedValueCallbacks[])(void *, s32) __asm__("data_08394040");
 extern void (*MarkerWorkResourceCallbacks[])(void *, const void *) __asm__("data_08394038");
 extern void (*MarkerWorkConfigurationCallbacks[])(void *, s32, s32, s32, s32, s32) __asm__("data_08394034");
-extern void (*MarkerPaletteCopyCallbacks[])(void *, const void *, u32) __asm__("data_0836D4BC");
+extern void (*gCopyBytes[])(void *, const void *, u32);
 extern const u8 MarkerWorkResource[] __asm__("data_0839168C");
 extern u8 MarkerPaletteCycleBytes[] __asm__("data_03003BA4");
 extern MapMarkerCreateStateView *AllocateMarkerStateTypedResultView(u32) __asm__("func_08022840");
@@ -49,13 +49,13 @@ MapMarkerCreateStateView *CreateMapMarkerObjectGroup(void)
     MapMarkerCreateStateView *state = AllocateMarkerStateTypedResultView(sizeof(MapMarkerCreateStateView));
     s32 index;
 
-    MarkerStateInitializers[0](state, sizeof(*state));
+    gClearBytes[0](state, sizeof(*state));
     for (index = 0; index < MAP_MARKER_OBJECT_COUNT; index++) {
         state->entries[index].object = CreateMarkerWorkObject();
         MarkerWorkSignedValueCallbacks[0](state->entries[index].object, MARKER_WORK_INITIAL_SIGNED_VALUE);
         MarkerWorkResourceCallbacks[0](state->entries[index].object, MarkerWorkResource);
         MarkerWorkConfigurationCallbacks[0](state->entries[index].object, 0, 0, 0, 0, MARKER_WORK_CONFIGURATION_VALUE);
     }
-    MarkerPaletteCopyCallbacks[0](MarkerPaletteCycleBytes, GetMarkerPaletteSignedWideIndexView(MARKER_PALETTE_RESOURCE_INDEX) + MARKER_PALETTE_COLOR2_BYTE_OFFSET, MARKER_PALETTE_CYCLE_BYTES);
+    gCopyBytes[0](MarkerPaletteCycleBytes, GetMarkerPaletteSignedWideIndexView(MARKER_PALETTE_RESOURCE_INDEX) + MARKER_PALETTE_COLOR2_BYTE_OFFSET, MARKER_PALETTE_CYCLE_BYTES);
     return state;
 }

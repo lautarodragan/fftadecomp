@@ -42,7 +42,7 @@ typedef struct {
 
 typedef int (*TaskCallback)(void *, void *, void *);
 extern int func_080F082C(void *, void *, void *);
-extern void *func_08005B6C(TaskCallback, u16, void *, void *);
+extern void *CreateTask(TaskCallback, u16, void *, void *);
 extern void func_080D38B4(void);
 extern void *func_080E051C(void *);
 
@@ -66,7 +66,7 @@ u32 func_081051A0(void *parent, Event *event, Work *work)
         request.object = work->object;
         request.first = 0;
         request.second = 0;
-        work->child = func_08005B6C(func_080F082C, 0x34, &request, parent);
+        work->child = CreateTask(func_080F082C, 0x34, &request, parent);
         event->phase++;
         break;
     }

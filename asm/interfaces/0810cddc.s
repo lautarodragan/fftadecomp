@@ -8,8 +8,6 @@
 .thumb_set CountTargets, 0x080dd495
 .global CreateBlend
 .thumb_set CreateBlend, 0x080d3e9d
-.global CreateCallback
-.thumb_set CreateCallback, 0x08005b6d
 .global CreateMask
 .thumb_set CreateMask, 0x080d4b65
 .global CreateObject
@@ -18,12 +16,8 @@
 .thumb_set CreatePalette, 0x080d4705
 .global CreateStage
 .thumb_set CreateStage, 0x080dfd8d
-.global DisplayShadow
-.set DisplayShadow, 0x03000940
 .global GetActorRecord
 .thumb_set GetActorRecord, 0x080dd47d
-.global GetControlMask
-.thumb_set GetControlMask, 0x080035a9
 .global GetIndexedRecord
 .thumb_set GetIndexedRecord, 0x080dd4b5
 .global GetObjectRecord

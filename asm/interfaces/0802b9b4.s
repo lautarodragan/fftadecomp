@@ -1,7 +1,5 @@
 .syntax unified
 .thumb
-.global ClearPoolFirstWord
-.thumb_set ClearPoolFirstWord, 0x0800718d
 .global DestroyGroup
 .thumb_set DestroyGroup, 0x08021b55
 .global FreeGlobalPoolBytes

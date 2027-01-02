@@ -48,12 +48,8 @@
 .thumb_set ProjectResourceTransitionTarget, 0x080dd749
 .global ResourceTransitionActor
 .set ResourceTransitionActor, 0x0839cd74
-.global ResourceTransitionDisplayFlags
-.set ResourceTransitionDisplayFlags, 0x03000940
 .global ResourceTransitionInitial
 .set ResourceTransitionInitial, 0x0839ccd0
-.global ResourceTransitionMask
-.thumb_set ResourceTransitionMask, 0x080035a9
 .global ResourceTransitionPositionedFirst
 .set ResourceTransitionPositionedFirst, 0x0839cd00
 .global ResourceTransitionPositionedTarget

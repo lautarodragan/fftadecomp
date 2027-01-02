@@ -23,8 +23,8 @@ typedef struct {
 } AnimationState;
 
 extern u16 CountVisibleListRows(AnimationState *state);
-extern s32 func_08142950(s32 value, s32 divisor);
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern s32 __modsi3(s32 value, s32 divisor);
+extern void CpuSet(const void *source, void *destination, u32 control);
 
 /* Target [0x08040DA4, 0x08040E14), 112 bytes.
  */
@@ -39,8 +39,8 @@ void func_08040DA4(AnimationState *state, u16 frame)
         u32 copyHalfwords = width;
 
         do {
-        frame = func_08142950(frame, state->factor * 2);
-        func_0814186C(state->source + width * frame, destination,
+        frame = __modsi3(frame, state->factor * 2);
+        CpuSet(state->source + width * frame, destination,
                       copyHalfwords & 0x1FFFFF);
         destination += state->step;
         rows--;

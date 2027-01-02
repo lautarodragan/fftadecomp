@@ -16,10 +16,10 @@ struct BattleStateView {
     u8 unknown_0022[52];
     u8 first, second, third, fourth;
 };
-extern struct BattleStateView gBattleState;
-extern u8 gCurrentCopiedState[512];
-extern ClearRoutine const gClearRoutine;
-extern CopyRoutine const gCopyRoutine;
+extern struct BattleStateView gDisplayRegisters;
+extern u8 gPaletteBuffer[512];
+extern ClearRoutine const gClearBytes;
+extern CopyRoutine const gCopyBytes;
 extern void *AllocateSnapshot(u32 size);
 extern void CallClear(void *,u32,ClearRoutine);
 extern void CallCopy(void *,const void *,u32,CopyRoutine);
@@ -32,14 +32,14 @@ struct BattleStateSnapshot *CreateBattleStateSnapshot(u8 mode)
 {
     struct BattleStateSnapshot *snapshot = AllocateSnapshot(1748);
     CopyRoutine const *copy_cell;
-    CallClear(snapshot,1748,gClearRoutine);
-    snapshot->saved_halfword = gBattleState.halfword;
-    snapshot->saved_first = gBattleState.first;
-    snapshot->saved_second = gBattleState.second;
-    snapshot->saved_third = gBattleState.third;
-    snapshot->saved_fourth = gBattleState.fourth;
-    gBattleState.first_reset = 0;
-    gBattleState.second_reset = 0;
+    CallClear(snapshot,1748,gClearBytes);
+    snapshot->saved_halfword = gDisplayRegisters.halfword;
+    snapshot->saved_first = gDisplayRegisters.first;
+    snapshot->saved_second = gDisplayRegisters.second;
+    snapshot->saved_third = gDisplayRegisters.third;
+    snapshot->saved_fourth = gDisplayRegisters.fourth;
+    gDisplayRegisters.first_reset = 0;
+    gDisplayRegisters.second_reset = 0;
     snapshot->mode = mode & ~128u;
     if (snapshot->mode == 0) {
         if (mode & 128)
@@ -52,7 +52,7 @@ struct BattleStateSnapshot *CreateBattleStateSnapshot(u8 mode)
         else
             InitializeOtherMode(snapshot->operation_state);
     }
-    copy_cell = &gCopyRoutine;
-    CallCopy(snapshot->copied_state,gCurrentCopiedState,512,*copy_cell);
+    copy_cell = &gCopyBytes;
+    CallCopy(snapshot->copied_state,gPaletteBuffer,512,*copy_cell);
     return snapshot;
 }

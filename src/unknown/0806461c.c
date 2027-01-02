@@ -14,12 +14,12 @@ struct LinkStatus {
 };
 struct LinkMessage { u16 unknown0, code, payload; };
 extern struct ExchangeState *gExchangeState;
-extern struct LinkStatus gLinkStatus;
-extern struct LinkMessage gLinkReceive, gLinkTransmit;
+extern struct LinkStatus gLink;
+extern struct LinkMessage gLinkMessageIn, gLinkMessageOut;
 
 void AdvanceExchangeConfirmation(void)
 {
-    if (gLinkStatus.interrupt != 0 || (gLinkStatus.elapsed > 20 && gLinkStatus.type != 3)) {
+    if (gLink.interrupt != 0 || (gLink.elapsed > 20 && gLink.type != 3)) {
         struct ExchangeState *state = gExchangeState;
         if (state->flags & 32) {
             state->flags &= ~32u;
@@ -37,10 +37,10 @@ void AdvanceExchangeConfirmation(void)
         state->stage = 54;
     }
     {
-    struct LinkMessage *message = &gLinkReceive;
+    struct LinkMessage *message = &gLinkMessageIn;
     struct ExchangeState *state = gExchangeState;
     if (message->code == state->code)
-        state->acknowledgments[(gLinkStatus.flags & 8) != 0] = message->payload;
+        state->acknowledgments[(gLink.flags & 8) != 0] = message->payload;
     }
     {
     struct ExchangeState *state = gExchangeState;
@@ -48,10 +48,10 @@ void AdvanceExchangeConfirmation(void)
         if (state->delay == 0) {
             state->acknowledgments[1] = 0;
             state->acknowledgments[0] = 0;
-            gLinkTransmit.payload = 0;
-            gLinkTransmit.code = 0;
-            gLinkReceive.payload = 0;
-            gLinkReceive.code = 0;
+            gLinkMessageOut.payload = 0;
+            gLinkMessageOut.code = 0;
+            gLinkMessageIn.payload = 0;
+            gLinkMessageIn.code = 0;
             state->stage = state->continuations[--state->depth];
             state->flags &= ~32u;
             return;
@@ -59,11 +59,11 @@ void AdvanceExchangeConfirmation(void)
         state->delay--;
     }
     }
-    gLinkStatus.pacing = 22;
+    gLink.pacing = 22;
     {
-    struct LinkMessage *message = &gLinkTransmit;
+    struct LinkMessage *message = &gLinkMessageOut;
     struct ExchangeState *state = gExchangeState;
     message->code = state->code;
-    message->payload = state->acknowledgments[(gLinkStatus.flags & 8) == 0];
+    message->payload = state->acknowledgments[(gLink.flags & 8) == 0];
     }
 }

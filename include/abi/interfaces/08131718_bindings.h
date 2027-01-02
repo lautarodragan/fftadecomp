@@ -12,5 +12,5 @@ struct EffectRandomContext {
 typedef char target_offset[(OFFSET_OF(struct EffectRandomContext,target)==4)?1:-1];
 typedef char flags_offset[(OFFSET_OF(struct EffectRandomContext,flags)==38)?1:-1];
 typedef char target_value_offset[(OFFSET_OF(struct TargetByte10View,value)==10)?1:-1];
-extern u32 EffectNextRandom(void);
-extern s32 EffectSignedRemainder(s32 numerator, s32 denominator);
+extern u32 NextRandom(void);
+extern s32 __modsi3(s32 numerator, s32 denominator);

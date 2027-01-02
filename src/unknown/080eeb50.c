@@ -1,5 +1,5 @@
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 
 typedef struct TaskNode TaskNode;
 struct SequenceEvent {u16 phase,unknown02;void *owner;u8 unknown08[12];s16 definition;u16 variant;u8 unknown18[4];};
@@ -17,12 +17,12 @@ extern TaskNode * CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
 extern TaskNode * CreateDefinitionPaletteTask(const void *,TaskNode *);
 extern TaskNode * CreateDefinitionObjectTask(u8,u8,u8,TaskNode *);
 extern void SetDefinitionObjectTaskPosition(TaskNode *,s16,s16,u16);
-extern u32 ReadDisplayLowMaskWord(u8);
+extern u32 GetFirstBlendTargetBit(u8);
 extern TaskNode * CreateDefinitionOverlayTask(u8,u16,u8,u8,const void *,TaskNode *);
 extern TaskNode * CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
 extern TaskNode * PollDefinitionPalette(TaskNode *);
 extern TaskNode * PollDefinitionAuxiliary(TaskNode *);
-extern u32 ReadDisplayHighMaskWord(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern TaskNode * PollAndReleaseDefinitionMotion(TaskNode *);
 extern TaskNode * PollDefinitionObjectTask(TaskNode *);
 extern const u8 gOpeningSequence[],gMotionRow[],gResourceRecord[],gAuxiliarySequence[],gPaletteSequence[],gObjectSequence[],gStageSequence[];
@@ -61,7 +61,7 @@ s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *parent,struct Sequenc
   work->first_object=CreateDefinitionObjectTask(0,0,0,parent);
   SetDefinitionObjectTaskPosition(work->first_object,work->x,work->y,32);
   SHADOW.winin_lo=63;
-  SHADOW.winout_lo=63&~ReadDisplayLowMaskWord(2);
+  SHADOW.winout_lo=63&~GetFirstBlendTargetBit(2);
   SHADOW.win0h_hi=0;
   SHADOW.win0h_lo=0;
   SHADOW.win0v_hi=0;
@@ -81,7 +81,7 @@ s32 AdvanceAuthoredOwnerCoordinateWindowSequence(TaskNode *parent,struct Sequenc
   if(work->palette!=0) break;
   work->auxiliary=PollDefinitionAuxiliary(work->auxiliary);
   if(work->auxiliary!=0) break;
-  SHADOW.display&=~ReadDisplayHighMaskWord(2);
+  SHADOW.display&=~GetBackgroundDisplayBit(2);
   SHADOW.display&=0xdfff;
   work->motion=PollAndReleaseDefinitionMotion(work->motion);
   if(work->motion!=0) break;

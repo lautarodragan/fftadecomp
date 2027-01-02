@@ -38,7 +38,7 @@ struct TwoStageActionWork {
 };
 typedef char TwoStageEventMustBe28[sizeof(struct TwoStageActionEvent)==28?1:-1];
 typedef char TwoStageWorkMustBe80[sizeof(struct TwoStageActionWork)==80?1:-1];
-extern u16 TwoStageDisplayFlags;
+extern u16 gDisplayRegisters;
 extern TaskNode *CreateTwoStageInitial(void *,const void *,u8,u8,const s16 *,TaskNode *);
 extern void CleanupTwoStageInputs(void);
 extern TaskNode *PollTwoStageInitial(TaskNode *);
@@ -48,7 +48,7 @@ extern u32 CountTwoStageRecordEntries(void *);
 extern void SetTwoStageActorParameter(void *,u8);
 extern void PositionTwoStageDisplay(u8,u8,u8,s32,s32);
 extern TaskNode *CreateTwoStageDisplayEffect(u8,const void *,u16,u8);
-extern u32 TwoStageDisplayFlagMask(u8);
+extern u32 GetBackgroundDisplayBit(u8);
 extern TaskNode *CreateTwoStageSequence(const void *,TaskNode *);
 extern TaskNode *CreateTwoStageProjected(s32,s32,s32,u32,u32,void *,const void *,TaskNode *);
 extern TaskNode *CreateTwoStageStage(const void *,u8,u16,u16,TaskNode *);
@@ -66,7 +66,7 @@ extern u32 AuthorizeTwoStageTargets(void *,u8,u16,TaskNode *);
 extern u32 PollTwoStageChildren(TaskNode **,u8);
 extern void *GetTwoStageTarget(void *,u8);
 extern u32 TwoStageTargetChild(TaskNode *,struct TwoStageActionEvent *,void *);
-extern TaskNode *CreateTwoStageTask(u32 (*)(TaskNode *,struct TwoStageActionEvent *,void *),u32,struct TwoStageActionEvent *,TaskNode *);
+extern TaskNode *CreateTask(u32 (*)(TaskNode *,struct TwoStageActionEvent *,void *),u32,struct TwoStageActionEvent *,TaskNode *);
 extern TaskNode *CreateTwoStageMotion(void *,const void *,u8,u16,u16,TaskNode *,u16);
 extern TaskNode *PollTwoStageMotion(TaskNode *);
 
@@ -106,11 +106,11 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
         {
             u32 mask;
             u32 control;
-            mask=TwoStageDisplayFlagMask(2);
-            control=TwoStageDisplayFlags;
+            mask=GetBackgroundDisplayBit(2);
+            control=gDisplayRegisters;
             /* Original OR destructively updates this freshly read halfword. */
             control|=mask;
-            TwoStageDisplayFlags=control;
+            gDisplayRegisters=control;
         }
         work->sequence=CreateTwoStageSequence((const void *)ADDRESS_0894D90C,task);
         work->projected=CreateTwoStageProjected(work->x,work->y,0,1,1,
@@ -127,8 +127,8 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
         if(sequence!=0) break;
         {
             u32 mask;
-            mask=TwoStageDisplayFlagMask(2);
-            TwoStageDisplayFlags&=~mask;
+            mask=GetBackgroundDisplayBit(2);
+            gDisplayRegisters&=~mask;
         }
         /* Both zero arguments are the actual full-width completed handle. */
         work->actor_sequence=CreateTwoStageActorSequence(work->record,&work->actor,148,1,
@@ -154,11 +154,11 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
         {
             u32 mask;
             u32 control;
-            mask=TwoStageDisplayFlagMask(3);
-            control=TwoStageDisplayFlags;
+            mask=GetBackgroundDisplayBit(3);
+            control=gDisplayRegisters;
             /* Original OR destructively updates this freshly read halfword. */
             control|=mask;
-            TwoStageDisplayFlags=control;
+            gDisplayRegisters=control;
         }
         work->sequence=CreateTwoStageSequence((const void *)ADDRESS_0894D91C,task);
         SetTwoStageSequenceOption(work->sequence,8,255);
@@ -175,8 +175,8 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
         if(work->sequence!=0) break;
         {
             u32 mask;
-            mask=TwoStageDisplayFlagMask(3);
-            TwoStageDisplayFlags&=~mask;
+            mask=GetBackgroundDisplayBit(3);
+            gDisplayRegisters&=~mask;
         }
         work->timed_sequence=PollTwoStageTimedSequence(work->timed_sequence);
         if(work->timed_sequence!=0) break;
@@ -200,7 +200,7 @@ u32 AdvanceTwoStageActorTargetSequence(TaskNode *task,struct TwoStageActionEvent
         if(work->delay!=0) break;
         child_event.ordinal=work->timer_ordinal;
         child_event.record=GetTwoStageTarget(work->record,(u8)work->timer_ordinal);
-        child=CreateTwoStageTask(TwoStageTargetChild,36,&child_event,task);
+        child=CreateTask(TwoStageTargetChild,36,&child_event,task);
         byte_offset=(u32)work->timer_ordinal<<2;
         destination=(TaskNode **)((u8 *)children+byte_offset);
         *destination=child;

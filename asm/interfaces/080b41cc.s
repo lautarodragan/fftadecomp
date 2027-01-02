@@ -10,5 +10,5 @@
 .thumb_set QueryCallback, 0x080a95ed
 .global UnitField27HasBit15
 .thumb_set UnitField27HasBit15, 0x080c8241
-.global gClearMemory
-.set gClearMemory, 0x0836d4b8
+.global gClearBytes
+.set gClearBytes, 0x0836d4b8

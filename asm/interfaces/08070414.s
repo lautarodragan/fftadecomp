@@ -1,29 +1,15 @@
 .syntax unified
 .thumb
-.global AdvanceRosterTaskGroup
-.thumb_set AdvanceRosterTaskGroup, 0x080069f5
-.global AttachRosterContinuation
-.thumb_set AttachRosterContinuation, 0x08006add
-.global ClearRosterTaskGroup
-.thumb_set ClearRosterTaskGroup, 0x08006b5d
 .global CompactPersistentRoster
 .thumb_set CompactPersistentRoster, 0x080891bd
 .global ConfigureRosterLayout
 .thumb_set ConfigureRosterLayout, 0x080712d1
-.global CopyRosterBytes
-.thumb_set CopyRosterBytes, 0x081443fd
 .global EnableRosterInterruptState
 .thumb_set EnableRosterInterruptState, 0x08089c85
 .global InitializeRosterDisplay
 .thumb_set InitializeRosterDisplay, 0x08087161
 .global InitializeRosterDisplayLists
 .thumb_set InitializeRosterDisplayLists, 0x08087301
-.global InitializeRosterTaskGroup
-.thumb_set InitializeRosterTaskGroup, 0x08006a7d
-.global RemoveRosterContinuation
-.thumb_set RemoveRosterContinuation, 0x08006b8d
-.global RequestRosterReturnScene
-.thumb_set RequestRosterReturnScene, 0x08003935
 .global ResetRosterInterruptState
 .thumb_set ResetRosterInterruptState, 0x08089c4d
 .global ResetRosterObjectRange
@@ -56,11 +42,7 @@
 .set gRosterPrimaryGroup, 0x03002730
 .global gRosterSceneRoot
 .set gRosterSceneRoot, 0x03002818
-.global gRosterSecondaryGroup
-.set gRosterSecondaryGroup, 0x03000880
 .global gRosterTaskMemory
 .set gRosterTaskMemory, 0x03000910
 .global gRosterTaskStates
 .set gRosterTaskStates, 0x03000ec0
-.global gRosterWorkingRegion
-.set gRosterWorkingRegion, 0x03000940

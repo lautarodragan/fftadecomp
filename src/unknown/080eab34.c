@@ -32,9 +32,9 @@ void func_080D7220(const void *record, u8 bank, u8 layer,
                    s16 x, s16 y, u16 flags);
 void *func_080D3E9C(const void *record, void *parent);
 void *func_080D3F08(void *child);
-s32 func_08007A4C(u8 angle);
-void func_08003508(s16 coordinate, u8 layer);
-void func_08003558(s16 coordinate, u8 layer);
+s32 Sin(u8 angle);
+void SetBackgroundScrollX(s16 coordinate, u8 layer);
+void SetBackgroundScrollY(s16 coordinate, u8 layer);
 
 u32 func_080EAB34(void *task, void *descriptor, void *payload)
 {
@@ -55,14 +55,14 @@ u32 func_080EAB34(void *task, void *descriptor, void *payload)
     case 0x100:
         state->child = func_080D3F08(state->child);
         state->counter++;
-        wave_offset = (s16)func_08007A4C(state->angle) >> 4;
+        wave_offset = (s16)Sin(state->angle) >> 4;
         state->angle += state->angle_step;
         state->x -= 332;
         state->y -= 166;
         x = state->x >> 8;
         y = state->y >> 8;
-        func_08003508(x - wave_offset, 3);
-        func_08003558(y, 3);
+        SetBackgroundScrollX(x - wave_offset, 3);
+        SetBackgroundScrollY(y, 3);
         break;
     }
     return 0;

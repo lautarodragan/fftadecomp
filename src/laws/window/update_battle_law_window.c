@@ -61,11 +61,11 @@ typedef struct Panel0802F560 {
 
 extern Panel0802F560 *gLawWindow;
 extern Root0802F560 g_state_02000000;
-extern Menu0802F560 g_state_0200F390;
+extern Menu0802F560 gTitleResult;
 extern const ItemEntry0802F560 gLaws[];
-extern Input0802F560 data_03000000;
-extern Map0802F560 data_030008B0;
-extern Map0802F560 data_03000990;
+extern Input0802F560 gKeys;
+extern Map0802F560 gBackground2;
+extern Map0802F560 gBackground3;
 
 extern void DrawLawWindowText(void);
 extern void CloseLawWindow(void);
@@ -91,10 +91,10 @@ extern void SetDialogConfirmKeys(u16 value);
 extern u16 UpdateDialog(void);
 extern s8 GetDialogChoice(void);
 extern void UseLawCard(void);
-extern void func_08141540(u16 sound);
-extern void func_08141570(s32 player, u16 sound);
+extern void PlaySound(u16 sound);
+extern void PlaySoundOn(s32 player, u16 sound);
 extern void StartLawWindowClosing(void);
-extern void func_080023D0(void *input);
+extern void CancelKeyRepeat(void *input);
 extern void DrawLawWindowCursor(u8 update);
 extern void OpenHelpDialog(void *state, u16 recommended, Map0802F560 *first,
                           Map0802F560 *second);
@@ -138,14 +138,14 @@ s16 UpdateBattleLawWindow(void)
         break;
     case 9:
         gLawWindow->card_list_open = 1;
-        func_0802542C(g_state_0200F390.sound);
-        g_control_flags_03000940.winout_lo = 0x1F;
-        g_control_flags_03000940.winin_lo = 0x3F;
-        g_control_flags_03000940.win0h_hi = 0x88;
-        g_control_flags_03000940.win0v_hi = 0x30;
-        g_control_flags_03000940.win0h_lo = 0xF8;
-        g_control_flags_03000940.win0v_lo = 0x90;
-        g_control_flags_03000940.display |= 0x2000;
+        func_0802542C(gTitleResult.sound);
+        gDisplayRegisters.winout_lo = 0x1F;
+        gDisplayRegisters.winin_lo = 0x3F;
+        gDisplayRegisters.win0h_hi = 0x88;
+        gDisplayRegisters.win0v_hi = 0x30;
+        gDisplayRegisters.win0h_lo = 0xF8;
+        gDisplayRegisters.win0v_lo = 0x90;
+        gDisplayRegisters.display |= 0x2000;
         gLawWindow->state = 10;
         break;
     case 10:
@@ -220,9 +220,9 @@ s16 UpdateBattleLawWindow(void)
         gLawWindow->state = gLawWindow->next_state;
         break;
     case 15:
-        g_control_flags_03000940.win0v_hi = 0x50;
-        StartDialog(gLawWindow->text_state, 1, 8, &data_030008B0,
-                      &data_03000990, 2, 2, 0x18, 4, 0x3A0);
+        gDisplayRegisters.win0v_hi = 0x50;
+        StartDialog(gLawWindow->text_state, 1, 8, &gBackground2,
+                      &gBackground3, 2, 2, 0x18, 4, 0x3A0);
         SetDialogConfirmKeys(2);
         gLawWindow->state = 0x10;
         DrawAddedLawName();
@@ -245,7 +245,7 @@ s16 UpdateBattleLawWindow(void)
                     gLawWindow->next_state = 0xC;
                     gLawWindow->state = 7;
                 }
-                g_control_flags_03000940.win0v_hi = 0x30;
+                gDisplayRegisters.win0v_hi = 0x30;
             }
         }
         break;
@@ -256,8 +256,8 @@ s16 UpdateBattleLawWindow(void)
         gLawWindow->state = 4;
         break;
     case 5:
-        pressed = data_03000000.pressed;
-        repeated = data_03000000.repeated;
+        pressed = gKeys.pressed;
+        repeated = gKeys.repeated;
         gLawWindow->card_list_open = 0;
         if (pressed & 4) {
             item = g_state_02000000.laws[gLawWindow->row];
@@ -265,15 +265,15 @@ s16 UpdateBattleLawWindow(void)
              * 0x0802F910 for both of its paths, and one sound call at
              * 0x0802F938 serves two tests. */
             if (item == 0)
-                func_08141570(1, 0x6B);
+                PlaySoundOn(1, 0x6B);
             else if (gLawWindow->column == 0)
                 gLawWindow->state = 0x11;
             else if ((gLaws + item)->recommended == 0)
-                func_08141570(1, 0x6B);
+                PlaySoundOn(1, 0x6B);
             else
                 gLawWindow->state = 0x11;
         } else if (pressed & 1) {
-            func_08141540(0x64);
+            PlaySound(0x64);
             if (gLawWindow->cards_usable) {
                 gLawWindow->width_step = 0;
                 gLawWindow->state = 7;
@@ -286,7 +286,7 @@ s16 UpdateBattleLawWindow(void)
                 break;
             }
         } else if (pressed & 2) {
-            func_08141570(1, 0x69);
+            PlaySoundOn(1, 0x69);
             StartLawWindowClosing();
             gLawWindow->row = -1;
             gLawWindow->state = 4;
@@ -299,19 +299,19 @@ s16 UpdateBattleLawWindow(void)
                     gLawWindow->draw.x = (gLawWindow->x - 1) * 8 + 2;
                 else
                     gLawWindow->draw.x = (gLawWindow->x + 11) * 8 + 6;
-                func_08141540(0x6D);
+                PlaySound(0x6D);
             }
             if (gLawWindow->height > 1) {
                 if (repeated & 0x80) {
-                    func_080023D0(&data_03000000);
-                    func_08141540(0x6D);
+                    CancelKeyRepeat(&gKeys);
+                    PlaySound(0x6D);
                     if (gLawWindow->row < gLawWindow->height - 1)
                         gLawWindow->row++;
                     else
                         gLawWindow->row = 0;
                 } else if (repeated & 0x40) {
-                    func_080023D0(&data_03000000);
-                    func_08141540(0x6D);
+                    CancelKeyRepeat(&gKeys);
+                    PlaySound(0x6D);
                     if (gLawWindow->row > 0)
                         gLawWindow->row--;
                     else
@@ -325,15 +325,15 @@ s16 UpdateBattleLawWindow(void)
         recommended = g_state_02000000.laws[gLawWindow->row] + 0x4B8;
         if (gLawWindow->column != 0)
             recommended += 0x106;
-        g_control_flags_03000940.bldcnt_lo =
-            (g_control_flags_03000940.bldcnt_hi = 0);
-        g_control_flags_03000940.winout_lo = 0;
-        g_control_flags_03000940.winin_lo = 0;
-        g_control_flags_03000940.win0h_hi = (g_control_flags_03000940.win0v_hi = 0);
-        g_control_flags_03000940.win0h_lo = (g_control_flags_03000940.win0v_lo = 0);
-        g_control_flags_03000940.display &= 0xDFFF;
-        OpenHelpDialog(gLawWindow->text_state, recommended, &data_030008B0,
-                      &data_03000990);
+        gDisplayRegisters.bldcnt_lo =
+            (gDisplayRegisters.bldcnt_hi = 0);
+        gDisplayRegisters.winout_lo = 0;
+        gDisplayRegisters.winin_lo = 0;
+        gDisplayRegisters.win0h_hi = (gDisplayRegisters.win0v_hi = 0);
+        gDisplayRegisters.win0h_lo = (gDisplayRegisters.win0v_lo = 0);
+        gDisplayRegisters.display &= 0xDFFF;
+        OpenHelpDialog(gLawWindow->text_state, recommended, &gBackground2,
+                      &gBackground3);
         DrawLawWindowCursor(0);
         gLawWindow->state = 0x12;
         break;

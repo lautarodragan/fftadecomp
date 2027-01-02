@@ -6,8 +6,6 @@
 .set data_0600CC00, 0x0600cc00
 .global data_083A2E70
 .set data_083A2E70, 0x083a2e70
-.global func_08005B6C
-.thumb_set func_08005B6C, 0x08005b6d
 .global GetMapPixelBounds
 .thumb_set GetMapPixelBounds, 0x0801cae1
 .global func_080D38B4

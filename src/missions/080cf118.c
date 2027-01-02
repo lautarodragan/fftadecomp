@@ -78,7 +78,7 @@ typedef struct {
 extern MissionReferenceState gMissionReferenceState __asm__("g_state_02000000");
 extern const MissionDefinitionReferenceView gMissionDefinitionRules[] __asm__("g_table_0855AE4C");
 extern MissionAssignedUnitView gMissionAssignedUnits[MISSION_UNIT_RECORD_COUNT] __asm__("g_state_02000080");
-extern void (*gMissionReferenceClearCallbacks[])(void *, u32) __asm__("g_callbacks_0836D4B8");
+extern void (*gClearBytes[])(void *, u32);
 
 void ClearMissionRecordReferences(MissionRecordReferenceView *mission, u8 enabled) __asm__("func_080CF118");
 void ClearMissionRecordReferences(MissionRecordReferenceView *mission, u8 enabled)
@@ -99,12 +99,12 @@ void ClearMissionRecordReferences(MissionRecordReferenceView *mission, u8 enable
                     if (enabled) {
                         if (metadata->encoded_requirement_36 == entry->requirement_code && (metadata->flags & 0x10) &&
                             !(cleared & 0x0F)) {
-                            gMissionReferenceClearCallbacks[0](entry, sizeof(*entry));
+                            gClearBytes[0](entry, sizeof(*entry));
                             cleared |= 0x0F;
                         }
                         if (metadata->encoded_requirement_37 == entry->requirement_code && (metadata->flags & 0x20) &&
                             !(cleared & 0xF0)) {
-                            gMissionReferenceClearCallbacks[0](entry, sizeof(*entry));
+                            gClearBytes[0](entry, sizeof(*entry));
                             cleared |= 0xF0;
                         }
                     }
@@ -138,6 +138,6 @@ void ClearMissionRecordReferences(MissionRecordReferenceView *mission, u8 enable
         record->secondary = 1;
         record->mission_id = 0;
         if (record->primary)
-            gMissionReferenceClearCallbacks[0](record, sizeof(*record));
+            gClearBytes[0](record, sizeof(*record));
     }
 }

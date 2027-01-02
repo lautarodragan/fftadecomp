@@ -6,12 +6,8 @@
 .thumb_set ClearDefinitionDisplay, 0x080d38b5
 .global CreateDefinitionAuxiliary
 .thumb_set CreateDefinitionAuxiliary, 0x080d3e9d
-.global CreateDefinitionChild
-.thumb_set CreateDefinitionChild, 0x08005b6d
 .global CreateDefinitionStartupRawCount
 .thumb_set CreateDefinitionStartupRawCount, 0x080e03f9
-.global GetDefinitionDisplayMask
-.thumb_set GetDefinitionDisplayMask, 0x080035a9
 .global GetDefinitionTargetCount
 .thumb_set GetDefinitionTargetCount, 0x080d8859
 .global GetDefinitionTargetRecord
@@ -24,7 +20,5 @@
 .thumb_set PollDefinitionTaskArray, 0x080e0571
 .global gDefinitionAuxiliarySequence
 .set gDefinitionAuxiliarySequence, 0x0894d690
-.global gDefinitionDisplayShadow
-.set gDefinitionDisplayShadow, 0x03000940
 .global gDefinitionStartupSequence
 .set gDefinitionStartupSequence, 0x08396884

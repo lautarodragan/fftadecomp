@@ -42,19 +42,19 @@ typedef struct {
     void *second;
 } State;
 
-extern Input data_03000000;
+extern Input gKeys;
 extern u8 data_03003862[];
-extern void func_0814186C(const void *source, void *destination, u32 control);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern void *func_080D3904(void);
 extern void ShowMapLayers(void);
-extern u32 func_08003A74(u32 packed);
-extern u32 func_08003A80(u32 packed);
-extern void func_080034B8(u16 control, u8 layer);
-extern void func_08003508(s16 coordinate, u8 layer);
-extern void func_08003558(s16 coordinate, u8 layer);
-extern u16 func_080035A8(u8 index);
-extern u16 func_080035D0(u8);
-extern void func_08003620(u8);
+extern u32 GetMapBaseBits(u32 packed);
+extern u32 GetTileBaseBits(u32 packed);
+extern void SetBackgroundControl(u16 control, u8 layer);
+extern void SetBackgroundScrollX(s16 coordinate, u8 layer);
+extern void SetBackgroundScrollY(s16 coordinate, u8 layer);
+extern u16 GetBackgroundDisplayBit(u8 index);
+extern u16 GetFirstBlendTargetBit(u8);
+extern void SetDisplayMode(u8);
 extern u8 IsCameraMoving(void);
 extern void GetCamera(u16 *x, u16 *y);
 extern u16 MoveCameraAtSpeed(s16 x, s16 y, u16 speed);
@@ -117,7 +117,7 @@ int func_081208C8(void *parent, TaskRequest *request, State *state)
     case 1:
         break;
     case 0x100:
-        if (data_03000000.pressed & 0x100) {
+        if (gKeys.pressed & 0x100) {
             request->phase = 0x106;
             break;
         }
@@ -139,29 +139,29 @@ int func_081208C8(void *parent, TaskRequest *request, State *state)
             ready = 0;
         if (!ready)
             break;
-        func_0814186C(data_03003862, state->saved, 0x5F);
-        func_0814186C(func_080D3904(), data_03003862, 0x5F);
-        func_080034B8(func_08003A74(0x06005800) | func_08003A80(0x06008000), 2);
-        func_08003508(0, 2);
-        func_08003558(0, 2);
-        g_control_flags_03000940.display |= func_080035A8(2);
+        CpuSet(data_03003862, state->saved, 0x5F);
+        CpuSet(func_080D3904(), data_03003862, 0x5F);
+        SetBackgroundControl(GetMapBaseBits(0x06005800) | GetTileBaseBits(0x06008000), 2);
+        SetBackgroundScrollX(0, 2);
+        SetBackgroundScrollY(0, 2);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(2);
         request->phase++;
         break;
     case 0x102:
         request->phase++;
         break;
     case 0x103:
-        if (!(data_03000000.held & 1))
+        if (!(gKeys.held & 1))
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
-        func_08003620(0);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
+        SetDisplayMode(0);
         request->phase++;
         break;
     case 0x104:
         MoveCameraAtSpeed(state->x, state->y, 4);
-        func_0814186C(state->saved, data_03003862, 0x5F);
+        CpuSet(state->saved, data_03003862, 0x5F);
         ShowMapLayers();
-        g_control_flags_03000940.display &= 0xDFFF;
+        gDisplayRegisters.display &= 0xDFFF;
         request->phase++;
         break;
     case 0x105:
@@ -177,25 +177,25 @@ int func_081208C8(void *parent, TaskRequest *request, State *state)
         break;
     case 0x106:
         state->window = func_080DAD94(120, 80, 0, parent);
-        g_control_flags_03000940.winin_lo = 0x3F & ~(func_080035D0(1) | func_080035D0(0));
-        g_control_flags_03000940.winin_hi = 0x3F & ~(func_080035D0(1) | func_080035D0(0));
-        g_control_flags_03000940.winout_lo = 0x3F;
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 0xFF;
-        g_control_flags_03000940.win1h_hi = 0;
-        g_control_flags_03000940.win1h_lo = 0;
-        g_control_flags_03000940.win1v_hi = 0;
-        g_control_flags_03000940.win1v_lo = 0xFF;
-        g_control_flags_03000940.display |= 0x6000;
+        gDisplayRegisters.winin_lo = 0x3F & ~(GetFirstBlendTargetBit(1) | GetFirstBlendTargetBit(0));
+        gDisplayRegisters.winin_hi = 0x3F & ~(GetFirstBlendTargetBit(1) | GetFirstBlendTargetBit(0));
+        gDisplayRegisters.winout_lo = 0x3F;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 0xFF;
+        gDisplayRegisters.win1h_hi = 0;
+        gDisplayRegisters.win1h_lo = 0;
+        gDisplayRegisters.win1v_hi = 0;
+        gDisplayRegisters.win1v_lo = 0xFF;
+        gDisplayRegisters.display |= 0x6000;
         request->phase++;
         break;
     case 0x107:
         state->window = func_080DAE44(state->window);
         if (state->window)
             break;
-        g_control_flags_03000940.display &= 0x9FFF;
+        gDisplayRegisters.display &= 0x9FFF;
         request->phase = 2;
         break;
     }

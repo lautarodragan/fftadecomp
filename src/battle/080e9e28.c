@@ -5,7 +5,7 @@ struct PaletteMotionWork {u8 effect_variant,delay,variant,record_flag7;u32 unkno
 extern TaskNode *CreateDefinitionEffectTask(void *,const void *,u8,u32,const void *,TaskNode *);
 extern void FinishDefinitionSequence(void);
 extern TaskNode *PollDefinitionEffectTask(TaskNode *);
-extern void *FillSequenceBytes(void *,s32,u32);
+extern void *memset(void *,s32,u32);
 extern u32 CountDefinitionTargets(void *,u16);
 extern void *GetDefinitionTargetRecord(void *,u32);
 extern void *ReadOptionalDefinitionObjectCell(const void *);
@@ -15,7 +15,7 @@ extern TaskNode *CreateDefinitionRecordMotion(void *,const void *,u8,u16,u16,Tas
 struct AffineChildWork;
 typedef s32 (*AffineChildCallback)(TaskNode *, struct AffineChildEvent *, struct AffineChildWork *);
 extern s32 StepDefinitionAffineScaleChild(TaskNode *,struct AffineChildEvent *,struct AffineChildWork *) __asm__("func_080E9BDC");
-extern TaskNode *CreateDefinitionTask(AffineChildCallback,u16,const void *,TaskNode *);
+extern TaskNode *CreateTask(AffineChildCallback,u16,const void *,TaskNode *);
 extern u32 TestDefinitionRecordFlag7(const void *) __asm__("TestEquipmentRecordFlag7");
 extern TaskNode *CreateDefinitionStageTask(const void *,u8,u16,u8,TaskNode *);
 extern TaskNode *CreateDefinitionPaletteTask(const void *,TaskNode *);
@@ -24,7 +24,7 @@ extern TaskNode *CreateDefinitionAuxiliaryTask(const void *,TaskNode *);
 extern TaskNode *PollDefinitionAuxiliary(TaskNode *);
 extern TaskNode *PollDefinitionPalette(TaskNode *);
 extern void ReleasePositionedDefinitionTask(TaskNode *);
-extern void RemoveCurrentGroupTask(TaskNode *);
+extern void DestroyTask(TaskNode *);
 extern u32 GetSpriteOrder(void *);
 extern void SetSpriteOrder(void *,s16);
 extern void ReleaseDefinitionPalette(TaskNode *);
@@ -89,7 +89,7 @@ s32 StepPaletteMotionAndAffineEffect(TaskNode *parent,struct PaletteMotionEvent 
   u32 opening_snapshot;
   void *record;u32 effect_variant,motion_index,stage_index,flag;s32 motion_parameter,x,y;
 
-  FillSequenceBytes(fill,0,3);
+  memset(fill,0,3);
   opening_task=PollDefinitionEffectTask(work->opening_task);
   opening_snapshot=(u32)opening_task;
   work->opening_task=opening_task;if(opening_task!=0)break;
@@ -103,7 +103,7 @@ s32 StepPaletteMotionAndAffineEffect(TaskNode *parent,struct PaletteMotionEvent 
   work->record_motion_task=CreateDefinitionRecordMotion(record,gMotionSequences[motion_index],12,motion_parameter,4,parent,120);
   affine_child.effect_variant=work->effect_variant;if(work->effect_variant==2)affine_child.effect_variant=opening_snapshot;
   affine_child.record=record;
-  work->affine_child=CreateDefinitionTask(StepDefinitionAffineScaleChild,80,&affine_child,parent);
+  work->affine_child=CreateTask(StepDefinitionAffineScaleChild,80,&affine_child,parent);
   flag=TestDefinitionRecordFlag7(record);work->record_flag7=flag;
   stage_index=work->effect_variant;if(stage_index==2)stage_index=0;
   if((u8)flag==0)stage_index=2;
@@ -140,7 +140,7 @@ s32 StepPaletteMotionAndAffineEffect(TaskNode *parent,struct PaletteMotionEvent 
   s32 x,y;
 
   offsets_base=offsets_address;
-  FillSequenceBytes((void *)offsets_base,0,3);
+  memset((void *)offsets_base,0,3);
   if(work->delay!=0 && --work->delay!=0)break;
   work->auxiliary_task=PollDefinitionAuxiliary(work->auxiliary_task);if(work->auxiliary_task!=0)break;
   work->transition_palette_task=PollDefinitionPalette(work->transition_palette_task);if(work->transition_palette_task!=0)break;
@@ -150,7 +150,7 @@ s32 StepPaletteMotionAndAffineEffect(TaskNode *parent,struct PaletteMotionEvent 
   x=work->x;
   y=(s16)((s8)*(u8 *)(offsets_base+work->effect_variant)+(u16)work->y);
   work->positioned_task=CreatePositionedDefinitionTask(x,y,0,1,1,&work->positioned_object,gPositionSequences1[work->effect_variant],parent);
-  RemoveCurrentGroupTask(work->affine_child);work->affine_child=cleared;
+  DestroyTask(work->affine_child);work->affine_child=cleared;
   work->delay=10;++event->phase;break;
  }
  case PALETTE_MOTION_WAIT_EXTRA_POSITION_DELAY:

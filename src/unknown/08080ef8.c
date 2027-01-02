@@ -9,7 +9,7 @@
 
 extern u16 data_02003CB0[];
 extern u16 data_0600C560[];
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern void func_080CB9E0(void *, u32);
 extern u32 func_080CBA14(u8);
 extern u16 *func_0808B8E4(u32, u32, s32, s32);
@@ -26,10 +26,10 @@ void func_08080EF8(void *unused, u8 index)
 
     *source = 0;
     tiles = data_0600C560;
-    func_0814186C(source, tiles, 0x010002C0);
+    CpuSet(source, tiles, 0x010002C0);
     if (index != 0) {
         func_080CB9E0(buffer, index);
-        func_0814186C(buffer, tiles, 0x80);
+        CpuSet(buffer, tiles, 0x80);
         flags = func_080CBA14(index) << 12;
         func_0808B80C(8, func_0808B8E4(8, 1, 5, 2), 0x22B, 4, flags);
     }

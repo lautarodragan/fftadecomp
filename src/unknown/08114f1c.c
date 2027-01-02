@@ -39,7 +39,7 @@ typedef struct {
 
 extern const u8 data_083A38D8[], data_0894DC38[], data_088F46CC[], data_083A3978[];
 extern const WindowEntry data_083A38F0[];
-extern struct { u8 unknown_00[0xE2]; u16 color; } data_03003860;
+extern struct { u8 unknown_00[0xE2]; u16 color; } gPaletteBuffer;
 extern void *func_080D6098(s16, s16, u16, u8, u16, void *, const void *, void *);
 extern void *func_080D6134(void *);
 extern void *func_080D3E9C(const void *, void *);
@@ -47,14 +47,14 @@ extern void *func_080D3F08(void *);
 extern void func_080D3F84(void *, int, int);
 extern void func_080D7220(const void *, int, int, int, int, int);
 extern void *func_080DAB84(int, s16, s16, void *);
-extern u32 func_080035D0(int);
-extern u32 func_080035A8(int);
+extern u32 GetFirstBlendTargetBit(int);
+extern u32 GetBackgroundDisplayBit(int);
 extern void func_080DABB4(void *);
 extern void func_080DABC4(void *, s16, s16, s16, s16, int);
 extern void func_080D9B98(void *);
 extern void func_080DADFC(void *);
-extern void *func_08147A7C(int, int, int);
-extern void *func_081484CC(void *);
+extern void *FadePaletteToBlack(int, int, int);
+extern void *FreeFinishedPaletteEffect(void *);
 extern void *func_080DFD8C(const void *, int, int, int, void *);
 extern void *func_080D9B64(void *);
 
@@ -76,13 +76,13 @@ u32 func_08114F1C(void *task, Descriptor *descriptor, Payload *p)
             func_080D3F84(p->child, 24, 255);
             func_080D7220(data_088F46CC, 1, 3, 0, 0, 0);
             p->window = func_080DAB84(0, 0, 0, task);
-            g_control_flags_03000940.winin_lo = 63;
-            g_control_flags_03000940.winout_lo = 63 & ~func_080035D0(3);
-            g_control_flags_03000940.win0h_hi = 0;
-            g_control_flags_03000940.win0h_lo = 0;
-            g_control_flags_03000940.win0v_hi = 0;
-            g_control_flags_03000940.win0v_lo = 255;
-            g_control_flags_03000940.display |= 0x2000;
+            gDisplayRegisters.winin_lo = 63;
+            gDisplayRegisters.winout_lo = 63 & ~GetFirstBlendTargetBit(3);
+            gDisplayRegisters.win0h_hi = 0;
+            gDisplayRegisters.win0h_lo = 0;
+            gDisplayRegisters.win0v_hi = 0;
+            gDisplayRegisters.win0v_lo = 255;
+            gDisplayRegisters.display |= 0x2000;
             p->other = func_080DFD8C(data_083A3978, 1, 4, 0, task);
             ++descriptor->phase;
         }
@@ -94,8 +94,8 @@ u32 func_08114F1C(void *task, Descriptor *descriptor, Payload *p)
         p->delay++;
         if (i == 13)
             break;
-        data_03003860.color = 0x7F18;
-        p->effect = func_08147A7C(0x71, 1, 5);
+        gPaletteBuffer.color = 0x7F18;
+        p->effect = FadePaletteToBlack(0x71, 1, 5);
         p->x = data_083A38F0[p->index].x;
         p->y = data_083A38F0[p->index].y;
         p->width = data_083A38F0[p->index].width - 1;
@@ -110,15 +110,15 @@ u32 func_08114F1C(void *task, Descriptor *descriptor, Payload *p)
         break;
     case 0x102:
         p->delay++;
-        p->effect = func_081484CC(p->effect);
+        p->effect = FreeFinishedPaletteEffect(p->effect);
         if (p->effect)
             break;
         if (++p->index <= 12) {
             descriptor->phase = 0x101;
             break;
         }
-        g_control_flags_03000940.display &= ~func_080035A8(3);
-        g_control_flags_03000940.display &= 0xDFFF;
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
+        gDisplayRegisters.display &= 0xDFFF;
         ++descriptor->phase;
         break;
     case 0x103:
@@ -130,7 +130,7 @@ u32 func_08114F1C(void *task, Descriptor *descriptor, Payload *p)
             break;
         p->window = func_080D9B64(p->window);
         if (!p->window) {
-            g_control_flags_03000940.bldcnt_lo = 0;
+            gDisplayRegisters.bldcnt_lo = 0;
             descriptor->phase = 2;
         }
         break;

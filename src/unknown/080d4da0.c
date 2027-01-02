@@ -4,11 +4,11 @@
 void RemainingBand43_000D4DA0(u8 low, u8 high)
 {
     if (low != 255) {
-        g_control_flags_03000940.mosaic_lo &= 0xf0;
-        g_control_flags_03000940.mosaic_lo |= low;
+        gDisplayRegisters.mosaic_lo &= 0xf0;
+        gDisplayRegisters.mosaic_lo |= low;
     }
     if (high != 255) {
-        g_control_flags_03000940.mosaic_lo &= 0x0f;
-        g_control_flags_03000940.mosaic_lo |= (u32)high << 4;
+        gDisplayRegisters.mosaic_lo &= 0x0f;
+        gDisplayRegisters.mosaic_lo |= (u32)high << 4;
     }
 }

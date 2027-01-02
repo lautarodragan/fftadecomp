@@ -42,15 +42,15 @@ typedef void (*BufferInitializer08096BA0)(void *destination, u32 bytes);
 extern void *data_0200F4AC;
 extern State08096BA0 data_0200F4E8;
 extern State08096BA0 *data_0200F4A8;
-extern ScriptControl08096BA0 g_state_0200F390;
+extern ScriptControl08096BA0 gTitleResult;
 extern Units08096BA0 g_state_02000080;
-extern BufferInitializer08096BA0 g_callbacks_0836D4B8[];
+extern BufferInitializer08096BA0 gClearBytes[];
 
 extern void func_080BD02C(void);
 extern void func_080A925C(void);
 extern void func_080A94B8(void);
 extern void *func_08022840(u32 bytes);
-extern void *func_080070C8(void *storage, u32 bytes);
+extern void *InitializeHeap(void *storage, u32 bytes);
 extern void func_0808F770(void);
 extern void func_08096ED4(void);
 extern void *func_08096D7C(void);
@@ -64,7 +64,7 @@ static inline State08096BA0 *initialize_state(void *context)
 {
     State08096BA0 *state = &data_0200F4E8;
 
-    g_callbacks_0836D4B8[0](state, sizeof(*state));
+    gClearBytes[0](state, sizeof(*state));
     state->child = func_0809D428();
     state->context = context;
     state->count = 8;
@@ -108,16 +108,16 @@ void func_08096BA0(void)
     func_080A94B8();
     storage = &data_0200F4AC;
     *storage = func_08022840(0x4500);
-    g_callbacks_0836D4B8[0](*storage, 0x4500);
-    func_080070C8(*storage, 0x4400);
+    gClearBytes[0](*storage, 0x4500);
+    InitializeHeap(*storage, 0x4400);
     func_0808F770();
     func_08096ED4();
     context = func_08096D7C();
     data_0200F4A8 = initialize_state(context);
 
-    if (!(g_state_0200F390.flags & 0x80))
+    if (!(gTitleResult.flags & 0x80))
         clear_unit_flags();
-    g_state_0200F390.flags |= 1;
+    gTitleResult.flags |= 1;
     func_080C7240();
     if (func_080C95A8(13))
         func_080C7260();

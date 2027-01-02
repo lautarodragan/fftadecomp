@@ -19,7 +19,7 @@ typedef struct {
 
 typedef struct DrawContext DrawContext;
 
-extern TileState data_030008B0;
+extern TileState gBackground2;
 extern const u8 *const g_table_085567F0[];
 extern const u8 data_08391784[];
 extern const u8 data_08391787[];
@@ -34,7 +34,7 @@ extern u8 func_08058608(u32 value);
 void SceneTaskDependency_0005843C(TileRun *run, DrawContext *context, u32 value,
     u8 secondary, u8 compact)
 {
-    u8 *tiles = data_030008B0.tiles + run->tile * 32;
+    u8 *tiles = gBackground2.tiles + run->tile * 32;
     u8 digits;
 
     ClearTextTiles(tiles, run->count * 4);

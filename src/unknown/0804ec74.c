@@ -36,7 +36,7 @@ typedef struct {
 } ResourceState;
 
 extern MenuState *data_0201F54C;
-extern GraphicsState data_03000990;
+extern GraphicsState gBackground3;
 extern ResourceState gTextContext;
 extern const u8 data_084C3798[];
 extern void ClearTextTiles(void *tiles, u16 count);
@@ -57,7 +57,7 @@ void func_0804EC74(void)
     ResourceEntry *entry;
 
     if (data_0201F54C->previous != data_0201F54C->selected) {
-        destination = data_03000990.tiles + 0x2800;
+        destination = gBackground3.tiles + 0x2800;
 
         data_0201F54C->previous = data_0201F54C->selected;
         if (data_0201F54C->selected <= 0) {

@@ -46,7 +46,7 @@ typedef struct {
 
 typedef void (*MenuCallback)(void *);
 extern MenuState *data_0200F428;
-extern GraphicsState data_030008B0;
+extern GraphicsState gBackground2;
 extern u8 data_0600B400[];
 typedef struct {
     u8 unknown_0000[0x2E64];
@@ -55,7 +55,7 @@ typedef struct {
 
 extern ValueState g_state_02000000;
 extern u32 CountCardTraderStock(void);
-extern void func_0814186C(const void *, void *, u32);
+extern void CpuSet(const void *, void *, u32);
 extern void InitializeMenuListForWindow(void *, const void *, u16, u16);
 extern void func_08054314(MenuList *list, u8 *buffer, u8 row, u8 value, u32 mode);
 extern void func_08053674(MenuList *list, u8 row, u8 selected, u8 value);
@@ -83,14 +83,14 @@ void func_0805262C(u16 position, u16 row)
 
     source = &fill;
     *source = 0;
-    func_0814186C(source, list->source,
+    CpuSet(source, list->source,
                   0x01000000 | (list->rows * list->columns * 2));
     data_0200F428->count = CountCardTraderStock();
     state = data_0200F428;
     window = state->window;
     resource = (u8 *)state + 0xD64;
     InitializeMenuListForWindow(window, resource,
-                  (s32)((u32)data_0600B400 - (u32)data_030008B0.tiles) / 32,
+                  (s32)((u32)data_0600B400 - (u32)gBackground2.tiles) / 32,
                   state->count);
     list->position = position;
     count = (u8)CountCardTraderStock() <= 7 ? (u8)CountCardTraderStock() : 7;

@@ -6,5 +6,3 @@
 .thumb_set GetMapBackdrop, 0x0801db99
 .global GetMapPaletteRange
 .thumb_set GetMapPaletteRange, 0x0801e6d5
-.global gScenePaletteBuffer
-.set gScenePaletteBuffer, 0x03003860

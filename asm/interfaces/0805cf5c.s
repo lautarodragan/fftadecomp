@@ -2,12 +2,8 @@
 .thumb
 .global AllocateMissionContext
 .thumb_set AllocateMissionContext, 0x08022841
-.global CommitMissionContinuation
-.thumb_set CommitMissionContinuation, 0x08009fd1
 .global ConfigureMissionRuntime
 .thumb_set ConfigureMissionRuntime, 0x08029e49
-.global DispatchMissionContinuation
-.thumb_set DispatchMissionContinuation, 0x08009afd
 .global FreeMissionContext
 .thumb_set FreeMissionContext, 0x08022855
 .global PollMissionContinuation
@@ -24,8 +20,6 @@
 .thumb_set StepMissionSelection, 0x0805d535
 .global StepMissionTransaction
 .thumb_set StepMissionTransaction, 0x0805eaa9
-.global gMissionClear
-.set gMissionClear, 0x0836d4b8
 .global gMissionSave
 .set gMissionSave, 0x02000000
 .global gMissionSelection
@@ -34,7 +28,3 @@
 .set gMissionSubtitle, 0x0851ba7a
 .global gMissionTitle
 .set gMissionTitle, 0x0851ba72
-.global gRuntimeInterface
-.set gRuntimeInterface, 0x030008b0
-.global gSceneActive
-.set gSceneActive, 0x0200f390

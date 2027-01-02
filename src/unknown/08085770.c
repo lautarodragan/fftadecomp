@@ -12,7 +12,7 @@ struct JobSelectionContext {
 extern struct JobSelectionContext *gJobSelectionContext;
 extern const u8 *const gJobNames[];
 extern u32 GetJobProperty(u8,u8,u8);
-extern void BiosCpuSet(const void *,void *,u32);
+extern void CpuSet(const void *,void *,u32);
 extern u16 DrawTextCentered(void *,const void *,const u8 *,u32,u32);
 extern u8 HasMasteredJobAbilities(const u8 *,u8);
 
@@ -28,7 +28,7 @@ void UpdateSelectedJobMasteryDisplay(u32 incoming_job,u32 row_flags)
         *fill_source = 0;
         {
             void *tiles = (void *)0x0600b4e0;
-            BiosCpuSet(fill_source,tiles,0x01000160);
+            CpuSet(fill_source,tiles,0x01000160);
             DrawTextCentered(gJobSelectionContext->render_context,tiles,text,row_flags == 0,12);
         }
     }

@@ -1,13 +1,7 @@
 .syntax unified
 .thumb
-.global NativeInputWords_03000000
-.set NativeInputWords_03000000, 0x03000000
 .global NativeMenuResourceRoot_03000E30
 .set NativeMenuResourceRoot_03000E30, 0x03000e30
-.global gRegistrationCopyBytes_03003860
-.set gRegistrationCopyBytes_03003860, 0x03003860
-.global gRegistrationGraphics_03000990
-.set gRegistrationGraphics_03000990, 0x03000990
 .global gRegistrationGraphics_0894EAF4
 .set gRegistrationGraphics_0894EAF4, 0x0894eaf4
 .global gRegistrationHalfwords_0894FF54
@@ -16,8 +10,6 @@
 .set gRegistrationLayout_0894EB80, 0x0894eb80
 .global gRegistrationNext_0200F28C
 .set gRegistrationNext_0200F28C, 0x0200f28c
-.global gRegistrationPrompt_03000E80
-.set gRegistrationPrompt_03000E80, 0x03000e80
 .global gRegistrationResourceBytes_030009E0
 .set gRegistrationResourceBytes_030009E0, 0x030009e0
 .global gRegistrationRoot_03002818

@@ -20,7 +20,5 @@
 .thumb_set SetSlotDisplay, 0x0806144d
 .global ShowMessage
 .thumb_set ShowMessage, 0x080610f9
-.global gKeys
-.set gKeys, 0x03000000
 .global gMissionContext
 .set gMissionContext, 0x0200f448

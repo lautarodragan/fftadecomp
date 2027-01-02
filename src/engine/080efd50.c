@@ -70,9 +70,9 @@ extern void *func_080D3E9C(const void *, void *);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
 extern void func_080E064C(InterpolationState *);
 extern u8 func_080E0690(InterpolationState *);
-extern u16 func_080035D0(u8);
-extern u16 func_080035A8(u8);
-extern u16 func_080035F8(u8);
+extern u16 GetFirstBlendTargetBit(u8);
+extern u16 GetBackgroundDisplayBit(u8);
+extern u16 GetFirstBlendTargetBit2(u8);
 extern void *func_080DFD8C(const void *, u8, u16, u16, void *);
 extern void *func_080D4704(const void *, void *);
 extern void func_080107D4(void *, s16, s16, u8);
@@ -94,7 +94,7 @@ extern void *func_080D9B64(void *);
 extern u8 func_080E0570(void **, u16);
 extern void *func_080DD4A4(void *, u8);
 extern u32 func_080EFCC0(void *, Command080EFD50 *, void *);
-extern void *func_08005B6C(Callback080EFD50, u16, Command080EFD50 *, void *);
+extern void *CreateTask(Callback080EFD50, u16, Command080EFD50 *, void *);
 
 u32 func_080EFD50(void *task, Command080EFD50 *command, State080EFD50 *state)
 {
@@ -134,13 +134,13 @@ u32 func_080EFD50(void *task, Command080EFD50 *command, State080EFD50 *state)
         func_080E0608(&state->x, 0xE8, 0x78, 0x5A);
         func_080E0608(&state->y, -12, 0x60, 0x5A);
         state->counter = 0x5A;
-        g_control_flags_03000940.winin_lo = 0x3F & ~func_080035D0(3);
-        g_control_flags_03000940.winout_lo = 0x3F & ~func_080035D0(2);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0xF0;
-        g_control_flags_03000940.win0v_hi = 0x90;
-        g_control_flags_03000940.win0v_lo = 0xA0;
-        g_control_flags_03000940.display |= 0x2000;
+        gDisplayRegisters.winin_lo = 0x3F & ~GetFirstBlendTargetBit(3);
+        gDisplayRegisters.winout_lo = 0x3F & ~GetFirstBlendTargetBit(2);
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0xF0;
+        gDisplayRegisters.win0v_hi = 0x90;
+        gDisplayRegisters.win0v_lo = 0xA0;
+        gDisplayRegisters.display |= 0x2000;
         state->script = func_080DFD8C(data_08399C30, 2, 7, 0, task);
         state->backdrop = func_080D4704(data_0894B128, task);
         command->phase++;
@@ -156,10 +156,10 @@ u32 func_080EFD50(void *task, Command080EFD50 *command, State080EFD50 *state)
         state->light = func_080DAB84(0, 0, 0, task);
         func_080DABB4(state->light);
         func_080E0608(&state->radius, 0, 0x9A, 0x3C);
-        g_control_flags_03000940.win0h_hi = 0;
-        g_control_flags_03000940.win0h_lo = 0;
-        g_control_flags_03000940.win0v_hi = 0;
-        g_control_flags_03000940.win0v_lo = 0xFF;
+        gDisplayRegisters.win0h_hi = 0;
+        gDisplayRegisters.win0h_lo = 0;
+        gDisplayRegisters.win0v_hi = 0;
+        gDisplayRegisters.win0v_lo = 0xFF;
         state->glows[0] = func_080D4704(data_08949464, task);
         state->glows[1] = func_080D4704(data_08949438, task);
         func_080DFDF4(state->script);
@@ -171,7 +171,7 @@ u32 func_080EFD50(void *task, Command080EFD50 *command, State080EFD50 *state)
         func_080D9B98(state->light);
         if (!func_080E0690(&state->radius))
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(3);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
         command->phase++;
         break;
     case 0x103:
@@ -180,17 +180,17 @@ u32 func_080EFD50(void *task, Command080EFD50 *command, State080EFD50 *state)
             break;
         func_080D49FC(1, 3, 0, 0x78, 0x60);
         state->window = func_080D4B64(1, data_088ED5D0, 0x288, 8);
-        g_control_flags_03000940.bldcnt_lo &= ~func_080035F8(3);
-        g_control_flags_03000940.bldcnt_hi |= func_080035F8(3);
-        g_control_flags_03000940.display &= 0xDFFF;
-        g_control_flags_03000940.display |= func_080035A8(3);
+        gDisplayRegisters.bldcnt_lo &= ~GetFirstBlendTargetBit2(3);
+        gDisplayRegisters.bldcnt_hi |= GetFirstBlendTargetBit2(3);
+        gDisplayRegisters.display &= 0xDFFF;
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(3);
         command->phase++;
         break;
     case 0x104:
         state->window = func_080D4D2C(state->window, 1);
         if (state->window != 0)
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(3);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(3);
         state->effect = func_080D6134(state->effect);
         if (state->effect != 0)
             break;
@@ -199,7 +199,7 @@ u32 func_080EFD50(void *task, Command080EFD50 *command, State080EFD50 *state)
             break;
         if (!func_080D48DC(state->glows, 2))
             break;
-        g_control_flags_03000940.display &= ~func_080035A8(2);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(2);
         state->backdrop = func_080D4774(state->backdrop);
         if (state->backdrop != 0)
             break;
@@ -226,7 +226,7 @@ u32 func_080EFD50(void *task, Command080EFD50 *command, State080EFD50 *state)
             ;
         descriptor.index = state->counter;
         descriptor.object = func_080DD4A4(state->object, state->counter);
-        state->children[index] = func_08005B6C(func_080EFCC0, 0x14, &descriptor, task);
+        state->children[index] = CreateTask(func_080EFCC0, 0x14, &descriptor, task);
         state->timer = 0x1E;
         if (++state->counter == state->count)
             command->phase++;

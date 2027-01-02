@@ -1,1 +1,1 @@
-extern unsigned run(unsigned);unsigned SceneRegisteredRoot_0000A5EC(void){return run(2);}
+extern unsigned RunBattleEvents(unsigned);unsigned SceneRegisteredRoot_0000A5EC(void){return RunBattleEvents(2);}

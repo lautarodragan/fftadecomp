@@ -18,7 +18,7 @@ typedef struct {
     s16 x;
     s16 y;
     u16 tile;
-    /* Passed as func_08001F34's variant, which it shifts into OAM attribute 2
+    /* Passed as DrawSprite's variant, which it shifts into OAM attribute 2
      * bits 10-11, the priority; 080902CC names it so. */
     u8 priority;
     u8 count;
@@ -74,22 +74,22 @@ extern s8 data_0200F49C;
 extern s8 data_0200F4A0;
 extern s8 data_0200F4A4;
 extern RequestNode data_0200F47C;
-extern TransferState data_030008B0;
+extern TransferState gBackground2;
 
 extern void func_08022854(u8 *object);
-extern void func_08141748(u16 interval);
+extern void FadeOutMusic(u16 interval);
 extern u8 *func_080CBABC(u32 index);
-extern void *func_08147D2C(u16 first, u16 count, u16 duration, const void *colors);
-extern void func_081416DC(u16 value);
-extern u32 func_081485D4(void *effect);
-extern void *func_081484CC(void *effect);
+extern void *FadePaletteToColors(u16 first, u16 count, u16 duration, const void *colors);
+extern void PlayMusic(u16 value);
+extern u32 IsPaletteEffectFinished(void *effect);
+extern void *FreeFinishedPaletteEffect(void *effect);
 /* u8, where src/08090264.c returns s32: both tested calls narrow the result
  * (lsls #24 at 0x0809122A, 0x0809123A); it returns 0 or 1, and the u8
  * retype of the callee stays identical. */
 extern u8 func_08090264(MotionState *state);
-extern u32 func_08002804(void);
-extern void func_08000B20(RequestNode *entry, u16 first, u32 second, u16 count);
-extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
+extern u32 NextRandom(void);
+extern void QueueDmaFill16(RequestNode *entry, u16 first, u32 second, u16 count);
+extern void DrawSprite(const void *source, s32 x, s32 y, u8 variant,
                           u8 flip_x, u8 flip_y, u8 flag_28, u8 flag_29,
                           u32 value, u8 mode, u32 transform);
 
@@ -97,7 +97,7 @@ extern void func_08001F34(const void *source, s32 x, s32 y, u8 variant,
  * inlines the same helper. */
 static inline void ResetTiles(void)
 {
-    func_08000B20(&data_0200F47C, 0, data_030008B0.destination, 0x400);
+    QueueDmaFill16(&data_0200F47C, 0, gBackground2.destination, 0x400);
 }
 
 s32 func_08090F70(DisplayState *state)
@@ -108,7 +108,7 @@ s32 func_08090F70(DisplayState *state)
         func_08022854(state->second);
         state->first = 0;
         state->second = 0;
-        func_08141748(4);
+        FadeOutMusic(4);
         state->timer = 0;
         state->phase = 1;
         break;
@@ -128,10 +128,10 @@ s32 func_08090F70(DisplayState *state)
             break;
         }
         state->timer = 0;
-        g_control_flags_03000940.bldcnt_lo = 0x40;
-        g_control_flags_03000940.bldcnt_hi = 0x3F;
-        g_control_flags_03000940.bldalpha_lo = 0;
-        g_control_flags_03000940.bldalpha_hi = 16;
+        gDisplayRegisters.bldcnt_lo = 0x40;
+        gDisplayRegisters.bldcnt_hi = 0x3F;
+        gDisplayRegisters.bldalpha_lo = 0;
+        gDisplayRegisters.bldalpha_hi = 16;
         for (i = 0; i < data_0200F498; i++) {
             DisplayEntry *entry = &state->entries[i];
             MotionState *horizontal = &state->horizontal[i];
@@ -153,8 +153,8 @@ s32 func_08090F70(DisplayState *state)
             entry->priority = 1;
         }
         state->fade = 0;
-        state->effect1 = func_08147D2C(0x160, 16, 64, func_080CBABC(14));
-        func_081416DC(6);
+        state->effect1 = FadePaletteToColors(0x160, 16, 64, func_080CBABC(14));
+        PlayMusic(6);
         state->phase = 3;
         break;
     }
@@ -164,8 +164,8 @@ s32 func_08090F70(DisplayState *state)
 
         if (state->fade < 16) {
             state->fade++;
-            g_control_flags_03000940.bldalpha_lo = state->fade;
-            g_control_flags_03000940.bldalpha_hi = 16 - state->fade;
+            gDisplayRegisters.bldalpha_lo = state->fade;
+            gDisplayRegisters.bldalpha_hi = 16 - state->fade;
         }
         for (i = 0; i < data_0200F498; i++) {
             DisplayEntry *entries = state->entries;
@@ -199,11 +199,11 @@ s32 func_08090F70(DisplayState *state)
             state->entries[i].visible = 1;
             state->entries[i].priority = 1;
         }
-        if (!func_081485D4(state->effect1))
+        if (!IsPaletteEffectFinished(state->effect1))
             break;
-        func_081484CC(state->effect1);
-        g_control_flags_03000940.bldalpha_lo = 0;
-        g_control_flags_03000940.bldalpha_hi = 16;
+        FreeFinishedPaletteEffect(state->effect1);
+        gDisplayRegisters.bldalpha_lo = 0;
+        gDisplayRegisters.bldalpha_hi = 16;
         state->fade = 0;
         state->stage = 0;
         state->phase = 4;
@@ -217,8 +217,8 @@ s32 func_08090F70(DisplayState *state)
 
         if (state->fade < 16) {
             state->fade++;
-            g_control_flags_03000940.bldalpha_lo = state->fade;
-            g_control_flags_03000940.bldalpha_hi = 16 - state->fade;
+            gDisplayRegisters.bldalpha_lo = state->fade;
+            gDisplayRegisters.bldalpha_hi = 16 - state->fade;
         }
         for (i = 0; i < data_0200F498; i++) {
             distance = data_0200F4A0 * 8 + state->definitions[i].x - state->entries[i].x;
@@ -232,16 +232,16 @@ s32 func_08090F70(DisplayState *state)
         }
         if (moving)
             break;
-        g_control_flags_03000940.display |= 0x400;
-        g_control_flags_03000940.bldcnt_lo = 0x44;
-        g_control_flags_03000940.bldcnt_hi = 0x3B;
-        g_control_flags_03000940.bldalpha_lo = 0;
-        g_control_flags_03000940.bldalpha_hi = 16;
+        gDisplayRegisters.display |= 0x400;
+        gDisplayRegisters.bldcnt_lo = 0x44;
+        gDisplayRegisters.bldcnt_hi = 0x3B;
+        gDisplayRegisters.bldalpha_lo = 0;
+        gDisplayRegisters.bldalpha_hi = 16;
         state->fade = 0;
         for (i = 0; i < data_0200F49C; i++)
             state->entries[i].priority = 0;
-        state->effect1 = func_08147D2C(0x160, 16, 32, func_080CBABC(15));
-        state->effect2 = func_08147D2C(0x60, 16, 32, func_080CBABC(15));
+        state->effect1 = FadePaletteToColors(0x160, 16, 32, func_080CBABC(15));
+        state->effect2 = FadePaletteToColors(0x60, 16, 32, func_080CBABC(15));
         state->stage = 1;
         state->phase = 5;
         break;
@@ -254,26 +254,26 @@ s32 func_08090F70(DisplayState *state)
             blend = state->fade;
             if (blend > 16)
                 blend = 16;
-            g_control_flags_03000940.bldalpha_lo = blend;
+            gDisplayRegisters.bldalpha_lo = blend;
             blend = 16 - state->fade;
             if (blend < 13)
                 blend = 13;
-            g_control_flags_03000940.bldalpha_hi = blend;
+            gDisplayRegisters.bldalpha_hi = blend;
         }
         switch (state->stage) {
         case 1:
         case 3:
-            if (!func_081485D4(state->effect1))
+            if (!IsPaletteEffectFinished(state->effect1))
                 break;
-            if (!func_081485D4(state->effect2))
+            if (!IsPaletteEffectFinished(state->effect2))
                 break;
-            func_081484CC(state->effect1);
-            func_081484CC(state->effect2);
+            FreeFinishedPaletteEffect(state->effect1);
+            FreeFinishedPaletteEffect(state->effect2);
             state->stage++;
             break;
         case 2:
-            state->effect1 = func_08147D2C(0x160, 16, 32, func_080CBABC(14));
-            state->effect2 = func_08147D2C(0x60, 16, 32, func_080CBABC(14));
+            state->effect1 = FadePaletteToColors(0x160, 16, 32, func_080CBABC(14));
+            state->effect2 = FadePaletteToColors(0x60, 16, 32, func_080CBABC(14));
             state->stage++;
             break;
         default:
@@ -294,24 +294,24 @@ s32 func_08090F70(DisplayState *state)
 
         if (state->fade < 16) {
             state->fade++;
-            g_control_flags_03000940.bldalpha_lo = 16 - state->fade;
+            gDisplayRegisters.bldalpha_lo = 16 - state->fade;
             break;
         }
-        g_control_flags_03000940.display &= ~0x400;
+        gDisplayRegisters.display &= ~0x400;
         ResetTiles();
         for (j = 0; j < data_0200F49C; j++)
             state->entries[j].priority = 1;
-        g_control_flags_03000940.bldcnt_lo = 0x40;
-        g_control_flags_03000940.bldcnt_hi = 0x3F;
-        g_control_flags_03000940.bldalpha_lo = 16;
-        g_control_flags_03000940.bldalpha_hi = 0;
+        gDisplayRegisters.bldcnt_lo = 0x40;
+        gDisplayRegisters.bldcnt_hi = 0x3F;
+        gDisplayRegisters.bldalpha_lo = 16;
+        gDisplayRegisters.bldalpha_hi = 0;
         state->fade = 0;
         for (i = 0; i < data_0200F49C; i++) {
             DisplayEntry *entry = &state->entries[i];
             MotionState *vertical = &state->vertical[i];
 
             vertical->limit = TO_FIXED(160);
-            vertical->velocity = TO_FIXED(-((s16)func_08002804() % 5));
+            vertical->velocity = TO_FIXED(-((s16)NextRandom() % 5));
             vertical->value = TO_FIXED(data_0200F4A4 * 8);
             vertical->acceleration = TO_FIXED(0.7);
             vertical->stop_at_turn = 0;
@@ -337,8 +337,8 @@ s32 func_08090F70(DisplayState *state)
         }
         if (state->fade < 16) {
             state->fade++;
-            g_control_flags_03000940.bldalpha_lo = 16 - state->fade;
-            g_control_flags_03000940.bldalpha_hi = state->fade;
+            gDisplayRegisters.bldalpha_lo = 16 - state->fade;
+            gDisplayRegisters.bldalpha_hi = state->fade;
         } else {
             state->phase = 9;
         }
@@ -359,7 +359,7 @@ s32 func_08090F70(DisplayState *state)
             if (state->entries[i].visible) {
                 DisplayEntry *entry = &state->entries[i];
 
-                func_08001F34(entry->data, entry->x, entry->y, entry->priority,
+                DrawSprite(entry->data, entry->x, entry->y, entry->priority,
                               0, 0, 0, 0, entry->tile, 0, entry->count);
             }
         }

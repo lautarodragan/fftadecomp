@@ -41,9 +41,9 @@ extern Global08012950 g_state_02000000;
 extern u8 ReturnFromTextVariable(void);
 extern void CloseWindow(void *, u8);
 extern void UpdateDialogWindow(void);
-extern u8 func_080098F4(void (*)(void), u8);
+extern u8 StartVBlankJob(void (*)(void), u8);
 extern void DrawGlyph(void *, u16);
-extern void func_08141540(u16);
+extern void PlaySound(u16);
 extern u8 RunTextControl(void);
 
 /* 0x08012950..0x08012A98: 328 bytes, 139 instructions. */
@@ -68,7 +68,7 @@ u8 PrintDialogText(u8 immediate)
                 if (gDialog->extra)
                     gDialog->options &= 0xfeff;
                 if (!(gDialog->flags & 0x1000))
-                    gDialog->handle = func_080098F4(UpdateDialogWindow, 0);
+                    gDialog->handle = StartVBlankJob(UpdateDialogWindow, 0);
                 gDialog->status = 3;
                 break;
             }
@@ -77,7 +77,7 @@ u8 PrintDialogText(u8 immediate)
                           ((code << 8) | gDialog->active[1]) & 0x7fff);
             gDialog->active += 2;
             if (!gDialog->sound_played && !forced) {
-                func_08141540(0x6e);
+                PlaySound(0x6e);
                 if ((g_state_02000000.sound_flags & 0x18) == 8)
                     gDialog->sound_played = 1;
             }

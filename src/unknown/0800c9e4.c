@@ -73,13 +73,13 @@ extern void func_0800E718(s32 x, s32 y, u16 radius, Span *spans, u8 clip);
 extern void func_0800EA0C(s32 x, s32 y, u16 horizontal, u16 vertical, Span *spans, u8 clip);
 extern void func_0800F6A8(s32 x, s32 y, u16 horizontal, u16 vertical, Span *spans, u8 clip);
 extern s32 func_081426B8(s32 numerator, s32 denominator);
-extern void func_080075CC(LineState *state, s32 x, s32 y, s32 end_x, s32 end_y);
-extern void func_080076A0(LineState *state);
-extern s16 func_08007A60(u8 angle);
+extern void InitializeLine(LineState *state, s32 x, s32 y, s32 end_x, s32 end_y);
+extern void StepLine(LineState *state);
+extern s16 Cos(u8 angle);
 
 static inline void StartLine(LineState *l, s32 last)
 {
-    func_080075CC(l, 0, 0, 128, last);
+    InitializeLine(l, 0, 0, 128, last);
 }
 
 void func_0800C9E4(AffineWave *wave, u8 make_offsets)
@@ -143,8 +143,8 @@ void func_0800C9E4(AffineWave *wave, u8 make_offsets)
             n = count;
 
             do {
-                offsets[top] = (s16)(half * func_08007A60(state->x)) >> 8;
-                func_080076A0(state);
+                offsets[top] = (s16)(half * Cos(state->x)) >> 8;
+                StepLine(state);
                 n--;
                 top++;
             } while (n != 0);

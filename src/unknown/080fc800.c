@@ -107,7 +107,7 @@ u32 AdvanceActorTargetApproachSequence(TaskNode *parent, EventRecord *event,
         u8 index;
         u32 zero;
         void *resource;
-        CopyBytes(thresholds, ThresholdSource, 3);
+        memcpy(thresholds, ThresholdSource, 3);
         prepared_x = &work->x_ramp;
         AdvanceDefinitionRamp(prepared_x);
         prepared_y = &work->y_ramp;

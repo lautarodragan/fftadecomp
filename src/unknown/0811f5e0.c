@@ -7,7 +7,7 @@
 #define ADDRESS_0894DEDC 0x0894DEDC
 
 #include "abi/upstream/shubshub/control_flags.h"
-#define SHADOW g_control_flags_03000940
+#define SHADOW gDisplayRegisters
 typedef struct SceneTransformDefinition {
     s16 first_start, first_end, second_start, second_end, angle_start, angle_end;
     u16 duration, opaque14;
@@ -41,11 +41,11 @@ extern const s16 SecondStageScales[];
 extern const SceneTransformRow SecondStageTimeline[];
 extern void *StartPrelude(const void *,u32,void *) asm("RetailCall_080d7a70");
 extern void *PollPrelude(void *) asm("RetailCall_080d7abc");
-extern void CpuSet(const void *,void *,u32) asm("RetailCall_0814186c");
+extern void CpuSet(const void *,void *,u32);
 extern void StartStageResource(const void *,u32,u32,s32,s32,u32) asm("RetailCall_080d73ac");
 extern void ApplyStageResource(const void *,u32,s32,s32,s32,s32,u32) asm("RetailCall_080d6e30");
-extern void SetStageLayer(u32) asm("RetailCall_08003620");
-extern u16 GetStageLayerMask(u32) asm("RetailCall_080035a8");
+extern void SetDisplayMode(u32);
+extern u16 GetBackgroundDisplayBit(u32);
 extern void *StartStageBackground(const void *,void *) asm("RetailCall_080d3e9c");
 extern void *PollStageBackground(void *) asm("RetailCall_080d3f08");
 extern void *CreateStageSprite(const void *,u32,s32,s32,u32,u32,u32,u32) asm("RetailCall_080d5cc0");
@@ -54,8 +54,8 @@ extern void SetStageWindowMode(void *,u32) asm("RetailCall_080d9ba8");
 extern void ConfigureStageResourceA(const void *,u32,u32,u32,u32,u32) asm("RetailCall_080d7220");
 extern void ConfigureStageResourceB(const void *,u32,u32,u32,u32,u32,u32) asm("RetailCall_080d72c8");
 extern void *StartStageSequence(const void *,void *) asm("RetailCall_080d4704");
-extern void StopSceneChild(void *) asm("RetailCall_08005b58");
-extern void *CreateSceneChild(SceneCallback,u32,const SceneEvent *,void *) asm("RetailCall_08005b6c");
+extern void DestroyTask(void *);
+extern void *CreateTask(SceneCallback,u32,const SceneEvent *,void *);
 extern s32 PairedTransformChild(void *,SceneEvent *,void *) asm("StageChild_0811F28D");
 extern void *RemoveSpriteIfFinished(void *);
 extern void *PollStageSequence(void *) asm("RetailCall_080d4774");
@@ -86,8 +86,8 @@ s32 AdvanceAuthoredSecondStage(void *parent,SceneEvent *event,SecondStageWork *w
         StartStageResource((const void *)ADDRESS_088F66E0,0,2,120,80,0);
         scale = SecondStageScales;
         ApplyStageResource((const void *)ADDRESS_088F66E0,2,120,80,*scale,*scale,0);
-        SetStageLayer(1);
-        SHADOW.display |= GetStageLayerMask(2);
+        SetDisplayMode(1);
+        SHADOW.display |= GetBackgroundDisplayBit(2);
         work->background = StartStageBackground((const void *)ADDRESS_0894DEDC,parent);
         event->state++;
         break;
@@ -105,8 +105,8 @@ s32 AdvanceAuthoredSecondStage(void *parent,SceneEvent *event,SecondStageWork *w
         break;
     case 259:
         if (--work->tick != 0) break;
-        SHADOW.display &= ~GetStageLayerMask(2);
-        SetStageLayer(0);
+        SHADOW.display &= ~GetBackgroundDisplayBit(2);
+        SetDisplayMode(0);
         work->sprite = CreateStageSprite((const void *)ADDRESS_085088B4,0,120,80,664,8,0,0);
         SHADOW.winin_lo = 31;
         SHADOW.winin_hi = 63;
@@ -133,12 +133,12 @@ s32 AdvanceAuthoredSecondStage(void *parent,SceneEvent *event,SecondStageWork *w
         SceneEvent child_event;
 
         if (work->tick == SecondStageTimeline[work->ordinal].tick) {
-            if (work->child) StopSceneChild(work->child);
+            if (work->child) DestroyTask(work->child);
             child_event.mode = SecondStageTimeline[work->ordinal].mode;
             child_event.skip_background = 0;
             child_event.definition = &SecondStageTimeline[work->ordinal].definition;
             child_event.objects = &work->windows[0];
-            work->child = CreateSceneChild(PairedTransformChild,60,&child_event,parent);
+            work->child = CreateTask(PairedTransformChild,60,&child_event,parent);
             work->ordinal++;
         }
         work->tick++;
@@ -157,7 +157,7 @@ s32 AdvanceAuthoredSecondStage(void *parent,SceneEvent *event,SecondStageWork *w
             work->flags |= 2;
         }
         if (work->child) {
-            StopSceneChild(work->child);
+            DestroyTask(work->child);
             work->child = 0;
         }
         SHADOW.display &= 0x9FFF;

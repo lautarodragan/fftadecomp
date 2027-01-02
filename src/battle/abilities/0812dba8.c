@@ -22,9 +22,9 @@ s32 ComputeAbilityTargetRuleValue(BattleUnit *actor, BattleUnit *target,
     if (RetailCall_0812f0d8(actor, actor_equipment) == 0)
         actor_equipment[0] = 0;
     RetailCall_0812f2a4(ability_id, actor_equipment[0], 0);
-    gRuleWorkspace.mode = mode;
-    gRuleWorkspace.actor = actor;
-    gRuleWorkspace.target = target;
+    gTitleResult.mode = mode;
+    gTitleResult.actor = actor;
+    gTitleResult.target = target;
     equipment_class = RetailCall_0812ee98(actor, actor_equipment[0]);
     if ((RetailCall_080ccd50(ability_id, 3) == 1 &&
          (u8)(equipment_class - 13) <= 1) ||
@@ -39,9 +39,9 @@ s32 ComputeAbilityTargetRuleValue(BattleUnit *actor, BattleUnit *target,
         RetailCall_0812f328((u8)slot);
         if (!(u8)RetailCall_08130fbc())
             continue;
-        descriptor = gRuleWorkspace.descriptor;
-        if (!(u8)RetailCall_0812f2cc(gRuleWorkspace.actor,
-                                   gRuleWorkspace.target, descriptor->effect))
+        descriptor = gTitleResult.descriptor;
+        if (!(u8)RetailCall_0812f2cc(gTitleResult.actor,
+                                   gTitleResult.target, descriptor->effect))
             continue;
         if (!(u8)RetailCall_08133a58(target, descriptor->effect))
             return 0;

@@ -63,17 +63,17 @@ extern const s16 data_083A7960[5];
 extern u8 data_06006000[];
 
 typedef u32 (*ObjectCallback)(void *, ObjectScript *, void *);
-extern void *func_08005B6C(ObjectCallback callback, u16 size,
+extern void *CreateTask(ObjectCallback callback, u16 size,
                            ObjectScript *script, void *parent);
 extern u32 func_0811FD74(void *, ObjectScript *, void *);
 extern void func_080D74E0(u8, u8, u8, s16, s16, void *, void *);
-extern u16 func_080035A8(u8);
+extern u16 GetBackgroundDisplayBit(u8);
 extern void func_080E0608(InterpolationState *, s16, s16, s16);
 extern void func_080E064C(InterpolationState *);
 extern u8 func_080E0690(InterpolationState *);
 extern void *func_080E051C(void *);
-extern void func_08003508(s16, u8);
-extern void func_08003558(s16, u8);
+extern void SetBackgroundScrollX(s16, u8);
+extern void SetBackgroundScrollY(s16, u8);
 extern void func_080D4020(void);
 
 u32 func_0811FFD8(void *parent, ObjectScript *script, Payload0811FFD8 *payload)
@@ -95,7 +95,7 @@ u32 func_0811FFD8(void *parent, ObjectScript *script, Payload0811FFD8 *payload)
                       -data_083A7928[payload->index].x,
                       -data_083A7928[payload->index].y,
                       (void *)0x06000000, data_06006000);
-        g_control_flags_03000940.display |= func_080035A8(0);
+        gDisplayRegisters.display |= GetBackgroundDisplayBit(0);
         func_080E0608(&payload->scroll_x, data_083A7928[payload->index].x,
                       data_083A793C[payload->index].x, 0x104);
         func_080E0608(&payload->scroll_y, data_083A7928[payload->index].y,
@@ -105,9 +105,9 @@ u32 func_0811FFD8(void *parent, ObjectScript *script, Payload0811FFD8 *payload)
         first.delay = 0x50;
         first.output = &payload->done;
         first.unknown_08 = data_083A7960[payload->index];
-        payload->child = func_08005B6C(func_0811FD74, 0x168, &first, parent);
-        g_control_flags_03000940.bldcnt_lo = 0x41;
-        g_control_flags_03000940.bldcnt_hi = 0x3E;
+        payload->child = CreateTask(func_0811FD74, 0x168, &first, parent);
+        gDisplayRegisters.bldcnt_lo = 0x41;
+        gDisplayRegisters.bldcnt_hi = 0x3E;
         func_080E0608(&payload->blend_a, 0, 0, 60);
         func_080E0608(&payload->blend_b, 16, 6, 60);
         script->state++;
@@ -117,10 +117,10 @@ u32 func_0811FFD8(void *parent, ObjectScript *script, Payload0811FFD8 *payload)
         func_080E064C(&payload->scroll_y);
         func_080E064C(&payload->blend_a);
         func_080E064C(&payload->blend_b);
-        func_08003508(-payload->scroll_x.current, 0);
-        func_08003558(-payload->scroll_y.current, 0);
-        g_control_flags_03000940.bldalpha_lo = payload->blend_a.current;
-        g_control_flags_03000940.bldalpha_hi = payload->blend_b.current;
+        SetBackgroundScrollX(-payload->scroll_x.current, 0);
+        SetBackgroundScrollY(-payload->scroll_y.current, 0);
+        gDisplayRegisters.bldalpha_lo = payload->blend_a.current;
+        gDisplayRegisters.bldalpha_hi = payload->blend_b.current;
         if (++payload->timer >= 20)
             script->state++;
         break;
@@ -128,8 +128,8 @@ u32 func_0811FFD8(void *parent, ObjectScript *script, Payload0811FFD8 *payload)
         if (!func_080E0690(&payload->blend_a)) {
             func_080E064C(&payload->blend_a);
             func_080E064C(&payload->blend_b);
-            g_control_flags_03000940.bldalpha_lo = payload->blend_a.current;
-            g_control_flags_03000940.bldalpha_hi = payload->blend_b.current;
+            gDisplayRegisters.bldalpha_lo = payload->blend_a.current;
+            gDisplayRegisters.bldalpha_hi = payload->blend_b.current;
             if (func_080E0690(&payload->blend_a) && !payload->fading) {
                 func_080E0608(&payload->blend_a, 0, 0, 20);
                 func_080E0608(&payload->blend_b, 6, 12, 20);
@@ -140,8 +140,8 @@ u32 func_0811FFD8(void *parent, ObjectScript *script, Payload0811FFD8 *payload)
             payload->child = func_080E051C(payload->child);
         func_080E064C(&payload->scroll_x);
         func_080E064C(&payload->scroll_y);
-        func_08003508(-payload->scroll_x.current, 0);
-        func_08003558(-payload->scroll_y.current, 0);
+        SetBackgroundScrollX(-payload->scroll_x.current, 0);
+        SetBackgroundScrollY(-payload->scroll_y.current, 0);
         payload->timer++;
         if (payload->timer == 0x104 - data_083A795A[payload->index]) {
             second.category = 1;
@@ -149,7 +149,7 @@ u32 func_0811FFD8(void *parent, ObjectScript *script, Payload0811FFD8 *payload)
             second.delay = 0x50;
             second.output = &payload->done;
             second.unknown_08 = data_083A7960[payload->index];
-            payload->child = func_08005B6C(func_0811FD74, 0x168, &second, parent);
+            payload->child = CreateTask(func_0811FD74, 0x168, &second, parent);
         }
         if (payload->timer >= 240) {
             func_080E0608(&payload->blend_a, 0, 0, 20);
@@ -162,10 +162,10 @@ u32 func_0811FFD8(void *parent, ObjectScript *script, Payload0811FFD8 *payload)
         func_080E064C(&payload->scroll_y);
         func_080E064C(&payload->blend_a);
         func_080E064C(&payload->blend_b);
-        func_08003508(-payload->scroll_x.current, 0);
-        func_08003558(-payload->scroll_y.current, 0);
-        g_control_flags_03000940.bldalpha_lo = payload->blend_a.current;
-        g_control_flags_03000940.bldalpha_hi = payload->blend_b.current;
+        SetBackgroundScrollX(-payload->scroll_x.current, 0);
+        SetBackgroundScrollY(-payload->scroll_y.current, 0);
+        gDisplayRegisters.bldalpha_lo = payload->blend_a.current;
+        gDisplayRegisters.bldalpha_hi = payload->blend_b.current;
         if (func_080E0690(&payload->scroll_x)) {
             payload->done = 1;
             payload->child = func_080E051C(payload->child);
@@ -174,7 +174,7 @@ u32 func_0811FFD8(void *parent, ObjectScript *script, Payload0811FFD8 *payload)
         }
         break;
     case 0x104:
-        g_control_flags_03000940.display &= ~func_080035A8(0);
+        gDisplayRegisters.display &= ~GetBackgroundDisplayBit(0);
         func_080D4020();
         script->state = 2;
         break;

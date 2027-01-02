@@ -8,14 +8,8 @@
 .thumb_set AttachRecordDefinition, 0x080dc415
 .global BindDefinitionTransitionOutput
 .thumb_set BindDefinitionTransitionOutput, 0x080d659d
-.global BiosDivide
-.thumb_set BiosDivide, 0x08141871
-.global BiosSquareRoot
-.thumb_set BiosSquareRoot, 0x08141899
 .global ChooseBattleDisplacementDirection
 .thumb_set ChooseBattleDisplacementDirection, 0x0809d6bd
-.global CopyBytes
-.thumb_set CopyBytes, 0x081443fd
 .global CopyCountedPaletteGroupsToShadow
 .thumb_set CopyCountedPaletteGroupsToShadow, 0x080d45d1
 .global CopyDefinitionRecordCoordinates

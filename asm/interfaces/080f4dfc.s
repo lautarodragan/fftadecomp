@@ -8,8 +8,6 @@
 .thumb_set CellActionCallback, 0x080f4c6d
 .global CleanupDefinitionInputs
 .thumb_set CleanupDefinitionInputs, 0x080d38b5
-.global CreateActionTask
-.thumb_set CreateActionTask, 0x08005b6d
 .global CreateDefinitionEffectTask
 .thumb_set CreateDefinitionEffectTask, 0x080e03f9
 .global CreateOffsetMotion

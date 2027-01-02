@@ -36,7 +36,7 @@ typedef struct {
 #define ApplicationClear(destination, count) \
     (*(void (**)(void *, u32))ADDRESS_0836D4B8)((destination), (count))
 
-u32 IP03_RandomWord(void);
+u32 NextRandom(void);
 void * RetailCall_08022840(u32 bytes);
 void RetailCall_08022854(void *allocation);
 void SetLawsOfTheDay(u32 choice);
@@ -148,7 +148,7 @@ u32 EffectApplicationCall_08132E2C(void *unit, void *abilities, u32 count, u32 *
 void EffectApplicationCall_0813325C(volatile ApplicationContext *context);
 u32 EffectResolutionCall_08133A58(void *unit, u32 effect);
 u32 EffectApplicationCall_08133CC8(void *output, void *unit);
-s32 IT03_SignedRemainder(s32 numerator, s32 denominator);
+s32 __modsi3(s32 numerator, s32 denominator);
 
 #endif
 

@@ -19,7 +19,7 @@ extern u32 RecordOptionalFlag(void*,u8);
 extern struct Task *CreateRecordEffect(void*,const void*,u8,u16,u16,struct Task*,u16);
 extern struct Task *CreateOptionalEffect(void*,u16,struct Task*);
 extern u32 RecordHasActor(void*);
-extern void DispatchIndexedService(u8,u16);
+extern void PlaySoundOn(u8,u16);
 extern const struct Definition gDefinitions[];
 extern const u16 gServiceIds[];
 u32 ProcessActionTargetEffects(struct Task*,struct Event*,struct Work*) __asm__("RemainingBand43_000F0EF4");
@@ -88,7 +88,7 @@ u32 ProcessActionTargetEffects(struct Task *task,struct Event *event,struct Work
                 }
                 }
                 if(allowed)
-                    DispatchIndexedService((work->index&1)?2:1,gServiceIds[selected]);
+                    PlaySoundOn((work->index&1)?2:1,gServiceIds[selected]);
             }
         }
         work->index++;

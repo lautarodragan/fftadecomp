@@ -97,18 +97,18 @@ extern MapState gMapView;
 extern MapDmaRequestView MapDmaRequests[] __asm__("data_02007EB0");
 extern u16 gMapCells[];
 extern u16 gMapTilemaps[];
-extern u16 MapPaletteShadow[] __asm__("data_03003860");
-extern Table data_030027E0;
+extern u16 gPaletteBuffer[];
+extern Table gVBlankRoutine2;
 extern const MapRecord gMapResources[];
 
 extern void GetMapVram(u32 *first, u32 *second, u32 *third);
 extern void ResetMapView(void);
-extern void QueueMapDmaFixedSource32(MapDmaRequestView *entry, u32 first, u32 second, u16 count) __asm__("func_08000B68");
-extern void QueueMapDmaCopy32(MapDmaRequestView *entry, const void *source,
-                          void *destination, u16 words) __asm__("func_08000ADC");
-extern void DecompressMapResourceByteStream(void *destination, const void *source) __asm__("func_0800543C");
-extern void BiosLz77UnCompWram(const void *source, void *destination) __asm__("func_08141890");
-extern void BiosCpuSet(const void *source, void *destination, u32 control) __asm__("func_0814186C");
+extern void QueueDmaFill32(MapDmaRequestView *entry, u32 first, u32 second, u16 count);
+extern void QueueDmaCopy32(MapDmaRequestView *entry, const void *source,
+                          void *destination, u16 words);
+extern void DecompressLz(void *destination, const void *source);
+extern void LZ77UnCompWram(const void *source, void *destination);
+extern void CpuSet(const void *source, void *destination, u32 control);
 extern u16 GetEmptyMapTile(void);
 extern void GetMapPaletteRange(u8 *first, u8 *second);
 extern void CopyMapPalette(s16 index, void *destination);
@@ -121,7 +121,7 @@ extern void *func_08020DA0(const void *first, u32 parameters, const void *second
 extern void *CreateMapAnimation(u8 index);
 extern void func_08020FA4(void *object, u32 value);
 extern void func_08020274(u8 count);
-extern void func_08006B8C(Table *table, u8 index);
+extern void RemoveRoutine(Table *table, u8 index);
 extern void UpdateMapInVBlank(void);
 extern void func_08020F64(void *object);
 extern void UpdateCamera(void);
@@ -158,7 +158,7 @@ void UpdateMap(u8 index, u8 *state)
 
         GetMapVram(&tile_destination_address, &second, &third);
         if (gMapGrid.index == MAP_SELECTION_NONE) {
-            QueueMapDmaFixedSource32(&MapDmaRequests[0], 0, tile_destination_address, 0x13F8);
+            QueueDmaFill32(&MapDmaRequests[0], 0, tile_destination_address, 0x13F8);
         } else {
             const PackedMapResourceHeader *header = (const PackedMapResourceHeader *)
                 ((const u8 *)gMapResources
@@ -169,14 +169,14 @@ void UpdateMap(u8 index, u8 *state)
                 /* 0x0801A5E4 steps the pointer in place and joins the
                  * type 0x10 call at 0x0801A608. */
                 header++;
-                BiosLz77UnCompWram(header, gMapTilemaps);
+                LZ77UnCompWram(header, gMapTilemaps);
             } else if (type == MAP_RESOURCE_OFFSET_BYTE_STREAM) {
-                DecompressMapResourceByteStream(gMapTilemaps, header + 2);
+                DecompressLz(gMapTilemaps, header + 2);
             } else if (type != MAP_RESOURCE_OFFSET_RAW) {
                 if (type == MAP_RESOURCE_LZ77) {
-                    BiosLz77UnCompWram(header, gMapTilemaps);
+                    LZ77UnCompWram(header, gMapTilemaps);
                 } else if (type == MAP_RESOURCE_BYTE_STREAM) {
-                    DecompressMapResourceByteStream(gMapTilemaps, header + 1);
+                    DecompressLz(gMapTilemaps, header + 1);
                 }
             }
         }
@@ -201,19 +201,19 @@ void UpdateMap(u8 index, u8 *state)
 
             /* The ROM keeps both wrapped arms: 0x0801A678 and 0x0801A6A4. */
             if (type == MAP_RESOURCE_OFFSET_LZ77) {
-                QueueMapDmaCopy32(&MapDmaRequests[0], gMapTilemaps,
+                QueueDmaCopy32(&MapDmaRequests[0], gMapTilemaps,
                               (void *)(tile_destination_address + tile_destination_byte_offset), inner->byte_count_or_offset >> 3);
             } else if (type == MAP_RESOURCE_OFFSET_BYTE_STREAM) {
-                QueueMapDmaCopy32(&MapDmaRequests[0], gMapTilemaps,
+                QueueDmaCopy32(&MapDmaRequests[0], gMapTilemaps,
                               (void *)(tile_destination_address + tile_destination_byte_offset), inner->byte_count_or_offset >> 3);
             } else if (type == MAP_RESOURCE_OFFSET_RAW) {
-                QueueMapDmaCopy32(&MapDmaRequests[0], inner + 1,
+                QueueDmaCopy32(&MapDmaRequests[0], inner + 1,
                               (void *)(tile_destination_address + tile_destination_byte_offset), inner->byte_count_or_offset >> 3);
             } else if (type == MAP_RESOURCE_LZ77 || type == MAP_RESOURCE_BYTE_STREAM) {
-                QueueMapDmaCopy32(&MapDmaRequests[0], gMapTilemaps,
+                QueueDmaCopy32(&MapDmaRequests[0], gMapTilemaps,
                               (void *)tile_destination_address, tile_byte_count >> 3);
             } else {
-                QueueMapDmaCopy32(&MapDmaRequests[0], inner,
+                QueueDmaCopy32(&MapDmaRequests[0], inner,
                               (void *)tile_destination_address, tile_byte_count >> 3);
             }
         }
@@ -238,26 +238,26 @@ void UpdateMap(u8 index, u8 *state)
 
             /* The ROM keeps both wrapped arms: 0x0801A76A and 0x0801A7A0. */
             if (type == MAP_RESOURCE_OFFSET_LZ77) {
-                QueueMapDmaCopy32(&MapDmaRequests[1],
+                QueueDmaCopy32(&MapDmaRequests[1],
                               (const u8 *)gMapTilemaps + (inner->byte_count_or_offset >> 1),
                               (void *)(tile_destination_address + tile_destination_byte_offset + (inner->byte_count_or_offset >> 1)),
                               inner->byte_count_or_offset >> 3);
             } else if (type == MAP_RESOURCE_OFFSET_BYTE_STREAM) {
-                QueueMapDmaCopy32(&MapDmaRequests[1],
+                QueueDmaCopy32(&MapDmaRequests[1],
                               (const u8 *)gMapTilemaps + (inner->byte_count_or_offset >> 1),
                               (void *)(tile_destination_address + tile_destination_byte_offset + (inner->byte_count_or_offset >> 1)),
                               inner->byte_count_or_offset >> 3);
             } else if (type == MAP_RESOURCE_OFFSET_RAW) {
-                QueueMapDmaCopy32(&MapDmaRequests[1],
+                QueueDmaCopy32(&MapDmaRequests[1],
                               (const u8 *)(inner + 1) + (inner->byte_count_or_offset >> 1),
                               (void *)(tile_destination_address + tile_destination_byte_offset + (inner->byte_count_or_offset >> 1)),
                               inner->byte_count_or_offset >> 3);
             } else if (type == MAP_RESOURCE_LZ77 || type == MAP_RESOURCE_BYTE_STREAM) {
-                QueueMapDmaCopy32(&MapDmaRequests[1],
+                QueueDmaCopy32(&MapDmaRequests[1],
                               (const u8 *)gMapTilemaps + (tile_byte_count >> 1),
                               (void *)(tile_destination_address + (tile_byte_count >> 1)), tile_byte_count >> 3);
             } else {
-                QueueMapDmaCopy32(&MapDmaRequests[1],
+                QueueDmaCopy32(&MapDmaRequests[1],
                               (const u8 *)inner + (tile_byte_count >> 1),
                               (void *)(tile_destination_address + (tile_byte_count >> 1)), tile_byte_count >> 3);
             }
@@ -273,24 +273,24 @@ void UpdateMap(u8 index, u8 *state)
         u32 third;
 
         GetMapVram(&tile_destination_address, &second, &third);
-        QueueMapDmaFixedSource32(&MapDmaRequests[2], 0, tile_destination_address + (tile & 0x3FF) * 32, 8);
+        QueueDmaFill32(&MapDmaRequests[2], 0, tile_destination_address + (tile & 0x3FF) * 32, 8);
         if (gMapGrid.index == MAP_SELECTION_NONE) {
             u8 first_palette_bank;
             u8 palette_bank_count;
 
             GetMapPaletteRange(&first_palette_bank, &palette_bank_count);
             zero = 0;
-            BiosCpuSet(&zero, MapPaletteShadow, 0x01000000 | (palette_bank_count << 4));
+            CpuSet(&zero, gPaletteBuffer, 0x01000000 | (palette_bank_count << 4));
         } else {
-            u16 saved = MapPaletteShadow[0];
+            u16 saved = gPaletteBuffer[0];
             u8 first_palette_bank;
             u8 palette_bank_count;
             u8 *destination;
 
             GetMapPaletteRange(&first_palette_bank, &palette_bank_count);
-            destination = (u8 *)MapPaletteShadow + first_palette_bank * 32;
+            destination = (u8 *)gPaletteBuffer + first_palette_bank * 32;
             CopyMapPalette(gMapGrid.index, destination);
-            MapPaletteShadow[0] = saved;
+            gPaletteBuffer[0] = saved;
         }
         *state = MAP_LOAD_QUEUE_ANIMATION_TILES;
         break;
@@ -306,7 +306,7 @@ void UpdateMap(u8 index, u8 *state)
                 const u8 *source = base + record->animation_source;
                 void *destination = (void *)record->animation_destination_address;
 
-                QueueMapDmaCopy32(&MapDmaRequests[0], source, destination,
+                QueueDmaCopy32(&MapDmaRequests[0], source, destination,
                               header->byte_count >> 2);
             }
         }
@@ -320,7 +320,7 @@ void UpdateMap(u8 index, u8 *state)
         if (gMapGrid.index == MAP_SELECTION_NONE) {
             ClearMapTilemap();
             zero = 0;
-            BiosCpuSet(&zero, gMapCells, 0x01000100);
+            CpuSet(&zero, gMapCells, 0x01000100);
             gMapGrid.cells = gMapCells;
         } else {
             LoadMapCells((const u8 *)gMapResources + record->unknown_10,
@@ -380,7 +380,7 @@ void UpdateMap(u8 index, u8 *state)
     case MAP_LOAD_REGISTER_CALLBACK:
         if (gMapGrid.layer != 0)
             func_08020274(gMapGrid.layer);
-        func_08006ADC(&data_030027E0, 0, (u32)UpdateMapInVBlank);
+        SetRoutine(&gVBlankRoutine2, 0, (u32)UpdateMapInVBlank);
         gMapView.flags &= ~0x8000;
         *state = MAP_LOAD_UPDATE_RUNTIME;
         break;
@@ -419,7 +419,7 @@ void UpdateMap(u8 index, u8 *state)
         }
         break;
     case MAP_LOAD_REMOVE_CALLBACK:
-        func_08006B8C(&data_030027E0, 0);
+        RemoveRoutine(&gVBlankRoutine2, 0);
         gMapView.flags = 0x2000;
         *state = MAP_LOAD_FINISHED;
         break;

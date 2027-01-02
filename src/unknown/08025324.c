@@ -9,7 +9,7 @@ typedef struct SceneTaskStorage {
     void *allocation;
 } SceneTaskStorage;
 extern void *AllocateGlobalPoolBytes(u32 amount);
-extern TaskGroup *CreateTaskGroup(void *storage, u32 amount);
+extern TaskGroup *CreateTaskList(void *storage, u32 amount);
 extern void CallClearViaR2(void *storage, u32 amount, void (*clear)(void *, u32));
 
 #define CURRENT_STORAGE (*(SceneTaskStorage **)ADDRESS_0200F438)
@@ -32,5 +32,5 @@ void InitializeSceneTaskStorage(u32 amount)
         }
     }
     CURRENT_STORAGE->allocation = allocation;
-    CURRENT_STORAGE->group = CreateTaskGroup(allocation + storage_bytes, amount - 1160);
+    CURRENT_STORAGE->group = CreateTaskList(allocation + storage_bytes, amount - 1160);
 }

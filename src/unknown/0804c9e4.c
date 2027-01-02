@@ -3,11 +3,11 @@
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern void RunTaskGroup(void *group, u32 count) __asm__("RunTaskGroup");
+extern void RunRoutines(void *group, u32 count);
 
 /* Advance this native menu group before observing its current state. */
 u32 CoreRegion_0004C9E4(void)
 {
-    RunTaskGroup((void *)ADDRESS_03002710, 5);
+    RunRoutines((void *)ADDRESS_03002710, 5);
     return **(u16 **)ADDRESS_0201F540;
 }

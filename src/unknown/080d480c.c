@@ -5,9 +5,9 @@ typedef struct {
     u8 value;
 } Payload080D480C;
 
-extern Payload080D480C *func_08005BFC(void *task);
+extern Payload080D480C *GetTaskData(void *task);
 
 void func_080D480C(void *task, u16 value)
 {
-    func_08005BFC(task)->value = value;
+    GetTaskData(task)->value = value;
 }

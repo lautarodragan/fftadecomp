@@ -54,7 +54,7 @@ u8 AdvanceNearbyUnitSelection(struct NearbySelection *state)
         break;
     case 4:
         ApplySelectedNode(state->context, 1, state->selected);
-        if (IsObjectReady(state->selected->object) != 0) {
+        if (IsPathSearchDone(state->selected->object) != 0) {
             state->selected->mode = state->saved_mode;
             state->selected->flags &= 0xbf;
             state->selector = state->continuation[--state->depth];

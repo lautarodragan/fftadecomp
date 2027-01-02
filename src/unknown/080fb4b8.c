@@ -35,8 +35,8 @@ extern void SetResourceTransitionActorMode(void *,u32);
 extern void ProjectResourceTransitionActor(void *,s16 *,s16 *);
 extern void ConfigureResourceTransitionCoordinates(u8,u8,u16,s16,s16);
 extern void *CreateResourceTransitionResource(u8,const void *,u16,u8);
-extern u32 ResourceTransitionMask(u8);
-extern u16 ResourceTransitionDisplayFlags;
+extern u32 GetBackgroundDisplayBit(u8);
+extern u16 gDisplayRegisters;
 extern TaskNode *CreateResourceTransitionSequence(const void *,TaskNode *);
 /* Preserve actual caller's full SIGN16 x/y carriers; helper consumes LOW16 y. */
 extern TaskNode *CreateResourceTransitionPositioned(int,int,int,u8,u32,void *,const void *,TaskNode *);
@@ -89,10 +89,10 @@ u32 AdvanceResourceTransitionTargetSequence(TaskNode *task,struct ResourceTransi
         ProjectResourceTransitionActor(work->actor,&x,&y);
         ConfigureResourceTransitionCoordinates(0,2,0,x,y);
         work->resource=CreateResourceTransitionResource(0,(const void *)ADDRESS_088EF398,959,6);
-        mask=ResourceTransitionMask(2);
-        control=ResourceTransitionDisplayFlags;
+        mask=GetBackgroundDisplayBit(2);
+        control=gDisplayRegisters;
         control|=mask;
-        ResourceTransitionDisplayFlags=control;
+        gDisplayRegisters=control;
         work->sequence=CreateResourceTransitionSequence((const void *)ADDRESS_0894D90C,task);
         work->positioned=CreateResourceTransitionPositioned(x,y,0,1,1,work->positioned_output,
                                                          ResourceTransitionPositionedFirst,task);
@@ -110,8 +110,8 @@ u32 AdvanceResourceTransitionTargetSequence(TaskNode *task,struct ResourceTransi
         if(work->sequence!=0) break;
         work->palette=PollResourceTransitionPalette(work->palette);
         if(work->palette!=0) break;
-        mask=ResourceTransitionMask(2);
-        ResourceTransitionDisplayFlags&=~mask;
+        mask=GetBackgroundDisplayBit(2);
+        gDisplayRegisters&=~mask;
         completed=PollResourceTransitionPositioned(work->positioned);
         work->positioned=completed;
         if(completed!=0) break;

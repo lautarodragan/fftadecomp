@@ -53,9 +53,9 @@ typedef struct {
     u16 keys;
 } KeyBinding08053FE0;
 
-extern Input08053FE0 data_03000000;
-extern void func_080023D0(Input08053FE0 *input);
-extern void func_08141540(u32 sound);
+extern Input08053FE0 gKeys;
+extern void CancelKeyRepeat(Input08053FE0 *input);
+extern void PlaySound(u32 sound);
 extern void f_0805872C(MenuCursor08053FE0 *cursor, u8 row);
 extern u8 f_080583C8(ScrollList08053FE0 *list, u16 keys);
 extern void func_08017FBC(void *context, u16 keys);
@@ -69,27 +69,27 @@ void f_target(Menu08053FE0 *menu, void (*scroll)(void *),
     s8 index;
 
     if (row_count > 3) {
-        if (data_03000000.repeated & 0x00000080) {
-            func_080023D0(&data_03000000);
+        if (gKeys.repeated & 0x00000080) {
+            CancelKeyRepeat(&gKeys);
             row = menu->cursor.row + 1;
             if (row <= 2) {
-                func_08141540(0x0000006D);
+                PlaySound(0x0000006D);
                 f_0805872C(&menu->cursor, row);
                 func_08017FBC(menu->unknown_60, 0x00000080);
             } else if (f_080583C8(&menu->list, 0x00000080)) {
-                func_08141540(0x0000006D);
+                PlaySound(0x0000006D);
                 scroll(scroll_context);
                 func_08017FBC(menu->unknown_60, 0x00000080);
             }
         }
-        if (data_03000000.repeated & 0x00000040) {
-            func_080023D0(&data_03000000);
+        if (gKeys.repeated & 0x00000040) {
+            CancelKeyRepeat(&gKeys);
             row = menu->cursor.row - 1;
             if (row >= 0) {
-                func_08141540(0x0000006D);
+                PlaySound(0x0000006D);
                 f_0805872C(&menu->cursor, row);
             } else if (f_080583C8(&menu->list, 0x00000040)) {
-                func_08141540(0x0000006D);
+                PlaySound(0x0000006D);
                 scroll(scroll_context);
             } else {
                 goto dispatch;
@@ -97,28 +97,28 @@ void f_target(Menu08053FE0 *menu, void (*scroll)(void *),
             func_08017FBC(menu->unknown_60, 0x00000040);
         }
     } else {
-        if (data_03000000.repeated & 0x00000080) {
-            func_080023D0(&data_03000000);
+        if (gKeys.repeated & 0x00000080) {
+            CancelKeyRepeat(&gKeys);
             row = menu->cursor.row + 1;
             if (row > row_count - 1)
                 row = row_count - 1;
             else
-                func_08141540(0x0000006D);
+                PlaySound(0x0000006D);
             f_0805872C(&menu->cursor, row);
-        } else if (data_03000000.repeated & 0x00000040) {
-            func_080023D0(&data_03000000);
+        } else if (gKeys.repeated & 0x00000040) {
+            CancelKeyRepeat(&gKeys);
             row = menu->cursor.row - 1;
             if (row < 0)
                 row = 0;
             else
-                func_08141540(0x0000006D);
+                PlaySound(0x0000006D);
             f_0805872C(&menu->cursor, row);
         }
     }
 
 dispatch:
     for (index = 0; index < binding_count; index++) {
-        if (data_03000000.pressed & bindings[index].keys)
+        if (gKeys.pressed & bindings[index].keys)
             bindings[index].callback(bindings[index].context);
     }
 }

@@ -26,7 +26,5 @@
 .thumb_set SetSceneRequest, 0x08025449
 .global gDefinitions
 .set gDefinitions, 0x0855187c
-.global gScene
-.set gScene, 0x0200f390
 .global gTexts
 .set gTexts, 0x085567f0
