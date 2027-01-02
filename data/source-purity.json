@@ -7,12 +7,12 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5536,
-      "bytes": 1321884
+      "modules": 5538,
+      "bytes": 1326158
     },
     "constrained": {
-      "modules": 19,
-      "bytes": 20482
+      "modules": 17,
+      "bytes": 16208
     },
     "inline_asm": {
       "modules": 48,
@@ -37,9 +37,7 @@
     "src/graphics/display/0813f438.c",
     "src/jobs/080261d8.c",
     "src/jobs/08026580.c",
-    "src/menus/units/update_unit_preview_choice_menu.c",
     "src/missions/08119d74.c",
-    "src/saves/08023af4.c",
     "src/unknown/08007c84.c",
     "src/unknown/0800c804.c",
     "src/unknown/080280f4.c",

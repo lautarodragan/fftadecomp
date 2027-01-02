@@ -8,6 +8,17 @@ struct MissionHead {
     u8 record;
     u8 mode;
     u8 action;
+    u8 unknown_13;
+};
+struct GameImage {
+    u8 unknown_0000[0x20d0];
+    struct MissionHead head;
+    u8 unknown_20e4[0x2184-0x20e4];
+    u8 mission_context;
+    u8 unknown_2185[0x2fc4-0x2185];
+    u8 units[0x3c28-0x2fc4];
+    u16 pending_mission;
+    u8 context;
 };
 struct MissionMenu {
     u8 unknown_00;
@@ -24,7 +35,7 @@ struct ContextRule {
     u8 unknown_0a[2];
 };
 extern struct MissionMenu MissionMenu;
-extern u8 GameState[];
+extern struct GameImage GameState;
 extern struct MissionHead MissionHead;
 extern const struct ContextRule ContextRules[];
 extern void (*const ClearBytes)(void *,u32);
@@ -52,114 +63,63 @@ extern u8 TextLayer[];
 extern u8 ChoiceCursorFirst[];
 extern u8 ChoiceCursorSecond[];
 extern u8 PaletteDestination[];
-u32 AdvanceMissionModalTransition(void) __asm__("SceneRegisteredRoot_00023AF4");
-u32 AdvanceMissionModalTransition(void)
+u32 SceneRegisteredRoot_00023AF4(void)
 {
-    struct MissionMenu *menu;
-    u32 phase;
-    {
-        struct MissionMenu *entry_view=&MissionMenu;
-        u32 loaded_phase;
-        loaded_phase=entry_view->phase;
-        menu=entry_view;
-        phase=loaded_phase;
-    }
-    switch(phase) {
+    switch(MissionMenu.phase) {
     case 0:
         SetRegistryFlagFromZero(GetConsumerContext(),0);
         BeginTransition();
         MissionMenu.phase=1;
         break;
     case 1: {
-        u8 *game;
-        u8 *selected_context;
-        u8 *choice_destination;
-        u32 rule_mask;
-        u16 *pending;
+        const struct ContextRule *rule;
         struct MissionHead *head;
-        void *data;
-        u32 choice_zero;
+        u16 automatic;
+
         if (!(u8)TransitionReady()) break;
         CopyBytes(PaletteDestination,GetSelectionPalette(12)+24,2);
-        game=GameState;
-        __asm__("" : "+r"(game));
-        selected_context=game+0x3c2a;
-        {
-            u32 rule_offset=(u32)*selected_context * 12;
-            const struct ContextRule *rule;
-            rule=(const struct ContextRule *)((const u8 *)ContextRules+rule_offset);
-            rule_mask=(u16)(rule->flags & 8);
-        }
-        if (rule_mask) {
-            struct MissionHead *rule_head=(struct MissionHead *)(game+0x20d0);
-            rule_head->mission_object=0;
-            {
-                u32 context_value=*selected_context;
-                game[0x2184]=context_value;
-            }
-            rule_head->mode=1;
-            {
-                u32 data_offset=0x2fc4;
-                void *rule_data;
-                rule_data=game+data_offset;
-                rule_head->data=rule_data;
-            }
-            goto start_modal;
-        }
-        {
-            u32 pending_offset=0x3c28;
-            pending=(u16 *)(game+pending_offset);
-        }
-        if (*pending) {
-            if (ReadSaveByte(13)==1) {
-                {
-                    u32 head_offset=0x20d0;
-                    head=(struct MissionHead *)(game+head_offset);
+        rule=&ContextRules[GameState.context];
+        automatic=rule->flags & 8;
+        if (automatic) {
+            struct MissionHead *head=&GameState.head;
+            head->mission_object=0;
+            GameState.mission_context=GameState.context;
+            head->mode=1;
+            head->data=GameState.units;
+        } else {
+            if (GameState.pending_mission) {
+                if (ReadSaveByte(13)==1) {
+                    struct MissionHead *head=&GameState.head;
+                    head->mission_id=GameState.pending_mission;
+                    head->mode=4;
+                    head->mission_object=0;
+                    GameState.mission_context=0;
+                } else {
+                    void *mission=FindLiveMissionRecord(GameState.pending_mission);
+
+                    struct MissionHead *head=&GameState.head;
+                    head->mission_object=mission;
+                    head->mode=5;
+                    head->mission_id=0;
+                    GameState.mission_context=0;
                 }
-                {
-                    u32 pending_id=*pending;
-                    choice_zero=0;
-                    __asm__("" : "+r"(choice_zero) : "r"(pending_id));
-                    head->mission_id=pending_id;
-                }
-                head->mode=4;
-                head->mission_object=(void *)(u32)rule_mask;
-                {
-                    u32 choice_offset=0x2184;
-                    choice_destination=game+choice_offset;
+                if (GameState.context==8) {
+                    void *unit=FindUnitPoolRecordById(10);
+
+                    struct MissionHead *head=&GameState.head;
+                    head->data=unit;
+                } else {
+                    struct MissionHead *head=&GameState.head;
+                    head->data=GameState.units;
                 }
             } else {
-                void *mission=FindLiveMissionRecord(*pending);
-                head=(struct MissionHead *)(game+0x20d0);
-                head->mission_object=mission;
-                head->mode=5;
-                choice_zero=0;
-                __asm__("" : "+r"(choice_zero));
-                head->mission_id=rule_mask;
-                choice_destination=game+0x2184;
+                struct MissionHead *head=&GameState.head;
+                head->mission_object=0;
+                GameState.mission_context=GameState.context;
+                head->mode=1;
+                head->data=GameState.units;
             }
-            *choice_destination=choice_zero;
-            game=GameState;
-            if (game[0x3c2a]==8) {
-                data=FindUnitPoolRecordById(10);
-                head=(struct MissionHead *)(game+0x20d0);
-                goto store_modal_data;
-            }
-            head=(struct MissionHead *)(game+0x20d0);
-            goto default_modal_data;
         }
-        head=(struct MissionHead *)(game+0x20d0);
-        head->mission_object=0;
-        {
-            register u32 context_value __asm__("r2")=*selected_context;
-            game[0x2184]=context_value;
-        }
-        head->mode=1;
-default_modal_data:
-        data=game+0x2fc4;
-store_modal_data:
-        head->data=data;
-start_modal:
         MissionHead.record=0;
         MissionHead.action=4;
         BeginMissionModal(1);
@@ -168,33 +128,32 @@ start_modal:
     }
     case 2: {
         u8 *dialog=AllocatePoolBytes(1976);
-        menu=&MissionMenu;
-        menu->dialog=dialog;
+
+        MissionMenu.dialog=dialog;
         ClearBytes(dialog,1976);
         InitializeDialog(dialog+4,9,MissionHead.record,TileLayer,TextLayer,
                          2,1,24,16,224);
         SetPairCursor(dialog+1944,ChoiceCursorFirst,216,14);
         SetPairCursor(dialog+1960,ChoiceCursorSecond,24,14);
-        menu->phase=3;
+        MissionMenu.phase=3;
         break;
     }
     case 3: {
-        u8 *dialog=menu->dialog;
+        u8 *dialog=MissionMenu.dialog;
+
         if ((u16)PollDialog()) {
-            u32 next_phase;
             if (dialog[1]&1) {
-                next_phase=5;
+                MissionMenu.phase=5;
             } else {
                 if (MissionHead.mode>1) dialog[0]=1;
-                next_phase=4;
+                MissionMenu.phase=4;
             }
-            menu->phase=next_phase;
         }
-        goto draw_indicators;
+        DrawMissionIndicators();
+        break;
     }
     case 4:
         if ((u8)PollMissionChoice()) MissionMenu.phase=3;
-draw_indicators:
         DrawMissionIndicators();
         break;
     case 5:
@@ -203,13 +162,13 @@ draw_indicators:
         *((u8 *)&MissionHead+180)=0;
         MissionHead.mode=0;
         MissionHead.data=0;
-        ReleasePoolAllocation(menu->dialog);
-        menu->dialog=0;
+        ReleasePoolAllocation(MissionMenu.dialog);
+        MissionMenu.dialog=0;
         FinishMissionModal();
         ChangeSceneMode(5);
-        menu->flags=128;
+        MissionMenu.flags=128;
         SetRegistryFlagFromZero(GetConsumerContext(),1);
-        menu->active=0;
+        MissionMenu.active=0;
         return 1;
     }
     return 21;

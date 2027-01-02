@@ -2,8 +2,10 @@
 void UpdateUnitPreviewChoiceMenu(void *unused,u8 *state) __asm__("CoreFrame32_0007E37C");
 void UpdateUnitPreviewChoiceMenu(void *unused,u8 *state)
 {
- u16 fill0,fill1,fill2,fill3,fill4,fill5,fill6,fill7,fill8,clear_value;
+ volatile u16 fill0,fill1,fill2,fill3,fill4,fill5,fill6,fill7,fill8;
  void *display_result;u16 selected;u8 raw_timer;
+ /* gTextScratch; only the unit graphic copy goes through this pointer. */
+ u8 *graphic_buffer=(u8 *)0x02003cb0;
  switch(*state) {
  case 0:
   UNIT(gContext)=gPending;SAVED_RECORD(gContext)=SELECTION_RECORD(gContext);PREVIEW_ENABLED(gContext)=1;
@@ -21,11 +23,10 @@ void UpdateUnitPreviewChoiceMenu(void *unused,u8 *state)
 status->status=1;}
   {struct Context *bounds=gContext;X(bounds)=120;Y(bounds)=65528;GRAPHIC_OFFSET(bounds)=65472;GRAPHIC_SCALE(bounds)=56;EFFECT_FLAGS(bounds)=3;}
   {u32 graphic_size=F_UnitGraphicSize(UNIT(gContext));struct Unit *graphic_unit=UNIT(gContext);
-   void *copy_destination=gTextScratch;
-   __asm__("" : "+r"(copy_destination));F_CopyUnitGraphic(copy_destination,graphic_unit);
+   F_CopyUnitGraphic(graphic_buffer,graphic_unit);
    {void *destination=(void*)0x06014300;
 graphic_size<<=10;graphic_size>>=11;
-    F_CpuSet(gTextScratch,destination,graphic_size);}}
+    F_CpuSet(graphic_buffer,destination,graphic_size);}}
   if(F_Restricted(UNIT(gContext)))F_SetLabel(LABEL_BUFFER(gContext),(u8)F_LabelId(UNIT(gContext),0));
   else F_SetLabel(LABEL_BUFFER(gContext),(u8)F_LabelId(UNIT(gContext),1));
   {void *result=F_GetDisplay(UNIT(gContext));
@@ -80,17 +81,16 @@ poll_selector:
   F_SetWindow(4,2);gWaitWindow=4;F_SetWindow(4,2);gResume=2;*state=34;break;
  case 4:break;
  case 5:
-  {u16 *first_clear=&fill0;clear_value=0;*first_clear=clear_value;}
-  F_CpuSet(&fill0,F_GetText(0,1,6,9),0x01000001);
-  fill1=clear_value;F_CpuSet(&fill1,F_GetText(0,1,6,10),0x01000001);
-  fill2=clear_value;F_CpuSet(&fill2,F_GetText(0,1,11,14),0x01000003);
-  fill3=clear_value;F_CpuSet(&fill3,F_GetText(0,1,11,15),0x01000003);
-  fill4=clear_value;F_CpuSet(&fill4,F_GetText(0,1,11,17),0x01000003);
-  fill5=clear_value;F_CpuSet(&fill5,F_GetText(0,1,11,18),0x01000003);
-  fill6=clear_value;F_CpuSet(&fill6,gSurfaceA.data,(gSurfaceA.width*gSurfaceA.height)|0x01000000);
-  fill7=clear_value;F_CpuSet(&fill7,gSurfaceB.data,(gSurfaceB.width*gSurfaceB.height)|0x01000000);
-  {struct Context *completed=gContext;u16 *counter=&COUNTER(completed);register u32 zero __asm__("r0")=0;
-*counter=zero;EFFECT_DELAY(completed)=8;}
+  fill0=0;
+  F_CpuSet((const void *)&fill0,F_GetText(0,1,6,9),0x01000001);
+  fill1=0;F_CpuSet((const void *)&fill1,F_GetText(0,1,6,10),0x01000001);
+  fill2=0;F_CpuSet((const void *)&fill2,F_GetText(0,1,11,14),0x01000003);
+  fill3=0;F_CpuSet((const void *)&fill3,F_GetText(0,1,11,15),0x01000003);
+  fill4=0;F_CpuSet((const void *)&fill4,F_GetText(0,1,11,17),0x01000003);
+  fill5=0;F_CpuSet((const void *)&fill5,F_GetText(0,1,11,18),0x01000003);
+  fill6=0;F_CpuSet((const void *)&fill6,gSurfaceA.data,(gSurfaceA.width*gSurfaceA.height)|0x01000000);
+  fill7=0;F_CpuSet((const void *)&fill7,gSurfaceB.data,(gSurfaceB.width*gSurfaceB.height)|0x01000000);
+  {struct Context *completed=gContext;COUNTER(completed)=0; EFFECT_DELAY(completed)=8;}
   gResume=254;*state=22;break;
  case 13:F_Register(&gTasks,2,EquipmentCallback);*state=14;break;
  case 14:if(gTasks.states[2]==255){CATEGORY(gContext)=0;*state=3;}break;
@@ -119,7 +119,7 @@ scroll=gContext;*scroll_x=SCROLL_SOURCE_X(scroll)/8;gScrollY=SCROLL_SOURCE_Y(scr
     }}
    SCROLL_SOURCE_Y(gContext)-=64;
   } else {
-   F_RemoveGraphic(gGraphics.resource,26);fill8=0;F_CpuSet(&fill8,gSurfaceD.data,(gSurfaceD.width*gSurfaceD.height)|0x01000000);*state=gResume;
+   F_RemoveGraphic(gGraphics.resource,26);fill8=0;F_CpuSet((const void *)&fill8,gSurfaceD.data,(gSurfaceD.width*gSurfaceD.height)|0x01000000);*state=gResume;
   }
   break;
  case 23:
@@ -130,11 +130,10 @@ scroll=gContext;*scroll_x=SCROLL_SOURCE_X(scroll)/8;gScrollY=SCROLL_SOURCE_Y(scr
    struct Context *restore=gContext;int x=SOURCE_X(restore)/8;int y=SOURCE_Y(restore)/8;Y(restore)=y;F_MoveGraphic(gGraphics.resource,25,x,y);
    F_ResetActor(UNIT(gContext));GRAPHIC_OFFSET(gContext)=0;GRAPHIC_SCALE(gContext)=56;F_MoveGraphic(gGraphics.resource,25,x,y);
    {u32 graphic_size=F_UnitGraphicSize(UNIT(gContext));struct Unit *graphic_unit=UNIT(gContext);
-    void *copy_destination=gTextScratch;
-    __asm__("" : "+r"(copy_destination));F_CopyUnitGraphic(copy_destination,graphic_unit);
+    F_CopyUnitGraphic(graphic_buffer,graphic_unit);
     {void *destination=(void*)0x06014300;
 graphic_size<<=10;graphic_size>>=11;
-    F_CpuSet(gTextScratch,destination,graphic_size);}}
+    F_CpuSet(graphic_buffer,destination,graphic_size);}}
    F_SetLabel(LABEL_BUFFER(gContext),(u8)F_LabelId(UNIT(gContext),1));display_result=F_GetDisplay(UNIT(gContext));DISPLAY_HANDLE(gContext)=display_result;EFFECT_FLAGS(gContext)=3;
    F_CpuSet((u8*)gContext+40,gScratch,0x04000080);F_CpuSet((u8*)gContext+552,gScratch+512,0x04000080);*state=1;
   }

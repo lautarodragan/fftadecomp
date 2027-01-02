@@ -8,7 +8,7 @@
   "retained_original_bytes": 15425274,
   "compiler_starts": 5607,
   "module_cache_hits": 0,
-  "elapsed_seconds": 569.327503192002,
+  "elapsed_seconds": 968.2762971240008,
   "scope": "Compiled published modules; unrecovered code and resources retained from private reference. Not full source recovery.",
   "final_file_verification": {
     "verified": true,
@@ -17,11 +17,11 @@
   },
   "compilation_driver_sha256": "7cf562bf1b9b4c72cd8ee507d7cbb23f3d44c76a9ff7861a9673cea4036ee962",
   "validation_note": "Complete final-path build of the master selection: every selected module compiled with zero cache hits, each complete original range was compared, one image was written and its on-disk hash verified.",
-  "verified_date": "2027-01-02",
+  "verified_date": "2027-01-01",
   "source_module_count": 5607,
   "independent_cmp_passed": true,
   "published_input_hashes": {
-    "src/completed-index.json": "45061a12e8708c74f2b45b41f66910dd381a7879bf700476cd1e97162ce37288",
+    "src/completed-index.json": "374498d8bec47910289e32badc1b57c2ce57f7b6b8135744c672c6c6997d1a04",
     "config/completed-build.json": "c00138319d468cf66df13afe5f65fae6e0bcc174a99e2540c395249429fece5d",
     "tools/build_rom.py": "fd3a6d1bc869d75d3eae93936d5db460d1553dd93a726990ab814838809e8971",
     "tools/build_completed.py": "7cf562bf1b9b4c72cd8ee507d7cbb23f3d44c76a9ff7861a9673cea4036ee962",
@@ -40,15 +40,15 @@
   },
   "historical_contribution_note": "Original contribution-input digest retained as historical provenance, not the relocated source-set digest.",
   "toolchain": {
-    "agbcc_revision": "e2d15a72669fd33db0e4d2551aeb4b09e8fe4ff6",
+    "agbcc_revision": "f47ebaa693ab4d9c31f1c114f6fbec5cbbd35985",
     "compiler_sha256": "e3a1ae60bdce00699a3a27bdf926b065f448ad31b9da111b1d550a3d964d49ec",
     "old_compiler_sha256": "260407e57d0d0e7ed36aa0ad8d6c6a108c9f90567bf6d8f341bddd73cf864bfd"
   },
   "build_jobs": 2,
   "prior_complete_validation": {
-    "commit": "e2d15a72669fd33db0e4d2551aeb4b09e8fe4ff6",
+    "commit": "f47ebaa693ab4d9c31f1c114f6fbec5cbbd35985",
     "path": "data/completed-build-validation.json",
-    "sha256": "b7ec25cb947b4997dd361df88f44a85ab0c900092dc49d634d7db79bc23d4955",
+    "sha256": "803e1753c0884a78015fea59c9a104e419c4ac5a85936171be31cb348e086f68",
     "source_module_count": 5607,
     "compiled_original_bytes": 1351942
   }
