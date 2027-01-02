@@ -1066,14 +1066,19 @@ C, and one decision closed each of them.
 
 | `ldrh r0, [r4, #4]; adds r1, r0, #0; strb r0, [r4, #3]; lsls r0, #16; lsrs r0, #16; cmp r0, #5; bhi; ...; subs r0, r0, r1`: the loaded halfword is copied before its first use, and the copy is used after the branch (0x080261D8) | The `adds` is gcse's PRE copy. Read the field three times and no local: `s->rows = s->entries; if (s->entries <= 5) s->top += (u8)(6 - s->entries) << 1;`. The byte cast narrows the subtraction, so the last read is a halfword load like the first and PRE can replace it; a `redundant insn` line in the `.gcse` dump confirms it | `2 * (6 - s->entries)`: the last read is a zero extension, another expression, and stays a second `ldrh`. A local gives `lsrs r1, r0, #16` and no copy. About 5,000 variants with locals, casts and inline helpers never got the copy |
 
-Still open: 0x080207F4 is 45 instructions off in plain C, all register names.
-The target gives the second row loop r4, r5, r6 for the row, the DMA base and
-the width, and r3 to the control word; plain C gives r3, r4, r5 and r6. The
-other differences follow from it (r6 joins the reload rotation). The poll mask,
-allocated first, avoids r3 in the target, so some later pseudo of that loop probably
-has r3 as a preference (`regs_someone_prefers` in global.c). 4,000 generated
-variants of the block (types, field reads, shared locals, loop shapes) kept the
-same permutation, so look for the preference outside the loop's own shape.
+Solved since (lane 81): 0x080207F4, 45 instructions off, all register names.
+Two copies of the same row loop got different registers: the control word is
+allocated last in the first one (r6) and before the loop's other values in the
+second (r3). Compute the priorities (`floor_log2(refs) * refs / len`, from
+GR_LOG) with and without the loop weight. With every reference counted once,
+the second loop gives exactly the original order: that loop was never marked as
+a loop, or behaves as if it was not; `goto` reproduces that. Both levels are needed: a structured poll
+inside is 19 off, a structured outer loop 35, both 49. The goto form fixed
+everything but one tie (row counter 10/36 against DMA base 14/50). An `s16` step
+(`s16 next = row + 1; row = next;`) adds an extension that combine removes after
+the live lengths are counted; it lengthens only the DMA base, because the row
+counter is dead there. When two equal loops disagree, test this before looking
+for a register preference.
 
 ## Pinned sources back to plain C: const calls and PRE, shared address types, one-letter operators (lane 81)
 

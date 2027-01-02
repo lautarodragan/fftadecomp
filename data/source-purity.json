@@ -7,12 +7,12 @@
   "modules": 5607,
   "classes": {
     "plain": {
-      "modules": 5554,
-      "bytes": 1341738
+      "modules": 5555,
+      "bytes": 1342366
     },
     "constrained": {
-      "modules": 1,
-      "bytes": 628
+      "modules": 0,
+      "bytes": 0
     },
     "inline_asm": {
       "modules": 48,
@@ -28,9 +28,7 @@
     "bytes": 1574
   },
   "not_built_bytes": 376,
-  "constrained_sources": [
-    "src/engine/tasks/080207f4.c"
-  ],
+  "constrained_sources": [],
   "inline_asm_sources": [
     "src/audio/081448dc.c",
     "src/audio/081448fc.c",
