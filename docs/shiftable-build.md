@@ -177,6 +177,10 @@ are leftovers: half-overwritten code addresses in unused stack and buffer bytes,
 and copies of the trap pattern. Three copies into IWRAM (interrupt handler,
 sound mixer, serial routines) use a fixed size and take some bytes of the following function along; those are never run.
 
+The published input scripts repeat most of this: `new-game`, `first-battles`,
+`ivalice`, `save-and-load` and `herb-picking` in one run are 378,512 frames, again
+with no difference in picture, sound or save data.
+
 Exercised: start-up, intro, title, new game, name entry, three battles (snowball
 fight, the first fight in Ivalice, the Herb Picking mission), story scenes
 between them, pub, shop, world map, unit, equipment, ability and job menus, save,
