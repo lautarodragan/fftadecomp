@@ -1,14 +1,7 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080A0D04.c; SHA256 9c2360e2e846075e3d076f73d32a0ac3775e7d8f6f3d245ed530608ce0eed8e9; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080A0D04.c; SHA256 9c2360e2e846075e3d076f73d32a0ac3775e7d8f6f3d245ed530608ce0eed8e9; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x080A0D04, 0x080A0DEA): 230 bytes, 114 instructions, no literal
  * pool.
- * f0b54f464646c0b482b0051c8c46171c1e1c8b005030c01881460268002a00da5242281c
- * 5830c01880460068002800da4042011c8a4200dd111c3c1c4c435820634643437833eb18
- * 2212101ce117040c0a04211c114300041a1c1832009218320192032267f7b2fc0b04020c
- * 181c10436a8d80187080494608687843011231804246106878430212b2800020345e002c
- * 00da64420420335e002b00da5b42288d08183080a88d1018b0802822a95e3026a85f0a1a
- * 002a00da52422c20295e3426a85f081a002800da4042a24203dc984201dc002000e00120
- * 02b018bc9846a146f0bc02bc0847
  */
 
 typedef signed long long s64;

@@ -4,6 +4,7 @@
  * Original SHA-256: 6c01fc226454c349ad17c348a2c0c9a5cb2c00f0991a2e261e13738c12af9f17
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/interfaces/08001fec_bindings.h"
 
@@ -24,8 +25,7 @@ extern u16 func_08017B50(State08085558 *state);
 extern s32 func_08142950(s32 first, s32 second);
 extern void func_0814186C(const void *source, void *destination, u32 count);
 
-/* Complete target [0x08085558, 0x080855C8), 112 bytes:
- * f0b557464e464546e0b4061c09040c0c92f7f2fa4004717d8846b768050c002d1dd0c146114b9a46f17d4900201cbdf0e3f90004040c414661434900f0684018391c4a4653461a40bcf064f9b07f40003f18013d601c0004040c002de4d138bc9846a146aa46f0bc01bc0047ffff1f00
+/* Complete target [0x08085558, 0x080855C8), 112 bytes.
  */
 void func_08085558(State08085558 *state, u16 index)
 {

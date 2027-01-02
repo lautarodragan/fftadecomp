@@ -4,10 +4,9 @@
  * Original SHA-256: 12440e69579c496d3bfa8955d050947813c9b95039a173baa6ad981dd3f8aeb5
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
-/* Target bytes (20):
- * 03 4a 81 18 09 78 c9 00 40 18 00 79 70 47 00 00
- * 05 01 00 00
+/* Target (20 bytes).
  */
 #include "abi/upstream/shubshub/ffta.h"
 

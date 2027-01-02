@@ -4,6 +4,7 @@
  * Original SHA-256: ec73c27089b404aea3f15fb392d70d86605281336b52b648c854db9d08faf363
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -20,14 +21,6 @@ extern void func_08000ADC(TransferRecord *entry, const void *source,
                           void *destination, u16 words);
 
 // Complete [0x0802C624, 0x0802C72C): 264 bytes.
-// f0b557464e464546e0b481b0041c09040e0c1204120c009218480568184840198246632e
-// 00d9632616498846164aaf180b68201c391c202215f1f8fd134b9946201c20301a682021
-// 15f1eefd002e21d1201c403041460b68391c202215f1e6fd201c60304b461a68202115f1
-// ddfd201c5030074aa918fff753fb32e040f400025c060000bcd436087c0a0000b8d43608
-// 3c0b0000301c0a2116f1f8f94005010c002904d0201c10305144fff739fb201c40304146
-// 0b68391c202215f1b7fd201c60304b461a68202115f1aefd301c0a2116f118fa4005010c
-// 201c50305144fff71ffbfff77ff90099064bca18211c2023d4f7e2f901b038bc9846a146
-// aa46f0bc01bc004740940006
 void func_0802C624(u8 *buffer, u16 value, u16 offset)
 {
     u8 *state = data_0200F440;

@@ -1,5 +1,6 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_08013728 AdjustTextContextOffset
 /* func_08013728 - 0x08013728, 108 bytes (102 code + 2 pad + 4 literal pool)
@@ -7,11 +8,6 @@
  * Moves a cursor inside an 8x8 cell block: the cell index lives in the u16
  * at +0x08 of the object, the pixel offset in the u32 at +0x04.
  *
- *   30b5 051c 0904 0914 0029 29d0 2889 0724 0440 6418 0818 2881
- *   072c 04dd 281c 0021 0022 00f085f8 002c 08db 0348 0440 e100 6868
- *   4018 6860 13e0 f8ff0000 6442 0834 0948 0440 e100 6868 401a 6860
- *   281c 0121 0722 00f0c9f8 281c 0021 0622 00f0c4f8 30bc 01bc 0047
- *   0000 f8ff0000
  *   pool 0x08013760: 0x0000FFF8
  *   pool 0x08013790: 0x0000FFF8
  *

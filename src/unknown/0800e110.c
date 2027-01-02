@@ -5,6 +5,7 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/pin-ee15e505/polygon_scanline.h"
 
@@ -36,7 +37,6 @@ State *func_0800C614(void *object);
 void func_08010058(void *object, u16 first, u8 count, u8 start, u8 end);
 
 /* Complete target: [0x0800E110, 0x0800E1A0), 144 bytes.
- * Target bytes: 70b583b0041cfef77dfa051cfa200090201c0021a022f52301f096ffa2218900681801688878c8780a784878040214430e1da321890068180088604380003618e98804200840002811d000202a5e02216b5e281c0830009001200190a421890068180290301c211c01f082f90ce000202a5e02216b5e281c0830009001200190301c211c01f0b8f803b070bc01bc0047
  */
 void func_0800E110(void *object)
 {

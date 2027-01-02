@@ -4,6 +4,7 @@
  * Original SHA-256: fb56de246c4546d7a5d6573f0d93fa7a00694b1804c7940f4af2ec149fa7321c
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -28,7 +29,6 @@ extern u8 data_08393ACA[];
 extern u32 func_08067F14(InventoryRecord08068660 **output, u8 key);
 
 /* Complete [0x08068660, 0x080686C0): 96 bytes.
- * Target: 70b5051c134cb43022680821d9f0eefd0020287328681049401822682021d9f0e5fd00260d48341821780020fff742fc002808d0281cb430297b401821780170287b013028730136052eebdd70bc01bc00470000b8d43608040a0000ca3a3908
  */
 void func_08068660(Object08068660 *object)
 {

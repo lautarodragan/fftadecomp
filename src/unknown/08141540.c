@@ -7,6 +7,7 @@
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  * It replaces a local reconstruction that needed register asm pins or empty
  * asm barriers.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
@@ -22,7 +23,6 @@ extern const struct Song08141540 g_table_0814BB48[];
 extern void func_081458AC(void *player, const void *song);
 
 /* Complete target: [0x08141540, 0x08141570), 48 bytes.
- * 00b50004030c0748017802200840002806d00548054ad9008918096804f0a6f901bc0047d884000220f3000248bb1408
  */
 void func_08141540(u16 song_id)
 {

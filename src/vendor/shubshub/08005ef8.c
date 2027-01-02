@@ -1,14 +1,7 @@
-#include "abi/upstream/shubshub/pin-f6df61ff/ffta.h" /* Imported shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c src/08005EF8.c; original notices retained; no additional license grant. */
+#include "abi/upstream/shubshub/pin-f6df61ff/ffta.h" /* Imported shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c src/08005EF8.c; original notices retained; no additional license grant. Local adaptation: hex dump removed from a comment. */
 
 /* Target: complete [0x08005EF8, 0x08005FC4), 204 bytes, 93 instructions,
  * including the literal word at 0x08005FC0 (g_callbacks_0836D4B8).
- * 70b5151c0a88012a26d0012a02dc002a05d054e080204000824225d04fe04e68
- * 888a28800004002400280ed06100091989006818891934300c223ef163fa601c
- * 0004040c28888442f0d380200001a880fff7eefda86032e0a86800282fd0fff7
- * f3fd0020a8602ae0002368882a88904202d30220088022e0688841000918890034
- * 316918887a0f220240002a02d00f2a04d008e0281cfff761fe02e0281cfff771ff
- * 0006030e002b09d06888013068800549281c0c300a680c213cf14bf9002070bc02
- * bc08470000b8d43608
  */
 
 typedef struct TransferRecord {

@@ -1,5 +1,6 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_0802ACA0 SceneTaskDependency_0002ACA0
 /* 0x0802ACA0 - 52 bytes (the index span ends at 0x0802ACB6, but the body
@@ -13,10 +14,6 @@
  * the (u8)second mask before the loop and is clobbered by the index scale.
  *
  * There is no literal pool; every constant is immediate.
- *
- * Target bytes:
- *   70b5061c09040d0c1206100e1b041b0c00229a420ad2040350008019a9182143018050
- *   1c0004020c9a42f5d370bc01bc0047
  */
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
 #ifndef FFTA_H

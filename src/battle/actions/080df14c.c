@@ -1,6 +1,5 @@
-// Target 0x080DF14C, 462 bytes:
-// 0847 (literal pool: 08149B77 08149B7B 084FF654 08395624)
-#include "abi/upstream/shubshub/headers-6765b013491ac075-raw/ffta.h" /* Source reuse: shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c, Parked/080DF14C/080DF14C.c; original notices retained, no additional license grant. */
+// Target 0x080DF14C, 462 bytes.
+#include "abi/upstream/shubshub/headers-6765b013491ac075-raw/ffta.h" /* Source reuse: shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c, Parked/080DF14C/080DF14C.c; original notices retained, no additional license grant. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     u16 phase;

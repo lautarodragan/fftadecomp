@@ -4,6 +4,7 @@
  * Original SHA-256: 970f8ac8846d69a6ecd97bb89d0d64e09b859e968b4f0206818e77366c5f47be
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -18,9 +19,6 @@ extern PaletteEntry08147A7C data_03003E68[];
 extern PaletteTransition *func_08146E54(u16 start, u16 end, u16 duration, u16 mode);
 
 /* Target: complete [0x08147A7C, 0x08147AD0), 84 bytes.
- * 70b50004040c0904090c1204160c611801390904090c0d48814200d9011c231c
- * 8c420bd80a4d00225800c018800040190280581c0004030c8b42f5d9201c321c
- * 0023fff7c9f970bc02bc0847ff010000683e0003
  */
 PaletteTransition *func_08147A7C(u16 start, u16 count, u16 duration)
 {

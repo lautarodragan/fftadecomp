@@ -4,13 +4,9 @@
  * Original SHA-256: 564ee094edfaf0c2f8e35a82c7d74f04588f01a0f51849f4a9dd18a110060b12
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 // 0x0811EC30: complete 160-byte function, including the literal pool.
-// f0b581b0041c6d4601356846291cfff6e7fc002000210022231cbbf79bff061c1e4f391c
-// 3b310878002008703a1c3a3211781070053211781070391c3e310878a020087068460078
-// e4f6aafc041c2878e4f6a6fc04433f25281ca0433a1c4232117810700220e4f69bfc041c
-// 0320e4f697fc0443a543381c443001780570398880229201101c08433880301c0121baf7
-// 73ff301c01b0f0bc02bc084740090003
 #include "abi/upstream/shubshub/control_flags.h"
 
 extern void func_0801E610(u8 *first, u8 *second);

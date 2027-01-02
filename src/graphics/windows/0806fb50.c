@@ -2,10 +2,9 @@
  * aac1e1343862fc1cfc96148120ca2c6e1336334b, Parked/0806FB50/0806FB50.c
  * Git blob 8c36bf27d90230b1417aa514e7be027435b0254f.
  * Original body unchanged; same MENUS286-6FB50 export-name-only adaptation.
+ * Local adaptation: hex dump removed from a comment.
  */
 // func_0806FB50: complete [0x0806FB50, 0x0806FE14), 708 bytes.
-// Target bytes:
-//   3d010000
 
 #include "abi/upstream/shubshub/headers-6765b013491ac075-raw/ffta.h" /* Source reuse: shubshub/fftadecomp aac1e1343862fc1cfc96148120ca2c6e1336334b, Parked/0806FB50/0806FB50.c; original notices retained, no additional license grant. */
 

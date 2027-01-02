@@ -4,10 +4,11 @@
  * Original SHA-256: d50f524e6871716aa9352321fcf8cbf2295126083d4d20ab6a4a4f4f65d8851f
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
-/* 080E07D8: 00b525f7e9f9002801d1002000e0012002bc0847 */
+/* 080E07D8. */
 extern u32 func_08005BB0(const void *object);
 
 u32 func_080E07D8(const void *object)

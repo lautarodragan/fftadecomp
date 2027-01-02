@@ -3,7 +3,8 @@
 #define ADDRESS_08395F58 0x08395F58
 
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_080E2FA4 Upstream351_080E2FA4
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
@@ -175,8 +176,7 @@ typedef struct {
 
 
 
-/* Target 0x080E2FA4, 230 bytes:
-70b584b0061c0d1c141c298880204000814215d0814204dc00290bd001290cd05ce00348814217d00130814248d055e001010000a868606050e0f0f769fc4de004480221321cf4f741fd60612888013043e00000f85e39086069f4f75dfd606100283bd16068a21c211cf8f7dbfe0021605e0222a15e03220092221c183201920d4a0292039600220123f3f733f860620a480096012104220023fcf7a5fee0626068009602210c220023f8f761fda0622888013011e00000105f3908585f3908606af3f765f86062002807d1a06af8f7f3fca062002801d102202880002004b070bc02bc0847
+/* Target 0x080E2FA4, 230 bytes.
 */
 
 typedef struct {

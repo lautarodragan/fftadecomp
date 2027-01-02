@@ -1,11 +1,11 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_08017514 Upstream351_08017514
 /* func_08017514 - 0x08017514, 18 bytes
  *
  * MATCHED byte-for-byte with: agbcc -mthumb-interwork -O2
- *   target  10b5 029c 0170 4270 8370 c470 10bc 01bc 0047
  *
  * Writes four bytes to consecutive addresses.  r0=p, r1..r3 carry three of
  * them and the fourth arrives on the stack - which is the only reason r4 is

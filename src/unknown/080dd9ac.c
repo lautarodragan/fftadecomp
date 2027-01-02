@@ -1,15 +1,7 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080DD9AC.c; SHA256 0a58a6f0720ee392223d86480298f256942dae4669f799b74206e94e3b0b064f; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080DD9AC.c; SHA256 0a58a6f0720ee392223d86480298f256942dae4669f799b74206e94e3b0b064f; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* 0x080DD9AC: complete [0x080DD9AC, 0x080DDA92), 230 bytes, no literal pool.
  * The two zero bytes that follow are alignment outside the function.
- * Target: 70b50e1c141c3188012968d0012902dc002908d063e08020400081420cd00130
- *         814248d05be070682060b068a060b08ae071f08aa08052e0a2880420215e0120
- *         4042814202d0002906d03de0206800f0f9fb0006002842d0a079a168c0004218
- *         537801215156012040422568814200d1eb7f1078002806d151881a061216281c
- *         00f07efb06e0518892881b061b16281c00f094fba079a168c0004018c088a080
- *         a0790130a0710006000ee479a04216d13088013012e0a2880420215e01204042
- *         814204d0002908d0501ea08007e0206800f0b8fb0006002801d0022030800020
- *         70bc02bc0847
  */
 /* The object, as src/080DD900.c declares it. */
 typedef struct {

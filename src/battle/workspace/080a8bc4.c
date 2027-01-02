@@ -5,6 +5,7 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
@@ -80,27 +81,6 @@ extern void func_08000ADC(TransferRecord *entry, const void *source,
  * digits, without leading zeros and ended by 0xFF.  Any other kind needs its
  * graphics in one of two tile banks: a bank that holds the kind is reused,
  * otherwise an empty bank or the one unused for longest is loaded.
- * F0 B5 57 46 4E 46 45 46 E0 B4 85 B0 0D 1C 0D 98 0E 99 0F 9C A0 46 10 9F
- * BA 46 11 9F 01 26 6E 77 00 24 2B 84 68 84 A9 84 12 04 12 14 10 1C 00 2A
- * 00 DA 50 42 28 81 40 46 A8 77 2C 77 41 46 01 29 44 DC 00 29 42 DB 00 2A
- * 00 DB 2E 77 1B 48 68 60 1B 48 28 60 00 22 91 46 08 23 EF 5E 64 26 2C 1C
- * 26 34 02 94 28 1C 28 30 03 90 29 1C 2A 31 04 91 02 22 90 46 1C 3C 38 1C
- * 31 1C 99 F0 3B FD 01 1C 08 1C 70 43 3F 1A 00 29 02 D1 4B 46 00 2B 05 D0
- * 21 70 01 34 01 20 81 44 FF 20 20 70 01 21 49 42 88 44 30 1C 0A 21 99 F0
- * 25 FD 06 1C 42 46 00 2A E1 DA 68 68 01 68 40 18 A8 61 78 E0 70 BE 41 08
- * 50 D0 41 08 00 20 48 80 2A 81 70 E0 0D 4B 40 46 44 00 20 18 80 00 C1 18
- * 0A 68 6A 60 19 1D 40 18 00 68 28 60 10 68 12 18 AA 61 00 22 A4 46 29 1C
- * 26 31 02 91 2B 1C 28 33 03 93 2C 1C 2A 34 04 94 09 E0 00 00 FC 43 39 08
- * 90 00 53 46 C1 18 08 88 40 45 D7 D0 01 32 01 2A F6 DD 00 24 00 23 00 22
- * 51 46 08 88 3E 1C 48 36 4A 21 C9 19 89 46 00 28 0D D0 51 46 48 88 A0 42
- * 01 DD 13 1C 04 1C 04 31 01 32 01 2A 03 DC 08 88 00 28 F3 D1 13 1C 98 00
- * 50 44 00 22 92 46 00 21 44 46 04 80 41 80 2B 81 63 46 43 44 9B 00 21 48
- * 1B 18 1C 89 64 01 08 21 68 5E C2 00 12 18 31 78 C8 00 40 1A 80 00 10 30
- * 38 18 F9 6C 09 19 0A 32 4C 46 24 88 12 19 52 01 17 4F D2 19 5B 89 9B 08
- * 57 F7 BE FE 30 78 01 30 30 70 00 06 00 0E 01 28 01 D9 50 46 30 70 00 20
- * 28 82 E8 81 20 21 68 5E 22 22 A9 5E 24 23 EA 5E 03 9C 00 94 04 9F 01 97
- * 02 9B 73 F7 C3 FD 69 8C 28 8C 09 18 A8 8C 40 18 68 85 05 B0 38 BC 98 46
- * A1 46 AA 46 F0 BC 01 BC 00 47 00 00 FC 43 39 08 00 00 01 06
  */
 void func_080A8BC4(void *list, EffectSlot *slot, s16 value, s16 x, s16 height,
                    s16 z, s32 kind, EffectBank *banks, EffectManager *manager)

@@ -7,8 +7,9 @@
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  * It replaces a local reconstruction that needed register asm pins or empty
  * asm barriers.
+ * Local adaptation: hex dump removed from a comment.
  */
-/* 0x080DD580: 00b58089c009012100220840012800d10122101c02bc0847 */
+/* 0x080DD580. */
 #include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
 typedef struct {

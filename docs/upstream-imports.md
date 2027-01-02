@@ -8,6 +8,10 @@ Overlaps with previously published completed spans are skipped, so the new cohor
 
 The import progress files describe the reproducible public completed-source build. Dashboard history and published-source coverage have separate scopes and dates; do not add their totals or infer unrecorded validation results. The `origin=upstream_import` marker remains attached when these spans are reconciled into other views.
 
+## Target dumps removed from comments (2027-01-02)
+
+Most imported files quoted their target in a comment: the complete original machine code as a hex dump, in three cases a whole disassembly listing, in two a literal-pool dump. Those bytes are not ours to publish, so 450 sources had them removed. Ranges, sizes, instruction counts, explanations, notices and hashes stay, and no code token changed (the sources compare equal with comments stripped). Each file says `Local adaptation: ... removed from a comment`; entries that were imported unchanged keep `origin=upstream_import` and carry `local_adaptation=comment_dump_removed`. The `upstream_source_sha256` values still identify the original files. When importing another file, drop such a dump and add the same note; `tests/test_no_hex_dumps.py` fails otherwise.
+
 ## Accepted 2026-10-28 batch
 
 945 new complete functions / 154,598 distinct original bytes were imported. Including the earlier 127-function cohort, 161,102 original bytes are explicitly attributed to upstream. The completed-source build totals 3,694 modules / 468,682 original bytes; all were freshly compiled and matched, and independent whole-ROM comparison passed. No duplicate overlap is credited.

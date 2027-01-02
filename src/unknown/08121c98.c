@@ -4,6 +4,7 @@
  * Original SHA-256: 9e03989a2d1e205eead70422d76b5fac3e5e4ae5995d50b7840d16dd372cd75b
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -18,9 +19,7 @@ typedef struct {
 
 extern State08121C98 *data_020159CC;
 
-/* 0x08121C98..0x08121CB4:
- * 00 06 04 49 40 0D 04 4A 80 18 09 68 09 18 08 1C
- * 70 47 00 00 CC 59 01 02 D8 08 00 00. */
+/* 0x08121C98..0x08121CB4. */
 Entry08121C98 *func_08121C98(u8 index)
 {
     return &data_020159CC->entries[index];

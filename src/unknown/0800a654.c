@@ -1,7 +1,8 @@
 #define ADDRESS_02008FF4 0x02008FF4
 
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_0800A654 CoreGlobal36_0000A654
 /* func_0800A654 - 0x0800A654, 20 bytes (16 code + 4 literal pool)
@@ -11,7 +12,6 @@
  * stores it there, func_0800A61C clears it again, and func_08007138 does the
  * allocation from it.  This wrapper only supplies that owner.
  *
- *   00b5 011c 0248 0068 fcf76cfd 02bc 0847
  *   pool 0x0800A664: 0x02008FF4
  */
 /* Upstream import redirect; originals remain byte-identical under vendor/. */

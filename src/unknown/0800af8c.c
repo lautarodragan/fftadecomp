@@ -1,7 +1,6 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0800AF8C.c; SHA256 0091df320ac427277d43c9a84e0af5ad553b419f41ca5636f45457cd69ad7160; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0800AF8C.c; SHA256 0091df320ac427277d43c9a84e0af5ad553b419f41ca5636f45457cd69ad7160; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Target: complete [0x0800AF8C, 0x0800AFAA), 30 bytes, 15 instructions.
- * 00b5021c5188082008408020000208409069017840780002084302bc0847
  *
  * Returns the entry count kept in the two-byte header of the table's data;
  * src/0800B2A4.c, src/0800B394.c and src/0800B47C.c store it less one.  The

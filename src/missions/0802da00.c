@@ -1,4 +1,4 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0802DA00.c; SHA256 6d7ead173bd611a86a09f72cff94ea8aafcc9452b3ff72c6023d1d0c0da5c58a; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0802DA00.c; SHA256 6d7ead173bd611a86a09f72cff94ea8aafcc9452b3ff72c6023d1d0c0da5c58a; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* The object at 0x02002FC4 as src/0802D7A0.c and src/08063060.c declare it,
    with the index at 0x3C28 of src/08062CA4.c.  Here the ROM forms its address
@@ -34,19 +34,6 @@ enum SceneSelectionEntryFlag {
 };
 
 /* Complete target: [0x0802DA00, 0x0802DBA0), 416 bytes, 161 instructions.
- * f0b5474680b40006144c154aa1180a7891008918c900134a89188846050e1248
- * 27181248124966180268301c082114f10dfc104aa318002018700f4960180278
- * 012a00d19ae0022a1ad114203080012018700a496018027090e0000000000002
- * 6a1f00001c8e5208c42f0000b8d43608343c0000333c000090210000323c0000
- * 044aa01800882c280bd02c2804dc2b2810d031e0283c00002d281bd02e2809d0
- * 2ae05320308002482118542017e00000363c0000c7200001391853200880044a
- * b918012008700221013ab818017055e06f0c0000532030800548211824200880
- * 022018700321034aa018017046e00000363c0000323c0000291c481c0006050e
- * 490041440988c7221201b81801801e483c182078013020701c489bf011fd0006
- * 00280fd00021132d00d8291c481c0006050e480040440188154ab81801802078
- * 0130207013489bf0fbfc000600280ed00020132d00d8281c4000404401880e4a
- * b8180180084839180878013008700649781800780130094ab918087008bc9846
- * f0bc01bc004700006f0c000006020000720c000011020000740c00006e0c0000
  */
 void BuildSceneSelectionEntryList(u8 value) __asm__("func_0802DA00");
 void BuildSceneSelectionEntryList(u8 value)

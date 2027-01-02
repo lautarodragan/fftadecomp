@@ -1,13 +1,9 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_080070C8 InitializePool_080070C8
 // func_080070C8 - 0x080070C8, 112 bytes (0x080070C8 .. 0x08007138).
-//
-// target  70b50c1c061c114d2a6808213bf1baf8083ca408b471240af471341c08342a68
-//         201c0c213bf1aef87020207173206071b179f079000208430338a071000ae071
-//         002c05d0a01b8003010c02e0b8d436080021ff20084000223070090a7170b070
-//         f1700012030717271301c70bc02bc0847
 //
 // The indexed span stops at 0x080070D6, in the middle of the first call, so
 // the body has to be read out of the ROM: it ends at the interworking return

@@ -1,4 +1,4 @@
-#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0805C220.c; SHA256 0fade3e82432616a260648dbcf7236e98276a1dd8dbc4d6a10806e20c8f7abdd; original notices retained. */
+#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0805C220.c; SHA256 0fade3e82432616a260648dbcf7236e98276a1dd8dbc4d6a10806e20c8f7abdd; original notices retained. Local adaptation: hex dump removed from a comment. */
 
 #include "abi/upstream/shubshub/headers-abf21d825bd8/item_quantity_menu.h"
 
@@ -37,14 +37,6 @@ static inline void render_name(void *context, u8 *tiles, u16 item, u8 style)
 }
 
 /* Complete [0x0805C220, 0x0805C340), 288 bytes and 124 instructions.
- * f0b557464e464546e0b4a3b0071c894698462b980904090c89461206120e219242461204
- * 120c904603061b0e229301a86ff096fb43461b0698461916381cbbf783fc061c3604360c
- * b97d0131301ce6f06ffb797d484340042c49000cba8b801840010d692d1801a8291c4022
- * e5f0eefa274b186827494018291c8031264a9246264a4b465c01a4182288920052441268
- * 01230093229bb8f72bff2088800050440068b9f77bff02300004000c8201aa180e21091a
- * 4904090c101cb7f7d5fb14490868144a8018e0239b00ed1822990091291c219a0223cdf7
- * 51fa4246120e90463606360e48466ff049fb031c0d331b061b0e381c4146321c00f012f8
- * 23b038bc9846a146aa46f0bc01bc0047b008000328f40002841100008066520880d15108
  */
 void func_0805C220(MenuList *list, u16 item, u8 quantity, u32 row_arg, u32 style_arg)
 {

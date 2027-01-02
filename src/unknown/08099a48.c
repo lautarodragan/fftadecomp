@@ -4,11 +4,11 @@
  * Original SHA-256: 3b1d848d16e7982ad4d419ad33c88b24a4ca66f0c91d49dbab51d8d9647f0b74
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
-/* Complete [0x08099A48, 0x08099A70): 40 bytes.
- * 00b582b0011c80310a68054900900191106904496a462ef02ff902b001bc00476dad0908e9ab0908 */
+/* Complete [0x08099A48, 0x08099A70): 40 bytes. */
 typedef struct ListNode08099A48 ListNode08099A48;
 typedef struct ListContext08099A48 ListContext08099A48;
 typedef struct Object08099A48 Object08099A48;

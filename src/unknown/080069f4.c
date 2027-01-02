@@ -1,16 +1,11 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_080069F4 RecoveredRunTaskGroup
 /* func_080069F4 - 0x080069F4, 136 bytes (index span is truncated at 16 B)
  *
  * MATCHED byte-for-byte with: agbcc -mthumb-interwork -O2
- *   target  f0b5 051c 0906 0f0e 0026 6879 fe28 37d0 fe28 02dc 0028 03d0 1fe0
- *           ff28 1bd0 1ce0 0024 be42 14da a968 a000 4018 0268 002a 0bd0 002a
- *           09db ec70 2006 000e e968 0919 [bl _call_via_r2] 701c 0006 060e 0134
- *           bc42 eadb ff20 e870 14e0 ae70 12e0 6879 441e a968 a000 4218 1068
- *           0028 0ad0 ec70 2006 000e e968 0919 1268 [bl _call_via_r2] 701c 0006
- *           060e 2e71 f0bc 01bc 0047
  *
  * The two call sites are agbcc's indirect-call thunk: `words[]` holds handler
  * addresses that this routine invokes, so `bl _call_via_r2` is a plain

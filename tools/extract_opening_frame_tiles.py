@@ -45,7 +45,8 @@ def export(rom, output):
     if (END - START != HALFWORD_COUNT * 2 or (END - START) % TILE_BYTES or
             int.from_bytes(rom[SOURCE_LITERAL:SOURCE_LITERAL + 4], "little") != ROM_BASE + START or
             int.from_bytes(rom[HALFWORD_COUNT_LITERAL:HALFWORD_COUNT_LITERAL + 4], "little") != HALFWORD_COUNT or
-            rom[0x140766:0x140770] != bytes.fromhex("28 18 07 49 12 69 07 4b c0 f6")):
+            sha256(rom[0x140766:0x140770]) !=
+            "4d84927bbaddf4200076692fbc6d68eb03a1b0ac52fa0f62c40103360941b145"):
         raise ValueError("opening frame DMA source or halfword count differs")
     output = output.resolve()
     if output.is_relative_to(Path(__file__).resolve().parents[1]):

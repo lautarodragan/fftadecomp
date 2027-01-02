@@ -4,12 +4,11 @@
  * Original SHA-256: d5cd592c9faae6c4de5b6a8fbba955bea4d67641ae5188e9e4ef3c19daf2e981
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
 /* 080116DC..08011710: complete 52-byte target, 26 instructions.
- * 00b5031c1868026802e0d26b002a0ed0507f002806d0012804d0918a802008400028
- * 01d0012000e000200028edd15a6001bc0047
  */
 typedef struct Entry080116DC Entry080116DC;
 struct Entry080116DC {

@@ -1,4 +1,4 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080D2BF4.c; SHA256 d76fd4d50bc7d8ce21f5c6734fcc97c2e97058277e4514b21ae4d0dff39d172c; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080D2BF4.c; SHA256 d76fd4d50bc7d8ce21f5c6734fcc97c2e97058277e4514b21ae4d0dff39d172c; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     u16 id : 10;
@@ -52,14 +52,7 @@ static inline Item *find_item(u16 id)
 }
 
 /* Complete [0x080D2BF4, 0x080D2CC2): 206 bytes, 92 instructions,
- * including pools:
- * f0b50006040e00250549064a88180688002e58d0044a88180068002808d114e0
- * 00000002283c0000c82800001a1c0de0021c0327136819785878384000020843
- * b042f3d09268002af4d10022117900291bd00901044809180b2c0ed00b2c05dc
- * 0a2c08d011e00000141252080c2c06d00d2c06d009e0487a04e0887a02e0c87a
- * 00e0087b28180006050e517900291ad00901044809180b2c0dd00b2c04dc0a2c
- * 07d010e0141252080c2c06d00d2c06d009e0487a04e0887a02e0c87a00e0087b
- * 28180006050e281cf0bc02bc0847
+ * including pools.
  */
 u8 func_080D2BF4(u8 category)
 {

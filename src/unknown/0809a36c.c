@@ -4,6 +4,7 @@
  * Original SHA-256: 73e10073c2ce8796d4b776af28e8dadccf87e625e87b379ab4d0456a4b511dc7
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -19,7 +20,6 @@ typedef struct {
 extern u16 func_08022268(void *object, u8 *output);
 
 /* 0x0809A36C..0x0809A398: 44 complete bytes.
- * Target: 10b581b0041c2068694687f777ffa086206b20210840002801d0e620a08668460078a07701b010bc01bc0047.
  */
 void func_0809A36C(ScriptObject *object)
 {

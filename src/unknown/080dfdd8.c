@@ -1,8 +1,8 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_080DFDD8 Upstream351_080DFDD8
-/* Target bytes: 00b525f7e7fe002200040349884200d10122101c02bc084700000101 */
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
 #ifndef FFTA_H
 #define FFTA_H

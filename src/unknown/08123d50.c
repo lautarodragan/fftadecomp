@@ -4,6 +4,7 @@
  * Original SHA-256: 2c4479f3c61c548ba096ffa3e4374096e4e4cb139a78bd514d1aa5ffa20993f4
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -37,12 +38,6 @@ void func_080231F4(u8 index, u8 *flag);
 void func_0802326C(void *context, u8 *state);
 
 /* 0x08123D50..0x08123E00: complete 176-byte target.
- * 10b522482249401801780220414048420843c00fdff60afe1e4c221c94321188
- * 80200843108072f713ff3520a5f714fc0006000e99f7caf972f7f8ff76f7c2fe
- * 01f094fc1c34201c00f7defcfdf72aff114c124a201c0421e2f698fe104a201c
- * 0221e2f693fe0f4a201c0521e2f68efe0d4a201c0621e2f689fe0c4a201c0721
- * e2f684fe10bc01bc00470000000000029021000090f3000210270003e9310208
- * 796e0908b1360d08f53102086d320208
  */
 void func_08123D50(void)
 {

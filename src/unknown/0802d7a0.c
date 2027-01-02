@@ -1,4 +1,4 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0802D7A0.c; SHA256 a27cb6e8c499b89622bffea26ffe3218fdd3c7f3acceea150c683cc66a90170c; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0802D7A0.c; SHA256 a27cb6e8c499b89622bffea26ffe3218fdd3c7f3acceea150c683cc66a90170c; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 
@@ -17,7 +17,6 @@ extern BufferCopier data_0836D4BC[];
 extern u8 func_0802D764(void);
 
 /* Complete [0x0802D7A0, 0x0802D822): 130 bytes, 55 instructions.
- * Target: f0b557464e464546e0b4134dfff7daff0006000e804600282cd000240027474528da042082460d49491989460c4e3588002d19d101343a195046821a520009490b68301c494614f133fd5146081b40000349081805800be0c42f0002720c0000343c0002bcd4360802208144023601374745dcdb38bc9846a146aa46f0bc01bc0047
  */
 void func_0802D7A0(void)
 {

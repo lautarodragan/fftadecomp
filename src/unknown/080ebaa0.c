@@ -4,9 +4,9 @@
  * Original SHA-256: 7e92563a7289aecd1bf91432a63222ab9ac62c77788bed35828101fb88b60725
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
-/* 0x080EBAA0 - 182 bytes, complete target bytes:
- * 70b5051c0e1c141c318801294fd0012902dc002908d04ae080204000814208d0013081421ed042e07068e060282020803de02088013820800004002837d10748291ce8f70ffe60600548291ce8f7d6f9a060782020803088013027e03490940800d79408208800280dd001382080000400281cd100201e212a1cf4f725f92061e06802f02df86068e8f724fe606000280dd1a068e8f7e8f9a060002807d12069f4f7caf92061002801d102203080002070bc02bc0847
+/* 0x080EBAA0 - 182 bytes.
  */
 #include "symbol-map/unknown_rom.h"
 #include "abi/interfaces/08001fec_bindings.h"

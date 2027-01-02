@@ -1,6 +1,6 @@
 #define ADDRESS_020159C4 0x020159C4
 
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08121E9C.c; SHA256 c052c960be9ca25487b2f98db9e52cf25968bf8e4d2e68b2238ac137775fbe2d; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08121E9C.c; SHA256 c052c960be9ca25487b2f98db9e52cf25968bf8e4d2e68b2238ac137775fbe2d; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     void *manager;
@@ -33,13 +33,6 @@ static inline void *inlined_08121B64(u32 size)
 }
 
 /* Complete [0x08121E9C, 0x08121EF0): 84 bytes, 28 instructions.
- * Target bytes:
- * 30 B5 0F 4C 0F 4D 28 68 0F 49 E5 F6 47 F9 20 60
- * 0E 4A 0D 49 12 68 20 F0 CB F9 28 68 80 21 49 01
- * E5 F6 3C F9 21 68 48 60 80 21 49 01 E3 F6 A4 FE
- * 21 68 08 60 06 48 00 7B 08 61 30 BC 01 BC 00 47
- * CC 59 01 02 C4 59 01 02 58 09 00 00 B8 D4 36 08
- * 90 F3 00 02.
  *
  * Both allocations are the body of func_08121B64, the allocator of the heap
  * at 0x020159C4 defined earlier in this module, expanded in place: each size

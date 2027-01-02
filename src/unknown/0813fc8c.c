@@ -4,6 +4,7 @@
  * Original SHA-256: 7556d279a400c7ce9c7acd728b0e695885c477cad88a24d9b01b7e6534400a20
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/control_flags.h"
 
@@ -17,7 +18,6 @@ extern struct {
 extern void func_08141868(const void *, void *, u32);
 extern void func_0813FB0C(const void *, void *, u32, u32, u32);
 
-/* Target bytes: 00b581b0104800688022120281180a68510840180d4bc9181202d20a01f0defd0b480c494969c0225200002300930c23fff726ff084948890848488188890848888101b001bc0047b0f30002008000063c979908600e000340090003b8ff0000f8ff0000 */
 void func_0813FC8C(void)
 {
     u8 *base = data_0200F3B0;

@@ -4,6 +4,7 @@
  * Original SHA-256: 32cb6d8590f5c8a167350b18744c3a7075c512c8ac0cdc6d5d25d3af3267c3dc
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -29,8 +30,7 @@ static inline s32 is_active(Node0800C268 *node)
     return node->active == 1;
 }
 
-/* Complete 0800C268..0800C2C0, 88 bytes. Target:
-30b5011c002923d000224878012800d10122002a1cd00d1c0c6a4b6a002c01d0636207e0084a097888004018c000243280180360002b00d01c6204480068291cfaf762ff002004e000900002f88f0002081c30bc02bc0847 */
+/* Complete 0800C268..0800C2C0, 88 bytes. */
 void *func_0800C268(void *object)
 {
     if (object != 0 && is_active((Node0800C268 *)object)) {

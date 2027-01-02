@@ -1,4 +1,4 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080C76C4.c; SHA256 7f8075d999c499e44d39dee0e4ad745e97afdbecc89fb0e9b9466ac53d02a1ab; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080C76C4.c; SHA256 7f8075d999c499e44d39dee0e4ad745e97afdbecc89fb0e9b9466ac53d02a1ab; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     u8 unknown_00[0xAC];
@@ -66,7 +66,6 @@ static inline u8 queue_update(void *context)
 }
 
 /* Complete [0x080C76C4, 0x080C779C), 216 bytes.
- * Target: 30b50a4c0a49081cae3002784020104000280fd08020104000282fd03df742fb0121484041420143c90f28e0b45801023857010220201040002804d1081cac3000780d280fd90c4a90235b00d018008800280fd19078032805d091256d0050190088102806d8081cae30017808200840002803d0012102e0a02800030021002901d0022002e0201cfef722fc0006000e041c002c11d10b480b490b780b4d421913704b78013542191370094a094bc0180231136808227af069fd201c30bc02bc084700000000000260590102323c0000bcd43608343c0000
  */
 u8 func_080C76C4(void)
 {

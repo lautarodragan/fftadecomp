@@ -4,6 +4,7 @@
  * Original SHA-256: f096efd5e4ad2212182fd529b01055e000a33844cf540100904f865dd791b01f
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -40,7 +41,6 @@ static inline Block08006DA0 *decode_offset08006DA0(Owner08006DA0 *owner, u16 off
 }
 
 /* Complete target [0x08006DA0, 0x08006E26): 134 bytes, 66 instructions. */
-/* Target bytes: 70b5041c0b1c197a587a00020843002802d08000201800e00020051c987ad97a0a020243061c002a02d09000201800e00020021c002d05d008023043a872000ae87204e0080230432070000a6070002a06d0197a587a000208431072000a507200209872d87218725872217960790002084301382071000a6071201cfff78cff70bc01bc0047 */
 void DetachFreePoolBlock_08006DA0(Owner08006DA0 *owner, Block08006DA0 *block) __asm__("func_08006DA0");
 
 void DetachFreePoolBlock_08006DA0(Owner08006DA0 *owner, Block08006DA0 *block)

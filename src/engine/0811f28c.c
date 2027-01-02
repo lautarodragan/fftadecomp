@@ -1,5 +1,4 @@
 // Target span [0x0811F28C, 0x0811F5DE): 850 bytes.
-// Target: f0b5474680b481b0061c0b1c151c2988802000020840002800d093e11988012950d0
 //
 // An effect task that redraws a shape centred on the screen (120, 80) into
 // the two window tasks of event->pair at every step (phase 0x100), with a
@@ -8,7 +7,7 @@
 // func_080DAAC4's for mode 4.  Its sizes and angle follow three
 // interpolations over count - 1 steps, from event->source.  func_0811F5E0
 // starts it (0x0811F8B4).
-#include "abi/upstream/shubshub/headers-abf21d825bd8/control_flags.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0811F28C.c; SHA256 42bdcc8f7297633fa2db35f9ac6a3c7041d0e3cec4c1a53f0cc2bef551472a9b; original notices retained. */
+#include "abi/upstream/shubshub/headers-abf21d825bd8/control_flags.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0811F28C.c; SHA256 42bdcc8f7297633fa2db35f9ac6a3c7041d0e3cec4c1a53f0cc2bef551472a9b; original notices retained. Local adaptation: hex dump removed from a comment. */
 
 typedef struct { s16 current, remaining, error, step, period, distance; } InterpolationState;
 typedef struct { void *top, *bottom; } Pair;

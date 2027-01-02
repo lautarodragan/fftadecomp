@@ -4,6 +4,7 @@
  * Original SHA-256: cc70f319909a50131711075562df7e7dffcb3c19bf7c2ba836f1123fe0a1a7d2
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/interfaces/08001fec_bindings.h"
 
@@ -23,7 +24,6 @@ extern State08022C44 g_state_0200F390;
 extern u32 func_08022C64(void);
 
 /* 0x08022C44 - 32 bytes.
- * Target: 00b5054a0021118091800449c87300f007f801bc004700000000000390f30002
  */
 void func_08022C44(u8 timer)
 {

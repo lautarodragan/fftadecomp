@@ -4,6 +4,7 @@
  * Original SHA-256: 6023e15d070e31a18c03e120d21415338a970aba8c7c7734835304510209fdb2
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -15,7 +16,6 @@ typedef struct {
 extern State08020714 g_state_02007F40;
 
 /* 0x08020714 - 32 bytes.
- * Target: 00b500210548c222520080180078002800d10121081c02bc08470000407f0002
  */
 u8 func_08020714(void)
 {

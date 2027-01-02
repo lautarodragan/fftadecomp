@@ -1,4 +1,4 @@
-#include "abi/upstream/shubshub/headers-abf21d825bd8/object_list.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0809A3F4.c; SHA256 54106dddba586d499f38ebf1d7c6ca41f3040b0858ea5b93fd39c56783e6601e; original notices retained. */
+#include "abi/upstream/shubshub/headers-abf21d825bd8/object_list.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0809A3F4.c; SHA256 54106dddba586d499f38ebf1d7c6ca41f3040b0858ea5b93fd39c56783e6601e; original notices retained. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     void *sprite;
@@ -59,12 +59,6 @@ static inline void advance_slot(AnimationSlot *slot)
 }
 
 /* Complete [0x0809A3F4, 0x0809A48C): 152 bytes, 67 instructions.
- * Target:
- * f0b582b0041c211c28310878013808700006002805dc10200870606a04214840
- * 60621a4800940190206919496a462df04dfc0026174f30010219e52080001218
- * 937a01201840002815d0d07a01300025d072d17a107bc000c019006881420ad9
- * d572107b013010730006000e032802d9fe20184090720136012edcdda06887f7
- * 03fd02b0f0bc01bc00470000057a0908e9ab0908cc153908
  */
 void func_0809A3F4(void *context)
 {

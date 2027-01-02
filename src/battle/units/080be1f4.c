@@ -4,11 +4,11 @@
  * Original operations retained; evidence-backed local names preserve the same export.
  * Adaptation: 0x080B4A1C declared with its s8 direction parameter, as
  *   defined in src/battle/080b4a1c.c (bytes unchanged).
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/headers-6765b013491ac075-raw/ffta.h" /* Source reuse: shubshub/fftadecomp aac1e1343862fc1cfc96148120ca2c6e1336334b, src/080BE1F4.c; original notices retained, no additional license grant. */
 
-/* Complete target [0x080BE1F4, 0x080BE3B8): 452 bytes, 216 instructions.
- * 02 bc 08 47 */
+/* Complete target [0x080BE1F4, 0x080BE3B8): 452 bytes, 216 instructions. */
 
 struct GridActionUnitView {
     u8 unknown00[0xF6];

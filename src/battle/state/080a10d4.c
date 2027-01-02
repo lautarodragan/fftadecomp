@@ -1,12 +1,12 @@
 /* Source reuse: shubshub/fftadecomp aac1e1343862fc1cfc96148120ca2c6e1336334b, Parked/080A10D4/080A10D4.c.
- * No independent-authorship claim or additional license grant; original notices retained. */
+ * No independent-authorship claim or additional license grant; original notices retained.
+ * Local adaptation: hex dump removed from a comment. */
 /* Upstream reuse/adaptation: https://github.com/shubshub/fftadecomp
  * aac1e1343862fc1cfc96148120ca2c6e1336334b, Parked/080A10D4/080A10D4.c
  * SHA256 7ce76204642897bdaf4d93aabdf6ed6f1a62a3386639795296545f8c48f3717e
  * Original operations retained; evidence-backed local names preserve the original export.
  */
 // Complete [0x080A10D4, 0x080A11DC): 264 bytes.
-// 00e8090000
 #include "abi/upstream/shubshub/headers-abf21d825bd8-aac1e134/ffta.h"
 
 typedef void (*BufferInitializer)(void *destination, u32 size);

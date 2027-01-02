@@ -4,6 +4,7 @@
  * Original SHA-256: 4d7fa18c999b21326c5d018b04ef65eb22d1ad88eeed6b1575587565cff7b022
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -37,8 +38,6 @@ void *func_08005B6C(SchedulerCallback080DCAD4 callback, u16 payload_size,
                     void *descriptor, void *parent);
 
 /* 0x080DD1E0: 52 target bytes, including the callback literal.
- * 70b58ab00e9e1e25079007ac00202171e0806571238168468282019404480c216a46331c
- * 28f7b2fc0ab070bc02bc0847d5ca0d08
  */
 /* The two constants are kept in locals; this likely reflects an inlined helper's arguments (an inference, not evidenced). */
 void *func_080DD1E0(void *value, u8 index, u16 count, u16 amount, void *parent)

@@ -1,13 +1,5 @@
 /* Complete target [0x0801799C, 0x08017A90), 244 bytes, 115 instructions
- * (literal pool 0x00000FFF, 0x001FFFFF at 0x08017A88):
- * f0b557464e464546e0b483b0061c0c1c1206120e00921b061b0e9946757d2406
- * 2416708b00194004000cf17d49002af1c1ff0004000c68434000f1680f186400
- * b07f60434000b168091801910098ff2801d1f17f0091328a0221081c10400004
- * 000c4042c017804643460b409846042010404d46002800d0023d002041464900
- * 8a464346eb1a0293424601308146aa420fda1648844600990c035000c319aa1a
- * 198860460840204318800233013a002af6d15346f818019951440d4a029b1a40
- * 29f106ff707d40003f18b07f400001990918019148460128d6dd03b038bc9846
- * a146aa46f0bc01bc00470000ff0f0000ffff1f00
+ * (literal pool 0x00000FFF, 0x001FFFFF at 0x08017A88).
  *
  * Recolours two rows of a tile region and copies them out.  The source row is
  * (field_1A + row) * 2 wrapped by rows * 2 through func_08142950 (signed
@@ -17,7 +9,7 @@
  * nibble, then the span is copied with the 16-bit CpuSet (func_0814186C).
  */
 
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0801799C.c; SHA256 0d2b34f68e576bcf2a468b147489624c50190bf7a0a66051182e2621c4df7c83; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0801799C.c; SHA256 0d2b34f68e576bcf2a468b147489624c50190bf7a0a66051182e2621c4df7c83; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     u8   unknown_00[0x08];

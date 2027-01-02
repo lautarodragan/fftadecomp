@@ -1,8 +1,7 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080CE93C.c; SHA256 d22d5323305684fe0eb9a7d949a48af94921eb27b401ec20c56a88b084bf88d8; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080CE93C.c; SHA256 d22d5323305684fe0eb9a7d949a48af94921eb27b401ec20c56a88b084bf88d8; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x080CE93C, 0x080CEA7E): 322 bytes, 141 instructions and seven
  * literal words at [0x080CEA40, 0x080CEA5C).
- * Target: f0b557464e464546e0b481b000063d49884600280fd03c480021faf70dfe3b480021faf709fe3a480021faf705fe39480021faf701fefff799ff0004000c009001229146262040448246002700218c4600254a46110130480c186178002904d04246107d88425fd30125a178e07802020a43002a06d029490888904254d3681c0006050e2179607900020843002805d0009a824248d3681c0006050e0021a61d701802784b1c002a11d0781c0006070e59004046143040180078904207d3604601300006000e8446681c0006050e191c0729e5dd002f02d06046002824d0a17be07b00020843002807d0faf78bfd0006002819d0681c0006050e002d10d151460d7016e0a0210002a1050000a2050000a3050000a9050000568552086c1f000220785246107004e001208144494640298bdd01b038bc9846a146aa46f0bc01bc0047
  *
  * The table at 0x08528556 is read in 16-byte rows and each halfword member is
  * assembled from two byte loads, so the record is packed.  Row 0 is all zero

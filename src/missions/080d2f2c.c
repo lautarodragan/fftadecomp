@@ -7,13 +7,11 @@
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  * It replaces a local reconstruction that needed register asm pins or empty
  * asm barriers.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
 /* Complete target: [0x080D2F2C, 0x080D2F78), 76 bytes.
- * 10b500230a48021c84328424640017211078002800d00133121901390029f7da052b
- * 09dd03480021f6f70efb08e0000000000002a705000003480121f6f704fb10bc01bc
- * 00470000a7050000
  */
 typedef struct {
     u8 unknown_00[0x84];

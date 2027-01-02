@@ -1,9 +1,7 @@
-#include "abi/upstream/shubshub/pin-f6df61ff/ffta.h" /* Imported shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c src/08123474.c; original notices retained; no additional license grant. */
+#include "abi/upstream/shubshub/pin-f6df61ff/ffta.h" /* Imported shubshub/fftadecomp f6df61ff17768901c47265fab4b261ca541e802c src/08123474.c; original notices retained; no additional license grant. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x08123474, 0x081234B4): 64 bytes, 31 instructions, no literal
  * pool.
- * 70b581b00d1c6978ac780a062606a14210d00f20031c0b40110f021c2240340f934201d0
- * a14205d1e8780090181c231c01f066fa8820400001b070bc02bc0847
  *
  * Script bytes 1 and 2 are packed grid positions (x = pos % 16,
  * y = pos / 16).  Two distinct positions that share a row or a column are

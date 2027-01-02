@@ -4,11 +4,9 @@
  * Original SHA-256: f1dcafcae3a6b8756c1b530ab0c2ac6ee8ec99b8d920634647038806b63b3f3a
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
-// Target 0x080DF640, 282 bytes, including a 23-entry and a 5-entry jump table:
-// 70b50906 0e0efdf7 17ff051c 0321e8f7 29fc041c 2404240c 281c0421 e8f722fc
-// 0004030c 8d225200 601e1628 68d88000 01494018 00688746 (jump tables, cases)
-// 002e04d0 301c111c 61f012ff 02e0101c 61f0e6fe 70bc01bc 0047
+// Target 0x080DF640, 282 bytes, including a 23-entry and a 5-entry jump table.
 #include "abi/upstream/shubshub/ffta.h"
 
 extern void *GetNestedRecordUnit(const void *) __asm__("func_080DD478");

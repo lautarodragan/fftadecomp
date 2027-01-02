@@ -1,8 +1,7 @@
-#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/08109B64.c; SHA256 889c22ed743593ae0ed2c338d59c865d89170e4998a63f230ec60289dfb592f8; original notices retained. */
+#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/08109B64.c; SHA256 889c22ed743593ae0ed2c338d59c865d89170e4998a63f230ec60289dfb592f8; original notices retained. Local adaptation: hex dump removed from a comment. */
 #include "abi/upstream/shubshub/headers-abf21d825bd8/control_flags.h"
 
-// Target 0x08109B64..0x08109EC0 (860 bytes, complete span including literal pool):
-// f0b54f464646c0b48ab081468846171c0b88064883426fd083420edc012b3dd0012b05dc002b1bd08be1 ...
+// Target 0x08109B64..0x08109EC0 (860 bytes, complete span including literal pool).
 // (see the disassembly for the full byte string)
 typedef struct {
     u16 phase;

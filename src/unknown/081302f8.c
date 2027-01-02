@@ -1,9 +1,6 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/081302F8.c; SHA256 5672909a09b6785b7919af15fbe04f5e5ab7d103a72153d893458f58a5bcafe9; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/081302F8.c; SHA256 5672909a09b6785b7919af15fbe04f5e5ab7d103a72153d893458f58a5bcafe9; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x081302F8, 0x0813034A): 82 bytes, 38 instructions.
- * Target: f0b5071c05980906090e1206120e1b061d0e0006060e381cfd300078052814d008
- * 1c111cecf67cfc041c2406240e281c311cecf675fc0006000e241a381c211c00f008f8
- * 0004001400e00020f0bc02bc0847
  *
  * Unless the unit's byte at 0xFD is 5, returns func_0813034C(unit, height of
  * (x, y) - height of (other_x, other_y)), heights from func_0801CC18.

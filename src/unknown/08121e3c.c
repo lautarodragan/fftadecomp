@@ -4,6 +4,7 @@
  * Original SHA-256: b5393d14abca266bfc1017be59c930c82396d8522cf06a3580d83fde55c89be8
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -15,7 +16,6 @@ typedef struct {
 extern State08121E3C *data_020159CC;
 
 /* Complete [0x08121E3C, 0x08121E48), 12 bytes.
- * 01 48 00 68 80 7B 70 47 CC 59 01 02
  */
 u8 func_08121E3C(void)
 {

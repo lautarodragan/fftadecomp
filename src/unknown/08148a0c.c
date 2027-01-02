@@ -4,8 +4,8 @@
  * Original SHA-256: 525433e8968e58887d6f1ca22b3e82594db36760b5388bb53c4cee1819188199
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
-/* Target bytes: f0b584460c1c12061b060026150e1b0e01271de0002c07d02570637010784006400ea070e670043c90784006410e0f2928d001315079c6090e488900091800200856b0402d1a01200856b0401b1a013719040913280400140918c800401a61460a18917880200840002805d10120404209e000003c5d9a085178402008400028c8d0013f381cf0bc02bc0847 */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef signed short s16;

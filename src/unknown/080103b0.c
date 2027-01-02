@@ -4,6 +4,7 @@
  * Original SHA-256: 20a0ee94300cb39ffc707d850712733f2e728b0f4d1bf65bdbe41a58e5171725
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -32,7 +33,6 @@ static inline void render_object(void *object)
 }
 
 /* Complete [0x080103B0, 0x0801040C): 92 bytes, 39 reachable Thumb instructions.
- * 30b582b0051c0c04240cfcf72bf9124940180480281cfcf725f9041cfa200090281c0021a022f523fff73efe0022a05e0223e15ea225ad0062191288023563191b880834009401240194fff7b9f902b030bc01bc004700008a020000
  */
 void func_080103B0(void *object, u16 value)
 {

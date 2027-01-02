@@ -4,6 +4,7 @@
  * Original SHA-256: aaa10e9af9ba1b40aad5aabfa5c698b4595ac2f4ebbb9b30ed2a4e2976cddbed
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/control_flags.h"
 
@@ -46,18 +47,6 @@ extern void SetBackgroundVerticalOffset(s16, u8) __asm__("func_08003558");
 
 /* Complete target [0x08114DBC, 0x08114F1A), 350 bytes, 153 instructions.
  * Observed offset views; original complete object extents are unknown.
- * Target bytes:
- * f0b583b00e1c141c318880204000814213d0814202dc00290ad09be003488142
- * 5ad00130814200d192e093e001010000b08a6080f08aa0808ce0638858331b04
- * 1b14a088e8380004001400901f4801901f480290012002210122c2f763fb201c
- * 08305821494278221e23cbf7effb201c1430e82170221e23cbf7e8fb154d291c
- * 3b310878002008702a1c3a3211781070053211781070291c3e310878a0200870
- * 043108783f243f2008700120eef6b2fb8443281c443001780470298880229201
- * 101c084328803088013042e00080000600700006400900030120eef687fb1a4d
- * 298801432980271c0837381ccbf7d0fb201c1430cbf7ccfb21890822a05e0028
- * 05dda27888182a1c3a321178107060882189401a000400140121eef617fba088
- * a18a401a000400140121eef637fb381ccbf7d0fb000600280cd0288803490140
- * 29803088013004e040090003ffdf000002203080002003b0f0bc02bc0847
  */
 enum BackgroundSlidePhase {
     BACKGROUND_SLIDE_CAPTURE = 0,

@@ -1,5 +1,6 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_080DFED8 RemainingBand43_000DFED8
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
@@ -181,10 +182,7 @@ static inline u8 object_is_state_2(const void *object)
     return 0;
 }
 
-/* Target 0x080DFED8..0x080DFF04 (44 bytes):
- * 10 b5 04 1c 00 2c 0d d0 25 f7 66 fe 00 28 01 d0
- * 01 20 00 e0 00 20 00 28 04 d0 20 1c 25 f7 30 fe
- * 00 20 00 e0 20 1c 10 bc 02 bc 08 47
+/* Target 0x080DFED8..0x080DFF04 (44 bytes).
  */
 void *func_080DFED8(void *task)
 {

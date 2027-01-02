@@ -4,12 +4,9 @@
  * Original SHA-256: a8481199d7390cdb694d8c913a7bf832f128135d5d9a5c0f9366f252ccd9b0db
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 /* 0x080DCF64: complete 128-byte caller, including the callback literal.
- * f0b58ab08c460f99109c119d129e1b0409040f0c2404240c2d042d0c3604360c00906846
- * 0271062242716946042088716846c2711a0c1b14012149428b4200d04271380400148842
- * 01d06846877120040014884201d06846c4716046029003aa9582d6826846049004483821
- * 139b28f7cbfd0ab0f0bc02bc084700005dc50d08
  */
 #include "abi/upstream/shubshub/ffta.h"
 

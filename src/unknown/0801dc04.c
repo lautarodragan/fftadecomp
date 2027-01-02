@@ -4,6 +4,7 @@
  * Original SHA-256: 415e41f13536990c093774b3ecb79e568183731412ed97f2f9a24bebd8bb121e
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -15,7 +16,7 @@ typedef struct {
 extern State0801DC04 data_02007F10;
 extern void func_0801DC24(u16 index);
 
-/* 0801DC04..0801DC18: 00 B5 03 48 40 8A 00 F0 0B F8 01 BC 00 47 00 00 10 7F 00 02. */
+/* 0801DC04..0801DC18. */
 void func_0801DC04(void)
 {
     State0801DC04 *state = &data_02007F10;

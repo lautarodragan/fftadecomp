@@ -1,5 +1,5 @@
 #include "text/mission_pair_text.h"
-#include "ffta/types.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080194E4.c; SHA256 ca73c465ae69e342ccaacbcbb80f9b3dc0fc4314bc0f6a9384d5ecffb1f0128a; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "ffta/types.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080194E4.c; SHA256 ca73c465ae69e342ccaacbcbb80f9b3dc0fc4314bc0f6a9384d5ecffb1f0128a; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef struct __attribute__((packed)) {
     u16 mission_id : 10;
@@ -33,12 +33,6 @@ enum {
 };
 
 /* Complete target: [0x080194E4, 0x08019574), 144 bytes, 58 instructions.
- * Target bytes:
- * 70b5061c0906090e03480468822905d100253d2304e00000d020000201253e23
- * 227860780321084000021043191cb4f0e3ff002806d00248983001681ee00000
- * f067550868002018017a407a02020a43002a01d100210de00348824206d8101c
- * 0021b1f02df903e077010000101c7b300004010c0548890009180968301cfff7
- * 5ffb002070bc02bc0847000080665208
  */
 
 u32 WriteSelectedMissionItemPairText(u8 *destination, u8 field)

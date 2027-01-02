@@ -4,6 +4,7 @@
  * Original SHA-256: d9e2a8d34b3390c73b384912ed244857791a32377d6c9d3ecc7425f21d2e6b5d
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -12,7 +13,7 @@ typedef struct {
     u32 flags;
 } Object080C7E94;
 
-/* Target [0x080C7E94, 0x080C7EA2): 4169022252421140416101207047. */
+/* Target [0x080C7E94, 0x080C7EA2). */
 int func_080C7E94(Object080C7E94 *object)
 {
     object->flags &= ~1u;

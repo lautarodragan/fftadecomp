@@ -4,6 +4,7 @@
  * Original SHA-256: 7b966ec985ee460f0a600020a77325e183c7ddfefdb12403537ffabbc219c43c
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -24,14 +25,7 @@ typedef struct {
 extern State080131A4 *data_0200918C;
 extern void *func_080CB968(u8 key);
 
-/* Target bytes [080131A4, 08013210):
- * 70 B5 00 06 00 0E 09 06 09 0E 90 26 F6 01 13 4D
- * 2B 68 5C 8F 12 4A 22 40 5A 87 02 02 0A 43 DA 62
- * 1E 63 B8 F0 CF FB 2A 68 0E 4B D1 18 08 60 2B 32
- * 11 78 FD 23 18 1C 08 40 10 70 29 68 2B 31 0A 78
- * 01 20 10 43 08 70 29 68 8A 89 07 48 10 40 88 81
- * C8 7A 03 40 CB 72 70 BC 01 BC 00 47 8C 91 00 02
- * 7F FF 00 00 54 07 00 00 EF FF 00 00.
+/* Target [080131A4, 08013210).
  */
 void func_080131A4(u8 key, u8 selection)
 {

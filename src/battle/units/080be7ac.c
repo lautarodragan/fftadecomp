@@ -1,9 +1,8 @@
 /* Adaptation: 0x080B4A1C declared with its s8 direction parameter, as defined
  * in src/battle/080b4a1c.c (bytes unchanged). */
-#include "abi/upstream/shubshub/headers-6765b013491ac075-raw/ffta.h" /* Source reuse: shubshub/fftadecomp a36df49823c136dff16ff4dca748caa6d83a113d, Parked/080BE7AC/080BE7AC.c; original notices retained, no additional license grant. */
+#include "abi/upstream/shubshub/headers-6765b013491ac075-raw/ffta.h" /* Source reuse: shubshub/fftadecomp a36df49823c136dff16ff4dca748caa6d83a113d, Parked/080BE7AC/080BE7AC.c; original notices retained, no additional license grant. Local adaptation: hex dump removed from a comment. */
 
-/* Complete [0x080BE7AC, 0x080BE8E0): 308 bytes, 154 instructions.
- * bcd43608 */
+/* Complete [0x080BE7AC, 0x080BE8E0): 308 bytes, 154 instructions. */
 
 typedef void (*BufferCopier)(void *destination, const void *source, u32 size);
 

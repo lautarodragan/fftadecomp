@@ -1,20 +1,6 @@
 /* Complete target [0x08127458, 0x08127592): 314 bytes.
- * f0 b5 57 46 4e 46 45 46 e0 b4 82 b0 06 1c b1 7b cc 09 7f 20 08 40 b0 73
- * 71 68 08 22 88 5e 80 46 08 23 f0 5e 0c 23 ca 5e 91 46 0a 22 b1 5e 43 46
- * 1b 18 9a 46 4a 46 52 18 01 92 03 1c 43 43 18 1c 0a 1c 4a 43 11 1c 40 18
- * 1a f0 fa f9 00 04 02 0c 00 2c 0e d0 b4 89 10 1c 21 1c 1b f0 01 f9 00 04
- * 07 0c 20 1c 00 21 03 0c 0a 04 19 1c 11 43 00 04 15 e0 b7 89 10 1c 00 21
- * 03 0c 0a 04 19 1c 11 43 00 04 03 0c 0a 04 19 1c 11 43 00 04 3a 1c 00 23
- * 15 0c 1c 04 2b 1c 23 43 12 04 1a f0 c5 fe b0 64 f1 64 30 1c 18 30 41 46
- * 52 46 13 04 1b 14 3c 04 24 14 00 94 00 22 e0 f6 87 f8 30 1c 30 30 49 46
- * 01 9a 13 04 1b 14 00 94 00 22 e0 f6 7d f8 1c 23 f0 5e 18 22 b1 5e 40 1a
- * 01 21 00 28 02 da 01 23 5b 42 19 1c 31 74 34 21 70 5e 30 22 b1 5e 40 1a
- * 01 21 00 28 02 da 01 23 5b 42 19 1c 71 74 70 68 0e 22 b2 56 01 21 00 23
- * 70 f7 04 ff 70 68 00 21 02 22 73 f7 01 f8 70 68 72 f7 e4 ff 01 1c f1 73
- * 08 06 00 28 01 d0 48 1e f0 73 02 b0 38 bc 98 46 a1 46 aa 46 f0 bc 01 bc
- * 00 47
  */
-#include "abi/upstream/shubshub/headers-a750d262f7f6/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit 2a176d9897f1543b5742d0a2825214a4484c0649; src/08127458.c; SHA256 5b9fe110dec28663ea33d844a56055966256a75a16b0be4ee78c2070654dba10; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-a750d262f7f6/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit 2a176d9897f1543b5742d0a2825214a4484c0649; src/08127458.c; SHA256 5b9fe110dec28663ea33d844a56055966256a75a16b0be4ee78c2070654dba10; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef signed long long s64;
 

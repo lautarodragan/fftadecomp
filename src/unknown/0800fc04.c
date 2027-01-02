@@ -1,4 +1,4 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0800FC04.c; SHA256 f63129987ca2f6252356a215f63199455a4bae3c5f8d5bfd2c58d808f00cd275; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0800FC04.c; SHA256 f63129987ca2f6252356a215f63199455a4bae3c5f8d5bfd2c58d808f00cd275; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef struct ScanlineTask ScanlineTask;
 
@@ -49,7 +49,6 @@ static inline void render_object(ScanlineTask *task)
 }
 
 /* Complete [0x0800FC04, 0x0800FC8C): 136 bytes, 59 instructions.
- * Target bytes: 70b582b0031c0e1c141c1b062404240c1b48a6218900db0d1a4a9b180222fcf7d3fb051cfcf7f4fc011c05200871a2239b00c8180660a326b60088190480281cfcf7e6fc041cfa200090281c0021a022f52300f0fff9a221890060180068a11909880023e25e0226a35f0834009401240194fff747fb281c02b070bc02bc08473df9000840000004
  */
 ScanlineTask *func_0800FC04(u8 window, const Point0800FC04 *points,
                             u16 count)

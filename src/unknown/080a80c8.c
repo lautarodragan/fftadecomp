@@ -4,6 +4,7 @@
  * Original SHA-256: a8a6e5959f30574c6d8436b358a7f34fdb8c60417fa4cc8d826a7c3fe93194a0
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -45,7 +46,6 @@ static inline void end_sequences(EffectState080A80C8 *state)
 }
 
 /* Complete [0x080A80C8, 0x080A8194): 204 bytes.
- * f0b557464e464546e0b4051c00222c496818007882422edab1239b009a460026514651436818b0239b00c018013291460278964219da8846071c2c2070434346c418281c243000190068002801d0f5f7d5fb281c283000190068002801d000f033fc013638788642e7db4a461449681800788242d3db0026114aa818071c3b789e420ada2c1c201cfdf748f9b12080002418013639788e42f5db0a480a490268281c9af06ff8281c7af770fb85f7cefa38bc9846a146aa46f0bc01bc00470000bd260000b8d4360898340000
  */
 void func_080A80C8(EffectState080A80C8 *state)
 {

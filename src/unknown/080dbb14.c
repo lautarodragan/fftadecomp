@@ -4,6 +4,7 @@
  * Original SHA-256: f1293de6ad77002f1cd9e45064aef6a7525111377d1e77085b9db7ddf1b86705
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -35,9 +36,6 @@ extern void *func_08005B6C(TaskCallback callback, u16 payload_size,
                           void *descriptor, void *parent);
 
 /* Complete [0x080DBB14, 0x080DBB74): 96 bytes including literal pool.
- * 70b58bb00f9e0906090e12060790104c07ad686820400843120c0e4908401043
- * 0d4a1040686009981043ff390843099009a81b041343436001950290074814216a46
- * 331c2af708f80bb070bc02bc084700ffffffff00ffffffff00007dae0d08
  */
 void *func_080DBB14(void *value, u8 arg1, u8 arg2, u16 arg3, void *parent)
 {

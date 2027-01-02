@@ -1,4 +1,4 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080D2300.c; SHA256 3edf936063ad413363280c2ec5a80841b018e949d19d8b4643b3202393351e7e; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080D2300.c; SHA256 3edf936063ad413363280c2ec5a80841b018e949d19d8b4643b3202393351e7e; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     u16 id : 10;
@@ -48,11 +48,7 @@ static inline Item *find_item(u16 id)
 }
 
 /* Complete [0x080D2300, 0x080D2380): 128 bytes, 56 instructions,
- * three-word pool:
- * 70b500240004050c0348044940180068002807d116e0000000000002c8280000
- * 1a1c0de0021c0326136819785878304000020843a842f3d09268002af4d10022
- * 002a01d1002015e01079002805d00b48117909010918487b24185079002805d0
- * 0648517909010918487b2418002c00da0024201c70bc02bc0847000014125208
+ * three-word pool.
  */
 s32 func_080D2300(u32 id)
 {

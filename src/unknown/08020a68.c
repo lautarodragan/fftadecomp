@@ -1,17 +1,6 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08020A68.c; SHA256 1fe5806d891ba06666394d7cc77aef4758188105cac4ec4cad0bcdc299a7c6e2; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08020A68.c; SHA256 1fe5806d891ba06666394d7cc77aef4758188105cac4ec4cad0bcdc299a7c6e2; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* func_08020A68 - complete [0x08020A68, 0x08020B9E): 310 bytes, 152 instructions.
- * Target:
- *   f0b557464e464546e0b400260027002084461d498a46012291462c2061464143
- *   081c0430524611680a181078002873d0d1890220084000286ed1108980465478
- *   002c01d0012c01d11669b77850880138002550800004002859d10b1c04201840
- *   002816d01079011cff2909d000290dd14846184000281fd05179081cff2819d1
- *   781e10711ae00000d4f100020138107114e01079013010710006000eb8420dd1
- *   48460840002807d05179081cff2801d1157103e0117101e015702de0002c01d0
- *   012c07d110798000301801794079000208435080002090815069d061002c02d0
- *   012c09d013e01079800030188179c07900020843400107e01079800030188179
- *   c0790002084340009169091811629089404501d049469171604601300006000e
- *   8446032800d878e738bc9846a146aa46f0bc01bc0047
  *
  * Steps the four animation slots.  Kind 0 slots are made by func_08020DA0 and
  * their frame offsets count 32-byte units; kind 1 slots are made by

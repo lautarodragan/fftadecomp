@@ -4,9 +4,9 @@
  * Original SHA-256: f6504a40d5f500864435b8caad1317be3678ce7771e2755268eb5e21acaa457d
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/control_flags.h"
-/* Target bytes: f0b581b0061c0f1c151c3c88012c7ad0012c02dc002c05d075e080204000844254d070e02548311cc3f74afe2860782050210022331ccaf7bffda860204a111c423108783f200870131c433319781870111c443108781f200870093908780c70013908780c70053108780c700139ff200870013908780c70101c3c3001780470111c413108780c70013908780120404208701188c023db01181c0843108009480096012104220023cff782fde8600648311cc4f739fa686025e000007cd9940840090003f82e3a08c8a994082868c3f72dfe2860002816d16868c4f75dfa6860002810d1a868caf7bffda86000280ad107490a8807481040002208804a3108780a7002203880002001b0f0bc02bc084740090003ff9f0000 */
 typedef struct { u16 phase; } Command;
 typedef struct { void *auxiliary_task; void *palette_task; void *window_task; void *stage_task; } Payload;
 extern const u8 gWindowTransitionAuxiliarySequence[] __asm__("data_0894D97C");

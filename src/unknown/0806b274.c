@@ -4,6 +4,7 @@
  * Original SHA-256: 033448e395cfe675c8f4008d900aaab9e648b71612000e8ad216e1e131c3ed40
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -48,14 +49,7 @@ extern void func_08070170(TilePosition0806B274 *position,
                           TileMap0806B274 *map, u8 row);
 extern void func_0806E528(void);
 
-/* Target [0x0806B274, 0x0806B338), 196 complete bytes:
- * 70b5061c18480368184a99180978051c002950d0164958180178013101700024
- * 1a22b35e2868134940180078834242da2a681149501800781919890052180f49
- * 5218118861f072fb0006002823d02868074a81180878272814d8301c0849221c
- * 04f04cff17e0000028f40002fe4b0000054c00006d440000fb4b000004450000
- * b0080003282802d103f014f903e04f2801d900200870601c0006040e032c0ad8
- * 1a25735f1a1905490868054d40190d1c00788242bcdb70bc01bc004728f40002
- * 6d440000
+/* Target [0x0806B274, 0x0806B338), 196 complete bytes.
  */
 void func_0806B274(TilePosition0806B274 *position)
 {

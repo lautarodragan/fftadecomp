@@ -4,6 +4,7 @@
  * Original SHA-256: 369648da2f04bb6854c7ae6924d366234662d7c1c23b2f4ea2dad0a02cc11308
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/interfaces/08001fec_bindings.h"
 
@@ -15,7 +16,6 @@ typedef struct {
 extern u8 func_0809D8B4(void *object);
 
 /* 0x080DD650 - 32 bytes.
- * Target: 00b54068002808d0c0f72cf9011c0906090e48420843c00f00e0002002bc0847
  */
 u8 func_080DD650(const State080DD650 *state)
 {

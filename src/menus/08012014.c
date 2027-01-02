@@ -4,6 +4,7 @@
  * Original SHA-256: 33d7ee508f35311711da9d1b0def4ed6b41d5d0d9dc6f8a65e37a299535b6984
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -49,13 +50,6 @@ extern void func_08000ADC(Transfer08012014 *record, const void *source,
 extern void func_080CB8D4(void *object, u8 index);
 
 /* Target: complete [0x08012014, 0x080120F0), 220 bytes.
- * f0b557464e464546e0b407480268518f80200840002809d1d16a080a0006050e0906
- * 0f0e15e000008c910002d46a201cb9f0a2fb0006050e201cb6f0f7f8002100060028
- * 00d10121201cb9f0affb0006070e1c4e301c291cb9f022fc041c2404200c8046640c
- * 2404250c17498a460968eb22d20088180a6b144989464a44a40c311c231ceef720fd
- * 5046026810495018a9194d44126b5219231ceef715fdb0444046391cb9f00cfc0a49
- * 0b480b684146602230f1c3f838bc9846a146aa46f0bc01bc0047b03c00028c910002
- * 0000010674070000bcd43608203b0003
  */
 void func_08012014(void)
 {

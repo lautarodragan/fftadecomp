@@ -4,12 +4,11 @@
  * Original SHA-256: fd6395dc1468aa2c8cba8913be5ab752b775974779967bd91619bcbe7e72a9da
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
 /* 0x080DC058..0x080DC0A4: 76 bytes.
- * 70b584b00906090e01f028fa6d460a3503ab0821445e0a22815e0c26825f00950193201c02ab
- * 40f74bfc02a800887838000400142988603909040914fcf748fd0006000e04b070bc02bc0847
  */
 
 typedef struct {

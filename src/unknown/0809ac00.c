@@ -4,12 +4,11 @@
  * Original SHA-256: acb099b5af3fa0f396b7631c76b4b5d823f426b15ebda3bba54465df73b71351
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 /* func_0809AC00 - 0x0809AC00, 32 bytes
  *
  * MATCHED byte-for-byte with: agbcc -mthumb-interwork -O2
- *   target  10b5 82b0 0c1c 01aa 6946 2cf0b5ff 0098 2168
- *           6268 a7f01afb 02b0 10bc 02bc 0847
  *
  * The first argument points at a two-word pair; func_080C7B78 splits it,
  * writing the pair's second word to the first output slot and its first word

@@ -1,5 +1,6 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_080E0C88 Upstream351_080E0C88
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
@@ -170,8 +171,6 @@ typedef struct {
 #endif
 
 
-
-/* Target bytes: 00b50b88012b16d0012b02dc002b05d011e080204000834203d00ce08868108009e01088002804d0013810800004002801d102200880002002bc0847 */
 
 typedef struct CountdownDescriptor {
     u16 phase;

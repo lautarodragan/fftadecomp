@@ -1,5 +1,6 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_0802B108 SceneTaskDependency_0002B108
 /* 0x0802B108 - 90 bytes (the index calls it 14: it actually runs to the
@@ -10,11 +11,6 @@
  * deinterleaving a packed u16 source into strided u16 rows.  The source is
  * read straight through - offset simply counts up once per output slot - while
  * the destination starts each column at column * stride.
- *
- * Target bytes:
- *   f0b5031c0026987d0021002822d0987f48430004070c002201318c46587d824211d2
- *   9d68dc68b918490049197000001900880880701c0004060c501c0004020c597d8a42
- *   efd361460804010c987d40008142dcdbf0bc01bc0047
  */
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
 #ifndef FFTA_H

@@ -4,6 +4,7 @@
  * Original SHA-256: 305f82850f3c03c65f701876ef1781b3439067e9aeaf02a367415ed0e49b5cd7
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -36,8 +37,7 @@ extern void func_08007170(void *owner, u8 *object);
             next->previous = previous;                                  \
     } while (0)
 
-/* Complete 0800C224..0800C268, 68 bytes. Target:
-30b5051c002d15d02c6a6b6a002c01d0636207e0094a297888004018c000243280180360002b00d01c6205480068291cfaf78cff30bc01bc0047000000900002f88f0002 */
+/* Complete 0800C224..0800C268, 68 bytes. */
 void func_0800C224(Node0800C224 *node)
 {
     if (node != 0) {

@@ -1,7 +1,8 @@
 #define ADDRESS_08396F90 0x08396F90
 
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_080E5438 RemainingBand43_000E5438
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
@@ -173,8 +174,7 @@ typedef struct {
 
 
 
-/* Target [0x080E5438, 0x080E54C6):
-70b583b0061c0d1c141c2988012939d0012902dc002908d034e08020400081420ed00130814225d02ce06868e060a98a2171a21c211c0023f8f76af9a06021e02179012008400223002800d00423e06807490822134300930196002202920c220023f7f7a3fd20612888013009e00000906f39082069f6f7d5fa2061002801d102202880002003b070bc02bc0847
+/* Target [0x080E5438, 0x080E54C6).
 */
 
 typedef struct {

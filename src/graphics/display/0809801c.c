@@ -1,5 +1,5 @@
 #include "graphics/actor_sprite_selection.h"
-#include "ffta/types.h" /* Source reuse: shubshub/fftadecomp a36df49823c136dff16ff4dca748caa6d83a113d, src/0809801C.c; original notices retained, no additional license grant. */
+#include "ffta/types.h" /* Source reuse: shubshub/fftadecomp a36df49823c136dff16ff4dca748caa6d83a113d, src/0809801C.c; original notices retained, no additional license grant. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     u8 unknown_00[0xfd];
@@ -89,7 +89,6 @@ static inline void ReadAlternativeSpriteAndPalette(ActorSpriteSelectionView *obj
 }
 
 /* Complete [0x0809801C, 0x0809812E): 274 bytes, 127 instructions.
- * Target: f0b5474680b481b0051c286b802149020840002801d0286867e068890004001500041649194001432889000440150004000c134a904646460e400643b0464346a889000440150004000c2240141c04432868011cfd310f78011c022f0bd118040214002a07db20040014002803db0f2a01dc0f2806dd002028e00000ffff00000000ffff1806060e2006040e301c211c84f7e6fd0006002801d1002015e0301c211c84f723fe0740002f01d100200ce0301c211c84f7a2fd0006001642461114884201dc002000e00120296800280bd0081c69468af7baf8a886286b2021084000280dd0e6200ae0081c69468af796f8a886286b20210840002801d02a20a88668460078a87701b008bc9846f0bc01bc0047
  */
 
 void RefreshActorSpriteAndPaletteSelection(ActorSpriteSelectionView *display)

@@ -4,11 +4,11 @@
  * Original SHA-256: 5e97131f706c1089f2f7f7f2d1a33a6f45663de713fcef7515e36d3083e69d63
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/interfaces/08001fec_bindings.h"
 
 /* Complete 0x08042E48..0x08042EB8, 112 bytes, 51 instructions.
- * Target: f0b557464e464546e0b4061c09040c0cd4f77afe4004717d8846b768050c002d1dd0c146114b9a46f17d4900201cfff06bfd0004040c414661434900f0684018391c4a4653461a40fef0ecfcb07f40003f18013d601c0004040c002de4d138bc9846a146aa46f0bc01bc0047ffff1f00
  */
 typedef struct {
     u8 unknown_00[8];

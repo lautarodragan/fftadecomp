@@ -7,19 +7,13 @@
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  * It replaces a local reconstruction that needed register asm pins or empty
  * asm barriers.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
 /* Complete [0x080C9208, 0x080C92F0): 232 bytes, 93 instructions, including
  * the jump-table address literal at 0x080C9228, the nine-entry jump table at
  * 0x080C922C and the table literal at 0x080C92EC.
- * Target: 70b50004000c0d1cff21a97069702970ca38082845d8800001494018006887462c920c08
- * 50920c0858920c0866920c086e920c087c920c0884920c088c920c0894920c08a2920c08
- * 00202870012027e002202870032068700420a87021e00520287006201ce0072028700820
- * 68700920a87016e00a2028700b2011e00c2028700d200de00e2028700f2009e010202870
- * 112005e00020087021e0122028701320687000262c1ca9192078ff28f2d0031c1a010c48
- * 12181178507800020843917809040143d07800060843002802d0181c03f0fefb20700134
- * 0136022ee3dd70bc01bc0047782e0002
  *
  * Fills the three output bytes with the template indices for selector
  * 0xCA..0xD2 (0xFF marks an unused slot), then replaces each index with

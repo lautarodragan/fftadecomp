@@ -1,17 +1,8 @@
-#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/08FE1638.c; SHA256 c211a50ee3ed83e8f1592a40d54324581f87b82780771bb6fd7021da4e8d3059; original notices retained. */
+#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/08FE1638.c; SHA256 c211a50ee3ed83e8f1592a40d54324581f87b82780771bb6fd7021da4e8d3059; original notices retained. Local adaptation: hex dump removed from a comment. */
 #include "abi/upstream/shubshub/headers-abf21d825bd8/debug_monitor.h"
 
 /* Complete [0x08FE1638, 0x08FE176A): 306 bytes, 141 instructions, two
  * alignment halfwords and five literal words.
- * 70b5041c8c466609032006400f21251c0d4010202040002828d0200a08400f2802d163460833
- * 1de0021c0e2a16d80d2a14d3054801681f20014013290bd0132904d8122905d009e04021fe09
- * 172904d004e0043202e0073200e00a329000024940180368ff2003e00021fe09e3091f200340
- * 0f2d07d11020204061460831002820d004311ee02a1c0e2a17d80d2a15d3054801681f200140
- * 13290cd0132905d8122906d00ae000004021fe09172904d004e0043202e0073200e00a329000
- * 064940180168012e0bd0012e07d3022e0cd0032e17d029e000000021fe09994000e0d9401f2b
- * 21d900211fe01f2b00d91f23002903dac843d840c04301e0081cd840011c12e01f200340002b
- * 0ed14a0805480068802189050840002805d080210906114302e04021fe09111c081c70bc02bc
- * 0847
  */
 
 /* GDB's shifted_reg_val (gdb/arm-tdep.c; the same text from GDB 4.18 to

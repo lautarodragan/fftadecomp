@@ -4,6 +4,7 @@
  * Original SHA-256: 8d04cd1e1803fbacbb37112d598502bb7a00a3a1c8848b9a784569b644cd5dda
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/interfaces/08001fec_bindings.h"
 
@@ -25,12 +26,7 @@ extern u32 data_03000870;
 extern u32 data_03002780;
 extern void func_0814186C(const void *source, void *destination, u32 control);
 
-/* Complete target [0x08004C40, 0x08004CD4), 148 bytes:
- * 70b583b0164e0024747216480460164ad18816480840d0801549088015490880
- * 15480480d839154a101c08801448048000941449144d68462a1c3cf1f7fd0194
- * 01a812492a1c3cf1f1fd029402a8104a311c3cf1ebfd03b070bc01bc00470000
- * a02800030c010004a00e00033fff0000500e0003000200043401000433300000
- * 2a01000470080003010000058027000356000005
+/* Complete target [0x08004C40, 0x08004CD4), 148 bytes.
  */
 void func_08004C40(void)
 {

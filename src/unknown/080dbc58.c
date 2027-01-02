@@ -1,7 +1,8 @@
 #define ADDRESS_03003A60 0x03003A60
 
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_080DBC58 RemainingBand43_000DBC58
 /* func_080DBC58 - 0x080DBC58, 44 bytes of code + a 4-byte literal pool
@@ -20,9 +21,6 @@
  * constant address - the index is a runtime value - so the two uses share one
  * literal pool entry, 0x03003A60.  Putting the base in a local pointer
  * instead hoists the load ahead of the shift and the bytes change.
- *
- *   target  30b50c06240e211cbdf7d8ff051c2d062d0e68010549401864016418211c
- *           102265f0f8fd281c30bc02bc0847603a0003
  */
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
 #ifndef FFTA_H

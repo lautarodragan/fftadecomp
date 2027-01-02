@@ -4,6 +4,7 @@
  * Original SHA-256: 5edf75621562b22ada7a1ded2ab766e8145fb8d6202ba4c288649dadf1c0d391
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -25,11 +26,6 @@ extern void func_0802AB64(State08053674 *state, u16 index, u16 value,
                          u8 offset, u8 count, u16 tag, u8 flag);
 
 /* Complete [0x08053674, 0x08053714): 160 bytes, 73 instructions.
- * f0b5474680b483b0071c09060d0e1206140e1b041b0c552b02d9c520400000e0
- * 1e4878f081f90d300006000e80467e7d75436d042d0cb97d0131201ceff04ef9
- * 041c74436400b88b24182404240c022000904046019000200290381c291c221c
- * 331cd7f745fa02352d042d0c04342404240c7b7d981e0006000e0090f87f0190
- * 01200290381c291c221cd7f731fa03b008bc9846f0bc01bc0047000089010000
  */
 void func_08053674(State08053674 *state, u8 row, u8 selection, u16 entry)
 {

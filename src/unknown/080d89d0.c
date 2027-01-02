@@ -1,12 +1,6 @@
-#include "abi/upstream/shubshub/headers-a750d262f7f6/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit 2a176d9897f1543b5742d0a2825214a4484c0649; src/080D89D0.c; SHA256 82b7d3a982f85501b69f749b2362d8c050203ed172a538dbf495d4a697eb0faf; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-a750d262f7f6/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit 2a176d9897f1543b5742d0a2825214a4484c0649; src/080D89D0.c; SHA256 82b7d3a982f85501b69f749b2362d8c050203ed172a538dbf495d4a697eb0faf; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
-/* Complete 080D89D0..080D8A58 (136 bytes):
- * F0 B5 57 46 4E 46 45 46 E0 B4 8E B0 16 9C A4 46 17 9F 1A 9D 1B 9E 1C 9C
- * A0 46 1D 9C A1 46 1E 9C A2 46 1F 9C 00 94 09 06 09 0E 12 06 12 0E 1B 06
- * 1B 0E 08 AC 20 70 61 70 A2 70 E3 70 A5 80 60 46 E0 80 27 81 18 9B E3 60
- * 19 98 20 61 26 75 43 46 63 75 48 46 A0 75 53 46 E3 75 02 94 07 48 00 68
- * 07 49 08 4A 01 AB 2C F7 8D FF 0E B0 38 BC 98 46 A1 46 AA 46 F0 BC 02 BC
- * 08 47 00 00 30 F4 00 02 09 7B 0D 08 3C 10 00 00
+/* Complete 080D89D0..080D8A58 (136 bytes).
  */
 
 typedef struct {

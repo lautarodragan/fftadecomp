@@ -4,6 +4,7 @@
  * Original SHA-256: 637f4619021312a668a2f6cedce8a37f7bc569dd9d24d12b6f10fd6b14cc26b0
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -39,7 +40,6 @@ static inline FreePoolFreeBlockView *DecodeFreePoolWordOffset(FreePoolIndexView 
 }
 
 /* Complete target [0x08006C88, 0x08006D36): 174 bytes, 87 instructions. */
-/* Target bytes: f0b5051c161c1f1c09040c0c002038603060a978e87800020843002802d08000281800e00020031c002b3dd09979d87900020843844228d80be09979d87900020843844205d99179d07900020843844228d91a1c117a507a00020843002802d08000281800e00020031c002be5d119e09979d87900020843844205d99179d0790002084384420dd9131c997ad87a00020843002802d08000281800e00020021c002ae5d133603a60f0bc01bc0047 */
 /* Offsets count 32-bit words; byte-pair fields retain their original widths. */
 void FindFreePoolSizeNeighbors(FreePoolIndexView *owner, u16 requested_words,
                                FreePoolFreeBlockView **before, FreePoolFreeBlockView **selected)

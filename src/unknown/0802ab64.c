@@ -1,5 +1,6 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_0802AB64 CoreDependency29_0002AB64
 /* 0x0802AB64 - 176 bytes (the index calls it 50: the scanner stopped at the
@@ -27,14 +28,6 @@
  * ROM materialises that copy after the parameter setup instead of with it.
  *
  * There is no literal pool; every constant is immediate.
- *
- * Target bytes:
- *   f0b557464e464546e0b4071c0898099c0a9d0904090c894612041b061b0e9846
- *   0006060e2404240c2d06120c9446002d1cd00025301c854233d2fc6848464219
- *   53001b1969006144f87f0003084318804244520012190131f87f000301431180
- *   681c0004050cb542e8d31ae00025301c854216d2fb68240382464f4679194a00
- *   d218674678192043108041444900c918a819604420430880681c0004050c5545
- *   ebd338bc9846a146aa46f0bc01bc0047
  */
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
 #ifndef FFTA_H

@@ -4,6 +4,7 @@
  * Original SHA-256: e35307ae5094e9a7e06f4fe9d518d9bc4a9da75c4a1a2bc13c72017be4895934
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/interfaces/08001fec_bindings.h"
 
@@ -44,14 +45,6 @@ static inline u8 normal_kind(u16 value)
 }
 
 /* 0x080DE818 - 256 bytes.
- * Target: 70b50d1c141c298880204000814213d0814202dc002909d06ee00348814220d0
- *         013081424ad067e0010100006868e062a88a013060805fe06088013860800004
- *         002859d1e06a0c21fdf7faf92071e020400010210c2269f02ff9a06228880130
- *         49e0a06a69f026fea062002844d10c26e06afef733ff0004000c082801d00f28
- *         01d1002000e00120002800d14426e06a311cfff72ffc06202080e02040002379
- *         5b0105495b1810210c2269f033faa062288801301fe00000603a000320880028
- *         0ed0013820800004002815d1e06afdf7cff9011ce06a090609160022fff722fd
- *         a06a69f0e7fda062002805d1e06a2179fdf786f902202880002070bc02bc0847
  */
 u32 func_080DE818(void *task, TaskDescriptor080DE818 *event,
                   TaskPayload080DE818 *state)

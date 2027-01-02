@@ -4,6 +4,7 @@
  * Original SHA-256: bbc0b3a0e252b2f87248ab7aaa3da32fdb12bef2ca7839367f4663786b9c4650
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/interfaces/08001fec_bindings.h"
 
@@ -37,12 +38,6 @@ extern u8 func_080E0690(Interpolator080DFCAC *state);
 extern void func_08141780(float value);
 
 /* 0x080DFCAC - 188 bytes, including literal pools.
- * Target: 70b50e1c151c3188012950d0012902dc002905d04be080204000814224d046e0b08a
- *         28710006002808d1281c08301621735e2021002200f091fc07e0281c08301622b35e
- *         0021202200f088fc2879002804d1014828602ae00000003f0148286025e000000000
- *         803f2c1c0834201c00f097fc09490822a85e8000401800682860201c00f0affc0006
- *         00280dd02879002806d1024805e00000889b14080000803f05482860022030802868
- *         61f013fd002070bc02bc084700000000003f
  */
 u32 func_080DFCAC(void *task, FadeDescriptor080DFCAC *event,
                     FadePayload080DFCAC *state)

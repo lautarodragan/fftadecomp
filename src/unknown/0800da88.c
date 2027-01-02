@@ -1,8 +1,6 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0800DA88.c; SHA256 b7c3be95245470f215127fb72b235558a128429f70d7b172e69d31a59fabe88e; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0800DA88.c; SHA256 b7c3be95245470f215127fb72b235558a128429f70d7b172e69d31a59fabe88e; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x0800DA88, 0x0800DAB8): 48 bytes, 21 instructions.
- * Target: f0b5061c1f1c1206150e09040c149f2c0bdcfef7bbfd011c600009182a1c381c
- * 33f1e0fe301cfef7cdfdf0bc01bc0047
  *
  * For a signed index below 160 (there is no lower bound), copies `count`
  * halfwords from `source` into the object's halfword buffer at `index`

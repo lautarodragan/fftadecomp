@@ -7,6 +7,7 @@
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  * It replaces a local reconstruction that needed register asm pins or empty
  * asm barriers.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
@@ -20,7 +21,6 @@ struct InterpolationState {
 };
 
 /* 0x080E064C - 68 bytes.
- * Target: f0b5021c53880221505e002817d090885189411a918008049c4600280cdad788168915880b1cec19251c99190b1c08040028f8db91801480604601385080f0bc01bc0047
  */
 void func_080E064C(struct InterpolationState *state)
 {

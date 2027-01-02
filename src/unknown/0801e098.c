@@ -4,6 +4,7 @@
  * Original SHA-256: d9c40bab4bd5d3496995185077a85a62e6b60b130ced3393afb26a2b4a1a7fcc
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -24,7 +25,6 @@ extern u16 data_0836DA9C[];
 extern u16 data_0836DA8C[];
 
 /* Target 0801E098..0801E0DC: 68 bytes.
- * HEX: 0006000e0b4a10710b4940004118098811810a49411809885181094940180088d0801089f038401090815089a0384010d0817047407f000294da36089cda36088cda3608
  */
 void func_0801E098(u8 index)
 {

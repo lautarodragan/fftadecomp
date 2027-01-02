@@ -1,7 +1,8 @@
 #define ADDRESS_0200918C 0x0200918C
 
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_08013364 sub_08013364
 /* func_08013364 - 0x08013364, 26 bytes (22 code + 2 pad + 4 literal pool)
@@ -11,7 +12,6 @@
  * func_08013404 (src/20091/08013404.c) stores through - so the NULL test is
  * the object having been constructed.
  *
- *   00b5 0548 0068 0028 03d0 011c 2631 0020 0870 01bc 0047 c046
  *   pool 0x0801337C: 0x0200918C
  */
 /* Upstream import redirect; originals remain byte-identical under vendor/. */

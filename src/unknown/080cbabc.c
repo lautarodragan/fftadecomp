@@ -7,19 +7,11 @@
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  * It replaces a local reconstruction that needed register asm pins or empty
  * asm barriers.
+ * Local adaptation: hex dump removed from a comment.
  */
 // func_080CBABC - 0x080CBABC, 132 bytes (0x7E code + 2 pad + 4 literal pool)
 //
-// target bytes (ROM 0x080CBABC..0x080CBB3F):
-//   00 b5 00 06 01 0e 07 48 07 4a 80 18 00 78 80 07
-//   80 0f 01 28 14 d0 02 28 22 d1 0f 29 08 d8 48 01
-//   02 49 29 e0 00 00 00 02 c2 2f 00 00 60 ac 41 08
-//   08 1c 10 38 40 01 01 49 1e e0 00 00 60 ae 41 08
-//   0f 29 05 d8 48 01 01 49 16 e0 00 00 40 b7 41 08
-//   08 1c 10 38 40 01 01 49 0e e0 00 00 40 b9 41 08
-//   0f 29 07 d9 08 1c 10 38 40 01 01 49 04 e0 00 00
-//   60 a3 41 08 48 01 02 49 40 18 02 bc 08 47 00 00
-//   60 a1 41 08
+// target (ROM 0x080CBABC..0x080CBB3F).
 //
 // The indexed span (22 bytes, ending at 0x080CBAD2) stops inside the
 // function; the body runs to the interworking return at 0x080CBB38 and the

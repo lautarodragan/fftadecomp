@@ -1,15 +1,6 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080DEDFC.c; SHA256 a6c4c4a1e03a72f5880b4ed7a7c189f7e29ba5be6fb1967f6b851bfe1ff796ea; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080DEDFC.c; SHA256 a6c4c4a1e03a72f5880b4ed7a7c189f7e29ba5be6fb1967f6b851bfe1ff796ea; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
-/* Complete target [0x080DEDFC, 0x080DEF90), 404 bytes, 182 instructions:
- * f0b50f1c141c398801291ad0012902dc002908d0bae080204000814216d0013081425fd0b2e07968086820600879a072
- * 4879e072c888a0810889e081b88a2082a4e021680020c88108829fe0208a002805d0013820820004002800d096e02068
- * fcf714ff0006020ea07a05282ed88000014940180068874678ee0d0890ee0d08a0ee0d08b0ee0d08b6ee0d08baee0d08
- * c2ee0d0810060016002801d0022809d1e07a12e010060016002803d0022801d0e07a0ae0e07ae08008e0e07a05e0e07a
- * e080404201e0e07ae0802081201c14300e21635e0021802201f098fb38880130388053e02668251c1435281c01f0b0fb
- * 281c01f0cffb000600281ed000212079002800d1012121710e22a35e281c0021802201f07bfba2890c20215e01204042
- * 81420ad0501ea08100040014002804d1f08130820220388028e0207d28f788fd000400140622a15e48430002030ca07a
- * 042803d118044042020c00e01a1c2079002805d018044042030c10044042020c0e20315e18040014814205d11020315e
- * 10040014814201d0f38132820020f0bc02bc0847
+/* Complete target [0x080DEDFC, 0x080DEF90), 404 bytes, 182 instructions.
  * These offset views do not establish original object types or extents.
  * Incoming R0 is unused; R1 and R2 carry the descriptor and payload.
  */

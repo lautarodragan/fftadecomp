@@ -7,6 +7,7 @@
  * Adaptation: none (compiled unchanged).
  * It replaces a local reconstruction that needed register asm pins or empty
  * asm barriers.
+ * Local adaptation: hex dump removed from a comment.
  */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -41,7 +42,6 @@ extern void *func_080D3F08(void *task);
 extern u8 func_080D48DC(void **tasks, u16 count);
 
 /* Target: complete [0x080F14D4, 0x080F15C6), 242 bytes.
- * 70b582b0051c0e1c141c318880204000814214d0814202dc002909d064e00348814245d0013081425cd05de0010100007068a061782020803820608054e016480021635e61880839090409140091002101910222e5f77afe1048291ce2f7b4fca0600f48291ce3f7e3f8e0600d48291ce3f7def820610c48291ce3f7d9f860610a480095012104220023eef715fce0613088013027e00000185b8f08d4da9408c4b294088c84940868b2940864a53908a068e2f7bffca060002815d1022012f709f8074a118881431180201c0c300321e3f79af90006002806d03088013002e04009000302203080002002b070bc02bc0847
  */
 u32 func_080F14D4(void *task, Descriptor080F14D4 *descriptor,
                   Payload080F14D4 *payload)

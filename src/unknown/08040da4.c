@@ -4,6 +4,7 @@
  * Original SHA-256: 29695c0e9ed322639116add319b06b3a308fa4de8215de3c5941511603a11082
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/interfaces/08001fec_bindings.h"
 
@@ -25,11 +26,7 @@ extern u16 func_08017B50(AnimationState *state);
 extern s32 func_08142950(s32 value, s32 divisor);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 
-/* Target [0x08040DA4, 0x08040E14), 112 bytes:
- * f0b557464e464546e0b4061c09040c0cd6f7ccfe4004717d8846b768050c002d1dd0
- * c146114b9a46f17d4900201c01f1bdfd0004040c414661434900f0684018391c4a46
- * 53461a4000f13efdb07f40003f18013d601c0004040c002de4d138bc9846a146aa46
- * f0bc01bc0047ffff1f00
+/* Target [0x08040DA4, 0x08040E14), 112 bytes.
  */
 void func_08040DA4(AnimationState *state, u16 frame)
 {

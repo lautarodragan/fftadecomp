@@ -7,18 +7,12 @@
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  * It replaces a local reconstruction that needed register asm pins or empty
  * asm barriers.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
 /* Complete [0x080DCAD4, 0x080DCBBC): 232 bytes, 110 instructions, no literal
  * pool.
- * 70b50d1c141c2988012969d0012902dc002908d064e080204000814211d00130814255d0
- * 5ce069680868206008792071c888e0800889208148796071a88a60814ee02089002802d0
- * 0138208148e0217901290dd0012902dc002903d02de015290cd02ae020680622a15e00f0
- * 83fb27e020680622a15e00f09dfb21e00026206800f0d6fb618901200840002818d10220
- * 0840002801d0012606e004200840002800d00226002e04d0301c8d2164f0f6fc06e08d20
- * 64f0cafc02e0206800f09afb607900280ad0607920812888013006e02089013820810004
- * 002801d102202880002070bc02bc0847
  */
 
 /* The block the spawners (src/080DD1AC.c, src/080DD1E0.c, src/080DD214.c)

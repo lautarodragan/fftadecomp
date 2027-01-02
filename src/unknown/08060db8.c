@@ -4,12 +4,13 @@
  * Original SHA-256: dfd9cc91efd288588813092ddf7dfc0ba80806e976b174052b8210ed28d283c9
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
 extern void *data_0200F44C;
 
-/* 08060DB8..08060DC4: 01 49 00 20 08 60 70 47 4C F4 00 02. */
+/* 08060DB8..08060DC4. */
 void func_08060DB8(void)
 {
     data_0200F44C = 0;

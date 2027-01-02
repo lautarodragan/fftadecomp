@@ -1,11 +1,7 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080D0AB0.c; SHA256 8ab36b09ec2c5ef4c6fc60c7fa04ed31fae2ea5bf86730bf806a4bdee28073e6; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080D0AB0.c; SHA256 8ab36b09ec2c5ef4c6fc60c7fa04ed31fae2ea5bf86730bf806a4bdee28073e6; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x080D0AB0, 0x080D0B48): 152 bytes, 67 instructions, four literal
  * words.
- * f0b5474680b4071c8c4600261e481f4940180568002d30d01d4a90462c682278607803210840
- * 030213431a4958180004000c0021162800d8012100291ad1a1781c200840002815d146205843
- * 4044011c4131097842300078000208438022d200111c0840002805d1002f00d010c70136664502
- * d0ad68002dd0d1301c08bc9846f0bc02bc0847000000000002c82800004cae5508b0feffff
  */
 
 typedef struct {

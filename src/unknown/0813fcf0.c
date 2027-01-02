@@ -7,11 +7,11 @@
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  * It replaces a local reconstruction that needed register asm pins or empty
  * asm barriers.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/pin-ee15e505/control_flags.h"
 
 // Complete target [0x0813FCF0, 0x0813FD78): 136 bytes, 41 instructions.
-// Target bytes: 70b581b01549c88900261548c881088a14480882144805681448154c15490368201c602202f09cfac03c26801249281cc5f68cfb021c11495202d20a281c01f09bfd0f480f4949690096d2220f23fff7e5fe01b070bc01bc004700004009000378ff0000f0ff0000b0f30002bcd436082039000340819908ecbd96080024000634919908800e0003
 
 typedef struct {
     u16 *control;

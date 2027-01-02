@@ -7,9 +7,9 @@
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
  * It replaces a local reconstruction that needed register asm pins or empty
  * asm barriers.
+ * Local adaptation: hex dump removed from a comment.
  */
 /* 0x080EDB98: 36 target bytes, including the callback literal.
- * 00b587b0131c0906090e6a46918201900348342117f7deff07b002bc0847000001da0e08
  */
 #include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 

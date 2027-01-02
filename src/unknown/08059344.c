@@ -1,15 +1,7 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08059344.c; SHA256 556d40b2b08b08c59ac28d35c56a12ded75679decb69fae46a1854c36e015444; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08059344.c; SHA256 556d40b2b08b08c59ac28d35c56a12ded75679decb69fae46a1854c36e015444; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x08059344, 0x080593E0): 156 bytes, 66 instructions and four
  * literal words.
- * f0b5474680b486b0041c2406240e09060f0e1206
- * 160e201c73f0d4fb051c2d062d0ea846201c73f0
- * ddfb0006000e0c490968de2252018b180a4a2401
- * 0a4d511961180978009141460191002102910390
- * a418064aa4182068002809d0012008e028f40002
- * 000000027d2e0000782e00000220049000200590
- * 181c391c321c0823d0f74efa381c311c0a220a23
- * d0f7ceff06b008bc9846f0bc01bc0047
  */
 typedef struct __attribute__((packed)) {
     u32 name;

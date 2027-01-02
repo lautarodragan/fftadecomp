@@ -1,4 +1,4 @@
-#include "abi/upstream/shubshub/pin-f6df61ff/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit f6df61ff17768901c47265fab4b261ca541e802c; src/0809FD28.c; original SHA256 fb05eee6a6d218ccbd290600c90b6a2e71994c3664b1bffe41d64a49f947d6de; original notices retained; no additional license grant. */
+#include "abi/upstream/shubshub/pin-f6df61ff/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit f6df61ff17768901c47265fab4b261ca541e802c; src/0809FD28.c; original SHA256 fb05eee6a6d218ccbd290600c90b6a2e71994c3664b1bffe41d64a49f947d6de; original notices retained; no additional license grant. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     s16 x;
@@ -25,13 +25,7 @@ static inline s32 distance_step(const Point0809FD28 *first,
     return delta_y / divisor;
 }
 
-/* Target bytes [0809FD28, 0809FD86):
- * F0 B5 47 46 80 B4 03 1C 0E 1C 15 1C 00 20 80 46
- * 00 27 70 1E 80 45 1C DA 1C 1C 00 22 A1 5E 04 23
- * E0 5E 0A 1A 00 2A 00 DA 52 42 02 20 21 5E 06 23
- * E0 5E 08 1A 00 28 00 DA 40 42 82 42 00 DB 10 1C
- * 29 1C A2 F0 A5 FC 80 44 04 34 01 37 70 1E 87 42
- * E3 DB 40 46 08 BC 98 46 F0 BC 02 BC 08 47.
+/* Target [0809FD28, 0809FD86).
  */
 s32 func_0809FD28(const Point0809FD28 *points, s32 count, s32 divisor)
 {

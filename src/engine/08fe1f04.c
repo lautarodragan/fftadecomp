@@ -1,16 +1,10 @@
-#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/08FE1F04.c; SHA256 6a58163e1c4df1a57ccdf5207cb853518398ca27a259609636b73261f7ab79d0; original notices retained. */
+#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/08FE1F04.c; SHA256 6a58163e1c4df1a57ccdf5207cb853518398ca27a259609636b73261f7ab79d0; original notices retained. Local adaptation: hex dump removed from a comment. */
 #include "abi/upstream/shubshub/headers-abf21d825bd8/debug_monitor.h"
 
 extern u32 func_08FE1EC8(void);
 
 /* Complete [0x08FE1F04, 0x08FE1FCC): 200 bytes, 88 instructions, one
  * alignment halfword and five literal words.
- * 10b50a4a101cf03001880120084000284fd0012402200840002809d0101cec30016804380068
- * 088008e000000020fe09101cec300168043800680860111cf03108880d2303400b80101cb230
- * 018880200002084000281ed1101cc230018803200840002817d008201840002811d012480168
- * 101ce030006888420ad8101ce4300068814205d8fff79dff0024002800d10124002c0dd0094a
- * 118801200840002804d10748118800880143118005490020088010bc01bc00473c21fe090802
- * 0004f420fe09f020fe09
  */
 
 /* plausible: Hardware interrupt-master enable. */

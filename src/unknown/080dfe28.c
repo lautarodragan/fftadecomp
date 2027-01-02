@@ -2,7 +2,8 @@
 #define ADDRESS_0200F320 0x0200F320
 
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_080DFE28 RemainingBand43_000DFE28
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
@@ -181,9 +182,6 @@ extern void func_0814164C(u16 channel);
 extern void func_08145358(AudioState *state, u16 interval);
 
 /* 0x080DFE28 - 76 bytes, including two RAM-address literals.
- * Target: 70b50006040e261c0d04002d03d1201c61f008fc15e061f05ffb0006002810d0290d
- *         002900d10121012c05d1014865f07ffa06e0e0f20002022e02d1024865f077fa70bc
- *         01bc004720f30002
  */
 void func_080DFE28(u8 channel, u16 duration)
 {

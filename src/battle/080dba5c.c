@@ -4,6 +4,7 @@
  * Original SHA-256: af804284f3788f843e8a4b17af7d68908737fcd4129bf6b209b24d79f7f56535
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 /* PollAndReleaseEffectTask - 0x080DBA5C, 44 bytes
  *
@@ -20,9 +21,6 @@
  * 0, so the answer has to be materialised before the caller can test it.
  * The wrapper around RemoveCurrentGroupTask leaves no trace of its own, so it is only
  * there to keep the shape of the original source.
- *
- *   target  10b5041c002c0dd02af7a4f8002801d0012000e0020002804d0201c
- *           2af76ef8002000e0201c10bc02bc0847
  */
 
 #include "abi/upstream/shubshub/ffta.h"

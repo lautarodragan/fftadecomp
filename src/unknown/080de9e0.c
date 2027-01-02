@@ -4,13 +4,11 @@
  * Original SHA-256: 9f38ca104696bda3e48bd35b92ec2cd210db6f65ee0df2fc71ee425943bc5d4b
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
 // 0x080DE9E0..0x080DEBAA: 458 bytes, 229 instructions.
-// Target: f0b5474680b486b0071c8846161c09888020400081424fd0814202dc00290dd0
-//         cce081204000814200d1b0e0814200da9ee00130814200d1b3e0bfe01c4904a8
-//         032265f0ebfc40464468206870606068b0602089b0810023202189198c460025
 //         (full bytes in work/dis/080DE9E0.s)
 typedef struct {
     const void *table;

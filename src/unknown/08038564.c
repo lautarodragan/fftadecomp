@@ -1,9 +1,7 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08038564.c; SHA256 0eb69e444c71b9e802c3e0b2327b06fe8e9d01d1c6e4ab42591328a8bae62c78; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08038564.c; SHA256 0eb69e444c71b9e802c3e0b2327b06fe8e9d01d1c6e4ab42591328a8bae62c78; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x08038564, 0x080385A6): 66 bytes, 27 instructions, three literal
  * words in one pool.
- * 70b50004050c002306480024064a8118021c064e0878a8420ad10c709019048001200be0
- * 00000002082b00000a2b00000431043201333f2becdd002070bc02bc0847
  */
 
 /* The 64-entry table of src/08038524.c and src/080385A8.c. */

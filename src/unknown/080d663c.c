@@ -1,12 +1,7 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080D663C.c; SHA256 99bc17222ea250c29fdaefb52477ecb3073669954eda6bd7bdcb23e890b9caaf; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080D663C.c; SHA256 99bc17222ea250c29fdaefb52477ecb3073669954eda6bd7bdcb23e890b9caaf; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x080D663C, 0x080D66EE): 178 bytes, 87 instructions, one literal
  * word.
- * f0b5071c0d1c1206002a47d03a681178507803020b430c49081c1e1c0640002084468020
- * 0002011c181c0840141c00280cd001218c46a078e178090201432888411809040b0c17e0
- * ff3f00008021c901081c0340002b07d002208446a178e07803020b43288807e02a885000
- * 20188178c07803020b43101c013028800004000cb04212d16146002901d0201d02e0a01c
- * 7100401838600020288006e03a68298848008018038801312980181cf0bc02bc0847
  */
 
 /* Read the next halfword of a plain or run-encoded halfword stream.  An

@@ -1,9 +1,4 @@
 /* 0x080CC348..0x080CC3C8: 128 bytes, 54 instructions, including a pool.
- * Target bytes:
- * f0b5041c0d1c161c2406240e2d043606360e13482d182d0c2906090e201c00f02ff8
- * 0006000e071c77430e4824010e49401824182678341c3b190c49e800401b40184279
- * 520980791f210840c0001043011c8b4210dd8c420ad300200de00000000096fe0000
- * 00027f2e0000248c5208801b0004000c00e0381cf0bc02bc0847
  *
  * Clamps a gain to the room left under a table limit: the gain is
  * func_080CC3C8(category, index) * count, the current value is byte 7 of
@@ -16,7 +11,7 @@
  * compiles that test signed.  func_080CC3C8, func_080CC510, func_080593E0
  * and func_08058C48 compile unchanged with u16 containers.
  */
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080CC348.c; SHA256 efb0742e3001e4a2966ad68cc37e2bd85741d71981ebc485cbf7375ca3d06ca0; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080CC348.c; SHA256 efb0742e3001e4a2966ad68cc37e2bd85741d71981ebc485cbf7375ca3d06ca0; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     u16 field_00 : 5;

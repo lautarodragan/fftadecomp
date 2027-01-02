@@ -1,10 +1,9 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_08006C04 RecoveredSetCurrentTaskCallbackHighBit
 /* 0x08006C04 - 32 bytes
- * Target: 00b5 021c d078 ff28 08d0 011c 9068 8900 0918 0868 8022 1206
- *         1043 0860 01bc 0047
  */
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
 #ifndef FFTA_H

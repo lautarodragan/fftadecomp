@@ -1,9 +1,9 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_080DBAB8 RemainingBand43_000DBAB8
 /* 0x080DBAB8 - 90 bytes
- * Target: f0b5474680b4061c090601270025090e8d421cd28846a900881900680c1c002810d02af769f8002801d0012000e00020002806d0a41920682af732f80020206000e00027681c0004050c4545e3d3381c08bc9846f0bc02bc0847
  */
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
 #ifndef FFTA_H

@@ -1,8 +1,9 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_0800BDF8 TaskConstructor45_0000BDF8
-/* 0x0800BDF8 - 8 bytes - Target: 0022 c180 8280 7047 */
+/* 0x0800BDF8 - 8 bytes */
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
 #ifndef FFTA_H
 #define FFTA_H

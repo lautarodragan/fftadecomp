@@ -4,11 +4,11 @@
  * Original SHA-256: 0492023c73d0c7fce4fca7f07d22d93f7f151503dbdec92c1eee8014b12c988f
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/interfaces/08001fec_bindings.h"
 
-/* Target 0x08115B40..0x08115B6C (44 bytes):
- * 10b5041c002c0dd0f0f632f8002801d0012000e00020002804d0201ceff6fcff002000e0201c10bc02bc0847
+/* Target 0x08115B40..0x08115B6C (44 bytes).
  */
 extern u32 func_08005BB0(const void *object);
 extern void func_08005B58(void *object);

@@ -4,6 +4,7 @@
  * Original SHA-256: d51ffc0b05bdb2e69d321b9601660c273c045a7b77320684db66911e74710031
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -24,7 +25,6 @@ extern void func_0809836C(void *object, u16 action, s8 value, u16 option);
 extern void func_08141520(u16 value);
 
 /* Complete [0x080A7C9C, 0x080A7D5E): 194 bytes, 78 instructions.
- * Target: 10b5041c2089042857d880000149401800688746b47c0a08c87c0a08de7c0a083e7d0a08527d0a08187d0a0820681f22825604210023f0f74bfb0820207101220ce00d4899f01efc20681f22825603210023f0f73dfb16202071022222816189481c60810904c90b201c0c30401802800420208121e00000130100002079013820710006002818dc002020716089013860810004c00b211c0c310918088820810be020681f22825600210023f0f710fb0320208101e0002000e0012010bc02bc0847
  */
 u8 func_080A7C9C(void *task)
 {

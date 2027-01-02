@@ -1,4 +1,4 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08085518.c; SHA256 8db961404882de9e05d9139b29527d69f8cb2b81dc260a00b04b3cd118251db4; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08085518.c; SHA256 8db961404882de9e05d9139b29527d69f8cb2b81dc260a00b04b3cd118251db4; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     u8 unknown_00[0x18];
@@ -34,8 +34,6 @@ extern State08085518 *data_03002818;
 extern u16 func_08017B68(Menu08085518 *menu, u32 row);
 
 /* Complete target [0x08085518, 0x08085558): 64 bytes, 27 instructions.
- * 10b50d4a1368cc2250430c4c1a1912181468c018b422920180180906091692f717fb
- * 0004000ca2698100091889008918888810bc02bc084718280003502d0000
  */
 u16 func_08085518(u32 index, s8 row)
 {

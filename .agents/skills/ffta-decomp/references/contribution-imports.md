@@ -41,6 +41,12 @@ coherent integration build. Nonexact source can inform a diagnosis but must not
 be published as whole exact. Preserve upstream licensing and source notices;
 original documentation licensing does not relicense imported code.
 
+Upstream files often quote their target as a hex dump in a comment. Remove the dump
+(keep the range, size and explanation), add `Local adaptation: hex dump removed from
+a comment.` to the provenance comment and set `local_adaptation` to
+`comment_dump_removed` in the ledger entry; `tests/test_no_hex_dumps.py` fails on the
+original form.
+
 Record provenance in both source headers and the existing import metadata:
 upstream repository, immutable commit, original path/symbol, target entry/span,
 source hash, local adaptation, license and validation result. Update

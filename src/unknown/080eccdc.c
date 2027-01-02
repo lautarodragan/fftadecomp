@@ -4,12 +4,12 @@
  * Original SHA-256: e22f63f8915ce518cda16773eeae7f7c9a778aa295530020b5ab70e5008701ff
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "symbol-map/unknown_rom.h"
 #include "abi/interfaces/08001fec_bindings.h"
 
-/* Target 0x080ECCDC, complete [0x080ECCDC, 0x080ECD8C), 176 bytes:
- * f0b584b0161c0988012906d0012947dd8020400081422bd042e0301d0821e9f73bf93de0381c0821e9f74ef9051c2d042d0c0e486178a278e378ee24a400009407240194002402940394e8f7cbff2d04ad137d192860718849420904091424f78df970880130708017e00000c4cb4f08341d201c0821e9f7e7f87188271c2b290bd80a4b32888800c41820788242c9d0481c0004010c2b29f5d9308801303080002004b0f0bc02bc084700008c913908
+/* Target 0x080ECCDC, complete [0x080ECCDC, 0x080ECD8C), 176 bytes.
  */
 
 typedef struct {

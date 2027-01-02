@@ -4,6 +4,7 @@
  * Original SHA-256: d2f2deb7338fa68716036298c45cd057778a275ecf6ddb278fda5626da23f3d8
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/control_flags.h"
 
@@ -20,7 +21,6 @@ extern void func_0813FBB0(void *, u16, u16);
 extern void func_0813FBD4(u16 *, u8, u8, u8, u8);
 
 /* Complete target [0x0813FAA0, 0x0813FB0C): 108 bytes.
- * 30b581b0fe2000f05ff814480e2100f065f8134c608a00206082608aa18aa082104d686910490f2200f072f868690b210091082105220e2300f07cf821888022d200101c0843208042342178042022780843207001b030bc01bc0047204c000640090003b008000361020000
  */
 void func_0813FAA0(void)
 {

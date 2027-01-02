@@ -4,6 +4,7 @@
  * Original SHA-256: 5eab079235f9aeafe74863132191f354d737b1d2b682babbc458faf6a274efd2
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -33,9 +34,6 @@ static inline s8 object_flag7_is_set(const Struct080DD5A8 *object)
 }
 
 /* 0x080DD5A8 - 66 bytes: enabled, selected signed field is positive.
- * Target bytes:
- * 10b5021c9189c809012400232040012800d10123002b10d0201c0840002802d0
- * 1e21505e05e002200840002805d02021505e002801dd012000e0002010bc02bc0847
  */
 s8 func_080DD5A8(const Struct080DD5A8 *object)
 {

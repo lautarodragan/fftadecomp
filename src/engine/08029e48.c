@@ -1,12 +1,6 @@
-#include "ffta/types.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/08029E48.c; SHA256 439e3e8047ba3707c9668b0acc9a602fb92a0e138e4b4fa5b8749e8239d9cf6e; original notices retained. */
+#include "ffta/types.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/08029E48.c; SHA256 439e3e8047ba3707c9668b0acc9a602fb92a0e138e4b4fa5b8749e8239d9cf6e; original notices retained. Local adaptation: hex dump removed from a comment. */
 
 /* Complete target [0x08029E48, 0x08029F18): 208 bytes, 89 instructions.
- * f0b54f464646c0b481b0141c0899099a120681460f04f8121b041914401840004d46
- * 69690d18002a10d16e460224002737806846291c044a17f1f4fc4035013c002cf5da
- * 35e000000a000001261c002e00d11b4e002498461a4a311c1088523008800232023101
- * 341d2cf7d90224301c291c0a2217f1d6fc14364035013c002cf5da1148114940180268
- * d0231b02301c0821fff77bfff812213042461114401840004d4669690d18301c291c08
- * 22d7f727f801b018bc9846a146f0bc01bc0047b03c00027c52950800000002641f0000
  */
 struct CurrencyTilemapLayerView {
     u8 unknown_00[0x14];

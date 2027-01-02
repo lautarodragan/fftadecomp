@@ -5,11 +5,10 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Local adaptation: hex dump removed from a comment.
  */
 /* Complete target: [0x08009888, 0x080098C4), 60 bytes, 20 instructions and
  * five literal words.
- * 10b509490022012048710a71074808494318084c01190a700749401800210280
- * 197010bc01bc0047d00e000300000002be2f0000bf2f0000bc2f0000
  */
 #include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 

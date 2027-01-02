@@ -1,10 +1,6 @@
-/* Target 0x080DC414..0x080DC498, 132 bytes including the literal at 0x080DC494:
- * 70b581b0041c0d1c1206160e00f096ff69466a460132bdf7ebfb011c281c34f783ff
- * 68460178281c34f76cfe684601300178281c34f76afe201c00f07fffbdf7cffb011c
- * 09040914281c34f777fe201cbdf7d4fb0006000eff2e08d04001084a801871018918
- * 102265f0f6f9301c01060916281c34f75afe01b070bc01bc0047603a0003
+/* Target 0x080DC414..0x080DC498, 132 bytes including the literal at 0x080DC494.
  */
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080DC414.c; SHA256 73d200317cd560a6bf87e1934639de3399bc0fd15d465f36bbd36fda73133cce; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080DC414.c; SHA256 73d200317cd560a6bf87e1934639de3399bc0fd15d465f36bbd36fda73133cce; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 struct ActorResourceOwnerView;
 

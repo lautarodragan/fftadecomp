@@ -1,9 +1,6 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0800D9E0.c; SHA256 4ef4f0d485ea87e2a0aa091311d6701eb63afc8a7cf2b767811cb385a1ac4e95; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0800D9E0.c; SHA256 4ef4f0d485ea87e2a0aa091311d6701eb63afc8a7cf2b767811cb385a1ac4e95; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x0800D9E0, 0x0800DA46): 102 bytes, 47 instructions.
- * Target: f0b5474680b4051c06980906090e0e1c1206140e1b061f0e0006000e8046002001290b
- * d0012902dc002903d00de0022e04d00ae0281cfef7fdfd06e0281cfef7f9fda1000919890140
- * 18790041184246079833f11bff281cfef708fe08bc9846f0bc01bc0047
  *
  * Copies `count` halfwords from `source` into row `row` (modes 1 and 2) or
  * the first row (mode 0) of the object's 160-entry halfword rows at `index`

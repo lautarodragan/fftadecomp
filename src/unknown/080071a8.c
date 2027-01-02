@@ -1,12 +1,11 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_080071A8 FindIndexedArchiveRecord
 /* func_080071A8 - 0x080071A8, 60 bytes (0x080071A8 .. 0x080071E4)
  *
  * MATCHED byte-for-byte with: agbcc -mthumb-interwork -O2
- *   target  70b5041c09040d0c2e1c00f017f80004000c854201d300200de02078022805d1201d
- *           690009180988401804e0201db10009180968401870bc02bc0847
  *
  * The function ends at the interworking return `pop {r1}; bx r1` on
  * 0x080071E0/0x080071E2; the next function (func_080071E4) starts at

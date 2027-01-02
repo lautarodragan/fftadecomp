@@ -1,9 +1,6 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080CC300.c; SHA256 b978f04ded71cb920cb7185aaf6d22b8f2365f6ae7903269485f2e63a644a4c3; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080CC300.c; SHA256 b978f04ded71cb920cb7185aaf6d22b8f2365f6ae7903269485f2e63a644a4c3; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x080CC300, 0x080CC348): 72 bytes, 34 instructions, one literal word.
- * f0b50021094fc81900784d1c002814d12806000e132810d8044c0b1900260219
- * 1178002904d01970167006e0642e000201300006000e1328f1d92806010e1329
- * e1d9f0bc01bc0047
  *
  * Compacts the 20-entry byte list at 0x02002E64 the way func_080CC2B4
  * compacts its halfword table: each zero slot takes the first non-zero

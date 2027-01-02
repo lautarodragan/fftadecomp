@@ -1,12 +1,6 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080255FC.c; SHA256 90942320b01226e8e45d469e1507d3e5335e263b8bbb75c3cf8524079d97e3de; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080255FC.c; SHA256 90942320b01226e8e45d469e1507d3e5335e263b8bbb75c3cf8524079d97e3de; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x080255FC, 0x08025688): 140 bytes, 59 instructions.
- * Target:
- *   30b50006010e0f293dd8184c88008822d2008018226810180023038043800429
- *   2ed11349501803804380124d00228b23db0002212068c0180280428004330139
- *   0029f7da094c00220b4b02212068c01802804280043301390029f7da2a1c9432
- *   11880648084010800de0000038f400025404000090f3000274040000dfff0000
- *   022900d1936130bc01bc0047
  *
  * Clears saved position `index`.  Index 4 also clears entries 5, 6..8 and
  * 13..15 and state flag 0x20; index 2 also clears `selected`.

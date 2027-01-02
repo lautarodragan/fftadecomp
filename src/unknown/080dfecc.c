@@ -1,5 +1,6 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_080DFECC Upstream351_080DFECC
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
@@ -173,8 +174,7 @@ typedef struct {
 
 extern void func_08005B58(void *task);
 
-/* Target 0x080DFECC..0x080DFED6 (10 bytes):
- * 00 b5 25 f7 43 fe 01 bc 00 47
+/* Target 0x080DFECC..0x080DFED6 (10 bytes).
  */
 void func_080DFECC(void *task)
 {

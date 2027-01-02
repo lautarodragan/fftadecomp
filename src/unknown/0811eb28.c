@@ -1,14 +1,6 @@
 /* 0x0811EB28: complete 264-byte function, including the literal pool.
- * f0b585b0051c0f1c141c398801296fd0012902dc002908d06ae080204000814214d00130
- * 814223d062e0b88a20700006010e01295cd104480091062100220023b5f732fd54e00000
- * a4b48e08217848420843c00f044a054b00950621b9f768ff60603888013042e000500006
- * 005800066068b9f7a7ff6060002839d16d460e3503a8291cb9f774ff04ae6c461134301c
- * 211cfff631fd227803a80021435e0021685e0090c024e40401941448029002200021b8f7
- * 81fc327803a80021435e0021685e009001940e48029003200021b8f773fc0220e4f6d4fc
- * 0a4c2188014321800320e4f6cdfc21880143218002203880002005b0f0bc02bc08470000
- * 005800060050000640090003
  */
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/control_flags.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0811EB28.c; SHA256 08560fa2fd6604dd0a7e582f677b8002bd7f1efefa11dd3580aa332efb9b1c34; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/control_flags.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/0811EB28.c; SHA256 08560fa2fd6604dd0a7e582f677b8002bd7f1efefa11dd3580aa332efb9b1c34; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     u16 phase;

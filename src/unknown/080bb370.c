@@ -1,12 +1,7 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080BB370.c; SHA256 12db3c08d1856d6ed789c854666e7fb93caf93ceff733404cfb7ee6a9c7f0c75; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080BB370.c; SHA256 12db3c08d1856d6ed789c854666e7fb93caf93ceff733404cfb7ee6a9c7f0c75; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x080BB370, 0x080BB424): 180 bytes, 90 instructions, no literal
  * words.
- * 30b5021c141c0c34a168d0680b1a002b00da5b42e1686068091a002900da49428b4200db
- * 191c081c002900da0f30011180256d00a94200dc291ca161141c2834a168906a0b1a002b
- * 00da5b42e1686068091a002900da49428b4200db191c081c002900da0f300111a94200dc
- * 291ca161506aa84204dc106ca84201dc00201072507a013050720006001603280fdd0020
- * 5072106a01301062642801dd64201062d06b0130d063642801dd6420d06330bc01bc0047
  */
 
 /* The entry and motion layouts of src/080BB424.c, which calls this function

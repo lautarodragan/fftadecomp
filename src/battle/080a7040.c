@@ -1,14 +1,7 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080A7040.c; SHA256 237b01e6a36ff3083c2123ae63988b0f90a20523eb1c71bf61c1df8139276290; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080A7040.c; SHA256 237b01e6a36ff3083c2123ae63988b0f90a20523eb1c71bf61c1df8139276290; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x080A7040, 0x080A7138): 248 bytes, 118 instructions, including
  * the two-word literal pool at 0x080A70B4.
- * f0b557464e464546e0b483b000919146184a8818007801900021814264dab12080004843
- * 009e35182f1c286801318a46002855d0697a0b2952d00c2950d0006821f0fef80006000e
- * 012849d0298a0a48814245d0b0218900681800788046002343453ddab0229200b8180078
- * 984205da002107e0bd260000090100002c205843203039188a8980201040013302930028
- * 23d04020104000281fd1286800680968096887f067fa00040014002815dd00042b68040c
- * 002203e00b608c800de001320c2a0adcd0004e4681190868002801d09842f4d18888a042
- * eed3029b4345c1db5146019881429adb03b038bc9846a146aa46f0bc01bc0047
  *
  * For each usable state of the collection and each of its flagged entries,
  * asks CalculateProgressionValueAdjustment for an adjustment and records a positive one for the

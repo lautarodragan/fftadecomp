@@ -1,5 +1,6 @@
 /* Source reuse: shubshub/fftadecomp aac1e1343862fc1cfc96148120ca2c6e1336334b, src/08146DC8.c.
- * No independent-authorship claim or additional license grant; original notices retained. */
+ * No independent-authorship claim or additional license grant; original notices retained.
+ * Local adaptation: hex dump removed from a comment. */
 /* Upstream reuse/adaptation: https://github.com/shubshub/fftadecomp
  * aac1e1343862fc1cfc96148120ca2c6e1336334b, src/08146DC8.c
  * Git blob b5872031b995f20f14e52158117a2c3f8aef2e85.
@@ -30,7 +31,6 @@ extern void RemoveIntervalRecord(void *handle)
     __asm__("func_08148498");
 
 /* Complete [0x08146DC8, 0x08146E52): 138 bytes, 63 instructions.
- * 002cc8d1f0bc01bc0047
  */
 void RemoveOrTrimType1Intervals(u16 first, u16 last, u16 flags)
     __asm__("CoreLibrary42_00146DC8");

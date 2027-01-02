@@ -5,13 +5,11 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
 // 0x0801B5D4..0x0801B630: 92 bytes, 46 instructions.
-// Target: 30b58eb0041c02a9a07808712089c88060890881a08948812078087060784870
-//         a0880885e08848850b48c08bc8830020fff78afb051c0120fff786fb21696269
-//         00900120019002a82b1c00f0ebf80eb030bc01bc00470000407f0002
 
 struct Request0801B5D4 {
     u8 unknown_00;

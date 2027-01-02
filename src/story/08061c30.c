@@ -1,11 +1,7 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08061C30.c; SHA256 257b24975d7cf637a95ccd4a18e208f46a434c3c925f7cae39e194d477d931de; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08061C30.c; SHA256 257b24975d7cf637a95ccd4a18e208f46a434c3c925f7cae39e194d477d931de; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x08061C30, 0x08061C9C): 108 bytes, 45 instructions, including
  * the two-word literal pool at 0x08061C94.
- * Target: 30b581b06420c0f703fe051c4020c0f7fffd041c1348d22149004018211c3c31
- * 08601c380439a142fada0f480090281c211c10220423a0f72ffe002188000019
- * 0268507d0131002800d051750f29f5dd201cc0f7e7fd281cc0f7e4fd01b030bc
- * 01bc004748290002251c0608
  *
  * Sorts a table of pointers to the sixteen 28-byte cache entries at
  * data_02002948 by age (+0x15; func_08061C24 compares through the pointers),

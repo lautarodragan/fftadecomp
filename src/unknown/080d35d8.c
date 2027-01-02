@@ -4,6 +4,7 @@
  * Original SHA-256: 0d1b6a92be78307a5179824f854b5b8aafd1f23e5c21aac202aea7310eb1085d
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/control_flags.h"
 
@@ -27,7 +28,6 @@ extern u16 func_080035A8(u8 index);
 extern void *func_080D3AF8(void);
 extern void func_08000B20(void *, int, void *, unsigned);
 
-/* Complete target bytes: 30b52b48006832f70dfb041c002030f71bf802202ff7dcff264d29888143298003202ff7d5ff2988814323480140234801402980224960180088e988e880214960180088698a68821f4960180088a98aa882ae21090160180088298928811b4960180088e98ae882af21090160180088298b2883618810200840002804d1281c4a3001780021017000f04afa104a8024e4000021231c2df757fa00f041fa0d4a0021231c2df750fa30bc01bc00470000c059010240090003ff9f0000ff7f0000de0a0000ea0a0000ec0a0000ee0a00000058000600500006 */
 void func_080D35D8(void)
 {
     DisplayState080D35D8 *state = func_08005BFC(data_020159C0);

@@ -5,6 +5,7 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Local adaptation: hex dump removed from a comment.
  */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -26,8 +27,7 @@ typedef struct {
     EffectControl control;
 } Effect;
 
-/* Complete [0x0814860C, 0x0814862C): 32 bytes, 16 instructions.
- * 10b5031c0c1c1204120c1888181c0c30002181800181c460428110bc01bc0047 */
+/* Complete [0x0814860C, 0x0814862C): 32 bytes, 16 instructions. */
 void func_0814860C(Effect *effect, u32 value, u16 limit)
 {
     /* plausible: identical arms whose test the ROM keeps (maintainer ruling

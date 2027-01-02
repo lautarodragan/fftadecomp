@@ -4,6 +4,7 @@
  * Original SHA-256: 6931896d0a780d01a8bdf888118f86f09391841121b0d0ba9ffd1e88bcff8ab8
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "symbol-map/unknown_rom.h"
 #include "ffta/unsigned_types.h"
@@ -45,7 +46,6 @@ extern void *func_080D4774(void *task);
 extern void *func_080D6134(void *task);
 
 /* Target: complete [0x080F2574, 0x080F267E), 266 bytes.
- * 70b584b0061c0d1c141c298880204000814214d0814202dc002909d070e0034881424dd00130814268d069e0010100006868e061782020806020608060e00021605e0222a15e02220092221c08320192164a0292039600220123e3f763fd206113488021009100210191012103227823e4f71cfe0f48311ce1f756fc60610821ff22e1f7c5fc0c48311ce2f781f8a0610721e2f7e9f809480096022104220023edf7bafb20622888013028e09ca739084c5b8f08e0da9408b0b39408b8a839086069e1f767fc6061002819d1a069e2f797f8a061002813d1032010f7abff064a1188814311802069e3f76afd2061002806d12888013002e04009000302202880002004b070bc02bc0847
  */
 u32 func_080F2574(void *task, Descriptor080F2574 *descriptor,
                   Payload080F2574 *payload)

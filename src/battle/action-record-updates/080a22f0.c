@@ -4,6 +4,7 @@
  * Original SHA-256: a5e4c8ae473cabe7ca3688b2931a4348495f12a246b5964d9056ca03a5385264
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -39,20 +40,7 @@ extern u8 IsUnitStateE8Bit2Set(const void *object) __asm__("func_080CD8CC");
 extern u8 func_080C8240(void *data);
 extern void func_08099BAC(UnitState080A22F0 *state);
 
-/* 0x080A22F0..0x080A23B8:
- * 30 B5 04 1C 20 68 00 68 25 F0 C2 FF 00 06 00 28
- * 52 D1 20 68 00 68 13 21 25 F0 CC FD E1 88 00 04
- * 00 14 40 1A 00 04 05 0C 00 28 32 DC 00 25 20 68
- * 00 68 8C F0 2B FF 00 06 00 28 05 D0 A1 88 80 22
- * 12 01 10 1C 08 43 A0 80 A1 88 80 22 52 01 10 1C
- * 08 43 A0 80 20 68 00 68 2B F0 C0 FA 00 06 00 28
- * 14 D1 20 68 00 68 F2 30 01 78 FE 29 00 D8 01 31
- * 01 70 20 68 00 68 25 F0 6B FF 00 06 00 28 05 D0
- * 0F 49 10 48 09 18 08 78 01 30 08 70 20 68 F7 F7
- * 15 FC 20 68 00 68 14 21 25 F0 8C FD 29 04 00 04
- * 81 42 06 DD 20 68 00 68 14 21 25 F0 83 FD 00 04
- * 05 0C 20 68 00 68 05 83 30 BC 01 BC 00 47 00 00
- * 00 00 00 02 2B 3C 00 00. */
+/* 0x080A22F0..0x080A23B8. */
 enum BattleRecordHpField {
     BATTLE_RECORD_CURRENT_HP_FIELD = 19,
     BATTLE_RECORD_MAX_HP_FIELD = 20

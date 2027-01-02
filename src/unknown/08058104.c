@@ -1,4 +1,4 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08058104.c; SHA256 b5320b79154644353631d827567cb59daabf1ce801bba20f713d208c71a9e41e; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08058104.c; SHA256 b5320b79154644353631d827567cb59daabf1ce801bba20f713d208c71a9e41e; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete target: [0x08058104, 0x080581AA), 166 bytes, 74 instructions,
  * including the one literal word (data_02003CB0).
@@ -11,13 +11,6 @@
  * word is the copy's byte size converted to a halfword count, the CpuCopy16
  * shape of src/0802B07C.c and src/0800DA88.c; `width` is a byte, so the
  * mask folds away.
- *
- * Target bytes:
- *   f0b557464e464546e0b483b0051c0b980906090e8a4600911206120e9146494601911b06
- *   1b0e9846414602910004020c0d4f697d88004418261c802a16d16100e86840180c1c391c
- *   221ce9f08dfbe968381c221ce9f088fb281c414652464b46fff798fe17e00000b03c0002
- *   402a12d1e8687400391c221ce9f076fb201ce9680918381c221ce9f06ffb281c0299009a
- *   019bfff77ffe03b038bc9846a146aa46f0bc01bc0047
  */
 typedef struct {
     u8 unknown_00[0x0C];

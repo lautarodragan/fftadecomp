@@ -4,6 +4,7 @@
  * Original SHA-256: a80234ceec005d99a9148b780e7c8ae62958607dc7b834a408ab8e41a0c2b642
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -74,12 +75,6 @@ static inline void initialize_range(RangeData08147124 *range, u16 amount,
 }
 
 /* Target: complete [0x08147124, 0x081471E0), 188 bytes.
- * f0b557464e464546e0b4089c0004000c81460904090c88461204160c1b041b0c9a46
- * 2404270c1f22fff73cfe084d28682c21bff6efff041c06480268201c2c21fbf772f8
- * 6868002806d16c6060620ce0603c0003b8d43608011c00e0896a886a0028fbd18c62
- * 61620020a062002c01d100201ce0002e00d10126002f00d10127211c0c3100220e81
- * ce80cf828f820998e0608a804846e08040462081504660800820a08001202080201c
- * 01f0b5fa38bc9846a146aa46f0bc02bc0847
  */
 void *func_08147124(u16 first, u16 last, u16 amount, u16 setting,
                     u16 value, const void *data)

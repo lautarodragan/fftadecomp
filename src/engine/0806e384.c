@@ -1,14 +1,6 @@
-#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0806E384.c; SHA256 b97c657895c297825b8859c40223f5b85838a41876157e6d366db12cc8ba888c; original notices retained. */
+#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0806E384.c; SHA256 b97c657895c297825b8859c40223f5b85838a41876157e6d366db12cc8ba888c; original notices retained. Local adaptation: hex dump removed from a comment. */
 
 /* Complete target: [0x0806E384, 0x0806E48C), 264 bytes, 106 instructions.
- * f0b557464e464546e0b481b0031c1b061b0e09060e0e1206120e9046234f386823494018
- * 191c5ef025fa3968214a9146494408703b68204882461d181f495c181f4801691f48401a
- * 002800da1f30c202120c494658180378281c211ca7f716ff3a68a6204001121869460020
- * 0880d168537d907d1a1c424352008020400402436846d3f031fa386850440f490022a7f7
- * a1fc386848440178301d81421ddc081c042813d9081f0006060e16e028f4000204450000
- * 6d4400009414000008150000b008000300c8000649eb06080026404503d8481e0006000e
- * 8046301c41460222fff784fe064800680649401800f00cf801b038bc9846a146aa46f0bc
- * 01bc004728f4000294140000
  *
  * The item list of one shop category: collect the category's items, draw
  * the window, clear the list's tiles, then restore the saved top row and

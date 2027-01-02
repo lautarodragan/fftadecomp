@@ -1,9 +1,6 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080CC2B4.c; SHA256 c514904d06c22513adebc7137e914e29c0ca8d4f833e5520d3829669d91a539d; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080CC2B4.c; SHA256 c514904d06c22513adebc7137e914e29c0ca8d4f833e5520d3829669d91a539d; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x080CC2B4, 0x080CC300): 76 bytes, 36 instructions.
- * f0b500210a4f4b00d81900884d1c002815d12806020e132a11d8054c1b190026
- * 500000190188002904d01980068006e03c1f0002501c0006020e132af0d92806
- * 010e1329dfd9f0bc01bc0047
  *
  * Compacts the 20-entry halfword table at 0x02001F3C: each zero slot takes
  * the first non-zero entry after it, and that entry is cleared.

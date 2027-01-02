@@ -1,14 +1,6 @@
 /* Complete target: [0x08037E28, 0x08037F0C), 228 bytes, 100 instructions.
- * f0b54f464646c0b40c04240c2f4ecc21051c4d43306828182d49401821060916
- * dff78efe316849192a4a8918087030684019294940180188284a4c2048431c21
- * 89188846804487183622d2199146002696577600381c49300025455724042414
- * 0230017809064916201c0af15dfd2d18301c68434000424611680b180124391c
- * 4a310020085684421ada154eb0200002051c88464f461988301c084040191880
- * 002179564900c9180a88301c104040190880023301344146002008568442eadb
- * 18bc9846a146f0bc01bc004710280003cc0900008a09000084090000e0090003
- * ff0f0000
  */
-#include "abi/upstream/shubshub/pin-f6df61ff/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit f6df61ff17768901c47265fab4b261ca541e802c; src/08037E28.c; original SHA256 ffd9026cbc11bbe4bb2bded6ed787318a1aeac625f08f4ae814ef31a61378ae4; original notices retained; no additional license grant. */
+#include "abi/upstream/shubshub/pin-f6df61ff/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit f6df61ff17768901c47265fab4b261ca541e802c; src/08037E28.c; original SHA256 ffd9026cbc11bbe4bb2bded6ed787318a1aeac625f08f4ae814ef31a61378ae4; original notices retained; no additional license grant. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     u8 unknown_00[0x18];

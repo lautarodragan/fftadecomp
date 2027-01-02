@@ -1,10 +1,6 @@
-#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/080C7C48.c; SHA256 d6b22a442639c9dee7d7c88e4a80f8d3902cd370f598a57dae48a5254ba923df; original notices retained. */
+#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/080C7C48.c; SHA256 d6b22a442639c9dee7d7c88e4a80f8d3902cd370f598a57dae48a5254ba923df; original notices retained. Local adaptation: hex dump removed from a comment. */
 
 // Complete [0x080C7C48, 0x080C7CC0): 120 bytes, including two callback literals.
-// 70b581b0041c251c004e1fe0797e0c08201cfff7fdfd009a5069012108435061a868002801d1
-// aa6010e0011c13680868834204dac868002804d1ca6005e00869002801d0011cf2e70a619160
-// 00200090201c311c6a4600f067f800990029d7d10449201c002200f05ff801b070bc01bc0047
-// 0000957e0c08
 
 typedef struct TreeNode080C7C48 {
     s32 key;

@@ -4,8 +4,9 @@
  * Original SHA-256: 180e763161658183d3d17a57fa24f1d7e25f1f8542ab78a54002b24f0406eeae
  * Authorship: upstream contributors; existing notices retained.
  * No additional license grant is inferred. Local verification recorded in data/upstream-imports.json.
+ * Local adaptation: hex dump removed from a comment.
  */
-/* Target bytes (8): 00 48 70 47 7c 2e 85 08 */
+/* Target (8 bytes). */
 #include "abi/interfaces/08001fec_bindings.h"
 
 extern const u8 data_08852E7C[];

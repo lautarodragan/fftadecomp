@@ -53,9 +53,8 @@ def export(rom):
     # CpuSet copies of 0x100 halfwords from the pointer and pointer + 0x200.
     if int.from_bytes(rom[0x31544:0x31548], "little") != ROM_BASE + TABLE_START:
         raise ValueError("world-map palette caller no longer references the table")
-    if rom[0x314d0:0x314f2].hex() != (
-            "1c4e1d4c1d48241820788007c00e801900681b4f3968a031"
-            "80256d002a1c10f1bdf9"):
+    if sha256(rom[0x314d0:0x314f2]) != (
+            "0097d0bca7e491b5fbe24bbdd46fde4d2a6271f231483be4cb787425e5a3fed1"):
         raise ValueError("world-map palette selection or copy sequence changed")
     pointers = [int.from_bytes(rom[TABLE_START + index * 4:TABLE_START + index * 4 + 4],
                                "little") for index in range(TABLE_COUNT)]

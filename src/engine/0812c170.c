@@ -1,17 +1,7 @@
-#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0812C170.c; SHA256 4e9c49918eb27eeee289c86b429e2cabe5a4bc5566e4dd4ef6c0aca124f431b4; original notices retained. */
+#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0812C170.c; SHA256 4e9c49918eb27eeee289c86b429e2cabe5a4bc5566e4dd4ef6c0aca124f431b4; original notices retained. Local adaptation: hex dump removed from a comment. */
 
 /* Complete target: [0x0812C170, 0x0812C2B8), 328 bytes, 130 instructions,
  * fourteen literal words in three pools.
- * f0b54f464646c0b481b0174f362001213a1c9df743fa797c012000220843787412483918
- * 062008701149781802701148114c124ab918a72212010368201c16f04ff80022e520c000
- * 001981460c49091988460c4990004018046849460868002816d1561c53e00000b03c0002
- * 6a1f00006b1f0000bcd43608a0210002a021000060deffff10843a08141c10e00c1c20e0
- * 031c561c03251a6811785078284000020843a042f0d09b68002bf4d10024002c2dd04546
- * 281c211cfff702ff00220a4829180868a042e1d001320c313f2af8dd0024002c1bd06068
- * 002807d0a168816000290ad0486008e0c8250000a168002900d048600f4aa81801606946
- * 00200880216868460c4a15f0f9fa00202060321c062a9edd094b0a4978180a49a7221201
- * 1b6815f0ddff01b018bc9846a146f0bc01bc0047c828000008000001bcd43608a0210000
- * a0210002
  *
  * Copies the 0xA70-byte item block of the backup at 0x02003CB0 (the snapshot
  * src/080649A4.c takes of g_state_02000000) into the live state, removes the

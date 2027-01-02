@@ -1,5 +1,6 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_0802AC14 CoreDependency29_0002AC14
 /* 0x0802AC14 - 138 bytes (the index span ends at 0x0802AC9E, which is the real
@@ -33,13 +34,6 @@
  * loop's preheader.
  *
  * There is no literal pool; every constant is immediate.
- *
- * Target bytes:
- *   f0b557464e464546e0b4041c894608981206160e1b061b0e9a460006000e8046
- *   002242452ad250468118404600048446571c13291edca07d48430004030ca17c
- *   101c48430004050c00228a4212d29b19b0181d2808dc9918206849000918a818
- *   4000484400880880501c0004020ca07c8242edd33804020c6045d4d338bc9846
- *   a146aa46f0bc01bc0047
  */
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
 #ifndef FFTA_H

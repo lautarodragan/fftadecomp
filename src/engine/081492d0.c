@@ -1,12 +1,7 @@
-#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/081492D0.c; SHA256 940ed91d093f9c09dd8d85f6ed41d7119776f268aa3f227773cbf3f7e0508bcf; original notices retained. */
+#include "abi/upstream/shubshub/headers-abf21d825bd8/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/081492D0.c; SHA256 940ed91d093f9c09dd8d85f6ed41d7119776f268aa3f227773cbf3f7e0508bcf; original notices retained. Local adaptation: hex dump removed from a comment. */
 
 /* Complete [0x081492D0, 0x08149368): 152 bytes, 67 instructions and three
  * literal words.
- * f0b557464e464546e0b489461206120e90461b061f0e051c024e5c2040428019824615e0
- * 646100031820001b800051464218311c5b3940180178090112788918c800401a28188078
- * 4006400e0f2808d0281c311c42463b1cfff770fb041c002ce2da484600280ad0094b1821
- * 091b890008480918a2001b684846f8f781ff201c38bc9846a146aa46f0bc02bc08470000
- * bcd4360808610003
  * Traces the path that ends at (x, y) back to its start with func_08148A0C
  * (src/08148A0C.c), which writes it backwards from data_03006108[23], and
  * copies the points to output when it is given.  Returns the point count, or

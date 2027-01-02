@@ -1,11 +1,6 @@
-#include "ffta/types.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0800F93C.c; SHA256 5a7c8d3269dc52f1d76ea196cac7e18d26deef4dfe7216689dbffc3fc2e1aa40; original notices retained. */
+#include "ffta/types.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/0800F93C.c; SHA256 5a7c8d3269dc52f1d76ea196cac7e18d26deef4dfe7216689dbffc3fc2e1aa40; original notices retained. Local adaptation: hex dump removed from a comment. */
 
-/* 0x0800F93C..0x0800F9C0: 132 bytes, 63 instructions:
- * f0b5051c0c1c2879092803d1281cfef729fc0ae00a2803d1281cfef787fc04e0
- * 0b2802d1281cfef781fce888012606402b1c08339f2559881a880027d85f0028
- * 01da002202e0f52800ddf52208040014002801da002102e0fa2800ddfa21002e
- * 04d0607861702078227003e0607862702078217002340433013d002ddbdaf0bc
- * 01bc0047
+/* 0x0800F93C..0x0800F9C0: 132 bytes, 63 instructions.
  */
 
 enum {

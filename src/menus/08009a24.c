@@ -5,6 +5,7 @@
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
  * Adaptation: include paths pinned under include/abi/upstream/shubshub/pin-ee15e505.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/pin-ee15e505/ffta.h"
 
@@ -36,11 +37,7 @@ extern const u8 g_table_089C1484[];
 
 const Entry08009A14 *func_08009A14(u16 index);
 
-/* Target [0x08009A24, 0x08009A90), 108 complete bytes:
- * 70b50004050cef2d03d9aa20fff7f0ff05e01248124940180088fff7e9ff8178
- * 8800104e801900688419ef2d12d83d2910d10a480c4940180078002802d00138
- * 0006000e0a2139f121f80006800d201800688419201c70bc02bc084700000002
- * 9221000084149c082a3c0000
+/* Target [0x08009A24, 0x08009A90), 108 complete bytes.
  */
 const u8 *func_08009A24(u16 index)
 {

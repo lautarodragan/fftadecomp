@@ -1,4 +1,4 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080682E4.c; SHA256 24ce93922de1538523fc99a3871d0d07db98ce6d4b041aa9517dc05528b1eee4; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080682E4.c; SHA256 24ce93922de1538523fc99a3871d0d07db98ce6d4b041aa9517dc05528b1eee4; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     u16 identifier;
@@ -103,17 +103,7 @@ extern void func_08017FB0(ListCursor *cursor, u8 row);
 extern TaskContext *func_08005BFC(void *task);
 extern void func_08016234(ItemWindow *window);
 
-/* Complete target [0x080682E4, 0x080684B4), 464 bytes, 197 instructions:
- * f0b557464e464546e0b484b0051c243000901421491988462f1c50372a1c70320192002302930b21695689004b480918
- * 2868411803914a4a4a4989464844bc21c9001268d9f090ff286848440b22aa56291cb43189180978fff7eafd2968c881
- * 2868c089424690802e1c98363068002801d09df7f3fb434698889df7e3fb3060394a4346998813680122d9f06fff0024
- * 28689c2149198c46842252199246029bc1898b4211da321c0023a100484440180168c8788978884202d1106800190370
- * 01342868c1898c42efdbbc7c6246116880235b001a1c4046c08912181204120c404683880098adf721ffbc74281cfff7
- * c1fe1e49381c2a1caff772fba98804200843a880039908887883281c00f016f9381caff7abfba8720024844208da2104
- * 0914281cfff776f90134aa7a9442f6db381caff75ffb039b9978281c0022fff711fda8880a4a0240aa80b87d41468988
- * 884211d2074a029212e00000240a0000b8d4360824040000c0d4360805750608efff0000057f01081021101c0843a880
- * 12490098029aadf775fc039b99780198aff79cfd28699df7bffb5146002909d0417a01200840002804d05246117cf320
- * 084010740098adf7cbfe04b038bc9846a146aa46f0bc01bc00470000817e0108
+/* Complete target [0x080682E4, 0x080684B4), 464 bytes, 197 instructions.
  * Rebuilds the selected item menu.
  */
 void func_080682E4(MenuState *state)

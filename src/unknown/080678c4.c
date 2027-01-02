@@ -4,6 +4,7 @@
  * Original SHA-256: df7d5e9a2e4eef179766350032fa07569522d72bfc67c0513e13cbb01425aa79
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -38,13 +39,6 @@ extern void func_080CB980(void *buffer, u32 id);
 extern void func_0814186C(const void *source, void *destination, u32 control);
 
 /* Complete target [0x080678C4, 0x08067994), 208 bytes.
- * f0b5051c1204170c0e1c287a042811d0042802dc032805d052e0052818d0062834d0
- * 4de080209ef71df9041c122164f05df83ce080209ef715f9041c2868b900024a8018
- * 4018006801882de02404000080209ef707f9041c2868b900084a8018401800680078
- * 000106494118887800280ad0c5225200101c89784018011c13e02404000014125208
- * 00210de080209ef7e9f8041c2868b9000b4a8018401800880a49552800d90131201c
- * 64f007f8201c311c4022d9f078ff201c9ef7dff88036301cf0bc02bc084724040000
- * 89010000
  */
 u8 *func_080678C4(State080678C4 *state, void *output, u16 index)
 {

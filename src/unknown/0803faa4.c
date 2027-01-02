@@ -4,6 +4,7 @@
  * Original SHA-256: 28d7c67d51ffb11335dfda35d29ce7d8feaf315b1472bd7ca6733f1550ea20e4
  * Authorship: upstream contributors; original notices retained.
  * No additional license grant is inferred.
+ * Local adaptation: hex dump removed from a comment.
  */
 #include "abi/upstream/shubshub/ffta.h"
 
@@ -78,12 +79,6 @@ extern void func_08017424(State08017424 *, u32, u32,
 extern void func_08016C90(State08017424 *, u8);
 
 /* 0x0803FAA4..0x0803FB50: complete 172-byte target, 76 instructions.
- * f0b5474680b48bb0884611991b061b0e09060d0e08a90c32d0cad0c11f4e3168
- * cc22041c544309191d4809180f88ff2b02d008a8037045700125326819495018
- * 001901689826360192191219126808a803784078009008a88078019008a8c078
- * 029008a8008903900f4c4c20784300192830007804900520059006950c200790
- * 4046d7f77dfc08a8817a4046d7f7aef80bb008bc9846f0bc01bc004710280003
- * 8409000068090000e0090003
  */
 void func_0803FAA4(u32 index, State08017424 *state,
                    const Configuration0803FAA4 *configuration,

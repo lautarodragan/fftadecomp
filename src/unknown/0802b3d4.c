@@ -1,5 +1,6 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_0802B3D4 CoreDependency29_0002B3D4
 /* 0x0802B3D4 - 92 bytes (the index calls it 48; it actually runs to 0x0802B430,
@@ -14,11 +15,6 @@
  * from state rather than held in a local: the strh to state->field_12 in
  * between is a u16 store and may alias state->field_14, so the second one has
  * to reload it, while the state->data load is a pointer load and survives.
- *
- * Target bytes:
- *   b5301c19688ada688000801800886804180c18598a31002582598880008018040888000400c884211d2
- *   5d828a98013098828919040004000c884208d37d98002800d0019d8203e01e4819820120183182
- *   01c30bc02bc0847
  */
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
 #ifndef FFTA_H

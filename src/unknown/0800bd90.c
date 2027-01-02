@@ -1,8 +1,9 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_0800BD90 Source52_0000BD90
-/* 0x0800BD90 - 18 bytes - Target: 00b5 011c 4878 0228 01d1 0020 4870 01bc 0047 */
+/* 0x0800BD90 - 18 bytes */
 /* Upstream import redirect; originals remain byte-identical under vendor/. */
 #ifndef FFTA_H
 #define FFTA_H

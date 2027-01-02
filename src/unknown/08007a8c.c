@@ -1,9 +1,6 @@
 /* 0x08007A8C - 54 bytes, complete target [0x08007A8C, 0x08007AC2)
- * Target: 30b5 041c 2404 2414 201c fff7a7fb 051c 5a34 2404 2414
- *         201c fff7a0fb 011c 0904 0914 2d04 2d14 281c 3af100fe
- *         0004 0014 30bc 02bc 0847
  */
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08007A8C.c; SHA256 d568bd7c7d360471c6f127c95303a058fca14e2a7d06b23e2c8a9d50c3ab85fa; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/08007A8C.c; SHA256 d568bd7c7d360471c6f127c95303a058fca14e2a7d06b23e2c8a9d50c3ab85fa; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 s16 func_080071E8(s16 angle);
 

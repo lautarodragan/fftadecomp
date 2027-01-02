@@ -1,9 +1,5 @@
 // func_080032B0 - 0x080032B0, 72 bytes (0x080032B0 .. 0x080032F8), 27 instructions.
 //
-// target  10b50448044c0268201c50213ef1c6ff05e00000b8d4360840090003fee70948
-//         60210180c18b80225200c283c18b438b4183c18dc285c18d428d418510bc01bc
-//         0047000040090003
-//
 // Clears the 0x50-byte display register shadow at 0x03000940 through the
 // ROM callback table, then sets DISPCNT to 0x60 and the BG2/BG3 affine
 // PA and PC terms to 0x100 (1.0).
@@ -16,7 +12,7 @@
 // combine, after the last jump pass that would have removed the loop, so the
 // test went and the loop stayed.
 
-#include "abi/upstream/shubshub/headers-abf21d825bd8/control_flags.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/080032B0.c; SHA256 81641660245ee007fc9ad183fb1abac5bd009866c6f6dfe74f21216a9d527771; original notices retained. */
+#include "abi/upstream/shubshub/headers-abf21d825bd8/control_flags.h" /* Imported from https://github.com/shubshub/fftadecomp, commit ce9961e68f9b1895829cf0e982d911f5959c1cd2; src/080032B0.c; SHA256 81641660245ee007fc9ad183fb1abac5bd009866c6f6dfe74f21216a9d527771; original notices retained. Local adaptation: hex dump removed from a comment. */
 
 typedef void (*BufferInitializer080032B0)(void *destination, u32 size);
 

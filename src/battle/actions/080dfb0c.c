@@ -1,4 +1,4 @@
-#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080DFB0C.c; SHA256 3450f85e0de48762b41eb3e36ac4a865bb9d95ca0b86d3724c51b78ccbe512a7; upstream contributors; original notices retained; no additional license grant inferred. */
+#include "abi/upstream/shubshub/headers-bad4d0d19d61/ffta.h" /* Imported from https://github.com/shubshub/fftadecomp; commit e1149cf7e771448e8d531abeded13923916237fc; src/080DFB0C.c; SHA256 3450f85e0de48762b41eb3e36ac4a865bb9d95ca0b86d3724c51b78ccbe512a7; upstream contributors; original notices retained; no additional license grant inferred. Local adaptation: hex dump removed from a comment. */
 
 typedef struct {
     u16 tick;
@@ -42,19 +42,6 @@ void StopSequencePlayer(u16 channel) __asm__("func_0814164C");
 
 /* 0x080DFB0C - 416 bytes, including the middle and trailing literal
  * pools.
- * Target: f0b557464e464546e0b48946151c0988012900d1bae0012902dc002905d0b5e0
- *         8020400081420dd0b0e048464168087828704888e8804878a870888828818868
- *         e860a3e0e888002805d00138e8800004002800d09ae000218a466a7828788446
- *         af88624570d2eb68d100c81800888846b84269d81e1cac78881900883b1c9842
- *         57d10026e86842461118700008188288002a40d089198878002800d0041c094b
- *         181c011c1140f0231b02181c0240002a01d0002c2fd0002c06d1081c61f0aafc
- *         29e00000ff0f0000002a21d080208001824212d0824204dc80204001824205d0
- *         19e0c020800182420ed014e0002900d12021201c00f038f90de0002900d12021
- *         201c00f00bf906e0201c61f019fd02e0201c61f0a7fc701c0006060e012eb1d9
- *         0120824668780130687029788c46af880ae0501c0006020e624505d2d1008819
- *         00888846984296d9781ca880298902200840002804d05246002a01d00020a880
- *         687860450bd104200840002803d003204b4618800ae002204946088006e00120
- *         0840002802d005484a461080002038bc9846a146aa46f0bc02bc084701010000
  */
 enum AudioSequencePhase {
     AUDIO_SEQUENCE_INITIALIZE = 0,

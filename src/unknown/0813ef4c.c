@@ -1,14 +1,11 @@
 /* Byte-identical upstream C import: c9e042201cbff2afeb0108cda849e8eb036ee382.
- * Linkage aliases only; no emitted instructions or helper implementations. */
+ * Linkage aliases only; no emitted instructions or helper implementations.
+ * Local adaptation: hex dump removed from a comment. */
 
 #define func_0813EF4C CoreRegistered40_0013EF4C
 /* func_0813EF4C - 0x0813EF4C..0x0813EFDA, 142 bytes
  *
  * MATCHED byte-for-byte with: agbcc -mthumb-interwork -O2
- *   70b556464d46444670b4041c8a46151c1e1c079880460899099a91462d042d0c3604360c
- *   43461b041b0c98460906090e48460006000e814601202070201c00f025f9c3f639fc00
- *   04001452460423d15e03f0d8fc52461188091861805088a080e582a6824346638320
- *   1c4946fff7cafb0221605e0002a0600422a05e0002e06038bc9846a146aa4670bc01bc0047
  *
  * Places a unit on the map.  `state->field_02/field_04` are copied from the
  * first two words of `pos` (the first one offset by a scaled random value),

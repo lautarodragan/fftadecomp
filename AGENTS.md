@@ -41,7 +41,9 @@ reports, credentials and machine-specific configuration outside tracked source.
 Diagnostic work directories (`tools/quick_match.py --work`, compiler dumps) hold
 retail bytes and disassembly: keep them outside the checkout or under `build/`
 (quick_match refuses a tracked path); `tests/test_no_binary_artifacts.py` fails on
-any tracked binary outside its justified allowlist.
+any tracked binary outside its justified allowlist. The same goes for machine code
+written as text (hex dumps, whole disassembly listings, also in comments): give the
+range, size and hash instead; `tests/test_no_hex_dumps.py` checks it.
 Localization and mod builds must be explicit extensions, separate from original
 US matching results. Preserve attribution and licenses for adopted source.
 
