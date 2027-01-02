@@ -37,15 +37,15 @@ added files next to it. Say in the README what the mod does.
 
 ## Example: no laws in battle
 
-In `src/missions/0802da00.c`, the function that sets the laws of a battle ends by
-copying up to three law numbers from the table of the day. Store 0, "no law",
-instead:
+In `src/laws/set_laws_of_the_day.c`, `SetLawsOfTheDay` ends by copying up to three law
+numbers from the table of the day. Store `LAW_NONE` instead:
 
 ```c
-    selection->entries[0] = 0;
+    battle->laws[0] = LAW_NONE;
 ```
 
-and the same for `entries[1]` and `entries[2]`. That is the whole mod.
+and the same for `laws[1]` and `laws[2]`. That is the whole mod. [The law
+system](laws.md) lists other places to change.
 
 Two complete mods used to be in this repository: `mods/anarchy` (this idea) and
 `mods/hello-world`, which adds a function with its own text. Both were played and

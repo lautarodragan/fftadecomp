@@ -22,7 +22,8 @@ class Inputs(unittest.TestCase):
         known |= {"reset", "different-games"}
         saved = set()
         for name in ("new-game", "first-battles", "ivalice", "save-and-load", "herb-picking",
-                     "breaking-a-law"):
+                     "breaking-a-law", "red-card",
+                     "law-cards"):
             for line in compare.expand((compare.INPUTS / (name + ".txt")).read_text().splitlines()):
                 command, *values = line.split()
                 self.assertIn(command, known, f"{name}: {line}")

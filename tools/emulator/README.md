@@ -44,6 +44,8 @@ in one run, or run them one by one with the same work directory.
 | `save-and-load` | Save, reset, load; writes the save `world` | `ivalice` |
 | `herb-picking` | The first mission with a law | `save-and-load` |
 | `breaking-a-law` | The law windows before and in a battle, and a yellow card | `save-and-load` |
+| `red-card` | The same attack with a knock-out | `breaking-a-law` |
+| `law-cards` | Removing a law with an antilaw card, adding one with a law card | `breaking-a-law` |
 
 Commands, one per line, `#` starts a comment:
 

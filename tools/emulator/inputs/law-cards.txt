@@ -1,0 +1,56 @@
+# Needs the state "placed" that breaking-a-law saves (law: Fight). Uses an antilaw
+# card for Fight (0x22 + 0x55), then, from the start again, the law card Items (0x14).
+# The dumps are the cards, and law slots, law count and laws.
+load placed
+press 1 S
+run 60 -
+press 1 A
+run 1220 -
+press 2 B
+run 40 -
+poke 02001f3c 77
+poke 02001f3e 14
+# flag 0x207: law cards are unlocked
+poke 02001fb0 ff
+press 1 S
+run 60 -
+press 2 v
+press 1 A
+run 90 -
+press 1 A
+run 120 -
+picture card-list
+press 1 A
+run 120 -
+picture law-crossed-out
+press 1 <
+press 1 A
+run 300 -
+dump 02001f3c 4
+dump 02003c32 10
+load placed
+press 1 S
+run 60 -
+press 1 A
+run 1220 -
+press 2 B
+run 40 -
+poke 02001f3c 14
+poke 02001f3e 00
+# flag 0x207: law cards are unlocked
+poke 02001fb0 ff
+press 1 S
+run 60 -
+press 2 v
+press 1 A
+run 90 -
+press 1 A
+run 120 -
+press 1 A
+run 120 -
+picture law-added
+press 1 <
+press 1 A
+run 300 -
+dump 02001f3c 4
+dump 02003c32 10

@@ -96,6 +96,9 @@ can introduce later locals; C99 for-loop declarations are unsupported. Inspect
 the exact preprocessed .i when headers, typedefs or conditional macros matter.
 The host preprocessor's pointer-size macros are not the target ABI.
 
+The rules for names, and the tool that changes them everywhere, are in
+[docs/naming.md](../../../../docs/naming.md): do not rename by hand.
+
 Name functions by supported actions/objects, and distinguish queries from writes.
 Use neutral offset/role names where meaning is unknown. Preserve export/linkage
 identity; do not add an executable wrapper solely to rename a function. Naming

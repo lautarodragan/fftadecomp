@@ -24,7 +24,8 @@ An import's origin belongs in attribution metadata, not a permanent import folde
 Use one independent compilation unit where possible. Preserve established shared
 tails, common stack frames and multi-entry ownership; never split them for a
 directory convention. Local header layouts may stay beside their compilation
-unit. Consolidate shared types only after their ABI is proved.
+unit. Consolidate shared types only after their ABI is proved;
+[docs/naming.md](naming.md#shared-types) lists those that exist and their limits.
 
 ## Promotion sequence
 
@@ -47,6 +48,9 @@ unit. Consolidate shared types only after their ABI is proved.
    historical proof consumer needs them and the inputs remain recoverable.
 
 ## Commands
+
+To rename a function and move its file in one step, use
+[`tools/names.py`](naming.md). The commands below are for promoting new work.
 
 The portable implementation is `tools/source_layout.py`; implementation checkouts
 may forward to that same implementation. Run from the intended checkout root.

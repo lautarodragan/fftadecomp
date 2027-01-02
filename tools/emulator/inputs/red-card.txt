@@ -1,0 +1,45 @@
+# Needs the state "placed" that breaking-a-law saves. The same forbidden attack, but
+# the target has 1 HP: knocking it out is a red card at once.
+load placed
+press 1 S
+run 60 -
+press 1 A
+run 1220 -
+press 2 B
+run 40 -
+press 1 S
+run 60 -
+press 2 v
+press 1 A
+run 90 -
+press 4 B
+run 90 -
+# ACTION, Fight, the ally next to the unit, "Do it".
+press 1 A
+run 60 -
+press 1 v
+press 1 A
+run 60 -
+press 1 A
+run 60 -
+press 1 >
+run 20 -
+press 1 A
+run 60 -
+press 1 A
+run 60 -
+poke 02000098 01
+# The attacker has 5 judge points. Flags, sentence, cards and the list of violations:
+poke 02000366 05
+dump 020002b8 2
+dump 02003c3c 4
+press 1 A
+run 620 -
+picture red-card
+run 600 -
+# 0x08 in prison, 0x20 red card, 0x40 yellow card
+dump 020002b8 2
+dump 02000366 2
+dump 02000380 1
+dump 02000392 3
+dump 02003c3c 4
